@@ -286,6 +286,7 @@ export const ja: Catalogue = {
   "dash.undoFor": "{name} を元に戻す",
   "dash.whyCloses": "まず {name}: {date}が締切です。",
   "dash.whyInterview": "まず {name}: 今日が面接です。",
+  "dash.whyDate": "まず {name}: 今日は{what}です。",
   "dash.whySilent": {"other": "まず {name}: {n}日間返信がありません。"},
   "dash.whyApply": "まず {name}: まだ応募していません。",
   "search.label": "応募内容を検索",

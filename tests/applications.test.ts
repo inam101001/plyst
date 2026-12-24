@@ -26,6 +26,30 @@ test("what needs the person today stands first: an interview, then a closing dat
   assert.deepEqual(groups(entries, "2027-01-05"), ["Dunmore Rail needs", "Brightwater needs", "Coppergate needs", "Alder Foods waiting"]);
 });
 
+test("a date named by the person is due on its day", () => {
+  const entries: Entry[] = [
+    job("a", "Alder Foods", { sent: "2027-01-01" }),
+    { id: "due", kind: "date", fields: { job: "a", what: "other", name: "Work sample due", day: "2027-01-05" } },
+  ];
+  const [line] = timeline(applications(entries), t, f, "2027-01-05", "Europe/Berlin");
+  assert.equal(line!.group, "needs");
+  assert.equal(line!.step!.label, "Work sample due");
+});
+
+test("an interview today stays in what needs the person after a reply is noted or it is set aside, with the reply still undoable", () => {
+  const interview: Entry = { id: "talk", kind: "date", fields: { job: "a", what: "interview", day: "2027-01-05", time: "14:00", zone: "Europe/Berlin" } };
+  const [sent] = applications([job("a", "Alder Foods", { sent: "2027-01-01" })]);
+  for (const change of [marked(sent!, "replied", "2027-01-05"), { aside: "2027-01-09" }]) {
+    const [line] = timeline(applications([job("a", "Alder Foods", { sent: "2027-01-01", ...change }), interview]), t, f, "2027-01-05", "Europe/Berlin");
+    assert.equal(line!.group, "needs", JSON.stringify(change));
+    assert.equal(Boolean(line!.undo), "done" in change);
+  }
+  // Without anything due, a set-aside made after today's reply takes it off the list, and its undo leaves the day set.
+  const later = { sent: "2027-01-01", ...marked(sent!, "replied", "2027-01-05"), aside: "2027-01-09" };
+  assert.deepEqual(groups([job("a", "Alder Foods", later)], "2027-01-05"), ["Alder Foods aside"]);
+  assert.equal("aside" in undone(applications([job("a", "Alder Foods", later)])[0]!), false);
+});
+
 test("an application set aside returns on its date", () => {
   const entries = [job("b", "Brightwater", { closes: "2027-01-20", aside: "2027-01-08" })];
   assert.deepEqual(groups(entries, "2027-01-07"), ["Brightwater aside"]);

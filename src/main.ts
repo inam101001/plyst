@@ -91,6 +91,7 @@ if (app.requestSingleInstanceLock()) {
     const jobs = openApplications({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), show: showWindow, sent: opened.backUp });
     openWindow();
     tray = openTray(() => said(opened.settings()).t, showWindow);
+    opened.tidy();
     jobs.start();
     app.on("activate", showWindow);
   });

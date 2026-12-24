@@ -46,13 +46,13 @@ let page: SettingsPage | null = null;
 let changed = false;
 const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {} };
 const look = newLook();
-const pages: Pages = { sheet: "today", open: null, editing: false, query: "", fields: {} };
+const pages: Pages = { sheet: "today", open: null, editing: false, query: "", fields: {}, notes: new Map() };
 let entries: Entry[] = [];
 let jobs: Application[] = [];
 let revision = "";
-// What a press could not do, what was deleted last and can come back, and whether the export is written.
+// What a press could not do, what was deleted and can come back, latest last, and whether the export is written.
 let problem: string | null = null;
-let deleted: { id: string; name: string } | null = null;
+let deleted: { id: string; name: string }[] = [];
 let exported = false;
 // The model of the last drawing, with the person's own applications in it.
 let drawn: Model = EMPTY;
@@ -89,30 +89,38 @@ async function ask(action: string, value?: Record<string, string>): Promise<bool
   const reply = await window.plystHost.applications(action, value);
   if (action !== "view") problem = reply.error;
   if (reply.exported !== undefined) exported ||= reply.exported;
+  // A look that finds nothing new leaves the page alone: drawing it again empties a half-typed date.
+  const same = action === "view" && JSON.stringify(reply.entries ?? entries) === JSON.stringify(entries) && !reply.show;
   if (reply.entries) {
     entries = reply.entries;
     jobs = applications(entries);
   }
-  render();
+  if (!same) render();
   if (reply.show) ACTIONS.job!(reply.show);
   return !reply.error;
 }
 
 let notesWait: ReturnType<typeof setTimeout> | undefined;
-let notesUnsaved: Record<string, string> | null = null;
-/** Notes are saved a moment after the typing stops, and at once when the person goes elsewhere. */
+/**
+ * Notes are saved a moment after the typing stops, and at once when the person goes elsewhere. One
+ * that could not be saved stays here, is shown in place of the stored one and is tried again.
+ */
 async function saveNotes(): Promise<void> {
   clearTimeout(notesWait);
-  const notes = notesUnsaved;
-  notesUnsaved = null;
-  if (!notes) return;
-  const reply = await window.plystHost.applications("notes", notes);
-  problem = reply.error;
-  if (reply.entries) {
-    entries = reply.entries;
-    jobs = applications(entries);
-  }
-  if (problem) render();
+  // All are sent before any answer is awaited: a window that is closing waits for none.
+  await Promise.all([...pages.notes].map(async ([id, notes]) => {
+    // Nothing to save it to once its application is deleted.
+    if (!jobs.some((job) => job.id === id)) return void pages.notes.delete(id);
+    const reply = await window.plystHost.applications("notes", { id, notes });
+    problem = reply.error;
+    if (reply.entries) {
+      entries = reply.entries;
+      jobs = applications(entries);
+    }
+    // Words typed while this was on its way are still to be saved.
+    if (!reply.error && pages.notes.get(id) === notes) pages.notes.delete(id);
+    if (problem) render();
+  }));
 }
 
 /** Leaves the page the dashboard shows for another. */
@@ -139,6 +147,8 @@ async function askBackups(action: string, value?: string, more?: string): Promis
   const next = await window.plystHost.backups(action, value, more);
   if (action !== "view") actionError = next.error;
   answer = next;
+  // "Continue here" and the like can let a note that was refused be saved now.
+  if (action !== "view") void saveNotes();
   if (next.revision !== revision) {
     revision = next.revision;
     void ask("view");
@@ -252,8 +262,9 @@ function render(): void {
   const failed = problem && (view === "dash" || page)
     ? `<div class="trying" role="alert"><span>${esc(problem)}</span>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
-  const undo = deleted && !page && view === "dash"
-    ? `<div class="trying" role="status"><span>${esc(d.t("job.deleted", { name: deleted.name }))}</span>${button(`unbin:${deleted.id}`, esc(d.t("look.undo")), "outline")}</div>`
+  const last = deleted.at(-1);
+  const undo = last && !page && view === "dash"
+    ? `<div class="trying" role="status"><span>${esc(d.t("job.deleted", { name: last.name }))}</span>${button(`unbin:${last.id}`, esc(d.t("look.undo")), "outline")}${button("keep-deleted", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
   document.body.innerHTML = `<header class="bar">${toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}${failed}${undo}<main class="${page ? "in-settings" : `view-${view}`}">${main}</main>`;
   const header = document.querySelector(".bar")!;
@@ -368,12 +379,17 @@ const ACTIONS: Record<string, (argument: string) => void> = {
     if (!found) return;
     void saveNotes().then(async () => {
       if (!(await ask("bin", { id }))) return;
-      deleted = found;
+      deleted.push(found);
       render();
       focusOn(`[data-act="${CSS.escape(`unbin:${id}`)}"]`);
     });
   },
-  unbin: (id) => { deleted = null; void ask("unbin", { id }); },
+  unbin: (id) => void ask("unbin", { id }).then((done) => {
+    if (!done) return;
+    deleted = deleted.filter((one) => one.id !== id);
+    render();
+  }),
+  "keep-deleted": () => { deleted = []; render(); },
   "add-doc": (job) => void ask("addDocument", { job }),
   "open-doc": (id) => void ask("openDocument", { id }),
   "save-doc": (id) => void ask("saveDocument", { id }),
@@ -459,8 +475,7 @@ document.addEventListener("input", (event) => {
     const t = words(language(), formats(language(), host.locale).number);
     document.querySelector("[data-results]")!.innerHTML = results({ t, f: formats(language(), host.locale), model: drawn, today: today(), width: document.body.clientWidth }, jobs, input.value);
   } else if (act.startsWith("notes:")) {
-    pages.fields.notes = input.value;
-    notesUnsaved = { id: act.slice(6), notes: input.value };
+    pages.notes.set(act.slice(6), input.value);
     clearTimeout(notesWait);
     notesWait = setTimeout(() => void saveNotes(), 500);
   } else if (act === "wish") look.words = input.value;

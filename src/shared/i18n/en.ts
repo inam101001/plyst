@@ -287,6 +287,7 @@ export const en = {
   "dash.undoFor": "Undo for {name}",
   "dash.whyCloses": "{name} first: it closes on {date}.",
   "dash.whyInterview": "{name} first: your interview is today.",
+  "dash.whyDate": "{name} first: {what} is today.",
   "dash.whySilent": {"one": "{name} first: {n} day without a reply.", "other": "{name} first: {n} days without a reply."},
   "dash.whyApply": "{name} first: you have not applied yet.",
   "search.label": "Search your job search",

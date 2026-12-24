@@ -123,7 +123,12 @@ export function marked(job: Application, what: Mark, today: string): Record<stri
   return { ...change, done: { day: today, what, before } };
 }
 
-export const undone = (job: Application): Record<string, unknown> => (job.done ? { ...job.done.before, done: null } : {});
+export function undone(job: Application): Record<string, unknown> {
+  if (!job.done) return {};
+  const { aside, ...before } = job.done.before;
+  // A day set aside to after the press is its own decision, which this undo leaves alone.
+  return { ...before, ...(job.aside ? {} : { aside }), done: null };
+}
 
 export function initials(name: string): string {
   const words = name.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -131,8 +136,8 @@ export function initials(name: string): string {
   return letters.join("").toLocaleUpperCase();
 }
 
-// What the headline adds up; an interview counts as an hour.
-const MINUTES = { apply: 15, ask: 5, interview: 60, closed: 1 };
+// What the headline adds up, in minutes; an interview counts as an hour.
+const MINUTES = { apply: 15, ask: 5, interview: 60, date: 15, closed: 1 };
 
 type Line = Job & { rank: [number, string] };
 
@@ -142,7 +147,8 @@ function line(job: Application, t: Words, f: Formats, today: string, zone: strin
   const dates = job.dates.map((date) => ({ ...date, ...localDate(date, zone) })).sort((a, b) => `${a.day} ${a.time}`.localeCompare(`${b.day} ${b.time}`));
   const called = (date: (typeof dates)[number]) => date.name || t(date.what === "interview" ? "job.interview" : "job.otherDate");
   const withTime = (date: (typeof dates)[number]) => [called(date), date.time].filter(Boolean).join(" ");
-  const interview = dates.find((date) => date.what === "interview" && date.day === today);
+  const onToday = dates.filter((date) => date.day === today);
+  const due = onToday.find((date) => date.what === "interview") ?? onToday[0];
   const heard = job.sent ? lastHeard(job, today, zone) : "";
   const silent = heard ? Math.max(0, daysFrom(readDay(heard), now)) : 0;
   const coming = dates.find((date) => date.day > today);
@@ -179,21 +185,26 @@ function line(job: Application, t: Words, f: Formats, today: string, zone: strin
     id: job.id, name: job.company, initials: initials(job.company), title: job.title, place: job.place, colour: job.colour,
     past, sent: job.sent ? readDay(job.sent) : undefined, next, steps,
   };
-  const over = job.done?.what === "notForMe" || job.done?.what === "rejected";
+  const marked = job.done?.day === today ? job.done : null;
+  const undo = marked ? true : undefined;
+  const finished = marked && { ...base, group: "done" as const, done: { label: t(`done.${marked.what}`), no: Boolean(job.ended) }, undo, rank: [0, job.company] as Line["rank"] };
 
-  if (job.done?.day === today) {
-    return { ...base, group: "done", next: over ? undefined : next, done: { label: t(`done.${job.done.what}`), no: over }, rank: [0, job.company] };
+  if (job.ended) {
+    return finished || { ...base, group: "ended", next: undefined, done: { label: t(`done.${job.ended}`), no: true }, rank: [0, job.company] };
   }
-  if (job.ended) return { ...base, group: "ended", next: undefined, done: { label: t(`done.${job.ended}`), no: true }, rank: [0, job.company] };
-  if (job.aside > today) {
-    return { ...base, group: "aside", next: { day: readDay(job.aside), icon: "undo", label: t("dash.backOn", { date: short(job.aside) }) }, rank: [0, job.aside] };
-  }
-  if (interview) {
+  // What is due today comes before a set-aside and before what was already done today.
+  if (due) {
+    const interview = due.what === "interview";
     return {
-      ...base, group: "needs", step: { label: withTime(interview), icon: "talk", minutes: MINUTES.interview },
-      why: t("dash.whyInterview", { name: job.company }), rank: [0, interview.time],
+      ...base, undo, group: "needs", step: { label: withTime(due), icon: interview ? "talk" : "flag", minutes: interview ? MINUTES.interview : MINUTES.date },
+      why: interview ? t("dash.whyInterview", { name: job.company }) : t("dash.whyDate", { name: job.company, what: withTime(due) }),
+      rank: [0, due.time],
     };
   }
+  if (job.aside > today) {
+    return { ...base, undo, group: "aside", next: { day: readDay(job.aside), icon: "undo", label: t("dash.backOn", { date: short(job.aside) }) }, rank: [0, job.aside] };
+  }
+  if (finished) return finished;
   if (!job.sent) {
     const closed = job.closes !== "" && job.closes < today;
     return {

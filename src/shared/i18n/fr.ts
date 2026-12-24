@@ -286,6 +286,7 @@ export const fr: Catalogue = {
   "dash.undoFor": "Annuler pour {name}",
   "dash.whyCloses": "D’abord {name} : clôture le {date}.",
   "dash.whyInterview": "D’abord {name} : votre entretien est aujourd’hui.",
+  "dash.whyDate": "D’abord {name} : {what}, c’est aujourd’hui.",
   "dash.whySilent": {"one": "D’abord {name} : {n} jour sans réponse.", "other": "D’abord {name} : {n} jours sans réponse."},
   "dash.whyApply": "D’abord {name} : vous n’avez pas encore postulé.",
   "search.label": "Chercher dans vos candidatures",

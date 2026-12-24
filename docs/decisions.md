@@ -81,6 +81,7 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 - An application can be set aside until a day. On that day it comes back.
 - Reminders are the system's own messages: the day before and the hour before an interview, three days and one day before the closing date of an application not sent, and once after 10 days without a reply. Each is shown once per computer. One that no longer says anything is dropped; several that are due at once arrive as one.
 - Closing the window leaves plyst running as a small icon by the clock, which opens or quits it. plyst does not start by itself with the computer: after a restart, reminders wait until it is opened.
+- A document opens as a read-only copy, so that no change is saved that plyst would not keep. plyst removes these copies when it starts and when it quits.
 - One search looks through roles, ads, notes, contacts, document names and dates. It does not read inside documents.
 - "Export everything" writes one JSON file with every application and its parts. It is not locked.
 

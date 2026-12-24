@@ -98,9 +98,17 @@ export function openBackups(windows: () => BrowserWindow[]) {
     }
   };
   setInterval(() => quietly(() => session().backupIfDue()), 60_000);
+  // Takes out what was deleted. A computer that only looks changes nothing, which is known only
+  // after it has looked.
+  const tidy = () => quietly(() => {
+    const open = session();
+    open.look();
+    if (open.store) purge(open.store);
+  });
   // What was deleted goes before the backup that follows it is made.
   const settle = () => {
-    quietly(() => made?.store && purge(made.store));
+    if (!made) return;
+    tidy();
     quietly(() => made?.backupIfChanged());
   };
   app.on("will-quit", () => {
@@ -111,6 +119,7 @@ export function openBackups(windows: () => BrowserWindow[]) {
   return {
     /** The person is done for now: the window is closed, and with it the offers to undo. */
     settle,
+    tidy,
     backUp: () => quietly(() => made?.backupIfChanged()),
     // Undefined while the data file cannot be opened.
     store: () => {

@@ -1,6 +1,6 @@
 // What the window asks about applications, and the Windows messages that remind of them.
 import { app, type BrowserWindow, dialog, ipcMain, Notification, powerMonitor, shell } from "electron";
-import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import type { Store, Value } from "./data/store.ts";
 import { applications, type Entry, isDay, isTime, type Mark, marked, undone, writeDay } from "./shared/applications.ts";
@@ -127,9 +127,11 @@ export function openApplications(options: {
     openDocument: async (store, o) => {
       const { name, data } = documentOf(store, o.id);
       if (!OPENABLE.has(extname(name).toLowerCase())) throw new Error(said(options.settings()).t("error.openType"));
-      const folder = join(app.getPath("temp"), "plyst-open", String(o.id));
+      const folder = join(opened(), String(o.id));
       mkdirSync(folder, { recursive: true });
-      writeFileSync(join(folder, name), data);
+      // Read-only, so that the program that shows it cannot save changes that plyst would not keep.
+      removeCopy(join(folder, name));
+      writeFileSync(join(folder, name), data, { mode: 0o400 });
       const failed = await shell.openPath(join(folder, name));
       if (failed) throw new Error(failed);
     },
@@ -163,6 +165,32 @@ export function openApplications(options: {
     },
   };
 
+  const opened = () => join(app.getPath("temp"), "plyst-open");
+  /** Removes the copies made to open documents. One a program still holds stays until next time. */
+  function clearOpened(): void {
+    let folders: string[] = [];
+    try {
+      folders = readdirSync(opened());
+    } catch {
+      // Nothing was opened yet.
+    }
+    for (const folder of folders) {
+      try {
+        for (const name of readdirSync(join(opened(), folder))) removeCopy(join(opened(), folder, name));
+        rmdirSync(join(opened(), folder));
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  }
+
+  /** On Windows the removal in Electron stops at a read-only file, so it is made writable first. */
+  function removeCopy(path: string): void {
+    if (!existsSync(path)) return;
+    chmodSync(path, 0o600);
+    rmSync(path);
+  }
+
   function documentOf(store: Store, id: unknown): { name: string; data: Uint8Array } {
     const record = store.get(String(id));
     if (record?.kind !== "document" || !(record.fields.data instanceof Uint8Array)) throw new Error(said(options.settings()).t("error.changed"));
@@ -172,7 +200,7 @@ export function openApplications(options: {
   // Reminders already shown, kept beside the data file and not in it: each computer reminds once.
   const shownPath = () => join(app.getPath("userData"), "data", "reminders-shown.json");
   let shown: Set<string> | null = null;
-  // Kept until clicked or gone, or the click would have nobody to tell.
+  // Kept until clicked or dismissed, or the click would have nobody to tell.
   const up = new Set<Notification>();
 
   // The application a window just opened is to show, told in its first answer: it cannot be sent
@@ -182,7 +210,10 @@ export function openApplications(options: {
   function show(title: string, body: string, job: string | null): void {
     const message = new Notification({ title, body });
     up.add(message);
-    message.on("close", () => up.delete(message));
+    // Windows also says "close" when the message only leaves the screen for the notification list.
+    message.on("close", ({ reason }) => {
+      if (reason !== "timedOut") up.delete(message);
+    });
     message.on("click", () => {
       up.delete(message);
       const open = options.windows().length > 0;
@@ -207,10 +238,11 @@ export function openApplications(options: {
     const { t, f } = said(options.settings());
     const due = dueReminders(read(store), t, f, Date.now(), localTimeZone(), shown);
     if (!due.length) return;
-    for (const { key } of due) shown.add(key);
     // Written before anything is shown, so that a crash cannot make a message come twice.
-    writeFileSync(`${shownPath()}.new`, JSON.stringify([...shown]));
+    const next = new Set([...shown, ...due.map((one) => one.key)]);
+    writeFileSync(`${shownPath()}.new`, JSON.stringify([...next]));
     renameSync(`${shownPath()}.new`, shownPath());
+    shown = next;
     // After a long absence many are due at once, and one message that counts them is enough.
     if (due.length > 3) show(t("remind.many", { n: due.length }), due.slice(0, 4).map((one) => one.title).join("\n"), null);
     else for (const one of due) show(one.title, one.body, one.job);
@@ -250,12 +282,8 @@ export function openApplications(options: {
 
   return {
     start(): void {
-      try {
-        const store = options.store();
-        if (store) purge(store);
-      } catch (error) {
-        console.error(error);
-      }
+      clearOpened();
+      app.on("will-quit", clearOpened);
       look();
       // A short step, so that a clock that jumps after sleep is noticed soon; a timer set for the
       // moment of a reminder would stand still while the computer sleeps.

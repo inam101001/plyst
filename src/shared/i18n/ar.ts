@@ -286,6 +286,7 @@ export const ar: Catalogue = {
   "dash.undoFor": "تراجع عن {name}",
   "dash.whyCloses": "{name} أولاً: يُغلق في {date}.",
   "dash.whyInterview": "{name} أولاً: مقابلتك اليوم.",
+  "dash.whyDate": "{name} أولاً: {what} اليوم.",
   "dash.whySilent": {"other": "{name} أولاً: أيام بلا رد: {n}."},
   "dash.whyApply": "{name} أولاً: لم تقدّم بعد.",
   "search.label": "ابحث في طلباتك",

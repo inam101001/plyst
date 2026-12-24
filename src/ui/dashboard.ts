@@ -157,8 +157,8 @@ function chosenPanel(d: Draw, job: Job): string {
     `<li class="${s.state}"><span class="step">${s.state === "later" ? "" : icon(s.state === "done" ? "ok" : "go")}</span><b>${own(s.name)}</b><span>${own(s.detail)}</span></li>`).join("");
   const met = job.met ? `<span class="met">${esc(d.t("dash.needsMet", { n: job.met[0], of: job.met[1] }))}</span>` : "";
   const talk = d.model.ai ? button(`talk:${job.id}`, icon("talk") + esc(d.t("dash.talk")), "quiet") : "";
-  const back = job.group === "done" ? button(`undo-mark:${job.id}`, icon("undo") + esc(d.t("look.undo")), "quiet")
-    : job.group === "aside" ? button(`back:${job.id}`, esc(d.t("act.back")), "quiet") : "";
+  const back = (job.undo ? button(`undo-mark:${job.id}`, icon("undo") + esc(d.t("look.undo")), "quiet") : "")
+    + (job.group === "aside" ? button(`back:${job.id}`, esc(d.t("act.back")), "quiet") : "");
   const open = button(`job:${job.id}`, esc(d.t("job.open")), "quiet", `aria-label="${esc(`${d.t("job.open")}: ${job.name}`)}"`);
   return `<section class="chosen" data-scroll="chosen:${esc(job.id)}" aria-label="${esc(d.t("dash.chosen"))}"><div class="who">${mark(job)}<div><b>${own(job.name)}</b><span>${own(job.title)}<br>${own(job.place)}</span></div></div><ul class="steps">${steps}</ul><div class="side">${met}${back}${talk}${open}</div></section>`;
 }

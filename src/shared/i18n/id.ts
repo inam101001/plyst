@@ -286,6 +286,7 @@ export const id: Catalogue = {
   "dash.undoFor": "Urungkan untuk {name}",
   "dash.whyCloses": "{name} dulu: ditutup {date}.",
   "dash.whyInterview": "{name} dulu: wawancara Anda hari ini.",
+  "dash.whyDate": "{name} dulu: {what} hari ini.",
   "dash.whySilent": {"other": "{name} dulu: {n} hari tanpa balasan."},
   "dash.whyApply": "{name} dulu: Anda belum melamar.",
   "search.label": "Cari di lamaran Anda",

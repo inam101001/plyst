@@ -3,11 +3,12 @@
 // one page for each application with its ad, documents, notes, contacts and dates", with its
 // numbered checks quoted at each test. Run `npm run build` first.
 import assert from "node:assert/strict";
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import type { ElectronApplication, Page } from "playwright-core";
+import { Session } from "../src/data/session.ts";
 import { Store, type Value } from "../src/data/store.ts";
 import { writeDay, type Entry } from "../src/shared/applications.ts";
 import { localTimeZone, wallAt } from "../src/shared/calendar.ts";
@@ -158,6 +159,7 @@ test("an application's page takes notes, contacts, dates and files, marks steps,
   const backups = shared(folder);
   const backedUp = () => readdirSync(backups, { recursive: true }).map(String).sort().join();
   let { app, page } = await opened(folder);
+  let copy = "";
   try {
     await app.evaluate(({ dialog }, path) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] }); }, picked);
     await openJob(page, "Halden Logistics");
@@ -166,10 +168,13 @@ test("an application's page takes notes, contacts, dates and files, marks steps,
     await page.getByLabel(en["job.contactName"], { exact: true }).fill("Jonas Berg");
     await press(page, "contact-add");
     await page.getByText("Jonas Berg").waitFor();
-    await page.getByLabel(en["job.day"], { exact: true }).fill(day(1));
-    await page.getByLabel(en["job.time"], { exact: true }).fill("10:00");
+    // This time tomorrow, cut to the minute: never more than a day away, whenever the test runs.
+    const soon = wallAt(Date.now() + 24 * 3_600_000, localTimeZone());
+    const time = `${String(soon.hour).padStart(2, "0")}:${String(soon.minute).padStart(2, "0")}`;
+    await page.getByLabel(en["job.day"], { exact: true }).fill(writeDay(soon));
+    await page.getByLabel(en["job.time"], { exact: true }).fill(time);
     await press(page, "date-add");
-    await page.locator("#h-dates + .rows", { hasText: "10:00" }).waitFor();
+    await page.locator("#h-dates + .rows", { hasText: time }).waitFor();
     await page.getByRole("button", { name: en["job.addFile"] }).click();
     await page.getByText("certificate.txt").waitFor();
     // An interview within a day is said at once, and once: the presses after it say nothing more.
@@ -202,6 +207,44 @@ test("an application's page takes notes, contacts, dates and files, marks steps,
     await page.locator('[data-act^="unbin:"]').click();
     await line(page, "Halden Logistics").waitFor();
 
+    // A second deletion leaves the first one's Undo to come back to.
+    await openJob(page, "Halden Logistics");
+    await page.getByRole("button", { name: en["job.delete"].replace("{name}", "Jonas Berg") }).click();
+    await page.getByRole("button", { name: en["job.delete"].replace("{name}", "Mira Solberg") }).click();
+    await page.locator('[data-act^="unbin:"]').click();
+    await page.locator(".rows", { hasText: "Mira Solberg" }).waitFor();
+    await page.locator('[data-act^="unbin:"]').click();
+    await page.locator(".rows", { hasText: "Jonas Berg" }).waitFor();
+
+    // A date half typed outlives the looks at the backup folder that follow a save.
+    await page.getByRole("textbox", { name: en["job.notes"] }).fill("Ask about the night shift.");
+    await page.getByLabel(en["job.day"], { exact: true }).focus();
+    await page.keyboard.type("12");
+    const box = await page.getByLabel(en["job.day"], { exact: true }).elementHandle();
+    await page.waitForTimeout(7000); // Two looks, three seconds apart.
+    assert.equal(await box!.evaluate((input) => input.isConnected), true, "the page was drawn again");
+
+    // A document opens as a copy that cannot be written over, and no copy outlives plyst.
+    await app.evaluate(({ shell }) => {
+      const paths: string[] = ((globalThis as { paths?: string[] }).paths = []);
+      shell.openPath = async (path) => { paths.push(path); return ""; };
+    });
+    const openedTimes = async (times: number) => {
+      for (;;) {
+        const paths = await app.evaluate(() => (globalThis as { paths?: string[] }).paths!);
+        if (paths.length >= times) return paths.at(-1)!;
+        assert.equal(await page.getByRole("alert").count(), 0, await page.getByRole("alert").allTextContents().then(String));
+        await page.waitForTimeout(50);
+      }
+    };
+    await page.getByRole("button", { name: `${en["job.open"]}: cover-letter.txt` }).click();
+    await openedTimes(1);
+    // The second time it takes the place of the copy that is there.
+    await page.getByRole("button", { name: `${en["job.open"]}: cover-letter.txt` }).click();
+    copy = await openedTimes(2);
+    assert.equal(statSync(copy).mode & 0o200, 0, "the copy can be written over");
+
+    await press(page, "today");
     // What is deleted and not brought back is out of the file when plyst quits.
     await openJob(page, "Lindqvist Audio");
     await page.getByRole("button", { name: en["job.deleteJob"] }).click();
@@ -209,9 +252,31 @@ test("an application's page takes notes, contacts, dates and files, marks steps,
   } finally {
     await app.close();
   }
+  assert.equal(existsSync(copy), false, "the opened copy is still there");
   const store = Store.open(join(folder, "data", "plyst.db"), "journey");
   assert.deepEqual(store.list("job", "ad").map((job) => job.fields.company).sort(), ["Coppergate", "Fernbach & Söhne", "Halden Logistics", "Osterhaus Verlag"]);
   assert.equal(store.list("job").find((job) => job.fields.company === "Halden Logistics")!.fields.notes, "Ask about the night shift.");
+  store.close();
+});
+
+// The decisions page: "A second one can look", and "Each deletion can be undone until the window is closed".
+test("a computer that only looks removes nothing when it starts, also what was deleted elsewhere", async () => {
+  const folder = holding([]);
+  const backups = shared(folder);
+  const elsewhere = mkdtempSync(join(tmpdir(), "plyst-elsewhere-"));
+  folders.push(elsewhere);
+  const vault = { protect: () => "", reveal: () => Buffer.alloc(0) };
+  const other = new Session({ dataDir: elsewhere, computerName: "laptop", vault });
+  other.store!.add("job", { company: "Brightwater", title: "Night planner", binned: true });
+  other.chooseFolder(backups);
+  other.close();
+  const here = new Session({ dataDir: join(folder, "data"), computerName: "desk", vault });
+  assert.equal(here.view().mode, "looking");
+  here.close();
+  const { app } = await opened(folder);
+  await app.close();
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  assert.equal(store.list("job").length, 1);
   store.close();
 });
 

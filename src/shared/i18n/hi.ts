@@ -286,6 +286,7 @@ export const hi: Catalogue = {
   "dash.undoFor": "{name} के लिए पूर्ववत करें",
   "dash.whyCloses": "पहले {name}: {date} को बंद होगा।",
   "dash.whyInterview": "पहले {name}: आपका साक्षात्कार आज है।",
+  "dash.whyDate": "पहले {name}: {what} आज है।",
   "dash.whySilent": {"one": "पहले {name}: {n} दिन से जवाब नहीं।", "other": "पहले {name}: {n} दिन से जवाब नहीं।"},
   "dash.whyApply": "पहले {name}: आपने अभी आवेदन नहीं किया।",
   "search.label": "अपने आवेदनों में खोजें",

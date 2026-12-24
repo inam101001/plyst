@@ -286,6 +286,7 @@ export const pt: Catalogue = {
   "dash.undoFor": "Desfazer em {name}",
   "dash.whyCloses": "Primeiro {name}: encerra em {date}.",
   "dash.whyInterview": "Primeiro {name}: sua entrevista é hoje.",
+  "dash.whyDate": "Primeiro {name}: {what} é hoje.",
   "dash.whySilent": {"one": "Primeiro {name}: {n} dia sem resposta.", "other": "Primeiro {name}: {n} dias sem resposta."},
   "dash.whyApply": "Primeiro {name}: você ainda não se candidatou.",
   "search.label": "Pesquisar nas suas candidaturas",
