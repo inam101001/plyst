@@ -1,9 +1,9 @@
 import { app, BrowserWindow, ipcMain, Menu, nativeTheme } from "electron";
-import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { openBackups } from "./backups-ipc.ts";
 import { localDataHome } from "./folders.ts";
-import { readSettings, type Settings } from "./shared/settings.ts";
+import { readSettings } from "./shared/settings.ts";
 
 const about = JSON.parse(readFileSync(join(app.getAppPath(), "package.json"), "utf8")) as { plystRelease?: boolean };
 const [major, minor] = app.getVersion().split(".");
@@ -15,25 +15,6 @@ if (home) app.setPath("userData", home);
 
 /** The page's top bar is this high; Windows draws its own buttons into it, which keeps their names and Snap. */
 const BAR = 52;
-
-const settingsFile = () => join(app.getPath("userData"), "settings.json");
-
-function loadSettings(): Settings {
-  try {
-    return readSettings(JSON.parse(readFileSync(settingsFile(), "utf8")));
-  } catch {
-    // No file yet, or one that cannot be read: the defaults make a working window either way.
-    return readSettings(undefined);
-  }
-}
-
-function saveSettings(value: unknown): void {
-  const settings = readSettings(value);
-  // Written beside and renamed, so a crash leaves the old file or the new one, never half of one.
-  writeFileSync(`${settingsFile()}.new`, JSON.stringify(settings));
-  renameSync(`${settingsFile()}.new`, settingsFile());
-  nativeTheme.themeSource = settings.side;
-}
 
 function openWindow(): void {
   const background = nativeTheme.shouldUseDarkColors ? "#05070d" : "#eef1f7";
@@ -58,14 +39,18 @@ function openWindow(): void {
   void window.loadFile(join(import.meta.dirname, "ui", "index.html"));
 }
 
-function serve(): void {
+function serve(data: ReturnType<typeof openBackups>): void {
   ipcMain.handle("plyst:start", () => ({
-    settings: loadSettings(),
+    settings: data.settings(),
     languages: app.getPreferredSystemLanguages(),
     // The regional format the person set, which names their country, not their language.
     locale: app.getSystemLocale(),
   }));
-  ipcMain.handle("plyst:save", (_event, value: unknown) => saveSettings(value));
+  ipcMain.handle("plyst:save", (_event, value: unknown) => {
+    const settings = readSettings(value);
+    data.save(settings);
+    nativeTheme.themeSource = settings.side;
+  });
   ipcMain.on("plyst:overlay", (event, color: string, symbolColor: string) => {
     if (process.platform === "win32") {
       BrowserWindow.fromWebContents(event.sender)?.setTitleBarOverlay({ color, symbolColor, height: BAR });
@@ -82,9 +67,9 @@ if (app.requestSingleInstanceLock()) {
   // macOS keeps its default menu: without one, Cmd+Q and copy and paste stop working.
   if (process.platform !== "darwin") Menu.setApplicationMenu(null);
   void app.whenReady().then(() => {
-    openBackups(() => BrowserWindow.getAllWindows());
-    nativeTheme.themeSource = loadSettings().side;
-    serve();
+    const data = openBackups(() => BrowserWindow.getAllWindows());
+    nativeTheme.themeSource = data.settings().side;
+    serve(data);
     openWindow();
     app.on("activate", () => {
       if (BrowserWindow.getAllWindows().length === 0) openWindow();

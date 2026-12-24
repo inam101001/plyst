@@ -1,4 +1,5 @@
 // The window: one view at a time behind the switch at the top left, and Settings over either.
+import type { Answer } from "../backups-ipc.ts";
 import { localTimeZone, wallAt } from "../shared/calendar.ts";
 import { formats } from "../shared/format.ts";
 import { LANGUAGES, words } from "../shared/i18n/index.ts";
@@ -7,6 +8,7 @@ import type { Settings } from "../shared/settings.ts";
 import { colours, type Dial, type ReadyId } from "../shared/theme.ts";
 import { aiBar, aiView, cardPlace, type AiState } from "./ai-view.ts";
 import { dashboard, dashboardBar } from "./dashboard.ts";
+import { backupsScreen } from "./backups.ts";
 import { turn } from "./figure.ts";
 import { button, esc, icon, named, type Draw } from "./html.ts";
 import { asTheme, chosen, makeWish, newLook, remember, worn, type AskAi } from "./look.ts";
@@ -19,6 +21,7 @@ declare global {
       start(): Promise<{ settings: Settings; languages: string[]; locale: string }>;
       save(settings: Settings): Promise<void>;
       overlay(color: string, symbolColor: string): void;
+      backups(action: string, value?: string, more?: string): Promise<Answer>;
     };
     /** Where the parts that keep jobs and connect an AI hand the window what to draw. */
     plyst: { show(model: Model, askAi?: AskAi): void };
@@ -42,7 +45,12 @@ const look = newLook();
 let composing = false;
 let held = false;
 
-const save = () => void window.plystHost.save(settings);
+// An answer about backups carries the settings as they were when it was asked for.
+let saves = 0;
+const save = () => {
+  saves++;
+  void window.plystHost.save(settings);
+};
 const language = () =>
   LANGUAGES.includes(settings.language) ? settings.language : resolveLanguage(host.languages, LANGUAGES);
 
@@ -53,6 +61,44 @@ const cardInFront = () => model.cards[cardPlace(model.cards, ai)];
 const today = () => wallAt(Date.now(), localTimeZone());
 const dayOf = ({ year, month, day }: ReturnType<typeof today>) => `${year}-${month}-${day}`;
 let drawnDay = "";
+
+const backups = backupsScreen((action, value, more) => void askBackups(action, value, more));
+let answer: Answer | null = null;
+let actionError: string | null = null;
+let needed: string | null = null;
+
+function drawBackups(): void {
+  const tag = language();
+  const f = formats(tag, host.locale);
+  backups.draw({ t: words(tag, f.number), ...f }, tag, answer, actionError);
+}
+
+async function askBackups(action: string, value?: string, more?: string): Promise<void> {
+  const at = saves;
+  const next = await window.plystHost.backups(action, value, more);
+  if (action !== "view") actionError = next.error;
+  answer = next;
+  // Another computer's backup was taken in, and its settings came with it.
+  let changedHere = at === saves && next.settings !== null && JSON.stringify(next.settings) !== JSON.stringify(settings);
+  if (changedHere) Object.assign(settings, next.settings);
+  // What needs the person opens by itself, once: they may leave it and come back.
+  const why = !next.view ? "failed" : next.view.mode !== "active" ? next.view.mode : next.failure ? "failed" : null;
+  if (why && why !== needed && page !== "backups") {
+    page = "backups";
+    ai.allJobs = false;
+    changedHere = true;
+  }
+  needed = why;
+  if (changedHere) render();
+  if (page === "backups") drawBackups();
+}
+
+// Looked at again and again, which is also how another computer's newer backup is noticed.
+async function watchBackups(): Promise<void> {
+  // The next look comes even when this one failed, for example while a sync program holds a file.
+  setTimeout(() => void watchBackups(), 3000);
+  await askBackups("view");
+}
 
 function paint(): 0 | 1 {
   const dark = shownSide();
@@ -98,6 +144,7 @@ function render(): void {
 
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const key = focused?.dataset.act;
+  const inBackups = focused !== null && backups.node.contains(focused);
   const caret = focused instanceof HTMLInputElement && focused.type !== "range" ? focused.selectionStart : null;
   // A scroller's name says what it holds, so how far down a person had read stays with that.
   const reading = focused?.dataset.scroll;
@@ -128,6 +175,12 @@ function render(): void {
     return box.left < left + parseFloat(paddingLeft) - 0.5 || box.right > right - parseFloat(paddingRight) + 0.5;
   }));
 
+  const slot = document.querySelector("[data-backups]");
+  if (slot) {
+    slot.replaceWith(backups.node);
+    drawBackups();
+  }
+
   document.querySelectorAll<HTMLElement>("[data-scroll]").forEach((e) => { e.scrollTop = scrolled.get(e.dataset.scroll) ?? 0; });
   if (reading) document.querySelector<HTMLElement>(`[data-scroll="${CSS.escape(reading)}"]`)?.focus({ preventScroll: true });
   if (key) {
@@ -140,6 +193,10 @@ function render(): void {
     }
     same?.focus({ preventScroll: true });
     if (same instanceof HTMLInputElement && caret !== null) same.setSelectionRange(caret, caret);
+  }
+  if (inBackups && slot) {
+    if (focused!.isConnected) focused!.focus({ preventScroll: true });
+    else backups.focus(focused!.dataset.key);
   }
   turn(document, still.matches ? 0 : performance.now());
 }
@@ -351,6 +408,7 @@ window.plyst = {
 };
 
 render();
+void watchBackups();
 // Looked at every minute: one timer set for midnight stands still while a Mac sleeps.
 setInterval(() => {
   if (dayOf(today()) !== drawnDay) render();

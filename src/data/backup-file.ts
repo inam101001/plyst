@@ -5,6 +5,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes, randomUUID, scryptSync } from "node:crypto";
 import { closeSync, fstatSync, fsyncSync, openSync, readFileSync, readSync, renameSync, rmSync, writeSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { en } from "../shared/i18n/en.ts";
 
 export const EXTENSION = ".plystbackup";
 export const FORMAT = 1;
@@ -114,10 +115,10 @@ export function lookAtBackup(path: string): Looked {
 
 function payloadOf(path: string): { header: Header; payload: Buffer } {
   const { header, problem } = lookAtBackup(path);
-  if (!header || problem) throw new Error(`This backup is ${problem ?? "damaged"}.`);
+  if (!header || problem) throw new Error(en[problem === "incomplete" ? "error.incomplete" : problem === "newer" ? "error.newerBackup" : "error.damagedBackup"]);
   const all = readFileSync(path);
   const payload = all.subarray(all.length - header.length);
-  if (hash(payload).toString("hex") !== header.sha256) throw new Error("This backup is damaged.");
+  if (hash(payload).toString("hex") !== header.sha256) throw new Error(en["error.damagedBackup"]);
   return { header, payload };
 }
 
@@ -136,7 +137,7 @@ export function isWhole(path: string): boolean {
 export function readBackup(path: string, lock: Lock | null): { header: Header; data: Buffer } {
   const { header, payload } = payloadOf(path);
   if (!header.lock) return { header, data: gunzipSync(payload) };
-  if (!lock || lock.salt !== header.lock.salt) throw new WrongPasswordError("This backup is locked.");
+  if (!lock || lock.salt !== header.lock.salt) throw new WrongPasswordError(en["error.locked"]);
   const decipher = createDecipheriv("aes-256-gcm", lock.key, Buffer.from(header.lock.iv, "base64"), { authTagLength: TAG_BYTES });
   decipher.setAAD(authenticated(header));
   decipher.setAuthTag(payload.subarray(payload.length - TAG_BYTES));
@@ -144,6 +145,6 @@ export function readBackup(path: string, lock: Lock | null): { header: Header; d
     return { header, data: gunzipSync(Buffer.concat([decipher.update(payload.subarray(0, -TAG_BYTES)), decipher.final()])) };
   } catch {
     // The hash already showed that the bytes are as written, so it is the key that does not fit.
-    throw new WrongPasswordError("That password does not open this backup.");
+    throw new WrongPasswordError(en["error.wrong"]);
   }
 }

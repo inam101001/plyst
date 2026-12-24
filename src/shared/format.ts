@@ -36,6 +36,10 @@ export function formats(language: string, computer: string) {
       new Intl.NumberFormat(country, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount),
     shortDays: (days: number) => new Intl.NumberFormat(words, { style: "unit", unit: "day", unitDisplay: "narrow" }).format(days),
     number: (value: number) => new Intl.NumberFormat(country).format(value),
+    // A moment on this computer's own clock, such as when a backup was written.
+    moment: (at: number) =>
+      new Intl.DateTimeFormat(words, { dateStyle: "medium", timeStyle: "short", calendar: "gregory" }).format(at),
+    list: (parts: string[]) => new Intl.ListFormat(words, { type: "unit", style: "short" }).format(parts),
   };
 }
 

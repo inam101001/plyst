@@ -5,7 +5,7 @@ import { colours, RANGES, READY, type Dial, type ReadyId, type Theme } from "../
 import { button, esc, icon, type Draw } from "./html.ts";
 import { asTheme, worn, type Look } from "./look.ts";
 
-export type SettingsPage = "look" | "language";
+export type SettingsPage = "look" | "language" | "backups";
 
 const WISHES: Key[] = ["look.wishWarmer", "look.wishForest", "look.wishPaper", "look.wishContrast"];
 
@@ -48,5 +48,9 @@ function languagePage(d: Draw, settings: Settings): string {
 
 export function settingsView(d: Draw, page: SettingsPage, settings: Settings, look: Look, dark: 0 | 1, canWish: boolean): string {
   const nav = (id: SettingsPage, key: Key) => button(`page-of:${id}`, esc(d.t(key)), "", id === page ? 'aria-current="page"' : "");
-  return `<div class="scroll" data-scroll="settings:${page}"><div class="settings"><nav aria-label="${esc(d.t("settings.title"))}">${button("done", icon("back") + esc(d.t("settings.done")))}${nav("look", "settings.look")}${nav("language", "settings.language")}</nav><div class="pane">${page === "look" ? lookPage(d, settings, look, dark, canWish) : languagePage(d, settings)}</div></div></div>`;
+  // The window puts the Backups page's own element where this one marks its place.
+  const pane = page === "look" ? lookPage(d, settings, look, dark, canWish)
+    : page === "language" ? languagePage(d, settings)
+      : `<h1>${esc(d.t("settings.backups"))}</h1><div data-backups></div>`;
+  return `<div class="scroll" data-scroll="settings:${page}"><div class="settings"><nav aria-label="${esc(d.t("settings.title"))}">${button("done", icon("back") + esc(d.t("settings.done")))}${nav("look", "settings.look")}${nav("language", "settings.language")}${nav("backups", "settings.backups")}</nav><div class="pane">${pane}</div></div></div>`;
 }

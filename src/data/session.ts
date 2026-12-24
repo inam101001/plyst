@@ -7,7 +7,10 @@ import { isDeepStrictEqual } from "node:util";
 import {
   deriveLock, EXTENSION, FORMAT, type Header, isWhole, lookAtBackup, type Lock, type Problem, readBackup, writeBackup,
 } from "./backup-file.ts";
-import { DamagedError, type Item, NewerError, SCHEMA, Store } from "./store.ts";
+import { DamagedError, type Item, type Value, NewerError, SCHEMA, Store } from "./store.ts";
+import { changeLine, type Change } from "../shared/backup-words.ts";
+import { en } from "../shared/i18n/en.ts";
+import { words } from "../shared/i18n/index.ts";
 
 export type Mode =
   | "active" // this computer works
@@ -66,10 +69,12 @@ export type View = {
   backups: BackupInfo[];
   // Who works, while this computer only looks.
   activeComputer: string | null;
-  choices: (BackupInfo & { differences: string[] })[];
+  // `differences` is `changes` in English; the window says `changes` in its own language.
+  choices: (BackupInfo & { changes: Change[]; differences: string[] })[];
   lastGood: BackupInfo | null;
 };
 
+const english = words("en", String);
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 const MOST_ANCESTORS = 5000;
@@ -94,7 +99,7 @@ export class Session {
   #dataProblem: "newer-data" | "damaged-data" | null = null;
   // Full reads are slow, so a file is read again only after it changed.
   #whole = new Map<string, boolean>();
-  #compared = new Map<string, string[]>();
+  #compared = new Map<string, Change[]>();
 
   constructor(options: { dataDir: string; computerName: string; vault: Vault; now?: () => number }) {
     this.#dataDir = options.dataDir;
@@ -127,7 +132,7 @@ export class Session {
     const inside = relative(resolve(this.#dataDir), resolve(folder));
     // A folder on another Windows drive has no relative path, so it comes back absolute.
     if (!isAbsolute(inside) && inside.split(sep)[0] !== "..") {
-      throw new Error("Pick a folder outside plyst's own data folder.");
+      throw new Error(en["error.outsideData"]);
     }
     mkdirSync(folder, { recursive: true });
     this.#device.folder = resolve(folder);
@@ -176,7 +181,10 @@ export class Session {
       counts: this.#store?.counts() ?? {},
       backups: newestFirst.map(info),
       activeComputer: mode === "looking" ? (entries.find((entry) => entry.header?.computer.id === headBy)?.header?.computer.name ?? null) : null,
-      choices: mode === "choose" ? news.map((entry) => ({ ...info(entry), differences: this.#differences(entry) })) : [],
+      choices: mode === "choose" ? news.map((entry) => {
+        const changes = this.#differences(entry);
+        return { ...info(entry), changes, differences: changes.map((change) => changeLine(english, change)) };
+      }) : [],
       lastGood: lastGood ? info(lastGood) : null,
     };
   }
@@ -193,7 +201,7 @@ export class Session {
 
   backupNow(): void {
     this.#require("active");
-    if (!this.#device.folder) throw new Error("Pick a backup folder first.");
+    if (!this.#device.folder) throw new Error(en["error.pickFolder"]);
     this.#write();
   }
 
@@ -204,19 +212,19 @@ export class Session {
 
   // Goes on from one backup: the choice between two versions, and going back to an older one.
   continueWith(file: string, password?: string): void {
-    if (this.#dataProblem === "newer-data") throw new Error("Update plyst first.");
+    if (this.#dataProblem === "newer-data") throw new Error(en["error.updateFirst"]);
     const entry = this.#scan().find((candidate) => candidate.file === file);
-    if (entry?.problem === "newer") throw new Error("Update plyst first.");
-    if (!entry?.header || !this.#good(entry)) throw new Error("This backup is incomplete or damaged, so it was not opened.");
+    if (entry?.problem === "newer") throw new Error(en["error.updateFirst"]);
+    if (!entry?.header || !this.#good(entry)) throw new Error(en["error.notOpened"]);
     const header = entry.header;
     // Fails on a wrong password before anything here changes.
     const lock = header.lock ? this.#lockFor(header, password) : null;
     if (lock) readBackup(this.#pathOf(file), lock);
     this.setAside();
     const mode = this.look();
-    if (mode === "update") throw new Error("Update plyst first.");
+    if (mode === "update") throw new Error(en["error.updateFirst"]);
     if (lock) this.#keep(lock);
-    if (this.#tips(this.#scan()).some((tip) => this.#needsPassword(tip))) throw new Error("Type the password of the newest backup first.");
+    if (this.#tips(this.#scan()).some((tip) => this.#needsPassword(tip))) throw new Error(en["error.typeNewest"]);
     // What is on this computer goes into the folder before it is replaced.
     if (this.#unsaved()) this.#write();
     const before = this.#open().lineage;
@@ -272,13 +280,13 @@ export class Session {
 
   deleteKept(file: string): void {
     const backup = this.view().backups.find((candidate) => candidate.file === file);
-    if (!backup?.kept) throw new Error("Only a version you did not continue with can be deleted.");
+    if (!backup?.kept) throw new Error(en["error.onlyKept"]);
     rmSync(this.#pathOf(file));
   }
 
   unlock(password: string): void {
     const locked = this.#tips(this.#scan()).find((tip) => this.#needsPassword(tip));
-    if (!locked) throw new Error("No backup is waiting for a password.");
+    if (!locked) throw new Error(en["error.noWaiting"]);
     const lock = deriveLock(password, locked.header!.lock!.salt);
     readBackup(this.#pathOf(locked.file), lock);
     this.#keep(lock);
@@ -295,7 +303,7 @@ export class Session {
       if (this.#device.folder) this.#write();
       return;
     }
-    if (password.length < 8) throw new Error("Use at least 8 characters.");
+    if (password.length < 8) throw new Error(en["error.short"]);
     const lock = deriveLock(password);
     // Kept and in use first: a file that cannot be rewritten then leaves the lock on, not half
     // forgotten.
@@ -341,7 +349,7 @@ export class Session {
       this.#dataProblem = null;
     } catch (error) {
       if (!(error instanceof NewerError || error instanceof DamagedError)) {
-        throw new Error("The data file cannot be opened right now.", { cause: error });
+        throw new Error(en["error.notNow"], { cause: error });
       }
       this.#dataProblem = error instanceof NewerError ? "newer-data" : "damaged-data";
     }
@@ -349,7 +357,7 @@ export class Session {
 
   #open(): Store {
     if (!this.#store && !this.#dataProblem) this.#openStore();
-    if (!this.#store) throw new Error("The data file cannot be opened.");
+    if (!this.#store) throw new Error(en["error.noData"]);
     return this.#store;
   }
 
@@ -364,11 +372,11 @@ export class Session {
   }
 
   #require(mode: Mode): void {
-    if (this.look() !== mode) throw new Error("Things changed in the meantime. Look again and choose.");
+    if (this.look() !== mode) throw new Error(en["error.changed"]);
   }
 
   #pathOf(file: string): string {
-    if (!this.#device.folder || basename(file) !== file || !file.endsWith(EXTENSION)) throw new Error("No such backup.");
+    if (!this.#device.folder || basename(file) !== file || !file.endsWith(EXTENSION)) throw new Error(en["error.noBackup"]);
     return join(this.#device.folder, file);
   }
 
@@ -519,7 +527,7 @@ export class Session {
   #writingLock(): Lock | null {
     if (!this.#device.lock) return null;
     const lock = this.#keyFor(this.#device.lock);
-    if (!lock) throw new Error("plyst can no longer open the backup key on this computer. Set the password again.");
+    if (!lock) throw new Error(en["error.keyGone"]);
     return lock;
   }
 
@@ -536,7 +544,7 @@ export class Session {
   #lockFor(header: Header, password: string | undefined): Lock {
     const held = this.#keyFor(header.lock!.salt);
     if (held) return held;
-    if (!password) throw new Error("This backup is locked. Type its password.");
+    if (!password) throw new Error(en["error.isLocked"]);
     return deriveLock(password, header.lock!.salt);
   }
 
@@ -591,7 +599,7 @@ export class Session {
   #write(): void {
     const folder = this.#device.folder;
     if (!folder) return;
-    if (!this.#list(folder)) throw new Error("The backup folder cannot be reached.");
+    if (!this.#list(folder)) throw new Error(en["error.folderGone"]);
     const store = this.#open();
     const snapshot = join(this.#dataDir, "snapshot.db");
     rmSync(snapshot, { force: true });
@@ -668,8 +676,9 @@ export class Session {
   }
 
   // What the other version holds that this one does not, in the person's own names for things.
-  #differences(entry: Entry): string[] {
-    const key = `${entry.stamp}:${this.#open().changes}`;
+  #differences(entry: Entry): Change[] {
+    const mine = this.#open().settings;
+    const key = `${entry.stamp}:${this.#open().changes}:${JSON.stringify(mine)}`;
     const known = this.#compared.get(key);
     if (known) return known;
     const copy = join(this.#dataDir, "compare.db");
@@ -677,21 +686,27 @@ export class Session {
     writeFileSync(copy, readBackup(this.#pathOf(entry.file), entry.header!.lock ? this.#keyFor(entry.header!.lock.salt) : null).data);
     const other = Store.open(copy, this.#device.computer.id);
     let theirs: Map<string, Item>;
+    let settings: Value | undefined;
     try {
       theirs = new Map(other.list().map((item) => [item.id, item]));
+      settings = other.settings;
     } finally {
       other.close();
       rmSync(copy, { force: true });
     }
-    const label = (item: Item) => `${item.kind} “${String(item.fields.name ?? item.fields.title ?? "no name")}”`;
-    const lines: string[] = [];
+    const change = (what: "here" | "changed" | "there", item: Item): Change => {
+      const name = item.fields.name ?? item.fields.title;
+      return { what, kind: item.kind, name: name === undefined || name === null ? null : String(name) };
+    };
+    const lines: Change[] = [];
     for (const item of this.#open().list()) {
       const there = theirs.get(item.id);
       theirs.delete(item.id);
-      if (!there) lines.push(`Only on this computer: ${label(item)}`);
-      else if (!isDeepStrictEqual(item.fields, there.fields)) lines.push(`Changed: ${label(item)}`);
+      if (!there) lines.push(change("here", item));
+      else if (!isDeepStrictEqual(item.fields, there.fields)) lines.push(change("changed", item));
     }
-    for (const item of theirs.values()) lines.push(`Only in the other version: ${label(item)}`);
+    for (const item of theirs.values()) lines.push(change("there", item));
+    if (!isDeepStrictEqual(mine, settings)) lines.push({ what: "settings" });
     this.#compared.set(key, lines);
     return lines;
   }

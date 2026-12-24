@@ -3,28 +3,53 @@
 // view at a time", with its numbered checks quoted at each test. Run `npm run build` first.
 // PLYST_SHOTS names a folder to keep pictures of what each test saw.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { after, test } from "node:test";
 import electron from "electron";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
 import { en } from "../src/shared/i18n/en.ts";
-import { LANGUAGES } from "../src/shared/i18n/index.ts";
+import { CATALOGUES, LANGUAGES } from "../src/shared/i18n/index.ts";
+import { Session } from "../src/data/session.ts";
+import { Store } from "../src/data/store.ts";
 import type { Model } from "../src/ui/model.ts";
 import { on, sample, SAMPLE_NOW } from "./sample-jobs.ts";
 
 const folders: string[] = [];
 after(() => folders.forEach((folder) => rmSync(folder, { recursive: true, force: true, maxRetries: 5 })));
 
+// What the window keeps sits in the data file, so it is put there and read back the same way.
+function keep(folder: string, settings: Record<string, string>): void {
+  mkdirSync(join(folder, "data"), { recursive: true });
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  store.saveSettings(settings);
+  store.close();
+}
+
 function profile(): string {
   const folder = mkdtempSync(join(tmpdir(), "plyst-window-"));
   folders.push(folder);
-  writeFileSync(join(folder, "settings.json"), JSON.stringify({ language: "en" }));
+  keep(folder, { language: "en" });
   return folder;
 }
 
-const saved = (folder: string) => JSON.parse(readFileSync(join(folder, "settings.json"), "utf8")) as { theme: string; side: string; language: string; own: { name: string }[] };
+// A backup folder picked before plyst opens, which gives the Backups page its lock and list.
+function shared(folder: string): string {
+  const backups = mkdtempSync(join(tmpdir(), "plyst-shared-"));
+  folders.push(backups);
+  mkdirSync(join(folder, "data"), { recursive: true });
+  writeFileSync(join(folder, "data", "this-computer.json"), JSON.stringify({ folder: backups }));
+  return backups;
+}
+
+function saved(folder: string) {
+  const data = new DatabaseSync(join(folder, "data", "plyst.db"), { readOnly: true });
+  const { value } = data.prepare("SELECT value FROM meta WHERE key = 'settings'").get() as { value: string };
+  data.close();
+  return JSON.parse(value) as { theme: string; side: string; language: string; own: { name: string }[] };
+}
 
 async function open(folder = profile(), args: string[] = [], at?: string): Promise<{ app: ElectronApplication; page: Page }> {
   const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`, ...args] });
@@ -212,7 +237,7 @@ test("the bar stays clear of the window's buttons in every language, on either s
   const bad: string[] = [];
   for (const [language, args] of [...LANGUAGES.map((tag) => [tag, []] as const), ["en", ["--lang=ar"]] as const]) {
     const folder = profile();
-    writeFileSync(join(folder, "settings.json"), JSON.stringify({ language }));
+    keep(folder, { language });
     const { app, page } = await open(folder, [...args]);
     try {
       await fill(page);
@@ -239,6 +264,7 @@ test("the bar stays clear of the window's buttons in every language, on either s
 // Arabic, Hindi and Japanese in their own typefaces, and the eight translations marked as drafts.
 test("every screen in Arabic, Hindi and Japanese is whole, mirrored for Arabic, in its own typeface", async () => {
   const folder = profile();
+  shared(folder);
   const { app, page } = await open(folder);
   try {
     const bad: string[] = [];
@@ -256,7 +282,7 @@ test("every screen in Arabic, Hindi and Japanese is whole, mirrored for Arabic, 
         await resize(app, page, width);
         for (const filled of [false, true]) {
           await fill(page, filled ? sample : { ai: null, jobs: [], cards: [], activity: [], helpers: [] });
-          for (const screen of ["view:ai", "view:dash", "settings", "page-of:language"]) {
+          for (const screen of ["view:ai", "view:dash", "settings", "page-of:language", "page-of:backups"]) {
             await press(page, screen);
             const name = `${language}-${filled ? "jobs" : "empty"}-${screen.replace(":", "-")}-${width}`;
             bad.push(...(await faults(page)).map((fault) => `${name}: ${fault}`));
@@ -276,23 +302,26 @@ test("every screen in Arabic, Hindi and Japanese is whole, mirrored for Arabic, 
 // Check 4: "keyboard alone reaches everything, and a Windows screen reader names each control".
 // The names are the ones Chromium hands to the screen reader.
 test("Tab reaches every control and each has a name", async () => {
-  const { app, page } = await open();
+  const folder = profile();
+  shared(folder);
+  const { app, page } = await open(folder);
   try {
     await fill(page);
     const session = await app.context().newCDPSession(page);
-    for (const screen of ["view:ai", "view:dash", "settings", "page-of:language"]) {
+    for (const screen of ["view:ai", "view:dash", "settings", "page-of:language", "page-of:backups"]) {
       await press(page, screen);
+      if (screen === "page-of:backups") await page.getByLabel(en["backups.password"], { exact: true }).waitFor();
       const wanted = await page.evaluate(() =>
         [...document.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), [tabindex='0']")]
           .filter((e) => e.getClientRects().length)
-          .map((e) => e.dataset.act ?? e.className));
+          .map((e) => e.dataset.act ?? e.dataset.key ?? e.className));
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
       const reached = new Set<string>();
       for (let i = 0; i < wanted.length + 5; i++) {
         await page.keyboard.press("Tab");
         reached.add(await page.evaluate(() => {
           const e = document.activeElement as HTMLElement;
-          return e.dataset.act ?? e.className;
+          return e.dataset.act ?? e.dataset.key ?? e.className;
         }));
       }
       assert.deepEqual(wanted.filter((act) => !reached.has(act)), [], `not reached on ${screen}`);
@@ -702,6 +731,43 @@ test("showing a job's line brings it into sight in a long list", async () => {
       return line.top >= list.top && line.bottom <= list.bottom + 1;
     });
     assert.ok(seen, "the chosen line is outside the list's window");
+  } finally {
+    await app.close();
+  }
+});
+
+// Intent: the Backups page sits in Settings and keeps what it did as plyst's only screen: what needs
+// the person shows by itself, another computer's backup is taken in, and a redraw of the window
+// does not throw away a password half typed. Its settings come with it.
+test("Backups keeps a half-typed password, and another computer's newer backup brings its settings", async () => {
+  const folder = profile();
+  const backups = shared(folder);
+  const { app, page } = await open(folder);
+  try {
+    await press(page, "settings");
+    await press(page, "page-of:backups");
+    const password = page.getByLabel(en["backups.password"], { exact: true });
+    await password.fill("half typed");
+    await resize(app, page, 600);
+    assert.equal(await password.inputValue(), "half typed");
+    assert.equal(await password.evaluate((input) => input === document.activeElement), true);
+    await shot(page, "backups-empty-600");
+    await press(page, "done");
+
+    const elsewhere = mkdtempSync(join(tmpdir(), "plyst-elsewhere-"));
+    folders.push(elsewhere);
+    const other = new Session({ dataDir: elsewhere, computerName: "laptop", vault: { protect: () => "", reveal: () => Buffer.alloc(0) } });
+    other.store!.saveSettings({ language: "de", side: "system", theme: "harbour", own: [] });
+    other.store!.add("contact", { name: "Ana Moreno" });
+    other.chooseFolder(backups);
+    other.close();
+
+    await page.getByRole("heading", { name: CATALOGUES.de!["settings.backups"] as string }).waitFor();
+    await page.getByRole("heading", { name: "laptop" }).waitFor();
+    assert.equal(await page.locator("html").getAttribute("lang"), "de");
+    assert.equal(saved(folder).theme, "harbour");
+    assert.deepEqual(await faults(page), []);
+    await shot(page, "backups-taken-in-de-600");
   } finally {
     await app.close();
   }

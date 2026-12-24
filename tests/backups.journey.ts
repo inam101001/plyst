@@ -32,7 +32,13 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     store.close();
   };
 
-  async function start(computer: string, ready = (page: Page) => page.getByRole("heading", { name: "Backups" })): Promise<{ app: ElectronApplication; page: Page }> {
+  // Backups is a page of Settings. It opens by itself when it needs the person; otherwise by two presses.
+  const settings = async (page: Page) => {
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("button", { name: "Backups", exact: true }).click();
+    await page.getByRole("heading", { name: "Backups" }).waitFor();
+  };
+  async function start(computer: string, ready = settings): Promise<{ app: ElectronApplication; page: Page }> {
     const app = await _electron.launch({
       executablePath: resolve("release", "win-unpacked", "plyst.exe"),
       args: [`--user-data-dir=${join(work, computer)}`],
@@ -43,7 +49,7 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
       dialog.showOpenDialog = () => Promise.resolve({ canceled: false, filePaths: [picked] });
     }, folder);
     const page = await app.firstWindow();
-    await ready(page).waitFor();
+    await ready(page);
     return { app, page };
   }
 
@@ -75,7 +81,7 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
 
     // A data file that cannot be opened at all still gives a window that says so.
     mkdirSync(join(work, "unopenable", "data", "plyst.db"), { recursive: true });
-    const unopenable = await start("unopenable", (page) => page.getByRole("alert").getByText("The data file cannot be opened right now."));
+    const unopenable = await start("unopenable", (page) => page.getByRole("alert").getByText("The data file cannot be opened right now.").waitFor());
     await shot(unopenable.page, "00-cannot-open");
     await stop(unopenable.app);
 

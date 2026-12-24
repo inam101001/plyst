@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { closeSync, existsSync, openSync, readSync, statSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+import { en } from "../shared/i18n/en.ts";
 
 // Raise this with every change to the tables, and add the step that brings older files up.
 export const SCHEMA = 1;
@@ -33,23 +34,23 @@ function probe(path: string): void {
   } finally {
     closeSync(file);
   }
-  if (magic.toString("latin1") !== "SQLite format 3\0") throw new DamagedError("The data file is damaged.");
+  if (magic.toString("latin1") !== "SQLite format 3\0") throw new DamagedError(en["error.damagedData"]);
   let db: DatabaseSync | undefined;
   try {
     db = new DatabaseSync(path, { readOnly: true });
     const schema = (db.prepare("PRAGMA user_version").get() as { user_version: number }).user_version;
-    if (schema > SCHEMA) throw new NewerError("This data was saved by a newer plyst.");
+    if (schema > SCHEMA) throw new NewerError(en["error.newerData"]);
     const id = (db.prepare("PRAGMA application_id").get() as { application_id: number }).application_id;
     // Both stay 0 until the first start has finished making the tables.
-    if (schema !== 0 && id !== APPLICATION_ID) throw new DamagedError("This is not a plyst data file.");
+    if (schema !== 0 && id !== APPLICATION_ID) throw new DamagedError(en["error.notOurs"]);
     const check = db.prepare("PRAGMA quick_check").all() as { quick_check: string }[];
-    if (check[0]?.quick_check !== "ok") throw new DamagedError("The data file is damaged.");
+    if (check[0]?.quick_check !== "ok") throw new DamagedError(en["error.damagedData"]);
   } catch (error) {
     // SQLite's codes for a corrupt file and for one that is no database. Anything else, such as a
     // file another program holds, says nothing about the data.
     const code = ((error as { errcode?: number }).errcode ?? 0) & 0xff;
     if (code !== 11 && code !== 26) throw error;
-    throw new DamagedError("The data file is damaged.", { cause: error });
+    throw new DamagedError(en["error.damagedData"], { cause: error });
   } finally {
     db?.close();
   }
@@ -169,6 +170,24 @@ export class Store {
     });
   }
 
+  // The window's own settings. They travel in backups with the rest but are no record, so a computer
+  // where only they were set still has no job search of its own.
+  get settings(): Value | undefined {
+    const text = this.#meta("settings");
+    return text === undefined ? undefined : (JSON.parse(text) as Value);
+  }
+
+  // While this computer only looks they are still kept, but are no work to back up: counted, they
+  // would make the other computer's next backup look like a second version to choose between.
+  saveSettings(value: Value): void {
+    const text = JSON.stringify(value);
+    if (text === this.#meta("settings")) return;
+    this.#transaction(() => {
+      this.#setMeta("settings", text);
+      if (!this.lookingOnly) this.#count();
+    });
+  }
+
   // A whole, consistent copy as of this moment, also while another process is saving.
   copyTo(path: string): void {
     this.#db.prepare("VACUUM INTO ?").run(path);
@@ -216,7 +235,7 @@ export class Store {
   }
 
   #write(change: () => void): void {
-    if (this.lookingOnly) throw new LookingOnlyError("Another computer is working. Press Continue here first.");
+    if (this.lookingOnly) throw new LookingOnlyError(en["error.looking"]);
     this.#transaction(() => {
       change();
       this.#count();
