@@ -1,0 +1,121 @@
+# Product decisions
+
+This page says what plyst is meant to be and why, so that anyone building it works from the same picture. It describes the plan. Most of it is not built yet; the [README](../README.md) says what exists today.
+
+When a decision changes, change this page in the same pull request.
+
+## What plyst is
+
+A desktop app that helps one person with their job search: it finds open jobs, shows which fit and why, helps write the CV and the letter, keeps every date, and opens the employer's form with everything ready.
+
+- Each person uses their own AI subscription. There is no plyst account and no plyst server, and the people who make plyst receive no data.
+- Everyone can use it, in any country. There is no limit by region.
+- It is free and open source (AGPL 3.0). Money comes only from gifts and grants: a link to Ko-fi and to GitHub Sponsors, never a pop-up.
+
+## Platforms and installing
+
+- Windows and macOS, from one code base (Electron and TypeScript). No Linux version.
+- Installers are offered only on plyst's own website, applyst.site. No Microsoft Store and no Apple developer programme.
+- The download page shows both installers side by side and does not guess the visitor's system.
+- Both systems get version 1.0 on the same day.
+
+Without a paid signature, installing takes extra steps, and the website has to show them:
+
+- **Windows** says it protected the computer: "More info", then "Run anyway". The warning can return with each new version. Where Smart App Control is on, Windows blocks plyst completely; the only way in is to turn that protection off.
+- **macOS** refuses the first start: System Settings, Privacy & Security, "Open Anyway", then the login password. Macs with Apple processors start no unsigned program at all, so plyst is signed with a signature of its own.
+
+Updates and reminders on a Mac may work worse without Apple's signature. That is to be tested before anything relies on them. If automatic updating does not work there, plyst says that a new version is ready and opens the website.
+
+## The four AIs
+
+Claude, ChatGPT, Google and Grok, all four from version 1.0. "Start without an AI" is always offered.
+
+| AI | How plyst reaches it | What limits a night search |
+|---|---|---|
+| Claude | Starts the person's own, unchanged Claude Code | The person's plan limits, see below |
+| ChatGPT | OpenAI's sign-in for open-source apps | A weekly share the person sets in ChatGPT; 40% is suggested |
+| Google | Starts Google's own Antigravity program | 6% of the week for one night. Judging starts after the person opens plyst, until it is clear that Google allows planned runs |
+| Grok | Starts Grok Build | At most 10 ads a night, and it stops at the first limit message |
+
+- People sign in on the company's own page. plyst never sees a password.
+- Before the first use, plyst names the company that will receive the CV. For Google it says that staff may read what people send, and how to switch that off.
+- One AI is the main one. plyst asks before a second company gets the CV; a setting can change that.
+- Screens say "your AI" wherever any of the four can be meant, and a document says which AI wrote it.
+- plyst never shows a limit it cannot read.
+- Not used inside plyst: the Claude Agent SDK (not open source) and OpenAI's Sign in with ChatGPT DevKit (noncommercial licence). The build refuses both.
+- These companies can change their rules without notice. An AI that stops being allowed is removed; the person's data and everything that needs no AI keep working.
+
+Without an AI the job lists, the timeline, reminders, contacts, a hand-written CV with its PDF, and backups still work.
+
+## Finding jobs
+
+- Each person chooses where plyst searches: one or more countries or the whole world, the kind of job, and for remote jobs, which countries they must accept people from. Nothing is ticked in advance.
+- Each computer reads public job sources itself. There is no server in between.
+- Sources are official job services (such as EURES, named as the source), employer systems that publish feeds (such as Greenhouse, Lever, Ashby, Workable, Recruitee, Personio, Teamtailor and Manatal), and employer job pages whose own rules let automatic readers in (such as SuccessFactors, Phenom, Gupy, Zoho Recruit, BambooHR, Breezy, JazzHR, Pinpoint, HERP, Keka, Beisen and Comeet).
+- In every country a person can also paste a link, follow an employer, open a search on a local job site in their browser, or add their own free key for a job service.
+- LinkedIn, Indeed, StepStone and Xing are never read. A source whose rules shut out automatic readers is not read.
+- Each country is one text file in this repository, checked by a program and by a person before it is added. There is no file for China.
+
+## The night search
+
+- Plain code filters first: place, new since the last run, job title, language, copies. Only what is left goes to the AI: a small model reads each ad, and a strong model judges the best ones against the CV.
+- The best 10 ads are judged. A person can set 5 to 30.
+- A night uses at most 40% of a limit. A person can set 5% to 60%. For Claude it stops at 40 points of its own use or when the five-hour limit reaches 60%, whichever comes first. It does not start above 50% of the five-hour limit or 80% of the week, and it stops at 85% of the week.
+- It never moves into paid extra use. If a limit cannot be read where it should be, the AI is not started and plyst says so.
+- It starts between 2:30 and 3:00 AM when the computer is awake and plugged in. Otherwise it runs once after plyst is opened. It never wakes the computer.
+- Nothing is lost when it stops early: every new job is listed, and one button judges the rest.
+
+## Writing and applying
+
+- Nothing is invented in a CV or a letter. Every sentence about the person rests on a fact they confirmed, and plain code checks that. No proof is asked of the person.
+- Each AI must pass the same test letters before plyst offers it for writing.
+- plyst opens the employer's page with the files and answers ready, and the person presses Send. plyst fills in and sends a form itself only where tests show that it works, and only after the person approves that application.
+- Typed or spoken words never send anything. Only a press on the Send button does.
+- A CV and a letter keep the language and writing direction of their job. They are printed from the app itself.
+
+## The window
+
+- Two views, one switch at the top left, also Ctrl+Tab. One view shows at a time.
+- The **AI view** opens first. It puts one question at a time on a card, with replies under the card, visible helpers that can be stopped, and rules the person states once. It can be talked to; speech is turned into text on the computer.
+- The **dashboard** is a timeline: one line per job under shared days, with today as the wide band. It shows every job and date at once. Without an AI, plyst opens here.
+- Both views show the same list of open questions. What is answered in one is answered in the other.
+- Both views share one set of colours and typefaces (Space Grotesk and JetBrains Mono).
+- Themes: ready-made ones, sliders, and a theme made from a wish in words. A theme changes colours only, keeps every word readable, and never changes how a CV or letter looks.
+- The smallest window is 480 pixels wide.
+- The first start takes three steps: which AI, your CV, one job you like.
+- People can ask for small extra views. They run closed off: a copy of job names, places and pay, no CV, letter, mail or contact, and no internet.
+- People can connect mail and a calendar. plyst never sends or deletes a mail on its own.
+- "People who can help" holds only contacts the person adds. They stay on the person's computer.
+
+## Languages
+
+English, plus Spanish, French, Portuguese, German, Arabic, Hindi, Indonesian and Japanese as drafts made by an AI and marked as drafts. Right-to-left languages mirror the whole window.
+
+## Data and backups
+
+- The data lives in one file in the app's local folder, never in a cloud folder.
+- plyst writes a finished backup into a folder the person picks: at most once an hour after a change, when it closes, and right after an application is sent. A cloud folder, a USB stick or a second disk all work.
+- A backup holds jobs, contacts, documents as sent, conversations, themes and settings. It never holds an AI sign-in or a job-site sign-in.
+- One computer works at a time. A second one can look, and takes over with "Continue here". If both changed something, plyst asks which version to continue with and keeps the other.
+- A password lock for backups is optional and off at first. Without the password and the computer, nobody can open the backup.
+
+## Versions
+
+Versions 0.1 to 0.4 are test versions. Every merged change builds test installers for Windows and macOS, marked "test" in the file name and the window title. Only 1.0 appears on the website.
+
+| Version | What it adds |
+|---|---|
+| 0.1 The base | Public repository and installers, data file and backups, window with both views, the four AIs, profile |
+| 0.2 Finding jobs | Job sources, night search, timeline, AI view |
+| 0.3 Applying | CVs and letters, the employer's form ready, sending after approval, people who can help |
+| 0.4 The rest | Mail and calendar, talking, small views |
+| 1.0 For everyone | Everything on macOS, the download page, the release |
+
+A release is published only after the project's owner approves it.
+
+## Not proven yet
+
+- A night search on a real plan with any of the four AIs.
+- How many employer forms plyst can fill in.
+- Starting, reminders, updates and the night search on a Mac installed without Apple's programme.
+- A real OneDrive, iCloud or Google Drive backup folder, and use with a screen reader.

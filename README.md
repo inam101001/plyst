@@ -1,2 +1,46 @@
 # plyst
-Plyst desktop application
+
+A desktop app for Windows and macOS that helps with a job search, using your own AI subscription. No plyst account, no plyst server.
+
+**Status: the base only.** Today plyst installs and opens an empty window. It does not search, write or store anything yet. [docs/decisions.md](docs/decisions.md) says what it is going to do.
+
+## Try a test build
+
+Every change on `main` builds test installers. Open the latest run of [Checks and installers](https://github.com/inam101001/plyst/actions/workflows/ci.yml?query=branch%3Amain), then download `plyst-test-windows` or `plyst-test-mac` at the bottom of the page. GitHub asks you to sign in for that, and keeps the files for a limited time.
+
+Test builds are for testing. There is no released version yet.
+
+### Windows
+
+Run the `.exe`. It installs for you alone and asks for no administrator rights. Because plyst has no paid signature, Windows may show "Windows protected your PC": press **More info**, then **Run anyway**. A computer with Smart App Control turned on blocks plyst.
+
+To remove it, open Settings, Apps, Installed apps, and uninstall plyst.
+
+### macOS
+
+Open the `.dmg` and drag plyst to Applications. It runs on Apple and Intel processors. macOS refuses the first start because plyst uses no Apple developer account: open **System Settings**, **Privacy & Security**, press **Open Anyway** and enter your password.
+
+To remove it, drag plyst from Applications to the Bin.
+
+## Build it yourself
+
+You need [Node.js](https://nodejs.org) 24 or newer and Git.
+
+```sh
+git clone https://github.com/inam101001/plyst.git
+cd plyst
+npm ci
+npm start          # open plyst from source
+npm run dist:win   # on Windows: the .exe installer, in release/
+npm run dist:mac   # on a Mac: the universal .dmg, in release/
+```
+
+## Licence
+
+plyst is free software under the [GNU Affero General Public License, version 3](LICENSE). Material from others stays under its own terms, listed in [NOTICE](NOTICE). The licence gives no right to the name plyst.
+
+## More
+
+- [Contributing](CONTRIBUTING.md)
+- [Reporting a security problem](SECURITY.md)
+- [Product decisions](docs/decisions.md)
