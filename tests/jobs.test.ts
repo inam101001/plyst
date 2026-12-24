@@ -10,7 +10,7 @@ import { after, test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { Cache } from "../src/jobs/cache.ts";
 import { CountryFiles, readEmployers, REPOSITORY } from "../src/jobs/files.ts";
-import { fits, jobFrom } from "../src/jobs/job.ts";
+import { fits, jobFrom, titleFits } from "../src/jobs/job.ts";
 import { readLink } from "../src/jobs/link.ts";
 import { listed } from "../src/jobs/list.ts";
 import { BlockedError, Net, transport } from "../src/jobs/net.ts";
@@ -277,6 +277,16 @@ test("a state, a province or a longer name is not read as the country inside it"
     ["Cambridge, MA", ["US"]], ["Santa Clara, CA", ["US"]], ["Richmond, VA", ["US"]], ["Savannah, GA", ["US"]], ["Portland, OR (Hybrid)", ["US"]], ["New York; London", ["GB", "US"]], ["Tbilisi, Georgia; New York, NY", ["GE", "US"]], ["Georgia; United States", ["GE", "US"]],
   ];
   for (const [text, countries] of places) assert.deepEqual(whereIs(text, cities).countries, countries, text);
+});
+
+test("a title word of six letters or more also finds it at the end of a longer word", () => {
+  const titles = (JSON.parse(fixture("eures.json")) as { jvs: { title: string }[] }).jvs.map((ad) => ad.title);
+  const found = (wanted: string) => titles.filter((title) => titleFits(title, [wanted])).map((title) => title.split(" ")[0]);
+  assert.deepEqual(found("Projektleiter"), ["Gesamtprojektleiter", "Gesamtprojektleiter"]);
+  assert.deepEqual(found("Leiter"), ["Gesamtprojektleiter", "Gesamtprojektleiter"]);
+  assert.deepEqual(found("Techniker"), ["Servicetechniker"]);
+  // Four letters: "Infra-Nordwest" has no word "West", and "Nordwest" only ends with it.
+  assert.deepEqual(found("West"), []);
 });
 
 test("every country's English name reads as that country", () => {
