@@ -1,0 +1,82 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	asteriAI	US	Asteri AI, Inc.
+ashby	everai	MT	EverAI
+ashby	futureworks	CA	Future Works
+ashby	GR8-TECH	CY	GR8_TECH
+ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
+ashby	patrianna	UA	Patrianna
+ashby	PaveBank	MY	Pave Bank
+ashby	progress-partners	UA	Progress Partners
+ashby	salmon-group	PH	Salmon Group
+ashby	sensor-tower	US	Sensor Tower
+ashby	xds	US	XDS
+greenhouse	amwins	US	Amwins
+greenhouse	artisanpartners	US	Artisan Partners
+greenhouse	billiontoone	US	BillionToOne
+greenhouse	dmcengineering	US	DMC Engineering
+greenhouse	globalaccelerator	AM	Global Accelerator
+greenhouse	marksman	US	Marksman Security LLC
+greenhouse	tripledotstudios	PL	Tripledot Studios
+greenhouse	w-high-volume	GR	Wolt High Volume
+greenhouse	wolt	DE	Wolt - English
+greenhouse	yqn	US	YQN
+lever	adjarabet	GE	Adjarabet.com
+lever	belkins	UA	Belkins
+lever	csmcy	HR	Columbia Shipmanagement
+lever	quadcode	GE	Quadcode
+lever	weloglobal	US	Welo Global
+lever	xm	CY	XM
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	assetara-limited	DE	Assetara Limited
+manatal	career-land-center-2	KW	Career Land Center
+manatal	cb-talents	PT	CB Talents SP
+manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	cross-border-talents-22	DE	Cross Border Talents
+manatal	cross-border-talents-23	GR	Cross Border Talents
+manatal	cross-border-talents-7	PT	Cross Border Talents
+manatal	domo-ventures-careers	BH	Domo Ventures W.L.L.
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	exante-eu	GE	EXANTE
+manatal	founders-consulting-services	US	Founder Consulting
+manatal	inhubber	BA	INHUBBER
+manatal	itc-worldwide-info	US	ITC WORLDWIDE
+manatal	jsc-credo-bank	GE	JSC Credo Bank
+manatal	nordicrecruiters	DE	Nordicrecruiters
+manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	pixelchain	VN	PixelChain
+manatal	scale-jet	UA	ScaleJet
+manatal	seamlessassist	US	Seamlessassist
+manatal	telus-international	IN	Telus International
+manatal	the-ivf-guide	GB	The IVF Guide
+manatal	the-talent-hunter-hireme	CY	The Talent Hunter
+personio	data-hub-tbilisi	GE	Data and Operational excellence Hub Tbilisi
+personio	migx	GE	Migx
+recruitee	academyofdigitalindustries	GE	Academy of Digital Industries
+recruitee	aidigital	US	AI Digital
+recruitee	didglobal	GE	DID Global
+recruitee	infomedijidoo	GE	INFOMEDIJI d.o.o.
+recruitee	novakidschool	GE	Novakid School
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	tether	GB	Tether Operations Limited
+teamtailor	everymatrix	RO	EveryMatrix
+teamtailor	tradingview	GE	TradingView
+teamtailor	tribebuilders	JO	Tribe Wellness
+workable	alex-staff-agency-careers	PL	Alex Staff Agency
+workable	alumil	GR	ALUMIL
+workable	carazo-enterprise-sl	PA	Carazo Enterprise SL
+workable	crossbordertalents	PT	Cross Border Talents
+workable	crystalia-glass	GE	Crystalia Glass
+workable	elvtrcom	MX	ELVTR
+workable	emerging-travel-group	AM	Emerging Travel Group
+workable	gomining	CY	GoMining
+workable	hustler-marketing	BG	Hustler Marketing
+workable	huzzle	ZA	Huzzle
+workable	intellecthq	AU	Intellect
+workable	jobrack	GE	JobRack
+workable	lbc-mortgage	US	LBC Mortgage
+workable	libertexgroup	AR	Libertex Group
+workable	neo-gg	BY	Neo Group
+workable	supportyourapp	UA	SupportYourApp
+workable	toloka-ai	US	Mindrift
+workable	uptalent-dot-i-o	CO	Uptalent.io

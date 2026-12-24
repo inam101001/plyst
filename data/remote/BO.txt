@@ -1,0 +1,85 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	acentecom	LT	Acentecom
+ashby	Agent	MX	Agent
+ashby	agility.io	AR	Agility IO
+ashby	andotechnologies	AR	Ando Technologies, Inc
+ashby	asymmetric.re	AR	asymmetric.re
+ashby	atomic-invest	US	Atomic Invest
+ashby	breakmark	CO	Breakmark
+ashby	clickhouse	US	ClickHouse
+ashby	constructor	DE	Constructor
+ashby	devsavant	AR	DevSavant Inc.
+ashby	dtact	NL	DTACT
+ashby	easysoft	PL	EasySoftGroup
+ashby	empirical	MX	Empirical
+ashby	hirehangar	ZA	Hire Hangar
+ashby	lemlist	FR	lemlist
+ashby	mobilefirst	AR	The Mobile-First Company
+ashby	nexus.xyz	AR	Nexus
+ashby	oneleet	US	Oneleet
+ashby	onhires	CY	OnHires
+ashby	Outsmart	US	Outsmart
+ashby	partsbase	US	PartsBase Inc.
+ashby	Pocket%20Worlds	AR	Pocket Worlds
+ashby	polygon-labs	US	Polygon Labs
+ashby	river	US	River
+ashby	simetrik	AR	Simetrik
+ashby	skyflow	US	Jobs
+ashby	squads	AD	Squads
+ashby	supabase	US	Supabase
+ashby	testgorilla	NL	TestGorilla
+ashby	tradeify	US	Tradeify
+ashby	wagmo	US	Wagmo
+ashby	wetravel	NL	WeTravel
+ashby	whippy	US	Whippy
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	acklenavenue	AR	Acklen Avenue
+greenhouse	admios	AR	Admios Jobs
+greenhouse	agency	US	Invisible Agency
+greenhouse	alpaca	CA	Alpaca
+greenhouse	alphalion	CO	Alphalion
+greenhouse	altisales	AR	AltiSales
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	bybit	MY	Bybit
+greenhouse	cookunity	US	CookUnity
+greenhouse	cresteo	AR	Cresteo
+greenhouse	customerio	AR	Customer.io
+greenhouse	doitintl	CO	DoiT
+greenhouse	engine	US	Engine
+greenhouse	enumerate	US	Enumerate
+greenhouse	freshprints	PH	Fresh Prints
+greenhouse	homeward	AR	Homeward
+greenhouse	kayzen	DE	Kayzen
+greenhouse	launchpotato	US	Launch Potato
+greenhouse	lifted	AR	Lifted
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	metroveincenters	US	Metro Vein Centers
+greenhouse	minitab	US	Minitab
+greenhouse	nimblegravity	US	Nimble Gravity
+greenhouse	nortal	AR	Nortal
+greenhouse	okx	SG	OKX
+greenhouse	ondofinance	US	Ondo Finance
+greenhouse	opswat	US	OPSWAT
+greenhouse	ora	US	Ora
+greenhouse	particle41llc	IN	Particle41
+greenhouse	phdata	US	phData
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	protonai	US	Proton.ai
+greenhouse	qventus	US	Qventus
+greenhouse	realtimeboardglobal	JP	Miro
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	testlio	US	Testlio
+greenhouse	twindo	AD	Twindo
+greenhouse	zinier	IN	Zinier
+lever	anotherco	MX	another
+lever	bluelightconsulting	MX	Bluelight Consulting
+lever	chipping-concrete	BR	TurFresh
+recruitee	gsbsolutions1	IN	GSB Solutions
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	dolead	US	Dolead
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+workable	devsu	EC	Devsu
+workable	jalasoft	BO	Jalasoft
+workable	toloka-ai	US	Mindrift
+workable	uptalent-dot-i-o	CO	Uptalent.io

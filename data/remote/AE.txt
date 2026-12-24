@@ -1,0 +1,166 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	115ventures	AE	115 Ventures LLC
+ashby	acentecom	LT	Acentecom
+ashby	amplitude	US	Amplitude
+ashby	brainco	US	Brain Co.
+ashby	camunda	GB	Camunda
+ashby	cerebras	US	Cerebras Systems
+ashby	chainalysis-careers	US	Chainalysis
+ashby	cloudbees	US	Cloudbees
+ashby	cognition	US	Cognition
+ashby	cohere	CA	Cohere
+ashby	column	US	Column
+ashby	dash0	US	Dash0
+ashby	drivewealth	US	DriveWealth
+ashby	Easygenerator	AE	Easygenerator
+ashby	elevenlabs	GB	ElevenLabs
+ashby	ElevenLabs	US	ElevenLabs
+ashby	ema	IN	Ema
+ashby	epackpro	ES	ePackPro
+ashby	everai	MT	EverAI
+ashby	harvey	US	Harvey
+ashby	hebbia-ai	US	Hebbia AI
+ashby	hercules	US	Hercules
+ashby	hopper	CA	Hopper
+ashby	horizon3ai	US	Horizon3 AI
+ashby	illumio	US	Illumio
+ashby	instructure	US	Instructure, Inc.
+ashby	kimarutalent	US	KIMARU Talent
+ashby	kong	US	Kong
+ashby	lilt-production	IN	LILT (Production)
+ashby	livekit	US	LiveKit
+ashby	nebuly	IT	Nebuly
+ashby	netgear	IN	NETGEAR
+ashby	newxel	UA	Newxel
+ashby	notabene	US	Notabene
+ashby	onhires	CY	OnHires
+ashby	openai	US	OpenAI
+ashby	openai-deployment-company	US	OpenAI Deployment Company
+ashby	paradox	AE	Paradox
+ashby	PaveBank	MY	Pave Bank
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	Redis	US	Redis
+ashby	sardine	US	Sardine
+ashby	shield	US	Shield
+ashby	sitecore	US	Sitecore
+ashby	snowflake	US	Snowflake
+ashby	soterinsure	AE	Soter
+ashby	sparta-commodities	GB	Sparta
+ashby	supabase	US	Supabase
+ashby	thrill-labs	EE	Thrill Labs
+ashby	trading212	GB	Trading212
+ashby	uptimeai	IN	UptimeAI
+ashby	vClusterLabs	US	vCluster Labs
+ashby	verto	GB	Verto
+ashby	wand-ai	US	Wand Synthesis AI Inc
+ashby	wetravel	NL	WeTravel
+ashby	wjb	AE	WJB
+ashby	ziina	AE	Ziina
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	akuity	US	Akuity
+greenhouse	alpaca	CA	Alpaca
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	axios	US	Axios
+greenhouse	bybit	MY	Bybit
+greenhouse	coinbase	US	Coinbase
+greenhouse	collibra	US	Collibra
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	edb	AD	EDB
+greenhouse	extrahopnetworks	US	ExtraHop
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	gitlab	US	GitLab
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	kayzen	DE	Kayzen
+greenhouse	keyfactorinc	US	Keyfactor, Inc.
+greenhouse	minio	US	MinIO
+greenhouse	okx	SG	OKX
+greenhouse	onebullex	AE	OneBullEx
+greenhouse	openfx	IN	OpenFX
+greenhouse	purestorage	US	Everpure
+greenhouse	realchemistry	US	Real Chemistry
+greenhouse	remotepeople	GB	Remote People
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	sayari	US	Sayari
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	testlio	US	Testlio
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	AD	Zenrows
+lever	biocatch	IL	BioCatch
+lever	BTSE	TW	BTSE
+lever	certik	US	CertiK
+lever	coins	PH	Coins.ph
+lever	creatio	PL	Creatio
+lever	crypto-banter	AE	Crypto Banter
+lever	getwingapp	PH	Wing Assistant
+lever	insiderone	TR	Insider One
+lever	kpler	GB	Kpler
+lever	lingarogroup	PL	Lingaro
+lever	penumbrainc	US	Penumbra
+lever	quadcode	GE	Quadcode
+lever	reign	US	Reign
+lever	tsmg	US	TSMG
+lever	zeeco	US	Zeeco
+manatal	duncan-ross-management-consultancies	AE	Duncan & Ross
+personio	aioo-tech	AE	AiOO
+personio	sammedia	NL	Sammedia
+recruitee	aikidosecurity	BE	Aikido Security
+recruitee	allshoretalent	US	Allshore Talent
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	heliumdoc	AE	HeliumDoc
+recruitee	krila	AE	Krila Consultancy
+recruitee	lenskartcareers	IN	Lenskart
+recruitee	mrmarinegroup	GR	Mr. Marine
+recruitee	ninjasinpyjamas	AE	Ninjas in Pyjamas
+recruitee	sfors	AE	Sfors
+recruitee	testerwork	US	Tester Work
+recruitee	tether	GB	Tether Operations Limited
+recruitee	zigchain	AE	ZIGChain
+teamtailor	clickstalentbv-1749060007	US	Clicks Talent
+teamtailor	coinfloww	AE	CoinClan
+teamtailor	crimsonacademy	NZ	Crimson Academies
+teamtailor	fromitcanwith	EG	Moontech
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	issinternational	IT	ISS International SpA
+teamtailor	moonfroglabsbystillfront	IN	Moonfrog Labs
+teamtailor	praktika	GB	Praktika
+teamtailor	spidersilk	AE	spiderSilk
+teamtailor	ssiamrecruitment-1737448169	NG	Ssiam Recruitment
+teamtailor	stratosasia-1740739088	SA	Stratos Asia
+teamtailor	tribebuilders	JO	Tribe Wellness
+workable	avomind	DE	Avomind
+workable	capitex	AE	Capitex
+workable	cxmdirect	TH	CXM Direct LLC
+workable	decentralized-masters	US	Decentralized Masters
+workable	division50	US	division50
+workable	foodics	SA	Foodics
+workable	genetec-inc	CA	Genetec
+workable	gomining	CY	GoMining
+workable	gramian	CH	Gramian Consulting Group
+workable	gtech	AE	GTECH Information Technology LLC
+workable	hire-resolve-the-top-recruitment-agency	US	Hire Resolve.com
+workable	huzzle	ZA	Huzzle
+workable	iglooinsure	VN	Igloo
+workable	intellecthq	AU	Intellect
+workable	max-accelerate	AE	MaxAccelerate
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	nalamoney	AE	NALA
+workable	pavago	PK	Pavago
+workable	petlab-co	GB	PetLabCo.
+workable	radiant-hospitality	AE	Radiant Hospitality Company
+workable	stakefish	SG	stakefish
+workable	tha-staffing	AE	THA by ARMONIA
+workable	the-greater-change-1	AE	The Greater Change
+workable	toloka-ai	US	Mindrift
+workable	volga-partners	GB	Volga Partners
+workable	we-are-social-1	DE	We Are Social

@@ -1,0 +1,96 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	42dot	KR	42dot
+ashby	actcareers	CN	Act
+ashby	adjoe	DE	adjoe
+ashby	aghanim	PT	Aghanim
+ashby	almedia	DE	Almedia
+ashby	alpha-design-ai-inc	US	ChipAgents
+ashby	arrive	GB	Arrive
+ashby	bjakcareer	GB	Bjak
+ashby	clickhouse	US	ClickHouse
+ashby	coderabbit	US	CodeRabbit
+ashby	cohere	CA	Cohere
+ashby	deepgram	US	Deepgram
+ashby	doit	HK	Doit
+ashby	drivewealth	US	DriveWealth
+ashby	elevenlabs	GB	ElevenLabs
+ashby	ElevenLabs	US	ElevenLabs
+ashby	fieldguide	US	Fieldguide
+ashby	finch	US	Finch Care
+ashby	greenlight-workforce-solutions	US	GreenLight Workforce Solutions Inc
+ashby	harvey	US	Harvey
+ashby	higgsfieldai	KZ	Higgsfield
+ashby	hightouch-inc	US	Hightouch
+ashby	hopae	KR	Hopae
+ashby	iceye	FI	ICEYE
+ashby	Kirin	CN	Kirin
+ashby	lilt-production	IN	LILT (Production)
+ashby	Neon	KR	Neon
+ashby	neuralconcept	US	Neural Concept
+ashby	notion	US	Notion
+ashby	openai	US	OpenAI
+ashby	Plaud	US	Plaud
+ashby	reacher	US	Reacher
+ashby	Sahara	KR	Sahara
+ashby	speak	US	Speak
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	twelve-labs	KR	TwelveLabs
+ashby	vessl-ai	KR	VESSL AI
+ashby	vinci	US	Vinci
+ashby	voodoo	FR	Voodoo
+greenhouse	adjustjobs	CN	Adjust
+greenhouse	akuity	US	Akuity
+greenhouse	bybit	MY	Bybit
+greenhouse	duolingo	US	Duolingo
+greenhouse	gitlab	US	GitLab
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	minio	US	MinIO
+greenhouse	okx	SG	OKX
+greenhouse	pfm	US	Precision for Medicine
+greenhouse	pingcap	JP	TiDB
+greenhouse	planetlabs	US	Planet
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	remotepeople	GB	Remote People
+greenhouse	sitimecorporation	US	SiTime
+greenhouse	suvoda	US	Suvoda
+greenhouse	tenableinc	US	Tenable, Inc.
+greenhouse	vaynermedia	US	VaynerMedia LLC
+greenhouse	wizinc	IL	Wiz, Inc.
+lever	field-ai	US	FieldAI
+lever	lionbridge	IN	Lionbridge
+lever	mistplay	US	Mistplay
+lever	pattern	US	Pattern
+lever	rws	BR	RWS TrainAI
+lever	telesat	CA	Telesat
+lever	tsmg	US	TSMG
+lever	weloglobal	US	Welo Global
+lever	xsolla	CA	Xsolla
+personio	neptune-software	US	Neptune Software
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	innovamarketinsights	NL	Innova Market Insights
+recruitee	nearfieldinstruments1	NL	Nearfield Instruments
+recruitee	skycellag	IN	SkyCell AG
+recruitee	testerwork	US	Tester Work
+recruitee	tgs	US	TransPerfect
+teamtailor	busuu	AU	Busuu
+teamtailor	davidkennedyrecruitment	GR	David Kennedy Recruitment
+teamtailor	eworgmbh	GB	EWOR GmbH
+teamtailor	hadronlabs	KR	Hadron Labs
+teamtailor	iqm	DE	IQM Quantum Computers
+teamtailor	remotepeople	CA	Remote People
+workable	apm-monaco	FR	APM Monaco
+workable	cxg	FR	CXG
+workable	euromonitor	US	Euromonitor
+workable	flexcompute	US	Flexcompute Inc.
+workable	fpmarkets	CY	FP Markets
+workable	genetec-inc	CA	Genetec
+workable	intellecthq	AU	Intellect
+workable	keywords-intl1	IN	Keywords Studios
+workable	navarino	GR	Navarino
+workable	oocahq	TH	OOCA
+workable	pavago	PK	Pavago
+workable	pulse-labs	BR	Pulse Labs AI, Inc.
+workable	sideinc	PT	Side
+workable	volga-partners	GB	Volga Partners
+workable	weekday-1	IN	Weekday AI

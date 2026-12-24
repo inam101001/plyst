@@ -43,7 +43,8 @@ type Row = { company: string | null; url: string; country_iso: string | null; is
 type Employer = { system: string; slug: string; name: string; ads: Map<string, number>; remote: Set<string> };
 
 const employers = new Map<string, Employer>();
-const clean = (name: string) => name.replace(/[\t\r\n]+/g, " ").trim();
+// Some employers typed an email address where their name belongs.
+const clean = (name: string) => (name.includes("@") && /\S@\S+\.\w/.test(name) ? "" : name.replace(/[\t\r\n]+/g, " ").trim());
 
 function employer(systemId: string, slug: string, name: string): Employer {
   const key = `${systemId}/${slug}`;

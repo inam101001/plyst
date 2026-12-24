@@ -1,0 +1,243 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	actcareers	CN	Act
+ashby	anvil-robotics	TW	Anvil Robotics
+ashby	beyondsoft	US	Beyondsoft
+ashby	bjakcareer	GB	Bjak
+ashby	Cape	US	Cape
+ashby	deepgram	US	Deepgram
+ashby	delinea	US	Delinea
+ashby	delos-data	US	Delos Data Inc
+ashby	doit	HK	Doit
+ashby	drivewealth	US	DriveWealth
+ashby	Etched	US	Etched
+ashby	finch	US	Finch Care
+ashby	forma	US	Forma
+ashby	fractile	GB	Fractile
+ashby	grvt	SG	GRVT TECHNOLOGIES
+ashby	hightouch-inc	US	Hightouch
+ashby	kandou-ai	IN	Kandou AI
+ashby	lilt-production	IN	LILT (Production)
+ashby	lumilens	SG	Lumilens
+ashby	menlosecurity	US	Menlo Security
+ashby	netgear	IN	NETGEAR
+ashby	noda-ai	US	NODA AI
+ashby	opusclip	US	OpusClip
+ashby	overview	US	Overview Corporation
+ashby	polaroid	DE	Polaroid
+ashby	pragmatike	US	Pragmatike
+ashby	raccoonai	TW	Raccoon AI (JTCG)
+ashby	sesame	US	Sesame
+ashby	shield	US	Shield
+ashby	skydio	US	Skydio
+ashby	speak	US	Speak
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	truelogic	PA	Truelogic
+ashby	uipath	US	UiPath
+ashby	verda	FI	Verda
+ashby	vinci	US	Vinci
+greenhouse	adasiaholdings	JP	AnyMind Group
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agoda	TH	Agoda
+greenhouse	aift	TW	AIFT
+greenhouse	akuity	US	Akuity
+greenhouse	alarmcom	US	Alarm.com
+greenhouse	ambiqmicroinc	US	Ambiq Micro, Inc.
+greenhouse	andurilindustries	US	Anduril Industries
+greenhouse	appier	TW	Appier
+greenhouse	asm	US	ASM
+greenhouse	asteralabs	US	Astera Labs
+greenhouse	attotude	US	AttoTude
+greenhouse	avegantcorp	US	Avegant Corp.
+greenhouse	binance	TW	Binance
+greenhouse	boku	GB	Boku
+greenhouse	butterflynetwork	US	Butterfly Network
+greenhouse	canonical	UG	Canonical
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	casetify	JP	CASETiFY
+greenhouse	castrol	IN	Castrol
+greenhouse	catapultsports	DE	Catapult Sports
+greenhouse	clariness	DE	Clariness
+greenhouse	coupang	KR	Coupang
+greenhouse	cresta	US	Cresta
+greenhouse	cscale	US	CScale
+greenhouse	css	US	CloudKitchens
+greenhouse	cssmerge	US	ATOMS Careers page
+greenhouse	dcard	TW	Dcard
+greenhouse	delartech	US	Delart
+greenhouse	echodynecorp	US	Echodyne Corp
+greenhouse	eositsolutions	US	EOS https://app2.greenhouse.io/job_boards/4008206002/settings
+greenhouse	ewor	US	EWOR GmbH
+greenhouse	fastspring	SG	FastSpring
+greenhouse	formlabs	US	Formlabs
+greenhouse	fusionworldwide	US	Fusion Worldwide
+greenhouse	globalizationpartners	IE	G-P
+greenhouse	gomotive	US	Motive
+greenhouse	graphcore	GB	Graphcore
+greenhouse	hourglasscosmetics	US	Hourglass Cosmetics
+greenhouse	iar-systems	US	IAR Systems
+greenhouse	ifit	US	iFIT
+greenhouse	impinjexternal	US	Impinj
+greenhouse	infinitesima	GB	Infinitesima
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	jfrog	US	JFrog
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	lightmatter	US	Lightmatter
+greenhouse	memoryblue	US	memoryBlue
+greenhouse	nebius	US	Nebius
+greenhouse	nerostechnologies	US	Neros Technologies
+greenhouse	netskope	US	Netskope
+greenhouse	neu	US	Fora
+greenhouse	nex	HK	Nex
+greenhouse	nuitee	ES	Nuitée
+greenhouse	obsidiansecurity	US	Obsidian Security
+greenhouse	okx	SG	OKX
+greenhouse	oliverseapac	IN	OLIVER Agency - APAC
+greenhouse	opennet	TW	OpenNet
+greenhouse	optiver	US	Optiver
+greenhouse	peloton	US	Peloton
+greenhouse	pfm	US	Precision for Medicine
+greenhouse	picoquantitativetrading	IN	Pico
+greenhouse	placementsio	US	Placements.io
+greenhouse	point72	US	Point72
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	proton	CH	Proton
+greenhouse	purestorage	US	Everpure
+greenhouse	quince-careers	IN	Quince
+greenhouse	remotepeople	GB	Remote People
+greenhouse	rockbund	CN	Rock Bund Capital
+greenhouse	roku	US	Roku
+greenhouse	sitimecorporation	US	SiTime
+greenhouse	smxtech	US	SMX
+greenhouse	sonicwall	IN	SonicWall
+greenhouse	sonyinteractiveentertainmentglobal	US	PlayStation Global
+greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sothebys	US	Sotheby's
+greenhouse	stmichaelsinc	US	St. Michael's Inc
+greenhouse	straitsx	SG	StraitsX
+greenhouse	stripe	US	Stripe
+greenhouse	taiwan	TW	SIE TAIWAN
+greenhouse	tenstorrent	US	Tenstorrent
+greenhouse	thenewyorktimes	US	The New York Times
+greenhouse	theorchard	US	The Orchard
+greenhouse	theqtcompany	FI	The Qt Company
+greenhouse	toast	US	Toast
+greenhouse	tomofunfurbo	TW	Tomofun | Furbo Pet Camera
+greenhouse	ubiquiti	TW	Ubiquiti
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	verifone	US	Verifone
+greenhouse	verkada	US	Verkada
+greenhouse	viagogo	TW	viagogo
+greenhouse	waymo	US	Waymo
+greenhouse	wekatest	US	WEKA
+greenhouse	woo	TW	WOO X
+greenhouse	worldquant	VN	WorldQuant
+greenhouse	xendit	SG	Xendit
+lever	alimentiv-2	CA	Alimentiv
+lever	arcteryx.com	CA	ARC'TERYX
+lever	BTSE	TW	BTSE
+lever	cambiumnetworks	IN	Cambium Networks
+lever	cargo-partner	CN	cargo-partner
+lever	cirrus	US	Cirrus Logic
+lever	crypto	US	Crypto.com
+lever	distro	US	Distro
+lever	dnb	US	Dun & Bradstreet
+lever	getwingapp	PH	Wing Assistant
+lever	Gogolook	TW	Gogolook
+lever	houzz	US	Houzz
+lever	insiderone	TR	Insider One
+lever	ircagroup	US	Irca Group
+lever	jobscan-2	CA	Jobscan
+lever	lalamove	HK	Lalamove
+lever	lumotive	US	Lumotive
+lever	lyrahealth	US	Lyra Health
+lever	nahc	HK	nahc.io
+lever	neowiz	KR	Neowiz
+lever	nitra	US	nitra
+lever	omnidesigntech	US	Omni Design Technologies
+lever	optotune	CH	Optotune
+lever	piccollage	TW	PicCollage
+lever	pinkoi	TW	Pinkoi
+lever	rapidai	US	RapidAI
+lever	rws	BR	RWS TrainAI
+lever	shopback-2	US	ShopBack
+lever	tsmg	US	TSMG
+lever	upscale-ai	US	Upscale, Inc.
+lever	weloglobal	US	Welo Global
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	5-star-recruitment	US	5 Star Recruitment
+manatal	adi-recruitment	TH	ADI Group
+manatal	arvionservices	MY	Arvion Services
+manatal	assetara-limited	DE	Assetara Limited
+manatal	cb-talents	PT	CB Talents SP
+manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	connect-energy-2	SG	Connect Energy
+manatal	consult-group	SG	Consult Group
+manatal	cross-border-talents-7	PT	Cross Border Talents
+manatal	elitez	MY	Elitez Group of Companies
+manatal	elsa-corp	VN	ELSA, Corp
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	gear-inc-2	VN	Gear Inc
+manatal	hk-executive-search	HK	Begin your journey
+manatal	innergy-consulting-pte-ltd	SG	Innergy Consulting Pte. Ltd
+manatal	itproposal	NL	Itproposal
+manatal	jb-hired	TH	JBHired
+manatal	kingdeux	HK	King Deux Search & Consulting
+manatal	kkcompany	TW	KKCompany Technologies
+manatal	link-compliance-pte-ltd	MY	Link Compliance
+manatal	millennium-technology-services	SG	Millennium Technology Services
+manatal	my-consulting-offer-2	GB	My Consulting Offer
+manatal	one-world-global-services	US	One World Global Services
+manatal	people-profilers-vietnam	VN	People Profilers Vietnam
+manatal	righthireplus	MY	RighthirePlus
+manatal	rippedboxstation	PH	Rippedboxstation
+manatal	second-talent-4	MY	Second Talent
+manatal	shanghai-bsf-human-resources-co-ltd	US	Shanghai BSF Human Resources Co., Ltd
+manatal	star-services-llc-2	AE	Star Services LLC
+manatal	summitnext-technologies-sdn-bhd	MY	SummitNext Technologies Sdn Bhd
+manatal	supply-chain-resources-group	CN	Supply Chain Resources Group
+manatal	talentrecruit	MY	Talent Recruit
+manatal	tokalent	HK	Tokalent
+manatal	tradebeyond	HK	TradeBeyond
+manatal	unitedyouventures	AE	UnitedYou
+personio	fairphone	NL	Fairphone
+personio	neptune-software	US	Neptune Software
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	kuonitumlare	CN	Kuoni Tumlare
+recruitee	lomography	AT	Lomography
+recruitee	nearfieldinstruments1	NL	Nearfield Instruments
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	siouxvn	SG	Sioux High Tech Software Ltd.
+recruitee	taroko	US	Taroko Software
+recruitee	testerwork	US	Tester Work
+teamtailor	eworgmbh	GB	EWOR GmbH
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	pasqal	FR	Pasqal
+teamtailor	remotepeople	CA	Remote People
+teamtailor	sixsense	IN	SixSense Pte Ltd
+teamtailor	smartrecruitment	MT	SmartRecruitment.com
+teamtailor	viviennewestwood	GB	Vivienne Westwood
+workable	apm-monaco	FR	APM Monaco
+workable	araic	TW	ASUS Robotics & AI Center
+workable	beame	TW	Beame
+workable	bid-operations	MY	BID Operations
+workable	cambridge-gan-devices	GB	Cambridge GaN Devices
+workable	cxg	FR	CXG
+workable	ebcfinancialgroup	MY	EBC Group
+workable	envalior	IN	Envalior
+workable	fifty-five	FR	Fifty-Five
+workable	fuku	SG	Fuku
+workable	goglobal	RO	GoGlobal
+workable	hitec-ups	NL	HITEC Power Protection
+workable	intellecthq	AU	Intellect
+workable	keywords-intl1	IN	Keywords Studios
+workable	lawofficesofsabrinali	US	Law Offices of Sabrina Li
+workable	onlogic-inc	US	OnLogic
+workable	reapra-pte-ltd	AU	REAPRA PTE. LTD.
+workable	rentokil-initial	IN	Rentokil Initial
+workable	slasify	TW	Slasify
+workable	stellar-cyber	US	Stellar Cyber
+workable	three-trader	CN	ThreeTrader
+workable	volga-partners	GB	Volga Partners
+workable	winbro-group-technologies	US	Winbro Group Technologies

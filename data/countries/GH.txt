@@ -1,0 +1,130 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	aaru	US	Aaru
+ashby	acentecom	LT	Acentecom
+ashby	blockstream	CH	Blockstream
+ashby	camunda	GB	Camunda
+ashby	clickhouse	US	ClickHouse
+ashby	cuspai	GB	CuspAI
+ashby	dash0	US	Dash0
+ashby	drivewealth	US	DriveWealth
+ashby	hercules	US	Hercules
+ashby	kimarutalent	US	KIMARU Talent
+ashby	livekit	US	LiveKit
+ashby	M-KOPA	NG	M-KOPA
+ashby	microagi	DE	microagi
+ashby	notabene	US	Notabene
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	prefect	US	Prefect
+ashby	prevail-fund	AO	Prevail Fund
+ashby	rescale	US	Rescale
+ashby	supabase	US	Supabase
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	vClusterLabs	US	vCluster Labs
+ashby	vinci	US	Vinci
+ashby	wetravel	NL	WeTravel
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	US	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	alemnafora	AD	Naphora Games Group
+greenhouse	alpaca	CA	Alpaca
+greenhouse	alu	RW	ALU
+greenhouse	alxafrica	NG	ALX Africa
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	beaconpowerservices	GH	Beacon Power Services
+greenhouse	boomilp	US	Boomi
+greenhouse	bradken	PE	Bradken
+greenhouse	canonical	UG	Canonical
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	catonetworks	IL	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	deliveryassociates	AO	Delivery Associates
+greenhouse	e2openllc	AD	e2open
+greenhouse	edb	AD	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	ewor	US	EWOR GmbH
+greenhouse	exeinspa	IT	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	interviewengineering	AR	Interview Engineering
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	jumia	NG	Jumia
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kayzen	DE	Kayzen
+greenhouse	ls3p	US	LS3P
+greenhouse	minio	US	MinIO
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	ES	Nuitée
+greenhouse	okx	SG	OKX
+greenhouse	onapsis	RO	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	US	OPSWAT
+greenhouse	outsetmedical	US	Outset Medical
+greenhouse	pawapay	BF	PawaPay
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	pulse	GB	Pulse Healthcare
+greenhouse	referralsuseonly	US	Referral Board
+greenhouse	remotepeople	GB	Remote People
+greenhouse	roller	AU	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	sandtechholdingslimited	US	Sand Tech Holdings Limited
+greenhouse	scangroup	KE	Scangroup
+greenhouse	sentinellabs	US	SentinelOne
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	BE	Sofico
+greenhouse	sourceability	HU	Sourceability
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	testlio	US	Testlio
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	webbing	LV	Webbing
+greenhouse	welearn	AR	WeLearn
+greenhouse	wirelesslogic	GB	Wireless Logic
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	AD	Zenrows
+lever	ircagroup	US	Irca Group
+lever	Terraformation	US	Terraformation
+lever	weloglobal	US	Welo Global
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	angelcint	ZA	AngelCare
+manatal	assetara-limited	DE	Assetara Limited
+manatal	azeus-systems-limited	PH	Azeus Systems Limited
+manatal	boardroom-appointments	ZA	Boardroom Appointments
+manatal	career-buddy	NG	CareerBuddy
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	formica-agency	GH	FORMICA Agency
+manatal	isengageddhr	AE	isengagedd HR Services
+manatal	itproposal	NL	Itproposal
+manatal	leaders-global-company-ltd	GH	Leaders Global Company Ltd
+manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	scale-jet	UA	ScaleJet
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	kcoverseaseducation	IN	KC Overseas Education
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	axmed	ES	Axmed
+teamtailor	ecomtradinggroup	CO	ECOM Trading
+teamtailor	solevo-1695109387	ZA	SOLEVO
+workable	access-bank	AO	Access Bank PLC
+workable	apex-network-1	GH	Apex Network
+workable	intellecthq	AU	Intellect
+workable	pavago	PK	Pavago
+workable	rising-academies	GH	Rising Academies
+workable	tatucity	KE	Tatu City
+workable	torqcommodities	IN	TORQCOMMODITIES

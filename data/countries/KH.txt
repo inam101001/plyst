@@ -1,0 +1,62 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	Away	US	Away
+ashby	Cape	US	Cape
+ashby	deepgram	US	Deepgram
+ashby	finch	US	Finch Care
+ashby	hightouch-inc	US	Hightouch
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+greenhouse	adasiaholdings	JP	AnyMind Group
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	akuity	US	Akuity
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	flexport	US	Flexport
+greenhouse	formlabs	US	Formlabs
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	keenfootwear	US	KEEN Footwear
+greenhouse	neu	US	Fora
+greenhouse	nuitee	ES	Nuitée
+greenhouse	okx	SG	OKX
+greenhouse	remotepeople	GB	Remote People
+greenhouse	unchainedlabs	US	Unchained Labs
+lever	ircagroup	US	Irca Group
+lever	tsmg	US	TSMG
+lever	weloglobal	US	Welo Global
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	aplus-consulting-2	KH	Aplus
+manatal	asialocalize	JP	Asialocalize
+manatal	assetara-limited	DE	Assetara Limited
+manatal	cb-talents	PT	CB Talents SP
+manatal	citadel-pacific	PH	CITADEL
+manatal	elegant-consulting	KH	Elegant TD Consulting Co., Ltd
+manatal	itproposal	NL	Itproposal
+manatal	mrtjc	KH	MR Training & Jobs Center
+manatal	nextstep	KH	Nextstep Recruitment
+manatal	one-hr-hub	KH	One HR Hub
+manatal	one-world-global-services	US	One World Global Services
+manatal	people-profilers-vietnam	VN	People Profilers Vietnam
+manatal	rma-group-company-limited	KH	RMA Group Company Limited
+manatal	savvysearch	IN	Savvy Search
+manatal	scg-2	TH	SCG
+manatal	summitnext-technologies-sdn-bhd	MY	SummitNext Technologies Sdn Bhd
+manatal	svl	KH	SOVANNAPHUM LIFE ASSURANCE PLC
+manatal	talentrecruit	MY	Talent Recruit
+manatal	top-recruitment-cambodia-2	KH	Top Recruitment Cambodia
+manatal	ttukoffer	MY	TTUKoffer
+manatal	wownow	KH	WowNow
+manatal	wownowcareer	KH	WowNow
+personio	denk-family	DE	Denk Pharma GmbH & Co. KG
+personio	neptune-software	US	Neptune Software
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+workable	avomind	DE	Avomind
+workable	cxg	FR	CXG
+workable	dfdl	VN	DFDL
+workable	euromonitor	US	Euromonitor
+workable	fuku	SG	Fuku
+workable	ide-global	KH	iDE
+workable	intellecthq	AU	Intellect
+workable	the-halo-trust	CO	The HALO Trust
+workable	two95-international-inc-3	MY	Two95 International Inc.

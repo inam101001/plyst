@@ -1,0 +1,12 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	lilt-production	IN	LILT (Production)
+lever	csmcy	HR	Columbia Shipmanagement
+lever	lionbridge	IN	Lionbridge
+lever	xsolla	CA	Xsolla
+personio	tradetracker	NL	Tradetracker
+recruitee	novacard	MX	NOVACARD
+teamtailor	remotepeople	CA	Remote People
+workable	alex-staff-agency-careers	PL	Alex Staff Agency
+workable	cxmdirect	TH	CXM Direct LLC
+workable	renmoney	NG	Renmoney

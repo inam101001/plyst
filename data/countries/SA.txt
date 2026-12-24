@@ -1,0 +1,421 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	aaru	US	Aaru
+ashby	acentecom	LT	Acentecom
+ashby	alan	FR	Alan
+ashby	applied	US	Applied Intuition
+ashby	Cambly	US	Cambly
+ashby	camunda	GB	Camunda
+ashby	clickhouse	US	ClickHouse
+ashby	cognition	US	Cognition
+ashby	cohere	CA	Cohere
+ashby	cuspai	GB	CuspAI
+ashby	dash0	US	Dash0
+ashby	drivewealth	US	DriveWealth
+ashby	echeloncareers	SA	Echelon
+ashby	elevenlabs	GB	ElevenLabs
+ashby	ElevenLabs	US	ElevenLabs
+ashby	harmattan-ai	FR	Harmattan AI
+ashby	hercules	US	Hercules
+ashby	hopper	CA	Hopper
+ashby	horizon3ai	US	Horizon3 AI
+ashby	illumio	US	Illumio
+ashby	immersivelabs	GB	Immersive
+ashby	kimarutalent	US	KIMARU Talent
+ashby	LeanTech	AE	Lean Technologies
+ashby	lilt-production	IN	LILT (Production)
+ashby	livekit	US	LiveKit
+ashby	lumaai	US	Luma
+ashby	microagi	DE	microagi
+ashby	Nash	US	Nash
+ashby	notabene	US	Notabene
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	prefect	US	Prefect
+ashby	qlub	SA	qlub
+ashby	rescale	US	Rescale
+ashby	sarjai	SA	Sarj.ai
+ashby	shield	US	Shield
+ashby	sophos	IN	Sophos
+ashby	supabase	US	Supabase
+ashby	thndr	BG	Thndr
+ashby	toogeza	UA	Toogeza
+ashby	vClusterLabs	US	vCluster Labs
+ashby	vinci	US	Vinci
+ashby	wetravel	NL	WeTravel
+ashby	wonderful	IL	Wonderful
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	acutechgroupinc	US	AcuTech Group, Inc.
+greenhouse	agency	US	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	alemnafora	AD	Naphora Games Group
+greenhouse	alixpartners	US	AlixPartners
+greenhouse	alpaca	CA	Alpaca
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	armada	US	Armada
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	axios	US	Axios
+greenhouse	axon	US	Axon
+greenhouse	beyondtrust	US	BeyondTrust
+greenhouse	blackduck	US	Black Duck Software, Inc.
+greenhouse	boomilp	US	Boomi
+greenhouse	brkz	SA	BRKZ
+greenhouse	bursonglobalcareers	US	Burson
+greenhouse	canonical	UG	Canonical
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	capco	BR	Capco
+greenhouse	caseinpointconsulting	OM	Case in Point Consulting
+greenhouse	catapultsports	DE	Catapult Sports
+greenhouse	catonetworks	IL	Cato Networks
+greenhouse	clariness	DE	Clariness
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	consensys	US	Consensys
+greenhouse	cssmerge	US	ATOMS Careers page
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	datadog	US	Datadog
+greenhouse	decimainternational	KZ	Decima International
+greenhouse	dmgevents	AE	dmg events
+greenhouse	e2openllc	AD	e2open
+greenhouse	edb	AD	EDB
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	esri	US	Esri
+greenhouse	ewor	US	EWOR GmbH
+greenhouse	exeinspa	IT	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	ES	FeverUp
+greenhouse	fgsglobal	US	FGS Global
+greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
+greenhouse	fxpro	CY	FxPro
+greenhouse	gallup	US	Gallup
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	impact	US	Impact.com
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	jensenhughes	US	Jensen Hughes
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kayzen	DE	Kayzen
+greenhouse	kitchenpark	SA	KitchenPark
+greenhouse	lucidmotors	US	Lucid Motors
+greenhouse	menaconsultant	JO	MENA Consultant
+greenhouse	minio	US	MinIO
+greenhouse	monks	US	Monks
+greenhouse	nozominetworks	US	Nozomi Networks
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	ES	Nuitée
+greenhouse	ogilvymena	IQ	Ogilvy MENA
+greenhouse	okx	SG	OKX
+greenhouse	onapsis	RO	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	US	OPSWAT
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	recordedfuture	US	Recorded Future
+greenhouse	referralsuseonly	US	Referral Board
+greenhouse	remotepeople	GB	Remote People
+greenhouse	roller	AU	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	scaleai	US	Scale AI
+greenhouse	sentinellabs	US	SentinelOne
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	shinvestmentsllc	US	Seneca Holdings
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	BE	Sofico
+greenhouse	sourceability	HU	Sourceability
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	strategyandmiddleeast	AE	Strategy& Middle East
+greenhouse	tamara	SA	Tamara
+greenhouse	telnyx54	US	Telnyx
+greenhouse	teneo	US	Teneo
+greenhouse	teneolinkedin	US	Teneo external feed for LinkedIn
+greenhouse	testlio	US	Testlio
+greenhouse	thunes	ES	Thunes
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	veeamsoftware	US	Veeam Software
+greenhouse	webbing	LV	Webbing
+greenhouse	wirelesslogic	GB	Wireless Logic
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	wppmedia	GB	WPP Media
+greenhouse	wundermanthompson	US	VML
+greenhouse	zenrows	AD	Zenrows
+lever	aleph	AR	Aleph
+lever	anomali	US	Anomali
+lever	anybotics	CH	ANYbotics
+lever	biocatch	IL	BioCatch
+lever	creatio	PL	Creatio
+lever	efficioconsulting	DE	Efficio
+lever	incorta	IN	Incorta
+lever	infinitepl	SA	Infinite pl
+lever	ircagroup	US	Irca Group
+lever	quadcode	GE	Quadcode
+lever	rws	BR	RWS TrainAI
+lever	soum	SA	SOUM
+lever	trendyol	TR	Trendyol
+lever	tsmg	US	TSMG
+lever	visioninvest	UZ	Vision Invest
+lever	zartis	IE	Zartis
+lever	zeeco	US	Zeeco
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	abacus-consulting-3	PK	Abacus Consulting
+manatal	abdullah-hashim-company-ltd	SA	Abdullah Hashim Company LTD
+manatal	alrashid-abetong	SA	Alrashid Abetong
+manatal	arbete-careers	SA	Arbete Careers
+manatal	asialocalize	JP	Asialocalize
+manatal	assetara-limited	DE	Assetara Limited
+manatal	atticus-legal-recruitment-2	SA	Atticus Legal Recruitment
+manatal	azeus-systems-limited	PH	Azeus Systems Limited
+manatal	caliberly	AE	Caliberly
+manatal	career-land-center-2	KW	Career Land Center
+manatal	catalyst	SG	Catalyst Talent Strategy Consulting
+manatal	cb-talents	PT	CB Talents SP
+manatal	cbt-12	US	CBT
+manatal	cc-staffing-international	US	CC Staffing International
+manatal	connect-energy-2	SG	Connect Energy
+manatal	consult-group	SG	Consult Group
+manatal	cross-border-talents-47	US	Cross Border Talents
+manatal	da-hospitality	SA	DA Hospitality
+manatal	dafater	SA	Dafater
+manatal	datapatrol	AE	DataPatrol
+manatal	dautom	AE	Dautom
+manatal	domo-ventures-careers	BH	Domo Ventures W.L.L.
+manatal	duncan-ross-management-consultancies	AE	Duncan & Ross
+manatal	dynamic-personnel	AE	Dynamic Personnel
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	exequt	SA	Exequt
+manatal	experthr	AE	Expert Human Resource Consultancy LLC
+manatal	f-g	EG	Future Group
+manatal	faceki	BH	FACEKI
+manatal	filipinas-global-multi-services-inc	LT	Filipinas-Global Multi-Services Inc.
+manatal	first-executive-recruitment	SA	First Executive Recruitment
+manatal	fox-point-recruitment-llc	US	Fox Point Recruitment LLC
+manatal	freelancer-career	IN	ADV TECHMINDS
+manatal	gulf-workforce	AE	Gulf Workforce
+manatal	hirehub-7	SA	Hirehub
+manatal	info-resume-edge	US	Info Resume Edge
+manatal	insharo-consulting	EG	Insharo Consulting
+manatal	isengageddhr	AE	isengagedd HR Services
+manatal	ishr	IN	iSHR for IT & Surveillance
+manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
+manatal	ithr-360-consulting-fze	IN	ITHR Technologies Consulting LLC
+manatal	itproposal	NL	Itproposal
+manatal	jb-hired	TH	JBHired
+manatal	jbhired	SA	Hired FS
+manatal	jobmaze-fz-llc	AE	Jobmaze FZ LLC
+manatal	jobskeyconsultancy	IN	Jobskey Consultancy
+manatal	join-solutions-2	SA	Join Solutions
+manatal	koality	CH	Koality
+manatal	leading-edge	AE	Leading Edge
+manatal	leylaty-com	SA	Leylaty Group
+manatal	linked4hr-human-resources-consultancies-llc	SA	Linked4HR Human Resources Consultancies LLC
+manatal	logistics-executive-group	SA	LOGISTICS EXECUTIVE GROUP
+manatal	lynxmind	PT	Lynxmind
+manatal	madi-international	AE	Madi International
+manatal	mfc-ith	LB	MINDFREE Consulting | Insurance Talent Hub
+manatal	nakhlaai	SA	Nakhlaai
+manatal	nathanhr	AE	Nathan HR Human Resources
+manatal	new-world-immigration	AU	New World Immigration
+manatal	nokhc	EG	Nok Human Capital
+manatal	opontia-careers	TR	Opontia
+manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	peergrowth	AE	Peergrowth Consultancy Co.
+manatal	peopleseleccion	ES	EXPANSION PEOPLE
+manatal	pharmeng-technology	SA	PharmEng Technology
+manatal	philore-manpower-corporation	BN	Philore Manpower Corporation
+manatal	phrsrecruitment	AE	PHRS Recruitment
+manatal	platinum-nanny-agency	FR	Platinum Nanny
+manatal	ppl-dynamics	QA	PPL Dynamics
+manatal	pradeepit	IN	PradeepIT Consulting Services Pvt Ltd
+manatal	professionalemployers	PK	People Perfect
+manatal	recruitme-plus	AE	RecruitMe Plus
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	saeq	SA	SAEQ
+manatal	saha	SA	Saha
+manatal	scale-jet	UA	ScaleJet
+manatal	search-select-hire-talent	KW	Select
+manatal	simexpress	SA	Simexpress
+manatal	snk-hr-vacancies	AE	S&K HR Consulting
+manatal	source-code	CA	Source Code
+manatal	star-services-llc-2	AE	Star Services LLC
+manatal	sulaiman-al-rajhi-university-2	SA	Sulaiman Al Rajhi University
+manatal	sylvcare	SA	Sylvcare
+manatal	talent-at	SA	Talent at
+manatal	talent-bridge-dubai	AE	Talent Bridge HR Consultancy Dubai
+manatal	taqa-arabia	EG	TAQA Arabia
+manatal	teamgdcme	SA	Team GDC ME
+manatal	teccodd	AE	TECCODD
+manatal	telus-international	IN	Telus International
+manatal	top-notch-consultancy-2	LB	Top Notch Consultancy
+manatal	ultimate-hr-solutions	AE	Ultimate HR Solutions
+manatal	unitedyouventures	AE	UnitedYou
+manatal	uplift-people-consulting	AE	Uplift People Consulting
+manatal	virtucruit	SA	Virtucruit
+manatal	whitecollars-2	EG	Whitecollars
+manatal	xad-technologies	AE	XAD Technologies
+manatal	yeah-global	DE	Yeah! Global
+manatal	ziptalents	AE	ZipTalents
+personio	bewunder	DE	BeWunder
+personio	oivan-group-oy	TH	Oivan Group Oy
+recruitee	azmtalent	SA	Saudi AZM
+recruitee	career.dbfinancial.ae	IN	DB Financial
+recruitee	consultdss	GR	dss+
+recruitee	esportsworldcupfoundation	SA	Esports Foundation
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	flyingbisons	PL	Flying Bisons
+recruitee	hudsonmanpower	IN	Hudson Manpower
+recruitee	infoprolearning	IN	Infopro Learning
+recruitee	italconsult	IT	ITALCONSULT
+recruitee	lenskartcareers	IN	Lenskart
+recruitee	lincolnksa	SA	Lincoln College International
+recruitee	mdlbeast	SA	MDLBEAST
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	riderlevettbucknall	SA	Rider Levett Bucknall
+recruitee	saudigeophysical	BH	SAUDI GEOPHYSICAL CONSULTING OFFICE (A Sole Proprietorship)
+recruitee	synapseanalytics	EG	Synapse Analytics
+recruitee	testerwork	US	Tester Work
+recruitee	tgs	US	TransPerfect
+recruitee	unifonic	SA	Unifonic
+recruitee	wordbankllc	US	Wordbank
+teamtailor	73strings	IN	73 Strings
+teamtailor	abdulrauf1-1741255834	EG	Burjline Builders
+teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
+teamtailor	bbi	EG	BBI
+teamtailor	cartrackasiacareerpage	PH	Cartrack
+teamtailor	chalhoubgroup	AE	Chalhoub Group
+teamtailor	chapmanfreeborn	DE	Chapman Freeborn
+teamtailor	endeavor	UA	Endeavor
+teamtailor	fitstaff	SA	Fit Staff Recruitment Agency
+teamtailor	fourprinciples	SA	Four Principles
+teamtailor	fromitcanwith	EG	Moontech
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	hka	US	HKA
+teamtailor	itpmediagroup	AE	ITP Media Group
+teamtailor	jadeer2	EG	Jadeer
+teamtailor	keyrusgroup	FR	Keyrus Group
+teamtailor	kkpeople	JO	KK People
+teamtailor	koinz	EG	Koinz
+teamtailor	kosmos	ES	Kings League
+teamtailor	kuokmaritimegroup	SA	POSH Fleet Services Pte Ltd
+teamtailor	loverecruitmentuk	GB	Love Recruitment
+teamtailor	millenniumhotelsandresorts	AE	Millennium Hotels and Resorts MEA
+teamtailor	orbussoftware-1698312371	US	Orbus Software
+teamtailor	pasqal	FR	Pasqal
+teamtailor	qureosinc	QA	Qureos Inc
+teamtailor	remotepeople	CA	Remote People
+teamtailor	rize-1730897254	SA	Rize
+teamtailor	samirgroup	SA	Samir Group
+teamtailor	sanabilstudio-1742970956	SA	Sanabil Studio
+teamtailor	savillsmiddleeast	EG	Savills Middle East
+teamtailor	spidersilk	AE	spiderSilk
+teamtailor	ssiamrecruitment-1737448169	NG	Ssiam Recruitment
+teamtailor	stratosasia-1740739088	SA	Stratos Asia
+teamtailor	supersub	AE	Supersub
+teamtailor	usmeem	SA	Meem Co. For Hotel Management and Operations
+teamtailor	veog-1741097303	FR	VINCI Energies Oil & Gas
+workable	99brightminds	JO	99brightminds
+workable	abc-center	SA	ABC Center
+workable	abis	SA	ABIS
+workable	adree	SA	Adree
+workable	advansys-esc-1	EG	Advansys
+workable	advansys-is	EG	AIS
+workable	agility	IN	Agility
+workable	akeed	SA	FlyAkeed
+workable	al-jomaih-energy-and-water	SA	Al Jomaih Energy and Water
+workable	alborg-diagnostics	SA	AlBorg Diagnostics
+workable	algooru	SA	AlGooru
+workable	alkaffary-group	SA	Alkaffary Group
+workable	alwatania-information-systems	SA	Al-Watania Information Systems
+workable	ananinja	SA	Ninja
+workable	apm-monaco	FR	APM Monaco
+workable	apt-resources	AE	Apt Resources
+workable	arabicai	JO	Arabic.AI
+workable	avomind	DE	Avomind
+workable	awtad	SA	Awtad
+workable	azeus-convene	MY	Azeus Convene
+workable	bank-of-jordan	IQ	Bank of Jordan
+workable	bayutdubizzle	AE	Bayut | dubizzle
+workable	c-serv	US	C-Serv
+workable	capitex	AE	Capitex
+workable	careers-imdad	EG	Imdad
+workable	careers-sixflags-and-aquarabia	SA	Six Flags Qiddiya City and Aquarabia
+workable	carma-1	MT	CARMA
+workable	chain-reaction-1	EG	Chain Reaction
+workable	codeninjapk	SA	CodeNinja
+workable	cognna	SA	COGNNA
+workable	company	EG	Company
+workable	control-risks-6	GB	Control Risks
+workable	cxg	FR	CXG
+workable	d-ploy	CZ	D-ploy
+workable	deepsource	SA	DeepSource Technologies
+workable	devsinc-17	PK	Devsinc
+workable	dsquares-loyalty-dmcc	EG	Dsquares
+workable	elevate-47	CN	Elevate
+workable	envisiones	EG	Envision Employment Solutions
+workable	eramtalent-1	SA	Eram Talent
+workable	eva-pharma	EG	Eva Pharma
+workable	flexxon-1	SG	X-PHY
+workable	foodics	SA	Foodics
+workable	fuku	SG	Fuku
+workable	gathern	SA	Gathern
+workable	hanmiglobal-saudi	SA	HanmiGlobal Saudi
+workable	high-street-resources	AE	High Street Resources
+workable	hire-resolve-the-top-recruitment-agency	US	Hire Resolve.com
+workable	hirefellows	SA	Hire Fellows
+workable	horizontal-digital	SA	Horizontal Digital
+workable	inbox-business-technologies	PK	Inbox Business Technologies
+workable	innovationteam	SA	InnovationTeam
+workable	intellecthq	AU	Intellect
+workable	intertek	IT	Intertek
+workable	invygo	EG	invygo
+workable	is	SA	Innovative Solutions
+workable	jasarapmc	SA	JASARA PMC
+workable	jeeny	SA	Jeeny
+workable	jodayn-1	SA	JODAYN
+workable	khibraty	JO	Khibraty
+workable	lamdax	EG	Lamdax
+workable	lucidya	SA	Lucidya
+workable	madarplatform	SA	Madar
+workable	mandynamic	GR	MANDYNAMIC
+workable	masterworksco	SA	Master-Works
+workable	moomoo	HK	moomoo
+workable	morni	SA	Morni
+workable	mrsool-3	IN	Mrsool
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	optimiza-4	JO	Optimiza
+workable	osool-1	SA	Osool Integrated Real Estate.
+workable	petroapp	EG	PetroApp
+workable	playmirai	SA	Mirai Arabian International Company Limited
+workable	progressoft	JO	ProgressSoft
+workable	qiddiya-investment-company-1	SA	Qiddiya Investment Company
+workable	remotebase	BR	Remotebase
+workable	rentokil-initial	IN	Rentokil Initial
+workable	rgheeb-1	SA	Rgheeb
+workable	salla	SA	Salla
+workable	sealy-mattress-middle-east	SA	Sealy Mattress Middle East
+workable	searchplus-hr-4	AE	SearchPlus HR
+workable	showforce-uk	SA	Showforce
+workable	sihamco	SA	SIHAMCO
+workable	squadio23	SA	Squadio
+workable	ssc-hr	EG	SSC HR Solutions
+workable	stsmiddleeast	JO	Specialized Technical Services – STS
+workable	sumerge-1	EG	Sumerge
+workable	syarah	SA	Syarah
+workable	tawantech	SA	TAWANTECH
+workable	ten-group	GB	Ten Group
+workable	tgp-international-3	EG	TGP International
+workable	tha-staffing	AE	THA by ARMONIA
+workable	theproductionteam	AE	The Production Team
+workable	ultimate-peaks	SA	Ultimate Peaks
+workable	unisongroup	SG	Unison Group
+workable	uxbert-labs-1	SA	Uxbert Labs
+workable	waseel-1	SA	Waseel
+workable	webook	EG	webook.com
+workable	zaintech	EG	ZainTECH

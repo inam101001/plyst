@@ -1,0 +1,284 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	acentecom	LT	Acentecom
+ashby	Agent	MX	Agent
+ashby	aghanim	PT	Aghanim
+ashby	agility.io	AR	Agility IO
+ashby	andotechnologies	AR	Ando Technologies, Inc
+ashby	anyone-ai	AR	Anyone AI
+ashby	asymmetric.re	AR	asymmetric.re
+ashby	atomic-invest	US	Atomic Invest
+ashby	breakmark	CO	Breakmark
+ashby	canals	US	Canals
+ashby	clickhouse	US	ClickHouse
+ashby	codex	AR	Codex
+ashby	constructor	DE	Constructor
+ashby	copilot-money	CL	Copilot Money
+ashby	crossjoin-solutions	PT	Crossjoin Solutions
+ashby	devsavant	AR	DevSavant Inc.
+ashby	dtact	NL	DTACT
+ashby	easysoft	PL	EasySoftGroup
+ashby	elevenlabs	GB	ElevenLabs
+ashby	ElevenLabs	US	ElevenLabs
+ashby	empirical	MX	Empirical
+ashby	every-io	US	Every.io
+ashby	frontcareers	US	Front
+ashby	hirehangar	ZA	Hire Hangar
+ashby	hopper	CA	Hopper
+ashby	lemlist	FR	lemlist
+ashby	MarcoHire	CL	Marco
+ashby	mobilefirst	AR	The Mobile-First Company
+ashby	nexus.xyz	AR	Nexus
+ashby	oden-technologies	AR	Oden Technologies
+ashby	oneleet	US	Oneleet
+ashby	onhires	CY	OnHires
+ashby	orchard	US	Orchard Robotics
+ashby	Outsmart	US	Outsmart
+ashby	partsbase	US	PartsBase Inc.
+ashby	Pocket%20Worlds	AR	Pocket Worlds
+ashby	polygon-labs	US	Polygon Labs
+ashby	Red%20Tree%20Engineering	US	Red Tree Engineering
+ashby	rehire	AR	Rehire
+ashby	ria-money-transfer	US	Ria Money Transfer
+ashby	river	US	River
+ashby	sieve	US	Sieve
+ashby	simetrik	AR	Simetrik
+ashby	skyflow	US	Jobs
+ashby	snowflake	US	Snowflake
+ashby	squads	AD	Squads
+ashby	supabase	US	Supabase
+ashby	testgorilla	NL	TestGorilla
+ashby	Toku	CL	Toku
+ashby	tradeify	US	Tradeify
+ashby	wagmo	US	Wagmo
+ashby	wetravel	NL	WeTravel
+ashby	whippy	US	Whippy
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	acklenavenue	AR	Acklen Avenue
+greenhouse	admios	AR	Admios Jobs
+greenhouse	agency	US	Invisible Agency
+greenhouse	alpaca	CA	Alpaca
+greenhouse	alphalion	CO	Alphalion
+greenhouse	altisales	AR	AltiSales
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	apiphani	US	apiphani
+greenhouse	arionkoder	AR	Arionkoder
+greenhouse	artefactlinkedin	FR	LinkedIn Job Wrapping
+greenhouse	aspenviewtech	AR	Aspenview Technology Partners
+greenhouse	assuresoften	BO	AssureSoft
+greenhouse	authenticbrandsgroup	US	Authentic Brands Group
+greenhouse	axial	AR	Axial
+greenhouse	axon	US	Axon
+greenhouse	btgpactualchile	CL	BTG Pactual Chile
+greenhouse	bursonglobalcareers	US	Burson
+greenhouse	bybit	MY	Bybit
+greenhouse	cabify	CO	Cabify
+greenhouse	canonical	UG	Canonical
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	chile	CL	Checkr - Chile
+greenhouse	clara	BR	Clara
+greenhouse	cleartelligence	US	Cleartelligence
+greenhouse	cloudbeds	MX	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
+greenhouse	coderoad	AR	CodeRoad
+greenhouse	cookunity	US	CookUnity
+greenhouse	cresteo	AR	Cresteo
+greenhouse	customerio	AR	Customer.io
+greenhouse	datadog	US	Datadog
+greenhouse	dataiku	US	Dataiku
+greenhouse	doitintl	CO	DoiT
+greenhouse	ebury	ES	Ebury
+greenhouse	edb	AD	EDB
+greenhouse	encora10	PE	Encora
+greenhouse	energyexemplarllc	IN	Energy Exemplar
+greenhouse	engine	US	Engine
+greenhouse	enumerate	US	Enumerate
+greenhouse	factored	AR	Factored
+greenhouse	feverup	ES	FeverUp
+greenhouse	flix	DE	Flix
+greenhouse	freshprints	PH	Fresh Prints
+greenhouse	futurhealth	AR	Futurhealth
+greenhouse	homeward	AR	Homeward
+greenhouse	housebuyersofamerica	US	House Buyers of America
+greenhouse	infuse	US	INFUSE
+greenhouse	intersystems	US	InterSystems
+greenhouse	invgate	AR	InvGate
+greenhouse	kayzen	DE	Kayzen
+greenhouse	launchpadtechnologiesinc	AR	Launchpad Technologies
+greenhouse	launchpotato	US	Launch Potato
+greenhouse	lifted	AR	Lifted
+greenhouse	liveloveadele	GB	Live, Love, Adele
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	medialabaiinc	AR	MediaLab.AI Inc.
+greenhouse	metroveincenters	US	Metro Vein Centers
+greenhouse	minitab	US	Minitab
+greenhouse	miqdigital	CN	MiQ Digital
+greenhouse	monks	US	Monks
+greenhouse	monsterenergylatam	BR	Monster Energy LATAM
+greenhouse	nasdaq	US	Nasdaq
+greenhouse	netskope	US	Netskope
+greenhouse	nimblegravity	US	Nimble Gravity
+greenhouse	nix	UA	N-iX
+greenhouse	nortal	AR	Nortal
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nttdatausa	CR	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	okx	SG	OKX
+greenhouse	ondofinance	US	Ondo Finance
+greenhouse	opswat	US	OPSWAT
+greenhouse	ora	US	Ora
+greenhouse	ordergroove	US	Ordergroove
+greenhouse	pagerduty	US	PagerDuty
+greenhouse	particle41llc	IN	Particle41
+greenhouse	perform-careers	BR	Total Performance Consulting
+greenhouse	phdata	US	phData
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	plative	US	Plative
+greenhouse	powerdigitalmarketing	US	Power Digital
+greenhouse	privateidentity	AR	Private Identity
+greenhouse	protonai	US	Proton.ai
+greenhouse	qventus	US	Qventus
+greenhouse	realtimeboardglobal	JP	Miro
+greenhouse	remotepeople	GB	Remote People
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	sezzle	CO	Sezzle
+greenhouse	sourceability	HU	Sourceability
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	staged	US	KKR
+greenhouse	sterlingtonpllc	BR	Sterlington, PLLC
+greenhouse	stripe	US	Stripe
+greenhouse	sumup	IT	SumUp
+greenhouse	telnyx54	US	Telnyx
+greenhouse	testlio	US	Testlio
+greenhouse	thoropass	US	Thoropass
+greenhouse	toloka	US	Toloka
+greenhouse	topsort	US	Topsort
+greenhouse	twindo	AD	Twindo
+greenhouse	unispace	US	Unispace
+greenhouse	veriff	US	Veriff
+greenhouse	warburgpincusllc	GB	Warburg Pincus LLC
+greenhouse	welearn	AR	WeLearn
+greenhouse	workwize	NL	Workwize
+greenhouse	wundermanthompson	US	VML
+greenhouse	xebialatam	AR	LATAM
+greenhouse	yalochatinc	MX	Yalo Inc.
+greenhouse	zinier	IN	Zinier
+lever	aleph	AR	Aleph
+lever	bluelightconsulting	MX	Bluelight Consulting
+lever	chipping-concrete	BR	TurFresh
+lever	coderio	AR	Coderio
+lever	despegar	MX	Despegar
+lever	doola	BR	doola
+lever	fintual	CL	Fintual
+lever	getwingapp	PH	Wing Assistant
+lever	insiderone	TR	Insider One
+lever	ircagroup	US	Irca Group
+lever	minders	AR	Minders
+lever	minesense	CA	MineSense
+lever	redbee	CL	redbee
+lever	servicerocket	AU	ServiceRocket
+lever	tsmg	US	TSMG
+lever	xepelin	CL	Xepelin
+lever	xtb	PL	XTB
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	affinity-travels	US	Affinity Travels
+manatal	alcor-8	MX	Alcor
+manatal	arvionservices	MY	Arvion Services
+manatal	assetara-limited	DE	Assetara Limited
+manatal	ataraxismgmt	PH	Ataraxis
+manatal	az-4	CL	AZ
+manatal	bridge-3	CL	Bridge Education Group
+manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	destinytravel	US	Destinytravel
+manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
+manatal	elevationtravelpartners	US	Genovaire Travel Group
+manatal	fh-collective	ES	FH Collective Academy
+manatal	getaway-travel-agency	US	Getaway Travel Agency
+manatal	hiretidal	PH	Tidal
+manatal	hjbtravels	US	Hjbtravels
+manatal	humancapitalwork	CL	HumanCapital.work
+manatal	ingeniosi	MX	Ingeniosi
+manatal	inspired-2	US	Inspired
+manatal	insside	AR	Insside Ciberseguridad
+manatal	keppri	CO	Keppri
+manatal	kim-luxe-travel	GB	Kim Luxe Travel
+manatal	kopp-travels	US	Kopp Travels
+manatal	live-the-dash-travel	US	Live the Dash Travel
+manatal	manatal-264	US	Prestige Travel Agency by Mich
+manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
+manatal	mexo	MX	Mexo
+manatal	minsait	MX	Minsait Business Consulting
+manatal	motum	AR	Motum
+manatal	nearshore-business-solutions	CO	Nearshore Business Solutions
+manatal	netpartners-international	PE	NetPartners International
+manatal	nordicrecruiters	DE	Nordicrecruiters
+manatal	operationsarmy-careers	PH	OperationsArmy
+manatal	option	CL	OPTION
+manatal	peopleworkingcorp	GT	People Working Corp.
+manatal	pro-coffee-gear	PH	Pro Coffee Gear
+manatal	rudybtravel	US	Rudybtravel
+manatal	scale-jet	UA	ScaleJet
+manatal	seamlessassist	US	Seamlessassist
+manatal	shanghai-bsf-human-resources-co-ltd	US	Shanghai BSF Human Resources Co., Ltd
+manatal	summitnext-technologies-sdn-bhd	MY	SummitNext Technologies Sdn Bhd
+manatal	telus-international	IN	Telus International
+manatal	tmapp-jobs	CO	T-mapp Jobs
+manatal	uplift-people-consulting	AE	Uplift People Consulting
+manatal	we-are-tims	VE	We are Tims
+manatal	wolf-recruiter	MX	Wolf Recruiter Company
+manatal	xperiencexscapetravels	US	Xperience Xscape Travels
+manatal	yo-selecciono	CL	Yo Selecciono
+personio	flabelus	ES	flabelus.jobs.personio.com
+personio	meteocontrol	DE	meteocontrol GmbH
+personio	netquest	ES	Netquest
+personio	trina-solar-1	AU	Trina Solar
+personio	widergy	AR	Trabajos en Widergy
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	joinready	MX	Join ready
+recruitee	jumpseller	PT	Jumpseller
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	testerwork	US	Tester Work
+teamtailor	applusgroup	CO	Applus+ Renewable Energy Unit
+teamtailor	barrosyerrazuriz	CL	Barros & Errázuriz
+teamtailor	conseagroup	US	Consea America
+teamtailor	dolead	US	Dolead
+teamtailor	global66	CL	Global66
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	grupoclave	PE	Grupo Clave
+teamtailor	gxologisticsinc	MX	GXO Opportunity
+teamtailor	lifull	CL	LIFULL Connect
+teamtailor	mindwork	CL	Mindwork
+teamtailor	nubox	CL	Nubox
+teamtailor	onhiresnew	US	OnHires
+teamtailor	sacyr	ES	SACYR
+teamtailor	seneringenieria	ES	Sener
+teamtailor	solarig	IT	Solarig
+teamtailor	tenpo	CL	Tenpo
+teamtailor	tinet	CL	TINET
+teamtailor	tritecintervento	CL	TRITEC
+teamtailor	vdh	MX	VON DER HEIDE
+workable	action1	US	Action1
+workable	azumo	AR	Azumo
+workable	chaingpt	US	ChainGPT
+workable	covergo	VN	CoverGo
+workable	cxg	FR	CXG
+workable	euromonitor	US	Euromonitor
+workable	fibraconsulting	CL	Fibra
+workable	fpmarkets	CY	FP Markets
+workable	hire-overseas	PH	Hire Overseas
+workable	huzzle	ZA	Huzzle
+workable	innovatrics	SK	Innovatrics
+workable	jobicompany	CL	JOBI
+workable	lago-1	PH	Lago
+workable	life-academy	AR	Life Academy
+workable	pavago	PK	Pavago
+workable	pepperstone	AU	Pepperstone
+workable	rentokil-initial	IN	Rentokil Initial
+workable	scalesource-1	MX	Scalesource
+workable	supportyourapp	UA	SupportYourApp
+workable	toloka-ai	US	Mindrift
+workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	validate-talent	CL	Validate Talent
+workable	valutico-2	CA	Valutico
+workable	volga-partners	GB	Volga Partners
+workable	workana-premium	MX	Workana

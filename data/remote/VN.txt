@@ -1,0 +1,72 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	actcareers	CN	Act
+ashby	aghanim	PT	Aghanim
+ashby	airtasker	AU	Airtasker
+ashby	almedia	DE	Almedia
+ashby	anyone-ai	AR	Anyone AI
+ashby	beyondsoft	US	Beyondsoft
+ashby	bjakcareer	GB	Bjak
+ashby	dedale-intelligence	FR	Dedale Intelligence
+ashby	deepgram	US	Deepgram
+ashby	doit	HK	Doit
+ashby	finch	US	Finch Care
+ashby	grvt	SG	GRVT TECHNOLOGIES
+ashby	hightouch-inc	US	Hightouch
+ashby	HRS	DE	HRS
+ashby	Infinite%20Lambda	GB	Infinite Lambda
+ashby	lilt-production	IN	LILT (Production)
+ashby	paymentology	BG	Paymentology
+ashby	singular	AR	Singular
+ashby	skymavis	VN	Sky Mavis
+ashby	thatgamecompany	CN	thatgamecompany
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	thoughtworks	SG	Thoughtworks
+ashby	voodoo	FR	Voodoo
+ashby	what3words	VN	what3words
+greenhouse	akuity	US	Akuity
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	okx	SG	OKX
+greenhouse	remotepeople	GB	Remote People
+greenhouse	rzr	IN	RZR Global Inc.
+lever	amanotes	VN	Amanotes
+lever	arcteryx.com	CA	ARC'TERYX
+lever	certik	US	CertiK
+lever	clovirtualfashion	DE	CLO Virtual Fashion
+lever	lionbridge	IN	Lionbridge
+lever	picus	US	Picus
+lever	rws	BR	RWS TrainAI
+lever	tsmg	US	TSMG
+lever	viseven	PL	Viseven
+lever	weloglobal	US	Welo Global
+personio	neptune-software	US	Neptune Software
+recruitee	distribusiontechnologies	DE	Distribusion Technologies
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	novakidschool	GE	Novakid School
+recruitee	pum	NL	PUM
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	tgs	US	TransPerfect
+teamtailor	davidkennedyrecruitment	GR	David Kennedy Recruitment
+teamtailor	elsa	VN	ELSA
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	indigoresearch	US	Indigo Research
+teamtailor	remotepeople	CA	Remote People
+workable	avomind	DE	Avomind
+workable	chaingpt	US	ChainGPT
+workable	covergo	VN	CoverGo
+workable	cxg	FR	CXG
+workable	euromonitor	US	Euromonitor
+workable	fpmarkets	CY	FP Markets
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
+workable	gotymex	VN	GoTymeX
+workable	iglooinsure	VN	Igloo
+workable	intellecthq	AU	Intellect
+workable	mercier-consultancy-group	GR	Mercier Consultancy Group
+workable	pavago	PK	Pavago
+workable	qodeworld	VN	Qode
+workable	realadvisor	CH	RealAdvisor S.A.
+workable	rentokil-initial	IN	Rentokil Initial
+workable	shadow-light-studios	MX	Shadow Light Studios
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	umbra-1	US	Umbra
+workable	volga-partners	GB	Volga Partners

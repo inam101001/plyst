@@ -1,0 +1,311 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	actcareers	CN	Act
+ashby	airwallex	US	Airwallex
+ashby	bjakcareer	GB	Bjak
+ashby	breakmark	CO	Breakmark
+ashby	Cape	US	Cape
+ashby	deepgram	US	Deepgram
+ashby	doit	HK	Doit
+ashby	finch	US	Finch Care
+ashby	hightouch-inc	US	Hightouch
+ashby	hostinger	LT	Hostinger
+ashby	ideals	US	Ideals
+ashby	idinsight	PH	IDinsight
+ashby	kong	US	Kong
+ashby	lilt-production	IN	LILT (Production)
+ashby	mobbin.com	SG	Mobbin
+ashby	plotlineso	IN	Plotline
+ashby	sensor-tower	US	Sensor Tower
+ashby	sophos	IN	Sophos
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	uipath	US	UiPath
+ashby	wonderful	IL	Wonderful
+ashby	XDOF	US	XDOF
+greenhouse	acommerce	TH	aCommerce
+greenhouse	adasiaholdings	JP	AnyMind Group
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agency	US	Invisible Agency
+greenhouse	agoda	TH	Agoda
+greenhouse	airbnb	US	Airbnb
+greenhouse	akuity	US	Akuity
+greenhouse	atoms	US	Atoms
+greenhouse	braze	US	Braze
+greenhouse	bursonglobalcareers	US	Burson
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	castrol	IN	Castrol
+greenhouse	cloudbeds	MX	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
+greenhouse	datadog	US	Datadog
+greenhouse	dkatalislabs	ID	DKatalis
+greenhouse	doitintl	CO	DoiT
+greenhouse	edb	AD	EDB
+greenhouse	elastic	US	Elastic
+greenhouse	ewor	US	EWOR GmbH
+greenhouse	firmus	AU	Firmus Technologies
+greenhouse	flexport	US	Flexport
+greenhouse	formlabs	US	Formlabs
+greenhouse	guildgaragegroup	US	Guild Garage Group
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	jobsatpurpose	ID	Purpose PBC
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	luno	ZA	Luno
+greenhouse	mitsogoinc	IN	Mitsogo Inc
+greenhouse	monks	US	Monks
+greenhouse	neu	US	Fora
+greenhouse	ninjaone	US	NinjaOne
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	ES	Nuitée
+greenhouse	ogilvy	GB	Ogilvy
+greenhouse	okx	SG	OKX
+greenhouse	oliverseapac	IN	OLIVER Agency - APAC
+greenhouse	opswat	US	OPSWAT
+greenhouse	ptksi	ID	PT KOMODITAS SERVIS INTERNASIONAL
+greenhouse	remotepeople	GB	Remote People
+greenhouse	reolink	SG	Reolink
+greenhouse	rzr	IN	RZR Global Inc.
+greenhouse	scbitdefendersrl	RO	Bitdefender
+greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	spacexglobal	GB	SpaceX_Global
+greenhouse	straitsx	SG	StraitsX
+greenhouse	systemiq	GB	Systemiq
+greenhouse	tripledotstudios	PL	Tripledot Studios
+greenhouse	ubiquiti	TW	Ubiquiti
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	veeamsoftware	US	Veeam Software
+greenhouse	winrock	TH	Winrock International
+greenhouse	wppmedia	GB	WPP Media
+greenhouse	wundermanthompson	US	VML
+greenhouse	xendit	SG	Xendit
+greenhouse	zscaler	US	Zscaler
+lever	ajax	UA	Ajax Systems
+lever	amarbank	ID	Amar Bank
+lever	ampd-energy	HK	Ampd Energy
+lever	ashoka	US	Ashoka
+lever	atibusinessgroup	ID	ATI Business Group
+lever	BTSE	TW	BTSE
+lever	creatio	PL	Creatio
+lever	csmcy	HR	Columbia Shipmanagement
+lever	getwingapp	PH	Wing Assistant
+lever	GoToGroup	ID	GoTo Group
+lever	insiderone	TR	Insider One
+lever	ircagroup	US	Irca Group
+lever	lalamove	HK	Lalamove
+lever	lyrahealth	US	Lyra Health
+lever	ninjavan	MY	Ninja Van
+lever	nium	IN	Nium
+lever	payjoy	ID	PayJoy
+lever	paytm	IN	Paytm
+lever	pocketfm	JP	Pocket Entertainment Corp
+lever	pslove-pte	SG	Blood
+lever	rws	BR	RWS TrainAI
+lever	shopback-2	US	ShopBack
+lever	tsmg	US	TSMG
+lever	weloglobal	US	Welo Global
+lever	xtb	PL	XTB
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	adi-recruitment	TH	ADI Group
+manatal	air-talent	ZA	AiR
+manatal	alphaiotabpo	PH	Alpha Iota BPO Sdn Bhd
+manatal	aristotle-teachers-2	TZ	Aristotle Teachers
+manatal	arvionservices	MY	Arvion Services
+manatal	asialocalize	JP	Asialocalize
+manatal	assetara-limited	DE	Assetara Limited
+manatal	axonect	LK	Axonect
+manatal	azeus-systems-limited	PH	Azeus Systems Limited
+manatal	balijobsrecruitment	ID	Bali Jobs Recruitment
+manatal	bluebirdgroup	ID	Bluebird Group
+manatal	caliberly	AE	Caliberly
+manatal	career-focal	SG	Focal Search Pte Ltd
+manatal	career-land-center-2	KW	Career Land Center
+manatal	catalyst	SG	Catalyst Talent Strategy Consulting
+manatal	cb-talents	PT	CB Talents SP
+manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	cloudeats	PH	CloudEats
+manatal	cobdenandcarter	PH	Cobden & Carter International
+manatal	connect-energy-2	SG	Connect Energy
+manatal	consult-group	SG	Consult Group
+manatal	cross-border-talents-23	GR	Cross Border Talents
+manatal	cultivar	SG	Cultivar Asia Pte Ltd (EA License 19C9782)
+manatal	dikshatek-3	VN	Dikshatek
+manatal	dotyeti-design	ID	DotYeti Design
+manatal	eduka-group	ID	Eduka Group
+manatal	elitez	MY	Elitez Group of Companies
+manatal	elsa-corp	VN	ELSA, Corp
+manatal	eshaparamatechnology-careers	ID	Esha Parama Technology
+manatal	feazer	ID	Feazer
+manatal	finaccel	ID	FinAccel
+manatal	freeportindonesia	ID	Support Team
+manatal	gear-inc-2	VN	Gear Inc
+manatal	generate-co-id	ID	Generate.co.id
+manatal	gmp-group-2	SG	The GMP Group
+manatal	hiretidal	PH	Tidal
+manatal	horego	ID	Horego
+manatal	humana	ID	Humana International Group
+manatal	igloo-careers	ID	Axinan Pte Ltd
+manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
+manatal	itproposal	NL	Itproposal
+manatal	j-recruit	MY	J-Recruit Recruitment Agency
+manatal	jb-hired	TH	JBHired
+manatal	jtcargo-id	ID	J&T Cargo
+manatal	kate-worthington	TH	Kate Worthington
+manatal	krisvconsulting-services-pte-ltd	SG	Krisvconsulting Services Pte Ltd
+manatal	languagebear	JP	Languagebear
+manatal	leadgunungsewu	ID	PT Gunung Sewu Kencana
+manatal	leading-edge	AE	Leading Edge
+manatal	luminare-consulting	ID	Luminare Consulting
+manatal	mekdamtechnicalservices	QA	Mekdam Technical Services
+manatal	meratus	ID	Meratus Group
+manatal	merdekacoppergold	ID	PT Merdeka Copper Gold
+manatal	mindplus-pvt-ltd	LK	MindPlus (Pvt) Ltd
+manatal	mission-consultancy-services-2	MY	Mission Consultancy Services
+manatal	mitra-andalan-suksesindo	ID	Mitra Andalan Suksesindo
+manatal	mitra-solusi-infokom	ID	Mitra Solusi Infokom
+manatal	mitrpholcareers	TH	Mitr Phol Careers
+manatal	mubadalaenergy	ID	Mubadala Energy
+manatal	myrobinid	ID	MyRobin.ID
+manatal	noice-id	ID	PT Mahaka Radio Digital
+manatal	noraaco	ID	Noraa & Co.
+manatal	nordicrecruiters	DE	Nordicrecruiters
+manatal	onda-indonesia	ID	PT Onda Mega Integra
+manatal	opacbarata	ID	OPAC Barata
+manatal	ottodigital-group	ID	OttoDigital Group
+manatal	parlourgroupinc	PH	Parlour Group, Inc.
+manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	people-profilers-vietnam	VN	People Profilers Vietnam
+manatal	perennial-hr	SG	Perennial HR
+manatal	pinhome-3	ID	Pinhome
+manatal	praktis	ID	Praktis
+manatal	pro-coffee-gear	PH	Pro Coffee Gear
+manatal	prohire-indonesia	ID	Prohire Indonesia
+manatal	pt-apex-nusantara-indo	ID	PT Apex Nusantara Indo
+manatal	pt-bangunan-jaya-cemerlang	ID	PT Bangunan Jaya Cemerlang
+manatal	pt-diksha-teknologi-indonesia	ID	Team Online
+manatal	pt-dima-indonesia	ID	PT Dima Indonesia
+manatal	pt-profescipta-wahanatehnik	ID	Job Application Form
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	satoshi-solutions	FR	Satoshi Solutions
+manatal	scale-jet	UA	ScaleJet
+manatal	scorpa-pranedya	ID	Scorpa Pranedya
+manatal	second-talent-4	MY	Second Talent
+manatal	sekolah-pelita-harapan	ID	Sekolah Pelita Harapan
+manatal	shanghai-bsf-human-resources-co-ltd	US	Shanghai BSF Human Resources Co., Ltd
+manatal	smartfren	ID	XLSMART
+manatal	somethinc-beautyhaul	ID	Somethinc - BeautyHaul
+manatal	ssjktalenthub	ID	SSJK Talent Hub
+manatal	star-services-llc-2	AE	Star Services LLC
+manatal	summitnext-technologies-sdn-bhd	MY	SummitNext Technologies Sdn Bhd
+manatal	talent-insider-7	ID	Talent Insider
+manatal	talent-search	ID	Talent Search Recruitment
+manatal	talent-titans-pte-ltd	SG	Talent Titans Pte Ltd
+manatal	talentport	ID	Talentport
+manatal	talentrecruit	MY	Talent Recruit
+manatal	telus-international	IN	Telus International
+manatal	thakral-one-4	IN	Thakral One
+manatal	thamrin-group	ID	Thamrin Group
+manatal	thothai	ID	AI Thoth
+manatal	ttukoffer	MY	TTUKoffer
+manatal	vurke-inc	PH	Vurke Inc
+manatal	weshine-2	ID	Weshine
+manatal	wgt-ehr-pte-ltd	SG	WGT EHR Pte Ltd
+personio	arethia	ID	Arethia
+personio	grupoenhol	ES	Grupoenhol
+personio	hemro	DE	Hemro Group
+personio	hfmi	ID	Hertz Flavors Makmur Indonesia
+personio	neptune-software	US	Neptune Software
+personio	sfc	NL	SFC
+recruitee	cbsapac	JP	cbs APAC
+recruitee	consultdss	GR	dss+
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	kcoverseaseducation	IN	KC Overseas Education
+recruitee	kuonitumlare	CN	Kuoni Tumlare
+recruitee	lomography	AT	Lomography
+recruitee	marcusevanscareers	US	Marcus Evans
+recruitee	preciouscomms	SG	PRecious Communications Pte. Ltd.
+recruitee	pur	CI	PUR
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	tether	GB	Tether Operations Limited
+recruitee	tgs	US	TransPerfect
+teamtailor	accesspartnership	VN	Access Partnership
+teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
+teamtailor	autolivgroup	MX	Autoliv Group
+teamtailor	bobobox	ID	Bobobox
+teamtailor	bsm	IN	Bernhard Schulte Shipmanagement
+teamtailor	cartrackasiacareerpage	PH	Cartrack
+teamtailor	davidkennedyrecruitment	GR	David Kennedy Recruitment
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	hirschbednerassociates	TH	Hirsch Bedner Associates
+teamtailor	inspirebrandsasia	MY	Inspire Brands Asia
+teamtailor	livit	ID	Livit
+teamtailor	mcsaatchiltd	US	M+C Saatchi Group
+teamtailor	naffco	AE	NAFFCO
+teamtailor	recruitgo	PH	RecruitGo
+teamtailor	remotepeople	CA	Remote People
+teamtailor	revalue	GB	Revalue
+teamtailor	savayagroup	ID	Savaya Group
+teamtailor	smartrecruitment	MT	SmartRecruitment.com
+teamtailor	sperton	NO	Sperton Global AS
+teamtailor	teamliquid	US	Team Liquid
+teamtailor	thesoftwarepracticepteltd	SG	The Software Practice Pte Ltd
+teamtailor	tlcworldwide	PH	TLC Worldwide
+teamtailor	writeedge	SG	Write Edge
+teamtailor	wsa3	SG	WSA APAC
+workable	accelerasia	ID	AccelerAsia
+workable	ajaib	ID	Ajaib
+workable	amartha	ID	Amartha
+workable	amoda	ID	AMODA
+workable	apm-monaco	FR	APM Monaco
+workable	avomind	DE	Avomind
+workable	ayana	ID	AYANA Hospitality
+workable	azeus-convene	MY	Azeus Convene
+workable	biota-smart-home	ID	BIOTA Smart Home
+workable	bit-by-bit-inc	ID	Bit by Bit Inc
+workable	botsync-1	IN	Botsync
+workable	caddi	US	CADDi
+workable	chemin	MY	Chemin
+workable	climateworks-foundation-1	ID	ClimateWorks Foundation
+workable	covergo	VN	CoverGo
+workable	cxg	FR	CXG
+workable	dvi-solution	PH	DVI Solution
+workable	elvtrcom	MX	ELVTR
+workable	epos	MY	EPOS
+workable	eramtalent-1	SA	Eram Talent
+workable	euromonitor	US	Euromonitor
+workable	euronet	US	Euronet Worldwide, Inc.
+workable	exely	ID	Exely
+workable	first-circle	PH	First Circle
+workable	fuku	SG	Fuku
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
+workable	globaldevgroup	PL	Globaldev Group
+workable	gramian	CH	Gramian Consulting Group
+workable	ibmcid	ID	IBMC
+workable	iglooinsure	VN	Igloo
+workable	indico	ID	PT Telkomsel Ekosistem Digital
+workable	influencemap	BR	InfluenceMap
+workable	intellecthq	AU	Intellect
+workable	keywords-intl1	IN	Keywords Studios
+workable	lovebonito	SG	Love, Bonito
+workable	lrn-corporation	IN	LRN Corporation
+workable	luxasia	MY	LUXASIA
+workable	maker-lab	SG	Maker Lab
+workable	max-accelerate	AE	MaxAccelerate
+workable	midplaza	ID	Midplaza Holding
+workable	optasia	GR	Optasia
+workable	pairedrecruiting	MX	Paired
+workable	pt-link-net-tbk-1	ID	PT Link Net Tbk
+workable	reapra-pte-ltd	AU	REAPRA PTE. LTD.
+workable	rentokil-initial	IN	Rentokil Initial
+workable	resiliv	US	RESILIV
+workable	royal-ocean-marine	SG	Royal Ocean Marine
+workable	talent-trader-group	SG	Talent Trader Group
+workable	teleport-careers	MY	Teleport
+workable	toloka-ai	US	Mindrift
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	valutico-2	CA	Valutico
+workable	volga-partners	GB	Volga Partners
+workable	waterorg	ID	Water.org
+workable	xtremax-pte-ltd	SG	Xtremax Pte. Ltd.
+workable	youtapcareers	ID	Youtap Limited

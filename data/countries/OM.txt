@@ -1,0 +1,138 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	aaru	US	Aaru
+ashby	acentecom	LT	Acentecom
+ashby	camunda	GB	Camunda
+ashby	clickhouse	US	ClickHouse
+ashby	cuspai	GB	CuspAI
+ashby	dash0	US	Dash0
+ashby	drivewealth	US	DriveWealth
+ashby	hercules	US	Hercules
+ashby	kimarutalent	US	KIMARU Talent
+ashby	livekit	US	LiveKit
+ashby	microagi	DE	microagi
+ashby	notabene	US	Notabene
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	supabase	US	Supabase
+ashby	vClusterLabs	US	vCluster Labs
+ashby	vinci	US	Vinci
+ashby	wetravel	NL	WeTravel
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	akuity	US	Akuity
+greenhouse	alemnafora	AD	Naphora Games Group
+greenhouse	alpaca	CA	Alpaca
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	axios	US	Axios
+greenhouse	boomilp	US	Boomi
+greenhouse	canonical	UG	Canonical
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	caseinpointconsulting	OM	Case in Point Consulting
+greenhouse	catonetworks	IL	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	e2openllc	AD	e2open
+greenhouse	edb	AD	EDB
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	IT	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kayzen	DE	Kayzen
+greenhouse	menaconsultant	JO	MENA Consultant
+greenhouse	merantigreensteel	OM	Meranti Green Steel
+greenhouse	minio	US	MinIO
+greenhouse	netcracker	BR	Netcracker
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	ES	Nuitée
+greenhouse	okx	SG	OKX
+greenhouse	onapsis	RO	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	US	OPSWAT
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	referralsuseonly	US	Referral Board
+greenhouse	remotepeople	GB	Remote People
+greenhouse	roller	AU	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	sentinellabs	US	SentinelOne
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	BE	Sofico
+greenhouse	sourceability	HU	Sourceability
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	testlio	US	Testlio
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	webbing	LV	Webbing
+greenhouse	wirelesslogic	GB	Wireless Logic
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	AD	Zenrows
+lever	ircagroup	US	Irca Group
+lever	lumotive	US	Lumotive
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	abq-education-group	OM	ABQ Education Group
+manatal	adi-recruitment	TH	ADI Group
+manatal	ark-people-solutions-2	AE	ARK People Solutions
+manatal	assetara-limited	DE	Assetara Limited
+manatal	caliberly	AE	Caliberly
+manatal	career-land-center-2	KW	Career Land Center
+manatal	cb-talents	PT	CB Talents SP
+manatal	digital-mall	OM	Digital Mall Jobs وظائف المول الرقمي
+manatal	domo-ventures-careers	BH	Domo Ventures W.L.L.
+manatal	dynamic-personnel	AE	Dynamic Personnel
+manatal	emushrif	OM	eMushrif
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	ithr-360-consulting-fze	IN	ITHR Technologies Consulting LLC
+manatal	itproposal	NL	Itproposal
+manatal	jobskeyconsultancy	IN	Jobskey Consultancy
+manatal	leading-edge	AE	Leading Edge
+manatal	linked4hr-human-resources-consultancies-llc	SA	Linked4HR Human Resources Consultancies LLC
+manatal	madi-international	AE	Madi International
+manatal	mekdamtechnicalservices	QA	Mekdam Technical Services
+manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	ppl-dynamics	QA	PPL Dynamics
+manatal	professionalemployers	PK	People Perfect
+manatal	summitnext-technologies-sdn-bhd	MY	SummitNext Technologies Sdn Bhd
+manatal	teccodd	AE	TECCODD
+manatal	top-notch-consultancy-2	LB	Top Notch Consultancy
+manatal	unitedyouventures	AE	UnitedYou
+manatal	uplift-people-consulting	AE	Uplift People Consulting
+recruitee	career.dbfinancial.ae	IN	DB Financial
+recruitee	hudsonmanpower	IN	Hudson Manpower
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	rwg	AE	RW Group
+teamtailor	abdulrauf1-1741255834	EG	Burjline Builders
+teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	millenniumhotelsandresorts	AE	Millennium Hotels and Resorts MEA
+teamtailor	qureosinc	QA	Qureos Inc
+teamtailor	qureosltd	AE	Elevon Core
+teamtailor	sacyr	ES	SACYR
+teamtailor	tribebuilders	JO	Tribe Wellness
+workable	apt-resources	AE	Apt Resources
+workable	bayutdubizzle	AE	Bayut | dubizzle
+workable	cxg	FR	CXG
+workable	experts-plus	AE	Experts Plus Recruitment Services
+workable	fpmarkets	CY	FP Markets
+workable	intellecthq	AU	Intellect
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	platinum-list	AE	Platinumlist
+workable	progressoft	JO	ProgressSoft
+workable	two95-international-inc-3	MY	Two95 International Inc.

@@ -1,0 +1,148 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	acentecom	LT	Acentecom
+ashby	Agent	MX	Agent
+ashby	aghanim	PT	Aghanim
+ashby	agility.io	AR	Agility IO
+ashby	andotechnologies	AR	Ando Technologies, Inc
+ashby	asymmetric.re	AR	asymmetric.re
+ashby	atomic-invest	US	Atomic Invest
+ashby	breakmark	CO	Breakmark
+ashby	clickhouse	US	ClickHouse
+ashby	codex	AR	Codex
+ashby	constructor	DE	Constructor
+ashby	devsavant	AR	DevSavant Inc.
+ashby	dtact	NL	DTACT
+ashby	easysoft	PL	EasySoftGroup
+ashby	empirical	MX	Empirical
+ashby	every-io	US	Every.io
+ashby	lemlist	FR	lemlist
+ashby	lilt-production	IN	LILT (Production)
+ashby	mobilefirst	AR	The Mobile-First Company
+ashby	nexus.xyz	AR	Nexus
+ashby	oden-technologies	AR	Oden Technologies
+ashby	oneleet	US	Oneleet
+ashby	onhires	CY	OnHires
+ashby	Outsmart	US	Outsmart
+ashby	partsbase	US	PartsBase Inc.
+ashby	Pocket%20Worlds	AR	Pocket Worlds
+ashby	polygon-labs	US	Polygon Labs
+ashby	rehire	AR	Rehire
+ashby	river	US	River
+ashby	simetrik	AR	Simetrik
+ashby	skyflow	US	Jobs
+ashby	squads	AD	Squads
+ashby	supabase	US	Supabase
+ashby	testgorilla	NL	TestGorilla
+ashby	tradeify	US	Tradeify
+ashby	wagmo	US	Wagmo
+ashby	wetravel	NL	WeTravel
+ashby	whippy	US	Whippy
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	acklenavenue	AR	Acklen Avenue
+greenhouse	admios	AR	Admios Jobs
+greenhouse	agency	US	Invisible Agency
+greenhouse	alpaca	CA	Alpaca
+greenhouse	alphalion	CO	Alphalion
+greenhouse	altisales	AR	AltiSales
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	apiphani	US	apiphani
+greenhouse	arionkoder	AR	Arionkoder
+greenhouse	aspenviewtech	AR	Aspenview Technology Partners
+greenhouse	assuresoften	BO	AssureSoft
+greenhouse	axial	AR	Axial
+greenhouse	bybit	MY	Bybit
+greenhouse	canonical	UG	Canonical
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	cleartelligence	US	Cleartelligence
+greenhouse	cloudbeds	MX	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
+greenhouse	coderoad	AR	CodeRoad
+greenhouse	cookunity	US	CookUnity
+greenhouse	cresteo	AR	Cresteo
+greenhouse	customerio	AR	Customer.io
+greenhouse	dataiku	US	Dataiku
+greenhouse	doitintl	CO	DoiT
+greenhouse	edb	AD	EDB
+greenhouse	encora10	PE	Encora
+greenhouse	energyexemplarllc	IN	Energy Exemplar
+greenhouse	engine	US	Engine
+greenhouse	enumerate	US	Enumerate
+greenhouse	factored	AR	Factored
+greenhouse	freshprints	PH	Fresh Prints
+greenhouse	futurhealth	AR	Futurhealth
+greenhouse	goalhonduras	VE	GOAL Honduras
+greenhouse	homeward	AR	Homeward
+greenhouse	housebuyersofamerica	US	House Buyers of America
+greenhouse	invgate	AR	InvGate
+greenhouse	kayzen	DE	Kayzen
+greenhouse	launchpadtechnologiesinc	AR	Launchpad Technologies
+greenhouse	launchpotato	US	Launch Potato
+greenhouse	lifted	AR	Lifted
+greenhouse	liveloveadele	GB	Live, Love, Adele
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	medialabaiinc	AR	MediaLab.AI Inc.
+greenhouse	metroveincenters	US	Metro Vein Centers
+greenhouse	minitab	US	Minitab
+greenhouse	miqdigital	CN	MiQ Digital
+greenhouse	monks	US	Monks
+greenhouse	nimblegravity	US	Nimble Gravity
+greenhouse	nix	UA	N-iX
+greenhouse	nortal	AR	Nortal
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nttdatausa	CR	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	okx	SG	OKX
+greenhouse	ondofinance	US	Ondo Finance
+greenhouse	opswat	US	OPSWAT
+greenhouse	ora	US	Ora
+greenhouse	ordergroove	US	Ordergroove
+greenhouse	particle41llc	IN	Particle41
+greenhouse	perform-careers	BR	Total Performance Consulting
+greenhouse	phdata	US	phData
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	plative	US	Plative
+greenhouse	privateidentity	AR	Private Identity
+greenhouse	protonai	US	Proton.ai
+greenhouse	qventus	US	Qventus
+greenhouse	realtimeboardglobal	JP	Miro
+greenhouse	remotepeople	GB	Remote People
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	sezzle	CO	Sezzle
+greenhouse	sourceability	HU	Sourceability
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	staged	US	KKR
+greenhouse	stripe	US	Stripe
+greenhouse	telnyx54	US	Telnyx
+greenhouse	testlio	US	Testlio
+greenhouse	thoropass	US	Thoropass
+greenhouse	toloka	US	Toloka
+greenhouse	twindo	AD	Twindo
+greenhouse	unispace	US	Unispace
+greenhouse	veriff	US	Veriff
+greenhouse	warburgpincusllc	GB	Warburg Pincus LLC
+greenhouse	welearn	AR	WeLearn
+greenhouse	xebialatam	AR	LATAM
+greenhouse	yalochatinc	MX	Yalo Inc.
+greenhouse	zinier	IN	Zinier
+lever	aleph	AR	Aleph
+lever	anotherco	MX	another
+lever	bluelightconsulting	MX	Bluelight Consulting
+lever	coderio	AR	Coderio
+lever	ircagroup	US	Irca Group
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	assetara-limited	DE	Assetara Limited
+manatal	assistcard	AR	Assist Card
+manatal	ataraxismgmt	PH	Ataraxis
+manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	eadic	CO	EADIC - Escuela de ingeniería y arquitectura
+manatal	laoffisa	PY	La OFFI SA
+manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
+manatal	nordicrecruiters	DE	Nordicrecruiters
+manatal	we-are-tims	VE	We are Tims
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	dolead	US	Dolead
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+workable	life-academy	AR	Life Academy
+workable	toloka-ai	US	Mindrift
+workable	uptalent-dot-i-o	CO	Uptalent.io

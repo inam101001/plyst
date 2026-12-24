@@ -1,0 +1,34 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	Aphex	CA	Aphex
+ashby	CUBE	GB	CUBE
+ashby	deepgram	US	Deepgram
+ashby	finch	US	Finch Care
+ashby	heymilo	CA	Milo
+ashby	hightouch-inc	US	Hightouch
+ashby	lilt-production	IN	LILT (Production)
+ashby	qlub	SA	qlub
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+greenhouse	akuity	US	Akuity
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	okx	SG	OKX
+greenhouse	remotepeople	GB	Remote People
+lever	dijital-team-pty-ltd	LK	Dijital Team
+lever	tsmg	US	TSMG
+lever	weloglobal	US	Welo Global
+personio	neptune-software	US	Neptune Software
+recruitee	career.dbfinancial.ae	IN	DB Financial
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	impactbrands	LT	Impact Brands, LLC
+recruitee	infoconsultinggroup	PL	InfoConsulting Group
+recruitee	kcoverseaseducation	IN	KC Overseas Education
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+workable	blueapache-pty-ltd	AU	blueAPACHE
+workable	exely	ID	Exely
+workable	huzzle	ZA	Huzzle
+workable	intellecthq	AU	Intellect
+workable	lucida-ai	TR	Lucida AI
+workable	niva-health-2	US	NIVA Health
+workable	oceansxyz	LK	Oceans
+workable	onyx-capital-group	GB	Onyx Capital Group Limited

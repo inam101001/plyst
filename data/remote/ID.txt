@@ -1,0 +1,75 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	actcareers	CN	Act
+ashby	bjakcareer	GB	Bjak
+ashby	deepgram	US	Deepgram
+ashby	doit	HK	Doit
+ashby	finch	US	Finch Care
+ashby	hightouch-inc	US	Hightouch
+ashby	hostinger	LT	Hostinger
+ashby	idinsight	PH	IDinsight
+ashby	lilt-production	IN	LILT (Production)
+ashby	mobbin.com	SG	Mobbin
+ashby	sensor-tower	US	Sensor Tower
+ashby	sophos	IN	Sophos
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	uipath	US	UiPath
+greenhouse	akuity	US	Akuity
+greenhouse	doitintl	CO	DoiT
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	okx	SG	OKX
+greenhouse	remotepeople	GB	Remote People
+greenhouse	rzr	IN	RZR Global Inc.
+greenhouse	ubiquiti	TW	Ubiquiti
+greenhouse	zscaler	US	Zscaler
+lever	ajax	UA	Ajax Systems
+lever	amarbank	ID	Amar Bank
+lever	ampd-energy	HK	Ampd Energy
+lever	BTSE	TW	BTSE
+lever	csmcy	HR	Columbia Shipmanagement
+lever	getwingapp	PH	Wing Assistant
+lever	pocketfm	JP	Pocket Entertainment Corp
+lever	rws	BR	RWS TrainAI
+lever	tsmg	US	TSMG
+lever	weloglobal	US	Welo Global
+personio	neptune-software	US	Neptune Software
+personio	sfc	NL	SFC
+recruitee	consultdss	GR	dss+
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	lomography	AT	Lomography
+recruitee	marcusevanscareers	US	Marcus Evans
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	tether	GB	Tether Operations Limited
+recruitee	tgs	US	TransPerfect
+teamtailor	cartrackasiacareerpage	PH	Cartrack
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	remotepeople	CA	Remote People
+teamtailor	revalue	GB	Revalue
+teamtailor	smartrecruitment	MT	SmartRecruitment.com
+teamtailor	sperton	NO	Sperton Global AS
+teamtailor	writeedge	SG	Write Edge
+workable	ajaib	ID	Ajaib
+workable	amartha	ID	Amartha
+workable	avomind	DE	Avomind
+workable	azeus-convene	MY	Azeus Convene
+workable	bit-by-bit-inc	ID	Bit by Bit Inc
+workable	botsync-1	IN	Botsync
+workable	caddi	US	CADDi
+workable	chemin	MY	Chemin
+workable	climateworks-foundation-1	ID	ClimateWorks Foundation
+workable	covergo	VN	CoverGo
+workable	elvtrcom	MX	ELVTR
+workable	euromonitor	US	Euromonitor
+workable	gramian	CH	Gramian Consulting Group
+workable	ibmcid	ID	IBMC
+workable	influencemap	BR	InfluenceMap
+workable	intellecthq	AU	Intellect
+workable	keywords-intl1	IN	Keywords Studios
+workable	maker-lab	SG	Maker Lab
+workable	pairedrecruiting	MX	Paired
+workable	reapra-pte-ltd	AU	REAPRA PTE. LTD.
+workable	toloka-ai	US	Mindrift
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	valutico-2	CA	Valutico
+workable	volga-partners	GB	Volga Partners

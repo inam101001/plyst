@@ -1,0 +1,695 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	aaru	US	Aaru
+ashby	acentecom	LT	Acentecom
+ashby	aceve	SE	Aceve
+ashby	Alchemi	US	Alchemi
+ashby	arrive	GB	Arrive
+ashby	asymmetric.re	AR	asymmetric.re
+ashby	attio	GB	Attio
+ashby	burga	LT	BURGA
+ashby	camunda	GB	Camunda
+ashby	cerebras	US	Cerebras Systems
+ashby	clickhouse	US	ClickHouse
+ashby	Clipbook	US	Clipbook
+ashby	cohere	CA	Cohere
+ashby	connectly	AD	Connectly Inc
+ashby	crackenagi	GB	Cracken
+ashby	cuspai	GB	CuspAI
+ashby	dash0	US	Dash0
+ashby	datafold	AD	Datafold
+ashby	dourolabs.xyz	US	Douro Labs
+ashby	drivewealth	US	DriveWealth
+ashby	dtact	NL	DTACT
+ashby	emagine	PL	emagine
+ashby	enode	NO	Enode
+ashby	fieldmaterials	US	Field Materials Inc.
+ashby	finagra	IN	FinAgra
+ashby	founders-factory	GB	Founders Factory
+ashby	fundamental	ES	Fundamental
+ashby	glia	US	Glia
+ashby	GR8-TECH	CY	GR8_TECH
+ashby	heaviside	US	Heaviside Industries
+ashby	hercules	US	Hercules
+ashby	hightouch-inc	US	Hightouch
+ashby	hirehire	GB	hirehire
+ashby	hive-autonomy	GB	HIVE
+ashby	horizon3ai	US	Horizon3 AI
+ashby	HRS	DE	HRS
+ashby	jua	CH	Jua
+ashby	jupus	DE	JUPUS
+ashby	kimarutalent	US	KIMARU Talent
+ashby	Kota	IE	Kota
+ashby	learn-ashby	FR	Learn Ashby (Google Workspace)
+ashby	lilt-production	IN	LILT (Production)
+ashby	linear	US	Linear
+ashby	livekit	US	LiveKit
+ashby	magiceden	AU	Magic Eden
+ashby	meshy	US	Meshy LLC
+ashby	microagi	DE	microagi
+ashby	nebuly	IT	Nebuly
+ashby	nevis	US	Nevis Wealth
+ashby	northflank.com	GB	Northflank
+ashby	notabene	US	Notabene
+ashby	onhires	CY	OnHires
+ashby	opsmill	AD	OpsMill
+ashby	Ouster	US	Ouster
+ashby	parasail	US	Parasail
+ashby	parker	US	Parker Group Inc
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	phrase	GB	Phrase
+ashby	pocket	US	Pocket (YC W26)
+ashby	polygon-labs	US	Polygon Labs
+ashby	prefect	US	Prefect
+ashby	primer.io	ZA	Primer.io
+ashby	rain	US	Rain
+ashby	rescale	US	Rescale
+ashby	rewind	CA	Rewind
+ashby	river	US	River
+ashby	roadsurfer.com	DE	Roadsurfer
+ashby	sanity	US	Sanity
+ashby	scoreplay	FR	ScorePlay
+ashby	simplestudy	PT	SimpleStudy
+ashby	solidgate	UA	Solidgate
+ashby	squads	AD	Squads
+ashby	supabase	US	Supabase
+ashby	tandem-health	SE	Tandem Health
+ashby	testgorilla	NL	TestGorilla
+ashby	textyess	IT	TextYess
+ashby	toogeza	UA	Toogeza
+ashby	Tremendous	US	Tremendous
+ashby	trener-robotics	US	Trener
+ashby	vClusterLabs	US	vCluster Labs
+ashby	vinci	US	Vinci
+ashby	volta	GB	Volta
+ashby	wand-ai	US	Wand Synthesis AI Inc
+ashby	wayflyer	IE	Wayflyer
+ashby	wetravel	NL	WeTravel
+ashby	wincent	CZ	Wincent
+ashby	wonderful	IL	Wonderful
+ashby	xyz-reality	US	XYZ Reality
+greenhouse	541	GB	Form3 (via Otta)
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	affle	AD	Affle
+greenhouse	agency	US	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	alemnafora	AD	Naphora Games Group
+greenhouse	alpaca	CA	Alpaca
+greenhouse	altamiratechnologies	UA	Altamira.ai
+greenhouse	amperon	AD	Amperon
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	armada	US	Armada
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	atariinc	IN	Atari, Inc.
+greenhouse	autoproff	DK	AutoProff
+greenhouse	axon	US	Axon
+greenhouse	baringa	GB	Baringa
+greenhouse	bayasystems	US	Baya Systems
+greenhouse	benjamin	AD	Benjamin
+greenhouse	bidease	CN	Bidease
+greenhouse	bitmovin	US	Bitmovin
+greenhouse	boomilp	US	Boomi
+greenhouse	boosta	UA	Boosta
+greenhouse	burnt	AD	XION
+greenhouse	bvnk	ES	BVNK
+greenhouse	bybit	MY	Bybit
+greenhouse	calif	AD	Calif
+greenhouse	canonical	UG	Canonical
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	catawiki	NL	Catawiki
+greenhouse	catonetworks	IL	Cato Networks
+greenhouse	chainguard	US	Chainguard
+greenhouse	clariness	DE	Clariness
+greenhouse	clevr	NL	CLEVR
+greenhouse	cloudbeds	MX	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
+greenhouse	cognite	IN	Cognite - AI for Industry
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	colabsoftware	US	CoLab Software
+greenhouse	consensys	US	Consensys
+greenhouse	constellrgmbh	DE	Constellr GmbH
+greenhouse	constructorknowledg	BG	Constructor Knowledge
+greenhouse	coreweaveu	GB	CoreWeave Europe
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	delartech	US	Delart
+greenhouse	e2openllc	AD	e2open
+greenhouse	easyship	GB	Easyship
+greenhouse	edb	AD	EDB
+greenhouse	edgeconnex	US	EdgeConneX
+greenhouse	eh2	US	Electric Hydrogen
+greenhouse	elastic	US	Elastic
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	enchargeai36	IN	EnCharge AI
+greenhouse	eositsolutions	US	EOS https://app2.greenhouse.io/job_boards/4008206002/settings
+greenhouse	eqtpartners	SE	EQT Group
+greenhouse	ethernovia	IN	Ethernovia, Inc.
+greenhouse	everway	GB	Everway
+greenhouse	ewor	US	EWOR GmbH
+greenhouse	exeinspa	IT	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	ES	FeverUp
+greenhouse	fgsglobal	US	FGS Global
+greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
+greenhouse	form3	GB	Form3 - External
+greenhouse	formativgroup	US	FormativGroup
+greenhouse	geniussports	US	Genius Sports
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	goodman	BE	Goodman
+greenhouse	gradle	AD	Gradle Technologies
+greenhouse	greynoiseintelligence	DE	GreyNoise Intelligence
+greenhouse	halcyon	US	Halcyon
+greenhouse	highmetric	US	NewRocket
+greenhouse	highradius	IN	HighRadius
+greenhouse	hops	AD	Hops
+greenhouse	hsogroupbv	NL	HSO Group B.V.
+greenhouse	humansignal	DE	HumanSignal
+greenhouse	imc	US	IMC
+greenhouse	impact	US	Impact.com
+greenhouse	incadigitalinc	US	Inca Digital, Inc.
+greenhouse	indiecampers	IT	Indie Campers
+greenhouse	indiecampers-linkedin	PT	Indie Campers | LinkedIn
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	ipfabric	CZ	IP Fabric
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	isaraerospace	DE	Isar Aerospace SE
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	justmarkets_tech	AD	JustMarkets Tech
+greenhouse	jwp	MK	JWX
+greenhouse	kayzen	DE	Kayzen
+greenhouse	map	DK	VML MAP
+greenhouse	mariadbplc	BG	MariaDB plc
+greenhouse	mesh	US	Mesh
+greenhouse	microblink	HR	Microblink
+greenhouse	minio	US	MinIO
+greenhouse	moovvhealthbv	AD	Moovv Health BV
+greenhouse	nearai	AD	Near AI
+greenhouse	nebius	US	Nebius
+greenhouse	netcracker	BR	Netcracker
+greenhouse	nix	UA	N-iX
+greenhouse	nlighten	DE	nLighten
+greenhouse	nordicnaturals	US	Nordic Naturals
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	ES	Nuitée
+greenhouse	okx	SG	OKX
+greenhouse	onapsis	RO	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	US	OPSWAT
+greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	peakdesign	AD	Peak Design
+greenhouse	picarroinc	US	Picarro, Inc
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	pingidentity	US	Ping Identity
+greenhouse	pleased	AD	Pleased Technologies
+greenhouse	polyai	US	PolyAI
+greenhouse	protonai	US	Proton.ai
+greenhouse	psl	DK	Pearson Spectre Litt
+greenhouse	radianarc	AD	Radian Arc
+greenhouse	rapidsos	US	RapidSOS
+greenhouse	referralsuseonly	US	Referral Board
+greenhouse	remotepeople	GB	Remote People
+greenhouse	roller	AU	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	sectoralarmportugal	ES	Sector Alarm
+greenhouse	sentinellabs	US	SentinelOne
+greenhouse	seranking	AD	SE Ranking
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sharkninjaoperatingllc	US	SharkNinja
+greenhouse	simula	NO	Simula Research Laboratory
+greenhouse	simulamet	NO	SimulaMet
+greenhouse	singlestore	US	SingleStore
+greenhouse	skdse	DE	STARK (STARK Defence)
+greenhouse	soficonv	BE	Sofico
+greenhouse	sohohouseco	US	Soho House & Co.
+greenhouse	sourceability	HU	Sourceability
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	spotme	AD	SpotMe
+greenhouse	swordhealth	PT	Sword
+greenhouse	testlio	US	Testlio
+greenhouse	timeleft	ES	Timeleft
+greenhouse	tripledotstudios	PL	Tripledot Studios
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	twindo	AD	Twindo
+greenhouse	veracyte	US	Veracyte
+greenhouse	voy	GB	Voy
+greenhouse	webbing	LV	Webbing
+greenhouse	welearn	AR	WeLearn
+greenhouse	wirelesslogic	GB	Wireless Logic
+greenhouse	wolt	DE	Wolt - English
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	wpp	IN	WPP
+greenhouse	wppmedia	GB	WPP Media
+greenhouse	zencoder	AD	Zencoder
+greenhouse	zenrows	AD	Zenrows
+greenhouse	zscaler	US	Zscaler
+lever	ampeco-global	BG	Ampeco Ltd
+lever	aquabyte	NO	Aquabyte
+lever	bekk	NO	Bekk
+lever	dnb	US	Dun & Bradstreet
+lever	getwingapp	PH	Wing Assistant
+lever	global-cxm	FI	Global Commissioning
+lever	ircagroup	US	Irca Group
+lever	laminarprojects	GB	Laminar Projects
+lever	netlight	DE	Netlight
+lever	quantco-	DE	QuantCo
+lever	rws	BR	RWS TrainAI
+lever	tsmg	US	TSMG
+lever	viseven	PL	Viseven
+lever	volta-medical	FR	Volta Medical
+lever	weloglobal	US	Welo Global
+lever	westernacher	IN	Westernacher Consulting
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	aeventyr	NO	Æventyr1 AS
+manatal	artemis-search-selection	NO	Artemis Search & Selection AS
+manatal	assetara-limited	DE	Assetara Limited
+manatal	cb-talents	PT	CB Talents SP
+manatal	cbt-7	PT	Cross Border Talents
+manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	cbtalents-12	PT	Nexusbal
+manatal	cbtalents-71	GR	Cross Border Talents
+manatal	cbtalents-78	PT	AVEC Human Resources Services
+manatal	cherryconsulting	US	Cherry Consulting
+manatal	claritycx-solutions	DE	ClarityCX Solutions
+manatal	cross-border-talents-22	DE	Cross Border Talents
+manatal	cross-border-talents-23	GR	Cross Border Talents
+manatal	cross-border-talents-25	PT	Cross Border Talents
+manatal	cross-border-talents-35	PT	Cross Border Talents
+manatal	cross-border-talents-54	PT	Cross Border Talents
+manatal	cross-border-talents-7	PT	Cross Border Talents
+manatal	cross-border-talents-86	PT	Cross Border Talents
+manatal	data-science-careers	DK	Data Science Careers
+manatal	devop1	DE	Devop.One
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	fh-collective	ES	FH Collective Academy
+manatal	filipinas-global-multi-services-inc	LT	Filipinas-Global Multi-Services Inc.
+manatal	greentec-recruitment	FI	GreenTec Recruitment
+manatal	itc-worldwide-info	US	ITC WORLDWIDE
+manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
+manatal	itproposal	NL	Itproposal
+manatal	jobber-i-norge	NO	Jobber i Norge
+manatal	languagebear	JP	Languagebear
+manatal	letsreg	NO	LetsReg
+manatal	mandagai	NO	Mandag.AI
+manatal	nordicrecruiters	DE	Nordicrecruiters
+manatal	norinteu	NO	Norint Sp. z o.o.
+manatal	quarsh	GB	Quarsh
+manatal	rekrutteringspartner	NO	Rekrutteringspartner
+manatal	scale-jet	UA	ScaleJet
+manatal	source-code	CA	Source Code
+manatal	telus-international	IN	Telus International
+manatal	ventimiguis	PT	VENTIMIGUIS
+manatal	wsmjobs	PL	WILHELMSEN SHIP MANAGEMENT
+personio	amberalerteurope	AD	AMBER Alert Europe
+personio	benda	AD	Benda Motor Europe
+personio	c4a8	DE	glueckkanja AG
+personio	cycloid	GB	Cycloid
+personio	fuhrmann	NO	Fuhrmann Nutzfahrzeuge Service GmbH
+personio	ibec	AD	Ibec
+personio	impactacoustic	DE	ImpactAcoustic
+personio	inspace	NL	InSpace
+personio	netpresenter	AD	Netpresenter
+personio	schwer-fittings-gmbh	CZ	Schwer Fittings GmbH
+personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	soccagroup	HR	SOCCA GROUP
+personio	sport-import-gmbh	DE	Sport Import GmbH
+personio	syroco	FR	Syroco
+recruitee	ansettras	NO	Ansettr AS
+recruitee	antire	NO	Antire
+recruitee	balchem	NL	Balchem
+recruitee	blueye	NO	Blueye Robotics AS
+recruitee	consultdss	GR	dss+
+recruitee	customssupport	DE	Customs Support Group
+recruitee	kantega	NO	Kantega
+recruitee	kinly	US	Kinly
+recruitee	lbb	DK	LAKRIDS BY BÜLOW
+recruitee	loyaltykey	DK	Loyalty Key A/S
+recruitee	marktlink	NL	Marktlink
+recruitee	otovo	US	Otovo
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	tampnet	NL	Tampnet AS
+recruitee	testerwork	US	Tester Work
+recruitee	tgs	US	TransPerfect
+teamtailor	2care	NO	2Care
+teamtailor	2ho	NO	Hålogaland Helse og Omsorg
+teamtailor	4servicecamp	NO	4Service Camp
+teamtailor	4subsea	NO	4Subsea
+teamtailor	abax	SE	ABAX
+teamtailor	abgsc	NO	ABG Sundal Collier
+teamtailor	absolutionsas	NO	Ability
+teamtailor	activebrands	NO	Active Brands AS
+teamtailor	adecco-no	NO	Adecco Select
+teamtailor	aenergi	NO	Å Energi
+teamtailor	aider	NO	AIDER
+teamtailor	aihospitality	NO	AI Hospitality
+teamtailor	akerbiomarine-amby	US	Aker BioMarine
+teamtailor	alvaindustries	NO	Alva Industries
+teamtailor	amploy	DK	Amploy AS
+teamtailor	anicuraglobal	DE	AniCura Group
+teamtailor	aofost	NO	AOF Østlandet
+teamtailor	aofvast	NO	Tirna
+teamtailor	aoitgroup-1719309706	IN	A&O IT Group
+teamtailor	aritmaas	NO	Aritma
+teamtailor	arkbokhandel	NO	ARK Bokhandel
+teamtailor	arva	NO	Arva AS
+teamtailor	askimmysenror	NO	Askim & Mysen Rør
+teamtailor	assessit	NO	Assessit
+teamtailor	avantas	NO	Avantas AS
+teamtailor	avoconsulting	NO	Avo Consulting
+teamtailor	b2impactgroup	NO	B2 Impact Group
+teamtailor	badenochandclark	NO	LHH
+teamtailor	bearingpoint	NO	BearingPoint Norway
+teamtailor	bergehus	NO	Strix Televisjon
+teamtailor	betterbusiness	NO	Better Business Norge
+teamtailor	bigbite	NO	Big Bite
+teamtailor	birnpartners	DK	Birn+Partners
+teamtailor	bitastad	NO	Bitastad
+teamtailor	bjerck-1650370870	NO	Bjerck Restaurant & Bar
+teamtailor	blank	NO	Blank AS
+teamtailor	blindeforbundet	NO	Norges Blindeforbund
+teamtailor	blugiallo-1735384410	NO	BLUGIALLO
+teamtailor	bonliva	NO	Bonliva
+teamtailor	bredvid	NO	Bredvid
+teamtailor	brightanalytics-1744620834	BE	BrightAnalytics
+teamtailor	bulk	NO	Bulk
+teamtailor	burgerkingno	NO	Burger King Norge
+teamtailor	cabonlinenorgeas	NO	Cabonline Norge AS
+teamtailor	camatec	SE	Camatec
+teamtailor	cambi	GB	Cambi
+teamtailor	cares	NO	Cares AS
+teamtailor	cavalforsikring	NO	Caval Forsikring AS
+teamtailor	cepheo	DK	Cepheo
+teamtailor	certegonorge	NO	CERTEGO Norge
+teamtailor	chemringnobel	NO	Chemring Nobel
+teamtailor	codento	SE	Codento
+teamtailor	coinpoker	GB	CoinPoker
+teamtailor	columbusglobal-1662045811	SE	Columbus
+teamtailor	columbusnorge	NO	Columbus Norway
+teamtailor	compassgroupkonsern-1748245318	NO	Compass Group Norge konsern
+teamtailor	computasno	NO	Computas (Norge)
+teamtailor	consat	SE	Consat
+teamtailor	crowe	NO	Crowe Norway
+teamtailor	cruitas-1740141690	NO	Cruit AS
+teamtailor	davidkennedyrecruitment	GR	David Kennedy Recruitment
+teamtailor	decades	NO	Decades
+teamtailor	decapeople	NO	Deca People
+teamtailor	delange	NO	de Lange Tech & Executive Search
+teamtailor	dennestranda	NO	Denne Stranda
+teamtailor	digg	NO	Digg
+teamtailor	digiflowas	NO	Digiflow AS
+teamtailor	digitalpersonal	NO	DigitalPersonal
+teamtailor	dips	NO	DIPS AS
+teamtailor	ebujobs	CH	EBU
+teamtailor	ecoonline	GB	EcoOnline
+teamtailor	ecura	NO	Ecura BPA
+teamtailor	ecurabooghabilitering	NO	Ecura Bo og Habilitering
+teamtailor	eerpoland	PL	EER Poland
+teamtailor	effeeinduction	NO	Effee
+teamtailor	eidel	NO	Eidel
+teamtailor	eikservering	NO	Friends Hospitality Group
+teamtailor	eir-1748245248	NO	Eir
+teamtailor	elevatepeople	NO	Elevate People
+teamtailor	eltorqueas	NO	Eltorque AS
+teamtailor	embriq	NO	Embriq
+teamtailor	empet	NO	Empet
+teamtailor	enira	NO	Ernströmgruppen
+teamtailor	enora	NO	Enora
+teamtailor	envidannorway	NO	Envidan Norway
+teamtailor	etniaeyewear	ES	Etnia Barcelona
+teamtailor	evat	NO	EVAT
+teamtailor	eworgmbh	GB	EWOR GmbH
+teamtailor	face2face-norge	NO	Face2face Creatives Norge
+teamtailor	fairgroup	NO	Fair Group
+teamtailor	fbs	NO	Ocab AS
+teamtailor	fenixoutdoor	DE	Fenix Outdoor
+teamtailor	findlygroup	NO	Findly Group
+teamtailor	findus	NO	Findus
+teamtailor	firesafeas	NO	Firesafe AS
+teamtailor	firi-1744367250	NO	Firi
+teamtailor	firstcamp	SE	First Camp
+teamtailor	firstrate	NO	Firstrate Consulting
+teamtailor	fonngroup	NO	Fonn Group AS
+teamtailor	foodoranorway	NO	foodora Norway
+teamtailor	formue	DK	Formue
+teamtailor	fourfmab	NO	Four FM AB
+teamtailor	foxway	EE	Foxway
+teamtailor	framsiktas	NO	Framsikt AS
+teamtailor	fremtind	NO	Fremtind Forsikring
+teamtailor	fremtind-amby	NO	Fremtind
+teamtailor	froygruppen	NO	Frøy
+teamtailor	gardasikring-1680588900	NO	Heras Norway AS
+teamtailor	geodata	NO	Geodata
+teamtailor	gigantesalmonrodoyas	NO	Gigante Salmon Rødøy AS
+teamtailor	grantthornton	SE	Grant Thornton Sweden
+teamtailor	greenpeacenordic	DK	Greenpeace Nordic
+teamtailor	greenstepoy	FI	Greenstep
+teamtailor	griegmaritimegroup	NO	Grieg Maritime Group
+teamtailor	gulesider	NO	Robin
+teamtailor	haegercarlsson	SE	Haeger & Carlsson | Executive Search & Interim AB
+teamtailor	hammerhanborgnorge	NO	Hammer & Hanborg Norge
+teamtailor	handverksgruppen	NO	Håndverksgruppen Norge
+teamtailor	handy	NO	Handy
+teamtailor	hartmarkexecutivesearch	NO	Hartmark Executive
+teamtailor	headonrekruttering-1740643730	NO	Headon Rekruttering
+teamtailor	heltopplagt	NO	Helt Opplagt på jobben
+teamtailor	hent	NO	HENT
+teamtailor	highsoft	NO	Highsoft
+teamtailor	hofseth	NO	Hofseth
+teamtailor	huawei	FI	Huawei Sweden
+teamtailor	hudsonnordic	NO	Hudson Nordic
+teamtailor	huseierneslandsforbund	NO	Huseierne
+teamtailor	idunindustri	NO	Idun Gruppen
+teamtailor	iloq	FI	iLOQ
+teamtailor	impact-1612791409	DK	IMPACT
+teamtailor	instabee	SE	Instabee
+teamtailor	interteksemkoab	SE	Intertek
+teamtailor	iopas	NO	IoP AS
+teamtailor	iopkredinor	NO	IoP - Kredinor
+teamtailor	iopstepsolutions	NO	IoP - Step Solutions
+teamtailor	issinternational	IT	ISS International SpA
+teamtailor	ivysales-1734427104	NO	IVY
+teamtailor	jobsbynordics	ES	Jobs By Nordics
+teamtailor	johnsenrekruttering-1724310330	NO	Johnsen rekruttering og rådgivning AS
+teamtailor	jordbaerpikene	NO	Jordbærpikene
+teamtailor	kavlinorge	NO	Kavli Norge
+teamtailor	kjell	SE	Kjell & Company
+teamtailor	knightecgroup	SE	Knightec Group Sweden
+teamtailor	kompisrestauranter	NO	Kompis restauranter
+teamtailor	kondomerietnorge	NO	Kondomeriet
+teamtailor	kroproduksjon	NO	Kro Produksjon AS
+teamtailor	krushtech	NO	Krush Tech
+teamtailor	kulturhoder	NO	Kulturhoder
+teamtailor	kurppahosk	SE	Kurppa Hosk
+teamtailor	lager157	DK	Lager 157
+teamtailor	lajeas	NO	Laje AS
+teamtailor	lakarleasing	NO	LäkarLeasing
+teamtailor	lifenorge	NO	Life Norge AS
+teamtailor	lindbak	NO	Lindbak
+teamtailor	litranorge	NO	Litra
+teamtailor	lolamaria	NO	Lola Maria
+teamtailor	loomisnorge	NO	Loomis Norge
+teamtailor	lostacos	NO	Los Tacos
+teamtailor	maersk	NO	Maersk
+teamtailor	magnetexecutivesearch	NO	Magnet Executive Search
+teamtailor	mantena	NO	Mantena
+teamtailor	marianila	SE	Maria Nila
+teamtailor	marstrand	NO	Marstrand
+teamtailor	match	NO	MATCH
+teamtailor	matriks	NO	Matriks
+teamtailor	mediaplanet	BE	Mediaplanet
+teamtailor	mediatelemarketing1	NO	Media Telemarketing AS
+teamtailor	melbyeskandinavia	NO	Melbye Group
+teamtailor	memira	NO	Memira
+teamtailor	mentorpartner	NO	Mentor Partner AS
+teamtailor	mesta	NO	Mesta
+teamtailor	milientsoftware	GB	Milient Software
+teamtailor	miogruppen	NO	Mio BPA
+teamtailor	mioomsorg	NO	Mio Omsorg
+teamtailor	moldenaeringsforum	NO	Trainee i Molderegionen (TiM)
+teamtailor	monster	NO	Monster AS
+teamtailor	montel	NO	Montel
+teamtailor	monterro	SE	Monterro
+teamtailor	motebookingnorge-1745416454	NO	Møtebooking Norge
+teamtailor	mynt	SE	Mynt
+teamtailor	naturkompaniet	SE	Naturkompaniet
+teamtailor	nent	SE	Viaplay Group
+teamtailor	nepswitchboardsas	NO	Nep Switchboards AS
+teamtailor	netlifedesign	NO	Netlife Design
+teamtailor	netnordicgroupas	NO	NetNordic Norway
+teamtailor	newsecgroup	SE	Newsec
+teamtailor	newsecnorway	NO	Newsec i Norge
+teamtailor	nobiaab-hth	DK	Nobia
+teamtailor	nobinagroup	SE	Nobina Group
+teamtailor	nofence	NO	Nofence
+teamtailor	noisolation	GB	No Isolation
+teamtailor	norasondegruppen	NO	Norasondegruppen
+teamtailor	norce	NO	NORCE Research AS
+teamtailor	nordicepod	PT	Nordicepod
+teamtailor	nordlaks	NO	Nordlaks
+teamtailor	norionbankgroup	SE	Norion Bank Group
+teamtailor	norkart	NO	Norkart
+teamtailor	norse	GB	Flynorse
+teamtailor	norskhelsenett	NO	Norsk helsenett
+teamtailor	nortrade	NO	SIA Nortrade
+teamtailor	norwegianloyaltycoas	NO	Spenn
+teamtailor	novaform	NO	Novaform
+teamtailor	nteas	NO	NTE AS
+teamtailor	nudiejeans-1624353382	SE	Nudie Jeans
+teamtailor	nyeogklokehoder	NO	Nye og Kloke Hoder
+teamtailor	octannklinikker	NO	OC Tannklinikker
+teamtailor	oda-1713716326	NO	Oda
+teamtailor	omexomno	NO	Omexom Østlandet
+teamtailor	omexomsor	NO	Omexom Sør
+teamtailor	omfjeld-1665829229	NO	Ø.M. Fjeld
+teamtailor	omgno	NO	Omnicom Media Group Norway
+teamtailor	omnimodas	NO	OmniMod AS
+teamtailor	omnistaff	SE	Omnistaff
+teamtailor	omny	NO	Omny
+teamtailor	operanorway	PL	Opera
+teamtailor	opplandelektro	NO	Oppland Elektro
+teamtailor	optioincentives	GB	Optio Incentives
+teamtailor	orklafood-ingredients	NO	Orkla Food Ingredients
+teamtailor	oseb	NO	Oslo Entreprenørbedrift AS
+teamtailor	oslobuss	NO	Oslobuss
+teamtailor	oslomurmester	NO	Oslo Murmesterbedrift AS
+teamtailor	paretosecurities	DE	Pareto Securities
+teamtailor	paysend	RS	Paysend
+teamtailor	peakperformance	SE	Peak Performance
+teamtailor	pearlgroup-1648036920	SE	Pearl Group
+teamtailor	pedagogiskbemanning	NO	Pedagogisk Bemanning
+teamtailor	peoplemademachines	NO	People Made Machines
+teamtailor	pinchonationnorway	NO	Pincho Nation Norway
+teamtailor	polestar	SE	Polestar
+teamtailor	precisdigital	SE	Precis
+teamtailor	prevas	SE	Prevas
+teamtailor	proactima	NO	Proactima
+teamtailor	protectorforsikringnorge	NO	Protector Forsikring Norge
+teamtailor	protectvakthold	NO	Protect Vakthold
+teamtailor	psssecuritas	NO	PSS Securitas
+teamtailor	puzzel	DK	Puzzel
+teamtailor	qflow	SE	Qflow Group
+teamtailor	recruit4work	ES	Recruit4Work SL
+teamtailor	recruiter	NO	Recruiter
+teamtailor	redepeople	NO	Rede People AS
+teamtailor	rekomgroup	GB	Rekom Denmark
+teamtailor	rekryteringsspecialisten	SE	Rekryteringsspecialisten
+teamtailor	remarkableas	NO	reMarkable
+teamtailor	rototiltpn	SE	Rototilt Group
+teamtailor	sabrura	NO	Sabrura Sticks & Sushi
+teamtailor	sagaregnskapogradgivningas	NO	Saga Regnskap og Rådgivning AS
+teamtailor	salesjobs	NO	SalesJobs
+teamtailor	saltenaqua	NO	Salten Aqua-gruppen
+teamtailor	samblagroupab	FI	Sambla Group
+teamtailor	scaleupxq	NO	ScaleupXQ
+teamtailor	schibsted	SE	Schibsted
+teamtailor	sdworxgroup	BE	SD Worx Group
+teamtailor	sdworxnv	DE	SD Worx
+teamtailor	selectanorway	NO	Selecta Norway
+teamtailor	sensiono	NO	Sensio
+teamtailor	sikkerbemanning-1686084228	NO	Sikker Bemanning AS
+teamtailor	silverspin	AD	Silverspin
+teamtailor	simployergroup	SE	Simployer
+teamtailor	skagerakconsulting	NO	Skagerak Consulting
+teamtailor	skagerakenergias	NO	Skagerak Energi AS
+teamtailor	skagerakenergias-lede	NO	Skagerak Energi AS
+teamtailor	sofigategroupoy	SE	Sofigate
+teamtailor	solsteingruppen	NO	Solstein Gruppen
+teamtailor	solsteingruppen-agehaverstad	NO	Solstein Gruppen
+teamtailor	solsteingruppen-concreti	NO	Solstein Gruppen
+teamtailor	solsteingruppen-fronbygg	NO	Solstein Gruppen
+teamtailor	solsteingruppen-gjerdalenentreprenor	NO	Solstein Gruppen
+teamtailor	solsteingruppen-multibygg	NO	Solstein Gruppen
+teamtailor	solsteingruppen-solsteininfra	NO	Solstein Gruppen
+teamtailor	sonatas	NO	Sonat AS
+teamtailor	sparxbranding	NO	Sparx Branding
+teamtailor	spenst	NO	Spenst
+teamtailor	sperre	NO	Sperre Executive Search
+teamtailor	sperton	NO	Sperton Global AS
+teamtailor	spoonas	NO	Spoon AS
+teamtailor	squarehead-1737641916	NO	Squarehead Technology
+teamtailor	squeeze	NO	Squeeze
+teamtailor	starsuite	NO	Star Information Systems
+teamtailor	stendias	NO	Stendi AS
+teamtailor	storenorskeas	NO	Store Norske
+teamtailor	stretchnorge	NO	Stretch i Norge
+teamtailor	sundaypower	NO	Sunday Power
+teamtailor	surplusmap	NO	surplusmap
+teamtailor	svalneratlasgroup	NL	Svalner Atlas | Advisors
+teamtailor	synoptikgroupnorway-brilleland	NO	Synoptik Norge - Interoptik & Brilleland
+teamtailor	synoptikgroupnorway-interoptik	NO	Synoptik Norge - Interoptik & Brilleland
+teamtailor	taketaketake-amby	NO	Take Take Take
+teamtailor	talentfix	NO	TalentFix
+teamtailor	tba	NO	tba
+teamtailor	tcogroup	NO	Innovex
+teamtailor	telenorlinx-1750856670	NO	Telenor Linx AS
+teamtailor	telenorsharedservices	SE	Telenor
+teamtailor	teleplanglobe	NO	Teleplan Globe
+teamtailor	thales	NO	Thales Norway
+teamtailor	thecompanyname	GB	Company Name
+teamtailor	theqrillcompanyas-1739371866	NO	The QRILL Company AS
+teamtailor	thermaindustrias	NO	Therma Industri AS
+teamtailor	thongruppen	NO	Thon Gruppen
+teamtailor	tidebuss-1740985632	NO	Tide AS
+teamtailor	tipgroup	DE	TIP GROUP
+teamtailor	traftec	NO	Traftec
+teamtailor	traineetrondelag	NO	Trainee Trøndelag
+teamtailor	triggeroslo	NO	Trigger Oslo
+teamtailor	tripletexas	NO	Tripletex AS
+teamtailor	tv2	NO	TV 2
+teamtailor	twodaynorway	NO	Twoday Norway
+teamtailor	ubiqaerospace	NO	Ubiq Aerospace
+teamtailor	unger-1704269643	NO	Unger Fabrikker
+teamtailor	unleash-amby	NO	Unleash
+teamtailor	urbanitaliangroupab	SE	Urban Italian Group
+teamtailor	veidekke	NO	Veidekke
+teamtailor	vektorconsultingas	NO	Vektor Consulting AS
+teamtailor	veloxelectronordics	NO	Velox Electro Nordics AS
+teamtailor	vic	NO	VIC
+teamtailor	viewledger-1678201118	NO	VIEW Group
+teamtailor	villoid-1646735690	NO	VILLOID
+teamtailor	visere	NO	Visere
+teamtailor	visiconsultingas	NO	VISI Consulting AS
+teamtailor	vismaenterpriseas	NO	Visma Enterprise AS
+teamtailor	vismasoftwareinternationalas	NO	Visma Software International AS
+teamtailor	vitechuvudsida	NL	Vitec Software Group
+teamtailor	volue	DE	Volue
+teamtailor	werkstanorge	NO	Werksta Norge
+teamtailor	wiersholm	NO	Wiersholm
+teamtailor	wwfverdensnaturfond	NO	WWF Verdens naturfond
+teamtailor	xait	GB	Xait
+teamtailor	xxlnorge	NO	XXL Norge
+teamtailor	zeekreu	NL	Zeekr EU
+workable	cloudfactory	US	CloudFactory
+workable	crossbordertalents	PT	Cross Border Talents
+workable	cxg	FR	CXG
+workable	dof	AU	DOF
+workable	enermech	US	EnerMech
+workable	evolution-security1	GB	Evolution Security
+workable	goodtime	GR	Goodtime International Entertainment
+workable	intellecthq	AU	Intellect
+workable	intertek	IT	Intertek
+workable	inventura	NO	Inventura
+workable	kahoot	DK	Kahoot!
+workable	karohealthcare	SE	Karo Healthcare
+workable	mercier-consultancy-group	GR	Mercier Consultancy Group
+workable	navarino	GR	Navarino
+workable	newcode	US	Newcode.ai
+workable	next-job-abroad	GR	Next Job Abroad
+workable	rydoo	BE	Rydoo
+workable	rystad-energy	IN	Rystad Energy
+workable	saleshub	SE	Saleshub
+workable	slb	NO	SLB Capturi
+workable	strise	NO	Strise
+workable	testronic	PL	Testronic
+workable	toloka-ai	US	Mindrift
+workable	viva	GR	Viva.com
+workable	volga-partners	GB	Volga Partners

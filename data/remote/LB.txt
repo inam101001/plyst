@@ -1,0 +1,56 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	acentecom	LT	Acentecom
+ashby	camunda	GB	Camunda
+ashby	dash0	US	Dash0
+ashby	drivewealth	US	DriveWealth
+ashby	hercules	US	Hercules
+ashby	kimarutalent	US	KIMARU Talent
+ashby	livekit	US	LiveKit
+ashby	notabene	US	Notabene
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	supabase	US	Supabase
+ashby	vClusterLabs	US	vCluster Labs
+ashby	wetravel	NL	WeTravel
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	akuity	US	Akuity
+greenhouse	alpaca	CA	Alpaca
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	axios	US	Axios
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	edb	AD	EDB
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	kayzen	DE	Kayzen
+greenhouse	minio	US	MinIO
+greenhouse	okx	SG	OKX
+greenhouse	remotepeople	GB	Remote People
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	testlio	US	Testlio
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	AD	Zenrows
+lever	freebalance.com	PL	FreeBalance
+recruitee	career.dbfinancial.ae	IN	DB Financial
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	kodland	PL	Kodland
+recruitee	parent	AE	Parent ApS
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	supersub	AE	Supersub
+teamtailor	tribebuilders	JO	Tribe Wellness
+workable	client-accelerators	US	Client Accelerators
+workable	division50	US	division50
+workable	exus	PH	EXUS
+workable	mathspace	AU	Mathspace
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	shadow-light-studios	MX	Shadow Light Studios

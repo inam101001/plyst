@@ -1,0 +1,60 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	airwallex	US	Airwallex
+ashby	auror	NZ	Auror
+ashby	deaa6ad2-d184-436b-b69e-17f761da1d94	US	Spring Health
+ashby	deepgram	US	Deepgram
+ashby	elevenlabs	GB	ElevenLabs
+ashby	engflow	US	EngFlow
+ashby	finch	US	Finch Care
+ashby	flex	US	Flex
+ashby	halter	NZ	Halter
+ashby	HighlightTA	CA	HighlightTA
+ashby	hightouch-inc	US	Hightouch
+ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
+ashby	lime	US	Lime
+ashby	neuphonic	GB	Neuphonic
+ashby	orchard	US	Orchard Robotics
+ashby	partly.com	US	Partly
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	xero	CA	Xero
+greenhouse	akuity	US	Akuity
+greenhouse	arizeai	US	Arize AI
+greenhouse	bitwarden	US	Bitwarden
+greenhouse	censys	US	Censys
+greenhouse	discord	US	Discord
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	leolabsinc	US	LeoLabs, Inc.
+greenhouse	okx	SG	OKX
+greenhouse	pfm	US	Precision for Medicine
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	remotepeople	GB	Remote People
+greenhouse	res	US	Resource Environmental Solutions LLC
+lever	90seconds	NZ	90 Seconds
+lever	Flex	US	Flex
+lever	parallelwireless	IL	Parallel Wireless
+lever	rws	BR	RWS TrainAI
+lever	tsmg	US	TSMG
+lever	weloglobal	US	Welo Global
+personio	neptune-software	US	Neptune Software
+recruitee	eworgmbh	US	EWOR GmbH
+teamtailor	crimsonacademy	NZ	Crimson Academies
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	handymaninteractive	NZ	HI Technology & Innovation
+teamtailor	livestockimprovementcorporation	NZ	Livestock Improvement Corporation (LIC)
+teamtailor	profitabletradie	AU	Profitable Tradie
+teamtailor	skillonnet-1744715103	CY	SkillOnNet
+teamtailor	theboundary	NZ	The Boundary
+workable	azeus-convene	MY	Azeus Convene
+workable	centorrino-technologies	AU	Centorrino Technologies
+workable	centrapay	NZ	Centrapay
+workable	d2b-1	PH	D2B
+workable	datacom1	NZ	Datacom
+workable	education-perfect	NZ	Education Perfect
+workable	huzzle	ZA	Huzzle
+workable	intellecthq	AU	Intellect
+workable	legalvision	AU	LegalVision
+workable	mathspace	AU	Mathspace
+workable	reapra-pte-ltd	AU	REAPRA PTE. LTD.
+workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	volga-partners	GB	Volga Partners

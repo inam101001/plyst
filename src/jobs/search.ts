@@ -45,6 +45,7 @@ export type Run = {
 
 type Cursor = { of: string; done: string[] };
 
+const gone = (error: unknown) => error instanceof FeedError && (error.status === 404 || error.status === 410);
 const keyOf = (employer: Employer) => `${employer.system}/${employer.slug}`;
 const said = (error: unknown) =>
   error instanceof FeedError ? error.message : error instanceof Error && error.name === "TimeoutError" ? "took too long" : "did not answer";
@@ -96,6 +97,7 @@ export async function search(run: Run): Promise<Report> {
     try {
       await readEmployer(run, employer, cities);
     } catch (error) {
+      if (gone(error)) run.cache.closeMissing(keyOf(employer), new Set());
       failed(employer.name, said(error));
     }
     update();
@@ -127,8 +129,9 @@ export async function search(run: Run): Promise<Report> {
             inARow = 0;
             report.read++;
           } catch (error) {
-            if (error instanceof FeedError && (error.status === 404 || error.status === 410)) {
+            if (gone(error)) {
               inARow = 0;
+              run.cache.closeMissing(keyOf(employer), new Set());
               report.gone++;
             } else {
               // Left for the next search, so that a source that is down for a night loses nothing.

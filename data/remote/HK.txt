@@ -1,0 +1,66 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	0g	SG	0g Labs
+ashby	actcareers	CN	Act
+ashby	artsy	US	Artsy
+ashby	bjakcareer	GB	Bjak
+ashby	chainlink-labs	US	Chainlink Labs
+ashby	codex	AR	Codex
+ashby	deepgram	US	Deepgram
+ashby	doit	HK	Doit
+ashby	finch	US	Finch Care
+ashby	grvt	SG	GRVT TECHNOLOGIES
+ashby	hightouch-inc	US	Hightouch
+ashby	kayak	US	KAYAK
+ashby	lilt-production	IN	LILT (Production)
+ashby	n1	US	N1
+ashby	onhires	CY	OnHires
+ashby	Payward	US	Payward
+ashby	polaroid	DE	Polaroid
+ashby	reap	HK	Reap
+ashby	sensor-tower	US	Sensor Tower
+ashby	solidgate	UA	Solidgate
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	voyfai	DE	Voyfai
+greenhouse	akuity	US	Akuity
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	okx	SG	OKX
+greenhouse	pfm	US	Precision for Medicine
+greenhouse	pingcap	JP	TiDB
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	remotepeople	GB	Remote People
+greenhouse	teachforall	HK	Teach For All
+greenhouse	token2049	HK	TOKEN2049
+greenhouse	vaynermedia	US	VaynerMedia LLC
+greenhouse	zscaler	US	Zscaler
+lever	90seconds	NZ	90 Seconds
+lever	animocabrands	HK	Animoca Brands Limited
+lever	binance	AE	Binance
+lever	BTSE	TW	BTSE
+lever	certik	US	CertiK
+lever	coins	PH	Coins.ph
+lever	getwingapp	PH	Wing Assistant
+lever	nahc	HK	nahc.io
+lever	pioneer-services	GB	Powered by Pioneer
+lever	tsmg	US	TSMG
+lever	weloglobal	US	Welo Global
+personio	metycle	DE	Metycle
+personio	neptune-software	US	Neptune Software
+recruitee	testerwork	US	Tester Work
+recruitee	tgs	US	TransPerfect
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	sweep	FR	SWEEP
+teamtailor	writeedge	SG	Write Edge
+workable	1-stopasia	IN	1-StopAsia
+workable	abi-hiring	CH	Abi Global Health
+workable	ascendis-pharma	US	Ascendis Pharma
+workable	chemin	MY	Chemin
+workable	covergo	VN	CoverGo
+workable	cxg	FR	CXG
+workable	intellecthq	AU	Intellect
+workable	lovebonito	SG	Love, Bonito
+workable	reapra-pte-ltd	AU	REAPRA PTE. LTD.
+workable	rentokil-initial	IN	Rentokil Initial
+workable	sasmar	MT	SASMAR
+workable	suri-3	GB	SURI
+workable	volga-partners	GB	Volga Partners

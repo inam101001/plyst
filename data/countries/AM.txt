@@ -1,0 +1,73 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	acentecom	LT	Acentecom
+ashby	alan	FR	Alan
+ashby	easysoft	PL	EasySoftGroup
+ashby	everai	MT	EverAI
+ashby	GR8-TECH	CY	GR8_TECH
+ashby	jamssoftware	AM	JAMS Software
+ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
+ashby	lilt-production	IN	LILT (Production)
+ashby	manychat	US	Manychat, Inc
+ashby	npv	US	npv labs
+ashby	passage	CA	Passage
+ashby	pragmatike	US	Pragmatike
+ashby	salmon-group	PH	Salmon Group
+ashby	sensor-tower	US	Sensor Tower
+ashby	ServiceTitan	US	ServiceTitan
+ashby	teza-technologies	US	Teza Technologies
+greenhouse	cargoo	AM	Cargoo
+greenhouse	clinchoice	US	ClinChoice
+greenhouse	fxpro	CY	FxPro
+greenhouse	globalaccelerator	AM	Global Accelerator
+greenhouse	infuse	US	INFUSE
+greenhouse	lineate	AM	Lineate
+greenhouse	think-cell	DE	think-cell
+greenhouse	worldquant	VN	WorldQuant
+greenhouse	xntltd	PL	EXANTE
+lever	freebalance.com	PL	FreeBalance
+lever	provectus	US	Provectus
+lever	tsmg	US	TSMG
+lever	weloglobal	US	Welo Global
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	assetara-limited	DE	Assetara Limited
+manatal	career-land-center-2	KW	Career Land Center
+manatal	cb-talents	PT	CB Talents SP
+manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	cross-border-talents-23	GR	Cross Border Talents
+manatal	cross-border-talents-7	PT	Cross Border Talents
+manatal	devop1	DE	Devop.One
+manatal	emerald-zebra-jobs	CY	Emerald Zebra
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	exante-eu	GE	EXANTE
+manatal	founders-consulting-services	US	Founder Consulting
+manatal	itproposal	NL	Itproposal
+manatal	munich-ventures-2	AM	Munich Ventures
+manatal	nordicrecruiters	DE	Nordicrecruiters
+manatal	one-world-global-services	US	One World Global Services
+manatal	pixelchain	VN	PixelChain
+manatal	scale-jet	UA	ScaleJet
+manatal	telus-international	IN	Telus International
+manatal	top-notch-consultancy-2	LB	Top Notch Consultancy
+manatal	valuable-recruitment	AM	Valuable Recruitment
+manatal	wavesreach	GB	WavesReach
+manatal	yozmatech-2	IL	YozmaTech
+personio	buymiearmenia	AM	Buymiearmenia
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	tether	GB	Tether Operations Limited
+teamtailor	davidkennedyrecruitment	GR	David Kennedy Recruitment
+teamtailor	everymatrix	RO	EveryMatrix
+teamtailor	tribebuilders	JO	Tribe Wellness
+teamtailor	webbfontainegroup	AM	Webb Fontaine Group
+workable	avomind	DE	Avomind
+workable	crystalia-glass	GE	Crystalia Glass
+workable	emerging-travel-group	AM	Emerging Travel Group
+workable	european-dynamics	GR	EUROPEAN DYNAMICS
+workable	fpmarkets	CY	FP Markets
+workable	globaldevgroup	PL	Globaldev Group
+workable	intetics-2	UA	Intetics
+workable	life-academy	AR	Life Academy
+workable	mmdsmart-ltd	BG	MMDSmart Ltd
+workable	sperasoft	AM	Sperasoft
+workable	toloka-ai	US	Mindrift
+workable	volga-partners	GB	Volga Partners

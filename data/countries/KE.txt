@@ -1,0 +1,174 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	aaru	US	Aaru
+ashby	acentecom	LT	Acentecom
+ashby	camunda	GB	Camunda
+ashby	clickhouse	US	ClickHouse
+ashby	cuspai	GB	CuspAI
+ashby	dash0	US	Dash0
+ashby	drivewealth	US	DriveWealth
+ashby	farel	KE	Farel
+ashby	hercules	US	Hercules
+ashby	idinsight	PH	IDinsight
+ashby	kimarutalent	US	KIMARU Talent
+ashby	livekit	US	LiveKit
+ashby	M-KOPA	NG	M-KOPA
+ashby	microagi	DE	microagi
+ashby	notabene	US	Notabene
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	prefect	US	Prefect
+ashby	prevail-fund	AO	Prevail Fund
+ashby	rescale	US	Rescale
+ashby	supabase	US	Supabase
+ashby	talentsafari	KE	Talent Safari
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	vClusterLabs	US	vCluster Labs
+ashby	vinci	US	Vinci
+ashby	wetravel	NL	WeTravel
+ashby	wonderful	IL	Wonderful
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	US	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	alemnafora	AD	Naphora Games Group
+greenhouse	alpaca	CA	Alpaca
+greenhouse	alu	RW	ALU
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	binance	TW	Binance
+greenhouse	boomilp	US	Boomi
+greenhouse	canonical	UG	Canonical
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	catonetworks	IL	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	deliveryassociates	AO	Delivery Associates
+greenhouse	e2openllc	AD	e2open
+greenhouse	edb	AD	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	IT	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
+greenhouse	florafoodgroup	US	Flora Food Group
+greenhouse	fxpro	CY	FxPro
+greenhouse	humanrightswatch	US	Human Rights Watch
+greenhouse	infuse	US	INFUSE
+greenhouse	internalassociates	KE	Sama
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	karya	IN	Karya
+greenhouse	kayzen	DE	Kayzen
+greenhouse	kensingtontours	CA	Kensington
+greenhouse	minio	US	MinIO
+greenhouse	moniepoint	NG	Moniepoint
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	ES	Nuitée
+greenhouse	oafkenya	KE	One Acre Fund - Kenya
+greenhouse	okx	SG	OKX
+greenhouse	onapsis	RO	Onapsis
+greenhouse	oneacrefundglobal	RW	One Acre Fund
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	US	OPSWAT
+greenhouse	pawapay	BF	PawaPay
+greenhouse	pharomanagement	GB	Pharo Management
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	range	CA	Range
+greenhouse	referralsuseonly	US	Referral Board
+greenhouse	remotepeople	GB	Remote People
+greenhouse	roller	AU	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	sandtechholdingslimited	US	Sand Tech Holdings Limited
+greenhouse	scangroup	KE	Scangroup
+greenhouse	sentinellabs	US	SentinelOne
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	BE	Sofico
+greenhouse	sourceability	HU	Sourceability
+greenhouse	spacexglobal	GB	SpaceX_Global
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	systemiq	GB	Systemiq
+greenhouse	testlio	US	Testlio
+greenhouse	thunes	ES	Thunes
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	webbing	LV	Webbing
+greenhouse	welearn	AR	WeLearn
+greenhouse	wirelesslogic	GB	Wireless Logic
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	AD	Zenrows
+lever	BusaraCenter	KE	Busara Center for Behavioral Economics
+lever	distro	US	Distro
+lever	getwingapp	PH	Wing Assistant
+lever	ircagroup	US	Irca Group
+lever	parallelwireless	IL	Parallel Wireless
+lever	unlimit	RS	Unlimit
+lever	weloglobal	US	Welo Global
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	abacus-consulting-3	PK	Abacus Consulting
+manatal	alinefacilitymanagement-co	KE	Alinefacility Management
+manatal	assetara-limited	DE	Assetara Limited
+manatal	ataraxismgmt	PH	Ataraxis
+manatal	boardroom-appointments	ZA	Boardroom Appointments
+manatal	career-buddy	NG	CareerBuddy
+manatal	crew-life-at-sea	ZA	Crew Life at Sea
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	gender-resources-inc	KE	Gender Resources, Inc.
+manatal	ilara-health	KE	Ilara Health
+manatal	initiate-2	ZA	Initiate International
+manatal	itc-worldwide-info	US	ITC WORLDWIDE
+manatal	level-up-2	ZA	Level-Up
+manatal	m365connect	IN	M365Connect
+manatal	operationsarmy-careers	PH	OperationsArmy
+manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	ramco-group	KE	Ramco Group
+manatal	scale-jet	UA	ScaleJet
+manatal	seamlessassist	US	Seamlessassist
+manatal	shortlist	KE	Shortlist
+manatal	volt-management-services-limited	KE	Volt Management Services Limited
+manatal	westerwelle-foundation	KE	Westerwelle Foundation
+manatal	wsmjobs	PL	WILHELMSEN SHIP MANAGEMENT
+personio	help-logistics	KE	HELP Logistics
+personio	ippf	BE	Ippf
+personio	maliasili	KE	Maliasili
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	kcoverseaseducation	IN	KC Overseas Education
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	axmed	ES	Axmed
+teamtailor	eworgmbh	GB	EWOR GmbH
+teamtailor	impactinitiatives	CD	IMPACT Initiatives
+teamtailor	onhiresnew	US	OnHires
+workable	agility	IN	Agility
+workable	cgiar	KE	CGIAR
+workable	chaingpt	US	ChainGPT
+workable	ciff	ET	The Children's Investment Fund Foundation
+workable	cimmyt-1	MX	CIMMYT
+workable	cloudfactory	US	CloudFactory
+workable	crossbordertalents	PT	Cross Border Talents
+workable	deloitte-eastafrica	KE	Deloitte East Africa
+workable	eramtalent-1	SA	Eram Talent
+workable	evidence-action	US	Evidence Action
+workable	greenearth	KE	Green.Earth
+workable	hire-overseas	PH	Hire Overseas
+workable	laterite	NL	Laterite
+workable	matific	LK	Matific
+workable	nalamoney	AE	NALA
+workable	openfn	CI	OpenFn
+workable	pavago	PK	Pavago
+workable	ratehawk	RO	RateHawk
+workable	remote-raven	PH	Remote Raven
+workable	rentokil-initial	IN	Rentokil Initial
+workable	tatucity	KE	Tatu City
+workable	toloka-ai	US	Mindrift
+workable	trocaire	SO	Trócaire

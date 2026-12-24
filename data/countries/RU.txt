@@ -1,0 +1,39 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	lilt-production	IN	LILT (Production)
+greenhouse	eosfitness	US	EōS Fitness
+greenhouse	jla	US	Justice League of America
+greenhouse	primexbt	RU	primexbt
+greenhouse	waymo	US	Waymo
+lever	csmcy	HR	Columbia Shipmanagement
+lever	lionbridge	IN	Lionbridge
+lever	xsolla	CA	Xsolla
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	career-land-center-2	KW	Career Land Center
+manatal	catalyst-labs	US	Catalyst Labs
+manatal	cb-talents	PT	CB Talents SP
+manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	cross-border-talents-23	GR	Cross Border Talents
+manatal	cross-border-talents-7	PT	Cross Border Talents
+manatal	devop1	DE	Devop.One
+manatal	domo-ventures-careers	BH	Domo Ventures W.L.L.
+manatal	inhubber	BA	INHUBBER
+manatal	itc-worldwide-info	US	ITC WORLDWIDE
+manatal	leading-edge	AE	Leading Edge
+manatal	nordicrecruiters	DE	Nordicrecruiters
+manatal	orca-communications	US	Orca Communications
+manatal	pixelchain	VN	PixelChain
+manatal	summitnext-technologies-sdn-bhd	MY	SummitNext Technologies Sdn Bhd
+manatal	ttukoffer	MY	TTUKoffer
+manatal	ziptalents	AE	ZipTalents
+personio	tradetracker	NL	Tradetracker
+recruitee	novacard	MX	NOVACARD
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	remotepeople	CA	Remote People
+workable	alex-staff-agency-careers	PL	Alex Staff Agency
+workable	cxmdirect	TH	CXM Direct LLC
+workable	d-ploy	CZ	D-ploy
+workable	intellecthq	AU	Intellect
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	oikonomakis-law-firm	GR	Oikonomakis Law Firm
+workable	renmoney	NG	Renmoney

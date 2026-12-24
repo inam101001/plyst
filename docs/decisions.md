@@ -56,7 +56,8 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 - Sources are official job services (such as EURES, named as the source), employer systems that publish feeds (such as Greenhouse, Lever, Ashby, Workable, Recruitee, Personio, Teamtailor and Manatal), and employer job pages whose own rules let automatic readers in (such as SuccessFactors, Phenom, Gupy, Zoho Recruit, BambooHR, Breezy, JazzHR, Pinpoint, HERP, Keka, Beisen and Comeet).
 - In every country a person can also paste a link, follow an employer, open a search on a local job site in their browser, or add their own free key for a job service.
 - LinkedIn, Indeed, StepStone and Xing are never read. A source whose rules shut out automatic readers is not read.
-- Each country is one text file in this repository, checked by a program and by a person before it is added. There is no file for China.
+- Each country is one text file in this repository (`data/countries/`, and `data/remote/` for remote jobs), checked by a program and by a person before it is added. There is no file for China. plyst reads the newest files from the repository and keeps the ones it shipped with for when that fails.
+- A search stops taking new employers after 30 minutes and goes on from there the next time.
 
 ## The night search
 

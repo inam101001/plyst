@@ -1,0 +1,107 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	aaru	US	Aaru
+ashby	acentecom	LT	Acentecom
+ashby	camunda	GB	Camunda
+ashby	clickhouse	US	ClickHouse
+ashby	cuspai	GB	CuspAI
+ashby	dash0	US	Dash0
+ashby	drivewealth	US	DriveWealth
+ashby	hercules	US	Hercules
+ashby	kimarutalent	US	KIMARU Talent
+ashby	livekit	US	LiveKit
+ashby	microagi	DE	microagi
+ashby	notabene	US	Notabene
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	prefect	US	Prefect
+ashby	prevail-fund	AO	Prevail Fund
+ashby	rescale	US	Rescale
+ashby	supabase	US	Supabase
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	vClusterLabs	US	vCluster Labs
+ashby	vinci	US	Vinci
+ashby	wetravel	NL	WeTravel
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	US	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	alemnafora	AD	Naphora Games Group
+greenhouse	alpaca	CA	Alpaca
+greenhouse	alu	RW	ALU
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	boomilp	US	Boomi
+greenhouse	canonical	UG	Canonical
+greenhouse	catonetworks	IL	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	deliveryassociates	AO	Delivery Associates
+greenhouse	e2openllc	AD	e2open
+greenhouse	edb	AD	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	IT	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
+greenhouse	givedirectly	CG	GiveDirectly
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kayzen	DE	Kayzen
+greenhouse	koboldmetalsdrc	CD	KoBold Metals DRC
+greenhouse	minio	US	MinIO
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	ES	Nuitée
+greenhouse	okx	SG	OKX
+greenhouse	onapsis	RO	Onapsis
+greenhouse	oneacrefundglobal	RW	One Acre Fund
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	US	OPSWAT
+greenhouse	pawapay	BF	PawaPay
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	referralsuseonly	US	Referral Board
+greenhouse	remotepeople	GB	Remote People
+greenhouse	roller	AU	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	sandtechholdingslimited	US	Sand Tech Holdings Limited
+greenhouse	sentinellabs	US	SentinelOne
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	BE	Sofico
+greenhouse	sourceability	HU	Sourceability
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	testlio	US	Testlio
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	wavemm1	CD	Wave
+greenhouse	webbing	LV	Webbing
+greenhouse	welearn	AR	WeLearn
+greenhouse	wirelesslogic	GB	Wireless Logic
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	AD	Zenrows
+lever	ircagroup	US	Irca Group
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+personio	war-child-alliance	NL	War Child Alliance
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	bluesquare-jobs	CD	Bluesquare
+teamtailor	impactinitiatives	CD	IMPACT Initiatives
+workable	apt-resources	AE	Apt Resources
+workable	arpu-telecommunication-services	EG	Arpu Telecommunication Services
+workable	cuso-international	CA	Cuso International
+workable	cxg	FR	CXG
+workable	hi-jobs	VE	Handicap International
+workable	iita	ZM	International Institute of Tropical Agriculture(IITA)
+workable	streetchildcareers	CD	Street Child
+workable	tatucity	KE	Tatu City
+workable	villagereachcareers	CD	VillageReach

@@ -14,6 +14,10 @@ export type Pasted = {
   unread: boolean;
 };
 
+// A whole part of the address, so that job 1 is not job 12. Teamtailor writes the title after the number.
+const names = (address: string, job: string) =>
+  address.split(/[/?#=&]/).some((part) => part === job || (/^\d+$/.test(job) && part.startsWith(`${job}-`)));
+
 export function webAddress(value: string): string {
   let url: URL;
   try {
@@ -59,9 +63,9 @@ export async function readLink(net: Net, address: string): Promise<Pasted> {
   if (feed?.job) {
     try {
       const jobs = await system(feed.system)!.read(net, feed.slug);
-      const job = jobs.find((one) => one.id === feed.job || one.url.includes(feed.job!));
+      const job = jobs.find((one) => one.id === feed.job || names(one.url, feed.job!));
       if (!job) return { ...link, closed: true };
-      return { ...link, title: job.title, company: job.company ?? feed.slug, place: job.places.join("; ") || null };
+      return { ...link, title: job.title.trim(), company: job.company ?? feed.slug, place: job.places.join("; ") || null };
     } catch (error) {
       // The employer's feed is closed to us or has moved; the page itself may still answer.
       if (!(error instanceof FeedError)) throw error;

@@ -1,0 +1,115 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	acentecom	LT	Acentecom
+ashby	Agent	MX	Agent
+ashby	agility.io	AR	Agility IO
+ashby	asymmetric.re	AR	asymmetric.re
+ashby	atomic-invest	US	Atomic Invest
+ashby	breakmark	CO	Breakmark
+ashby	clickhouse	US	ClickHouse
+ashby	constructor	DE	Constructor
+ashby	devsavant	AR	DevSavant Inc.
+ashby	dtact	NL	DTACT
+ashby	easysoft	PL	EasySoftGroup
+ashby	empirical	MX	Empirical
+ashby	greenlight-workforce-solutions	US	GreenLight Workforce Solutions Inc
+ashby	jbs-dev	CR	JBS Dev
+ashby	lemlist	FR	lemlist
+ashby	manifest-os	US	Manifest OS
+ashby	mimica	US	Mimica
+ashby	mobilefirst	AR	The Mobile-First Company
+ashby	nexus.xyz	AR	Nexus
+ashby	oneleet	US	Oneleet
+ashby	onhires	CY	OnHires
+ashby	Outsmart	US	Outsmart
+ashby	owner	US	Owner.com
+ashby	partsbase	US	PartsBase Inc.
+ashby	Pocket%20Worlds	AR	Pocket Worlds
+ashby	polygon-labs	US	Polygon Labs
+ashby	river	US	River
+ashby	Scale%20Army%20Careers	EG	Scale Army Careers
+ashby	simetrik	AR	Simetrik
+ashby	simspace-corporation	US	SimSpace Corporation
+ashby	skyflow	US	Jobs
+ashby	squads	AD	Squads
+ashby	supabase	US	Supabase
+ashby	testgorilla	NL	TestGorilla
+ashby	tradeify	US	Tradeify
+ashby	wagmo	US	Wagmo
+ashby	wetravel	NL	WeTravel
+ashby	whippy	US	Whippy
+greenhouse	6sense	US	6sense
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	acklenavenue	AR	Acklen Avenue
+greenhouse	admios	AR	Admios Jobs
+greenhouse	agency	US	Invisible Agency
+greenhouse	alpaca	CA	Alpaca
+greenhouse	alphalion	CO	Alphalion
+greenhouse	altisales	AR	AltiSales
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	bugcrowd	US	Bugcrowd
+greenhouse	bybit	MY	Bybit
+greenhouse	cookunity	US	CookUnity
+greenhouse	cresteo	AR	Cresteo
+greenhouse	customerio	AR	Customer.io
+greenhouse	doitintl	CO	DoiT
+greenhouse	engine	US	Engine
+greenhouse	enumerate	US	Enumerate
+greenhouse	fivetran	US	Fivetran
+greenhouse	freshprints	PH	Fresh Prints
+greenhouse	homeward	AR	Homeward
+greenhouse	humeai	CR	Hume AI
+greenhouse	kayzen	DE	Kayzen
+greenhouse	launchpotato	US	Launch Potato
+greenhouse	lifted	AR	Lifted
+greenhouse	livefront	US	Livefront
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	metroveincenters	US	Metro Vein Centers
+greenhouse	minitab	US	Minitab
+greenhouse	nex	HK	Nex
+greenhouse	nimblegravity	US	Nimble Gravity
+greenhouse	nortal	AR	Nortal
+greenhouse	okx	SG	OKX
+greenhouse	ondofinance	US	Ondo Finance
+greenhouse	opswat	US	OPSWAT
+greenhouse	ora	US	Ora
+greenhouse	particle41llc	IN	Particle41
+greenhouse	phdata	US	phData
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	podean	US	Podean
+greenhouse	powerdigitalmarketing	US	Power Digital
+greenhouse	protonai	US	Proton.ai
+greenhouse	qventus	US	Qventus
+greenhouse	realtimeboardglobal	JP	Miro
+greenhouse	sonicwall	IN	SonicWall
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	testlio	US	Testlio
+greenhouse	twindo	AD	Twindo
+greenhouse	zscaler	US	Zscaler
+lever	bluecatnetworks	US	BlueCat
+lever	bluelightconsulting	MX	Bluelight Consulting
+lever	chipping-concrete	BR	TurFresh
+lever	cscgeneration-2	US	CSC Generation
+lever	getwingapp	PH	Wing Assistant
+recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	primeworks	CO	PrimeWorks
+teamtailor	dolead	US	Dolead
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	growthaccelerationpartners	CO	Growth Acceleration Partners
+teamtailor	tribebuilders	JO	Tribe Wellness
+workable	carazo-enterprise-sl	PA	Carazo Enterprise SL
+workable	commercial-lending	TR	World Business Lenders, LLC
+workable	covergo	VN	CoverGo
+workable	cynet-corp	IN	Cynet Corp
+workable	elvtrcom	MX	ELVTR
+workable	goglobal	RO	GoGlobal
+workable	huzzle	ZA	Huzzle
+workable	lago-1	PH	Lago
+workable	lawnstarter	BR	LawnStarter
+workable	osa	DO	Outsourcing Advantage
+workable	pairedrecruiting	MX	Paired
+workable	pavago	PK	Pavago
+workable	toloka-ai	US	Mindrift
+workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	valatam	CO	Valatam

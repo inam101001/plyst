@@ -1,0 +1,14 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+greenhouse	ewor	US	EWOR GmbH
+manatal	asialocalize	JP	Asialocalize
+manatal	assetara-limited	DE	Assetara Limited
+manatal	jobskeyconsultancy	IN	Jobskey Consultancy
+manatal	scale-jet	UA	ScaleJet
+manatal	taraki-search	PK	Taraki
+recruitee	arvan	IR	ArvanCloud
+recruitee	career.dbfinancial.ae	IN	DB Financial
+recruitee	rebootmonkey	US	RM Staffing B.V.
+workable	divarjobs	IR	Divar
+workable	searchplus-hr-4	AE	SearchPlus HR
+workable	two95-international-inc-3	MY	Two95 International Inc.

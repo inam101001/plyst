@@ -1,0 +1,375 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	aaru	US	Aaru
+ashby	acentecom	LT	Acentecom
+ashby	adthena	GB	Adthena
+ashby	Alchemi	US	Alchemi
+ashby	Ashby	US	Ashby
+ashby	asymmetric.re	AR	asymmetric.re
+ashby	attio	GB	Attio
+ashby	bidgely-inc	US	Bidgely, Inc
+ashby	brooklyn-health	US	Brooklyn Health
+ashby	burga	LT	BURGA
+ashby	camunda	GB	Camunda
+ashby	clickhouse	US	ClickHouse
+ashby	Clipbook	US	Clipbook
+ashby	cohere	CA	Cohere
+ashby	connectly	AD	Connectly Inc
+ashby	crackenagi	GB	Cracken
+ashby	cuspai	GB	CuspAI
+ashby	Cyberhaven	US	Cyberhaven
+ashby	dash0	US	Dash0
+ashby	datafold	AD	Datafold
+ashby	deepgram	US	Deepgram
+ashby	dourolabs.xyz	US	Douro Labs
+ashby	drivewealth	US	DriveWealth
+ashby	dtact	NL	DTACT
+ashby	duck-duck-go	US	DuckDuckGo
+ashby	e2b	US	E2B
+ashby	easysoft	PL	EasySoftGroup
+ashby	elevenlabs	GB	ElevenLabs
+ashby	fieldmaterials	US	Field Materials Inc.
+ashby	finagra	IN	FinAgra
+ashby	founders-factory	GB	Founders Factory
+ashby	fundamental	ES	Fundamental
+ashby	glia	US	Glia
+ashby	GR8-TECH	CY	GR8_TECH
+ashby	hercules	US	Hercules
+ashby	hightouch-inc	US	Hightouch
+ashby	hirehire	GB	hirehire
+ashby	HRS	DE	HRS
+ashby	jua	CH	Jua
+ashby	jupus	DE	JUPUS
+ashby	kimarutalent	US	KIMARU Talent
+ashby	Kota	IE	Kota
+ashby	lemlist	FR	lemlist
+ashby	lilt-production	IN	LILT (Production)
+ashby	linear	US	Linear
+ashby	livekit	US	LiveKit
+ashby	lumaai	US	Luma
+ashby	magiceden	AU	Magic Eden
+ashby	mesh	US	Mesh
+ashby	meshy	US	Meshy LLC
+ashby	microagi	DE	microagi
+ashby	nebuly	IT	Nebuly
+ashby	nevis	US	Nevis Wealth
+ashby	northflank.com	GB	Northflank
+ashby	notabene	US	Notabene
+ashby	onhires	CY	OnHires
+ashby	opsmill	AD	OpsMill
+ashby	Ouster	US	Ouster
+ashby	parasail	US	Parasail
+ashby	parker	US	Parker Group Inc
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	phrase	GB	Phrase
+ashby	playson	SK	Playson
+ashby	pocket	US	Pocket (YC W26)
+ashby	polygon-labs	US	Polygon Labs
+ashby	prefect	US	Prefect
+ashby	primer.io	ZA	Primer.io
+ashby	rain	US	Rain
+ashby	redlygames	AT	Redly Games
+ashby	rescale	US	Rescale
+ashby	reteam	US	Reteam
+ashby	rewind	CA	Rewind
+ashby	river	US	River
+ashby	ruby-labs	UA	Ruby Labs
+ashby	saltz	AT	Saltz Marketplace
+ashby	scoreplay	FR	ScorePlay
+ashby	SigNoz	IN	SigNoz
+ashby	simplestudy	PT	SimpleStudy
+ashby	simspace-corporation	US	SimSpace Corporation
+ashby	solidgate	UA	Solidgate
+ashby	squads	AD	Squads
+ashby	supabase	US	Supabase
+ashby	testgorilla	NL	TestGorilla
+ashby	textyess	IT	TextYess
+ashby	teya	GB	Teya
+ashby	toogeza	UA	Toogeza
+ashby	Tremendous	US	Tremendous
+ashby	trener-robotics	US	Trener
+ashby	vClusterLabs	US	vCluster Labs
+ashby	verda	FI	Verda
+ashby	vinci	US	Vinci
+ashby	volta	GB	Volta
+ashby	wand-ai	US	Wand Synthesis AI Inc
+ashby	wayflyer	IE	Wayflyer
+ashby	wetravel	NL	WeTravel
+ashby	wincent	CZ	Wincent
+ashby	yepoda	DE	Yepoda
+greenhouse	541	GB	Form3 (via Otta)
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	affle	AD	Affle
+greenhouse	agency	US	Invisible Agency
+greenhouse	aidocmedical	IL	Aidoc
+greenhouse	akuity	US	Akuity
+greenhouse	alemnafora	AD	Naphora Games Group
+greenhouse	alpaca	CA	Alpaca
+greenhouse	altamiratechnologies	UA	Altamira.ai
+greenhouse	amperon	AD	Amperon
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	atariinc	IN	Atari, Inc.
+greenhouse	bayasystems	US	Baya Systems
+greenhouse	benjamin	AD	Benjamin
+greenhouse	berlinbrands	SK	KLARSTEIN
+greenhouse	bidease	CN	Bidease
+greenhouse	bitmovin	US	Bitmovin
+greenhouse	bloomreach	CZ	Bloomreach
+greenhouse	boomilp	US	Boomi
+greenhouse	boosta	UA	Boosta
+greenhouse	burnt	AD	XION
+greenhouse	bvnk	ES	BVNK
+greenhouse	bybit	MY	Bybit
+greenhouse	calif	AD	Calif
+greenhouse	canonical	UG	Canonical
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	capco	BR	Capco
+greenhouse	castaigroupinc	DE	Cast AI
+greenhouse	catawiki	NL	Catawiki
+greenhouse	catonetworks	IL	Cato Networks
+greenhouse	chainguard	US	Chainguard
+greenhouse	clariness	DE	Clariness
+greenhouse	clinchoice	US	ClinChoice
+greenhouse	cloudbeds	MX	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
+greenhouse	cognite	IN	Cognite - AI for Industry
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	colabsoftware	US	CoLab Software
+greenhouse	consensys	US	Consensys
+greenhouse	constructorknowledg	BG	Constructor Knowledge
+greenhouse	coreweaveu	GB	CoreWeave Europe
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	dunnhumby	IN	dunnhumby
+greenhouse	e2openllc	AD	e2open
+greenhouse	easyship	GB	Easyship
+greenhouse	eclinicalsolutions	IN	eClinical Solutions
+greenhouse	edb	AD	EDB
+greenhouse	edgewisetherapeutics	US	Edgewise Therapeutics
+greenhouse	eh2	US	Electric Hydrogen
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	eqtpartners	SE	EQT Group
+greenhouse	ethernovia	IN	Ethernovia, Inc.
+greenhouse	ewor	US	EWOR GmbH
+greenhouse	exeinspa	IT	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	fgsglobal	US	FGS Global
+greenhouse	finom	ES	Finom
+greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
+greenhouse	form3	GB	Form3 - External
+greenhouse	formlabs	US	Formlabs
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	goodman	BE	Goodman
+greenhouse	gradle	AD	Gradle Technologies
+greenhouse	greynoiseintelligence	DE	GreyNoise Intelligence
+greenhouse	halcyon	US	Halcyon
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	highmetric	US	NewRocket
+greenhouse	highradius	IN	HighRadius
+greenhouse	hops	AD	Hops
+greenhouse	hsogroupbv	NL	HSO Group B.V.
+greenhouse	humansignal	DE	HumanSignal
+greenhouse	imc	US	IMC
+greenhouse	incadigitalinc	US	Inca Digital, Inc.
+greenhouse	indiecampers	IT	Indie Campers
+greenhouse	indiecampers-linkedin	PT	Indie Campers | LinkedIn
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	ipfabric	CZ	IP Fabric
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	justmarkets_tech	AD	JustMarkets Tech
+greenhouse	jwp	MK	JWX
+greenhouse	kayzen	DE	Kayzen
+greenhouse	kimchi	GB	Kimchi
+greenhouse	mesh	US	Mesh
+greenhouse	microblink	HR	Microblink
+greenhouse	minio	US	MinIO
+greenhouse	moovvhealthbv	AD	Moovv Health BV
+greenhouse	nearai	AD	Near AI
+greenhouse	nebius	US	Nebius
+greenhouse	netcracker	BR	Netcracker
+greenhouse	nix	UA	N-iX
+greenhouse	nlighten	DE	nLighten
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	ES	Nuitée
+greenhouse	okx	SG	OKX
+greenhouse	onapsis	RO	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	US	OPSWAT
+greenhouse	ora	US	Ora
+greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	pawnee	AT	Dunder Mifflin
+greenhouse	peakdesign	AD	Peak Design
+greenhouse	pfm	US	Precision for Medicine
+greenhouse	picarroinc	US	Picarro, Inc
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	pleased	AD	Pleased Technologies
+greenhouse	podean	US	Podean
+greenhouse	polyai	US	PolyAI
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	protonai	US	Proton.ai
+greenhouse	psibufet	PL	PsiBufet
+greenhouse	radianarc	AD	Radian Arc
+greenhouse	rapidsos	US	RapidSOS
+greenhouse	referralsuseonly	US	Referral Board
+greenhouse	remotepeople	GB	Remote People
+greenhouse	roller	AU	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	sentinellabs	US	SentinelOne
+greenhouse	seranking	AD	SE Ranking
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	singlestore	US	SingleStore
+greenhouse	skdse	DE	STARK (STARK Defence)
+greenhouse	soficonv	BE	Sofico
+greenhouse	sohohouseco	US	Soho House & Co.
+greenhouse	sourceability	HU	Sourceability
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	spotme	AD	SpotMe
+greenhouse	swordhealth	PT	Sword
+greenhouse	testlio	US	Testlio
+greenhouse	timeleft	ES	Timeleft
+greenhouse	toloka	US	Toloka
+greenhouse	tripledotstudios	PL	Tripledot Studios
+greenhouse	tubescience-labs	US	TubeScience-Labs
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	twindo	AD	Twindo
+greenhouse	vaynermedia	US	VaynerMedia LLC
+greenhouse	vetto	AT	Vetto
+greenhouse	vixtechnology	GB	Vix Technology
+greenhouse	webbing	LV	Webbing
+greenhouse	welearn	AR	WeLearn
+greenhouse	wirelesslogic	GB	Wireless Logic
+greenhouse	wolt	DE	Wolt - English
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	wpp	IN	WPP
+greenhouse	wppmedia	GB	WPP Media
+greenhouse	wrike	CZ	Wrike
+greenhouse	xebiacee	RO	Xebia
+greenhouse	zencoder	AD	Zencoder
+greenhouse	zenrows	AD	Zenrows
+lever	aleph	AR	Aleph
+lever	cargo-partner	CN	cargo-partner
+lever	Civitta	LT	Civitta
+lever	filevine	US	Filevine
+lever	global-cxm	FI	Global Commissioning
+lever	ircagroup	US	Irca Group
+lever	Legend	SK	Legend
+lever	optotune	CH	Optotune
+lever	qualysoft	AT	Qualysoft
+lever	quantco-	DE	QuantCo
+lever	surglogs	SK	Surglogs
+lever	tsmg	US	TSMG
+lever	volta-medical	FR	Volta Medical
+lever	weloglobal	US	Welo Global
+lever	xtb	PL	XTB
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	asialocalize	JP	Asialocalize
+manatal	assetara-limited	DE	Assetara Limited
+manatal	cb-talents	PT	CB Talents SP
+manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	cbtalents-71	GR	Cross Border Talents
+manatal	cdxp	EG	CDXP me Ltd
+manatal	crew-manning	CH	Crew Manning
+manatal	cross-border-talents-12	DE	Cross Border Talents
+manatal	cross-border-talents-22	DE	Cross Border Talents
+manatal	cross-border-talents-23	GR	Cross Border Talents
+manatal	cross-border-talents-25	PT	Cross Border Talents
+manatal	cross-border-talents-35	PT	Cross Border Talents
+manatal	cross-border-talents-7	PT	Cross Border Talents
+manatal	cross-border-talents-86	PT	Cross Border Talents
+manatal	cross-border-talents-88	DE	Cross Border Talents
+manatal	devop1	DE	Devop.One
+manatal	fh-collective	ES	FH Collective Academy
+manatal	grow2fit	SK	Grow2FIT
+manatal	itc-worldwide-info	US	ITC WORLDWIDE
+manatal	nomadify	PT	Nomadify
+manatal	nordicrecruiters	DE	Nordicrecruiters
+manatal	orca-communications	US	Orca Communications
+manatal	pro-coffee-gear	PH	Pro Coffee Gear
+manatal	scale-jet	UA	ScaleJet
+manatal	telus-international	IN	Telus International
+manatal	uplift-people-consulting	AE	Uplift People Consulting
+manatal	whirrcrew	CZ	Whirr Crew
+personio	afb-ggmbh	DE	AfB gGmbH
+personio	amberalerteurope	AD	AMBER Alert Europe
+personio	benda	AD	Benda Motor Europe
+personio	cycloid	GB	Cycloid
+personio	dacon	DE	dacon Germany GmbH
+personio	deck13	AT	DECK 13 Interactive GmbH
+personio	etops	SK	Etops
+personio	hellermanntyton-gmbh	AT	Hellermanntyton
+personio	ibec	AD	Ibec
+personio	netpresenter	AD	Netpresenter
+personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
+personio	ohpen	NL	Ohpen
+personio	powerfulmedical	SK	Powerfulmedical
+personio	schwer-fittings-gmbh	CZ	Schwer Fittings GmbH
+personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	soccagroup	HR	SOCCA GROUP
+personio	teamative	DE	teamative Germany GmbH
+recruitee	abbsolutionsslovakia	SK	ABB Solutions Slovakia, s.r.o.
+recruitee	boldergroup	SG	Bolder Group
+recruitee	deintraumjobwartet	DE	ANGEHEUERT GmbH
+recruitee	enjoygaming	SK	Enjoy Gaming LLC
+recruitee	erstedigital	SK	Erste Digital GmbH
+recruitee	gpvcablesslovakia	SK	GPV Austria Cable, organizačná zložka Slovensko
+recruitee	gpvslovakia	SK	GPV Slovakia (Nova) s.r.o.
+recruitee	insigniagroup	SK	Insignia Group
+recruitee	natuvion	DE	Natuvion GmbH
+recruitee	neways1	NL	Neways Electronics International NV
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	vilgain	CZ	Vilgain s.r.o.
+teamtailor	aafdinair	DE	AAF/Dinair
+teamtailor	eathappyslovakia	SK	Eat Happy Slovakia
+teamtailor	ebujobs	CH	EBU
+teamtailor	eerpoland	PL	EER Poland
+teamtailor	eworgmbh	GB	EWOR GmbH
+teamtailor	expressprint-1618233852	SK	Expresta
+teamtailor	frontrowgroup	US	Front Row Group
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	hedinmobilitygroupslovakia	SK	Hedin Automotive Slovakia
+teamtailor	huaweiaustria	AT	Huawei
+teamtailor	itexpartnersltdnew	IT	ITEX
+teamtailor	knaufgroup	DE	Knauf Group
+teamtailor	knaufgypsumeastsouthwest	HR	Knauf Gypsum Eastern Europe
+teamtailor	paysend	RS	Paysend
+teamtailor	pfx	SK	PFX
+teamtailor	recruit4work	ES	Recruit4Work SL
+teamtailor	seteuropa-1732014925	ES	SET Europa
+teamtailor	shoptet	CZ	Shoptet
+teamtailor	silverspin	AD	Silverspin
+teamtailor	teamblue	CZ	team.blue Global
+teamtailor	windsorai	SK	team.blue Global
+workable	3-oaks-gaming	SK	3 Oaks Gaming
+workable	acclaro	US	Acclaro
+workable	cloudtalk	SK	Cloudtalk
+workable	crossbordertalents	PT	Cross Border Talents
+workable	cxg	FR	CXG
+workable	emw	BE	EMW, Inc.
+workable	excelya	FR	Excelya
+workable	goodtime	GR	Goodtime International Entertainment
+workable	goreel	ES	GoReel
+workable	hedepy	CZ	Hedepy
+workable	hilobyaktiia	DE	Hilo By Aktiia
+workable	innovatrics	SK	Innovatrics
+workable	intertek	IT	Intertek
+workable	mercier-consultancy-group	GR	Mercier Consultancy Group
+workable	next-job-abroad	GR	Next Job Abroad
+workable	p3-parks	DE	P3 Logistic Parks
+workable	sonalake	HU	Sonalake
+workable	supportyourapp	UA	SupportYourApp
+workable	telemedi	PL	Telemedi
+workable	toloka-ai	US	Mindrift
+workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	volga-partners	GB	Volga Partners

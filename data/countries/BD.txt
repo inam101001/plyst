@@ -1,0 +1,58 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	Cape	US	Cape
+ashby	Commure	US	Commure
+ashby	deepgram	US	Deepgram
+ashby	finch	US	Finch Care
+ashby	genmd	US	GenMD
+ashby	hightouch-inc	US	Hightouch
+ashby	lilt-production	IN	LILT (Production)
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agency	US	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	applytopopulate	BD	Populate
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	formlabs	US	Formlabs
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	neu	US	Fora
+greenhouse	nuitee	ES	Nuitée
+greenhouse	okx	SG	OKX
+greenhouse	privategdcareers	BD	GiveDirectly [Private]
+greenhouse	remotepeople	GB	Remote People
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	winrock	TH	Winrock International
+lever	aleph	AR	Aleph
+lever	clovirtualfashion	DE	CLO Virtual Fashion
+lever	fieldnation	BD	Field Nation
+lever	ircagroup	US	Irca Group
+lever	lalamove	HK	Lalamove
+lever	rws	BR	RWS TrainAI
+manatal	alphaiotabpo	PH	Alpha Iota BPO Sdn Bhd
+manatal	assetara-limited	DE	Assetara Limited
+manatal	devop1	DE	Devop.One
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	itc-worldwide-info	US	ITC WORLDWIDE
+manatal	itproposal	NL	Itproposal
+manatal	leading-edge	AE	Leading Edge
+manatal	m365connect	IN	M365Connect
+manatal	quantigoai-2	BD	QuantigoAI
+manatal	riseup-labs	BD	Riseup Labs
+manatal	talvette	BD	Talvette
+manatal	thehivecareers	JM	thehivecareers.co
+manatal	yeah-global	DE	Yeah! Global
+personio	neptune-software	US	Neptune Software
+recruitee	career.dbfinancial.ae	IN	DB Financial
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	nextventures	MY	NEXT Ventures
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	eskimi	RO	Eskimi
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+workable	arpu-telecommunication-services	EG	Arpu Telecommunication Services
+workable	cimmyt-1	MX	CIMMYT
+workable	intellecthq	AU	Intellect
+workable	talentgratorjobs	CZ	Talentgrator
+workable	toloka-ai	US	Mindrift
+workable	weekday-1	IN	Weekday AI

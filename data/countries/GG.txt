@@ -1,0 +1,9 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+manatal	catalyst-labs	US	Catalyst Labs
+manatal	hr-solutions-offshore-limited	JE	HR Solutions Offshore Limited
+recruitee	rebootmonkey	US	RM Staffing B.V.
+teamtailor	directmedics	GB	Direct Medics
+teamtailor	operagroup	GG	Opera
+teamtailor	operagroup-hfl	GG	Opera
+teamtailor	operagroup-oak	GG	Opera

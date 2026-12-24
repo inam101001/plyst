@@ -1,0 +1,246 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	airwallex	US	Airwallex
+ashby	auror	NZ	Auror
+ashby	Cape	US	Cape
+ashby	caruso	NZ	Caruso
+ashby	deaa6ad2-d184-436b-b69e-17f761da1d94	US	Spring Health
+ashby	deepgram	US	Deepgram
+ashby	elevenlabs	GB	ElevenLabs
+ashby	engflow	US	EngFlow
+ashby	finch	US	Finch Care
+ashby	flex	US	Flex
+ashby	halter	NZ	Halter
+ashby	HighlightTA	CA	HighlightTA
+ashby	hightouch-inc	US	Hightouch
+ashby	level	US	Level
+ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
+ashby	lime	US	Lime
+ashby	marloo	NZ	Marloo
+ashby	modernfi	US	ModernFi
+ashby	neuphonic	GB	Neuphonic
+ashby	orchard	US	Orchard Robotics
+ashby	partly.com	US	Partly
+ashby	snowflake	US	Snowflake
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	xero	CA	Xero
+ashby	zuru	NZ	ZURU
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agency	US	Invisible Agency
+greenhouse	airtrunk	AU	AirTrunk
+greenhouse	akqa	DE	AKQA
+greenhouse	akuity	US	Akuity
+greenhouse	arizeai	US	Arize AI
+greenhouse	ascentiphysio	GB	Ascenti Physio
+greenhouse	bitwarden	US	Bitwarden
+greenhouse	buildkite	US	Buildkite
+greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	celeatherapeutics	US	Celea Therapeutics
+greenhouse	censys	US	Censys
+greenhouse	cloudbeds	MX	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
+greenhouse	convera	IN	Convera
+greenhouse	danielshealth	US	Daniels Health
+greenhouse	databricks	US	Databricks
+greenhouse	dept	US	DEPT®
+greenhouse	discord	US	Discord
+greenhouse	doordashaustralia	AU	DoorDash Australia
+greenhouse	dotmatics	US	Dotmatics
+greenhouse	ebury	ES	Ebury
+greenhouse	electrickiwi	NZ	Electric Kiwi
+greenhouse	eonio	US	Eon
+greenhouse	evergreenservicesgroup	US	Evergreen Services Group
+greenhouse	fenniesdaynurseries	GB	Fennies Day Nurseries Ltd
+greenhouse	formlabs	US	Formlabs
+greenhouse	hellofresh	US	HelloFresh
+greenhouse	hsogroupbv	NL	HSO Group B.V.
+greenhouse	indiecampers	IT	Indie Campers
+greenhouse	indiecampers-linkedin	PT	Indie Campers | LinkedIn
+greenhouse	infuse	US	INFUSE
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	jcdecaux	AU	JCDecaux Australia
+greenhouse	jensenhughes	US	Jensen Hughes
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	leolabsinc	US	LeoLabs, Inc.
+greenhouse	liquidpersonnel	GB	Liquid Personnel
+greenhouse	mrapple	NZ	Mr Apple
+greenhouse	mrapplecareers	NZ	Mr Apple Careers site
+greenhouse	neu	US	Fora
+greenhouse	neweratech	US	New Era Technology
+greenhouse	neweratechnz	NZ	New Era Technology NZ
+greenhouse	nuitee	ES	Nuitée
+greenhouse	okx	SG	OKX
+greenhouse	pfm	US	Precision for Medicine
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	pulse	GB	Pulse Healthcare
+greenhouse	purestorage	US	Everpure
+greenhouse	pushpay	US	Pushpay
+greenhouse	released	NZ	Re-Leased
+greenhouse	remotepeople	GB	Remote People
+greenhouse	res	US	Resource Environmental Solutions LLC
+greenhouse	rocketlab	US	Rocket Lab Corporation
+greenhouse	rocketlabhiringevents	NZ	Rocket Lab - Events
+greenhouse	sonderaustralia	AU	Sonder.io
+greenhouse	stripe	US	Stripe
+greenhouse	tcs	GB	Thornbury Community Services
+greenhouse	teads1	US	Teads
+greenhouse	teneo	US	Teneo
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	veeamsoftware	US	Veeam Software
+greenhouse	verkada	US	Verkada
+lever	90seconds	NZ	90 Seconds
+lever	cin7	US	Cin7
+lever	clearpoint	NZ	ClearPoint
+lever	Flex	US	Flex
+lever	foodstuffs	NZ	Foodstuffs North Island
+lever	ircagroup	US	Irca Group
+lever	kpmgnz	NZ	KPMG New Zealand
+lever	newzealandtradeandenterprise	US	New Zealand Trade and Enterprise
+lever	objective	AU	Objective Corporation
+lever	parallelwireless	IL	Parallel Wireless
+lever	propellerhead	NZ	Propellerhead
+lever	rws	BR	RWS TrainAI
+lever	Termius	NZ	Termius
+lever	tsmg	US	TSMG
+lever	weloglobal	US	Welo Global
+manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	affinity-travels	US	Affinity Travels
+manatal	arvionservices	MY	Arvion Services
+manatal	assetara-limited	DE	Assetara Limited
+manatal	azeus-systems-limited	PH	Azeus Systems Limited
+manatal	cmw-geosciences	AU	CMW Geosciences
+manatal	destinytravel	US	Destinytravel
+manatal	digiscale	AU	Digiscale
+manatal	doehlecentrorecruitmentservicesinc	NZ	Doehle Centro Recruitment Services, Inc.
+manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
+manatal	elevationtravelpartners	US	Genovaire Travel Group
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	find-medic	GB	Find Medic
+manatal	getaway-travel-agency	US	Getaway Travel Agency
+manatal	grit-empowerment	US	Grit Empowerment
+manatal	hire-it	NZ	Hire IT
+manatal	hjbtravels	US	Hjbtravels
+manatal	inspired-2	US	Inspired
+manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
+manatal	kim-luxe-travel	GB	Kim Luxe Travel
+manatal	kopp-travels	US	Kopp Travels
+manatal	manatal-264	US	Prestige Travel Agency by Mich
+manatal	millennium-technology-services	SG	Millennium Technology Services
+manatal	new-world-immigration	AU	New World Immigration
+manatal	niko-engineering	NZ	Niko Engineering
+manatal	orca-communications	US	Orca Communications
+manatal	output-job-solutions	NZ	Output Job Solutions
+manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	peopleninjas	NZ	People Ninjas
+manatal	provoke-solutions	NZ	Provoke Solutions
+manatal	pyramid-global-technologies	AU	Pyramid Global Technologies
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	ripple-recruitment-limited	NZ	Ripple Recruitment Limited
+manatal	rudybtravel	US	Rudybtravel
+manatal	talent-group	NZ	Talent Group
+manatal	talentrecruit	MY	Talent Recruit
+manatal	talk-recruitment-limited	AU	Talk Recruitment Limited
+manatal	walkersmith	NZ	Walker Smith
+manatal	xperiencexscapetravels	US	Xperience Xscape Travels
+manatal	yesrewards	AU	YESREWARDS GROUP PTY LTD
+manatal	youhavethechoice	AU	YouHaveTheChoice
+personio	neptune-software	US	Neptune Software
+recruitee	eworgmbh	US	EWOR GmbH
+recruitee	hiring	CR	Recruitment
+recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	rocketwerkz	NZ	RocketWerkz Studios Ltd
+teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
+teamtailor	allcleargroup	NZ	All Clear Group
+teamtailor	bakertillysr	NZ	Baker Tilly Staples Rodway
+teamtailor	bayleysrealestate	NZ	Bayleys Real Estate
+teamtailor	carrfieldsnz	NZ	Carrfields NZ
+teamtailor	changegroupnewzealand	NZ	Prosegur Change New Zealand
+teamtailor	communitycaretrust	NZ	Community Care Trust Aotearoa
+teamtailor	corporatecabs	NZ	Corporate Cabs
+teamtailor	crimsonacademy	NZ	Crimson Academies
+teamtailor	equip	NZ	Equip
+teamtailor	farmlands-1684098671	NZ	Farmlands
+teamtailor	findexhrconsulting	NZ	Findex NZ
+teamtailor	fmibuildinginnovation	NZ	FMI Building Innovation
+teamtailor	gallagher-1742430446	NZ	Gallagher Group
+teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	handymaninteractive	NZ	HI Technology & Innovation
+teamtailor	hohepacanterbury	NZ	Hōhepa Canterbury
+teamtailor	isaacconstruction-1697181239	NZ	Isaac Group
+teamtailor	joylab	NZ	Star Group
+teamtailor	keithandrews	NZ	Keith Andrews Trucks
+teamtailor	livestockimprovementcorporation	NZ	Livestock Improvement Corporation (LIC)
+teamtailor	lovisacareers	US	Lovisa
+teamtailor	mariscovineyards-1745979040	NZ	Marisco Vineyards
+teamtailor	mcalpinehussman	NZ	McAlpine Hussmann
+teamtailor	multisparestruckparts	AU	Multispares Limited
+teamtailor	naylorlove	NZ	Naylor Love
+teamtailor	ngatiwhatuaorakei	NZ	Ngāti Whātua Ōrākei
+teamtailor	nzmecareer	NZ	NZME
+teamtailor	optdigital	NZ	Opt Digital
+teamtailor	paragonrecruitmentltd	NZ	Paragon - The Agency for People
+teamtailor	profitabletradie	AU	Profitable Tradie
+teamtailor	psc	AU	PSC Consulting
+teamtailor	redbadgegroup	NZ	Red Badge Group
+teamtailor	rssglobal-1733709507	AU	MGG Health
+teamtailor	rushdigital	MY	RUSH
+teamtailor	skillonnet-1744715103	CY	SkillOnNet
+teamtailor	smartgrassnz	NZ	SmartGrass NZ Ltd
+teamtailor	talentconnection	NZ	Talent Connection
+teamtailor	tandgglobal	NZ	T&G Global
+teamtailor	theboundary	NZ	The Boundary
+teamtailor	vakatautua	NZ	Vaka Tautua
+teamtailor	waipanetworks	NZ	Waipā Networks
+teamtailor	welnetworks	NZ	WEL Networks
+teamtailor	wetaworkshop	NZ	Wētā Workshop
+teamtailor	wsa3	SG	WSA APAC
+workable	acusensus-new-zealand	NZ	Acusensus New Zealand
+workable	amer-sports	AU	Amer Sports
+workable	auckland-one-rail	NZ	Auckland One Rail
+workable	azeus-convene	MY	Azeus Convene
+workable	betterhomes	AE	Betterhomes
+workable	boost	NZ	Boost
+workable	brosnan	NZ	Brosnan
+workable	cause-and-fx-ltd	NZ	Cause and FX Ltd
+workable	centorrino-technologies	AU	Centorrino Technologies
+workable	centrapay	NZ	Centrapay
+workable	clinigen	US	Clinigen
+workable	connexa	NZ	Connexa
+workable	continuity-global-solutions	US	Continuity Global Solutions
+workable	cxg	FR	CXG
+workable	d2b-1	PH	D2B
+workable	datacom1	NZ	Datacom
+workable	dcoh	AU	DCOH
+workable	education-perfect	NZ	Education Perfect
+workable	entaingroup	AU	Entain
+workable	esr-group	SG	ESR Group
+workable	first-focus	NZ	First Focus
+workable	fleetpartners	AU	FleetPartners
+workable	fuku	SG	Fuku
+workable	gbg	US	GBG
+workable	grant-thornton-new-zealand	NZ	Grant Thornton New Zealand
+workable	hindmanagement	NZ	Hind Management
+workable	huzzle	ZA	Huzzle
+workable	intellecthq	AU	Intellect
+workable	jasmax-1	NZ	Jasmax
+workable	legalvision	AU	LegalVision
+workable	level-group-anz	AU	Level Group ANZ
+workable	mathspace	AU	Mathspace
+workable	mons-royale	NZ	Mons Royale
+workable	parrot-analytics-4	NZ	Parrot Analytics
+workable	reapra-pte-ltd	AU	REAPRA PTE. LTD.
+workable	redox	AU	Redox
+workable	rentokil-initial	IN	Rentokil Initial
+workable	rimkus	US	Rimkus
+workable	ryhr	NZ	RYHR
+workable	sandfield	NZ	Sandfield
+workable	sealink-travel-group	NZ	SeaLink Travel Group
+workable	serko-ltd	US	Serko Ltd
+workable	simple-machines-3	GB	Simple Machines
+workable	theta-systems-ltd	NZ	Theta
+workable	timescapes-co	AU	Timescapes
+workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	vessev	NZ	Vessev
+workable	volga-partners	GB	Volga Partners
+workable	vulcan	AU	Vulcan
+workable	youtapcareers	ID	Youtap Limited

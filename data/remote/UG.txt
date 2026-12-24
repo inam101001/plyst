@@ -1,0 +1,66 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	employer's country	employer
+ashby	acentecom	LT	Acentecom
+ashby	camunda	GB	Camunda
+ashby	dash0	US	Dash0
+ashby	Deepgram	US	Deepgram
+ashby	drivewealth	US	DriveWealth
+ashby	factory	US	Factory
+ashby	hercules	US	Hercules
+ashby	kimarutalent	US	KIMARU Talent
+ashby	kontakt	US	Kontakt.io
+ashby	layerzerolabs	CA	LayerZero Labs
+ashby	lilt-production	IN	LILT (Production)
+ashby	livekit	US	LiveKit
+ashby	mento	US	Mento
+ashby	mesh	US	Mesh
+ashby	notabene	US	Notabene
+ashby	pencil	GB	Pencil
+ashby	percona	ES	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	prevail-fund	AO	Prevail Fund
+ashby	supabase	US	Supabase
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	tradeify	US	Tradeify
+ashby	vClusterLabs	US	vCluster Labs
+ashby	vinci	US	Vinci
+ashby	wetravel	NL	WeTravel
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	agency	US	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	alpaca	CA	Alpaca
+greenhouse	alu	RW	ALU
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	bybit	MY	Bybit
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	AR	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	decibelfoundation	UG	Decibel Foundation
+greenhouse	doitintl	CO	DoiT
+greenhouse	edb	AD	EDB
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	kayzen	DE	Kayzen
+greenhouse	mesh	US	Mesh
+greenhouse	minio	US	MinIO
+greenhouse	nebius	US	Nebius
+greenhouse	nuitee	ES	Nuitée
+greenhouse	okx	SG	OKX
+greenhouse	remotepeople	GB	Remote People
+greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	saasgroup	AD	saas.group
+greenhouse	sayari	US	Sayari
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sportygroup	ES	Sporty Group
+greenhouse	testlio	US	Testlio
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	twistbioscience	US	Twist Bioscience
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	AD	Zenrows
+personio	magnolia-international	MX	Magnolia International
+personio	war-child-alliance	NL	War Child Alliance
+recruitee	eworgmbh	US	EWOR GmbH
+workable	intellecthq	AU	Intellect
