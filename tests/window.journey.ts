@@ -451,9 +451,14 @@ test("with reduced motion the figure stands still and a new theme cuts in", asyn
     await page.waitForFunction((was) => [...document.querySelectorAll(".figure path.w")].map((p) => p.getAttribute("d")).join() !== was, turning);
     assert.equal(await fades("dusk"), true);
 
+    // The window draws the figure anew when it hears of the change, which frames on the test's clock
+    // can run ahead of. A listener added after the window's says that has happened.
+    await page.evaluate(() => {
+      (window as { quietened?: Promise<unknown> }).quietened = new Promise((done) =>
+        matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", done, { once: true }));
+    });
     await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-    // The page hears of the change in its next frame; before that the figure may still turn.
-    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    await page.evaluate(() => (window as { quietened?: Promise<unknown> }).quietened);
     const still = await lines();
     await page.evaluate(() => new Promise((done) => setTimeout(done, 400)));
     assert.equal(await lines(), still);
