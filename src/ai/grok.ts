@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { companyAddress, failure, missing, OFFLINE, Program, type ProgramOptions } from "./connector.ts";
+import { companyAddress, failure, listsTools, missing, OFFLINE, Program, type ProgramOptions } from "./connector.ts";
 import { jsonLines, run, type Run } from "./program.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State } from "./types.ts";
 
@@ -115,7 +115,10 @@ export class Grok implements Connector {
     const left = null;
     if (tooMuch || events.some(unsafe)) return { ...failure("needs-update", "It started with tools of its own."), left };
     const answer = events.findLast((event) => event.type === "result");
-    if (answer && !answer.is_error && answer.structured_output) return { ok: true, data: answer.structured_output, left };
+    if (answer && !answer.is_error && answer.structured_output) {
+      if (!listsTools(events)) return { ...failure("needs-update", "It did not say which tools it started with."), left };
+      return { ok: true, data: answer.structured_output, left };
+    }
     const said = [...(answer?.errors ?? []), answer && !answer.is_error ? "did not produce structured output" : "", result.stderr.trim()]
       .filter(Boolean).join(" ").slice(0, 800);
     return { ...grokFailure(said, result), left };

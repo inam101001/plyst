@@ -1,6 +1,6 @@
 // Claude: the person's own, unchanged Claude Code, with the sign-in it already has.
 // Never --bare: it drops the plan sign-in.
-import { companyAddress, failure, missing, OFFLINE, Program, type ProgramOptions } from "./connector.ts";
+import { companyAddress, failure, listsTools, missing, OFFLINE, Program, type ProgramOptions } from "./connector.ts";
 import { jsonLines, run, type Run } from "./program.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State, Window } from "./types.ts";
 
@@ -145,7 +145,7 @@ export class Claude implements Connector {
     const limits = limitsInUsage(usage.events);
     const init = usage.events.find((event) => event.type === "system" && event.subtype === "init");
     // Limits show that the plan sign-in still works. A paid key has none.
-    if (!init || unsafe(init) || (!this.#key() && !limits)) {
+    if (!init || !listsTools(usage.events) || unsafe(init) || (!this.#key() && !limits)) {
       // Signed out, `/usage` only says that it is not available, so the program is asked who is signed in.
       if ((await this.state()).signedIn === false) return failure("signed-out");
       const why = claudeFailure(usage.result, usage.events);
@@ -182,7 +182,10 @@ export class Claude implements Connector {
     const left = answered ?? this.#current();
     if (tooMuch || events.some(unsafe)) return { ...failure("needs-update", "It started with tools of its own."), left };
     const answer = events.findLast((event) => event.type === "result");
-    if (answer && !answer.is_error && answer.structured_output) return { ok: true, data: answer.structured_output, left };
+    if (answer && !answer.is_error && answer.structured_output) {
+      if (!listsTools(events)) return { ...failure("needs-update", "It did not say which tools it started with."), left };
+      return { ok: true, data: answer.structured_output, left };
+    }
     return { ...claudeFailure(result, events), left };
   }
 

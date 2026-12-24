@@ -125,13 +125,19 @@ export class ChatGpt implements Connector {
         });
         if (steps.signal.aborted) stop();
       });
+      // A registration belongs to one ChatGPT account. When the page gets nowhere with it, the next
+      // press registers anew, or a person could never sign in with another account.
+      const gaveUp = (why: Failure) => {
+        if (known) this.#secrets.set("chatgpt-client", null);
+        return why;
+      };
       steps.open(`${this.#at.auth}/authorize?${query}`);
       const back = await callback;
-      if (!back) return failure("signed-out");
-      if (back.get("error")) return failure("refused", back.get("error_description") ?? back.get("error")!);
+      if (!back) return gaveUp(failure("signed-out"));
+      if (back.get("error")) return gaveUp(failure("refused", back.get("error_description") ?? back.get("error")!));
       const clientId = known ?? back.get("client_id");
       const code = back.get("code");
-      if (!clientId || !code || (known && back.get("client_id") && back.get("client_id") !== known)) return failure("unknown", "The sign-in page sent back an incomplete answer.");
+      if (!clientId || !code || (known && back.get("client_id") && back.get("client_id") !== known)) return gaveUp(failure("unknown", "The sign-in page sent back an incomplete answer."));
 
       const answer = await fetch(`${this.#at.auth}/oauth/token`, form({
         grant_type: "authorization_code", client_id: clientId, code, code_verifier: verifier, redirect_uri: redirect, resource: RESOURCE,
@@ -143,7 +149,10 @@ export class ChatGpt implements Connector {
         // Seen on a free account: OpenAI allows the sign-in and refuses this last step.
         return failure(codeOf(tokens) === "invalid_grant" ? "refused" : "unknown", `${answer.status} ${codeOf(tokens)}`);
       }
-      if (!String(tokens.scope ?? "").split(" ").includes(PLAN_SCOPE)) return failure("refused", "The plan may not be used in other apps.");
+      if (!String(tokens.scope ?? "").split(" ").includes(PLAN_SCOPE)) {
+        this.#secrets.set("chatgpt-client", clientId);
+        return failure("refused", "The plan may not be used in other apps.");
+      }
       if (!(await this.#genuine(tokens.id_token, clientId, nonce))) return failure("unknown", "OpenAI's proof of the sign-in does not match.");
       this.#secrets.set("chatgpt", JSON.stringify({
         clientId,

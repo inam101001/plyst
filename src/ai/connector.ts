@@ -17,6 +17,10 @@ export type ProgramOptions = {
 export const missing: Failure = { ok: false, trouble: "not-installed" };
 export const failure = (trouble: Trouble, detail?: string, resetsAt?: string): Failure => ({ ok: false, trouble, detail, resetsAt });
 
+/** Whether the program said which tools a run started with. Without that, no check of them was made. */
+export const listsTools = (events: Record<string, any>[]) =>
+  events.some((event) => event.type === "system" && event.subtype === "init" && Array.isArray(event.tools));
+
 export class Program {
   readonly options: ProgramOptions;
   constructor(options: ProgramOptions) {

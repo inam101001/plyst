@@ -20,6 +20,8 @@ let nonce = "";
 let at = "";
 // What the stand-in answers next, and every request it got.
 let expires = 3600;
+const PLAN = "chatgpt.tokens.use.direct email offline_access openid profile resource.invoke";
+let scope = PLAN;
 let dead = false;
 let responses: { status: number; body: string } = { status: 200, body: "" };
 const asked: { url: string; body: string }[] = [];
@@ -41,7 +43,7 @@ const server = createServer((request, response) => {
       access_token: "made-up-access-token",
       refresh_token: "made-up-refresh-token",
       expires_in: expires,
-      scope: "chatgpt.tokens.use.direct email offline_access openid profile resource.invoke",
+      scope,
     });
   });
 });
@@ -162,6 +164,41 @@ test("jobs at the same moment refresh the sign-in once, and the registration out
   expires = 3600;
   await chatGpt.signOut();
   assert.equal((await press(chatGpt)).asked.get("client_id"), "oaiapp_first");
+});
+
+// Plays a page that does not finish the sign-in: it comes back with the given words instead of a code.
+async function pressAndGet(chatGpt: ChatGpt, words: Record<string, string>) {
+  let asked = new URLSearchParams();
+  const result = await chatGpt.signIn({
+    signal: new AbortController().signal,
+    show: () => {},
+    paste: async () => "",
+    open: (address) => {
+      asked = new URL(address).searchParams;
+      const back = new URL(asked.get("redirect_uri")!);
+      back.search = String(new URLSearchParams({ state: asked.get("state")!, ...words }));
+      void fetch(back);
+    },
+  });
+  return { result, asked };
+}
+
+test("a registration that gets nowhere is dropped, and one whose plan is not allowed is kept", async () => {
+  refuse = false;
+  const { chatGpt } = signedIn("account.json");
+  const used = async () => (await press(chatGpt)).asked.get("client_id");
+  const failures: Record<string, string>[] = [{ error: "access_denied" }, { code: "made-up-code", client_id: "oaiapp_other" }];
+  for (const words of failures) {
+    await press(chatGpt);
+    assert.equal((await pressAndGet(chatGpt, words)).asked.get("client_id"), "oaiapp_first");
+    assert.equal(await used(), "dynamic_agent_client");
+  }
+
+  const without = signedIn("no-plan.json").chatGpt;
+  scope = "openid";
+  assert.equal((await press(without)).result.ok, false);
+  scope = PLAN;
+  assert.equal((await press(without)).asked.get("client_id"), "oaiapp_first");
 });
 
 test("a stray request to the sign-in's address is turned away", async () => {

@@ -10,6 +10,7 @@ import { after, test } from "node:test";
 import { Claude } from "../src/ai/claude.ts";
 import { Google } from "../src/ai/google.ts";
 import { Grok } from "../src/ai/grok.ts";
+import { AiHost } from "../src/ai/host.ts";
 import { locate } from "../src/ai/program.ts";
 import type { Job } from "../src/ai/types.ts";
 
@@ -79,6 +80,16 @@ test("an AI that starts with tools of its own is not trusted with an answer", as
     await new Claude(claude.options, accepted("2.1.356")).run(job, new AbortController().signal),
     await new Grok(grok.options).run(job, new AbortController().signal),
   ]) assert.equal(reply.ok === false && reply.trouble, "needs-update");
+});
+
+test("an answer counts only after its program listed the tools it started with", async () => {
+  const answer = { type: "result", is_error: false, structured_output: { fit: "strong" } };
+  for (const stdout of [lines(answer), lines({ type: "system", subtype: "init" }, answer)]) {
+    for (const reply of [
+      await new Claude(standIn(claudeAnswer(stdout)).options, accepted("2.1.356")).run(job, new AbortController().signal),
+      await new Grok(standIn([{ when: "--json-schema", stdout }]).options).run(job, new AbortController().signal),
+    ]) assert.equal(reply.ok === false && reply.trouble, "needs-update");
+  }
 });
 
 test("a Claude Code that plyst has not seen is checked for free before it gets a job", async () => {
@@ -221,7 +232,7 @@ test("Claude's figures are asked for again once they are old or their window has
   const event = { type: "rate_limit_event", rate_limit_info: { status: "allowed", unifiedWindows: { five_hour: window(0.09, 120), seven_day: window(0.15, 86_400) } } };
   const report = { usage_report: { rate_limits: { limits: [{ kind: "session", percent: 1 }, { kind: "weekly_all", percent: 16 }] } } };
   const answer = { type: "result", is_error: false, structured_output: { fit: "weak" } };
-  const program = standIn([version, { when: "/usage", stdout: lines(report) }, { when: "--system-prompt", stdout: lines(event, answer) }]);
+  const program = standIn([version, { when: "/usage", stdout: lines(report) }, { when: "--system-prompt", stdout: lines(init(["StructuredOutput"]), event, answer) }]);
   const claude = new Claude(program.options, accepted("2.1.356"));
   const five = async () => (await claude.left())?.[0]?.usedPercent;
 
@@ -288,4 +299,23 @@ test("after a stop nothing more is started, and closing ends a short command", a
   const began = Date.now();
   await new Google({ ...hanging.options, closing: closing.signal }).signOut();
   assert.ok(Date.now() - began < 20_000, "the command outlived the close");
+});
+
+// What `/usage` printed offline on the first test night: a clean exit, no limits and no error.
+test("a new Claude Code without a network is reported as offline", async () => {
+  const program = standIn([
+    { when: "--version", stdout: "2.1.999 (Claude Code)\n" },
+    { when: "/usage", stdout: lines(init([]), { type: "result", is_error: false, result: "" }) },
+    { when: "auth status", stdout: JSON.stringify({ loggedIn: true }) },
+  ]);
+  const claude = new Claude(program.options, accepted("2.1.356"));
+  const folder = mkdtempSync(join(tmpdir(), "plyst-host-"));
+  made.push(folder);
+  const cipher = { available: () => false, encrypt: () => Buffer.alloc(0), decrypt: () => "" };
+  const host = new AiHost({ folder, env: {}, cipher, open: () => {}, online: () => false, records: null }, { claude, chatgpt: claude, google: claude, grok: claude });
+  host.choose("claude");
+
+  const reply = await host.run(job);
+
+  assert.equal(reply.ok === false && reply.trouble, "offline");
 });

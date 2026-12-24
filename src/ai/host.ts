@@ -172,7 +172,8 @@ export class AiHost {
 
   /** Without a network, a company's program fails in ways that do not say so. */
   #offline<T extends Failure>(failed: T): T {
-    const unexplained = failed.trouble === "no-answer" || failed.trouble === "unknown";
+    // A new Claude Code cannot be checked without a network, and then looks like one that needs an update.
+    const unexplained = ["no-answer", "unknown", "needs-update"].includes(failed.trouble);
     return unexplained && !this.#parts.online() ? { ...failed, trouble: "offline" } : failed;
   }
 
