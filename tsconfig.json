@@ -1,9 +1,10 @@
 {
   "compilerOptions": {
     "target": "es2024",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "rewriteRelativeImportExtensions": true,
     "module": "nodenext",
     "rootDir": "src",
-    "rewriteRelativeImportExtensions": true,
     "outDir": "dist",
     "strict": true,
     "skipLibCheck": true,

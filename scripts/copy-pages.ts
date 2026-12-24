@@ -1,4 +1,19 @@
-import { copyFileSync } from "node:fs";
+// tsc emits only TypeScript, so the window's page, styles and fonts are copied beside it.
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
-// tsc emits only TypeScript, so the window's page is copied beside it.
-copyFileSync("src/index.html", "dist/index.html");
+const FONTS = ["space-grotesk", "jetbrains-mono", "noto-sans-arabic", "noto-sans-devanagari", "noto-sans-jp"];
+
+for (const file of ["index.html", "app.css"]) copyFileSync(`src/ui/${file}`, `dist/ui/${file}`);
+
+rmSync("dist/ui/fonts", { recursive: true, force: true });
+mkdirSync("dist/ui/fonts", { recursive: true });
+const sheets = FONTS.map((font) => {
+  const from = `node_modules/@fontsource-variable/${font}`;
+  const sheet = readFileSync(`${from}/index.css`, "utf8");
+  const used = new Set([...sheet.matchAll(/url\(\.\/files\/([^)]+)\)/g)].map((found) => found[1]!));
+  for (const file of readdirSync(`${from}/files`)) {
+    if (used.has(file)) copyFileSync(`${from}/files/${file}`, `dist/ui/fonts/${file}`);
+  }
+  return sheet.replaceAll("url(./files/", "url(fonts/");
+});
+writeFileSync("dist/ui/fonts.css", sheets.join("\n"));

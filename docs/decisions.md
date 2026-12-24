@@ -82,6 +82,7 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 - Both views share one set of colours and typefaces (Space Grotesk and JetBrains Mono).
 - Themes: ready-made ones, sliders, and a theme made from a wish in words. A theme changes colours only, keeps every word readable, and never changes how a CV or letter looks.
 - The smallest window is 480 pixels wide.
+- A theme made from a wish needs an AI. Every other part of Settings works without one. Nothing a wish or a slider makes is saved before "Keep it".
 - The first start takes three steps: which AI, your CV, one job you like.
 - People can ask for small extra views. They run closed off: a copy of job names, places and pay, no CV, letter, mail or contact, and no internet.
 - People can connect mail and a calendar. plyst never sends or deletes a mail on its own.
@@ -89,11 +90,11 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 
 ## Languages
 
-English, plus Spanish, French, Portuguese, German, Arabic, Hindi, Indonesian and Japanese as drafts made by an AI and marked as drafts. Right-to-left languages mirror the whole window.
+English, plus Spanish, French, Portuguese, German, Arabic, Hindi, Indonesian and Japanese as drafts made by an AI and marked as drafts. Right-to-left languages mirror the whole window. plyst starts in the computer's language where it has it. Dates and money follow the computer's regional setting, not the chosen language; a date written in words takes the language's order.
 
 ## Data and backups
 
-- The data lives in one file in the app's local folder, never in a cloud folder.
+- The data lives in one file in the app's local folder, never in a cloud folder. The theme and the language are kept in that file too, so they travel with a backup.
 - plyst writes a finished backup into a folder the person picks: at most once an hour after a change, when it closes, and right after an application is sent. A cloud folder, a USB stick or a second disk all work.
 - A backup holds jobs, contacts, documents as sent, conversations, themes and settings. It never holds an AI sign-in or a job-site sign-in.
 - One computer works at a time. A second one can look, and takes over with "Continue here". If both changed something, plyst asks which version to continue with and keeps the other until the person deletes it. A version that was not picked opens as it was when it was passed over; what is deleted after that stays deleted. No clock decides which is newer.

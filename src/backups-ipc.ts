@@ -1,9 +1,10 @@
 // The window asks for one thing at a time and always gets the new state back.
-import { app, type BrowserWindow, dialog, ipcMain, safeStorage } from "electron";
+import { app, type BrowserWindow, dialog, ipcMain, nativeTheme, safeStorage } from "electron";
 import { homedir, hostname } from "node:os";
 import { join } from "node:path";
 import { Session, type Vault, type View } from "./data/session.ts";
 import { cloudFolders } from "./folders.ts";
+import { readSettings, type Settings } from "./shared/settings.ts";
 
 export type Answer = {
   // Null while the data or the folder cannot be read; `failure` then says why.
@@ -11,8 +12,12 @@ export type Answer = {
   suggestions: { name: string; path: string }[];
   // What went wrong with what the person just pressed.
   error: string | null;
-  // What went wrong with no press: a background backup, or reading the state.
+  // What went wrong with no press: a background backup, saving a setting, or reading the state.
   failure: string | null;
+  // The failure was a background backup.
+  backupFailed: boolean;
+  // What the data file holds, which changes when another computer's backup is taken in.
+  settings: Settings | null;
 };
 
 const vault: Vault = {
@@ -20,13 +25,18 @@ const vault: Vault = {
   reveal: (text) => Buffer.from(safeStorage.decryptString(Buffer.from(text, "base64")), "base64"),
 };
 
-export function openBackups(windows: () => BrowserWindow[]): void {
+export function openBackups(windows: () => BrowserWindow[]) {
   // Made on first use and tried again after an error, so that the window opens in any case.
   let made: Session | null = null;
   const session = () => (made ??= new Session({ dataDir: join(app.getPath("userData"), "data"), computerName: hostname(), vault }));
   const suggestions = () => cloudFolders(process.platform, homedir(), process.env);
   // A backup made in the background has nobody to tell at that moment, so the next answer does.
   let failure: string | null = null;
+  let backupFailed = false;
+  const stored = () => {
+    const value = session().store?.settings;
+    return value === undefined ? null : readSettings(value);
+  };
   const text = (value: unknown) => (typeof value === "string" ? value : "");
   const said = (caught: unknown) => (caught instanceof Error ? caught.message : String(caught));
 
@@ -59,14 +69,17 @@ export function openBackups(windows: () => BrowserWindow[]): void {
     try {
       const action = Object.hasOwn(actions, text(name)) ? actions[text(name)] : undefined;
       await action?.(value, more);
-      if (text(name) !== "view") failure = null;
+      if (text(name) !== "view") failure = null, backupFailed = false;
     } catch (caught) {
       error = said(caught);
     }
     try {
-      return { view: session().view(), suggestions: suggestions(), error, failure };
+      const view = session().view();
+      const settings = stored();
+      if (settings) nativeTheme.themeSource = settings.side;
+      return { view, suggestions: suggestions(), error, failure, backupFailed, settings };
     } catch (caught) {
-      return { view: null, suggestions: [], error, failure: said(caught) };
+      return { view: null, suggestions: [], error, failure: said(caught), backupFailed: false, settings: null };
     }
   });
 
@@ -74,8 +87,10 @@ export function openBackups(windows: () => BrowserWindow[]): void {
     try {
       backup();
       failure = null;
+      backupFailed = false;
     } catch (caught) {
-      failure = `The last backup failed: ${said(caught)}`;
+      failure = said(caught);
+      backupFailed = true;
     }
   };
   setInterval(() => quietly(() => session().backupIfDue()), 60_000);
@@ -83,4 +98,23 @@ export function openBackups(windows: () => BrowserWindow[]): void {
     quietly(() => made?.backupIfChanged());
     made?.close();
   });
+
+  return {
+    // The defaults while the data file cannot be opened: the window has to open in any case.
+    settings(): Settings {
+      try {
+        return stored() ?? readSettings(undefined);
+      } catch {
+        return readSettings(undefined);
+      }
+    },
+    save(settings: Settings): void {
+      try {
+        session().store?.saveSettings(settings);
+      } catch (caught) {
+        failure = said(caught);
+        backupFailed = false;
+      }
+    },
+  };
 }
