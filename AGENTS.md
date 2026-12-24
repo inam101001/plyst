@@ -21,7 +21,7 @@ npm run dist:win    # or dist:mac; both check licences first
 npm run try:win     # or try:mac: installs or unpacks the built app and opens it
 ```
 
-`npm run try:win` installs plyst for the current person and uninstalls it again. It refuses to run where plyst is already installed.
+`npm run try:win` installs plyst for the current person and uninstalls it again, and runs the backups journey on the unpacked app. It refuses to run where plyst is already installed.
 
 CI also scans the whole history for secrets with [gitleaks](https://github.com/gitleaks/gitleaks). The whole CI run has to stay within five minutes.
 

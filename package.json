@@ -20,7 +20,7 @@
     "typecheck": "tsc -p tsconfig.check.json",
     "dist:win": "npm run build && electron-builder --config electron-builder.config.cjs --win --x64 --publish never",
     "dist:mac": "npm run build && electron-builder --config electron-builder.config.cjs --mac --universal --publish never",
-    "try:win": "node --test tests/install-windows.journey.ts",
+    "try:win": "node --test tests/install-windows.journey.ts tests/backups.journey.ts",
     "try:mac": "node --test tests/open-mac.journey.ts"
   },
   "devDependencies": {

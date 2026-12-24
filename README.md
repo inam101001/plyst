@@ -2,7 +2,7 @@
 
 A desktop app for Windows and macOS that helps with a job search, using your own AI subscription. No plyst account, no plyst server.
 
-**Status: the base only.** Today plyst installs and opens an empty window. It does not search, write or store anything yet. [docs/decisions.md](docs/decisions.md) says what it is going to do.
+**Status: the base, the data file and backups.** Today plyst installs and shows its backups screen: a backup folder, "Continue here" between computers and a password lock. There is no screen yet to add jobs or contacts, and it does not search or write anything. [docs/decisions.md](docs/decisions.md) says what it is going to do.
 
 ## Try a test build
 

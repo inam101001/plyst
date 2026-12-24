@@ -96,8 +96,11 @@ English, plus Spanish, French, Portuguese, German, Arabic, Hindi, Indonesian and
 - The data lives in one file in the app's local folder, never in a cloud folder.
 - plyst writes a finished backup into a folder the person picks: at most once an hour after a change, when it closes, and right after an application is sent. A cloud folder, a USB stick or a second disk all work.
 - A backup holds jobs, contacts, documents as sent, conversations, themes and settings. It never holds an AI sign-in or a job-site sign-in.
-- One computer works at a time. A second one can look, and takes over with "Continue here". If both changed something, plyst asks which version to continue with and keeps the other.
-- A password lock for backups is optional and off at first. Without the password and the computer, nobody can open the backup.
+- One computer works at a time. A second one can look, and takes over with "Continue here". If both changed something, plyst asks which version to continue with and keeps the other until the person deletes it. No clock decides which is newer.
+- The folder keeps the newest backup, one for each of the last 7 days and one for each of the last 4 weeks. A deleted contact is gone from older backups after four weeks, and opening an older backup does not bring it back.
+- A half-copied or damaged backup is not opened, and plyst offers the last good one. A backup or data file from a newer plyst is left as it is.
+- A password lock for backups is optional and off at first. Switching it on also locks the backups already in the folder. Without the password and the computer, nobody can open the backup, and plyst cannot recover a lost password.
+- Every record has a random id and every field a version, so that joining changes from two computers can come later.
 
 ## Versions
 
@@ -118,4 +121,5 @@ A release is published only after the project's owner approves it.
 - A night search on a real plan with any of the four AIs.
 - How many employer forms plyst can fill in.
 - Starting, reminders, updates and the night search on a Mac installed without Apple's programme.
-- A real OneDrive, iCloud or Google Drive backup folder, and use with a screen reader.
+- A real OneDrive, iCloud or Google Drive backup folder. The checks use a plain folder.
+- Use with a screen reader.
