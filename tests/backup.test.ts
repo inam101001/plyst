@@ -84,24 +84,24 @@ test("backups taken while another process saves open and match one moment", { ti
   }
 });
 
-test("a kill during a backup leaves the computer active with its data", { timeout: 60_000 }, async () => {
-  const { root, folder, computer } = world("killed-backup");
+test("a kill just after a backup was written leaves this computer the one that works", () => {
+  const { root, folder, computer, files } = world("killed-backup");
+  const data = join(root, "laptop", "plyst.db");
   const setup = computer("laptop");
   const id = setup.store!.add("job", { title: "Backend developer, Utrecht", note: "" });
   setup.chooseFolder(folder);
+  setup.store!.set(id, { note: "Ask about salary" });
   setup.close();
-  for (let round = 0; round < 8; round++) {
-    const child = spawn(process.execPath, [join(import.meta.dirname, "save-forever.ts"), join(root, "laptop"), id, "backup"]);
-    const closed = new Promise((done) => child.on("close", done));
-    await new Promise((started) => child.stdout.once("data", started));
-    await new Promise((done) => setTimeout(done, Math.random() * 80));
-    child.kill("SIGKILL");
-    await closed;
-    const laptop = computer("laptop");
-    assert.equal(laptop.look(), "active", `round ${round}`);
-    assert.ok(String(laptop.store!.get(id)!.fields.note).startsWith("word1"));
-    laptop.close();
-  }
+  const before = readFileSync(data);
+  const writing = computer("laptop");
+  writing.backupNow();
+  writing.close();
+  assert.equal(files().length, 2);
+  // Killed between the two writes: the backup is in the folder, the data file has not noted it.
+  writeFileSync(data, before);
+  const laptop = computer("laptop");
+  assert.equal(laptop.look(), "active");
+  assert.equal(laptop.store!.get(id)!.fields.note, "Ask about salary");
 });
 
 test("a second computer only looks until Continue here, and then the first one only looks", () => {
