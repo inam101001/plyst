@@ -1,6 +1,8 @@
 // Opens a packaged plyst the way a person would and checks what it shows.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { _electron } from "playwright-core";
 
 const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
@@ -9,7 +11,9 @@ const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { versio
 export const mark = process.env.PLYST_RELEASE === "1" ? "" : "test";
 
 export async function openAndCheck(executablePath: string): Promise<void> {
-  const app = await _electron.launch({ executablePath });
+  // A throwaway data folder, so that a test never touches a real job search.
+  const data = mkdtempSync(join(tmpdir(), "plyst-data-"));
+  const app = await _electron.launch({ executablePath, args: [`--user-data-dir=${data}`] });
   try {
     const page = await app.firstWindow();
     await page.getByRole("heading", { name: "plyst" }).waitFor();
@@ -20,5 +24,6 @@ export async function openAndCheck(executablePath: string): Promise<void> {
     if (process.env.PLYST_SHOT) await page.screenshot({ path: process.env.PLYST_SHOT });
   } finally {
     await app.close();
+    rmSync(data, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 }

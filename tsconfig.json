@@ -3,6 +3,7 @@
     "target": "es2024",
     "module": "nodenext",
     "rootDir": "src",
+    "rewriteRelativeImportExtensions": true,
     "outDir": "dist",
     "strict": true,
     "skipLibCheck": true,
