@@ -76,6 +76,13 @@ const MOST_ANCESTORS = 5000;
 
 const keptIds = (...kept: (Record<string, string[]> | undefined)[]) => new Set(kept.flatMap((one) => Object.keys(one ?? {})));
 
+// The ids of the versions passed over, with those they had passed over themselves. One that is in this
+// data's own history is an ordinary older backup of it, which keeps all later deletions.
+const passed = (tips: { header: Header | null }[], history: (string | null)[]) => {
+  const own = new Set(history);
+  return tips.flatMap((tip) => [tip.header!.id, ...Object.keys(tip.header!.kept).filter((id) => !own.has(id))]);
+};
+
 const unique = (ids: (string | null | undefined)[]) => [...new Set(ids.filter((id): id is string => Boolean(id)))];
 
 export class Session {
@@ -226,7 +233,7 @@ export class Session {
       ...readable.flatMap((tip) => [tip.header!.id, ...tip.header!.ancestors]),
     ]).filter((id) => id !== head);
     const replaced = !held && before.head && !header.ancestors.includes(before.head) ? before.head : null;
-    const aside = unique([replaced, ...readable.map((tip) => tip.header!.id)]);
+    const aside = unique([replaced, ...passed(readable, [before.head, ...before.ancestors, ...header.ancestors])]);
     this.#open().setLineage({
       head,
       ancestors,
@@ -247,7 +254,7 @@ export class Session {
     this.#open().setLineage({
       ...lineage,
       ancestors: unique([...lineage.ancestors, ...others.flatMap((tip) => [tip.header!.id, ...tip.header!.ancestors])]),
-      kept: this.#setAsideNow(others.map((tip) => tip.header!.id), lineage.head, lineage.kept),
+      kept: this.#setAsideNow(passed(others, [lineage.head, ...lineage.ancestors]), lineage.head, lineage.kept),
     });
     this.#write();
   }

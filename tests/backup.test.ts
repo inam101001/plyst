@@ -540,6 +540,70 @@ test("a contact brought back by a later choice and deleted again does not return
   assert.deepEqual(names(desk), ["Priya Nair"]);
 });
 
+for (const pick of ["keeping this computer's version", "going back to an older backup"]) {
+  test(`a version another computer had passed over stays until deleted, after ${pick}`, () => {
+    const { root, folder, clock, computer, files, newest } = world(`third version, ${pick}`);
+    const laptop = computer("laptop");
+    const ana = laptop.store!.add("contact", { name: "Ana Moreno" });
+    laptop.chooseFolder(folder);
+    const base = files()[0];
+    const spare = computer("spare");
+    spare.chooseFolder(folder);
+    const desk = computer("desk");
+    desk.chooseFolder(folder);
+    clock.time += DAY;
+    spare.continueHere();
+    spare.store!.add("contact", { name: "Tom Baker" });
+    spare.backupNow();
+    const third = newest();
+    renameSync(join(folder, third), join(root, third));
+    desk.look();
+    desk.continueHere();
+    desk.store!.add("contact", { name: "Priya Nair" });
+    desk.backupNow();
+    renameSync(join(root, third), join(folder, third));
+    desk.keepThisComputer();
+    const theirs = newest();
+    laptop.store!.set(ana, { role: "Recruiter" });
+    if (pick === "keeping this computer's version") laptop.keepThisComputer();
+    else laptop.continueWith(base);
+    laptop.deleteKept(theirs);
+    clock.time += 35 * DAY;
+    for (const role of ["Head of talent", "Hiring manager"]) {
+      laptop.store!.set(ana, { role });
+      laptop.backupNow();
+    }
+    assert.equal(laptop.view().backups.find((backup) => backup.file === third)?.kept, true);
+  });
+}
+
+test("an older backup of this data that another computer passed over keeps the deletions made since", () => {
+  const { root, folder, computer, newest } = world("own-older");
+  const laptop = computer("laptop");
+  const ana = laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  laptop.store!.add("contact", { name: "Priya Nair" });
+  laptop.backupNow();
+  const older = newest();
+  renameSync(join(folder, older), join(root, older));
+  desk.continueHere();
+  desk.store!.add("contact", { name: "Tom Baker" });
+  desk.backupNow();
+  renameSync(join(root, older), join(folder, older));
+  desk.keepThisComputer();
+  // The laptop goes on from that backup before the desk computer's work has reached it.
+  const theirs = readdirSync(folder).filter((file) => header(join(folder, file)).computer.name === "desk");
+  for (const file of theirs) renameSync(join(folder, file), join(root, file));
+  laptop.store!.remove(ana);
+  laptop.backupNow();
+  for (const file of theirs) renameSync(join(root, file), join(folder, file));
+  laptop.keepThisComputer();
+  laptop.continueWith(older);
+  assert.deepEqual(names(laptop), ["Priya Nair"]);
+});
+
 test("a file passed over while it was still copying counts again once whole, at the same size", () => {
   const { folder, computer, files, newest } = world("full-size");
   const laptop = computer("laptop");
