@@ -71,6 +71,7 @@ test("a paid key is not readable on disk, and the choice is there after a restar
   host.setKey("claude", " sk-made-up-for-this-test ");
 
   assert.ok(!readFileSync(join(folder, "secrets.json"), "utf8").includes("made-up"));
+  assert.ok(!readFileSync(join(folder, "secrets.json"), "utf8").includes(Buffer.from("sk-made-up-for-this-test").toString("base64")));
   const again = new AiHost(given);
   assert.deepEqual(again.choice(), { main: "claude", agreed: ["claude"] });
   assert.equal((await again.status("claude")).usesKey, true);

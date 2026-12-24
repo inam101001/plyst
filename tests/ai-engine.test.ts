@@ -41,6 +41,7 @@ test("a second company gets nothing before the person agreed", async () => {
 
 test("without an AI nothing is asked", async () => {
   const { engine: plyst, asked } = engine();
+  plyst.choose("claude");
   plyst.choose("none");
   assert.equal((await plyst.run(job)).ok, false);
   assert.deepEqual(asked, []);
