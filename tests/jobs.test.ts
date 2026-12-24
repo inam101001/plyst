@@ -285,6 +285,8 @@ test("a title word of six letters or more also finds it at the end of a longer w
   assert.deepEqual(found("Projektleiter"), ["Gesamtprojektleiter", "Gesamtprojektleiter"]);
   assert.deepEqual(found("Leiter"), ["Gesamtprojektleiter", "Gesamtprojektleiter"]);
   assert.deepEqual(found("Techniker"), ["Servicetechniker"]);
+  // Five letters: "Servicetechniker" only ends with them.
+  assert.deepEqual(found("niker"), []);
   // Four letters: "Infra-Nordwest" has no word "West", and "Nordwest" only ends with it.
   assert.deepEqual(found("West"), []);
 });
