@@ -33,7 +33,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 let model: Model = EMPTY;
 let askAi: AskAi | undefined;
 // Without an AI there is nothing to answer in the AI view, so the dashboard opens first.
-let view: "ai" | "dash" = model.ai ? "ai" : "dash";
+let view: "ai" | "dash" = "dash";
 let page: SettingsPage | null = null;
 let changed = false;
 const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {} };
@@ -85,7 +85,7 @@ function render(): void {
   root.dataset.platform = host.platform;
   const f = formats(tag, host.locale);
   const now = wallAt(Date.now(), localTimeZone());
-  const d: Draw = { t: words(tag, f.number), f, model, today: now, width: document.body.clientWidth, rtl: root.dir === "rtl" };
+  const d: Draw = { t: words(tag, f.number), f, model, today: now, width: document.body.clientWidth };
 
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const key = focused?.dataset.act;

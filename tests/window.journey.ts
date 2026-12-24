@@ -343,7 +343,6 @@ test("with reduced motion the figure stands still and a new theme cuts in", asyn
       await press(page, "settings");
       await page.evaluate(() => {
         const real = document.startViewTransition.bind(document);
-        document.body.dataset.fades ??= "0";
         document.startViewTransition = ((draw: ViewTransitionUpdateCallback) => {
           document.documentElement.dataset.faded = "yes";
           return real(draw);

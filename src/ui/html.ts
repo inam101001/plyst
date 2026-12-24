@@ -10,7 +10,6 @@ export type Draw = {
   model: Model;
   today: Day;
   width: number;
-  rtl: boolean;
 };
 
 export const esc = (value: unknown) => String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

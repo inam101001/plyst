@@ -32,7 +32,6 @@ export function formats(language: string, computer: string) {
     weekday: date(words, { weekday: "narrow" }),
     dayNumber: date(words, { day: "numeric" }),
     dayAndMonth: date(words, { day: "numeric", month: "short" }),
-    numericDate: date(country, { day: "2-digit", month: "2-digit", year: "numeric" }),
     money: (amount: number, currency: string) =>
       new Intl.NumberFormat(country, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount),
     shortDays: (days: number) => new Intl.NumberFormat(words, { style: "unit", unit: "day", unitDisplay: "narrow" }).format(days),
