@@ -120,12 +120,14 @@ function payloadOf(path: string): { header: Header; payload: Buffer } {
   return { header, payload };
 }
 
-// True when every byte of the backup is there and unchanged. Needs no password.
+// True when every byte of the backup is there and unchanged. Needs no password. Throws when the file
+// cannot be read, which is no verdict on it.
 export function isWhole(path: string): boolean {
   try {
     payloadOf(path);
     return true;
-  } catch {
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code) throw error;
     return false;
   }
 }

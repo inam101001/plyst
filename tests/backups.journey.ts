@@ -2,7 +2,8 @@
 // moves the work to another computer; two computers that both changed data are asked about; a
 // half-copied backup is refused and the last good one offered; a locked backup cannot be read
 // without the password, and the app says a lost password cannot be recovered; an older app refuses
-// newer data; AI sign-ins never enter a backup.
+// newer data; AI sign-ins never enter a backup. And two of plyst's own promises: the window says
+// what went wrong, and warns of a missing backup only when an earlier one is over a week old.
 // Run on Windows after `npm run dist:win`. Each "computer" is the packaged app with its own data.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -30,7 +31,7 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     store.close();
   };
 
-  async function start(computer: string): Promise<{ app: ElectronApplication; page: Page }> {
+  async function start(computer: string, ready = (page: Page) => page.getByRole("heading", { name: "Backups" })): Promise<{ app: ElectronApplication; page: Page }> {
     const app = await _electron.launch({
       executablePath: resolve("release", "win-unpacked", "plyst.exe"),
       args: [`--user-data-dir=${join(work, computer)}`],
@@ -41,7 +42,7 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
       dialog.showOpenDialog = () => Promise.resolve({ canceled: false, filePaths: [picked] });
     }, folder);
     const page = await app.firstWindow();
-    await page.getByRole("heading", { name: "Backups" }).waitFor();
+    await ready(page).waitFor();
     return { app, page };
   }
 
@@ -56,6 +57,27 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
   const text = (page: Page, words: string | RegExp) => page.getByText(words).first().waitFor();
 
   try {
+    // A first day with nothing saved yet has no backup, and nothing to warn about.
+    const first = await start("first");
+    await button(first.page, "Choose a folder").click();
+    await text(first.page, /^Folder:/);
+    assert.equal(await first.page.getByText(/more than 7 days/).count(), 0);
+    await stop(first.app);
+    assert.equal(backups().length, 0);
+
+    save("overdue", (store) => store.add("contact", { name: "Ana Moreno" }));
+    mkdirSync(join(work, "old folder"));
+    writeFileSync(join(work, "overdue", "data", "this-computer.json"), JSON.stringify({ folder: join(work, "old folder"), lastBackup: "2026-01-01T09:00:00.000Z" }));
+    const overdue = await start("overdue");
+    await text(overdue.page, "There has been no backup for more than 7 days.");
+    await stop(overdue.app);
+
+    // A data file that cannot be opened at all still gives a window that says so.
+    mkdirSync(join(work, "unopenable", "data", "plyst.db"), { recursive: true });
+    const unopenable = await start("unopenable", (page) => page.getByRole("alert").getByText("The data file cannot be opened right now."));
+    await shot(unopenable.page, "00-cannot-open");
+    await stop(unopenable.app);
+
     save("laptop", (store) => {
       store.add("job", { title: "Backend developer, Utrecht", note: "" });
       store.add("contact", { name: "Ana Moreno", role: "Recruiter" });
@@ -96,8 +118,11 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     await text(laptop.page, /kept version/);
     await shot(laptop.page, "05-kept-one-kept-the-other");
 
+    // The desk computer added a contact it never backed up, so it asks instead of taking over.
     desk = await start("desk");
-    await text(desk.page, /(is working$)|(Two versions)/);
+    await text(desk.page, "Two versions. Which one should plyst continue with?");
+    await text(desk.page, "On this computer: job: 1, contact: 2");
+    await text(desk.page, "Only on this computer: contact “Priya Nair”");
     await stop(desk.app);
 
     // A half-copied newest backup, met by a computer that has nothing yet.
@@ -118,6 +143,11 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     await spare.page.getByLabel("Password", { exact: true }).fill("correct horse battery");
     await spare.page.getByLabel("Type it again").fill("correct horse battery");
     await button(spare.page, "Lock backups").click();
+    // The half-copied file cannot be rewritten, and the screen names it until it is gone.
+    await text(spare.page, "On, but your password does not lock these files in the folder:");
+    await text(spare.page, newest);
+    await shot(spare.page, "08a-not-locked");
+    rmSync(join(folder, newest));
     await text(spare.page, "On. Backups can only be read with your password.");
     await text(spare.page, /cannot recover a lost password/);
     await shot(spare.page, "08-lock-on");
@@ -127,8 +157,6 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     assert.equal(await spare.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     await shot(spare.page, "08b-narrow");
     await stop(spare.app);
-    // The half-copied file could not be rewritten, so it goes, as a person clearing the folder would.
-    rmSync(join(folder, newest));
     for (const name of backups()) {
       assert.throws(() => readBackup(join(folder, name), null), /locked/, name);
       assert.ok(!readFileSync(join(folder, name)).includes("Ana Moreno"), name);

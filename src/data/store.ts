@@ -44,7 +44,10 @@ function probe(path: string): void {
     const check = db.prepare("PRAGMA quick_check").all() as { quick_check: string }[];
     if (check[0]?.quick_check !== "ok") throw new DamagedError("The data file is damaged.");
   } catch (error) {
-    if (error instanceof NewerError || error instanceof DamagedError) throw error;
+    // SQLite's codes for a corrupt file and for one that is no database. Anything else, such as a
+    // file another program holds, says nothing about the data.
+    const code = ((error as { errcode?: number }).errcode ?? 0) & 0xff;
+    if (code !== 11 && code !== 26) throw error;
     throw new DamagedError("The data file is damaged.", { cause: error });
   } finally {
     db?.close();
@@ -114,6 +117,17 @@ export class Store {
 
   list(kind?: string): Item[] {
     return kind === undefined ? this.#items("") : this.#items("AND r.kind = ?", kind);
+  }
+
+  // How many records of each kind there are, without reading their text.
+  counts(): Record<string, number> {
+    const rows = this.#db.prepare("SELECT kind, count(*) AS n FROM records WHERE deleted = 0 GROUP BY kind ORDER BY min(rowid)").all();
+    return Object.fromEntries(rows.map((row) => [row.kind as string, row.n as number]));
+  }
+
+  // True when nothing was ever saved, deletions included.
+  get empty(): boolean {
+    return !this.#db.prepare("SELECT 1 FROM records LIMIT 1").get();
   }
 
   deletedIds(): string[] {

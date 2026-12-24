@@ -5,7 +5,15 @@ import { join } from "node:path";
 import { Session, type Vault, type View } from "./data/session.ts";
 import { cloudFolders } from "./folders.ts";
 
-export type Answer = { view: View; suggestions: { name: string; path: string }[]; error: string | null };
+export type Answer = {
+  // Null while the data or the folder cannot be read; `failure` then says why.
+  view: View | null;
+  suggestions: { name: string; path: string }[];
+  // What went wrong with what the person just pressed.
+  error: string | null;
+  // What went wrong with no press: a background backup, or reading the state.
+  failure: string | null;
+};
 
 const vault: Vault = {
   protect: (secret) => safeStorage.encryptString(secret.toString("base64")).toString("base64"),
@@ -13,32 +21,35 @@ const vault: Vault = {
 };
 
 export function openBackups(windows: () => BrowserWindow[]): void {
-  const session = new Session({ dataDir: join(app.getPath("userData"), "data"), computerName: hostname(), vault });
+  // Made on first use and tried again after an error, so that the window opens in any case.
+  let made: Session | null = null;
+  const session = () => (made ??= new Session({ dataDir: join(app.getPath("userData"), "data"), computerName: hostname(), vault }));
   const suggestions = () => cloudFolders(process.platform, homedir(), process.env);
   // A backup made in the background has nobody to tell at that moment, so the next answer does.
   let failure: string | null = null;
   const text = (value: unknown) => (typeof value === "string" ? value : "");
+  const said = (caught: unknown) => (caught instanceof Error ? caught.message : String(caught));
 
   const actions: Record<string, (value: unknown, more: unknown) => void | Promise<void>> = {
     view: () => {},
     chooseFolder: async () => {
       const [window] = windows();
       const picked = await dialog.showOpenDialog(window, { properties: ["openDirectory", "createDirectory"] });
-      if (!picked.canceled) session.chooseFolder(picked.filePaths[0]);
+      if (!picked.canceled) session().chooseFolder(picked.filePaths[0]);
     },
     useSuggestion: (path) => {
       const found = suggestions().find((place) => place.path === path);
-      if (found) session.chooseFolder(found.path);
+      if (found) session().chooseFolder(found.path);
     },
-    backupNow: () => session.backupNow(),
-    continueHere: () => session.continueHere(),
-    continueWith: (file, password) => session.continueWith(text(file), text(password) || undefined),
-    keepThisComputer: () => session.keepThisComputer(),
-    deleteKept: (file) => session.deleteKept(text(file)),
-    unlock: (password) => session.unlock(text(password)),
-    lock: (password) => session.setPassword(text(password)),
-    unlockBackups: () => session.setPassword(null),
-    setAside: () => session.setAside(),
+    backupNow: () => session().backupNow(),
+    continueHere: () => session().continueHere(),
+    continueWith: (file, password) => session().continueWith(text(file), text(password) || undefined),
+    keepThisComputer: () => session().keepThisComputer(),
+    deleteKept: (file) => session().deleteKept(text(file)),
+    unlock: (password) => session().unlock(text(password)),
+    lock: (password) => session().setPassword(text(password)),
+    unlockBackups: () => session().setPassword(null),
+    setAside: () => session().setAside(),
   };
 
   ipcMain.handle("backups", async (event, name: unknown, value: unknown, more: unknown): Promise<Answer> => {
@@ -50,9 +61,13 @@ export function openBackups(windows: () => BrowserWindow[]): void {
       await action?.(value, more);
       if (text(name) !== "view") failure = null;
     } catch (caught) {
-      error = caught instanceof Error ? caught.message : String(caught);
+      error = said(caught);
     }
-    return { view: session.view(), suggestions: suggestions(), error: error ?? failure };
+    try {
+      return { view: session().view(), suggestions: suggestions(), error, failure };
+    } catch (caught) {
+      return { view: null, suggestions: [], error, failure: said(caught) };
+    }
   });
 
   const quietly = (backup: () => void) => {
@@ -60,12 +75,12 @@ export function openBackups(windows: () => BrowserWindow[]): void {
       backup();
       failure = null;
     } catch (caught) {
-      failure = `The last backup failed: ${caught instanceof Error ? caught.message : String(caught)}`;
+      failure = `The last backup failed: ${said(caught)}`;
     }
   };
-  setInterval(() => quietly(() => session.backupIfDue()), 60_000);
+  setInterval(() => quietly(() => session().backupIfDue()), 60_000);
   app.on("will-quit", () => {
-    quietly(() => session.backupIfChanged());
-    session.close();
+    quietly(() => made?.backupIfChanged());
+    made?.close();
   });
 }

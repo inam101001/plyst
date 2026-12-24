@@ -2,7 +2,7 @@
 // which of them is working. One computer works at a time.
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { basename, join, relative, resolve } from "node:path";
+import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import {
   deriveLock, EXTENSION, FORMAT, type Header, isWhole, lookAtBackup, type Lock, type Problem, readBackup, writeBackup,
@@ -25,11 +25,15 @@ export type Vault = { protect(secret: Buffer): string; reveal(text: string): Buf
 type Device = {
   computer: { id: string; name: string };
   folder: string | null;
-  lock: { salt: string; key: string } | null;
+  // The salt of the password that new backups are locked with.
+  lock: string | null;
+  // Every backup key this computer was given, by its salt, so that changing the password here or
+  // elsewhere never loses the way into a backup.
+  keys: Record<string, string>;
   lastBackup: string | null;
   // The backup being written, so that one finished just before a crash is known as our own.
   writing: string | null;
-  // Unreadable files the person chose to go on without, as "name:size": a file that grows counts again.
+  // Files the person chose to go on without while they cannot be read, as "name:size".
   ignored: string[];
 };
 
@@ -56,6 +60,8 @@ export type View = {
   folderMissing: boolean;
   lastBackup: string | null;
   lockOn: boolean;
+  // Files in the folder that the password in use does not lock.
+  notLocked: string[];
   counts: Record<string, number>;
   backups: BackupInfo[];
   // Who works, while this computer only looks.
@@ -86,7 +92,7 @@ export class Session {
     this.#vault = options.vault;
     this.#now = options.now ?? Date.now;
     mkdirSync(this.#dataDir, { recursive: true });
-    const fresh: Device = { computer: { id: randomUUID(), name: options.computerName }, folder: null, lock: null, lastBackup: null, writing: null, ignored: [] };
+    const fresh: Device = { computer: { id: randomUUID(), name: options.computerName }, folder: null, lock: null, keys: {}, lastBackup: null, writing: null, ignored: [] };
     let saved: Partial<Device> = {};
     try {
       saved = JSON.parse(readFileSync(this.#devicePath, "utf8")) as Device;
@@ -110,7 +116,8 @@ export class Session {
 
   chooseFolder(folder: string): void {
     const inside = relative(resolve(this.#dataDir), resolve(folder));
-    if (inside === "" || (!inside.startsWith("..") && resolve(this.#dataDir, inside) === resolve(folder))) {
+    // A folder on another Windows drive has no relative path, so it comes back absolute.
+    if (!isAbsolute(inside) && inside.split(sep)[0] !== "..") {
       throw new Error("Pick a folder outside plyst's own data folder.");
     }
     mkdirSync(folder, { recursive: true });
@@ -143,8 +150,6 @@ export class Session {
       problem: entry.problem,
       kept: Boolean(entry.header && kept.has(entry.header.id)),
     });
-    const counts: Record<string, number> = {};
-    for (const item of this.#store?.list() ?? []) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
     const newestFirst = [...entries].sort((a, b) => (b.header?.created ?? "").localeCompare(a.header?.created ?? "") || b.file.localeCompare(a.file));
     // A version the person did not continue with is offered only when nothing else is left.
     const lastGood = mode === "unreadable" || mode === "damaged-data"
@@ -158,7 +163,8 @@ export class Session {
       folderMissing: Boolean(this.#device.folder && !existsSync(this.#device.folder)),
       lastBackup: this.#device.lastBackup,
       lockOn: this.#device.lock !== null,
-      counts,
+      notLocked: this.#device.lock ? this.#notLocked(entries) : [],
+      counts: this.#store?.counts() ?? {},
       backups: newestFirst.map(info),
       activeComputer: mode === "looking" ? (entries.find((entry) => entry.header?.computer.id === headBy)?.header?.computer.name ?? null) : null,
       choices: mode === "choose" ? news.map((entry) => ({ ...info(entry), differences: this.#differences(entry) })) : [],
@@ -190,17 +196,17 @@ export class Session {
   // Goes on from one backup: the choice between two versions, and going back to an older one.
   continueWith(file: string, password?: string): void {
     if (this.#dataProblem === "newer-data") throw new Error("Update plyst first.");
-    this.setAside();
-    if (this.look() === "update") throw new Error("Update plyst first.");
     const entry = this.#scan().find((candidate) => candidate.file === file);
+    if (entry?.problem === "newer") throw new Error("Update plyst first.");
     if (!entry?.header || !this.#good(entry)) throw new Error("This backup is incomplete or damaged, so it was not opened.");
     const header = entry.header;
     // Fails on a wrong password before anything here changes.
     const lock = header.lock ? this.#lockFor(header, password) : null;
-    if (lock) {
-      readBackup(this.#pathOf(file), lock);
-      this.#keep(lock);
-    }
+    if (lock) readBackup(this.#pathOf(file), lock);
+    this.setAside();
+    const mode = this.look();
+    if (mode === "update") throw new Error("Update plyst first.");
+    if (lock) this.#keep(lock);
     if (this.#tips(this.#scan()).some((tip) => this.#needsPassword(tip))) throw new Error("Type the password of the newest backup first.");
     // What is on this computer goes into the folder before it is replaced.
     if (this.#unsaved()) this.#write();
@@ -208,17 +214,21 @@ export class Session {
     const entries = this.#scan();
     const others = this.#tips(entries).filter((tip) => tip.header && tip.header.id !== header.id && tip.header.id !== before.head);
     const readable = others.filter((tip) => this.#good(tip));
-    this.#load(entry);
+    // Past a damaged newest file, a backup this data already grew from brings nothing back, and
+    // loading it would take the newer work off this computer.
+    const held = header.id === before.head || (mode === "unreadable" && before.ancestors.includes(header.id));
+    if (!held) this.#load(entry);
+    const head = held ? before.head : header.id;
     const ancestors = unique([
       ...header.ancestors, before.head, ...before.ancestors,
       ...readable.flatMap((tip) => [tip.header!.id, ...tip.header!.ancestors]),
-    ]).filter((id) => id !== header.id);
-    const replaced = before.head && before.head !== header.id && !header.ancestors.includes(before.head) ? before.head : null;
+    ]).filter((id) => id !== head);
+    const replaced = !held && before.head && !header.ancestors.includes(before.head) ? before.head : null;
     this.#open().setLineage({
-      head: header.id,
+      head,
       ancestors,
       headBy: this.#device.computer.id,
-      kept: unique([...before.kept, ...header.kept, replaced, ...readable.map((tip) => tip.header!.id)]).filter((id) => id !== header.id),
+      kept: unique([...before.kept, ...header.kept, replaced, ...readable.map((tip) => tip.header!.id)]).filter((id) => id !== head),
     });
     // A half-copied file that is finished later counts again, and is asked about then.
     this.#ignore(entries.filter((candidate) => candidate.problem !== "newer" && !this.#good(candidate)));
@@ -251,6 +261,8 @@ export class Session {
     const lock = deriveLock(password, locked.header!.lock!.salt);
     readBackup(this.#pathOf(locked.file), lock);
     this.#keep(lock);
+    // The lock is on at once; a new password for this very data replaces the one in use.
+    if (!this.#device.lock || locked.header!.id === this.#store?.lineage.head) this.#use(lock.salt);
     this.look();
   }
 
@@ -258,25 +270,33 @@ export class Session {
   setPassword(password: string | null): void {
     this.#require("active");
     if (password === null) {
-      this.#device.lock = null;
-      this.#saveDevice();
+      this.#use(null);
       if (this.#device.folder) this.#write();
       return;
     }
     if (password.length < 8) throw new Error("Use at least 8 characters.");
-    const old = this.#lock();
     const lock = deriveLock(password);
-    // Kept first: a file that cannot be rewritten then leaves the lock on, not half forgotten.
+    // Kept and in use first: a file that cannot be rewritten then leaves the lock on, not half
+    // forgotten.
     this.#keep(lock);
+    this.#use(lock.salt);
     // A half-written file left by a kill is not locked.
     for (const file of this.#device.folder ? readdirSync(this.#device.folder) : []) {
-      if (file.endsWith(`${EXTENSION}.partial`)) rmSync(join(this.#device.folder!, file), { force: true });
+      if (file.endsWith(`${EXTENSION}.partial`)) this.#discard(join(this.#device.folder!, file));
     }
     for (const entry of this.#scan()) {
-      if (!entry.header || !this.#good(entry) || (entry.header.lock && entry.header.lock.salt !== old?.salt)) continue;
-      const { data } = readBackup(this.#pathOf(entry.file), old);
-      const { id, schema, ancestors, computer, created, deleted, kept } = entry.header;
-      writeBackup(this.#pathOf(entry.file), data, { id, schema, ancestors, computer, created, deleted, kept }, lock);
+      if (!entry.header || !this.#good(entry)) continue;
+      const held = entry.header.lock && this.#keyFor(entry.header.lock.salt);
+      if (entry.header.lock && !held) continue;
+      // One file a sync program holds must not leave the others unlocked. The screen lists what
+      // stayed behind.
+      try {
+        const { data } = readBackup(this.#pathOf(entry.file), held);
+        const { id, schema, ancestors, computer, created, deleted, kept } = entry.header;
+        writeBackup(this.#pathOf(entry.file), data, { id, schema, ancestors, computer, created, deleted, kept }, lock);
+      } catch {
+        continue;
+      }
     }
     if (this.#device.folder) this.#write();
   }
@@ -299,7 +319,9 @@ export class Session {
       this.#store = Store.open(this.#databasePath, this.#device.computer.id);
       this.#dataProblem = null;
     } catch (error) {
-      if (!(error instanceof NewerError || error instanceof DamagedError)) throw error;
+      if (!(error instanceof NewerError || error instanceof DamagedError)) {
+        throw new Error("The data file cannot be opened right now.", { cause: error });
+      }
       this.#dataProblem = error instanceof NewerError ? "newer-data" : "damaged-data";
     }
   }
@@ -357,7 +379,12 @@ export class Session {
     if (entry.problem) return false;
     let whole = this.#whole.get(entry.stamp);
     if (whole === undefined) {
-      whole = isWhole(this.#pathOf(entry.file));
+      try {
+        whole = isWhole(this.#pathOf(entry.file));
+      } catch {
+        // The file could not be read this time, which says nothing about what it holds.
+        return false;
+      }
       this.#whole.set(entry.stamp, whole);
     }
     return whole;
@@ -367,13 +394,14 @@ export class Session {
   #tips(entries: Entry[]): Entry[] {
     const grownFrom = new Set(entries.flatMap((entry) => entry.header?.ancestors ?? []));
     return entries.filter(
-      (entry) => !(entry.header && grownFrom.has(entry.header.id)) && !this.#device.ignored.includes(`${entry.file}:${entry.size}`),
+      (entry) =>
+        !(entry.header && grownFrom.has(entry.header.id)) &&
+        !(this.#device.ignored.includes(`${entry.file}:${entry.size}`) && !this.#good(entry)),
     );
   }
 
   #hasData(): boolean {
-    const store = this.#open();
-    return store.list().length > 0 || store.deletedIds().length > 0;
+    return !this.#open().empty;
   }
 
   #unsaved(): boolean {
@@ -386,7 +414,21 @@ export class Session {
   }
 
   #needsPassword(entry: Entry): boolean {
-    return Boolean(entry.header?.lock && entry.header.lock.salt !== this.#device.lock?.salt);
+    return Boolean(entry.header?.lock && !this.#keyFor(entry.header.lock.salt));
+  }
+
+  #notLocked(entries: Entry[]): string[] {
+    const files = entries.filter((entry) => entry.header?.lock?.salt !== this.#device.lock).map((entry) => entry.file);
+    const folder = this.#device.folder;
+    for (const file of folder && existsSync(folder) ? readdirSync(folder) : []) {
+      if (!file.endsWith(`${EXTENSION}.partial`)) continue;
+      try {
+        if (lookAtBackup(join(folder!, file)).header?.lock?.salt !== this.#device.lock) files.push(file);
+      } catch {
+        // Gone, or not a file: there is nothing to read in it.
+      }
+    }
+    return files.sort();
   }
 
   #situation(): { mode: Mode; entries: Entry[]; news: Entry[] } {
@@ -398,9 +440,17 @@ export class Session {
     const me = this.#device.computer.id;
 
     const own = entries.find((entry) => entry.header?.id === this.#device.writing && this.#good(entry));
-    if (own?.header && lineage.head !== own.header.id && !lineage.ancestors.includes(own.header.id) && this.#hasData()) {
-      lineage = { head: own.header.id, ancestors: own.header.ancestors, headBy: me, kept: own.header.kept };
-      store.setLineage(lineage);
+    if (own?.header) {
+      const noted = () => lineage.head === own.header!.id || lineage.ancestors.includes(own.header!.id);
+      if (!noted() && this.#hasData()) {
+        lineage = { head: own.header.id, ancestors: own.header.ancestors, headBy: me, kept: own.header.kept };
+        store.setLineage(lineage);
+      }
+      // Once noted it must be forgotten, or a later, empty data file would take it for its own.
+      if (noted()) {
+        this.#device.writing = null;
+        this.#saveDevice();
+      }
     }
 
     const mine = new Set(unique([lineage.head, ...lineage.ancestors]));
@@ -420,17 +470,39 @@ export class Session {
     return { mode: only.header!.computer.id === me ? "active" : "looking", entries, news: [] };
   }
 
-  #lock(): Lock | null {
-    return this.#device.lock && { salt: this.#device.lock.salt, key: this.#vault.reveal(this.#device.lock.key) };
+  // A key the system can no longer open, as after copying the settings to another computer, is
+  // no key: the password is asked again.
+  #keyFor(salt: string): Lock | null {
+    const stored = this.#device.keys[salt];
+    if (!stored) return null;
+    try {
+      return { salt, key: this.#vault.reveal(stored) };
+    } catch {
+      return null;
+    }
+  }
+
+  // Never null while the lock is on, so that no backup is written unlocked by mistake.
+  #writingLock(): Lock | null {
+    if (!this.#device.lock) return null;
+    const lock = this.#keyFor(this.#device.lock);
+    if (!lock) throw new Error("plyst can no longer open the backup key on this computer. Set the password again.");
+    return lock;
   }
 
   #keep(lock: Lock): void {
-    this.#device.lock = { salt: lock.salt, key: this.#vault.protect(lock.key) };
+    this.#device.keys[lock.salt] = this.#vault.protect(lock.key);
+    this.#saveDevice();
+  }
+
+  #use(salt: string | null): void {
+    this.#device.lock = salt;
     this.#saveDevice();
   }
 
   #lockFor(header: Header, password: string | undefined): Lock {
-    if (header.lock!.salt === this.#device.lock?.salt) return this.#lock()!;
+    const held = this.#keyFor(header.lock!.salt);
+    if (held) return held;
     if (!password) throw new Error("This backup is locked. Type its password.");
     return deriveLock(password, header.lock!.salt);
   }
@@ -438,14 +510,21 @@ export class Session {
   // Puts a backup's data in place of this computer's. The data file is swapped in one rename.
   #load(entry: Entry): void {
     const header = entry.header!;
-    const { data } = readBackup(this.#pathOf(entry.file), header.lock ? this.#lock() : null);
+    const { data } = readBackup(this.#pathOf(entry.file), header.lock ? this.#keyFor(header.lock.salt) : null);
     const incoming = join(this.#dataDir, "incoming.db");
     for (const end of ["", "-wal", "-shm"]) rmSync(incoming + end, { force: true });
     writeFileSync(incoming, data);
     const current = this.#open();
     const before = current.lineage;
-    // Deletions made since that backup was written still count.
-    const deleted = new Set([...current.deletedIds(), ...this.#scan().flatMap((other) => other.header?.deleted ?? [])]);
+    // Going back to an older version keeps the deletions made in those that grew from it. Picking
+    // between two versions takes the picked one whole, and so does opening one that was not picked.
+    const older = before.head === header.id || before.ancestors.includes(header.id);
+    const others = this.#scan().flatMap((other) => other.header ?? []);
+    const rejected = new Set([...before.kept, ...header.kept, ...others.flatMap((other) => other.kept)]);
+    const grown = others.filter((other) => !rejected.has(other.id) && other.ancestors.includes(header.id));
+    const deleted = new Set(
+      rejected.has(header.id) ? [] : [...(older ? current.deletedIds() : []), ...grown.flatMap((other) => other.deleted)],
+    );
     const next = Store.open(incoming, this.#device.computer.id);
     try {
       next.setLineage({ head: header.id, ancestors: header.ancestors, headBy: header.computer.id, kept: header.kept }, next.changes);
@@ -461,11 +540,10 @@ export class Session {
       this.#openStore();
     }
     // The lock follows the other computer: on at once, off only when it came after our version.
-    if (header.lock) return;
-    if (before.head && header.ancestors.includes(before.head) && this.#device.lock) {
-      this.#device.lock = null;
-      this.#saveDevice();
-    }
+    // Going back to an older version leaves the password in use as it is.
+    if (header.lock) {
+      if (!older) this.#use(header.lock.salt);
+    } else if (before.head && header.ancestors.includes(before.head)) this.#use(null);
   }
 
   #write(): void {
@@ -491,17 +569,19 @@ export class Session {
       join(folder, name),
       data,
       { id, schema: SCHEMA, ancestors, computer: this.#device.computer, created, deleted: store.deletedIds(), kept: lineage.kept },
-      this.#lock(),
+      this.#writingLock(),
     );
     store.setLineage({ head: id, ancestors, headBy: this.#device.computer.id, kept: lineage.kept }, changes);
     store.lookingOnly = false;
+    this.#device.writing = null;
     this.#device.lastBackup = created;
     this.#saveDevice();
     this.#prune(folder);
   }
 
   // Keeps the newest two, so that a damaged newest one always has a forerunner, one for each of the last 7 days and of the last 4 weeks, every line of work and
-  // every version kept after a choice. Only whole backups this plyst can read are ever removed.
+  // every version kept after a choice. Only backups with a sound header and the full length, from a
+  // plyst no newer than this one, are ever removed.
   #prune(folder: string): void {
     const entries = this.#scan();
     const lineage = this.#open().lineage;
@@ -521,11 +601,22 @@ export class Session {
       days.add(day);
       weeks.add(week);
     }
-    for (const entry of newestFirst) if (!keep.has(entry.file)) rmSync(join(folder, entry.file), { force: true });
+    for (const entry of newestFirst) if (!keep.has(entry.file)) this.#discard(join(folder, entry.file));
     for (const file of readdirSync(folder)) {
       const path = join(folder, file);
       // Left by a kill during a backup. A day old, so never one still being written.
-      if (file.endsWith(`${EXTENSION}.partial`) && this.#now() - statSync(path).mtimeMs > DAY) rmSync(path, { force: true });
+      if (!file.endsWith(`${EXTENSION}.partial`)) continue;
+      const written = statSync(path, { throwIfNoEntry: false })?.mtimeMs;
+      if (written !== undefined && this.#now() - written > DAY) this.#discard(path);
+    }
+  }
+
+  // Tidying never fails a backup: a file that cannot be removed now is tried again next time.
+  #discard(path: string): void {
+    try {
+      rmSync(path, { force: true });
+    } catch {
+      return;
     }
   }
 
@@ -541,7 +632,7 @@ export class Session {
     if (known) return known;
     const copy = join(this.#dataDir, "compare.db");
     for (const end of ["", "-wal", "-shm"]) rmSync(copy + end, { force: true });
-    writeFileSync(copy, readBackup(this.#pathOf(entry.file), entry.header!.lock ? this.#lock() : null).data);
+    writeFileSync(copy, readBackup(this.#pathOf(entry.file), entry.header!.lock ? this.#keyFor(entry.header!.lock.salt) : null).data);
     const other = Store.open(copy, this.#device.computer.id);
     let theirs: Map<string, Item>;
     try {

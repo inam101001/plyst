@@ -14,13 +14,13 @@ Test builds are for testing. There is no released version yet.
 
 Run the `.exe`. It installs for you alone and asks for no administrator rights. Because plyst has no paid signature, Windows may show "Windows protected your PC": press **More info**, then **Run anyway**. A computer with Smart App Control turned on blocks plyst.
 
-To remove it, open Settings, Apps, Installed apps, and uninstall plyst.
+To remove it, open Settings, Apps, Installed apps, and uninstall plyst. Your job search stays on the computer: to delete it too, delete the folder `%LOCALAPPDATA%\plyst`.
 
 ### macOS
 
 Open the `.dmg` and drag plyst to Applications. It runs on Apple and Intel processors. macOS refuses the first start because plyst uses no Apple developer account: open **System Settings**, **Privacy & Security**, press **Open Anyway** and enter your password.
 
-To remove it, drag plyst from Applications to the Bin.
+To remove it, drag plyst from Applications to the Bin. Your job search stays on the Mac: to delete it too, delete the folder `~/Library/Application Support/plyst`.
 
 ## Build it yourself
 

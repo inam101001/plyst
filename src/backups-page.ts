@@ -1,6 +1,6 @@
 // The backups screen. It draws what the main process says and sends back what the person pressed.
 import type { Answer } from "./backups-ipc.ts";
-import type { BackupInfo } from "./data/session.ts";
+import type { BackupInfo, View } from "./data/session.ts";
 
 declare const plyst: { backups(action: string, value?: string, more?: string): Promise<Answer> };
 
@@ -57,7 +57,9 @@ const source = (backup: BackupInfo) => `${when(backup.created)}, ${backup.thisCo
 const trouble = { incomplete: "incomplete", damaged: "damaged", newer: "made by a newer plyst" };
 const LOST = "plyst cannot recover a lost password. If this computer is lost too, nobody can open a locked backup.";
 
-function situation({ view }: Answer): HTMLElement | null {
+type Shown = { view: View; suggestions: Answer["suggestions"] };
+
+function situation({ view }: Shown): HTMLElement | null {
   const counted = Object.entries(view.counts).map(([kind, count]) => `${kind}: ${count}`).join(", ");
   const lastGood = view.lastGood && row(button(`Open the last good backup (${source(view.lastGood)})`, "continueWith", view.lastGood.file));
   const lockedGood = view.lastGood?.needsPassword
@@ -109,15 +111,17 @@ function situation({ view }: Answer): HTMLElement | null {
   }
 }
 
-function folder({ view, suggestions }: Answer): Node[] {
-  const age = view.lastBackup ? Date.now() - Date.parse(view.lastBackup) : Infinity;
+function folder({ view, suggestions }: Shown): Node[] {
+  // Nothing is overdue before there was a first backup, here or in the folder.
+  const times = [view.lastBackup, ...view.backups.map((backup) => backup.created)].flatMap((time) => (time ? Date.parse(time) : []));
+  const overdue = times.length > 0 && Date.now() - Math.max(...times) > 7 * 86_400_000;
   return [
     make("h2", "Backups"),
     view.folder
       ? make("p", `Folder: ${view.folder}${view.folderMissing ? " (cannot be reached)" : ""}`)
       : panel(true, make("p", "No backup folder. If this computer is lost, your job search is lost with it.")),
     view.folder && view.lastBackup ? make("p", `Last backup from this computer: ${when(view.lastBackup)}`) : null,
-    view.folder && view.mode === "active" && age > 7 * 86_400_000 ? panel(true, make("p", "There has been no backup for more than 7 days.")) : null,
+    view.folder && view.mode === "active" && overdue ? panel(true, make("p", "There has been no backup for more than 7 days.")) : null,
     row(
       ...suggestions.filter((place) => place.path !== view.folder).map((place) => button(`Use ${place.name}`, "useSuggestion", place.path)),
       button(view.folder ? "Choose another folder" : "Choose a folder", "chooseFolder"),
@@ -127,7 +131,7 @@ function folder({ view, suggestions }: Answer): Node[] {
   ].filter((node) => node !== null);
 }
 
-function list({ view }: Answer): Node[] {
+function list({ view }: Shown): Node[] {
   if (view.backups.length === 0) return [];
   const item = (backup: BackupInfo) => {
     const notes = [backup.locked ? "locked" : "", backup.problem ? trouble[backup.problem] : "", backup.kept ? "kept version" : ""].filter(Boolean);
@@ -143,11 +147,17 @@ function list({ view }: Answer): Node[] {
   return [make("h2", "In the folder"), make("ul", "", ...view.backups.map(item))];
 }
 
-function lock({ view }: Answer): Node[] {
+function lock({ view }: Shown): Node[] {
   if (view.mode !== "active" || !view.folder) return [];
   return [
     make("h2", "Password lock"),
-    make("p", view.lockOn ? "On. Backups can only be read with your password." : "Off. Anyone who has the folder can read your backups."),
+    !view.lockOn
+      ? make("p", "Off. Anyone who has the folder can read your backups.")
+      : view.notLocked.length === 0
+        ? make("p", "On. Backups can only be read with your password.")
+        : panel(true,
+            make("p", "On, but your password does not lock these files in the folder:"),
+            make("ul", "", ...view.notLocked.map((file) => make("li", file)))),
     passwordForm(view.lockOn ? "New password" : "Password", view.lockOn ? "Change the password" : "Lock backups",
       (password) => void act("lock", password), true),
     view.lockOn ? row(button("Turn the lock off", "unlockBackups")) : make("span"),
@@ -157,14 +167,23 @@ function lock({ view }: Answer): Node[] {
 
 // Redraws only when something changed, so typing in a field is not thrown away.
 function draw(answer: Answer): void {
-  errorLine.textContent = actionError ?? "";
-  errorLine.hidden = actionError === null;
-  const next = JSON.stringify([answer.view, answer.suggestions]);
+  // The newest background failure is shown until it passes; a press's error until the next press.
+  const problems = [actionError, answer.failure].filter(Boolean).join(" ");
+  errorLine.textContent = problems;
+  errorLine.hidden = problems === "";
+  const { view, suggestions } = answer;
+  if (!view) {
+    drawn = "";
+    root.replaceChildren();
+    return;
+  }
+  const next = JSON.stringify([view, suggestions]);
   if (next === drawn) return;
   drawn = next;
-  const counted = Object.entries(answer.view.counts).map(([kind, count]) => `${kind}: ${count}`).join(", ");
+  const counted = Object.entries(view.counts).map(([kind, count]) => `${kind}: ${count}`).join(", ");
+  const shown = { view, suggestions };
   root.replaceChildren(
-    ...[situation(answer), ...folder(answer), counted ? make("p", `On this computer: ${counted}`) : null, ...list(answer), ...lock(answer)]
+    ...[situation(shown), ...folder(shown), counted ? make("p", `On this computer: ${counted}`) : null, ...list(shown), ...lock(shown)]
       .filter((node) => node !== null),
   );
 }
@@ -172,9 +191,7 @@ function draw(answer: Answer): void {
 async function refresh(): Promise<void> {
   // The next look comes even when this one failed, for example while a sync program holds a file.
   setTimeout(() => void refresh(), 3000);
-  const answer = await plyst.backups("view");
-  if (answer.error) actionError = answer.error;
-  draw(answer);
+  draw(await plyst.backups("view"));
 }
 
 void refresh();

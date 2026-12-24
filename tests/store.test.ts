@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { NewerError, Store } from "../src/data/store.ts";
+import { DamagedError, NewerError, Store } from "../src/data/store.ts";
 
 const work = mkdtempSync(join(tmpdir(), "plyst-store-"));
 after(() => rmSync(work, { recursive: true, force: true }));
@@ -22,6 +22,9 @@ test("a record has a random id and each field its own version", () => {
   assert.notEqual(first, second);
   store.set(first, { role: "Head of talent" });
   assert.deepEqual(store.get(first)?.versions, { name: 1, role: 2 });
+  store.add("job", { title: "Backend developer, Utrecht" });
+  store.remove(second);
+  assert.deepEqual(store.counts(), { contact: 1, job: 1 });
   store.close();
 });
 
@@ -66,4 +69,19 @@ test("a data file from a newer plyst is refused and left as it was", () => {
   const before = digest();
   assert.throws(() => Store.open(path, "laptop"), NewerError);
   assert.equal(digest(), before);
+});
+
+test("a data file another program holds is not called damaged", () => {
+  const path = join(work, "held.db");
+  const store = Store.open(path, "laptop");
+  store.add("contact", { name: "Ana Moreno" });
+  store.close();
+  const other = new DatabaseSync(path);
+  other.exec("PRAGMA locking_mode = EXCLUSIVE; BEGIN EXCLUSIVE; UPDATE meta SET value = value");
+  try {
+    assert.throws(() => Store.open(path, "laptop"), (error) => !(error instanceof DamagedError) && /locked/.test(String(error)));
+  } finally {
+    other.exec("ROLLBACK");
+    other.close();
+  }
 });

@@ -3,16 +3,18 @@
 // changed data never overwrite each other silently; a deleted contact does not return from an older
 // backup; a locked backup cannot be read without the password; an older app refuses a newer backup.
 // The backup rules settled for plyst: at most once an hour and when it closes; one kept for each of
-// the last 7 days and the last 4 weeks.
+// the last 7 days and the last 4 weeks; a cloud folder, a USB stick or a second disk all work; a
+// version picked over another is taken whole and the other one stays; a change of password never
+// shuts a computer out of its own backups.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
-import { deriveLock, readBackup, WrongPasswordError, writeBackup } from "../src/data/backup-file.ts";
+import { deriveLock, isWhole, readBackup, WrongPasswordError, writeBackup } from "../src/data/backup-file.ts";
 import { Session, type Vault } from "../src/data/session.ts";
 import { LookingOnlyError } from "../src/data/store.ts";
 
@@ -44,10 +46,23 @@ function world(name: string) {
   return { root, folder, clock, computer, files, newest };
 }
 
+// The backup file gets written, and another program's hold on the data file then stops the note of
+// it: what a kill between the two leaves behind.
+function stopBeforeNoting(session: Session, data: string) {
+  const other = new DatabaseSync(data);
+  other.exec("BEGIN IMMEDIATE");
+  try {
+    assert.throws(() => session.backupNow(), /locked/);
+  } finally {
+    other.exec("ROLLBACK");
+    other.close();
+  }
+}
+
 const names = (session: Session) => session.store!.list("contact").map((item) => item.fields.name);
 const header = (path: string) => {
   const bytes = readFileSync(path);
-  return JSON.parse(bytes.subarray(17, 17 + bytes.readUInt32BE(13)).toString()) as { deleted: string[]; lock: unknown };
+  return JSON.parse(bytes.subarray(17, 17 + bytes.readUInt32BE(13)).toString()) as { deleted: string[]; lock: { salt: string } | null };
 };
 
 test("backups taken while another process saves open and match one moment", { timeout: 60_000 }, async () => {
@@ -92,13 +107,10 @@ test("a kill just after a backup was written leaves this computer the one that w
   setup.chooseFolder(folder);
   setup.store!.set(id, { note: "Ask about salary" });
   setup.close();
-  const before = readFileSync(data);
   const writing = computer("laptop");
-  writing.backupNow();
+  stopBeforeNoting(writing, data);
   writing.close();
   assert.equal(files().length, 2);
-  // Killed between the two writes: the backup is in the folder, the data file has not noted it.
-  writeFileSync(data, before);
   const laptop = computer("laptop");
   assert.equal(laptop.look(), "active");
   assert.equal(laptop.store!.get(id)!.fields.note, "Ask about salary");
@@ -351,4 +363,266 @@ test("a change is backed up at most once an hour, and at once when plyst closes"
   const desk = computer("desk");
   desk.chooseFolder(folder);
   assert.equal(desk.store!.get(id)!.fields.role, "Head of talent");
+});
+
+test("a folder on another drive is a backup folder, and one inside plyst's own data is not", { skip: process.platform !== "win32" }, (t) => {
+  const { root, computer } = world("other-drive");
+  const stick = join(root, "stick");
+  mkdirSync(stick);
+  // A drive letter of its own for a folder, which Windows gives without administrator rights.
+  const letter = [..."ZYXWVUTSRQ"].find((candidate) => !existsSync(`${candidate}:\\`))!;
+  execFileSync("subst", [`${letter}:`, stick]);
+  t.after(() => execFileSync("subst", [`${letter}:`, "/D"]));
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  assert.throws(() => laptop.chooseFolder(join(root, "laptop")), /outside plyst's own data folder/);
+  assert.throws(() => laptop.chooseFolder(join(root, "laptop", "backups")), /outside plyst's own data folder/);
+  laptop.chooseFolder(`${letter}:\\plyst backups`);
+  assert.equal(readdirSync(join(stick, "plyst backups")).length, 1);
+});
+
+for (const last of ["finished", "stopped before it was noted"]) {
+  test(`an emptied data file never takes an earlier backup for its own, the last one ${last}`, () => {
+    const { root, folder, computer } = world(`emptied ${last}`);
+    const data = join(root, "laptop", "plyst.db");
+    const setup = computer("laptop");
+    setup.store!.add("contact", { name: "Ana Moreno" });
+    setup.chooseFolder(folder);
+    if (last !== "finished") {
+      stopBeforeNoting(setup, data);
+      assert.equal(setup.look(), "active");
+    }
+    setup.close();
+    writeFileSync(data, "not a database any more");
+    renameSync(folder, `${folder} away`);
+    const laptop = computer("laptop");
+    laptop.setAside();
+    laptop.store!.add("contact", { name: "Priya Nair" });
+    renameSync(`${folder} away`, folder);
+    assert.equal(laptop.look(), "choose");
+    assert.deepEqual(names(laptop), ["Priya Nair"]);
+  });
+}
+
+for (const picks of ["this computer", "the other version"]) {
+  test(`a deletion on the side that was not picked does not happen, ${picks} picked`, () => {
+    const { root, folder, computer, newest } = world(`losing ${picks}`);
+    const laptop = computer("laptop");
+    const ana = laptop.store!.add("contact", { name: "Ana Moreno" });
+    laptop.chooseFolder(folder);
+    const desk = computer("desk");
+    desk.chooseFolder(folder);
+    // The laptop's next backup reaches the folder late.
+    if (picks === "the other version") laptop.store!.add("contact", { name: "Priya Nair" });
+    else laptop.store!.remove(ana);
+    laptop.backupNow();
+    const late = newest();
+    renameSync(join(folder, late), join(root, late));
+    desk.continueHere();
+    if (picks === "the other version") desk.store!.remove(ana);
+    else desk.store!.add("contact", { name: "Priya Nair" });
+    desk.backupNow();
+    renameSync(join(root, late), join(folder, late));
+    assert.equal(desk.look(), "choose");
+
+    if (picks === "this computer") desk.keepThisComputer();
+    else desk.continueWith(late);
+
+    for (const session of [desk, laptop]) {
+      session.look();
+      assert.deepEqual(names(session), ["Ana Moreno", "Priya Nair"]);
+    }
+  });
+}
+
+test("a version that was not picked is opened as it was, with what the picked one deleted", () => {
+  const { root, folder, computer, newest } = world("as-it-was");
+  const laptop = computer("laptop");
+  const ana = laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  laptop.store!.add("contact", { name: "Priya Nair" });
+  laptop.backupNow();
+  const late = newest();
+  renameSync(join(folder, late), join(root, late));
+  desk.continueHere();
+  desk.store!.remove(ana);
+  desk.backupNow();
+  renameSync(join(root, late), join(folder, late));
+  desk.keepThisComputer();
+  assert.deepEqual(names(desk), []);
+  desk.continueWith(late);
+  assert.deepEqual(names(desk), ["Ana Moreno", "Priya Nair"]);
+});
+
+test("a file passed over while it was still copying counts again once whole, at the same size", () => {
+  const { folder, computer, files, newest } = world("full-size");
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const good = newest();
+  laptop.store!.add("contact", { name: "Priya Nair" });
+  laptop.backupNow();
+  const latest = files().find((file) => file !== good)!;
+  const bytes = readFileSync(join(folder, latest));
+  // A sync program that makes the file at its full size and fills it afterwards.
+  const unfilled = Buffer.from(bytes);
+  unfilled.fill(0, unfilled.length - 40);
+  writeFileSync(join(folder, latest), unfilled);
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  desk.continueWith(good);
+  assert.equal(desk.look(), "active");
+  writeFileSync(join(folder, latest), bytes);
+  assert.equal(desk.look(), "choose");
+});
+
+test("past a damaged newest backup, this computer keeps what it did since the one it grew from", () => {
+  const { folder, clock, computer, newest } = world("keeps-recent");
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const own = newest();
+  const { header: made, data } = readBackup(join(folder, own), null);
+  const theirs = join(folder, "plyst-99999999-000000-desk.plystbackup");
+  writeBackup(theirs, data, {
+    ...made, id: "from-the-desk", ancestors: [made.id], computer: { id: "desk", name: "desk" }, created: new Date(clock.time + DAY).toISOString(),
+  }, null);
+  writeFileSync(theirs, readFileSync(theirs).subarray(0, -100));
+  laptop.store!.add("contact", { name: "Priya Nair" });
+  assert.equal(laptop.look(), "unreadable");
+  assert.equal(laptop.view().lastGood?.file, own);
+  laptop.continueWith(own);
+  assert.equal(laptop.look(), "active");
+  assert.deepEqual(names(laptop), ["Ana Moreno", "Priya Nair"]);
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  desk.continueWith(desk.view().lastGood!.file);
+  assert.deepEqual(names(desk), ["Ana Moreno", "Priya Nair"]);
+});
+
+test("after the lock is turned off and on again, every backup opens with the new password", () => {
+  const { folder, computer, files, newest } = world("on-off-on");
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  laptop.setPassword("correct horse battery");
+  const older = files()[0];
+  const asItWas = readFileSync(join(folder, older));
+  laptop.setPassword(null);
+  laptop.setPassword("staple battery horse");
+  const salt = header(join(folder, newest())).lock!.salt;
+  assert.deepEqual(files().map((file) => header(join(folder, file)).lock?.salt), files().map(() => salt));
+  // A sync program brings an old copy back, still locked with the first password.
+  writeFileSync(join(folder, older), asItWas);
+  laptop.continueWith(older);
+  assert.equal(header(join(folder, newest())).lock?.salt, salt);
+});
+
+test("two computers that each set a password before the folder caught up can both be read", () => {
+  const { root, folder, computer, files, newest } = world("two-passwords");
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  desk.continueHere();
+  const late = newest();
+  renameSync(join(folder, late), join(root, late));
+  // The laptop has not seen that the desk computer took over.
+  laptop.store!.lookingOnly = false;
+  laptop.setPassword("correct horse battery");
+  const away = join(root, "laptop's files");
+  renameSync(folder, away);
+  mkdirSync(folder);
+  renameSync(join(root, late), join(folder, late));
+  desk.setPassword("staple battery horse");
+  const salt = header(join(folder, newest())).lock!.salt;
+  for (const file of readdirSync(away)) {
+    if (!existsSync(join(folder, file))) renameSync(join(away, file), join(folder, file));
+  }
+
+  assert.equal(laptop.look(), "locked");
+  laptop.unlock("staple battery horse");
+  assert.equal(laptop.look(), "choose");
+  const theirs = laptop.view().choices.find((choice) => choice.computer === "desk")!;
+  laptop.continueWith(theirs.file);
+  assert.equal(laptop.look(), "active");
+  assert.equal(header(join(folder, newest())).lock?.salt, salt);
+  assert.ok(files().length > 1);
+});
+
+test("a file that cannot be rewritten leaves the others locked, and is named", () => {
+  const { folder, clock, computer, files } = world("held-file");
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const held = files()[0];
+  clock.time += DAY;
+  laptop.backupNow();
+  // Where the rewritten file would be made, something is in the way.
+  mkdirSync(join(folder, `${held}.partial`));
+  laptop.setPassword("correct horse battery");
+  assert.deepEqual(laptop.view().notLocked, [held]);
+  for (const file of files()) assert.equal(header(join(folder, file)).lock === null, file === held, file);
+});
+
+test("a backup key the system can no longer open is asked for again", () => {
+  const { root, folder, computer, files } = world("lost-key");
+  const setup = computer("laptop");
+  setup.store!.add("contact", { name: "Ana Moreno" });
+  setup.chooseFolder(folder);
+  setup.setPassword("correct horse battery");
+  setup.close();
+  const device = JSON.parse(readFileSync(join(root, "laptop", "this-computer.json"), "utf8")) as { lock: string; keys: Record<string, string> };
+  // The system's storage refuses what another account or computer protected.
+  const moved: Vault = {
+    protect: vault.protect,
+    reveal: (text) => {
+      if (text === device.keys[device.lock]) throw new Error("Error while decrypting the ciphertext");
+      return vault.reveal(text);
+    },
+  };
+  const laptop = new Session({ dataDir: join(root, "laptop"), computerName: "laptop", vault: moved });
+  open.push(laptop);
+  assert.equal(laptop.look(), "locked");
+  const count = files().length;
+  assert.throws(() => laptop.backupNow());
+  assert.equal(files().length, count);
+});
+
+test("a backup that cannot be read at the moment is not called damaged", () => {
+  const { folder } = world("unread");
+  const path = join(folder, "plyst-held.plystbackup");
+  mkdirSync(path);
+  assert.throws(() => isWhole(path), { code: "EISDIR" });
+});
+
+test("a leftover that cannot be removed does not fail a backup", () => {
+  const { folder, computer, files } = world("stuck-leftover");
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const stuck = join(folder, "plyst-old.plystbackup.partial");
+  mkdirSync(stuck);
+  utimesSync(stuck, new Date("2026-11-01"), new Date("2026-11-01"));
+  laptop.backupNow();
+  assert.equal(files().filter((file) => file !== "plyst-old.plystbackup.partial").length, 2);
+});
+
+test("a wrong password changes nothing, not even a damaged data file", () => {
+  const { root, folder, computer, newest } = world("wrong-password");
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  laptop.setPassword("correct horse battery");
+  mkdirSync(join(root, "desk"));
+  writeFileSync(join(root, "desk", "plyst.db"), "not a database any more");
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  assert.throws(() => desk.continueWith(newest(), "wrong horse battery"), WrongPasswordError);
+  assert.equal(desk.look(), "damaged-data");
+  desk.continueWith(newest(), "correct horse battery");
+  assert.deepEqual(names(desk), ["Ana Moreno"]);
 });
