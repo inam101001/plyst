@@ -42,11 +42,12 @@ const PATHS: Record<Icon, string> = {
   down: "m6 9 6 6 6-6",
   clip: "m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48",
   pile: "M6 3h12M5 8h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z",
+  undo: "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11",
   gem: "M12 2 21 12 12 22 3 12zM12 8l3.6 4-3.6 4-3.6-4z",
 };
 
 /** Icons that point somewhere turn around in a right-to-left window. */
-const DIRECTED = new Set<Icon>(["send", "back", "go", "prev", "next", "talk", "chat"]);
+const DIRECTED = new Set<Icon>(["send", "back", "go", "prev", "next", "talk", "chat", "undo"]);
 
 export const icon = (name: Icon) =>
   `<svg class="ic${DIRECTED.has(name) ? " dir" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`;

@@ -1,0 +1,371 @@
+// Drives the built window over a person's own applications. Intent, from the ask: "The dashboard
+// shows a person's whole job search in the Timeline look: what is due today, what comes next, and
+// one page for each application with its ad, documents, notes, contacts and dates", with its
+// numbered checks quoted at each test. Run `npm run build` first.
+import assert from "node:assert/strict";
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import type { ElectronApplication, Page } from "playwright-core";
+import { Store, type Value } from "../src/data/store.ts";
+import { writeDay, type Entry } from "../src/shared/applications.ts";
+import { localTimeZone, wallAt } from "../src/shared/calendar.ts";
+import { addDays, formats } from "../src/shared/format.ts";
+import { en } from "../src/shared/i18n/en.ts";
+import { words } from "../src/shared/i18n/index.ts";
+import { dueReminders } from "../src/shared/reminders.ts";
+import { faults, folders, keep, open, profile, resize, shared, shot } from "./journey-app.ts";
+
+// The days are counted from the real today, which the main process reads for reminders and marks.
+const TODAY = writeDay(wallAt(Date.now(), localTimeZone()));
+const day = (from: number) => writeDay(addDays({ year: Number(TODAY.slice(0, 4)), month: Number(TODAY.slice(5, 7)), day: Number(TODAY.slice(8)) }, from));
+
+type Seed = { kind: string; fields: Record<string, Value>; of?: number };
+
+const AD = `We are looking for an operations analyst for our cold chain in Malmö.
+
+You will plan routes, watch delivery figures and work with the night shift.`;
+
+const applicationsOf = (): Seed[] => [
+  { kind: "job", fields: { company: "Halden Logistics", title: "Operations analyst", place: "Oslo", ad: AD, added: day(-6), closes: day(2), colour: 0, link: "https://example.com/jobs/operations-analyst" } },
+  { kind: "job", fields: { company: "Osterhaus Verlag", title: "Data editor", place: "Leipzig", added: day(-20), sent: day(-13), colour: 1 } },
+  { kind: "job", fields: { company: "Lindqvist Audio", title: "Support engineer", place: "Uppsala", added: day(-9), sent: day(-4), colour: 2 } },
+  { kind: "job", fields: { company: "Fernbach & Söhne", title: "Planner", added: day(-30), sent: day(-25), ended: "rejected", colour: 3 } },
+  { kind: "job", fields: { company: "Coppergate", title: "Office coordinator", added: day(-3), closes: day(20), aside: day(5), colour: 4 } },
+  { kind: "contact", of: 0, fields: { name: "Mira Solberg", role: "Recruiter", reach: "mira@example.com" } },
+  { kind: "date", of: 0, fields: { what: "other", name: "Work sample due", day: day(4), time: "", zone: "" } },
+  { kind: "document", of: 0, fields: { name: "cover-letter.txt", size: 12, data: new TextEncoder().encode("Dear Mira, …"), added: day(-6) } },
+];
+
+/** A profile that holds these, with every reminder due by now already shown so the run raises none. */
+function holding(seeds: Seed[]): string {
+  const folder = profile();
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  const ids: string[] = [];
+  for (const { kind, fields, of } of seeds) ids.push(store.add(kind, of === undefined ? fields : { ...fields, job: ids[of]! }));
+  const entries: Entry[] = store.list(undefined, "data");
+  store.close();
+  const f = formats("en", "en-GB");
+  const shown = dueReminders(entries, words("en", f.number), f, Date.now(), localTimeZone(), new Set()).map((one) => one.key);
+  writeFileSync(join(folder, "data", "reminders-shown.json"), JSON.stringify(shown));
+  return folder;
+}
+
+/** Keeps the titles of the messages in place of Windows showing them. */
+const holdMessages = (app: ElectronApplication) =>
+  app.evaluate(({ Notification }) => {
+    const titles: string[] = ((globalThis as { titles?: string[] }).titles = []);
+    Notification.prototype.show = function (this: { title: string }) { titles.push(this.title); };
+  });
+const messages = (app: ElectronApplication) => app.evaluate(() => (globalThis as { titles?: string[] }).titles ?? []);
+
+async function opened(folder: string) {
+  const window = await open(folder, [], null);
+  await holdMessages(window.app);
+  return window;
+}
+
+const press = (page: Page, act: string) => page.locator(`[data-act="${act}"]`).first().click();
+const names = (page: Page) => page.locator(".scroll .nm b").allTextContents();
+const line = (page: Page, name: string) => page.locator(".nm", { hasText: name });
+const openJob = async (page: Page, name: string) => {
+  await line(page, name).click();
+  await page.getByRole("button", { name: `${en["job.open"]}: ${name}`, exact: true }).click();
+  await page.getByRole("heading", { level: 1, name }).waitFor();
+};
+
+/** Milliseconds from a press until what it shows has been laid out and painted. */
+const timed = (page: Page, run: string) =>
+  page.evaluate(async (script) => {
+    const from = performance.now();
+    (new Function(script) as () => void)();
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return Math.round(performance.now() - from);
+  }, run);
+
+// Check 1: "all states of the drawings, empty and with 300 applications, open in under a second on
+// an ordinary laptop".
+test("every page of the dashboard is drawn in under a second, empty and with 300 applications", async (context) => {
+  const many: Seed[] = Array.from({ length: 300 }, (_, i) => ({
+    kind: "job",
+    fields: {
+      company: `${["Alder", "Brightwater", "Coppergate", "Dunmore", "Elmstead"][i % 5]} ${i + 1}`, title: "Operations analyst", place: "Oslo", ad: AD,
+      added: day(-40 + (i % 30)), colour: i % 8,
+      ...(i % 3 === 0 ? { closes: day((i % 20) - 2) } : { sent: day(-(i % 24)) }),
+      ...(i % 11 === 0 ? { ended: "rejected" } : i % 13 === 0 ? { aside: day(6) } : {}),
+    },
+  }));
+  for (const [label, seeds] of [["empty", []], ["300", many]] as const) {
+    const { app, page } = await opened(holding([...seeds]));
+    try {
+      if (seeds.length) assert.equal(await page.locator(".scroll .nm").count(), 300);
+      const taken: Record<string, number> = {};
+      const click = (act: string) => `document.querySelector('[data-act="${act}"]').click()`;
+      taken.search = await timed(page, click("search"));
+      if (seeds.length) {
+        await page.locator('[data-act="query"]').fill("cold chain");
+        assert.equal(await page.locator(".found").count(), 300);
+        taken.typing = await timed(page, `const q = document.querySelector('[data-act="query"]'); q.value = "operations"; q.dispatchEvent(new Event("input", { bubbles: true }))`);
+      }
+      taken.add = await timed(page, click("add"));
+      taken.today = await timed(page, click("today"));
+      if (seeds.length) {
+        taken.choose = await timed(page, `document.querySelectorAll(".scroll .nm")[200].click()`);
+        taken.job = await timed(page, `[...document.querySelectorAll('[data-act^="job:"]')].at(-1).click()`);
+        assert.equal(await page.locator(".jhead").count(), 1);
+      }
+      context.diagnostic(`${label}: ${JSON.stringify(taken)} ms`);
+      for (const [state, ms] of Object.entries(taken)) assert.ok(ms < 1000, `${label} ${state} took ${ms} ms`);
+    } finally {
+      await app.close();
+    }
+  }
+});
+
+test("a role is added from the first start's link, gets its own line, and is still there after plyst is opened again", async () => {
+  const folder = holding([]);
+  let { app, page } = await opened(folder);
+  try {
+    await page.getByRole("textbox", { name: en["add.link"] }).fill("https://example.com/jobs/night-planner");
+    await press(page, "start-add");
+    assert.equal(await page.getByLabel(en["add.link"]).inputValue(), "https://example.com/jobs/night-planner");
+    await page.getByLabel(en["add.company"], { exact: true }).fill("Brightwater");
+    await page.getByLabel(en["add.role"], { exact: true }).fill("Night planner");
+    await page.getByLabel(en["add.ad"]).fill("Plan the night routes.");
+    await press(page, "form-save");
+    await line(page, "Brightwater").waitFor();
+    assert.deepEqual(await names(page), ["Brightwater"]);
+  } finally {
+    await app.close();
+  }
+  ({ app, page } = await opened(folder));
+  try {
+    await openJob(page, "Brightwater");
+    await page.getByText("Plan the night routes.").waitFor();
+  } finally {
+    await app.close();
+  }
+});
+
+// Check 3, "a set-aside item returns on its date" (the day itself is in applications.test.ts), and
+// check 4, "deleting offers an undo".
+test("an application's page takes notes, contacts, dates and files, marks steps, sets aside and deletes, each with a way back", async () => {
+  const folder = holding(applicationsOf());
+  const picked = join(mkdtempSync(join(tmpdir(), "plyst-picked-")), "certificate.txt");
+  folders.push(join(picked, ".."));
+  writeFileSync(picked, "First aid, 2026");
+  const backups = shared(folder);
+  const backedUp = () => readdirSync(backups, { recursive: true }).map(String).sort().join();
+  let { app, page } = await opened(folder);
+  try {
+    await app.evaluate(({ dialog }, path) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] }); }, picked);
+    await openJob(page, "Halden Logistics");
+    await page.getByText("watch delivery figures").waitFor();
+    await page.getByRole("textbox", { name: en["job.notes"] }).fill("Ask about the night shift.");
+    await page.getByLabel(en["job.contactName"], { exact: true }).fill("Jonas Berg");
+    await press(page, "contact-add");
+    await page.getByText("Jonas Berg").waitFor();
+    await page.getByLabel(en["job.day"], { exact: true }).fill(day(1));
+    await page.getByLabel(en["job.time"], { exact: true }).fill("10:00");
+    await press(page, "date-add");
+    await page.locator("#h-dates + .rows", { hasText: "10:00" }).waitFor();
+    await page.getByRole("button", { name: en["job.addFile"] }).click();
+    await page.getByText("certificate.txt").waitFor();
+    // An interview within a day is said at once, and once: the presses after it say nothing more.
+    assert.deepEqual(await messages(app), ["Interview: Halden Logistics"]);
+
+    const before = backedUp();
+    await page.getByRole("button", { name: en["act.sent"] }).click();
+    await page.getByRole("button", { name: en["look.undo"] }).waitFor();
+    // A sent application does not wait for the hour or for plyst to close.
+    assert.notEqual(backedUp(), before);
+    assert.equal(await page.getByRole("button", { name: en["act.sent"] }).count(), 0);
+    await page.getByRole("button", { name: en["look.undo"] }).click();
+    await page.getByRole("button", { name: en["act.sent"] }).waitFor();
+    assert.deepEqual(await messages(app), ["Interview: Halden Logistics"]);
+
+    await page.getByLabel(en["act.asideUntil"], { exact: true }).fill(day(3));
+    await press(page, "aside-do");
+    await page.getByRole("button", { name: en["act.back"] }).click();
+    await page.getByLabel(en["act.asideUntil"], { exact: true }).waitFor();
+
+    await page.getByRole("button", { name: en["job.delete"].replace("{name}", "Jonas Berg") }).click();
+    await page.getByText("Jonas Berg").first().waitFor();
+    assert.equal(await page.locator(".rows", { hasText: "Jonas Berg" }).count(), 0);
+    await page.locator('[data-act^="unbin:"]').click();
+    await page.locator(".rows", { hasText: "Jonas Berg" }).waitFor();
+
+    await page.getByRole("button", { name: en["job.deleteJob"] }).click();
+    await page.locator('[data-act^="unbin:"]').waitFor();
+    assert.equal((await names(page)).includes("Halden Logistics"), false);
+    await page.locator('[data-act^="unbin:"]').click();
+    await line(page, "Halden Logistics").waitFor();
+
+    // What is deleted and not brought back is out of the file when plyst quits.
+    await openJob(page, "Lindqvist Audio");
+    await page.getByRole("button", { name: en["job.deleteJob"] }).click();
+    await page.locator('[data-act^="unbin:"]').waitFor();
+  } finally {
+    await app.close();
+  }
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  assert.deepEqual(store.list("job", "ad").map((job) => job.fields.company).sort(), ["Coppergate", "Fernbach & Söhne", "Halden Logistics", "Osterhaus Verlag"]);
+  assert.equal(store.list("job").find((job) => job.fields.company === "Halden Logistics")!.fields.notes, "Ask about the night shift.");
+  store.close();
+});
+
+// "One search finds anything."
+test("search finds an application by its ad, a contact or a file, and opens it", async () => {
+  const { app, page } = await opened(holding(applicationsOf()));
+  try {
+    await press(page, "search");
+    const box = page.getByRole("searchbox", { name: en["search.label"] });
+    for (const [typed, where] of [["night shift", en["job.ad"]], ["solberg", en["job.contacts"]], ["cover-letter", en["job.documents"]]] as const) {
+      await box.fill(typed);
+      assert.equal(await page.locator(".found").count(), 1, typed);
+      assert.equal(await page.locator(".found .where").textContent(), where);
+    }
+    await box.fill("nothing like this");
+    await page.getByText(en["search.none"]).waitFor();
+    await box.fill("solberg");
+    await page.locator(".found").click();
+    await page.getByRole("heading", { level: 1, name: "Halden Logistics" }).waitFor();
+  } finally {
+    await app.close();
+  }
+});
+
+// Check 6: "the person can export everything as one open file".
+test("Export everything writes one JSON file with every application and its parts, files included", async () => {
+  const { app, page } = await opened(holding([...applicationsOf(), { kind: "job", fields: { company: "Deleted one", title: "Gone", binned: true } }]));
+  const target = join(mkdtempSync(join(tmpdir(), "plyst-export-")), "all.json");
+  folders.push(join(target, ".."));
+  try {
+    await app.evaluate(({ dialog }, path) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: path }); }, target);
+    await press(page, "settings");
+    await press(page, "page-of:backups");
+    await page.getByRole("button", { name: en["data.export"] }).click();
+    await page.getByText(en["data.exported"]).waitFor();
+    await shot(page, "export-done");
+    const file = JSON.parse(readFileSync(target, "utf8")) as { format: string; records: { kind: string; fields: Record<string, unknown> }[] };
+    assert.equal(file.format, "plyst-export");
+    const of = (kind: string) => file.records.filter((record) => record.kind === kind).map((record) => record.fields);
+    assert.equal(of("job").length, 5);
+    assert.equal(of("job")[0]!.ad, AD);
+    assert.equal(of("contact")[0]!.name, "Mira Solberg");
+    assert.equal(of("date")[0]!.name, "Work sample due");
+    assert.equal(Buffer.from((of("document")[0]!.data as { base64: string }).base64, "base64").toString(), "Dear Mira, …");
+  } finally {
+    await app.close();
+  }
+});
+
+// The answer to what closing the window does: "Keep running as a small icon by the clock: reminders
+// still arrive".
+test("closing the window keeps plyst by the clock, which opens it again and quits it", async () => {
+  const folder = holding(applicationsOf());
+  const { app, page } = await opened(folder);
+  const gone = new Promise<void>((done) => app.process().once("exit", () => done()));
+  try {
+    // The icon's menu is handed over again when the language is saved.
+    await app.evaluate(({ Tray }) => {
+      Tray.prototype.setContextMenu = function (menu) { (globalThis as { menu?: unknown }).menu = menu; };
+    });
+    await page.evaluate(async () => window.plystHost.save((await window.plystHost.start()).settings));
+    const choose = (at: number) =>
+      app.evaluate((_electron, i) => (globalThis as unknown as { menu: { items: { label: string; click(): void }[] } }).menu.items[i]!.click(), at);
+    const labels = await app.evaluate(() => (globalThis as unknown as { menu: { items: { label: string }[] } }).menu.items.map((item) => item.label));
+    assert.deepEqual(labels, [en["tray.open"], en["tray.quit"]]);
+
+    // Words typed just before the window closes are kept.
+    await openJob(page, "Halden Logistics");
+    await page.getByRole("textbox", { name: en["job.notes"] }).fill("Ask about parking.");
+    const closed = page.waitForEvent("close");
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.close());
+    await closed;
+    assert.equal(await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length), 0);
+
+    const again = app.waitForEvent("window");
+    await choose(0);
+    const second = await again;
+    await openJob(second, "Halden Logistics");
+    assert.equal(await second.getByRole("textbox", { name: en["job.notes"] }).inputValue(), "Ask about parking.");
+    await choose(1).catch(() => {}); // The program can be gone before it answers.
+    await gone;
+  } finally {
+    await app.close().catch(() => {});
+  }
+});
+
+/** Each of the dashboard's pages in turn, from the timeline. */
+const PAGES: [string, (page: Page) => Promise<void>][] = [
+  ["today", async () => {}],
+  ["job", async (page) => { await press(page, "select:" + (await page.locator(".nm").first().getAttribute("data-act"))!.slice(7)); await page.locator('[data-act^="job:"]').last().click(); }],
+  ["edit", async (page) => { await page.locator('[data-act^="edit:"]').click(); }],
+  ["search", async (page) => { await press(page, "search"); await page.locator('[data-act="query"]').fill("a"); }],
+  ["add", async (page) => { await press(page, "add"); }],
+];
+
+// Check 5: "keyboard, screen reader and right to left".
+test("Tab reaches every control of each page, and a screen reader is told its name", async () => {
+  const { app, page } = await opened(holding(applicationsOf()));
+  try {
+    const session = await app.context().newCDPSession(page);
+    for (const [name, go] of PAGES) {
+      await go(page);
+      const wanted = await page.locator("main").evaluate(() => {
+        const all = [...document.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), textarea, select, [tabindex='0']")]
+          .filter((e) => e.getClientRects().length);
+        all.forEach((e, i) => { e.dataset.seen = String(i); });
+        return all.length;
+      });
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      const reached = new Set<string>();
+      // A date and a time box take a Tab for each of their parts.
+      for (let i = 0; i < wanted * 4; i++) {
+        await page.keyboard.press("Tab");
+        reached.add(await page.evaluate(() => (document.activeElement as HTMLElement).dataset.seen ?? ""));
+      }
+      reached.delete("");
+      assert.equal(reached.size, wanted, `not every control is reached on ${name}`);
+      const { nodes } = await session.send("Accessibility.getFullAXTree");
+      const roles = ["button", "textbox", "searchbox", "combobox", "link"];
+      const controls = nodes.filter((n) => !n.ignored && roles.includes(String(n.role?.value)));
+      assert.deepEqual(controls.filter((n) => !String(n.name?.value ?? "").trim()).map((n) => n.role?.value), [], `unnamed on ${name}`);
+    }
+  } finally {
+    await app.close();
+  }
+});
+
+test("no word is cut or covered on any page at 1440, 1012, 600 or 480 pixels, light, dark or right to left", async () => {
+  const bad: string[] = [];
+  for (const [language, schemes] of [["en", ["light", "dark"]], ["ar", ["dark"]], ["de", ["light"]]] as const) {
+    for (const seeds of [applicationsOf(), []]) {
+      const folder = holding(seeds);
+      keep(folder, { language });
+      const { app, page } = await opened(folder);
+      try {
+        for (const width of [1440, 1012, 600, 480]) {
+          await resize(app, page, width);
+          for (const [name, go] of PAGES) {
+            // Without an application there is no page of one to look at.
+            if (!seeds.length && (name === "job" || name === "edit")) continue;
+            await go(page);
+            for (const scheme of schemes) {
+              await page.emulateMedia({ colorScheme: scheme });
+              const at = `${seeds.length ? "jobs" : "empty"}-${name}-${width}-${language}-${scheme}`;
+              bad.push(...(await faults(page)).map((fault) => `${at}: ${fault}`));
+              await shot(page, at);
+            }
+          }
+          await press(page, "today");
+        }
+      } finally {
+        await app.close();
+      }
+    }
+  }
+  assert.deepEqual(bad, []);
+});

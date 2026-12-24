@@ -1,9 +1,10 @@
-// tsc emits only TypeScript, so the window's page, styles and fonts are copied beside it.
+// tsc emits only TypeScript, so the window's page, styles, fonts and icons are copied beside it.
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const FONTS = ["space-grotesk", "jetbrains-mono", "noto-sans-arabic", "noto-sans-devanagari", "noto-sans-jp"];
 
 for (const file of ["index.html", "app.css"]) copyFileSync(`src/ui/${file}`, `dist/ui/${file}`);
+for (const file of ["tray.png", "tray@2x.png"]) copyFileSync(`src/${file}`, `dist/${file}`);
 
 rmSync("dist/ui/fonts", { recursive: true, force: true });
 mkdirSync("dist/ui/fonts", { recursive: true });

@@ -5,4 +5,7 @@ contextBridge.exposeInMainWorld("plystHost", {
   save: (settings: unknown) => ipcRenderer.invoke("plyst:save", settings),
   overlay: (color: string, symbolColor: string) => ipcRenderer.send("plyst:overlay", color, symbolColor),
   backups: (action: string, value?: string, more?: string) => ipcRenderer.invoke("backups", action, value, more),
+  applications: (action: string, value?: Record<string, string>) => ipcRenderer.invoke("applications", action, value),
+  // A press on a reminder.
+  onShowJob: (show: (job: string) => void) => ipcRenderer.on("plyst:show-job", (_event, job: string) => show(job)),
 });

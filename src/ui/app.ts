@@ -1,5 +1,7 @@
 // The window: one view at a time behind the switch at the top left, and Settings over either.
+import type { Reply } from "../applications-ipc.ts";
 import type { Answer } from "../backups-ipc.ts";
+import { applications, type Application, type Entry, timeline, writeDay } from "../shared/applications.ts";
 import { localTimeZone, wallAt } from "../shared/calendar.ts";
 import { formats } from "../shared/format.ts";
 import { LANGUAGES, words } from "../shared/i18n/index.ts";
@@ -9,6 +11,7 @@ import { colours, type Dial, type ReadyId } from "../shared/theme.ts";
 import { aiBar, aiView, cardPlace, type AiState } from "./ai-view.ts";
 import { dashboard, dashboardBar } from "./dashboard.ts";
 import { backupsScreen } from "./backups.ts";
+import { formFields, formPage, jobPage, type Pages, results, searchPage } from "./pages.ts";
 import { turn } from "./figure.ts";
 import { button, esc, icon, named, type Draw } from "./html.ts";
 import { asTheme, chosen, makeWish, newLook, remember, worn, type AskAi } from "./look.ts";
@@ -22,6 +25,8 @@ declare global {
       save(settings: Settings): Promise<void>;
       overlay(color: string, symbolColor: string): void;
       backups(action: string, value?: string, more?: string): Promise<Answer>;
+      applications(action: string, value?: Record<string, string>): Promise<Reply>;
+      onShowJob(show: (job: string) => void): void;
     };
     /** Where the parts that keep jobs and connect an AI hand the window what to draw. */
     plyst: { show(model: Model, askAi?: AskAi): void };
@@ -41,6 +46,16 @@ let page: SettingsPage | null = null;
 let changed = false;
 const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {} };
 const look = newLook();
+const pages: Pages = { sheet: "today", open: null, editing: false, query: "", fields: {} };
+let entries: Entry[] = [];
+let jobs: Application[] = [];
+let revision = "";
+// What a press could not do, what was deleted last and can come back, and whether the export is written.
+let problem: string | null = null;
+let deleted: { id: string; name: string } | null = null;
+let exported = false;
+// The model of the last drawing, with the person's own applications in it.
+let drawn: Model = EMPTY;
 // A redraw replaces the box an input method is writing into, so it waits for the word to be done.
 // It also replaces the button under a press, whose click then never comes, so it waits for that too.
 let composing = false;
@@ -69,6 +84,50 @@ let answer: Answer | null = null;
 let actionError: string | null = null;
 let needed: string | null = null;
 
+/** Sends one thing to the data and draws what came back. False when it could not be done. */
+async function ask(action: string, value?: Record<string, string>): Promise<boolean> {
+  const reply = await window.plystHost.applications(action, value);
+  if (action !== "view") problem = reply.error;
+  if (reply.exported !== undefined) exported ||= reply.exported;
+  if (reply.entries) {
+    entries = reply.entries;
+    jobs = applications(entries);
+  }
+  render();
+  if (reply.show) ACTIONS.job!(reply.show);
+  return !reply.error;
+}
+
+let notesWait: ReturnType<typeof setTimeout> | undefined;
+let notesUnsaved: Record<string, string> | null = null;
+/** Notes are saved a moment after the typing stops, and at once when the person goes elsewhere. */
+async function saveNotes(): Promise<void> {
+  clearTimeout(notesWait);
+  const notes = notesUnsaved;
+  notesUnsaved = null;
+  if (!notes) return;
+  const reply = await window.plystHost.applications("notes", notes);
+  problem = reply.error;
+  if (reply.entries) {
+    entries = reply.entries;
+    jobs = applications(entries);
+  }
+  if (problem) render();
+}
+
+/** Leaves the page the dashboard shows for another. */
+function turnTo(next: Partial<Pages>): void {
+  void saveNotes();
+  Object.assign(pages, { sheet: "today", open: null, editing: false, fields: {} }, next);
+  page = null;
+  view = "dash";
+  changed = false;
+  problem = null;
+  render();
+}
+
+const focusOn = (selector: string) => document.querySelector<HTMLElement>(selector)?.focus();
+
 function drawBackups(): void {
   const tag = language();
   const f = formats(tag, host.locale);
@@ -80,6 +139,10 @@ async function askBackups(action: string, value?: string, more?: string): Promis
   const next = await window.plystHost.backups(action, value, more);
   if (action !== "view") actionError = next.error;
   answer = next;
+  if (next.revision !== revision) {
+    revision = next.revision;
+    void ask("view");
+  }
   // Another computer's backup was taken in, and its settings came with it.
   let changedHere = at === saves && next.settings !== null && JSON.stringify(next.settings) !== JSON.stringify(settings);
   if (changedHere) {
@@ -155,24 +218,44 @@ function render(): void {
     ai.job = front.job;
     ai.at = model.cards.indexOf(front);
   }
-  const d: Draw = { t: words(tag, f.number), f, model, today: now, width: document.body.clientWidth };
+  const t = words(tag, f.number);
+  drawn = jobs.length ? { ...model, jobs: timeline(jobs, t, f, writeDay(now), localTimeZone()) } : model;
+  const d: Draw = { t, f, model: drawn, today: now, width: document.body.clientWidth };
+  const job = jobs.find((one) => one.id === pages.open);
+  if (!job) {
+    pages.open = null;
+    pages.editing = false;
+  }
 
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const key = focused?.dataset.act;
   const inBackups = focused !== null && backups.node.contains(focused);
-  const caret = focused instanceof HTMLInputElement && focused.type !== "range" ? focused.selectionStart : null;
+  const writes = (e: Element | null | undefined): e is HTMLInputElement | HTMLTextAreaElement =>
+    (e instanceof HTMLInputElement && e.type !== "range") || e instanceof HTMLTextAreaElement;
+  const caret = writes(focused) ? focused.selectionStart : null;
   // A scroller's name says what it holds, so how far down a person had read stays with that.
   const reading = focused?.dataset.scroll;
   const scrolled = new Map([...document.querySelectorAll<HTMLElement>("[data-scroll]")].map((e) => [e.dataset.scroll, e.scrollTop]));
 
-  const bar = page ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d);
+  const bar = page ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d, job ? "job" : pages.sheet);
   const gear = button("settings", icon("gear"), "round gear", `${named(d.t("top.settings"))} ${page ? 'aria-current="page"' : ""}`);
   const trying = look.trial && !page
     ? `<div class="trying" role="status"><span>${esc(d.t("look.trying"))}</span>${button("undo", esc(d.t("look.undo")), "outline")}${button("keep", esc(d.t("look.keep")), "fill")}</div>`
     : "";
-  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi))
-    : view === "ai" ? aiView(d, ai) : dashboard(d, ai.job);
-  document.body.innerHTML = `<header class="bar">${toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}<main class="${page ? "in-settings" : `view-${view}`}">${main}</main>`;
+  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), exported)
+    : view === "ai" ? aiView(d, ai)
+      : job && pages.editing ? formPage(d, pages, job)
+        : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!)
+          : pages.sheet === "search" ? searchPage(d, pages, jobs)
+            : pages.sheet === "add" ? formPage(d, pages, undefined)
+              : dashboard(d, ai.job, pages.fields["start-link"]);
+  const failed = problem && (view === "dash" || page)
+    ? `<div class="trying" role="alert"><span>${esc(problem)}</span>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
+    : "";
+  const undo = deleted && !page && view === "dash"
+    ? `<div class="trying" role="status"><span>${esc(d.t("job.deleted", { name: deleted.name }))}</span>${button(`unbin:${deleted.id}`, esc(d.t("look.undo")), "outline")}</div>`
+    : "";
+  document.body.innerHTML = `<header class="bar">${toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}${failed}${undo}<main class="${page ? "in-settings" : `view-${view}`}">${main}</main>`;
   const header = document.querySelector(".bar")!;
   // Measured against the padding, which is the window buttons' room; scrollWidth does not count it.
   const { left, right } = header.getBoundingClientRect();
@@ -207,7 +290,7 @@ function render(): void {
       same = [...controls.slice(place + 1), ...controls.slice(0, place).reverse()].find((e) => !e.matches(":disabled")) ?? null;
     }
     same?.focus({ preventScroll: true });
-    if (same instanceof HTMLInputElement && caret !== null) same.setSelectionRange(caret, caret);
+    if (writes(same) && caret !== null) same.setSelectionRange(caret, caret);
   }
   if (inBackups && slot) {
     if (focused!.isConnected) focused!.focus({ preventScroll: true });
@@ -256,11 +339,47 @@ function keep(): void {
 /** Every button, by the name its `data-act` starts with. */
 const ACTIONS: Record<string, (argument: string) => void> = {
   view: (to) => show(to as "ai" | "dash"),
-  settings: () => { page = "look"; ai.allJobs = false; render(); },
+  settings: () => { page = "look"; ai.allJobs = false; exported = false; render(); },
   "page-of": (to) => { page = to as SettingsPage; render(); },
   done: () => { page = null; render(); },
   select: (id) => { ai.job = id; render(); },
-  line: (id) => { ai.job = id; show("dash"); },
+  line: (id) => { ai.job = id; turnTo({}); document.querySelector(".ln.on")?.scrollIntoView({ block: "nearest" }); },
+  today: () => { turnTo({}); focusOn(".ln.on .nm"); },
+  search: () => { turnTo({ sheet: "search" }); focusOn('[data-act="query"]'); },
+  add: () => { turnTo({ sheet: "add" }); focusOn('[data-act="f:company"]'); },
+  "form-cancel": () => { if (pages.editing) turnTo({ open: pages.open }); else turnTo({}); },
+  job: (id) => { ai.job = id; turnTo({ open: id }); focusOn('.jhead [data-act="today"]'); },
+  edit: (id) => {
+    const job = jobs.find((one) => one.id === id)!;
+    turnTo({ open: id, editing: true, fields: formFields(job) });
+    focusOn('[data-act="f:company"]');
+  },
+  mark: (what) => void ask("mark", { id: pages.open!, what }),
+  "undo-mark": (id) => void ask("undo", { id }),
+  back: (id) => void ask("back", { id }),
+  reopen: (id) => void ask("reopen", { id }),
+  bin: (id) => {
+    const found = jobs.flatMap((job) => [
+      { id: job.id, name: job.company },
+      ...job.contacts.map((contact) => ({ id: contact.id, name: contact.name })),
+      ...job.documents.map((document) => ({ id: document.id, name: document.name })),
+      ...job.dates.map((date) => ({ id: date.id, name: date.name || date.day })),
+    ]).find((one) => one.id === id);
+    if (!found) return;
+    void saveNotes().then(async () => {
+      if (!(await ask("bin", { id }))) return;
+      deleted = found;
+      render();
+      focusOn(`[data-act="${CSS.escape(`unbin:${id}`)}"]`);
+    });
+  },
+  unbin: (id) => { deleted = null; void ask("unbin", { id }); },
+  "add-doc": (job) => void ask("addDocument", { job }),
+  "open-doc": (id) => void ask("openDocument", { id }),
+  "save-doc": (id) => void ask("saveDocument", { id }),
+  "open-link": (id) => void ask("openLink", { id }),
+  export: () => { exported = false; void ask("export"); },
+  dismiss: () => { problem = null; render(); },
   talk: (id) => { ACTIONS.open!(id); },
   open: (id) => {
     ai.job = id;
@@ -317,7 +436,7 @@ const ACTIONS: Record<string, (argument: string) => void> = {
 
 function press(target: EventTarget | null): void {
   const element = target instanceof Element ? target.closest<HTMLElement>("[data-act]") : null;
-  if (!element || element instanceof HTMLInputElement || (element as HTMLButtonElement).disabled) return;
+  if (!element || element.matches("input, textarea, select") || (element as HTMLButtonElement).disabled) return;
   const act = element.dataset.act!;
   const colon = act.indexOf(":");
   ACTIONS[colon < 0 ? act : act.slice(0, colon)]?.(colon < 0 ? "" : act.slice(colon + 1));
@@ -333,7 +452,18 @@ document.addEventListener("click", (event) => {
 document.addEventListener("input", (event) => {
   const input = event.target as HTMLInputElement;
   const act = input.dataset.act ?? "";
-  if (act === "wish") look.words = input.value;
+  if (act.startsWith("f:")) pages.fields[act.slice(2)] = input.value;
+  else if (act === "query") {
+    pages.query = input.value;
+    // Only the results are drawn again, so that the box being typed into stays as it is.
+    const t = words(language(), formats(language(), host.locale).number);
+    document.querySelector("[data-results]")!.innerHTML = results({ t, f: formats(language(), host.locale), model: drawn, today: today(), width: document.body.clientWidth }, jobs, input.value);
+  } else if (act.startsWith("notes:")) {
+    pages.fields.notes = input.value;
+    notesUnsaved = { id: act.slice(6), notes: input.value };
+    clearTimeout(notesWait);
+    notesWait = setTimeout(() => void saveNotes(), 500);
+  } else if (act === "wish") look.words = input.value;
   else if (act === "message") ai.message = input.value;
   else if (act === "add") ai.added[cardInFront()!.job] = input.value;
   else if (act === "name" && look.trial) look.trial = { ...look.trial, name: input.value };
@@ -351,6 +481,45 @@ document.addEventListener("input", (event) => {
 document.addEventListener("change", (event) => {
   const input = event.target as HTMLInputElement;
   if (input.dataset.act?.startsWith("dial:")) render();
+  if (input.dataset.act?.startsWith("notes:")) void saveNotes();
+});
+
+document.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.target as HTMLFormElement;
+  const values = Object.fromEntries([...form.querySelectorAll<HTMLInputElement>('[data-act^="f:"]')].map((e) => [e.dataset.act!.slice(2), e.value]));
+  const id = pages.open ?? "";
+  const clear = (start: string) => {
+    for (const name of Object.keys(pages.fields)) if (name.startsWith(start)) delete pages.fields[name];
+  };
+  switch (form.dataset.form) {
+    case "start":
+      turnTo({ sheet: "add", fields: { link: values["start-link"]! } });
+      focusOn('[data-act="f:company"]');
+      break;
+    case "saveJob": {
+      const before = new Set(jobs.map((job) => job.id));
+      void ask("saveJob", { ...values, id }).then((done) => {
+        if (!done) return;
+        const added = jobs.find((job) => !before.has(job.id));
+        if (added) ai.job = added.id;
+        turnTo(id ? { open: id } : {});
+        focusOn(id ? '.jhead [data-act="today"]' : ".ln.on .nm");
+      });
+      break;
+    }
+    case "addDate":
+      void ask("addDate", { job: id, what: values["date-what"]!, day: values["date-day"]!, time: values["date-time"]!, zone: values["date-zone"]!, name: values["date-name"]! })
+        .then((done) => { if (done) { clear("date-"); render(); } });
+      break;
+    case "addContact":
+      void ask("addContact", { job: id, name: values["contact-name"]!, role: values["contact-role"]!, reach: values["contact-reach"]! })
+        .then((done) => { if (done) { clear("contact-"); render(); } });
+      break;
+    case "aside":
+      void ask("aside", { id, day: values.aside! }).then((done) => { if (done) { clear("aside"); render(); } });
+      break;
+  }
 });
 
 document.addEventListener("compositionstart", () => { composing = true; });
@@ -398,6 +567,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (ai.allJobs) { ai.allJobs = false; render(); }
     else if (page) { page = null; render(); }
+    else if (view === "dash" && (pages.open || pages.sheet !== "today")) ACTIONS[pages.editing ? "form-cancel" : "today"]!("");
     return;
   }
   if (event.ctrlKey && !page && view === "ai" && (event.key === "1" || event.key === "2")) {
@@ -442,7 +612,11 @@ window.plyst = {
   },
 };
 
+window.plystHost.onShowJob((id) => { if (jobs.some((job) => job.id === id)) ACTIONS.job!(id); });
+addEventListener("pagehide", () => void saveNotes());
+
 render();
+void ask("view");
 void watchBackups();
 // Looked at every minute: one timer set for midnight stands still while a Mac sleeps.
 setInterval(() => {

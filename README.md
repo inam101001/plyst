@@ -2,7 +2,9 @@
 
 A desktop app for Windows and macOS that helps with a job search, using your own AI subscription. No plyst account, no plyst server.
 
-**Status: the window, the data file and backups.** Today plyst installs and opens its window: the dashboard, the AI view, and settings for themes, for nine languages (eight of them AI-made drafts) and for backups: a backup folder, "Continue here" between computers and a password lock. It cannot connect an AI, search or write anything yet, and there is no screen to add jobs or contacts. [docs/decisions.md](docs/decisions.md) says what it is going to do.
+**Status: you can keep your applications in it.** Today plyst holds each application on a timeline with its ad, documents, notes, contacts and dates, reminds you before an interview or a closing date and after 10 days of silence, searches all of it and exports it as one file. It has settings for themes, for nine languages (eight of them AI-made drafts) and for backups: a backup folder, "Continue here" between computers and a password lock. It cannot connect an AI, look for jobs or write anything yet.
+
+Closing the window keeps plyst running as a small icon by the clock, so that reminders still arrive. Quit it from that icon. [docs/decisions.md](docs/decisions.md) says what it is going to do.
 
 ## Try a test build
 

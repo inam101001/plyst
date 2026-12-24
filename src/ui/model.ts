@@ -4,7 +4,7 @@ import type { Day } from "../shared/format.ts";
 
 export type Icon =
   | "ok" | "ask" | "send" | "flag" | "talk" | "mail" | "moon" | "back" | "go" | "plus" | "link" | "pen" | "no"
-  | "gear" | "min" | "point" | "find" | "more" | "less" | "prev" | "next" | "up" | "down" | "clip" | "pile" | "gem" | "chat";
+  | "gear" | "min" | "point" | "find" | "more" | "less" | "prev" | "next" | "up" | "down" | "clip" | "pile" | "gem" | "chat" | "undo";
 
 export type Job = {
   id: string;
@@ -14,13 +14,18 @@ export type Job = {
   place: string;
   /** One of the eight role colours, kept for life. */
   colour: number;
-  group: "needs" | "waiting";
+  /** Done: finished today, with Undo. Aside: put away until a day. Ended: no longer followed. */
+  group: "needs" | "waiting" | "done" | "aside" | "ended";
   /** What is due today, when the job needs the person. */
   step?: { label: string; icon: Icon; minutes: number };
   past?: { day: Day; label: string }[];
   /** The day the application went out, when it waits for an answer. */
   sent?: Day;
-  next?: { day: Day; icon: "talk" | "flag" | "mail" | "none"; label: string };
+  /** Days since either side was heard from, where that is later than the day it went out. */
+  silent?: number;
+  /** What was finished, or why the line ends. */
+  done?: { label: string; no: boolean };
+  next?: { day: Day; icon: "talk" | "flag" | "mail" | "undo" | "none"; label: string };
   /** Why this job comes first, in one sentence. */
   why?: string;
   steps: { state: "done" | "now" | "later"; name: string; detail: string }[];
@@ -49,8 +54,6 @@ export type Model = {
   helpers: Helper[];
   turn?: { you: string; reply: string };
   night?: { read: number; kept: number };
-  /** Set by the parts that can search and add jobs; without them the bar offers neither. */
-  canSearch?: boolean;
 };
 
 export const EMPTY: Model = { ai: null, jobs: [], cards: [], activity: [], helpers: [] };
