@@ -81,12 +81,12 @@ test("a deleted application takes its parts out of sight until it is brought bac
 
 test("one search finds words in the role, the saved ad, notes, contacts, documents and dates, without case or accents", () => {
   const entries: Entry[] = [
-    job("b", "Brightwater", { place: "Malmö", ad: "We run a cold chain.", notes: "Ask about the night shift." }),
+    job("b", "Brightwater", { place: "Göteborg", ad: "We run a cold chain.", notes: "Ask about the night shift." }),
     { id: "n", kind: "contact", fields: { job: "b", name: "Mira Solberg", role: "Recruiter", reach: "mira@example.com" } },
     { id: "d", kind: "document", fields: { job: "b", name: "cover-letter.pdf", size: 9 } },
     { id: "t", kind: "date", fields: { job: "b", what: "other", name: "Work sample due", day: "2027-01-12" } },
   ];
-  assert.deepEqual(found(entries, "MALMO"), ["Brightwater role"]);
+  assert.deepEqual(found(entries, "GOTEBORG"), ["Brightwater role"]);
   assert.deepEqual(found(entries, "cold chain"), ["Brightwater ad"]);
   assert.deepEqual(found(entries, "night"), ["Brightwater notes"]);
   assert.deepEqual(found(entries, "solberg recruiter"), ["Brightwater contacts"]);
