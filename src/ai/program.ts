@@ -143,5 +143,5 @@ export function locate(
 export const INSTALL_PAGE = {
   claude: "https://code.claude.com/docs/en/setup",
   google: "https://antigravity.google/download",
-  grok: "https://docs.x.ai/build/overview",
+  grok: "https://docs.grok.com/build/overview",
 } as const;
