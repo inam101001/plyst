@@ -280,7 +280,7 @@ test("a state, a province or a longer name is not read as the country inside it"
 });
 
 // Places and addresses as Canonical, JustMarkets and GitLab wrote them in their feeds in December 2026.
-test("a home-based location is remote, a part of Africa is not all of it, and KSA is Saudi Arabia", () => {
+test("a home-based location is remote, a part of Africa is not all of it, and KSA and U.S are read", () => {
   const cities = readCities(fixtureData("places.txt"));
   const ad = (title: string, place: string) => jobFrom({ id: "1", title, url: "https://x", places: [place] }, "greenhouse", "Canonical", null, cities);
   const home = ad("Storytelling and narrative lead", "Home based - EMEA");
@@ -291,6 +291,8 @@ test("a home-based location is remote, a part of Africa is not all of it, and KS
   const south = whereIs("Sub-Saharan Africa", cities).countries;
   assert.ok(south.includes("KE") && !south.includes("EG"));
   assert.deepEqual(ad("Customer Success Engineer, MEA", "Remote, KSA").accepts, ["SA"]);
+  // As two employer feeds wrote it, without the last full stop.
+  assert.deepEqual(ad("Software Engineer", "U.S Remote ").accepts, ["US"]);
 });
 
 test("a title word of six letters or more also finds it at the end of a longer word", () => {

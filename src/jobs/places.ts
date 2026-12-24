@@ -28,7 +28,7 @@ const REGIONS: Record<string, string> = {
 const ANYWHERE = /\b(worldwide|anywhere|global|globally)\b/;
 
 const ALIASES: Record<string, string> = {
-  usa: "US", "u.s.": "US", "u.s.a.": "US", "united states of america": "US", uk: "GB", "u.k.": "GB", england: "GB", scotland: "GB", wales: "GB",
+  usa: "US", "u.s": "US", "u.s.": "US", "u.s.a.": "US", "united states of america": "US", uk: "GB", "u.k.": "GB", england: "GB", scotland: "GB", wales: "GB",
   "great britain": "GB", holland: "NL", korea: "KR", "south korea": "KR", uae: "AE", ksa: "SA", turkey: "TR", "czech republic": "CZ",
   vietnam: "VN", russia: "RU", "hong kong": "HK", "ivory coast": "CI", brasil: "BR", palestine: "PS", macau: "MO", burma: "MM", myanmar: "MM",
   "democratic republic of the congo": "CD", "democratic republic of congo": "CD", "dr congo": "CD", "republic of the congo": "CG",
