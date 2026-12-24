@@ -1,0 +1,71 @@
+{
+ "numberRecords": 4,
+ "jvs": [
+  {
+   "id": "MTAwMDEtMTAwNDIwMzY2MS1TIDE",
+   "title": "Gesamtprojektleiter Gleis- und Tiefbau (m/w/d) für Großprojekte bei Eiffage Infra-Nordwest (Tiefbauingenieur/in)",
+   "creationDate": 1798067017016,
+   "employer": {
+    "name": "timpeo GmbH"
+   },
+   "locationMap": {
+    "DE": [
+     "DE600",
+     "DE9",
+     "DE300",
+     null,
+     "DEA"
+    ]
+   }
+  },
+  {
+   "id": "MTAwMDEtMTAwNDIwMzY1OS1TIDE",
+   "title": "Gesamtprojektleiter Gleis- und Tiefbau (m/w/d) für Großprojekte bei Eiffage Infra-Nordwest (Tiefbauingenieur/in)",
+   "creationDate": 1798067017012,
+   "employer": {
+    "name": "timpeo GmbH"
+   },
+   "locationMap": {
+    "DE": [
+     "DE300",
+     "DE600",
+     "DE9",
+     null,
+     "DEA"
+    ]
+   }
+  },
+  {
+   "id": "MTAwMDEtMTAwNDIwMzY1Ni1TIDE",
+   "title": "Vermessungsingenieur Gleisbau (m/w/d) für Bahnbau-Großprojekte bei Eiffage Infra-Nordwest (Vermessungsingenieur/in)",
+   "creationDate": 1798067017007,
+   "employer": {
+    "name": "timpeo GmbH"
+   },
+   "locationMap": {
+    "DE": [
+     "DE9",
+     "DE300",
+     "DEA",
+     "DEF0",
+     "DE600",
+     null
+    ]
+   }
+  },
+  {
+   "id": "MTAwMDEtMTAwNDIwMzY1My1TIDE",
+   "title": "Servicetechniker (m/w/d) für Sensorik & Steuerung bei HERING (Elektroniker/in - Energie- und Gebäudetechnik)",
+   "creationDate": 1798067016994,
+   "employer": {
+    "name": "timpeo GmbH"
+   },
+   "locationMap": {
+    "DE": [
+     "DEA5A",
+     null
+    ]
+   }
+  }
+ ]
+}

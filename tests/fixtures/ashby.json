@@ -1,0 +1,114 @@
+{
+ "jobs": [
+  {
+   "id": "89fb70ec-afbe-475b-a5d8-c2268ee4d7fd",
+   "title": "Account Development Representative - Future Openings Talent Pool",
+   "jobUrl": "https://jobs.ashbyhq.com/camunda/89fb70ec-afbe-475b-a5d8-c2268ee4d7fd",
+   "location": "Remote",
+   "isListed": true,
+   "isRemote": null,
+   "workplaceType": null,
+   "publishedAt": "2025-09-05T08:47:23.868+00:00",
+   "address": null,
+   "secondaryLocations": []
+  },
+  {
+   "id": "8e48fc26-68f2-4754-bfff-c29a100dfe90",
+   "title": "Post Sales Engineer - North America",
+   "jobUrl": "https://jobs.ashbyhq.com/camunda/8e48fc26-68f2-4754-bfff-c29a100dfe90",
+   "location": "Wilmington",
+   "isListed": true,
+   "isRemote": null,
+   "workplaceType": null,
+   "publishedAt": "2025-09-22T14:35:03.163+00:00",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "United States"
+    }
+   },
+   "secondaryLocations": []
+  },
+  {
+   "id": "a622b4e6-793b-442d-9196-3e984c4238bf",
+   "title": "Full Stack Data Engineer",
+   "jobUrl": "https://jobs.ashbyhq.com/camunda/a622b4e6-793b-442d-9196-3e984c4238bf",
+   "location": "United Kingdom",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "publishedAt": "2026-09-21T16:39:39.928+00:00",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "United Kingdom"
+    }
+   },
+   "secondaryLocations": [
+    {
+     "location": "United States",
+     "address": {
+      "postalAddress": {
+       "addressCountry": "United States"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ec4d8375-f0c8-489d-a51d-551bb8e9a974",
+   "title": "Corporate Account Executive - Public Sector DACH",
+   "jobUrl": "https://jobs.ashbyhq.com/camunda/ec4d8375-f0c8-489d-a51d-551bb8e9a974",
+   "location": "Austria",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "publishedAt": "2026-12-04T14:21:57.393+00:00",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "Austria"
+    }
+   },
+   "secondaryLocations": []
+  },
+  {
+   "id": "11aa3ae8-c2c1-44fc-9dbb-565e7aeb59d9",
+   "title": "Technical Account Manager - Israel",
+   "jobUrl": "https://jobs.ashbyhq.com/camunda/11aa3ae8-c2c1-44fc-9dbb-565e7aeb59d9",
+   "location": "Israel ",
+   "isListed": true,
+   "isRemote": null,
+   "workplaceType": null,
+   "publishedAt": "2026-11-04T01:54:04.188+00:00",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "Israel"
+    }
+   },
+   "secondaryLocations": []
+  },
+  {
+   "id": "6a36cdd5-a97c-409a-9487-1bb4de1475da",
+   "title": "Director, Sales",
+   "jobUrl": "https://jobs.ashbyhq.com/camunda/6a36cdd5-a97c-409a-9487-1bb4de1475da",
+   "location": "United States",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "publishedAt": "2026-11-17T20:28:11.729+00:00",
+   "address": {
+    "postalAddress": {
+     "addressCountry": "United States"
+    }
+   },
+   "secondaryLocations": [
+    {
+     "location": "Canada",
+     "address": {
+      "postalAddress": {
+       "addressCountry": "Canada"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

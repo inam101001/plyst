@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:tt="https://teamtailor.com/locations">
+  <channel>
+    <title>1KOMMA5° Sverige</title>
+    <description>Lediga jobb</description>
+    <link>https://1komma5.teamtailor.com/jobs</link>
+    <item>
+      <title>Koordinator med inriktning värmepumpar till 1KOMMA5° i Malmö</title>
+      <description></description>
+      <pubDate>Tue, 24 Nov 2026 09:10:23 +0100</pubDate>
+      <link>https://jobb.1komma5.com/jobs/8786141-koordinator-med-inriktning-varmepumpar-till-1komma5-i-malmo</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>a471d98a-0064-497e-ab2c-c9eae9e3166c</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Malmö</tt:name>
+          <tt:address>Hyllie Boulevard 21</tt:address>
+          <tt:zip>215 32</tt:zip>
+          <tt:city>Malmö</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Operations</tt:department>
+      <tt:role/>
+    </item>
+<item>
+      <title>First line support till 1KOMMA5° i Malmö</title>
+      <description></description>
+      <pubDate>Mon, 09 Nov 2026 11:15:27 +0100</pubDate>
+      <link>https://jobb.1komma5.com/jobs/8688496-first-line-support-till-1komma5-i-malmo</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>5a959ebf-d605-4ff9-a474-9c267ec8ee90</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Malmö</tt:name>
+          <tt:address>Hyllie Boulevard 21</tt:address>
+          <tt:zip>215 32</tt:zip>
+          <tt:city>Malmö</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Operations</tt:department>
+      <tt:role/>
+    </item>
+<item>
+      <title>Redovisningschef till 1KOMMA5° i Malmö</title>
+      <description></description>
+      <pubDate>Fri, 30 Oct 2026 08:50:40 +0100</pubDate>
+      <link>https://jobb.1komma5.com/jobs/8640668-redovisningschef-till-1komma5-i-malmo</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>9bf51a6d-cc11-4c84-a9df-62773efcf1a4</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Malmö</tt:name>
+          <tt:address>Hyllie Boulevard 21</tt:address>
+          <tt:zip>215 32</tt:zip>
+          <tt:city>Malmö</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Backoffice</tt:department>
+      <tt:role>Redovisningsekonom</tt:role>
+    </item>
+<item>
+      <title>Marknads och kundrelationskoordinator till 1KOMMA5° i Malmö</title>
+      <description></description>
+      <pubDate>Wed, 21 Oct 2026 13:36:42 +0200</pubDate>
+      <link>https://jobb.1komma5.com/jobs/8584156-marknads-och-kundrelationskoordinator-till-1komma5-i-malmo</link>
+      <remoteStatus>none</remoteStatus>
+      <guid>2a5e60ef-6e1a-4c39-951b-d3ef1a3313a3</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Malmö</tt:name>
+          <tt:address>Hyllie Boulevard 21</tt:address>
+          <tt:zip>215 32</tt:zip>
+          <tt:city>Malmö</tt:city>
+          <tt:country>Sweden</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Brand &amp; Marketing</tt:department>
+      <tt:role/>
+    </item>
+</channel>
+</rss>

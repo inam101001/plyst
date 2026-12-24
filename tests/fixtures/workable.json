@@ -1,0 +1,94 @@
+{
+ "jobs": [
+  {
+   "shortcode": "81B46579FE",
+   "title": "Open-Source Machine Learning Engineer - EMEA Remote",
+   "url": "https://apply.workable.com/j/81B46579FE",
+   "telecommuting": true,
+   "published_on": "2026-05-29",
+   "city": "Paris",
+   "country": "France",
+   "locations": [
+    {
+     "country": "France",
+     "countryCode": "FR",
+     "city": "Paris",
+     "region": "Île-de-France",
+     "hidden": false
+    }
+   ]
+  },
+  {
+   "shortcode": "19A136F8E2",
+   "title": "Open-Source Machine Learning Engineer - US Remote",
+   "url": "https://apply.workable.com/j/19A136F8E2",
+   "telecommuting": true,
+   "published_on": "2026-05-29",
+   "city": "New York",
+   "country": "United States",
+   "locations": [
+    {
+     "country": "United States",
+     "countryCode": "US",
+     "city": "New York",
+     "region": "New York",
+     "hidden": false
+    }
+   ]
+  },
+  {
+   "shortcode": "DB4D7C0EC8",
+   "title": "Senior Open-Source Python Engineer, ML Developer Tools - EMEA Remote",
+   "url": "https://apply.workable.com/j/DB4D7C0EC8",
+   "telecommuting": true,
+   "published_on": "2026-09-21",
+   "city": "",
+   "country": "France",
+   "locations": [
+    {
+     "country": "France",
+     "countryCode": "FR",
+     "city": "",
+     "region": null,
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "shortcode": "F88446C814",
+   "title": "Senior Open-Source Python Engineer, ML Developer Tools - US Remote",
+   "url": "https://apply.workable.com/j/F88446C814",
+   "telecommuting": true,
+   "published_on": "2026-09-21",
+   "city": "",
+   "country": "United States",
+   "locations": [
+    {
+     "country": "United States",
+     "countryCode": "US",
+     "city": "",
+     "region": null,
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "shortcode": "8BAF068A58",
+   "title": "Trust & Safety Legal Operations Specialist - EMEA Remote",
+   "url": "https://apply.workable.com/j/8BAF068A58",
+   "telecommuting": true,
+   "published_on": "2026-12-23",
+   "city": "Paris",
+   "country": "France",
+   "locations": [
+    {
+     "country": "France",
+     "countryCode": "FR",
+     "city": "Paris",
+     "region": "Île-de-France",
+     "hidden": false
+    }
+   ]
+  }
+ ]
+}

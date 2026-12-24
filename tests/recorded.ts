@@ -1,0 +1,37 @@
+// Stands in for the job sources: each answers what it really answered once (tests/fixtures), cut to
+// a few ads and to the fields plyst reads.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { type Ask, Net, type Reply } from "../src/jobs/net.ts";
+
+const FILES: [RegExp, string][] = [
+  [/boards-api\.greenhouse\.io/, "greenhouse.json"],
+  [/api(\.eu)?\.lever\.co/, "lever.json"],
+  [/api\.ashbyhq\.com/, "ashby.json"],
+  [/apply\.workable\.com/, "workable.json"],
+  [/\.recruitee\.com/, "recruitee.json"],
+  [/\.jobs\.personio\.de/, "personio.xml"],
+  [/\.teamtailor\.com/, "teamtailor.rss"],
+  [/api\.manatal\.com/, "manatal.json"],
+  [/europa\.eu/, "eures.json"],
+  [/himalayas\.app/, "himalayas.json"],
+  [/teaching-vacancies/, "teaching-vacancies.json"],
+  [/taiwanjobs/, "taiwanjobs.xml"],
+];
+
+export const fixture = (file: string) => readFileSync(join(import.meta.dirname, "fixtures", file), "utf8");
+
+export type Asked = { url: string; ask: Ask };
+
+/** `answer` replaces what a source says, for a source that is down or no longer holds an ad. */
+export function recorded(answer: (url: string) => Partial<Reply> | undefined = () => undefined) {
+  const asked: Asked[] = [];
+  const net = new Net(async (url, ask) => {
+    asked.push({ url, ask });
+    const other = answer(url);
+    const file = FILES.find(([host]) => host.test(new URL(url).hostname))?.[1];
+    const body = other?.body ?? (file ? fixture(file) : "");
+    return { status: other?.status ?? (file || other ? 200 : 404), headers: {}, body, bytes: body.length };
+  }, async () => {});
+  return { net, asked };
+}

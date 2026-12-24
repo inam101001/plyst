@@ -1,0 +1,49 @@
+{
+ "data": [
+  {
+   "title": "Teaching Assistant",
+   "url": "https://teaching-vacancies.service.gov.uk/jobs/teaching-assistant-05fd1018-cae1-438e-9718-2621dbd43ad7",
+   "datePosted": "2026-12-24",
+   "hiringOrganization": {
+    "name": "Fleetdown Primary Academy"
+   },
+   "jobLocation": {
+    "address": {
+     "addressLocality": "Dartford",
+     "addressRegion": "South East"
+    }
+   }
+  },
+  {
+   "title": "Business Lead (Finance)",
+   "url": "https://teaching-vacancies.service.gov.uk/jobs/business-lead-finance",
+   "datePosted": "2026-12-24",
+   "hiringOrganization": {
+    "name": "Morden Mount Primary School"
+   },
+   "jobLocation": {
+    "address": {
+     "addressLocality": "London",
+     "addressRegion": "London"
+    }
+   }
+  },
+  {
+   "title": "0.8 Part-time SEMH Class teacher",
+   "url": "https://teaching-vacancies.service.gov.uk/jobs/0-8-part-time-semh-class-teacher",
+   "datePosted": "2026-12-24",
+   "hiringOrganization": {
+    "name": "Foley Park Primary Academy"
+   },
+   "jobLocation": {
+    "address": {
+     "addressLocality": "Kidderminster",
+     "addressRegion": "West Midlands"
+    }
+   }
+  }
+ ],
+ "links": {
+  "next": null
+ }
+}

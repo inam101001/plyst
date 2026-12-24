@@ -1,0 +1,54 @@
+{
+ "jobs": [
+  {
+   "id": 8985068002,
+   "title": "Account Executive, Netherlands Public Sector",
+   "absolute_url": "https://job-boards.greenhouse.io/gitlab/jobs/8985068002",
+   "location": {
+    "name": "Remote, Netherlands"
+   },
+   "first_published": "2026-12-16T04:49:42-05:00",
+   "company_name": "GitLab"
+  },
+  {
+   "id": 8955474002,
+   "title": "Associate Backend Engineer",
+   "absolute_url": "https://job-boards.greenhouse.io/gitlab/jobs/8955474002",
+   "location": {
+    "name": "Remote, United Kingdom"
+   },
+   "first_published": "2026-12-08T19:03:42-05:00",
+   "company_name": "GitLab"
+  },
+  {
+   "id": 8922427002,
+   "title": "Backend Engineer, Source Code: Repository Services (Ruby) ",
+   "absolute_url": "https://job-boards.greenhouse.io/gitlab/jobs/8922427002",
+   "location": {
+    "name": "Remote, Canada"
+   },
+   "first_published": "2026-10-29T15:54:13-04:00",
+   "company_name": "GitLab"
+  },
+  {
+   "id": 8935315002,
+   "title": "Backend Engineer, Trusted Agentic Development",
+   "absolute_url": "https://job-boards.greenhouse.io/gitlab/jobs/8935315002",
+   "location": {
+    "name": "Remote, Poland"
+   },
+   "first_published": "2026-12-03T12:15:11-05:00",
+   "company_name": "GitLab"
+  },
+  {
+   "id": 8532272002,
+   "title": "Business Development Representative ",
+   "absolute_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532272002",
+   "location": {
+    "name": "Remote, North America"
+   },
+   "first_published": "2026-05-01T11:27:22-04:00",
+   "company_name": "GitLab"
+  }
+ ]
+}

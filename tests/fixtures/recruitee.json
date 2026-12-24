@@ -1,0 +1,89 @@
+{
+ "offers": [
+  {
+   "id": 2867588,
+   "title": "Branch Manager, France",
+   "careers_url": "https://careers.bunq.com/o/branch-manager-france",
+   "location": "Paris, Île-de-France, France",
+   "remote": false,
+   "hybrid": true,
+   "published_at": "2026-12-15 10:26:39 UTC",
+   "company_name": "bunq",
+   "locations": [
+    {
+     "city": "Paris",
+     "country": "France",
+     "country_code": "FR"
+    }
+   ]
+  },
+  {
+   "id": 2861125,
+   "title": "Head of Regulatory Affairs, Mexico",
+   "careers_url": "https://careers.bunq.com/o/head-of-regulatory-affairs-mexico",
+   "location": "Mexico, Ciudad de México, Mexico",
+   "remote": false,
+   "hybrid": true,
+   "published_at": "2026-12-09 17:46:23 UTC",
+   "company_name": "bunq",
+   "locations": [
+    {
+     "city": "Mexico",
+     "country": "Mexico",
+     "country_code": "MX"
+    }
+   ]
+  },
+  {
+   "id": 2854395,
+   "title": "Product Owner - Reporting",
+   "careers_url": "https://careers.bunq.com/o/product-owner-reporting",
+   "location": "Amsterdam, Noord-Holland, Netherlands",
+   "remote": false,
+   "hybrid": true,
+   "published_at": "2026-12-22 18:50:52 UTC",
+   "company_name": "bunq",
+   "locations": [
+    {
+     "city": "Amsterdam",
+     "country": "Netherlands",
+     "country_code": "NL"
+    }
+   ]
+  },
+  {
+   "id": 2854111,
+   "title": "Country Lead, Canada",
+   "careers_url": "https://careers.bunq.com/o/country-lead-canada-1",
+   "location": "Toronto, Ontario, Canada",
+   "remote": false,
+   "hybrid": true,
+   "published_at": "2026-12-21 07:49:37 UTC",
+   "company_name": "bunq",
+   "locations": [
+    {
+     "city": "Toronto",
+     "country": "Canada",
+     "country_code": "CA"
+    }
+   ]
+  },
+  {
+   "id": 2828933,
+   "title": "Compliance Lead (MLRO)",
+   "careers_url": "https://careers.bunq.com/o/compliance-lead-mlro",
+   "location": "London, England, United Kingdom",
+   "remote": false,
+   "hybrid": true,
+   "published_at": "2026-12-07 14:22:31 UTC",
+   "company_name": "bunq",
+   "locations": [
+    {
+     "city": "London",
+     "country": "United Kingdom",
+     "country_code": "GB"
+    }
+   ]
+  }
+ ]
+}

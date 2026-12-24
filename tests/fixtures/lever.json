@@ -1,0 +1,98 @@
+[
+ {
+  "id": "6ed76ce8-4156-4b60-b120-403538bd66cd",
+  "text": "Administrative Business Partner",
+  "hostedUrl": "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd",
+  "country": "SG",
+  "workplaceType": "hybrid",
+  "createdAt": 1786469891368,
+  "categories": {
+   "commitment": "Full-time",
+   "location": "Singapore, Singapore",
+   "team": "Administrative",
+   "allLocations": [
+    "Singapore, Singapore"
+   ]
+  }
+ },
+ {
+  "id": "ac978161-6f46-4f6b-ad9e-a258e642751c",
+  "text": "Administrative Business Partner",
+  "hostedUrl": "https://jobs.lever.co/palantir/ac978161-6f46-4f6b-ad9e-a258e642751c",
+  "country": "GB",
+  "workplaceType": "onsite",
+  "createdAt": 1711403416463,
+  "categories": {
+   "commitment": "Full-time",
+   "location": "London, United Kingdom",
+   "team": "Administrative",
+   "allLocations": [
+    "London, United Kingdom"
+   ]
+  }
+ },
+ {
+  "id": "e8576397-de3b-41dd-8c34-34cad0e2ad4f",
+  "text": "Administrative Business Partner - UK Government",
+  "hostedUrl": "https://jobs.lever.co/palantir/e8576397-de3b-41dd-8c34-34cad0e2ad4f",
+  "country": "GB",
+  "workplaceType": "hybrid",
+  "createdAt": 1797350658158,
+  "categories": {
+   "commitment": "Fixed-Term",
+   "location": "London, United Kingdom",
+   "team": "Administrative",
+   "allLocations": [
+    "London, United Kingdom"
+   ]
+  }
+ },
+ {
+  "id": "ab7e3425-81d5-4705-a7b5-cd60c8a45cdb",
+  "text": "Backend Software Engineer - Application Development",
+  "hostedUrl": "https://jobs.lever.co/palantir/ab7e3425-81d5-4705-a7b5-cd60c8a45cdb",
+  "country": "US",
+  "workplaceType": "hybrid",
+  "createdAt": 1710191082166,
+  "categories": {
+   "commitment": "Full-time",
+   "location": "New York, NY",
+   "team": "Dev",
+   "allLocations": [
+    "New York, NY"
+   ]
+  }
+ },
+ {
+  "id": "1345438c-ebfc-4fa5-b545-30c1414f317c",
+  "text": "Backend Software Engineer - Defense",
+  "hostedUrl": "https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c",
+  "country": "US",
+  "workplaceType": "onsite",
+  "createdAt": 1740435531334,
+  "categories": {
+   "commitment": "Full-time",
+   "location": "Washington, D.C.",
+   "team": "Dev",
+   "allLocations": [
+    "Washington, D.C."
+   ]
+  }
+ },
+ {
+  "id": "2e193bdf-e668-49c1-ba32-66cc1aa131a4",
+  "text": "Deployment Strategist",
+  "hostedUrl": "https://jobs.lever.co/palantir/2e193bdf-e668-49c1-ba32-66cc1aa131a4",
+  "country": "KR",
+  "workplaceType": "hybrid",
+  "createdAt": 1650642179333,
+  "categories": {
+   "commitment": "Full-time",
+   "location": "Seoul, South Korea",
+   "team": "Echo",
+   "allLocations": [
+    "Seoul, South Korea"
+   ]
+  }
+ }
+]
