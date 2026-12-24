@@ -34,14 +34,18 @@ export function withChanges(before: Settings, mine: Settings, theirs: Settings):
     ...mine.own.filter((_, i) => !had.includes(here[i]!) || there.includes(here[i]!)),
     ...theirs.own.filter((_, i) => !had.includes(there[i]!) && !here.includes(there[i]!)),
   ];
-  // A kept theme is named by its place in its own list, so it is found again in the joined one.
-  const worn = mine.theme === before.theme ? theirs : mine;
-  const kept = /^own:(\d+)$/.exec(worn.theme);
-  const place = kept ? own.findIndex((theme) => JSON.stringify(theme) === keys(worn)[Number(kept[1])]) : -1;
+  // What is worn is compared and found by the theme itself: a kept theme's place in one list says
+  // nothing about another.
+  const wears = (settings: Settings) => {
+    const kept = /^own:(\d+)$/.exec(settings.theme);
+    return kept ? keys(settings)[Number(kept[1])]! : settings.theme;
+  };
+  const worn = wears(mine) === wears(before) ? wears(theirs) : wears(mine);
+  const place = own.findIndex((theme) => JSON.stringify(theme) === worn);
   return {
     language: mine.language === before.language ? theirs.language : mine.language,
     side: mine.side === before.side ? theirs.side : mine.side,
-    theme: !kept ? worn.theme : place < 0 ? "deepSpace" : `own:${place}`,
+    theme: place >= 0 ? `own:${place}` : Object.hasOwn(READY, worn) ? worn : "deepSpace",
     own,
   };
 }

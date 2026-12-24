@@ -131,6 +131,40 @@ test("a backup without settings leaves this computer's in place", () => {
   assert.deepEqual(laptop.store!.settings, german);
 });
 
+test("what was set before the folder was picked stays when the other computer then changes a setting", () => {
+  const { folder, computer } = world("early");
+  const desk = computer("desk");
+  desk.store!.add("contact", { name: "Ana Moreno" });
+  desk.chooseFolder(folder);
+  const laptop = computer("laptop");
+  const mine = { ...READY.dune, name: "Mine" };
+  const set = { language: "de", side: "system", theme: "deepSpace", own: [mine] };
+  laptop.store!.saveSettings(set);
+  laptop.chooseFolder(folder);
+  desk.store!.saveSettings({ language: "system", side: "dark", theme: "dune", own: [] });
+  desk.backupNow();
+  assert.equal(laptop.view().mode, "looking");
+  assert.deepEqual(laptop.store!.settings, { ...set, side: "dark", theme: "dune" });
+});
+
+test("a theme kept before the folder was picked joins the backup's settings", () => {
+  const { folder, computer } = world("joins");
+  const desk = computer("desk");
+  desk.store!.add("contact", { name: "Ana Moreno" });
+  const theirs = { ...READY.harbour, name: "Theirs" };
+  desk.store!.saveSettings({ ...japanese, theme: "own:0", own: [theirs] });
+  desk.chooseFolder(folder);
+  const laptop = computer("laptop");
+  const mine = { ...READY.dune, name: "Mine" };
+  laptop.store!.saveSettings({ ...german, theme: "own:0", own: [mine] });
+  laptop.chooseFolder(folder);
+  const joined = { ...japanese, theme: "own:1", own: [mine, theirs] };
+  assert.deepEqual(laptop.store!.settings, joined);
+  laptop.continueHere();
+  assert.equal(desk.view().mode, "looking");
+  assert.deepEqual(desk.store!.settings, joined);
+});
+
 // The approved themes plan: a kept theme stays until the person deletes it.
 test("a language changed where plyst only looks takes no kept theme from either computer", () => {
   const { desk, laptop, deskBacksUp } = pair("themes");
@@ -167,6 +201,19 @@ test("a theme kept where plyst only looks stays beside the other's, and a change
   desk.store!.saveSettings({ ...japanese, side: "dark", own: [theirs] });
   deskBacksUp();
   assert.deepEqual(laptop.store!.settings, { ...joined, side: "dark" });
+});
+
+test("a kept theme refined where plyst only looks stays worn, though it takes the old one's place", () => {
+  const { desk, laptop, deskBacksUp } = pair("refined");
+  const old = { ...READY.dune, name: "Old" };
+  const worn = { ...japanese, theme: "own:0", own: [old] };
+  desk.store!.saveSettings(worn);
+  deskBacksUp();
+  const refined = { ...worn, own: [{ ...READY.harbour, name: "Refined" }] };
+  laptop.store!.saveSettings(refined);
+  desk.store!.saveSettings({ ...worn, language: "de" });
+  deskBacksUp();
+  assert.deepEqual(laptop.store!.settings, { ...refined, language: "de" });
 });
 
 test("a version the person picks comes with its own settings", () => {

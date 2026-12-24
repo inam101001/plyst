@@ -550,8 +550,9 @@ export class Session {
   }
 
   // Puts a backup's data in place of this computer's. The data file is swapped in one rename. A
-  // version the person picked comes whole; one taken in by itself leaves the settings changed here,
-  // and takes none away where it has none.
+  // version the person picked comes whole; one taken in by itself leaves the settings changed here.
+  // A computer with no history of its own has no version to give up, so it keeps the themes made on
+  // it either way. Where a backup has no settings, none are taken away.
   #load(entry: Entry, picked: boolean): void {
     const header = entry.header!;
     const { data } = readBackup(this.#pathOf(entry.file), header.lock ? this.#keyFor(header.lock.salt) : null);
@@ -581,10 +582,15 @@ export class Session {
     const next = Store.open(incoming, this.#device.computer.id);
     try {
       const theirs = next.settings;
-      if (picked) next.carrySettings(undefined);
-      else if (theirs === undefined) next.carrySettings(mine, changedFrom);
-      else if (changedFrom !== undefined) {
-        const joined = withChanges(readSettings(changedFrom), readSettings(mine), readSettings(theirs));
+      const fresh = before.head === null;
+      if (picked && !fresh) next.carrySettings(undefined);
+      // With nothing noted, what was set here counts as changed from the defaults.
+      else if (theirs === undefined) next.carrySettings(mine, changedFrom ?? null);
+      else if (changedFrom !== undefined || fresh) {
+        const defaults = readSettings(null);
+        const joined = changedFrom !== undefined
+          ? withChanges(readSettings(changedFrom), readSettings(mine), readSettings(theirs))
+          : withChanges(defaults, { ...defaults, own: readSettings(mine).own }, readSettings(theirs));
         // Theirs is now what the changes here are counted from.
         next.carrySettings(joined, isDeepStrictEqual(joined, readSettings(theirs)) ? undefined : theirs);
       } else next.carrySettings(undefined);
