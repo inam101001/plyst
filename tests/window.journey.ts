@@ -10,8 +10,9 @@ import { after, test } from "node:test";
 import electron from "electron";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
 import { en } from "../src/shared/i18n/en.ts";
+import { LANGUAGES } from "../src/shared/i18n/index.ts";
 import type { Model } from "../src/ui/model.ts";
-import { sample, SAMPLE_NOW } from "./sample-jobs.ts";
+import { on, sample, SAMPLE_NOW } from "./sample-jobs.ts";
 
 const folders: string[] = [];
 after(() => folders.forEach((folder) => rmSync(folder, { recursive: true, force: true, maxRetries: 5 })));
@@ -25,10 +26,12 @@ function profile(): string {
 
 const saved = (folder: string) => JSON.parse(readFileSync(join(folder, "settings.json"), "utf8")) as { theme: string; side: string; language: string; own: { name: string }[] };
 
-async function open(folder = profile()): Promise<{ app: ElectronApplication; page: Page }> {
-  const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`] });
+async function open(folder = profile(), args: string[] = [], at?: string): Promise<{ app: ElectronApplication; page: Page }> {
+  const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`, ...args] });
   const page = await app.firstWindow();
-  await app.context().clock.setFixedTime(new Date(SAMPLE_NOW));
+  // A time given runs on from there; without one the clock stands still on the drawings' morning.
+  if (at) await app.context().clock.install({ time: new Date(at) });
+  else await app.context().clock.setFixedTime(new Date(SAMPLE_NOW));
   // Playwright answers "light" for the colour scheme unless told otherwise.
   await page.emulateMedia({ colorScheme: "dark" });
   await page.reload();
@@ -74,7 +77,7 @@ const faults = (page: Page) =>
           const style = getComputedStyle(up);
           if (style.overflowX === "visible" && style.overflowY === "visible") continue;
           const around = up.getBoundingClientRect();
-          if (/auto|scroll/.test(style.overflowY) && (y < around.top || y > around.bottom)) scrolledAway = true;
+          if (/auto|scroll/.test(style.overflowY) && (box.top < around.top - 1 || box.bottom > around.bottom + 1)) scrolledAway = true;
           if (box.left < around.left - 1 || box.right > around.right + 1) cut = true;
         }
         if (scrolledAway || y > innerHeight) continue;
@@ -84,6 +87,21 @@ const faults = (page: Page) =>
       }
     }
     return [...found];
+  });
+
+/** The bar's controls that stand under the window's own buttons, which Windows draws over the page. */
+const underButtons = (page: Page) =>
+  page.evaluate(() => {
+    const overlay = (navigator as Navigator & { windowControlsOverlay: { visible: boolean; getTitlebarAreaRect(): DOMRect } }).windowControlsOverlay;
+    if (!overlay.visible) return ["the window reports no buttons of its own"];
+    const room = overlay.getTitlebarAreaRect();
+    return [...document.querySelectorAll<HTMLElement>(".bar button")]
+      .filter((e) => !e.closest(".menu") && e.getClientRects().length)
+      .filter((e) => {
+        const box = e.getBoundingClientRect();
+        return box.top < room.bottom && (box.left < room.left - 1 || box.right > room.right + 1);
+      })
+      .map((e) => e.dataset.act);
   });
 
 const view = (page: Page) => page.locator("main").getAttribute("class");
@@ -145,18 +163,46 @@ test("no word is cut or covered in either view at any width, light or dark", asy
   }
 });
 
+// Check 1's "no cut or covered word" at 480 pixels, where Windows draws its buttons over the bar:
+// at the right, or at the left when its own language reads right to left (the --lang run).
+test("the bar stays clear of the window's buttons in every language, on either side", async () => {
+  const bad: string[] = [];
+  for (const [language, args] of [...LANGUAGES.map((tag) => [tag, []] as const), ["en", ["--lang=ar"]] as const]) {
+    const folder = profile();
+    writeFileSync(join(folder, "settings.json"), JSON.stringify({ language }));
+    const { app, page } = await open(folder, [...args]);
+    try {
+      await fill(page);
+      for (const width of [480, 600, 1012]) {
+        await resize(app, page, width);
+        for (const half of ["ai", "dash"]) {
+          await press(page, `view:${half}`);
+          const name = `bar-${language}${args.join("")}-${half}-${width}`;
+          bad.push(...(await underButtons(page)).map((act) => `${name}: ${act}`));
+          if (width === 480) bad.push(...(await faults(page)).map((fault) => `${name}: ${fault}`));
+          await shot(page, name);
+        }
+      }
+    } finally {
+      await app.close();
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
 // Check 3: "every screen in Arabic and Japanese". The ask also has right to left mirrored and
-// Arabic and Japanese in their own typefaces.
-test("every screen in Arabic and Japanese is whole, mirrored for Arabic, in its own typeface", async () => {
+// Arabic, Hindi and Japanese in their own typefaces, and the eight translations marked as drafts.
+test("every screen in Arabic, Hindi and Japanese is whole, mirrored for Arabic, in its own typeface", async () => {
   const folder = profile();
   const { app, page } = await open(folder);
   try {
     const bad: string[] = [];
-    for (const [language, family] of [["ar", "Noto Sans Arabic Variable"], ["ja", "Noto Sans JP Variable"]] as const) {
+    for (const [language, family] of [["ar", "Noto Sans Arabic Variable"], ["hi", "Noto Sans Devanagari Variable"], ["ja", "Noto Sans JP Variable"]] as const) {
       await resize(app, page, 1012);
       await press(page, "settings");
       await press(page, "page-of:language");
       await press(page, `language:${language}`);
+      assert.equal(await page.locator(".choice small").count(), 8, "eight translations are marked as drafts");
       assert.equal(await page.locator("html").getAttribute("dir"), language === "ar" ? "rtl" : "ltr");
       assert.equal(saved(folder).language, language);
       const toggle = (await page.locator(".toggle").boundingBox())!;
@@ -320,6 +366,221 @@ test("with reduced motion the figure stands still and a new theme cuts in", asyn
     await page.evaluate(() => new Promise((done) => setTimeout(done, 400)));
     assert.equal(await lines(), still);
     assert.equal(await fades("slate"), false);
+  } finally {
+    await app.close();
+  }
+});
+
+// The approved themes plan: a wished theme is tried, "Keep it" saves it and Undo steps back. A
+// wish can ask for light paper on a computer set to dark.
+test("a wished theme wears its own side until it is undone, and keeping it keeps the side", async () => {
+  const folder = profile();
+  const { app, page } = await open(folder);
+  try {
+    await page.evaluate((model) => window.plyst.show(model, async (request) => {
+      document.body.parentElement!.dataset.asked = request;
+      return '{"name":"Paper","side":"light","background":"#f4efe4","accent":"#2f6f5e","strength":0.5}';
+    }), sample);
+    await press(page, "settings");
+    const side = () => page.evaluate(() => document.documentElement.style.colorScheme);
+    assert.equal(await side(), "dark");
+    await page.getByRole("textbox", { name: en["look.wish"] }).fill("calm paper");
+    await press(page, "make");
+    await page.waitForFunction(() => document.documentElement.style.colorScheme === "light");
+    assert.match((await page.locator("html").getAttribute("data-asked"))!, /"side":"dark"/);
+    await press(page, "undo");
+    await page.waitForFunction(() => document.documentElement.style.colorScheme === "dark");
+
+    await press(page, "make");
+    await page.waitForFunction(() => document.documentElement.style.colorScheme === "light");
+    await press(page, "keep");
+    assert.deepEqual([saved(folder).side, saved(folder).own.map((theme) => theme.name)], ["light", ["Paper"]]);
+    assert.equal(await side(), "light");
+  } finally {
+    await app.close();
+  }
+});
+
+// The approved themes plan: Undo steps back through every change of the visit, so a theme kept
+// earlier is not lost by deleting it, and keeping the keyboard's place is part of check 4.
+test("Undo brings back a deleted theme, and the keyboard keeps a place when its button stops working", async () => {
+  const folder = profile();
+  const { app, page } = await open(folder);
+  try {
+    // A theme change then cuts in, so the page is redrawn by the time the press returns.
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    await fill(page);
+    await press(page, "settings");
+    await page.locator('[data-act="dial:h"]').focus();
+    await page.keyboard.press("ArrowRight");
+    await press(page, "keep");
+    await press(page, "theme:harbour");
+    await press(page, "delete:0");
+    assert.equal(saved(folder).own.length, 0);
+    await press(page, "undo");
+    assert.deepEqual([saved(folder).own.length, saved(folder).theme], [1, "harbour"]);
+
+    const held = () => page.evaluate(() => (document.activeElement as HTMLElement).dataset.act ?? document.activeElement!.tagName);
+    for (let left = 3; left > 0; left--) {
+      await page.locator('.adjust [data-act="undo"]').focus();
+      await page.keyboard.press("Enter");
+    }
+    assert.equal(await page.locator('.adjust [data-act="undo"]').isDisabled(), true);
+    assert.notEqual(await held(), "BODY");
+
+    // An AI that has not answered yet: the box keeps the keyboard while it is asked.
+    await page.evaluate((model) => window.plyst.show(model, () => new Promise<string>(() => {})), sample);
+    const box = page.getByRole("textbox", { name: en["look.wish"] });
+    await box.fill("warmer");
+    await box.press("Enter");
+    await page.getByRole("status").getByText(en["look.wishBusy"]).waitFor();
+    assert.equal(await held(), "wish");
+  } finally {
+    await app.close();
+  }
+});
+
+// The ask: "moves between the AI view and the dashboard", one view at a time, over one job search:
+// what was chosen or typed in one is still there after a look at the other.
+test("the job in front and the words typed stay through a change of view and a new model", async () => {
+  const { app, page } = await open();
+  try {
+    await fill(page);
+    const front = () => page.locator(".card .job-link").textContent();
+    const chosen = () => page.locator(".nm[aria-current]").getAttribute("data-act");
+    const message = page.getByRole("textbox", { name: en["ai.messageLabel"] });
+    const added = page.getByRole("textbox", { name: en["ai.addLabel"] });
+    await press(page, "page:1");
+    await press(page, "page:1");
+    assert.equal(await front(), "Velder Bikes");
+    await message.fill("Transport first");
+    await added.fill("I commute by rail");
+    await page.keyboard.press("Control+Tab");
+    assert.equal(await chosen(), "select:velder");
+    await press(page, "select:tessel");
+    await page.keyboard.press("Control+Tab");
+    assert.equal(await front(), "Tessel");
+    assert.equal(await message.inputValue(), "Transport first");
+    assert.equal(await added.inputValue(), "");
+    await press(page, "page:-1");
+    assert.equal(await added.inputValue(), "I commute by rail");
+    await fill(page, { ...sample, cards: [...sample.cards].reverse() });
+    assert.equal(await front(), "Velder Bikes");
+  } finally {
+    await app.close();
+  }
+});
+
+// The ask: every text works in Japanese and Hindi too, which are typed through an input method
+// that writes a word before Enter takes it.
+test("a redraw waits for the word an input method is writing, and its Enter makes no wish", async () => {
+  const { app, page } = await open();
+  try {
+    await page.evaluate((model) => window.plyst.show(model, async () => {
+      document.documentElement.dataset.asked = "yes";
+      return "";
+    }), sample);
+    await press(page, "settings");
+    const box = page.getByRole("textbox", { name: en["look.wish"] });
+    await box.focus();
+    const session = await app.context().newCDPSession(page);
+    await session.send("Input.imeSetComposition", { text: "もり", selectionStart: 2, selectionEnd: 2 });
+    await box.evaluate((input) => { input.dataset.same = "yes"; });
+    await page.keyboard.press("Enter");
+    await resize(app, page, 860);
+    assert.equal(await box.getAttribute("data-same"), "yes");
+    assert.equal(await page.locator("html").getAttribute("data-asked"), null);
+    await session.send("Input.insertText", { text: "森" });
+    await page.waitForFunction(() => !document.querySelector("[data-same]"));
+    assert.equal(await box.inputValue(), "森");
+  } finally {
+    await app.close();
+  }
+});
+
+// The approved plan for both views: the Dashboard half shows that a line has changed until it is
+// looked at, and only losing the AI moves a person off the AI view.
+test("the changed dot stays until the dashboard is shown, and an update leaves the gate page open", async () => {
+  const { app, page } = await open();
+  try {
+    await press(page, "view:ai");
+    await fill(page, { ai: null, jobs: [], cards: [], activity: [], helpers: [] });
+    assert.equal(await view(page), "view-ai");
+
+    await fill(page);
+    const moved = { ...sample, jobs: sample.jobs.slice(1), cards: sample.cards.slice(1) };
+    await fill(page, moved);
+    await fill(page, moved);
+    const dot = page.locator('[data-act="view:dash"] .sig');
+    assert.equal(await dot.count(), 1);
+    await press(page, "view:dash");
+    await press(page, "view:ai");
+    assert.equal(await dot.count(), 0);
+  } finally {
+    await app.close();
+  }
+});
+
+// Check 1: "no cut or covered word" at 600 and 480 pixels, where the panels lie over the view.
+test("in a narrow window one panel is open at a time, and opening a card closes it", async () => {
+  const { app, page } = await open();
+  try {
+    await fill(page);
+    await resize(app, page, 480);
+    const openPanels = () => page.locator(".panel.open").evaluateAll((panels) => panels.map((p) => p.classList[1]));
+    await press(page, "panel:activity");
+    assert.deepEqual(await openPanels(), ["activity"]);
+    await shot(page, "panel-activity-480");
+    await press(page, "panel:jobs");
+    assert.deepEqual(await openPanels(), ["jobs"]);
+    await shot(page, "panel-jobs-480");
+    await press(page, "open:tessel");
+    assert.deepEqual(await openPanels(), []);
+  } finally {
+    await app.close();
+  }
+});
+
+// Check 1: "no cut or covered word" on the Timeline, and check 5's days and money as a person
+// writes them.
+test("close events keep their labels apart, today counts as no days and one pay is written once", async () => {
+  const { app, page } = await open();
+  try {
+    const model: Model = {
+      ...sample,
+      jobs: sample.jobs.map((job) =>
+        job.id === "halden" ? { ...job, past: [{ day: on(-2), label: "Found it" }, { day: on(-1), label: "Replied" }], next: { day: on(0), icon: "flag", label: "Closes today" } }
+          : job.id === "kopra" ? { ...job, sent: on(0) } : job),
+    };
+    await fill(page, model);
+    await press(page, "page:-1");
+    assert.equal((await page.locator(".card .body p").first().textContent())!.match(/€/g)!.length, 1);
+    assert.match((await page.locator('.panel.jobs [data-act="line:kopra"] .key').textContent())!, /^0/);
+    await resize(app, page, 1012);
+    await press(page, "view:dash");
+    assert.equal(await page.locator('[data-act="select:kopra"] .silent').textContent(), "0 days silent");
+    const line = page.locator('.track[data-act="select:halden"]');
+    const boxes = await line.locator(".label").evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect()).map((box) => [box.left, box.right]));
+    assert.ok(boxes.length > 0 && boxes.every((box, i) => i === 0 || box[0]! >= boxes[i - 1]![1]!), `labels at ${JSON.stringify(boxes)}`);
+    const band = (await page.locator(".band").boundingBox())!;
+    assert.ok((await line.locator(".sign").boundingBox())!.x >= band.x + band.width, "what is due today stands after today's step");
+    await shot(page, "timeline-close-events-1012");
+    assert.deepEqual(await faults(page), []);
+  } finally {
+    await app.close();
+  }
+});
+
+// Check 5: dates follow the person's own calendar day, also in a window left open overnight.
+test("a window left open past midnight shows the new day", async () => {
+  const { app, page } = await open(profile(), [], "2027-01-05T23:59:30");
+  try {
+    await fill(page);
+    await press(page, "view:dash");
+    const today = () => page.locator(".ax-now i").textContent();
+    assert.match((await today())!, /5/);
+    await page.clock.fastForward("02:00");
+    assert.match((await today())!, /6/);
   } finally {
     await app.close();
   }

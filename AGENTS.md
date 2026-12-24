@@ -16,7 +16,7 @@ Run all of these before asking for a merge. CI runs them on Windows and macOS.
 
 ```sh
 npm ci
-npm test            # dependency licences and notices
+npm test            # dependency licences and notices, themes, formats and the text catalogue
 npm run typecheck
 npm run dist:win    # or dist:mac; both check licences first
 npm run test:window # opens the built window and uses it; CI runs it on Windows

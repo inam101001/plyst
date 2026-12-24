@@ -1,5 +1,6 @@
 // What the two views draw. The window starts with EMPTY; the parts that keep jobs and connect an
-// AI fill it. Day numbers count from today: -1 is yesterday, 1 tomorrow.
+// AI fill it. It holds calendar dates, so a window left open past midnight still counts them right.
+import type { Day } from "../shared/format.ts";
 
 export type Icon =
   | "ok" | "ask" | "send" | "flag" | "talk" | "mail" | "moon" | "back" | "go" | "plus" | "link" | "pen" | "no"
@@ -16,10 +17,10 @@ export type Job = {
   group: "needs" | "waiting";
   /** What is due today, when the job needs the person. */
   step?: { label: string; icon: Icon; minutes: number };
-  past?: { day: number; label: string }[];
+  past?: { day: Day; label: string }[];
   /** The day the application went out, when it waits for an answer. */
-  sent?: number;
-  next?: { day: number; icon: "talk" | "flag" | "mail" | "none"; label: string };
+  sent?: Day;
+  next?: { day: Day; icon: "talk" | "flag" | "mail" | "none"; label: string };
   /** Why this job comes first, in one sentence. */
   why?: string;
   steps: { state: "done" | "now" | "later"; name: string; detail: string }[];

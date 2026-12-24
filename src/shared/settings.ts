@@ -12,7 +12,7 @@ export type Settings = {
 /** Settings from whatever the file holds: each part that cannot be read falls back on its own. */
 export function readSettings(value: unknown): Settings {
   const o = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
-  const own = (Array.isArray(o.own) ? o.own : []).map(readTheme).filter((t): t is Theme => t !== null).slice(0, 50);
+  const own = (Array.isArray(o.own) ? o.own : []).map(readTheme).filter((t): t is Theme => t !== null);
   const theme = typeof o.theme === "string" ? o.theme : "";
   const kept = /^own:(\d+)$/.exec(theme);
   return {

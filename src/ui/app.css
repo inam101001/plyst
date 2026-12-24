@@ -74,14 +74,25 @@ kbd { font: 400 11px/1 var(--fixed); opacity: .7; white-space: nowrap; }
   align-items: center;
   gap: 12px;
   height: 52px;
-  padding-inline: 16px;
+  --edge: 16px;
+  padding-inline: var(--edge);
   background: var(--b0);
   color: var(--f2);
   -webkit-app-region: drag;
   direction: inherit;
 }
-:root[data-platform="win32"] .bar { padding-right: calc(100vw - env(titlebar-area-width, 100vw) + 8px); }
+/* Windows puts its buttons at the left when its own language reads right to left, whatever plyst
+   speaks, so room is kept on whichever side they are. */
+:root[data-platform="win32"] .bar {
+  padding-left: max(var(--edge), env(titlebar-area-x, 0px) + 8px);
+  padding-right: max(var(--edge), 100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 8px);
+}
 :root[data-platform="darwin"] .bar { padding-left: 84px; }
+/* Where the window's buttons leave too little room for one row, the tabs or "All jobs" drop to a
+   second one, under the buttons. */
+.bar.tall { flex-wrap: wrap; height: auto; padding-block: 10px; row-gap: 6px; }
+.bar.tall .tabs, .bar.tall .all { order: 1; flex-basis: 100%; }
+.bar.tall .menu { top: 100%; }
 .bar button, .bar .menu { -webkit-app-region: no-drag; }
 .bar button { white-space: nowrap; }
 .toggle { display: flex; gap: 6px; flex: none; }
@@ -356,7 +367,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 }
 
 @media (max-width: 619px) {
-  .bar { gap: 4px; padding-inline: 10px; }
+  .bar { gap: 4px; --edge: 10px; }
   .toggle .pill { padding: 0 8px; }
   .all { position: static; transform: none; }
   .menu { left: auto; right: 10px; transform: none; top: 44px; }

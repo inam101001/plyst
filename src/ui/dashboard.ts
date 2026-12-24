@@ -1,6 +1,6 @@
 // The Timeline: one line per job under shared days, with today as the wide band. Every position is
 // measured from the side reading starts on, so a right-to-left window mirrors by itself.
-import { addDays } from "../shared/format.ts";
+import { addDays, daysFrom } from "../shared/format.ts";
 import { button, esc, icon, named, own, type Draw } from "./html.ts";
 import type { Job } from "./model.ts";
 
@@ -57,12 +57,14 @@ function bands(d: Draw, g: Layout): string {
   return html;
 }
 
-function ahead(g: Layout, job: Job): string {
+function ahead(d: Draw, g: Layout, job: Job): string {
   const next = job.next;
   if (!next) return "";
   const from = x(g, 1);
-  const out = next.day > g.days;
-  const node = next.icon === "none" ? from : x(g, next.day) + g.day / 2;
+  // What is due today or overdue stands on the first day after the band, clear of today's own step.
+  const day = Math.max(1, daysFrom(d.today, next.day));
+  const out = day > g.days;
+  const node = next.icon === "none" ? from : x(g, day) + g.day / 2;
   const end = out || next.icon === "none" ? g.width - 12 : node;
   const dashed = job.group === "waiting" ? " dashed" : "";
   const label = textWidth(next.label) + 26;
@@ -79,15 +81,20 @@ export function track(d: Draw, g: Layout, job: Job): string {
   const now = x(g, 0);
   let html = "";
   if (job.group === "needs") {
-    const past = job.past ?? [];
+    const past = (job.past ?? []).map((event) => ({ day: daysFrom(d.today, event.day), label: event.label }));
     if (g.past && past.length) {
       const first = x(g, past[0]!.day);
       html += `<i class="rail" style="${at(first, now + 8 - first)}"></i>`;
-      // Of events that stand too close for two labels, only the later keeps its own.
+      // Of events that stand too close for two labels, only the later keeps its own. A last event
+      // of the past two days has its label end at today, so the one before has to stop short of it.
+      const last = past.at(-1)!;
+      const besideToday = last.day > -3;
       html += past.map((event, i) => {
         const here = x(g, event.day);
-        const nextAt = i + 1 < past.length ? x(g, past[i + 1]!.day) : now;
-        const label = event.day > -3 ? `<span class="label" style="inset-inline-end:${g.width - now + 4}px">${own(event.label)}</span>`
+        const nextAt = i + 1 === past.length ? now
+          : besideToday && i + 2 === past.length ? Math.min(x(g, last.day), now - 4 - textWidth(last.label))
+            : x(g, past[i + 1]!.day);
+        const label = besideToday && i + 1 === past.length ? `<span class="label" style="inset-inline-end:${g.width - now + 4}px">${own(event.label)}</span>`
           : nextAt - here > textWidth(event.label) ? `<span class="label" style="${at(here)}">${own(event.label)}</span>` : "";
         return `<i class="dot event" style="${at(here + 6)}"></i>${label}`;
       }).join("");
@@ -96,16 +103,16 @@ export function track(d: Draw, g: Layout, job: Job): string {
       html += `<i class="rail" style="${at(now, g.band)}"></i><span class="due" style="${at(now + 7, g.band - 14)}">${icon(job.step.icon)}<b>${own(job.step.label)}</b><span>${esc(d.t("dash.minutes", { n: job.step.minutes }))}</span></span>`;
     }
   } else {
-    const sent = job.sent ?? 0;
+    const sent = job.sent ? daysFrom(d.today, job.sent) : 0;
     if (g.past) {
       html += `<span class="sign hollow" style="${at(x(g, sent) - 6)}">${icon("send")}</span>`;
       for (let day = sent + 1; day < 0; day++) {
         if (x(g, day) > x(g, sent) + 12) html += `<i class="dot" style="${at(x(g, day) + 8)}"></i>`;
       }
     }
-    html += `<i class="dot" style="${at(now + 16)}"></i><span class="silent" style="${at(now + 28, g.band - 32)}">${esc(d.t("dash.silent", { n: -sent }))}</span>`;
+    html += `<i class="dot" style="${at(now + 16)}"></i><span class="silent" style="${at(now + 28, g.band - 32)}">${esc(d.t("dash.silent", { n: 0 - sent }))}</span>`;
   }
-  return html + ahead(g, job);
+  return html + ahead(d, g, job);
 }
 
 export const colour = (job: Job) => `--c:var(--c${job.colour % 8});--o:var(--o${job.colour % 8})`;
@@ -113,7 +120,7 @@ export const mark = (job: Job) => `<span class="mark" style="${colour(job)}" ari
 
 /** A line as one sentence, which is what a screen reader says for it. */
 function spoken(d: Draw, job: Job): string {
-  const today = job.step ? job.step.label : job.sent === undefined ? "" : d.t("dash.silent", { n: -job.sent });
+  const today = job.step ? job.step.label : job.sent === undefined ? "" : d.t("dash.silent", { n: daysFrom(job.sent, d.today) });
   return d.t("dash.lineSpoken", { name: job.name, title: job.title, today, next: job.next?.label ?? "" });
 }
 
@@ -140,10 +147,10 @@ function group(d: Draw, g: Layout, title: string, jobs: Job[], selected: string,
 function examples(d: Draw, g: Layout): string {
   const jobs: Job[] = [
     { id: "reply", name: d.t("dash.exampleReply"), initials: "1", title: d.t("dash.exampleStop"), place: "", colour: 1, group: "needs",
-      past: [{ day: -12, label: d.t("dash.found") }], step: { label: d.t("dash.exampleStep"), icon: "ok", minutes: 1 },
-      next: { day: 3, icon: "talk", label: "" }, steps: [] },
+      past: [{ day: addDays(d.today, -12), label: d.t("dash.found") }], step: { label: d.t("dash.exampleStep"), icon: "ok", minutes: 1 },
+      next: { day: addDays(d.today, 3), icon: "talk", label: "" }, steps: [] },
     { id: "silent", name: d.t("dash.exampleSilent"), initials: "2", title: d.t("dash.exampleDay"), place: "", colour: 5, group: "waiting",
-      sent: -9, next: { day: 6, icon: "mail", label: d.t("dash.writeAgain") }, steps: [] },
+      sent: addDays(d.today, -9), next: { day: addDays(d.today, 6), icon: "mail", label: d.t("dash.writeAgain") }, steps: [] },
   ];
   return jobs.map((job) =>
     `<div class="ln example" style="${colour(job)}"><span class="nm" style="width:${g.narrow ? g.width - 16 : g.names - 6}px">${mark(job)}<span><b>${own(job.name)}</b><i>${own(job.title)}</i></span></span><div class="track" aria-hidden="true">${track(d, g, job)}</div></div>`).join("");

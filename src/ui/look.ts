@@ -6,14 +6,16 @@ import { READY, readWish, wishRequest, type ReadyId, type Theme } from "../share
 export type Look = {
   /** A theme being tried, over the saved choice. */
   trial: Theme | null;
-  undo: { theme: string; trial: Theme | null }[];
+  /** The side a wished theme was made for, shown over the setting until it is kept or left. */
+  side: 0 | 1 | null;
+  undo: (Pick<Settings, "theme" | "side" | "own"> & { trial: Theme | null; shown: 0 | 1 | null })[];
   words: string;
   wish: "idle" | "busy" | "refused" | "failed";
 };
 
 export type AskAi = (request: string) => Promise<string>;
 
-export const newLook = (): Look => ({ trial: null, undo: [], words: "", wish: "idle" });
+export const newLook = (): Look => ({ trial: null, side: null, undo: [], words: "", wish: "idle" });
 
 /** The saved theme: a ready one's id, or one the person kept. */
 export function chosen(settings: Settings): Theme | ReadyId {
@@ -28,7 +30,8 @@ export function asTheme(theme: Theme | ReadyId): Theme {
 }
 
 export function remember(settings: Settings, look: Look): void {
-  look.undo.push({ theme: settings.theme, trial: look.trial });
+  const { theme, side, own } = settings;
+  look.undo.push({ theme, side, own, trial: look.trial, shown: look.side });
 }
 
 /** The first JSON object in an AI's answer, or nothing. */
@@ -42,16 +45,17 @@ function firstObject(answer: string): unknown {
 }
 
 /** Asks for a theme and tries it. An answer that is no theme changes nothing. */
-export async function makeWish(settings: Settings, look: Look, askAi: AskAi, redraw: () => void): Promise<void> {
+export async function makeWish(settings: Settings, look: Look, askAi: AskAi, onScreen: 0 | 1, redraw: () => void): Promise<void> {
   const words = look.words.trim();
   if (!words || look.wish === "busy") return;
   look.wish = "busy";
   redraw();
   try {
-    const theme = readWish(firstObject(await askAi(wishRequest(words, asTheme(worn(settings, look))))));
+    const theme = readWish(firstObject(await askAi(wishRequest(words, { ...asTheme(worn(settings, look)), d: onScreen }))));
     if (theme) {
       remember(settings, look);
       look.trial = theme;
+      look.side = theme.d;
       look.wish = "idle";
     } else {
       look.wish = "refused";

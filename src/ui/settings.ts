@@ -25,7 +25,8 @@ function lookPage(d: Draw, settings: Settings, look: Look, dark: 0 | 1, canWish:
     button(`theme:${id}`, `${tile(theme, dark)}<span>${esc(name)}${picked(id) ? icon("ok") : ""}</span>`, "tile", `aria-pressed="${picked(id)}"`);
   const sides = ([["system", "look.system"], ["light", "look.light"], ["dark", "look.dark"]] as const)
     .map(([side, key]) => button(`side:${side}`, esc(t(key)), "", `aria-pressed="${settings.side === side}"`)).join("");
-  const off = canWish && look.wish !== "busy" ? "" : "disabled";
+  // Not disabled while busy: that would throw the keyboard out of the box.
+  const off = canWish ? "" : "disabled";
   const answer = !canWish ? t("look.wishOff") : look.wish === "busy" ? t("look.wishBusy")
     : look.wish === "refused" ? t("look.wishRefused") : look.wish === "failed" ? t("look.wishFailed") : "";
   const own = settings.own.map((theme, i) =>

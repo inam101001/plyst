@@ -1,11 +1,11 @@
 // The window: one view at a time behind the switch at the top left, and Settings over either.
-import { localTimeZone, wallAt } from "../shared/calendar.ts";
+import { localTimeZone, nextZonedFire, wallAt } from "../shared/calendar.ts";
 import { formats } from "../shared/format.ts";
 import { LANGUAGES, words } from "../shared/i18n/index.ts";
 import { resolveLanguage, textDirection } from "../shared/languages.ts";
 import type { Settings } from "../shared/settings.ts";
 import { colours, type Dial, type ReadyId } from "../shared/theme.ts";
-import { aiBar, aiView, type AiState } from "./ai-view.ts";
+import { aiBar, aiView, cardPlace, type AiState } from "./ai-view.ts";
 import { dashboard, dashboardBar } from "./dashboard.ts";
 import { turn } from "./figure.ts";
 import { button, esc, icon, named, type Draw } from "./html.ts";
@@ -35,17 +35,24 @@ let askAi: AskAi | undefined;
 // Without an AI there is nothing to answer in the AI view, so the dashboard opens first.
 let view: "ai" | "dash" = model.ai ? "ai" : "dash";
 let page: SettingsPage | null = null;
-let selected = "";
 let changed = false;
-const ai: AiState = { card: 0, cardsDown: false, bigger: false, panels: {}, allJobs: false };
+const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {} };
 const look = newLook();
+// A redraw replaces the box an input method is writing into, so it waits for the word to be done.
+let composing = false;
+let held = false;
 
 const save = () => void window.plystHost.save(settings);
 const language = () =>
   LANGUAGES.includes(settings.language) ? settings.language : resolveLanguage(host.languages, LANGUAGES);
 
+const computerSide = (): 0 | 1 => (darkness.matches ? 1 : 0);
+const shownSide = (): 0 | 1 =>
+  look.side ?? (settings.side === "system" ? computerSide() : settings.side === "dark" ? 1 : 0);
+const cardInFront = () => model.cards[cardPlace(model.cards, ai)];
+
 function paint(): 0 | 1 {
-  const dark = darkness.matches ? 1 : 0;
+  const dark = shownSide();
   const v = colours(worn(settings, look), dark);
   const root = document.documentElement;
   for (const [name, value] of Object.entries(v)) root.style.setProperty(`--${name}`, value);
@@ -66,6 +73,10 @@ function toggle(d: Draw): string {
 }
 
 function render(): void {
+  if (composing) {
+    held = true;
+    return;
+  }
   const dark = paint();
   const tag = language();
   const root = document.documentElement;
@@ -79,8 +90,12 @@ function render(): void {
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const key = focused?.dataset.act;
   const caret = focused instanceof HTMLInputElement && focused.type !== "range" ? focused.selectionStart : null;
-  const scrolled = [...document.querySelectorAll(".scroll, .body")].map((e) => e.scrollTop);
-  const typed = new Map([...document.querySelectorAll<HTMLInputElement>('input[data-act="add"], input[data-act="message"]')].map((e) => [e.dataset.act, e.value]));
+  // How far down a person had read belongs to the screen it was on.
+  const screen = page ?? (view === "ai" ? `ai ${cardInFront()?.job}` : "dash");
+  const scrolled = document.body.dataset.screen === screen
+    ? [...document.querySelectorAll(".scroll, .body")].map((e) => e.scrollTop)
+    : [];
+  document.body.dataset.screen = screen;
 
   const bar = page ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d);
   const gear = button("settings", icon("gear"), "round gear", `${named(d.t("top.settings"))} ${page ? 'aria-current="page"' : ""}`);
@@ -88,17 +103,26 @@ function render(): void {
     ? `<div class="trying" role="status"><span>${esc(d.t("look.trying"))}</span>${button("undo", esc(d.t("look.undo")), "outline")}${button("keep", esc(d.t("look.keep")), "fill")}</div>`
     : "";
   const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi))
-    : view === "ai" ? aiView(d, ai) : dashboard(d, selected);
+    : view === "ai" ? aiView(d, ai) : dashboard(d, ai.job);
   document.body.innerHTML = `<header class="bar">${toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}<main class="${page ? "in-settings" : `view-${view}`}">${main}</main>`;
+  const header = document.querySelector(".bar")!;
+  // Measured against the padding, which is the window buttons' room; scrollWidth does not count it.
+  const { left, right } = header.getBoundingClientRect();
+  const { paddingLeft, paddingRight } = getComputedStyle(header);
+  header.classList.toggle("tall", [...header.children].some((part) => {
+    const box = part.getBoundingClientRect();
+    return box.left < left + parseFloat(paddingLeft) - 0.5 || box.right > right - parseFloat(paddingRight) + 0.5;
+  }));
 
   document.querySelectorAll(".scroll, .body").forEach((e, i) => { e.scrollTop = scrolled[i] ?? 0; });
-  for (const [act, value] of typed) {
-    const input = document.querySelector<HTMLInputElement>(`input[data-act="${act}"]`);
-    if (input) input.value = value;
-  }
   if (key) {
-    const same = document.querySelector<HTMLElement>(`[data-act="${CSS.escape(key)}"]:not(div)`)
+    let same = document.querySelector<HTMLElement>(`[data-act="${CSS.escape(key)}"]:not(div)`)
       ?? document.querySelector<HTMLElement>('.toggle [aria-pressed="true"]');
+    if (same?.matches(":disabled")) {
+      const controls = [...document.querySelectorAll<HTMLElement>("button, input")];
+      const place = controls.indexOf(same);
+      same = [...controls.slice(place + 1), ...controls.slice(0, place).reverse()].find((e) => !e.matches(":disabled")) ?? null;
+    }
     same?.focus({ preventScroll: true });
     if (same instanceof HTMLInputElement && caret !== null) same.setSelectionRange(caret, caret);
   }
@@ -112,6 +136,7 @@ function fade(): void {
 }
 
 function show(next: "ai" | "dash"): void {
+  if (view === "ai" && !ai.job) ai.job = cardInFront()?.job ?? "";
   view = next;
   page = null;
   ai.allJobs = false;
@@ -121,18 +146,23 @@ function show(next: "ai" | "dash"): void {
 
 function step(by: number): void {
   const n = model.cards.length;
-  if (n) ai.card = (ai.card + by + n) % n;
+  if (!n) return;
+  ai.at = (cardPlace(model.cards, ai) + by + n) % n;
+  ai.job = model.cards[ai.at]!.job;
 }
 
 function keep(): void {
   if (!look.trial) return;
   const typedName = document.querySelector<HTMLInputElement>('input[data-act="name"]')?.value.trim();
   const tag = language();
-  look.trial = { ...look.trial, name: typedName || look.trial.name || words(tag, String)("look.myTheme") };
-  settings.own = [...settings.own, look.trial].slice(-50);
+  remember(settings, look);
+  const name = typedName || look.trial.name || words(tag, String)("look.myTheme");
+  settings.own = [...settings.own, { ...look.trial, name, d: shownSide() }];
   settings.theme = `own:${settings.own.length - 1}`;
+  // A wished theme made for the other side takes the window there to stay.
+  if (look.side !== null && look.side !== computerSide()) settings.side = look.side ? "dark" : "light";
   look.trial = null;
-  look.undo = [];
+  look.side = null;
   save();
 }
 
@@ -142,39 +172,50 @@ const ACTIONS: Record<string, (argument: string) => void> = {
   settings: () => { page = "look"; ai.allJobs = false; render(); },
   "page-of": (to) => { page = to as SettingsPage; render(); },
   done: () => { page = null; render(); },
-  select: (id) => { selected = id; render(); },
-  line: (id) => { selected = id; show("dash"); },
+  select: (id) => { ai.job = id; render(); },
+  line: (id) => { ai.job = id; show("dash"); },
   talk: (id) => { ACTIONS.open!(id); },
   open: (id) => {
-    const at = model.cards.findIndex((c) => c.job === id);
-    if (at >= 0) { ai.card = at; ai.cardsDown = false; }
+    ai.job = id;
+    ai.cardsDown = false;
+    ai.front = null;
     show("ai");
   },
   alljobs: () => { ai.allJobs = !ai.allJobs; render(); },
-  page: (by) => { step(Number(by)); render(); },
-  cards: (to) => { ai.cardsDown = to === "down"; render(); },
+  page: (by) => { step(Number(by)); ai.front = null; render(); },
+  cards: (to) => { ai.cardsDown = to === "down"; ai.front = null; render(); },
   bigger: () => { ai.bigger = !ai.bigger; render(); },
   panel: (id) => {
     const name = id as "activity" | "jobs";
-    ai.panels[name] = !document.querySelector(`.panel.${name}`)!.classList.contains("open");
+    if (document.querySelector(".ai.folded")) ai.front = ai.front === name ? null : name;
+    else ai.panels[name] = !(ai.panels[name] ?? true);
     render();
   },
-  side: (side) => { settings.side = side as Settings["side"]; save(); render(); },
-  theme: (id) => { remember(settings, look); settings.theme = id; look.trial = null; save(); fade(); },
+  side: (side) => {
+    if (side === settings.side && look.side === null) return;
+    remember(settings, look);
+    settings.side = side as Settings["side"];
+    look.side = null;
+    save();
+    render();
+  },
+  theme: (id) => { remember(settings, look); settings.theme = id; look.trial = null; look.side = null; save(); fade(); },
   delete: (index) => {
     const at = Number(index);
     const now = chosen(settings);
+    remember(settings, look);
     settings.own = settings.own.filter((_, i) => i !== at);
     settings.theme = typeof now === "string" ? now : settings.own.includes(now) ? `own:${settings.own.indexOf(now)}` : "deepSpace";
-    look.undo = [];
     save();
     fade();
   },
   undo: () => {
     const back = look.undo.pop();
     if (!back) return;
-    look.trial = back.trial;
-    settings.theme = back.theme;
+    const { trial, shown, ...kept } = back;
+    Object.assign(settings, kept);
+    look.trial = trial;
+    look.side = shown;
     save();
     fade();
   },
@@ -183,7 +224,7 @@ const ACTIONS: Record<string, (argument: string) => void> = {
     look.words = words(language(), String)(key as "look.wishWarmer");
     ACTIONS.make!("");
   },
-  make: () => { if (askAi && model.ai) void makeWish(settings, look, askAi, fade); },
+  make: () => { if (askAi && model.ai) void makeWish(settings, look, askAi, shownSide(), fade); },
   language: (tag) => { settings.language = tag; save(); render(); },
 };
 
@@ -204,6 +245,8 @@ document.addEventListener("input", (event) => {
   const input = event.target as HTMLInputElement;
   const act = input.dataset.act ?? "";
   if (act === "wish") look.words = input.value;
+  else if (act === "message") ai.message = input.value;
+  else if (act === "add") ai.added[cardInFront()!.job] = input.value;
   else if (act === "name" && look.trial) look.trial = { ...look.trial, name: input.value };
   else if (act.startsWith("dial:")) {
     const dial = act.slice(5) as Dial;
@@ -211,7 +254,7 @@ document.addEventListener("input", (event) => {
     if (!input.dataset.moving) remember(settings, look);
     input.dataset.moving = "1";
     const from = asTheme(worn(settings, look));
-    look.trial = { ...from, name: look.trial?.name ?? "", [dial]: Number(input.value) };
+    look.trial = { ...from, d: shownSide(), name: look.trial?.name ?? "", [dial]: Number(input.value) };
     paint();
   }
 });
@@ -221,7 +264,18 @@ document.addEventListener("change", (event) => {
   if (input.dataset.act?.startsWith("dial:")) render();
 });
 
+document.addEventListener("compositionstart", () => { composing = true; });
+document.addEventListener("compositionend", () => {
+  composing = false;
+  if (held) {
+    held = false;
+    render();
+  }
+});
+
 document.addEventListener("keydown", (event) => {
+  // Enter and Escape belong to the input method while it is writing a word.
+  if (event.isComposing) return;
   const target = event.target as HTMLElement;
   if (event.ctrlKey && event.key === "Tab") {
     event.preventDefault();
@@ -271,17 +325,30 @@ window.plyst = {
   show(next, ask) {
     const first = !model.ai && next.ai;
     const before = model;
+    const had = before.cards.some((c) => c.job === ai.job);
+    ai.at = cardPlace(before.cards, ai);
     model = next;
     askAi = ask;
-    ai.card = Math.min(ai.card, Math.max(0, next.cards.length - 1));
+    // The card in front is gone, so the one now in its place is in front.
+    if (had && view === "ai") ai.job = cardInFront()?.job ?? ai.job;
     if (first && !before.jobs.length) view = "ai";
-    if (!next.ai) view = "dash";
-    changed = view === "ai" && before.jobs.length > 0 && JSON.stringify(before.jobs) !== JSON.stringify(next.jobs);
+    if (before.ai && !next.ai) view = "dash";
+    if (view === "dash") changed = false;
+    else if (before.jobs.length && JSON.stringify(before.jobs) !== JSON.stringify(next.jobs)) changed = true;
     render();
   },
 };
 
+function redrawAtMidnight(): void {
+  const now = Date.now();
+  setTimeout(() => {
+    render();
+    redrawAtMidnight();
+  }, nextZonedFire(now, 0, 0, localTimeZone()) - now);
+}
+
 render();
+redrawAtMidnight();
 // The fonts decide how wide a label is, so the Timeline is measured again once they are in.
 void document.fonts.ready.then(render);
 document.fonts.addEventListener("loadingdone", render);

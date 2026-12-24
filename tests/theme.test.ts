@@ -3,6 +3,7 @@
 // drawings of both views add that no word in either view is under 4.5 to 1.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readSettings } from "../src/shared/settings.ts";
 import { colours, READY, readWish, work, type Colours, type ReadyId, type Theme } from "../src/shared/theme.ts";
 
 // WCAG 2.2 relative luminance and OKLab, written out again so the engine does not grade itself.
@@ -97,4 +98,12 @@ test("in every ready theme the AI view's words reach 4.5 to 1 on its grounds", (
 test("an answer without two colours is no theme", () => {
   assert.equal(readWish({ name: "Forest", side: "dark", background: "forest green", accent: "#f2c14b" }), null);
   assert.equal(readWish({ name: "Forest", background: "#0e2433" }), null);
+});
+
+// The approved themes plan: a kept theme stays until the person deletes it, however many there are.
+test("reading the settings file keeps every theme the person kept", () => {
+  const own = Array.from({ length: 51 }, (_, i) => ({ ...READY.dune, name: `Theme ${i}` }));
+  const read = readSettings({ theme: "own:50", own });
+  assert.equal(read.own.length, 51);
+  assert.equal(read.theme, "own:50");
 });
