@@ -1,0 +1,82 @@
+// Intent: the ask for the shared part: "takes a job, watches the limit, checks the answer and keeps the
+// history"; "plyst asks before a second company gets the CV"; "switching AI keeps the chats"; "limit,
+// signed out, offline and refused each … lose no typed word"; Grok "stop at the first limit message".
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { type Choice, Engine, type Records } from "../src/ai/engine.ts";
+import { AIS, type AiId, type Connector, type Job, type Reply } from "../src/ai/types.ts";
+
+const job: Job = {
+  kind: "judge",
+  system: "Judge one ad.",
+  input: "<ad>Data analyst in Berlin</ad>",
+  schema: { type: "object", additionalProperties: false, required: ["fit"], properties: { fit: { type: "string", enum: ["strong", "possible", "weak"] } } },
+};
+const good: Reply = { ok: true, data: { fit: "weak" }, left: null };
+
+function engine(reply: (ai: AiId) => Reply = () => good, now = () => Date.parse("2026-12-24T10:00:00Z")) {
+  const asked: AiId[] = [];
+  const connectors = Object.fromEntries(AIS.map((id) => [id, { id, run: async () => (asked.push(id), reply(id)), signOut: async () => {} } as unknown as Connector])) as Record<AiId, Connector>;
+  let choice: Choice = { main: null, agreed: [] };
+  const saved: { fields: Record<string, unknown> }[] = [];
+  const records: Records = { add: (_kind, fields) => String(saved.push({ fields })), list: () => saved };
+  return { asked, engine: new Engine(connectors, { read: () => choice, write: (next) => (choice = next) }, records, now) };
+}
+const trouble = async (reply: Promise<Reply>) => {
+  const answer = await reply;
+  return answer.ok ? "ok" : answer.trouble;
+};
+
+test("a second company gets nothing before the person agreed", async () => {
+  const { engine: plyst, asked } = engine();
+  plyst.choose("claude");
+  assert.equal(await trouble(plyst.run(job)), "ok");
+  assert.equal(await trouble(plyst.run(job, "grok")), "needs-agreement");
+  plyst.choose("google");
+  assert.equal(await trouble(plyst.run(job)), "needs-agreement");
+  assert.deepEqual(asked, ["claude"]);
+  plyst.agree("google");
+  assert.equal(await trouble(plyst.run(job)), "ok");
+});
+
+test("without an AI nothing is asked", async () => {
+  const { engine: plyst, asked } = engine();
+  plyst.choose("none");
+  assert.equal((await plyst.run(job)).ok, false);
+  assert.deepEqual(asked, []);
+});
+
+test("after a limit message the same AI is not asked again until the limit opens", async () => {
+  let time = Date.parse("2026-12-24T10:00:00Z");
+  const { engine: plyst, asked } = engine((ai) => ({ ok: false, trouble: "limit", left: null, resetsAt: ai === "claude" ? "2026-12-24T15:00:00Z" : undefined }), () => time);
+  for (const ai of ["claude", "grok"] as const) plyst.agree(ai);
+  for (const ai of ["claude", "claude", "grok", "grok"] as const) assert.equal(await trouble(plyst.run(job, ai)), "limit");
+  assert.deepEqual(asked, ["claude", "grok"]);
+  time = Date.parse("2026-12-24T16:00:00Z");
+  await plyst.run(job, "claude");
+  await plyst.run(job, "grok");
+  assert.deepEqual(asked, ["claude", "grok", "claude"]);
+});
+
+test("an answer in another shape is refused, whatever the company promised", async () => {
+  const { engine: plyst } = engine(() => ({ ok: true, data: { fit: "splendid" }, left: null }));
+  plyst.choose("claude");
+  assert.equal(await trouble(plyst.run(job)), "bad-answer");
+});
+
+test("a typed message stays through every failure and every change of AI", async () => {
+  let reply: Reply = { ok: false, trouble: "offline", left: null };
+  const { engine: plyst } = engine(() => reply);
+  plyst.choose("claude");
+  await plyst.ask("Is this one for me?", job);
+  reply = good;
+  plyst.agree("grok");
+  plyst.choose("grok");
+  await plyst.ask("And now?", job);
+  await plyst.signOut("claude");
+  assert.deepEqual(plyst.history().map((message) => [message.from, message.ai, message.from === "person" ? message.text : ""]), [
+    ["person", "claude", "Is this one for me?"],
+    ["person", "grok", "And now?"],
+    ["ai", "grok", ""],
+  ]);
+});

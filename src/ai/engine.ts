@@ -1,0 +1,128 @@
+// The one shared part: it takes a job, watches the limit, checks the answer and keeps the history.
+import { Ajv } from "ajv";
+import { failure } from "./connector.ts";
+import type { AiId, Connector, Job, Left, Reply } from "./types.ts";
+
+export type Choice = {
+  /** `"none"` once the person started without an AI; `null` before they chose. */
+  main: AiId | "none" | null;
+  /** The companies the person agreed may get their CV. */
+  agreed: AiId[];
+};
+
+/** Where the choice is kept. */
+export type ChoiceStore = { read(): Choice; write(choice: Choice): void };
+
+/** The part of the data file that the history needs. */
+export type Records = {
+  add(kind: string, fields: Record<string, string>): string;
+  list(kind: string): { fields: Record<string, unknown> }[];
+};
+
+export type Message = { from: "person" | "ai"; ai: AiId; text: string; at: string };
+
+export type Answered = Reply & { ai: AiId | null };
+
+export class Engine {
+  #connectors: Record<AiId, Connector>;
+  #choice: ChoiceStore;
+  #records: Records | null;
+  #running = new Set<AbortController>();
+  /** An AI that said its limit is reached is not asked again before the limit opens. */
+  #blocked = new Map<AiId, string | undefined>();
+  #check = new Ajv({ strict: false });
+  #now: () => number;
+
+  constructor(connectors: Record<AiId, Connector>, choice: ChoiceStore, records: Records | null = null, now: () => number = Date.now) {
+    this.#connectors = connectors;
+    this.#choice = choice;
+    this.#records = records;
+    this.#now = now;
+  }
+
+  choice(): Choice {
+    return this.#choice.read();
+  }
+
+  /**
+   * Makes one AI the main one. Its company was named to the person on the screen where they picked it.
+   * A second company still has to be agreed to before it gets the CV.
+   */
+  choose(main: AiId | "none"): void {
+    const { agreed } = this.#choice.read();
+    const first = main !== "none" && agreed.length === 0;
+    this.#choice.write({ main, agreed: first ? [main] : agreed });
+  }
+
+  agree(ai: AiId): void {
+    const { main, agreed } = this.#choice.read();
+    if (!agreed.includes(ai)) this.#choice.write({ main, agreed: [...agreed, ai] });
+  }
+
+  async run(job: Job, ai?: AiId): Promise<Answered> {
+    const choice = this.#choice.read();
+    const picked = ai ?? (choice.main === "none" ? null : choice.main);
+    if (!picked) return { ...failure("signed-out"), left: null, ai: null };
+    if (!choice.agreed.includes(picked)) return { ...failure("needs-agreement"), left: null, ai: picked };
+    if (this.#blocked.has(picked)) {
+      const until = this.#blocked.get(picked);
+      if (!until || Date.parse(until) > this.#now()) return { ...failure("limit", undefined, until), left: null, ai: picked };
+      this.#blocked.delete(picked);
+    }
+    const stop = new AbortController();
+    this.#running.add(stop);
+    try {
+      const reply = await this.#connectors[picked].run(job, stop.signal);
+      if (!reply.ok) {
+        if (reply.trouble === "limit") this.#blocked.set(picked, reply.resetsAt);
+        return { ...reply, ai: picked };
+      }
+      // No company's promise about the shape is taken on trust.
+      if (!this.#check.validate(job.schema, reply.data)) {
+        return { ...failure("bad-answer", this.#check.errorsText()), left: reply.left, ai: picked };
+      }
+      return { ...reply, ai: picked };
+    } finally {
+      this.#running.delete(stop);
+    }
+  }
+
+  /** A message the person typed: it is kept before it is sent, so that no failure loses it. */
+  async ask(text: string, job: Job, ai?: AiId): Promise<Answered> {
+    const choice = this.#choice.read();
+    const picked = ai ?? (choice.main === "none" ? null : choice.main);
+    if (picked) this.#keep({ from: "person", ai: picked, text, at: new Date(this.#now()).toISOString() });
+    const answered = await this.run(job, ai);
+    if (answered.ok) this.#keep({ from: "ai", ai: answered.ai!, text: JSON.stringify(answered.data), at: new Date(this.#now()).toISOString() });
+    return answered;
+  }
+
+  /** Every message, whichever AI it was written with, so switching AI keeps the chats. */
+  history(): Message[] {
+    return (this.#records?.list("message") ?? []).map((record) => record.fields as Message);
+  }
+
+  #keep(message: Message): void {
+    this.#records?.add("message", message);
+  }
+
+  left(ai: AiId): Promise<Left> {
+    return this.#connectors[ai].left();
+  }
+
+  stop(): void {
+    for (const running of this.#running) running.abort();
+  }
+
+  /** A new sign-in may be another account, with limits of its own. */
+  unblock(ai: AiId): void {
+    this.#blocked.delete(ai);
+  }
+
+  async signOut(ai: AiId): Promise<void> {
+    await this.#connectors[ai].signOut();
+    const { main, agreed } = this.#choice.read();
+    this.#choice.write({ main: main === ai ? null : main, agreed: agreed.filter((other) => other !== ai) });
+    this.unblock(ai);
+  }
+}
