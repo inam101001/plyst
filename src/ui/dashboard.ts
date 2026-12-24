@@ -77,7 +77,7 @@ function ahead(d: Draw, g: Layout, job: Job): string {
 }
 
 /** One job's line without its name: what happened, today, and what comes next. */
-export function track(d: Draw, g: Layout, job: Job): string {
+export function track(d: Draw, g: Layout, job: Job, first = false): string {
   const now = x(g, 0);
   let html = "";
   if (job.group === "needs") {
@@ -100,7 +100,7 @@ export function track(d: Draw, g: Layout, job: Job): string {
       }).join("");
     }
     if (job.step) {
-      html += `<i class="rail" style="${at(now, g.band)}"></i><span class="due" style="${at(now + 7, g.band - 14)}">${icon(job.step.icon)}<b>${own(job.step.label)}</b><span>${esc(d.t("dash.minutes", { n: job.step.minutes }))}</span></span>`;
+      html += `<i class="rail" style="${at(now, g.band)}"></i><span class="due${first ? " first" : ""}" style="${at(now + 7, g.band - 14)}">${icon(job.step.icon)}<b>${own(job.step.label)}</b><span>${esc(d.t("dash.minutes", { n: job.step.minutes }))}</span></span>`;
     }
   } else {
     const sent = job.sent ? daysFrom(d.today, job.sent) : 0;
@@ -124,9 +124,9 @@ function spoken(d: Draw, job: Job): string {
   return d.t("dash.lineSpoken", { name: job.name, title: job.title, today, next: job.next?.label ?? "" });
 }
 
-function line(d: Draw, g: Layout, job: Job, chosen: boolean): string {
+function line(d: Draw, g: Layout, job: Job, chosen: boolean, first: boolean): string {
   const name = `${mark(job)}<span><b>${own(job.name)}</b><i>${own(job.title)}</i></span>`;
-  return `<div class="ln${chosen ? " on" : ""}" style="${colour(job)}">${button(`select:${job.id}`, name, "nm", `style="width:${g.narrow ? g.width - 16 : g.names - 6}px" aria-label="${esc(spoken(d, job))}" ${chosen ? 'aria-current="true"' : ""}`)}<div class="track" data-act="select:${esc(job.id)}" aria-hidden="true">${track(d, g, job)}</div></div>`;
+  return `<div class="ln${chosen ? " on" : ""}" style="${colour(job)}">${button(`select:${job.id}`, name, "nm", `style="width:${g.narrow ? g.width - 16 : g.names - 6}px" aria-label="${esc(spoken(d, job))}" ${chosen ? 'aria-current="true"' : ""}`)}<div class="track" data-act="select:${esc(job.id)}" aria-hidden="true">${track(d, g, job, first)}</div></div>`;
 }
 
 /** The chosen job: its steps, what the profile meets, and the way to the AI view. */
@@ -138,9 +138,9 @@ function chosenPanel(d: Draw, job: Job): string {
   return `<section class="chosen" data-scroll="chosen:${esc(job.id)}" aria-label="${esc(d.t("dash.chosen"))}"><div class="who">${mark(job)}<div><b>${own(job.name)}</b><span>${own(job.title)}<br>${own(job.place)}</span></div></div><ul class="steps">${steps}</ul><div class="side">${met}${talk}</div></section>`;
 }
 
-function group(d: Draw, g: Layout, title: string, jobs: Job[], selected: string, note = ""): string {
+function group(d: Draw, g: Layout, title: string, jobs: Job[], selected: string, first?: Job, note = ""): string {
   if (!jobs.length) return "";
-  return `<div class="group"><h3>${esc(title)}</h3><span>${esc(d.f.number(jobs.length))}</span>${note}</div>${jobs.map((job) => line(d, g, job, job.id === selected)).join("")}`;
+  return `<div class="group"><h3>${esc(title)}</h3><span>${esc(d.f.number(jobs.length))}</span>${note}</div>${jobs.map((job) => line(d, g, job, job.id === selected, job === first)).join("")}`;
 }
 
 /** Two made-up lines that show how to read the Timeline before there is anything on it. */
@@ -172,7 +172,7 @@ export function dashboard(d: Draw, selected: string): string {
   const lastNight = night ? `<p class="night">${icon("moon")}${esc(d.t("dash.lastNight", { read: night.read, kept: night.kept }))}</p>` : "";
   const chosen = jobs.find((job) => job.id === selected) ?? jobs[0]!;
   const dots = g.past ? `<span>${esc(d.t("dash.oneDot"))}</span>` : "";
-  return `<div class="scroll" data-scroll="dash">${hero(title, due[0]?.why ?? "", lastNight)}${sheet(group(d, g, d.t("dash.needsYou"), needs, chosen.id) + group(d, g, d.t("dash.waiting"), waiting, chosen.id, dots))}</div>${chosenPanel(d, chosen)}`;
+  return `<div class="scroll" data-scroll="dash">${hero(title, due[0]?.why ?? "", lastNight)}${sheet(group(d, g, d.t("dash.needsYou"), needs, chosen.id, due[0]) + group(d, g, d.t("dash.waiting"), waiting, chosen.id, undefined, dots))}</div>${chosenPanel(d, chosen)}`;
 }
 
 export const dashboardBar = (d: Draw) =>

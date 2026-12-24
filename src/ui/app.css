@@ -158,6 +158,8 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .due { top: 6px; height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 7px; background: var(--r); white-space: nowrap; overflow: hidden; }
 .due b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .due span { margin-inline-start: auto; font-size: 12.5px; color: var(--mu); }
+.due.first { background: var(--ac); color: var(--on); box-shadow: inset 0 0 0 1.5px var(--ae); }
+.due.first span { color: inherit; }
 .silent { top: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sign { top: 11px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--c); color: var(--o); box-shadow: 0 0 0 3px var(--g); }
 .sign.hollow { background: var(--g); color: var(--ink); border: 2px solid var(--c); }

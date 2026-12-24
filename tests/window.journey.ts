@@ -174,6 +174,31 @@ test("no word is cut or covered in either view at any width, light or dark", asy
   }
 });
 
+// Check 1, the approved drawings of the dashboard: the first step due today is filled with the
+// accent colour, so the eye lands on it, and every other step is quiet.
+test("only the first step due today is filled", async () => {
+  const { app, page } = await open();
+  try {
+    // The first job has no step today, so the fill belongs to the second.
+    await fill(page, { ...sample, jobs: sample.jobs.map((job) => (job.id === "halden" ? { ...job, step: undefined } : job)) });
+    await press(page, "view:dash");
+    const filled = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement("i"));
+      probe.style.background = "var(--ac)";
+      const accent = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return [...document.querySelectorAll<HTMLElement>(".due")]
+        .filter((step) => getComputedStyle(step).backgroundColor === accent)
+        .map((step) => step.parentElement!.dataset.act);
+    });
+    assert.deepEqual(filled, ["select:osterhaus"]);
+    await shot(page, "first-step-filled-1012");
+    assert.deepEqual(await faults(page), []);
+  } finally {
+    await app.close();
+  }
+});
+
 // Check 1's "no cut or covered word" at 480 pixels, where Windows draws its buttons over the bar:
 // at the right, or at the left when its own language reads right to left (the --lang run).
 test("the bar stays clear of the window's buttons in every language, on either side", async () => {
