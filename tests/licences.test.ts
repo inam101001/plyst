@@ -39,6 +39,7 @@ test("a missing, closed or noncommercial licence is refused", () => {
     "node_modules/no-shop": { license: "CC-BY-NC-4.0" },
     "node_modules/half": { license: "MIT AND CC-BY-NC-4.0" },
     "node_modules/old": { license: "GPL-2.0-only" },
+    "node_modules/clause": { license: "MIT WITH Commons-Clause" },
   })), [
     "nothing: declares no licence",
     "@anthropic-ai/claude-code: licence \"SEE LICENSE IN README.md\" is not on the allowed list",
@@ -46,5 +47,6 @@ test("a missing, closed or noncommercial licence is refused", () => {
     "no-shop: licence \"CC-BY-NC-4.0\" is not on the allowed list",
     "half: licence \"MIT AND CC-BY-NC-4.0\" is not on the allowed list",
     "old: licence \"GPL-2.0-only\" is not on the allowed list",
+    "clause: licence \"MIT WITH Commons-Clause\" is not on the allowed list",
   ]);
 });

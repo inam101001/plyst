@@ -20,6 +20,7 @@ module.exports = {
     oneClick: true,
     perMachine: false,
     packElevateHelper: false,
+    include: "build/installer.nsh",
     artifactName: `plyst-${version}${mark}-windows-\${arch}.\${ext}`,
   },
   mac: {

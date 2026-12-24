@@ -6,12 +6,12 @@ import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { openAndCheck } from "./installed-app.ts";
+import { mark, openAndCheck } from "./installed-app.ts";
 
 test("the disk image opens and plyst starts from a copy", { timeout: 180_000 }, async () => {
   const images = readdirSync("release").filter((name) => name.endsWith(".dmg"));
   assert.equal(images.length, 1, `expected one disk image, found ${images.join(", ")}`);
-  assert.match(images[0], /^plyst-.+-test-mac-universal\.dmg$/);
+  assert.match(images[0], new RegExp(`^plyst-[0-9.]+${mark && `-${mark}`}-mac-universal\\.dmg$`));
 
   const work = mkdtempSync(join(tmpdir(), "plyst-"));
   const mounted = join(work, "mounted");

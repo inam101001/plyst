@@ -10,41 +10,13 @@ const FITTING = new Set([
   "MIT", "MIT-0", "MPL-2.0", "OFL-1.1", "Python-2.0", "Unlicense", "WTFPL", "Zlib",
   "GPL-3.0-only", "GPL-3.0-or-later", "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later",
   "AGPL-3.0-only", "AGPL-3.0-or-later",
+  // A combined licence is listed whole, so no unread term slips in beside a known name.
+  "(MIT OR CC0-1.0)", "(WTFPL OR MIT)", "WTFPL OR ISC",
 ]);
 
 // Refused by name, whatever licence they declare: the Claude Agent SDK is closed source
 // and OpenAI's Sign in with ChatGPT DevKit is licensed for noncommercial use only.
 const REFUSED = [/^@anthropic-ai\/claude-agent-sdk/, /^@siwc\//];
-
-// SPDX expression: AND binds tighter than OR. One fitting side of an OR is enough.
-export function fits(expression: string): boolean {
-  const words = expression.match(/\(|\)|[^\s()]+/g) ?? [];
-  let at = 0;
-  let broken = words.length === 0;
-  const either = (): boolean => {
-    let ok = both();
-    while (words[at] === "OR") { at++; ok = both() || ok; }
-    return ok;
-  };
-  const both = (): boolean => {
-    let ok = one();
-    while (words[at] === "AND") { at++; ok = one() && ok; }
-    return ok;
-  };
-  const one = (): boolean => {
-    const word = words[at++];
-    if (word === "(") {
-      const ok = either();
-      if (words[at++] !== ")") broken = true;
-      return ok;
-    }
-    // "WITH" adds an exception that only widens what the licence before it allows.
-    if (words[at] === "WITH") at += 2;
-    return word !== undefined && FITTING.has(word);
-  };
-  const ok = either();
-  return ok && !broken && at === words.length;
-}
 
 type Entry = { name?: string; license?: unknown; link?: boolean };
 
@@ -56,7 +28,7 @@ export function problems(lock: { packages: Record<string, Entry> }): string[] {
     const name = entry.name ?? path.slice(path.lastIndexOf("node_modules/") + "node_modules/".length);
     if (REFUSED.some((pattern) => pattern.test(name))) found.push(`${name}: not allowed in plyst`);
     else if (typeof entry.license !== "string") found.push(`${name}: declares no licence`);
-    else if (!fits(entry.license)) found.push(`${name}: licence "${entry.license}" is not on the allowed list`);
+    else if (!FITTING.has(entry.license)) found.push(`${name}: licence "${entry.license}" is not on the allowed list`);
   }
   return found;
 }

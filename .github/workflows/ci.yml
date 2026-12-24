@@ -46,9 +46,7 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run dist:win
-      # A release installer is not marked as a test, which the journey expects.
-      - if: ${{ !inputs.release }}
-        run: npm run try:win
+      - run: npm run try:win
         env:
           PLYST_SHOT: shots/windows.png
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -57,7 +55,6 @@ jobs:
           path: release/*.exe
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ !inputs.release }}
         with:
           name: screenshot-windows
           path: shots/
@@ -84,7 +81,6 @@ jobs:
   mac-open:
     name: Open on ${{ matrix.processor }} Mac
     needs: mac
-    if: ${{ !inputs.release }}
     strategy:
       fail-fast: false
       matrix:
@@ -104,7 +100,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: plyst-test-mac
+          name: ${{ inputs.release && 'plyst-mac' || 'plyst-test-mac' }}
           path: release
       - run: npm run try:mac
         env:
