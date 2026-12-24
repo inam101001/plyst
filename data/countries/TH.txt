@@ -53,7 +53,6 @@ greenhouse	map	-	VML MAP
 greenhouse	mediaartslab	-	Media Arts Lab
 greenhouse	monks	-	Monks
 greenhouse	monsterenergyapac	-	Monster Energy APAC
-greenhouse	neu	US	Fora
 greenhouse	nuitee	-	Nuitée
 greenhouse	oliverseapac	-	OLIVER Agency - APAC
 greenhouse	opentable	-	OpenTable
@@ -65,7 +64,7 @@ greenhouse	scbitdefendersrl	RO	Bitdefender
 greenhouse	sertis	TH	Sertis
 greenhouse	simplifynext	SG	SimplifyNext
 greenhouse	sohohouseco	-	Soho House & Co.
-greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
 greenhouse	straitsx	-	StraitsX
 greenhouse	ubiquiti	-	Ubiquiti
 greenhouse	unchainedlabs	US	Unchained Labs
@@ -232,7 +231,7 @@ workable	datawow	TH	Data Wow Co., Ltd.
 workable	ebcfinancialgroup	-	EBC Group
 workable	elevate-47	CN	Elevate
 workable	fuku	-	Fuku
-workable	fundingsocieties	-	Funding Societies | Modalku Group
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
 workable	giant-pumpkin	TH	Giant Pumpkin
 workable	intellecthq	-	Intellect
 workable	luxasia	-	LUXASIA
@@ -241,12 +240,12 @@ workable	moomoo	-	moomoo
 workable	oocahq	-	OOCA
 workable	petroapp	EG	PetroApp
 workable	rentokil-initial	-	Rentokil Initial
-workable	resiliv	-	RESILIV
+workable	resiliv	US	RESILIV
 workable	talent-trader-group	SG	Talent Trader Group
-workable	teleport-careers	-	Teleport
+workable	teleport-careers	MY	Teleport
 workable	tmgm	AU	TMGM
 workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	we-soundtrack	TH	We Soundtrack
 workable	xtremax-pte-ltd	SG	Xtremax Pte. Ltd.
-workable	youtrip	-	YouTrip
+workable	youtrip	SG	YouTrip
 workable	zilo-1	GB	ZILO

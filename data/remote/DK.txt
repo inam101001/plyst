@@ -66,7 +66,7 @@ ashby	onhires	-	OnHires
 ashby	opsmill	-	OpsMill
 ashby	pandektes	DK	Pandektes
 ashby	parker	US	Parker Group Inc
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	playson	-	Playson
 ashby	pleo	ES	Pleo
@@ -93,7 +93,7 @@ ashby	teton	DK	Teton.ai
 ashby	textyess	IT	TextYess
 ashby	toogoodtogo	-	Too Good To Go
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	vClusterLabs	US	vCluster Labs
 ashby	verda	FI	Verda
 ashby	volta	-	Volta
@@ -107,10 +107,9 @@ ashby	zip	US	Zip
 greenhouse	541	GB	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
-greenhouse	airtamejobs	DK	Airtame
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -142,7 +141,7 @@ greenhouse	humansignal	-	HumanSignal
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	mesh	US	Mesh
 greenhouse	minio	-	MinIO
 greenhouse	moovvhealthbv	-	Moovv Health BV
@@ -184,7 +183,7 @@ lever	tsmg	-	TSMG
 lever	viseven	-	Viseven
 lever	weloglobal	-	Welo Global
 personio	1komma5grad	DE	1KOMMA5
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	deck13	-	DECK 13 Interactive GmbH
 personio	matrix42	-	Matrix42
 personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH

@@ -52,7 +52,7 @@ greenhouse	abinbev	BR	AB InBev  | Growth Group
 greenhouse	agency	-	Invisible Agency
 greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	alixpartners	-	AlixPartners
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphafmcrolesearlycareers	-	Alpha Financial Markets Consulting - Early Careers
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
@@ -63,13 +63,12 @@ greenhouse	artefact	-	Artefact
 greenhouse	artefactjobs	FR	Welcome to the Jungle
 greenhouse	artefactlinkedin	-	LinkedIn Job Wrapping
 greenhouse	atariinc	-	Atari, Inc.
-greenhouse	auterion	DE	Auterion
+greenhouse	auterion	-	Auterion
 greenhouse	bakerhicks	GB	BakerHicks
 greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bridgebio	US	BridgeBio Pharma
-greenhouse	burnt	US	XION
 greenhouse	bvnk	-	BVNK
 greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
@@ -220,7 +219,6 @@ greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wepractice3	CH	WePractice
 greenhouse	wirelesslogic	-	Wireless Logic
-greenhouse	worldquant	-	WorldQuant
 greenhouse	wpp	-	WPP
 greenhouse	wppmedia	-	WPP Media
 greenhouse	xebiadach	CH	Xebia DACH
@@ -334,6 +332,7 @@ personio	atipik-sa	CH	Atipik Sa
 personio	audif1	CH	Audi Revolut F1 Team
 personio	avantec-ag	CH	AVANTEC AG
 personio	avantgarde	DE	Avantgarde Gesellschaft für Kommunikation mbH
+personio	badener-kurbetriebe	CH	Badener Kurbetriebe
 personio	basilea	CH	Basilea Pharmaceutica Ltd, Allschwil
 personio	baus-baut	CH	BAUS baut AG
 personio	benda	-	Benda Motor Europe
@@ -363,6 +362,7 @@ personio	depoly	IL	Depoly
 personio	dermalogica-gmbh	DE	Dermalogica
 personio	desotec	BE	desotec.jobs.personio.com
 personio	diva-e	DE	diva-e.jobs.personio.com
+personio	dplan-ag	CH	dplan AG
 personio	edge-strategy	CH	EDGE Strategy
 personio	elaboratum	CH	elaboratum GmbH
 personio	elevatic	CH	Elevatic Software GmbH
@@ -431,7 +431,7 @@ personio	mpirix-ag	CH	Mpirix AG
 personio	myneva-group	-	myneva
 personio	myty	CH	myty.jobs.personio.com
 personio	naip-deutschland-gmbh	DE	n:aip Deutschland GmbH
-personio	neeyo	-	neeyo Group
+personio	neeyo	DE	neeyo Group
 personio	netplans	DE	NetPlans GmbH
 personio	netpresenter	-	Netpresenter
 personio	newflag	DE	New Flag GmbH
@@ -467,6 +467,7 @@ personio	schaeppi-grundstuecke	CH	Schaeppi Grundstücke AG
 personio	schulen-kvbl	CH	Schulen kvBL
 personio	screeningeagle	SG	Screening Eagle Technologies SA
 personio	senovia	-	Senovia
+personio	session-gmbh-co-kg	DE	session GmbH & Co. KG
 personio	siloy-dach	DE	Siloy DACH
 personio	smp-ag-strategy-consulting	CH	Eve by Eraneos
 personio	soccagroup	HR	SOCCA GROUP
@@ -490,6 +491,7 @@ personio	udo-baer-gmbh	DE	UDO BÄR GmbH
 personio	vet-concept	-	Vet-Concept GmbH & Co. KG
 personio	vicafe	CH	Vicafe
 personio	vicollective	CH	ViCOLLECTIVE
+personio	villiger	CH	Villiger Arnosti Gartenbau AG
 personio	viu-ch	CH	VIU Ventures AG
 personio	viu-ventures	DE	VIU Eyewear
 personio	westhouse	DE	Westhouse Group
@@ -647,13 +649,13 @@ teamtailor	vitamin	-	Vitamin Well Group
 teamtailor	weareerniswjobs	CH	ERNI Schweiz
 teamtailor	wspcentraleurope	-	WSP Central Europe
 workable	apm-monaco	-	APM Monaco
-workable	archimed	-	ARCHIMED
+workable	archimed	FR	ARCHIMED
 workable	batgroup	-	Batgroup
 workable	bbgc	-	BBGC
 workable	betterhomes	-	Betterhomes
 workable	bhaasha	CH	Bhaasha
 workable	capacity-ch	CH	Capacity
-workable	createq-space	-	CREATEQ
+workable	createq-space	CH	CREATEQ
 workable	crypto-finance	CH	Crypto Finance AG
 workable	cxg	-	CXG
 workable	d-one	-	D ONE

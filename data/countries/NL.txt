@@ -82,7 +82,7 @@ greenhouse	akqa	-	AKQA
 greenhouse	alamarbiosciences	US	Alamar Biosciences
 greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	aloyoga	US	ALO
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphafmcroles	-	Alpha Financial Markets Consulting
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	alveole-partnerships	-	Alveole Field Operations
@@ -96,7 +96,7 @@ greenhouse	archlynkllc	IN	ArchLynk
 greenhouse	asm	-	ASM
 greenhouse	atariinc	-	Atari, Inc.
 greenhouse	audibenehearcom	-	audibene / hear.com
-greenhouse	auterion	DE	Auterion
+greenhouse	auterion	-	Auterion
 greenhouse	autoproff	-	AutoProff
 greenhouse	autoscout24	DE	AutoScout24
 greenhouse	avantium	NL	Avantium
@@ -115,7 +115,6 @@ greenhouse	boomilp	-	Boomi
 greenhouse	boxinc	US	Box
 greenhouse	braincorporation	US	Brain Corp
 greenhouse	broadsign	-	Broadsign Careers
-greenhouse	burnt	US	XION
 greenhouse	bursonglobalcareers	-	Burson
 greenhouse	butternutbox	-	Butternut Box
 greenhouse	bvnk	-	BVNK
@@ -213,7 +212,6 @@ greenhouse	justmarkets	CY	JustMarkets
 greenhouse	justmarkets_tech	-	JustMarkets Tech
 greenhouse	jwp	-	JWX
 greenhouse	kao	US	Kao Corporation
-greenhouse	kayzen	US	Kayzen
 greenhouse	keenfootwear	US	KEEN Footwear
 greenhouse	kimchi	-	Kimchi
 greenhouse	knowbe4	-	KnowBe4
@@ -268,7 +266,7 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	project44	-	project44
 greenhouse	protonai	US	Proton.ai
-greenhouse	pubmatic	-	PubMatic
+greenhouse	pubmatic	US	PubMatic
 greenhouse	purestorage	US	Everpure
 greenhouse	qphox	NL	QphoX
 greenhouse	qualtrics	US	Qualtrics
@@ -446,6 +444,7 @@ manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
 manatal	elevationtravelpartners	-	Genovaire Travel Group
 manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
 manatal	fh-collective	-	FH Collective Academy
+manatal	find-medic	GB	Find Medic
 manatal	founders-consulting-services	-	Founder Consulting
 manatal	freelancer-career	IN	ADV TECHMINDS
 manatal	genconnect	NL	GenConnect
@@ -595,6 +594,7 @@ personio	ireckonu	NL	iReckonu
 personio	jf-group-gmbh	DE	JF Group GmbH
 personio	jtl-software-gmbh	DE	countX GmbH
 personio	kern-microtechnik	DE	Kern Microtechnik
+personio	klk-kolb	NL	KLK Kolb
 personio	kuhler-and-partners	NL	Kühler & Partners International Mental Health
 personio	lemonaid-beverages-gmbh	DE	Lemonaid Beverages AG
 personio	lepaya	NL	Lepaya
@@ -651,7 +651,7 @@ personio	rostudios	NL	Rostudios
 personio	sammedia	-	Sammedia
 personio	sammediabv	NL	Sammediabv
 personio	satisfyer	DE	satisfyer.jobs.personio.com
-personio	schmetterling	-	Schmetterling International GmbH & Co. KG
+personio	schmetterling	DE	Schmetterling International GmbH & Co. KG
 personio	screeningeagle	SG	Screening Eagle Technologies SA
 personio	sfc	-	SFC
 personio	shipcloud	NL	Shipcloud
@@ -666,7 +666,7 @@ personio	sourceag	NL	Source.ag
 personio	sozialverband-vdk-hessen-thueringen	DE	Sozialverband VdK Hessen-Thüringen e.V
 personio	spectral	NL	Spectral
 personio	stichting-ikea-foundation	NL	Stichting IKEA Foundation
-personio	stoerk-tronic	-	Störk-Tronic
+personio	stoerk-tronic	DE	Störk-Tronic
 personio	storytellingcompany	NL	Storytellingcompany
 personio	strohm	NL	Strohm
 personio	student-consultant-1	NL	Student Consultant
@@ -1329,7 +1329,7 @@ recruitee	normechcnl	NL	Normec Healthcare NL
 recruitee	normeclsnl	NL	Normec Safety NL
 recruitee	normecsube	BE	Normec Sustainability BE
 recruitee	normecsunl	NL	Normec Sustainability NL
-recruitee	normectalentpool	-	Normec Talentpool
+recruitee	normectalentpool	NL	Normec Talentpool
 recruitee	northwave	NL	Northwave Cyber Security
 recruitee	novar	NL	Novar Nederland BV
 recruitee	novoferm	NL	Novoferm Nederland B.V.
@@ -1637,7 +1637,7 @@ recruitee	vandervalkhotelbreukelen	NL	Van der Valk Hotel Breukelen
 recruitee	vandervalkhoteleindhoven	NL	Van der Valk Hotel Eindhoven
 recruitee	vandervalkhotelvenlo	NL	Van der Valk Hotel Venlo
 recruitee	vandervalkinternational	NL	Van der Valk International
-recruitee	vandervalkplazaresortbonaire	BQ	Van der Valk Plaza Resort Bonaire
+recruitee	vandervalkplazaresortbonaire	NL	Van der Valk Plaza Resort Bonaire
 recruitee	vandervalkroermond	NL	De Oranjerie
 recruitee	vandervalksystemen	NL	Van der Valk Systemen B.V.
 recruitee	vandervelden	NL	Van der Velden
@@ -2001,7 +2001,7 @@ workable	atc-driving-forward	-	ATC Computer Transport & Logistics
 workable	avomind	-	Avomind
 workable	belmont-lavan-ltd	NL	Belmont Lavan Ltd
 workable	betterhomes	-	Betterhomes
-workable	centrient	IN	Centrient Pharmaceuticals Netherlands
+workable	centrient	-	Centrient Pharmaceuticals Netherlands
 workable	charlotte-tilbury	-	Charlotte Tilbury
 workable	cluse	NL	CLUSE
 workable	continuity-global-solutions	US	Continuity Global Solutions
@@ -2022,13 +2022,13 @@ workable	envalior	-	Envalior
 workable	eva-pharma	EG	Eva Pharma
 workable	evolution-security1	GB	Evolution Security
 workable	exotec	-	Exotec
-workable	fortanix	IN	Fortanix
+workable	fortanix	-	Fortanix
 workable	g-mass	GB	G MASS
 workable	genetec-inc	CA	Genetec
 workable	goliathgroup	-	Goliath
 workable	goodtime	GR	Goodtime International Entertainment
 workable	gresb	NL	GRESB
-workable	hero-software	DE	HERO Software GmbH
+workable	hero-software	NL	HERO Software GmbH
 workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
 workable	hitec-ups	NL	HITEC Power Protection
 workable	huzzle	-	Huzzle

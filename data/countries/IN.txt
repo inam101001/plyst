@@ -83,7 +83,7 @@ ashby	lumilens	SG	Lumilens
 ashby	lyric	IN	Lyric
 ashby	Maxima	US	Maxima
 ashby	maxima-consulting	-	Maxima Consulting
-ashby	menlosecurity	US	Menlo Security
+ashby	menlosecurity	-	Menlo Security
 ashby	Meraki-Labs	IN	Meraki-Labs
 ashby	mergemoney	-	Merge Money Ltd.
 ashby	metaforms	IN	Metaforms
@@ -110,7 +110,7 @@ ashby	qlub	-	qlub
 ashby	quadric	US	quadric
 ashby	quantcast	US	Quantcast
 ashby	reo-dev	IN	Reo.Dev
-ashby	riveron	-	Riveron
+ashby	riveron	US	Riveron
 ashby	roundglass	IN	Roundglass
 ashby	Rox-Data-Corp	US	Rox Data Corp
 ashby	Runbook	US	Runbook
@@ -164,7 +164,7 @@ greenhouse	airbnb	-	Airbnb
 greenhouse	airtrunk	-	AirTrunk
 greenhouse	aiviq	-	Aiviq
 greenhouse	akko	IN	AKKO
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphagrepsecurities	IN	AlphaGrep Securities
 greenhouse	alphasense	-	AlphaSense
 greenhouse	alphasenseindia	IN	AlphaSense India
@@ -447,7 +447,6 @@ greenhouse	neo4j	-	Neo4j
 greenhouse	netbrain	US	NetBrain
 greenhouse	netradyne	IN	Netradyne
 greenhouse	netskope	-	Netskope
-greenhouse	neu	US	Fora
 greenhouse	neweratech	US	New Era Technology
 greenhouse	newrelic	-	New Relic
 greenhouse	nexla	IN	Nexla
@@ -497,7 +496,7 @@ greenhouse	prodigal	IN	Prodigal
 greenhouse	project44	-	project44
 greenhouse	prophecysimpledatalabs	US	Prophecy
 greenhouse	psg	IN	Pearce Services Global (PSG)
-greenhouse	pubmatic	-	PubMatic
+greenhouse	pubmatic	US	PubMatic
 greenhouse	pumpcareers	US	Pump.co
 greenhouse	purestorage	US	Everpure
 greenhouse	putnamassociatesllc	US	Inizio Ignite | Putnam
@@ -555,7 +554,7 @@ greenhouse	sohohouseco	-	Soho House & Co.
 greenhouse	solarwinds	US	SolarWinds
 greenhouse	sonatus	-	Sonatus
 greenhouse	sonicwall	IN	SonicWall
-greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
 greenhouse	sourceability	-	Sourceability
 greenhouse	southstarcareers	IN	South Star Software Private Limited
 greenhouse	spacexglobal	-	SpaceX_Global
@@ -595,7 +594,7 @@ greenhouse	tide	-	Careers at Tide
 greenhouse	toast	US	Toast
 greenhouse	togetherai	US	Together AI
 greenhouse	towerresearchcapital	-	Tower Research Capital
-greenhouse	tracelinkinc	US	TraceLink, Inc
+greenhouse	tracelinkinc	IN	TraceLink, Inc
 greenhouse	transmitsecurity	IL	Transmit Security
 greenhouse	trgscreen	GB	TRG Screen
 greenhouse	tripactions	US	Navan
@@ -675,7 +674,7 @@ lever	brillio-2	IN	Brillio
 lever	cagents	-	CAI
 lever	cambiumnetworks	IN	Cambium Networks
 lever	cargo-partner	-	cargo-partner
-lever	cin7	-	Cin7
+lever	cin7	US	Cin7
 lever	clovirtualfashion	-	CLO Virtual Fashion
 lever	coatesgroup	AU	Coates Group
 lever	coupa	-	Coupa Software, Inc.
@@ -769,7 +768,7 @@ lever	upscale-ai	US	Upscale, Inc.
 lever	uvcyber	US	UltraViolet Cyber
 lever	valgenesis	IN	ValGenesis
 lever	velaura	US	Velaura
-lever	vendavo	IN	Vendavo
+lever	vendavo	-	Vendavo
 lever	wahed.com	-	Wahed
 lever	Wayground	IN	Wayground (formerly Quizizz)
 lever	weekdayworks	IN	Weekday
@@ -963,7 +962,7 @@ personio	amina	-	Amina
 personio	cuculus-gmbh	IN	Cuculus
 personio	dynamix	-	Dynamix
 personio	fairphone	NL	Fairphone
-personio	financialcom	DE	financial.com AG
+personio	financialcom	-	financial.com AG
 personio	kugler	IN	Kugler GmbH Feinmechanik + Optik
 personio	liquimoly-international	IT	Liqui Moly GmbH
 personio	newboxes	DE	newboxes GmbH
@@ -1087,40 +1086,40 @@ workable	2070health	IN	2070Health
 workable	a2mac1	-	A2MAC1
 workable	aerones	LV	Aerones
 workable	agility	-	Agility
-workable	aion	-	AION
+workable	aion	GB	AION
 workable	al-jomaih-energy-and-water	SA	Al Jomaih Energy and Water
 workable	allucent	-	Allucent
-workable	anaqua	IN	Anaqua
+workable	anaqua	-	Anaqua
 workable	antarcticaglobal	IN	Antarctica
 workable	apna	IN	Apna
 workable	arbor-education-3	GB	Arbor Education
 workable	asico	AE	Asico
-workable	astrome-technologies	IN	Astrome Technologies
+workable	astrome-technologies	-	Astrome Technologies
 workable	avomind	-	Avomind
 workable	azeus-convene	-	Azeus Convene
 workable	bestex-research	US	BestEx Research
 workable	blackstone-eit-2	AE	BlackStone eIT
 workable	blast	-	BLAST
 workable	blue-altair	IN	Blue Altair
-workable	botsync-1	IN	Botsync
+workable	botsync-1	-	Botsync
 workable	bystadium	IN	Stadium
-workable	capgemini-insurance	IN	Capgemini
+workable	capgemini-insurance	-	Capgemini
 workable	caxton	-	Caxton Associates
-workable	centrient	IN	Centrient Pharmaceuticals Netherlands
+workable	centrient	-	Centrient Pharmaceuticals Netherlands
 workable	channel-factory	-	Channel Factory
 workable	cimmyt-1	MX	CIMMYT
-workable	civica-uk-ltd-1	-	Civica
+workable	civica-uk-ltd-1	GB	Civica
 workable	cloudstuff	IN	Trackier
 workable	control-risks-6	-	Control Risks
 workable	coretek-services	US	Coretek Services
 workable	crossbordertalents	-	Cross Border Talents
 workable	cxg	-	CXG
-workable	cynet-corp	IN	Cynet Corp
+workable	cynet-corp	-	Cynet Corp
 workable	d-ploy	-	D-ploy
 workable	datamark-inc	IN	Datamark, Inc.
-workable	docyt	IN	Docyt
-workable	econ-one-research	-	Econ One Research, Inc.
-workable	elevation-capital-3	IN	Elevation Capital
+workable	docyt	-	Docyt
+workable	econ-one-research	US	Econ One Research, Inc.
+workable	elevation-capital-3	-	Elevation Capital
 workable	enermech	-	EnerMech
 workable	enfinity-global-2	US	Enfinity Global
 workable	envalior	-	Envalior
@@ -1131,35 +1130,35 @@ workable	euronet	-	Euronet Worldwide, Inc.
 workable	evidence-action	-	Evidence Action
 workable	excelya	FR	Excelya
 workable	experts-plus	AE	Experts Plus Recruitment Services
-workable	exponent-energy	IN	Exponent Energy
+workable	exponent-energy	-	Exponent Energy
 workable	ezrecruiting	-	Egon Zehnder
-workable	fairmoney	NG	FairMoney
+workable	fairmoney	-	FairMoney
 workable	fe-fundinfo	-	FE fundinfo
 workable	fioneer	-	SAP Fioneer
 workable	fiq	US	Fulfillment IQ
 workable	flosum	-	Flosum
-workable	fortanix	IN	Fortanix
+workable	fortanix	-	Fortanix
 workable	fuku	-	Fuku
 workable	fullstackacademy	US	Fullstack Academy
 workable	genetec-inc	CA	Genetec
 workable	gigmos	IN	Gigmo Solutions
 workable	gotymex	VN	GoTymeX
 workable	gridlines	-	Gridlines
-workable	gsstech-group	IN	GSSTech Group
+workable	gsstech-group	AE	GSSTech Group
 workable	gunnebo-entrance-control	-	Gunnebo Entrance Control
 workable	horizontal-digital	-	Horizontal Digital
-workable	iglooinsure	-	Igloo
-workable	infotel-uk	IN	Infotel UK
-workable	innovaccer-analytics	IN	Innovaccer Analytics
+workable	iglooinsure	VN	Igloo
+workable	infotel-uk	-	Infotel UK
+workable	innovaccer-analytics	US	Innovaccer Analytics
 workable	intellecthq	-	Intellect
 workable	interpath-advisory	-	Interpath Advisory
 workable	interpolitan-money	IN	Interpolitan Money
 workable	itrs	GB	ITRS
-workable	kaufmanrossin	IN	Kaufman Rossin
+workable	kaufmanrossin	US	Kaufman Rossin
 workable	keywords-intl1	-	Keywords Studios
 workable	lakshyadigitalglobal	IN	Lakshya Digital
-workable	laundryheap-2	-	Laundryheap
-workable	leenaai	-	Leena AI
+workable	laundryheap-2	GB	Laundryheap
+workable	leenaai	US	Leena AI
 workable	lokal-app	IN	Lokal App
 workable	lrn-corporation	IN	LRN Corporation
 workable	luxasia	-	LUXASIA
@@ -1167,34 +1166,34 @@ workable	maker-lab	-	Maker Lab
 workable	marcura	-	Marcura
 workable	maxwellenergy	IN	Maxwell Energy System Pvt Ltd
 workable	mediaradar	US	MediaRadar
-workable	mercari-india	IN	Mercari, Inc. (India)
+workable	mercari-india	-	Mercari, Inc. (India)
 workable	messe-muenchen-india	IN	Messe Muenchen India
 workable	minderacraft	-	Mindera
 workable	modifi	IN	MODIFI GmbH
 workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	navarino	GR	Navarino
-workable	nextgen-clearing	IN	Nextgen Clearing
+workable	nextgen-clearing	-	Nextgen Clearing
 workable	novoholdings	DK	Novo Holdings
 workable	nowverticalgroup	-	NowVertical
 workable	nutritionintl	-	Nutrition International
 workable	obran	US	Obran Cooperative
-workable	one-of-us	IN	One Of Us
+workable	one-of-us	-	One Of Us
 workable	ontimedubai	AE	Ontime Healthcare
-workable	origin-10x	IN	Origin
-workable	proarch-3	IN	ProArch
+workable	origin-10x	US	Origin
+workable	proarch-3	US	ProArch
 workable	prox-works	IN	Proximity Works
-workable	quanticate	IN	Quanticate
+workable	quanticate	GB	Quanticate
 workable	rapyuta-robotics	JP	Rapyuta Robotics
 workable	rentokil-initial	-	Rentokil Initial
-workable	richpanel-1	IN	Richpanel
+workable	richpanel-1	US	Richpanel
 workable	rolling-arrays-consulting	-	Rolling Arrays - Consulting
 workable	royal-ocean-marine	SG	Royal Ocean Marine
-workable	rystad-energy	-	Rystad Energy
+workable	rystad-energy	NO	Rystad Energy
 workable	sago-group	US	Sago
 workable	salvo-software	MX	Salvo Software
 workable	sapsol-technologies-inc-7	-	Sapsol Technologies Inc
 workable	secheron-s-dot-a	-	Sécheron Hasler Group
-workable	seekho	IN	Seekho
+workable	seekho	-	Seekho
 workable	serko-ltd	US	Serko Ltd
 workable	shield-1	SG	SHIELD
 workable	shipa	-	Shipa
@@ -1202,29 +1201,29 @@ workable	sideinc	-	Side
 workable	sihamco	SA	SIHAMCO
 workable	sogeclair	-	SOGECLAIR
 workable	steer-group	GB	Steer
-workable	swoon-editions	IN	Swoon Editions
+workable	swoon-editions	-	Swoon Editions
 workable	syntiant	US	Syntiant
 workable	techfirefly	-	Tech Firefly
 workable	tecsys	CA	Tecsys Inc.
-workable	teleport-careers	-	Teleport
-workable	terrapay	IN	TerraPay
+workable	teleport-careers	MY	Teleport
+workable	terrapay	-	TerraPay
 workable	the-missing-link	AU	The Missing Link
 workable	torqcommodities	IN	TORQCOMMODITIES
 workable	trexquant	US	Trexquant Investment
-workable	tryzensglobal	IN	Tryzens Global
+workable	tryzensglobal	AU	Tryzens Global
 workable	two95-international-inc-3	MY	Two95 International Inc.
-workable	unifize	IN	Unifize
+workable	unifize	US	Unifize
 workable	unisongroup	-	Unison Group
 workable	uworld	US	UWorld, LLC
 workable	valsoft-corp	-	Valsoft Corporation
 workable	vinmar-international	-	Vinmar International
 workable	visit	-	Visit.org
-workable	vsi-infotech-llp	IN	VSI Infotech LLP
+workable	vsi-infotech-llp	-	VSI Infotech LLP
 workable	waterorg	-	Water.org
 workable	wati-dot-i-o	-	WATI.io
-workable	weekday-1	-	Weekday AI
-workable	xenon7	-	Xenon7
+workable	weekday-1	US	Weekday AI
+workable	xenon7	US	Xenon7
 workable	xponentiate	IN	xponentiate
-workable	youtrip	-	YouTrip
+workable	youtrip	SG	YouTrip
 workable	zaintech	-	ZainTECH
 workable	zifo	US	Zifo

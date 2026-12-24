@@ -117,7 +117,7 @@ ashby	onhires	-	OnHires
 ashby	openai	US	OpenAI
 ashby	opsmill	-	OpsMill
 ashby	parker	US	Parker Group Inc
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	Perk	-	Perk
 ashby	playson	-	Playson
@@ -158,7 +158,7 @@ ashby	textyess	IT	TextYess
 ashby	the-rec-hub	-	The Rec Hub
 ashby	toogoodtogo	-	Too Good To Go
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	validio	SE	Validio
 ashby	vClusterLabs	US	vCluster Labs
 ashby	verda	FI	Verda
@@ -178,7 +178,7 @@ greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	algolia	-	Algolia
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	audibenehearcom	-	audibene / hear.com
@@ -222,7 +222,7 @@ greenhouse	interviewengineering	-	Interview Engineering
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	janes	-	Janes
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	lithic	US	Lithic
 greenhouse	mesh	US	Mesh
 greenhouse	minio	-	MinIO
@@ -288,7 +288,7 @@ lever	wepclinical	US	WEP Clinical
 lever	zerotier	US	ZeroTier
 personio	adac-pincamp	DE	PiNCAMP
 personio	bookboost	-	Bookboost
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	deck13	-	DECK 13 Interactive GmbH
 personio	ecovacs-europe-gmbh	DE	Ecovacs Europe GmbH
 personio	hairoboticseurope	NL	Hairoboticseurope
@@ -402,6 +402,7 @@ recruitee	klompbv	NL	Klomp BV
 recruitee	koninklijkesportfondsennederlandbv	NL	Koninklijke Sportfondsen Nederland B.V.
 recruitee	kws	NL	KWS Infra
 recruitee	leaped	NL	Leaped
+recruitee	lekkerdichtbij	NL	Lekker Dichtbij
 recruitee	lleverage	NL	LLEVERAGE
 recruitee	loadingsystems	NL	Loading Systems
 recruitee	louwman	NL	Louwman Group

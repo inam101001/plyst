@@ -146,7 +146,7 @@ greenhouse	anthropic	US	Anthropic
 greenhouse	appspace	-	Appspace
 greenhouse	armada	US	Armada
 greenhouse	aurosglobal	-	Auros
-greenhouse	axiomtalentplatform	US	Axiom Talent Platform
+greenhouse	axiomtalentplatform	-	Axiom Talent Platform
 greenhouse	beyondtrust	US	BeyondTrust
 greenhouse	bitwarden	US	Bitwarden
 greenhouse	braze	US	Braze
@@ -219,7 +219,6 @@ lever	wahed.com	-	Wahed
 lever	weloglobal	-	Welo Global
 lever	workwave	-	WorkWave
 lever	Zadara	-	Zadara
-personio	neptune-software	-	Neptune Software
 recruitee	aegirmarine	-	AEGIR-Marine
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	appetiser	AU	Appetiser
@@ -304,4 +303,4 @@ workable	uptalent-dot-i-o	-	Uptalent.io
 workable	valsoft-corp	-	Valsoft Corporation
 workable	veracross	-	Veracross
 workable	volga-partners	-	Volga Partners
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI

@@ -49,7 +49,7 @@ ashby	openai	US	OpenAI
 ashby	originhq	-	Origin
 ashby	OurRitual	-	OurRitual
 ashby	paxos	US	Paxos
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	pointfive	IL	PointFive
 ashby	polygon-labs	US	Polygon Labs
@@ -74,7 +74,7 @@ ashby	wetravel	-	WeTravel
 ashby	Windward	-	Windward
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axios	US	Axios
@@ -90,7 +90,7 @@ greenhouse	failte	US	Failte GH - Main Company
 greenhouse	gitlab	-	GitLab
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	interviewengineering	-	Interview Engineering
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	minio	-	MinIO
 greenhouse	nebius	-	Nebius
 greenhouse	nift	US	Nift
@@ -122,7 +122,7 @@ recruitee	tgs	-	TransPerfect
 teamtailor	onhiresnew	-	OnHires
 teamtailor	operanorway	PL	Opera
 teamtailor	teamblue	-	team.blue Global
-workable	fpm-global	-	FPM Global
+workable	fpm-global	AR	FPM Global
 workable	huzzle	-	Huzzle
 workable	myteam	IL	my team
 workable	oikonomakis-law-firm	-	Oikonomakis Law Firm

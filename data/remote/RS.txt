@@ -53,7 +53,7 @@ ashby	oakslab	CZ	OAK'S LAB
 ashby	onhires	-	OnHires
 ashby	opsmill	-	OpsMill
 ashby	parker	US	Parker Group Inc
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	perplexity	US	Perplexity
 ashby	Perplexity	US	Perplexity
@@ -81,7 +81,7 @@ ashby	testgorilla	-	TestGorilla
 ashby	textyess	IT	TextYess
 ashby	toggl	-	TOGGL
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	vClusterLabs	US	vCluster Labs
 ashby	volta	-	Volta
 ashby	wand-ai	-	Wand Synthesis AI Inc
@@ -93,7 +93,7 @@ greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	backblaze	US	Backblaze External Website
@@ -124,7 +124,7 @@ greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	interviewengineering	-	Interview Engineering
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	mesh	US	Mesh
 greenhouse	minio	-	MinIO
 greenhouse	moovvhealthbv	-	Moovv Health BV
@@ -170,7 +170,7 @@ lever	sysdig	US	Sysdig
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 lever	xsolla	-	Xsolla
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	vivid	-	Vivid
 recruitee	aidigital	-	AI Digital
 recruitee	egroup	-	eGroup

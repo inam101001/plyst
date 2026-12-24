@@ -15,7 +15,8 @@ export type Service = {
   /** Whether it can hold anything the person chose. A service of another country is never asked. */
   serves(choice: Choice): boolean;
   /** Page by page, so that what was read is kept when a later request fails or the time is up. */
-  read(net: Net, choice: Choice): AsyncGenerator<Page, void>;
+  /** `after` is the scope of the question to begin after, when an earlier search ran out of time. */
+  read(net: Net, choice: Choice, after?: string): AsyncGenerator<Page, void>;
 };
 
 export type Page = {
@@ -24,12 +25,18 @@ export type Page = {
   jobs: Raw[];
   /**
    * Set on the last page of a question: "all" when every ad it matches was read, "newest" when only
-   * the newest were, sorted so that an ad newer than the oldest of them would be among them.
+   * the newest were, sorted so that an ad newer than the oldest of them would be among them, and
+   * "some" when nothing can be said about the others.
    */
-  end?: "all" | "newest";
+  end?: "all" | "newest" | "some";
 };
 
 const chosen = (places: Places, among: string[]) => (places === "world" ? among : among.filter((code) => places.includes(code)));
+/** The questions in turn, beginning after the one named. */
+function from<T>(questions: T[], after: string | undefined, scope: (question: T) => string): T[] {
+  const at = questions.findIndex((question) => scope(question) === after) + 1;
+  return [...questions.slice(at), ...questions.slice(0, at)];
+}
 const day = (ms: number) => (Number.isFinite(ms) ? new Date(ms).toISOString() : undefined);
 /** No title to search by means one search for everything. */
 const queries = (choice: Choice) => (choice.anyTitle || !choice.titles.length ? [""] : choice.titles);
@@ -46,11 +53,12 @@ const eures: Service = {
   credit: "Source: EURES, the European Employment Services portal.",
   link: "https://europa.eu/eures",
   serves: (choice) => choice.onSite && chosen(choice.countries, EURES_COUNTRIES).length > 0,
-  async *read(net, choice) {
+  async *read(net, choice, after) {
     type Vacancy = { id: string; title: string; creationDate?: number; employer?: { name?: string }; locationMap?: Record<string, unknown> };
     const locationCodes = chosen(choice.countries, EURES_COUNTRIES).map(euresCode);
-    for (const keyword of queries(choice)) {
-      const scope = `eures|${locationCodes}|${keyword}`;
+    const scopeOf = (keyword: string) => `eures|${locationCodes}|${keyword}`;
+    for (const keyword of from(queries(choice), after, scopeOf)) {
+      const scope = scopeOf(keyword);
       for (let page = 1; ; page++) {
         const answer = await json<{ numberRecords: number; jvs: unknown }>(net, "https://europa.eu/eures/api/jv-searchengine/public/jv-search/search", {
           method: "POST",
@@ -88,32 +96,31 @@ const himalayas: Service = {
   credit: "Remote jobs from Himalayas.",
   link: "https://himalayas.app",
   serves: (choice) => choice.remote,
-  async *read(net, choice) {
+  async *read(net, choice, after) {
     type Posting = { guid: string; title: string; companyName: string; applicationLink: string; pubDate?: number; locationRestrictions?: string[] };
-    for (const country of choice.remoteFrom === "world" ? [""] : choice.remoteFrom) {
-      for (const title of queries(choice)) {
-        const scope = `himalayas|${country}|${title}`;
-        for (let page = 1; ; page++) {
-          const ask = new URL("https://himalayas.app/jobs/api/search");
-          if (country) ask.searchParams.set("country", country);
-          if (title) ask.searchParams.set("q", title);
-          ask.searchParams.set("sort", "recent");
-          ask.searchParams.set("page", String(page));
-          const answer = await json<{ jobs: unknown; totalCount: number }>(net, ask.href);
-          const postings = list<Posting>(answer.jobs);
-          const jobs = postings.map((job): Raw => {
-            const limits = job.locationRestrictions ?? [];
-            return {
-              id: job.guid, title: job.title, company: job.companyName, url: job.applicationLink,
-              places: limits.length ? limits : ["Worldwide"], mode: "remote", accepts: limits.length ? limits : ["Worldwide"],
-              posted: day((job.pubDate ?? NaN) * 1000),
-            };
-          });
-          const last = postings.length < 20 || page * 20 >= answer.totalCount;
-          const end = last ? "all" : page === HIMALAYAS_PAGES ? "newest" : undefined;
-          yield { scope, jobs, end };
-          if (end) break;
-        }
+    const countries = choice.remoteFrom === "world" ? [""] : choice.remoteFrom;
+    const questions = countries.flatMap((country) => queries(choice).map((title) => ({ country, title, scope: `himalayas|${country}|${title}` })));
+    for (const { country, title, scope } of from(questions, after, (question) => question.scope)) {
+      for (let page = 1; ; page++) {
+        const ask = new URL("https://himalayas.app/jobs/api/search");
+        if (country) ask.searchParams.set("country", country);
+        if (title) ask.searchParams.set("q", title);
+        ask.searchParams.set("sort", "recent");
+        ask.searchParams.set("page", String(page));
+        const answer = await json<{ jobs: unknown; totalCount: number }>(net, ask.href);
+        const postings = list<Posting>(answer.jobs);
+        const jobs = postings.map((job): Raw => {
+          const limits = job.locationRestrictions ?? [];
+          return {
+            id: job.guid, title: job.title, company: job.companyName, url: job.applicationLink,
+            places: limits.length ? limits : ["Worldwide"], mode: "remote", accepts: limits.length ? limits : ["Worldwide"],
+            posted: day((job.pubDate ?? NaN) * 1000),
+          };
+        });
+        const last = postings.length < 20 || page * 20 >= answer.totalCount;
+        const end = last ? "all" : page === HIMALAYAS_PAGES ? "newest" : undefined;
+        yield { scope, jobs, end };
+        if (end) break;
       }
     }
   },
@@ -152,10 +159,10 @@ const taiwanJobs: Service = {
   credit: "Workforce Development Agency, Ministry of Labor (Taiwan), 台灣就業通網站職缺清單, under the Open Government Data License, version 1.0.",
   link: "https://data.gov.tw/dataset/44062",
   serves: (choice) => choice.onSite && chosen(choice.countries, ["TW"]).length > 0,
-  async *read(net) {
+  async *read(net, _choice, after) {
     let failure: unknown;
     let inARow = 0;
-    for (const city of TAIWAN_CITIES) {
+    for (const city of from(TAIWAN_CITIES, after, (one) => `taiwanjobs|${one}`)) {
       // One city that fails does not cost the others; several in a row mean the service is down.
       if (inARow === 3) break;
       let jobs: Raw[];
@@ -176,7 +183,7 @@ const taiwanJobs: Service = {
         inARow++;
         continue;
       }
-      yield { scope: `taiwanjobs|${city}`, jobs, end: full ? undefined : "all" };
+      yield { scope: `taiwanjobs|${city}`, jobs, end: full ? "some" : "all" };
     }
     if (failure) throw failure;
   },

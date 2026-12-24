@@ -324,7 +324,7 @@ ashby	mast	GB	Mast
 ashby	maya-htt	CA	Maya HTT
 ashby	mazedesign	US	Maze
 ashby	mazehq	US	Maze
-ashby	menlosecurity	US	Menlo Security
+ashby	menlosecurity	-	Menlo Security
 ashby	meshy	US	Meshy LLC
 ashby	metaview	US	Metaview
 ashby	meter	US	Meter
@@ -396,7 +396,7 @@ ashby	Payward	US	Payward
 ashby	Pear-VC	US	Pear VC
 ashby	pebl	-	Pebl
 ashby	peek	MX	Peek
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	Perk	-	Perk
 ashby	perplexity	US	Perplexity
@@ -555,7 +555,7 @@ ashby	tradinghub	GB	TradingHub
 ashby	trainline	GB	Trainline
 ashby	transficc	GB	TransFICC
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	triggerdev	GB	Trigger.dev
 ashby	trilitech	GB	Trilitech
 ashby	trm-labs	US	TRM Labs
@@ -628,7 +628,7 @@ greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	algolia	-	Algolia
 greenhouse	allego	US	Allego
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphasense	-	AlphaSense
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	apothecom	GB	ApotheCom
@@ -731,7 +731,7 @@ greenhouse	justmarkets	CY	JustMarkets
 greenhouse	juullabs	US	Juul Labs
 greenhouse	kadmos3	GB	Kadmos
 greenhouse	karbon	-	Karbon
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	keepersecurity	US	Keeper Security
 greenhouse	kickstarter	-	Kickstarter PBC
 greenhouse	koboldmetals	-	KoBold Metals
@@ -837,7 +837,7 @@ greenhouse	testlio	-	Testlio
 greenhouse	thequalitygroupgmbh2	DE	The Quality Group
 greenhouse	theweathercompany	US	The Weather Company
 greenhouse	timeleft	-	Timeleft
-greenhouse	tracelinkinc	US	TraceLink, Inc
+greenhouse	tracelinkinc	IN	TraceLink, Inc
 greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	triplewhale	US	Triple Whale
 greenhouse	tulip	US	Tulip Interfaces
@@ -922,7 +922,7 @@ lever	merklescience	US	Merkle Science
 lever	metabase	US	Metabase
 lever	mistplay	-	Mistplay
 lever	moonpay	US	MoonPay
-lever	octoenergy	-	Octopus Energy Group
+lever	octoenergy	GB	Octopus Energy Group
 lever	offchainlabs	US	Offchain
 lever	olo	GB	Olo
 lever	panopto	US	Panopto
@@ -972,7 +972,7 @@ personio	britishrowing	GB	Britishrowing
 personio	buildhollywood	GB	Buildhollywood
 personio	chrono24	-	chrono24.jobs.personio.com
 personio	cronofy	GB	Cronofy
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	cyted	GB	Cyted
 personio	dmpc	GB	dmpc.jobs.personio.com
 personio	elokon-gmbh	-	ELOKON Group
@@ -1183,7 +1183,7 @@ workable	actionstep	US	Actionstep
 workable	ag-barr	GB	AG Barr
 workable	agt-group-1	GR	AGT Group
 workable	ai-acquisition	-	AI Acquisition
-workable	aion	-	AION
+workable	aion	GB	AION
 workable	alex-staff-agency-careers	-	Alex Staff Agency
 workable	alexander-dennis	GB	Alexander Dennis
 workable	allwynuk	GB	Allwyn UK
@@ -1199,7 +1199,7 @@ workable	bridges-ltd-careers	GB	Bridges Electrical Engineers
 workable	britishecologicalsociety	GB	British Ecological Society
 workable	capitex	-	Capitex
 workable	centre-for-information-resilience	GB	Centre for Information Resilience
-workable	civica-uk-ltd-1	-	Civica
+workable	civica-uk-ltd-1	GB	Civica
 workable	climax-studios	GB	Climax Studios
 workable	clinigen	-	Clinigen
 workable	connectad	GB	ConnectAd
@@ -1271,8 +1271,8 @@ workable	keywords-intl1	-	Keywords Studios
 workable	koin-limited	-	Koin Limited
 workable	koothjobs	US	Kooth
 workable	lakeside-software	US	Lakeside Software
-workable	laundryheap-2	-	Laundryheap
-workable	leenaai	-	Leena AI
+workable	laundryheap-2	GB	Laundryheap
+workable	leenaai	US	Leena AI
 workable	lgbt-great	GB	LGBT Great
 workable	logistics-uk	GB	Logistics UK
 workable	marcura	-	Marcura
@@ -1315,9 +1315,9 @@ workable	private-secretary-group	GB	Private Secretary Group
 workable	propello-cloud	GB	Propello Cloud
 workable	prosci	-	Prosci
 workable	qodea	-	Beyond
-workable	quanticate	IN	Quanticate
+workable	quanticate	GB	Quanticate
 workable	quilter-financial-planning	GB	Quilter Financial Planning
-workable	raspberrypifoundation	-	Raspberry Pi Foundation
+workable	raspberrypifoundation	GB	Raspberry Pi Foundation
 workable	re7-capital	-	Re7 Capital
 workable	realpython	-	Real Python
 workable	releaf-uk	GB	Releaf
@@ -1368,8 +1368,8 @@ workable	volga-partners	-	Volga Partners
 workable	walletconnect	GB	WalletConnect
 workable	wattbike-1	GB	Wattbike
 workable	wearekk	GB	The KK Group
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	wifi-tribe	GB	WiFi Tribe
 workable	wifinity-4	GB	Wifinity
-workable	xenon7	-	Xenon7
+workable	xenon7	US	Xenon7
 workable	zoopla	GB	Zoopla

@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
+import { isCode } from "../src/shared/countries.ts";
 import { isSampleBoard } from "../src/jobs/files.ts";
 import { EVERY_COUNTRY } from "../src/jobs/public.ts";
 import { jobFrom } from "../src/jobs/job.ts";
@@ -83,7 +84,7 @@ const NOT_A_CITY = /^(branch|campus|cent(er|re)|corporate|field ?based|office|si
 const seen = new Map<string, Map<string, number>>();
 for (const { rows } of slices) {
   for (const row of rows) {
-    if (!row.country_iso || !row.location) continue;
+    if (!isCode(row.country_iso) || !row.location) continue;
     const city = bareName(segments(row.location)[0] ?? "");
     // A name that is itself a country or region is never a city.
     if (city.length < 3 || /\d/.test(city) || NOT_A_CITY.test(city) || whereIs(city).countries.length || whereIs(city).anywhere) continue;
@@ -96,7 +97,7 @@ const cities: Cities = new Map(
   [...seen].flatMap(([city, countries]): [string, string][] => {
     const total = [...countries.values()].reduce((sum, n) => sum + n, 0);
     const [country, most] = [...countries].sort((a, b) => b[1] - a[1])[0]!;
-    return total >= 5 && most / total >= 0.95 ? [[city, country]] : [];
+    return total >= 5 && most / total >= 0.8 ? [[city, country]] : [];
   }),
 );
 
@@ -109,7 +110,7 @@ for (const { system: id, rows, slugs } of slices) {
       { id: "", title: "", url: row.url, places: [row.location ?? ""], mode: row.is_remote ? "remote" : null },
       id, "", null, cities,
     );
-    const countries = row.country_iso ? [row.country_iso] : job.countries;
+    const countries = isCode(row.country_iso) ? [row.country_iso] : job.countries;
     count(employer(id, slug, row.company ?? slug), countries, job.mode === "remote", job.place);
   }
 }

@@ -33,7 +33,7 @@ ashby	krew	US	Krew
 ashby	legora	-	Legora AB
 ashby	lumilens	SG	Lumilens
 ashby	maneuver-marketing	SG	Maneuver Marketing
-ashby	menlosecurity	US	Menlo Security
+ashby	menlosecurity	-	Menlo Security
 ashby	mistral.ai	FR	Mistral
 ashby	notion	US	Notion
 ashby	optro	-	Optro
@@ -91,7 +91,7 @@ greenhouse	asteralabs	-	Astera Labs
 greenhouse	atricure	US	AtriCure
 greenhouse	atricureinternational	-	AtriCure International
 greenhouse	avepoint	-	AvePoint
-greenhouse	axiomtalentplatform	US	Axiom Talent Platform
+greenhouse	axiomtalentplatform	-	Axiom Talent Platform
 greenhouse	axon	US	Axon
 greenhouse	baringa	GB	Baringa
 greenhouse	bettermesg	SG	Better Me SG
@@ -260,7 +260,7 @@ greenhouse	pitchbookdata	US	PitchBook Data
 greenhouse	point72	US	Point72
 greenhouse	preciselyinternationaljobs	-	Precisely
 greenhouse	psiquantum	US	PsiQuantum
-greenhouse	pubmatic	-	PubMatic
+greenhouse	pubmatic	US	PubMatic
 greenhouse	purestorage	US	Everpure
 greenhouse	qualtrics	US	Qualtrics
 greenhouse	quantboxresearchpte	IN	Quantbox Research
@@ -614,14 +614,14 @@ workable	3degrees	US	3Degrees
 workable	activate-interactive-pte-ltd	SG	Activate Interactive Pte Ltd
 workable	aesengroup	SG	Aesen Group
 workable	apm-monaco	-	APM Monaco
-workable	archimed	-	ARCHIMED
+workable	archimed	FR	ARCHIMED
 workable	assurity-trusted-solutions	SG	Assurity Trusted Solutions
 workable	atum-ventures	SG	ATUM Ventures
 workable	avomind	-	Avomind
 workable	azeus-convene	-	Azeus Convene
 workable	bbgc	-	BBGC
 workable	beame	-	Beame
-workable	botsync-1	IN	Botsync
+workable	botsync-1	-	Botsync
 workable	bw-energy	BR	BW Energy
 workable	cabin	SG	Cabin
 workable	canopy-cloud	SG	Canopy Pte Ltd
@@ -632,7 +632,7 @@ workable	caxton	-	Caxton Associates
 workable	cesna-group-2	US	Cesna Recruitment
 workable	channel-factory	-	Channel Factory
 workable	charlotte-tilbury	-	Charlotte Tilbury
-workable	civica-uk-ltd-1	-	Civica
+workable	civica-uk-ltd-1	GB	Civica
 workable	clinigen	-	Clinigen
 workable	control-risks-6	-	Control Risks
 workable	cordx	US	CorDx
@@ -649,7 +649,7 @@ workable	expereo	-	Expereo
 workable	first-circle	PH	First Circle
 workable	flexxon-1	SG	X-PHY
 workable	fuku	-	Fuku
-workable	fundingsocieties	-	Funding Societies | Modalku Group
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
 workable	g-mass	GB	G MASS
 workable	genetec-inc	CA	Genetec
 workable	gridlines	-	Gridlines
@@ -661,7 +661,7 @@ workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
 workable	hudabeauty	AE	Huda Beauty
 workable	huzzle	-	Huzzle
 workable	hyperlight	-	HyperLight
-workable	iglooinsure	-	Igloo
+workable	iglooinsure	VN	Igloo
 workable	infosys-singaporeand-australia	SG	Infosys Singapore & Australia
 workable	insidersecurity	MY	InsiderSecurity
 workable	intellecthq	-	Intellect
@@ -699,7 +699,7 @@ workable	shield-1	SG	SHIELD
 workable	sunventure	SG	Sun Venture Pte. Ltd.
 workable	talent-trader-group	SG	Talent Trader Group
 workable	talentsis	SG	Talentsis
-workable	teleport-careers	-	Teleport
+workable	teleport-careers	MY	Teleport
 workable	tmgm	AU	TMGM
 workable	trade-nation	-	Trade Nation
 workable	two95-international-inc-3	MY	Two95 International Inc.
@@ -713,6 +713,6 @@ workable	workforceoptimizer	-	Workforce Optimizer Pte Ltd
 workable	xcellink	SG	Xcellink Pte Ltd
 workable	xora-innovation	US	Xora Innovation
 workable	xtremax-pte-ltd	SG	Xtremax Pte. Ltd.
-workable	youtapcareers	ID	Youtap Limited
-workable	youtrip	-	YouTrip
+workable	youtapcareers	-	Youtap Limited
+workable	youtrip	SG	YouTrip
 workable	zhejiang-dingli-machinery-co-dot-ltd	-	Zhejiang Dingli Machinery Co.,ltd

@@ -120,7 +120,7 @@ ashby	finmid.com	DE	Finmid
 ashby	flip	DE	Flip AI
 ashby	fmjobs	-	FirstMate
 ashby	fnatic	DE	Fnatic
-ashby	focused	DE	Focused
+ashby	focused	US	Focused
 ashby	founders-factory	-	Founders Factory
 ashby	fundamental	US	Fundamental
 ashby	futrue	DE	FUTRUE
@@ -232,7 +232,7 @@ ashby	parloa	DE	Parloa
 ashby	passionfroot	US	Passionfroot
 ashby	patronus	DE	Patronus
 ashby	payrails	EG	Payrails GmbH
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	pennylane	FR	Pennylane SAS
 ashby	percona	-	Percona
 ashby	Perk	-	Perk
@@ -324,7 +324,7 @@ ashby	tonies	DE	tonies
 ashby	tourlane	DE	Tourlane
 ashby	trading212	-	Trading212
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	trm-labs	US	TRM Labs
 ashby	uipath	-	UiPath
 ashby	uplane	-	Uplane
@@ -364,7 +364,7 @@ greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	algolia	-	Algolia
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	anaplan	-	Anaplan
 greenhouse	apaleo	DE	Apaleo
@@ -426,7 +426,7 @@ greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	jetbrains	-	JetBrains
 greenhouse	jfrog	-	JFrog
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	keyfactorinc	-	Keyfactor, Inc.
 greenhouse	leasingmarkt	DE	LeasingMarkt.de
 greenhouse	ledgy	GB	Ledgy
@@ -591,6 +591,7 @@ personio	allane	DE	Allane SE
 personio	allbuyone	DE	allbuyone.jobs.personio.com
 personio	allgeier-inovar-gmbh	DE	Allgeier Inovar
 personio	alphapet-ventures	DE	AlphaPet Ventures GmbH
+personio	ama-solution	DE	AMA Solution GmbH
 personio	ambihome-gmbh	DE	ambihome GmbH
 personio	ampack	DE	Ampack GmbH
 personio	amplimind	DE	amplimind.jobs.personio.com
@@ -711,7 +712,7 @@ personio	cs-consulting-gmbh	DE	CS-Consulting GmbH
 personio	csp-gmbh-co-kg	DE	CSP Intelligence GmbH
 personio	customlytics	DE	Customlytics GmbH
 personio	cycle	DE	CYCLE
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	dachs-it	DE	DACHS IT GMBH
 personio	dachverbund	DE	Schmidt GmbH
 personio	damedic-gmbh	DE	Damedic GmbH
@@ -740,6 +741,7 @@ personio	digitalfabrix	DE	akdb.digitalfabriX GmbH
 personio	digooh2	DE	Digooh2
 personio	dishdigital	DE	DISH Digital Solutions GmbH
 personio	dmv-gmbh	DE	DMV Deutsche Mittelstandsversorgung GmbH
+personio	dolatel	DE	DOLATEL GmbH
 personio	dosmatix-gmbh	DE	Dosmatix
 personio	dpa	DE	dpa Deutsche Presse-Agentur GmbH
 personio	dr-born-dr-ermel-gmbh	DE	Dr. Born - Dr. Ermel GmbH
@@ -770,6 +772,7 @@ personio	emil-group-gmbh	DE	emil-group-gmbh.jobs.personio.com
 personio	emp-1	DE	empact
 personio	encore-efficiency	ES	ENCORE Efficiency
 personio	encoviva	DE	encoviva.jobs.personio.com
+personio	endrich	DE	Endrich Bauelemente Vertriebs GmbH
 personio	energieloesung-gmbh	DE	energielösung GmbH
 personio	energy-software-holding-gmbh	DE	kraftwerk
 personio	engomo	DE	engomo GmbH
@@ -805,6 +808,7 @@ personio	expleto	DE	EXPLETO GmbH
 personio	explorer	DE	Explorer Travel GmbH
 personio	factory42	DE	factory42 GmbH
 personio	fairment	DE	Fairment
+personio	falkemedia	DE	falkemedia Gruppe
 personio	fastlane	DE	Fastlane StB GmbH
 personio	fb2	DE	fb2.jobs.personio.com
 personio	feather	-	Feather
@@ -854,7 +858,7 @@ personio	govtech	DE	GovTech Platforms GmbH
 personio	goya	DE	goya.jobs.personio.com
 personio	grantlift	DE	grantlift.jobs.personio.com
 personio	green-energy-3000-gmbh	DE	Green Energy 3000
-personio	green-flexibility	-	green-flexibility.jobs.personio.com
+personio	green-flexibility	DE	green-flexibility.jobs.personio.com
 personio	green-fusion	DE	Green Fusion
 personio	greenbone-ag	DE	Greenbone
 personio	greencells-gmbh	-	Greencells Group
@@ -873,6 +877,7 @@ personio	hanse-psychotherapie	DE	Hanse Psychotherapie
 personio	hateaid	DE	HateAid gGmbH
 personio	hawar-help	DE	HÁWAR.help & GermanDream
 personio	hdc-solutions-gmbh	DE	HDC Solutions GmbH
+personio	heckner-coaching-gmbh	DE	Unternehmensberatung Heckner
 personio	heimatwurzelnev	DE	Heimatwurzeln
 personio	heinz-lackmann-gmbh-co-kg	DE	Lackmann
 personio	hepster	-	hepster.jobs.personio.com
@@ -912,6 +917,7 @@ personio	invest4kids	DE	Invest4Kids
 personio	investforwomen	DE	Investforwomen GmbH
 personio	ionity-gmbh	-	ionity-gmbh.jobs.personio.com
 personio	ipi-gmbh	DE	IPI GmbH
+personio	iq-solutions-gmbh	DE	IQ Solutions
 personio	isptech	DE	Isptech
 personio	it-haus-gmbh	DE	IT-HAUS GmbH
 personio	iternity-gmbh	DE	iTernity
@@ -930,9 +936,10 @@ personio	justaddai	DE	JAAI Group
 personio	juvigo-gmbh	DE	Juvigo
 personio	k15t	DE	K15t
 personio	kaer	DE	Kaer
+personio	kalorimeta	DE	Kalorimeta GmbH
 personio	karrieretutor-de	DE	Karriere Tutor GmbH
 personio	kipu-quantum	DE	Kipu Quantum
-personio	kitro-ch	CH	Kitro Ch
+personio	kitro-ch	-	Kitro Ch
 personio	klbx	DE	klbx.jobs.personio.com
 personio	kmpro-muenchen-gmbh-co-kg-stbg	DE	KMpro München GmbH & Co KG Steuerberatungsgesellschaft
 personio	knk-gruppe	DE	knk Gruppe
@@ -951,7 +958,7 @@ personio	l-mobile	-	L-mobile
 personio	l2r	DE	L2R
 personio	lablions-software-solutions-gmbh	DE	LABLIONS software & solutions GmbH
 personio	lanes-planes	DE	Lanes & Planes GmbH
-personio	laserhub-gmbh	US	laserhub-gmbh.jobs.personio.com
+personio	laserhub-gmbh	-	laserhub-gmbh.jobs.personio.com
 personio	lateration-gmbh	DE	Lateration GmbH
 personio	lawpilots	DE	lawpilots.jobs.personio.com
 personio	leafworks-gmbh	DE	Leafworks GmbH
@@ -1018,6 +1025,7 @@ personio	moltomedia	DE	Moltomedia GmbH
 personio	montana	DE	montana.jobs.personio.com
 personio	moore-tk	DE	Moore TK
 personio	more	DE	more.jobs.personio.com
+personio	mosaicit	DE	mosaic IT GmbH
 personio	movesell	DE	movesell.jobs.personio.com
 personio	mpep	DE	MPEP
 personio	msee2e	DE	mse e2e solutions
@@ -1032,6 +1040,7 @@ personio	natsana	DE	Natsana GmbH
 personio	natugena-gmbh	DE	NatuGena
 personio	naturida	DE	Naturida GmbH
 personio	nbs-partners-servicegesellschaft-mbh	DE	nbs partners
+personio	neeyo	DE	neeyo Group
 personio	neoimpulse	DE	neoimpulse.jobs.personio.com
 personio	neon	DE	neon.jobs.personio.com
 personio	neptune	DE	Neptune Energy Deutschland
@@ -1111,6 +1120,7 @@ personio	rausgegangen	DE	Rausgegangen GmbH
 personio	raya-diagnostics	DE	Raya-Diagnostics
 personio	raynet-gmbh	DE	Raynet GmbH
 personio	real-digital	DE	Kaufland e-commerce Services GmbH & Co. KG
+personio	rebike-mobility	DE	Rebike Mobility GmbH
 personio	rechtsanwaelte-ochsendorf-coll	DE	Rechtsanwälte Ochsendorf & Coll.
 personio	recyda-gmbh	DE	Recyda
 personio	refinestudio	DE	Refinestudio
@@ -1228,6 +1238,7 @@ personio	tisix	DE	tisix.io
 personio	titoandfriends	AT	Titoandfriends
 personio	tkd-solutions-gmbh	DE	TKD Solutions GmbH
 personio	tme-associates	DE	TME Associates
+personio	tmsgmbh	DE	TMS Trademarketing Service GmbH
 personio	tngtech	DE	TNG Technology Consulting
 personio	tobspr	DE	tobspr Games GmbH
 personio	tomorrow-gmbh	DE	Tomorrow GmbH
@@ -1343,6 +1354,7 @@ recruitee	companiongroupltd	DE	Companion Group Ltd
 recruitee	conlab	DE	conlab GmbH
 recruitee	consulting1x1gmbh	DE	consulting1x1 GmbH
 recruitee	copasystemegmbhcokg	DE	COPA Systeme GmbH & Co. KG
+recruitee	crossing	CH	cross-ING AG
 recruitee	customssupport	-	Customs Support Group
 recruitee	cvjmsozialwerkwesermarschev	DE	Sozialwerk
 recruitee	datanation	DE	data nation GmbH
@@ -1357,6 +1369,7 @@ recruitee	diakonieauerbachev	DE	Diakonie Auerbach e.V.
 recruitee	diebayerische	DE	die Bayerische
 recruitee	distribusiontechnologies	DE	Distribusion Technologies
 recruitee	donna	-	Donna
+recruitee	dransay	DE	Dr. Ansay Ltd.
 recruitee	edubilygmbh	DE	edubily GmbH
 recruitee	eichholtz	-	Eichholtz
 recruitee	emdeautomationgmbh	DE	EMDE Automation GmbH
@@ -1473,6 +1486,8 @@ recruitee	shereenpatzelt	DE	Shereen Patzelt
 recruitee	shopwareag	DE	shopware AG
 recruitee	sichtbarerwerden	DE	SichtbarerWerden GmbH
 recruitee	signode	-	Signode
+recruitee	singularitysales	DE	Singularitysales
+recruitee	singularitytalents	DE	SingularityTalents
 recruitee	skfberlin	DE	Sozialdienst katholischer Frauen e.V. Berlin
 recruitee	skkarriere	DE	SÜDKURIER Medienhaus
 recruitee	sofatutor	DE	sofatutor GmbH
@@ -1525,6 +1540,7 @@ recruitee	xalution	-	xalution
 recruitee	xebiacareers	NL	Xebia
 recruitee	yaya	NL	YAYA
 recruitee	yopeso	-	Yopeso Romania SRL
+recruitee	youngmountain	AT	young mountain marketing gmbh
 recruitee	yourcompany	DE	Your Company
 recruitee	zaekarriere	DE	ZAE-AntriebsSysteme GmbH & Co KG
 recruitee	zetax	DE	ZeTax GmbH
@@ -1605,11 +1621,11 @@ teamtailor	walterservices	DE	walter services GmbH
 teamtailor	yaveongmbh-1731677514	DE	Yaveon GmbH
 teamtailor	zanders	-	Zanders
 workable	360dialog-gmbh	-	360dialog GmbH
-workable	adapt1solution	MA	Adapt1Solution
+workable	adapt1solution	-	Adapt1Solution
 workable	airs-medical-inc	US	AIRS Medical Inc
 workable	atleanworld	PT	Atlean World
 workable	avomind	-	Avomind
-workable	beamng	DE	BeamNG GmbH
+workable	beamng	-	BeamNG GmbH
 workable	bkbn	-	Backbone (BKBN)
 workable	cara-care	DE	Cara Care
 workable	clinigen	-	Clinigen
@@ -1625,14 +1641,14 @@ workable	exotec	-	Exotec
 workable	fe-fundinfo	-	FE fundinfo
 workable	fioneer	-	SAP Fioneer
 workable	forgotten-empires	-	Forgotten Empires
-workable	fortanix	IN	Fortanix
+workable	fortanix	-	Fortanix
 workable	giskard	DE	Giskard
 workable	goglobal	-	GoGlobal
 workable	gramian	-	Gramian Consulting Group
 workable	hack-the-box-ltd	-	Hack The Box
 workable	hadley-designs	US	Hadley Designs
 workable	heavenhr	DE	HeavenHR
-workable	hero-software	DE	HERO Software GmbH
+workable	hero-software	NL	HERO Software GmbH
 workable	hilobyaktiia	DE	Hilo By Aktiia
 workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
 workable	huble	-	Huble
@@ -1669,6 +1685,6 @@ workable	valsoft-corp	-	Valsoft Corporation
 workable	valutico-2	-	Valutico
 workable	vinmar-international	-	Vinmar International
 workable	volga-partners	-	Volga Partners
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	wmpcompanies	US	Careers with WM Partners' Portfolio Companies
 workable	workmotion	-	WorkMotion

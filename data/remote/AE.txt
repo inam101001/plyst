@@ -39,7 +39,7 @@ ashby	openai	US	OpenAI
 ashby	openai-deployment-company	US	OpenAI Deployment Company
 ashby	paradox	-	Paradox
 ashby	PaveBank	-	Pave Bank
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	polygon-labs	US	Polygon Labs
 ashby	Redis	-	Redis
@@ -61,7 +61,7 @@ ashby	wjb	AE	WJB
 ashby	ziina	AE	Ziina
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axios	US	Axios
@@ -76,7 +76,7 @@ greenhouse	extrahopnetworks	US	ExtraHop
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	gitlab	-	GitLab
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	keyfactorinc	-	Keyfactor, Inc.
 greenhouse	minio	-	MinIO
 greenhouse	okx	-	OKX
@@ -112,7 +112,7 @@ lever	reign	US	Reign
 lever	tsmg	-	TSMG
 lever	zeeco	US	Zeeco
 manatal	duncan-ross-management-consultancies	-	Duncan & Ross
-personio	aioo-tech	-	AiOO
+personio	aioo-tech	ES	AiOO
 personio	sammedia	-	Sammedia
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	allshoretalent	US	Allshore Talent
@@ -150,7 +150,7 @@ workable	gramian	-	Gramian Consulting Group
 workable	gtech	AE	GTECH Information Technology LLC
 workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
 workable	huzzle	-	Huzzle
-workable	iglooinsure	-	Igloo
+workable	iglooinsure	VN	Igloo
 workable	intellecthq	-	Intellect
 workable	max-accelerate	-	MaxAccelerate
 workable	mullers-solutions-1	SA	Müller`s Solutions

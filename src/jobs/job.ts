@@ -1,4 +1,5 @@
 // One job ad, and whether it is one the person asked for.
+import { isCode } from "../shared/countries.ts";
 import type { Choice, Places } from "../shared/search.ts";
 import { type Cities, type Mode, modeOf, plain, whereIs } from "./places.ts";
 
@@ -37,16 +38,16 @@ export type Marks = { placeUnclear: boolean; countryUnclear: boolean; notFromHom
 export function jobFrom(raw: Raw, source: string, company: string, hiresIn: string | null, cities: Cities): Job {
   const text = raw.places.filter(Boolean).join("; ");
   const read = whereIs(text, cities);
-  const named = (raw.countries ?? []).flatMap((country) => (/^[A-Z]{2}$/.test(country) ? [country] : whereIs(country, cities).countries));
+  const named = (raw.countries ?? []).flatMap((country) => (isCode(country) ? [country] : whereIs(country, cities).countries));
   const countries = [...new Set(named.length ? named : read.countries)].sort();
   const mode = raw.mode ?? modeOf(`${text}; ${raw.title}`) ?? "onsite";
   let accepts: Job["accepts"] = null;
   if (mode === "remote") {
     const stated = whereIs((raw.accepts ?? []).join("; "), cities);
-    // A named country outweighs "anywhere": "Anywhere in the US" is not the whole world.
     const said = raw.accepts ? stated : read;
-    if (said.countries.length) accepts = said.countries;
-    else if (said.anywhere) accepts = "anywhere";
+    // "Anywhere" comes only from a location that names no country, and then the ad takes everyone.
+    if (said.anywhere) accepts = "anywhere";
+    else if (said.countries.length) accepts = said.countries;
     else if (!raw.accepts && countries.length) accepts = countries;
   }
   return {

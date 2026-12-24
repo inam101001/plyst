@@ -11,7 +11,7 @@ ashby	kimarutalent	US	KIMARU Talent
 ashby	livekit	US	LiveKit
 ashby	M-KOPA	-	M-KOPA
 ashby	notabene	US	Notabene
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	polygon-labs	US	Polygon Labs
 ashby	prevail-fund	US	Prevail Fund
@@ -22,7 +22,7 @@ ashby	wetravel	-	WeTravel
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	agency	-	Invisible Agency
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alu	RW	ALU
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
@@ -33,7 +33,7 @@ greenhouse	edb	-	EDB
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	interviewengineering	-	Interview Engineering
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	minio	-	MinIO
 greenhouse	moniepoint	NG	Moniepoint
 greenhouse	okx	-	OKX
@@ -67,6 +67,6 @@ workable	pavago	-	Pavago
 workable	phillips-consulting	NG	Phillips Consulting
 workable	progressoft	-	ProgressSoft
 workable	ratehawk	-	RateHawk
-workable	renmoney	NG	Renmoney
+workable	renmoney	RU	Renmoney
 workable	toloka-ai	US	Mindrift
 workable	town-web	-	Town Web

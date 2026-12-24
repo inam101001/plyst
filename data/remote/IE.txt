@@ -82,7 +82,7 @@ ashby	openai	US	OpenAI
 ashby	opsmill	-	OpsMill
 ashby	oyster	-	Oyster
 ashby	parker	US	Parker Group Inc
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	perplexity	US	Perplexity
 ashby	playson	-	Playson
@@ -115,7 +115,7 @@ ashby	testgorilla	-	TestGorilla
 ashby	textyess	IT	TextYess
 ashby	trading212	-	Trading212
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	trulioo	CA	Trulioo
 ashby	vanta	-	Vanta
 ashby	vClusterLabs	US	vCluster Labs
@@ -138,7 +138,7 @@ greenhouse	affle	-	Affle
 greenhouse	ag1	US	AG1
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphasense	-	AlphaSense
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	armada	US	Armada
@@ -184,7 +184,7 @@ greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	interviewengineering	-	Interview Engineering
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	keepersecurity	US	Keeper Security
 greenhouse	mesh	US	Mesh
 greenhouse	minio	-	MinIO
@@ -212,6 +212,7 @@ greenhouse	sharegateen	CA	ShareGate- en
 greenhouse	sonicwall	IN	SonicWall
 greenhouse	sportygroup	-	Sporty Group
 greenhouse	spotme	US	SpotMe
+greenhouse	stripe	-	Stripe
 greenhouse	summittherapeutics	US	Summit Therapeutics
 greenhouse	swordhealth	-	Sword
 greenhouse	tenableinc	US	Tenable, Inc.
@@ -236,10 +237,10 @@ lever	rws	-	RWS TrainAI
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 personio	csz	DE	Csz
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	deck13	-	DECK 13 Interactive GmbH
 personio	dr-born-dr-ermel-gmbh	DE	Dr. Born - Dr. Ermel GmbH
-personio	green-flexibility	-	green-flexibility.jobs.personio.com
+personio	green-flexibility	DE	green-flexibility.jobs.personio.com
 personio	immojects	-	IMMOJECTS GmbH
 personio	nobleglass	DE	nobleglass.jobs.personio.com
 personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH

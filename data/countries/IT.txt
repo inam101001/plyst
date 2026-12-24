@@ -37,6 +37,7 @@ ashby	truelayer	-	TrueLayer
 ashby	vinci	US	Vinci
 ashby	yepoda	DE	Yepoda
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	accelschools	US	ACCEL Schools
 greenhouse	adyen	-	Adyen
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
@@ -44,7 +45,7 @@ greenhouse	airbnb	-	Airbnb
 greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	alixpartners	-	AlixPartners
 greenhouse	aloyoga	US	ALO
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	anthropic	US	Anthropic
@@ -59,7 +60,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	blip-global	BR	Blip Global
 greenhouse	boomilp	-	Boomi
-greenhouse	burnt	US	XION
 greenhouse	bursonglobalcareers	-	Burson
 greenhouse	butternutbox	-	Butternut Box
 greenhouse	bvnk	-	BVNK
@@ -78,6 +78,7 @@ greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
 greenhouse	cognite	-	Cognite - AI for Industry
 greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	constellationschools	US	Constellation Schools
 greenhouse	constructorknowledg	-	Constructor Knowledge
 greenhouse	convera	-	Convera
 greenhouse	coreview	-	CoreView
@@ -158,6 +159,7 @@ greenhouse	oliver	GB	OLIVER Agency
 greenhouse	onapsis	-	Onapsis
 greenhouse	onestream	US	OneStream
 greenhouse	opswat	-	OPSWAT
+greenhouse	pansophiclearning	US	Pansophic Learning
 greenhouse	pawnee	-	Dunder Mifflin
 greenhouse	picarroinc	US	Picarro, Inc
 greenhouse	pindropsecurity	US	Pindrop
@@ -165,7 +167,7 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	portwest	-	Portwest
 greenhouse	protonai	US	Proton.ai
-greenhouse	pubmatic	-	PubMatic
+greenhouse	pubmatic	US	PubMatic
 greenhouse	purestorage	US	Everpure
 greenhouse	quince	US	Quince
 greenhouse	radianarc	-	Radian Arc
@@ -231,7 +233,7 @@ lever	keyloop	-	Keyloop
 lever	laminarprojects	-	Laminar Projects
 lever	multiplylabs	US	Multiply Labs
 lever	objectway	-	Objectway
-lever	octoenergy	-	Octopus Energy Group
+lever	octoenergy	GB	Octopus Energy Group
 lever	orasio	FR	Orasio
 lever	prima	-	Prima
 lever	quantco-	US	QuantCo
@@ -335,7 +337,7 @@ personio	ferroelectric-memory-gmbh	DE	Ferroelectric Memory GmbH
 personio	hairoboticseurope	NL	Hairoboticseurope
 personio	hemro	-	Hemro Group
 personio	holidaypirates	DE	HolidayPirates Group
-personio	hongfa-europe-gmbh	DE	Hongfa EUrope
+personio	hongfa-europe-gmbh	-	Hongfa EUrope
 personio	hyntelo	IT	Hyntelo
 personio	ibec	-	Ibec
 personio	impactacoustic	-	ImpactAcoustic
@@ -348,7 +350,7 @@ personio	motelamiio	DE	Motel a Miio
 personio	netpresenter	-	Netpresenter
 personio	nonplusultra	-	nonplusultra Sales GmbH
 personio	orientrade	-	Orien Trade
-personio	paion	-	PAION Pharma GmbH
+personio	paion	IT	PAION Pharma GmbH
 personio	proxity-gmbh	DE	Proxity GmbH
 personio	pulsegroup	-	Pulse Advertising
 personio	screeningeagle	SG	Screening Eagle Technologies SA
@@ -356,7 +358,7 @@ personio	siliconmed	-	Siliconmed
 personio	soccagroup	HR	SOCCA GROUP
 personio	sungrow-emea	-	Sungrow Europe
 personio	tentamus	DE	Tentamus Group GmbH
-personio	transped-europe-gmbh	IT	Transped EUrope
+personio	transped-europe-gmbh	AT	Transped EUrope
 personio	trina-solar-1	-	Trina Solar
 personio	trina-solar-2	ES	Trina Solar
 personio	visable	DE	Visable
@@ -630,7 +632,7 @@ workable	motork	IT	MotorK
 workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	next-job-abroad	-	Next Job Abroad
 workable	openlane-europe	-	OPENLANE Europe
-workable	p3-parks	DE	P3 Logistic Parks
+workable	p3-parks	-	P3 Logistic Parks
 workable	polonord-adeste-srl	IT	Polonord Adeste Srl
 workable	prosync	US	Prosync
 workable	pteconsulting	IT	PTE Consulting SpA

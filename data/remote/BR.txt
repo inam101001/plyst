@@ -85,7 +85,7 @@ ashby	pasito	US	Pasito
 ashby	passionfroot	US	Passionfroot
 ashby	Payward	US	Payward
 ashby	pebl	-	Pebl
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	Pocket%20Worlds	US	Pocket Worlds
 ashby	polygon-labs	US	Polygon Labs
 ashby	pragmatike	-	Pragmatike
@@ -139,7 +139,7 @@ greenhouse	admios	-	Admios Jobs
 greenhouse	aestudio	US	AE Studio
 greenhouse	agency	-	Invisible Agency
 greenhouse	airbnb	-	Airbnb
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphalion	CO	Alphalion
 greenhouse	alphasights	-	AlphaSights
 greenhouse	altisales	-	AltiSales
@@ -171,7 +171,7 @@ greenhouse	gympass	-	Wellhub
 greenhouse	homeward	US	Homeward
 greenhouse	inflect	-	Inflect
 greenhouse	interviewengineering	-	Interview Engineering
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	kunumi	BR	Kunumi
 greenhouse	launchpotato	US	Launch Potato
 greenhouse	lifted	-	Lifted
@@ -297,12 +297,12 @@ teamtailor	smartrecruitment	PH	SmartRecruitment.com
 teamtailor	tribebuilders	-	Tribe Wellness
 workable	aperture-london	GB	Aperture
 workable	avomind	-	Avomind
-workable	azumo	-	Azumo
+workable	azumo	AR	Azumo
 workable	bask-health-1	US	Bask Health
 workable	beon	AR	BEON.tech
 workable	bigdatacorp	BR	BigDataCorp
 workable	bystadium	IN	Stadium
-workable	capgemini-insurance	IN	Capgemini
+workable	capgemini-insurance	-	Capgemini
 workable	carazo-enterprise-sl	-	Carazo Enterprise SL
 workable	client-accelerators	US	Client Accelerators
 workable	clients-blackbox-inc	US	Clients Blackbox, Inc.
@@ -313,7 +313,7 @@ workable	creativechaos	PK	Creative Chaos
 workable	crewai	-	CrewAI
 workable	crewbloom	PH	CrewBloom
 workable	crystalia-glass	-	Crystalia Glass
-workable	devpro	BR	Dev.Pro
+workable	devpro	-	Dev.Pro
 workable	ellaexecutivesearch	BR	Ella Executive Search
 workable	elvtrcom	-	ELVTR
 workable	euromonitor	-	Euromonitor
@@ -328,7 +328,7 @@ workable	huzzle	-	Huzzle
 workable	imachines	-	Intuition Machines, Inc.
 workable	impact-clients	-	Impact Clients
 workable	intergotelecom	CY	Intergo Telecom Ltd
-workable	jove	IN	JoVE
+workable	jove	-	JoVE
 workable	keywords-intl1	-	Keywords Studios
 workable	lago-1	PH	Lago
 workable	lawnstarter	-	LawnStarter
@@ -352,7 +352,7 @@ workable	shadow-light-studios	-	Shadow Light Studios
 workable	sideinc	-	Side
 workable	smart-apartment-data	PH	Smart Apartment Data
 workable	spaceinch	-	Space Inch
-workable	stackbuilders	-	Stack Builders
+workable	stackbuilders	EC	Stack Builders
 workable	stellar-cyber	US	Stellar Cyber
 workable	supportyourapp	-	SupportYourApp
 workable	surglobal	-	Sur
@@ -366,5 +366,5 @@ workable	uptalent-dot-i-o	-	Uptalent.io
 workable	valsoft-corp	-	Valsoft Corporation
 workable	valutico-2	-	Valutico
 workable	volga-partners	-	Volga Partners
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	workana-premium	-	Workana

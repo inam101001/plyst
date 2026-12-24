@@ -98,7 +98,6 @@ greenhouse	moloco	US	Moloco
 greenhouse	mongodb	-	MongoDB
 greenhouse	monsterenergyapac	-	Monster Energy APAC
 greenhouse	netskope	-	Netskope
-greenhouse	neu	US	Fora
 greenhouse	nuitee	-	Nuitée
 greenhouse	olivetreegames	KR	OliveTree Games
 greenhouse	onenergy	US	ON.energy
@@ -116,7 +115,7 @@ greenhouse	sentinellabs	-	SentinelOne
 greenhouse	seoulrobotics	KR	Seoul Robotics
 greenhouse	sonatus	-	Sonatus
 greenhouse	sonyinteractiveentertainmentglobal	US	PlayStation Global
-greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
 greenhouse	sourceability	-	Sourceability
 greenhouse	spacexglobal	-	SpaceX_Global
 greenhouse	stanley1913-us	US	Stanley 1913

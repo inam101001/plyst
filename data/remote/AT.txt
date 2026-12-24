@@ -62,7 +62,7 @@ ashby	onhires	-	OnHires
 ashby	opsmill	-	OpsMill
 ashby	orpex	US	Orpex
 ashby	parker	US	Parker Group Inc
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	playson	-	Playson
 ashby	pocket	US	Pocket (YC W26)
@@ -88,7 +88,7 @@ ashby	testgorilla	-	TestGorilla
 ashby	textyess	IT	TextYess
 ashby	toogoodtogo	-	Too Good To Go
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	vClusterLabs	US	vCluster Labs
 ashby	verda	FI	Verda
 ashby	volta	-	Volta
@@ -104,7 +104,7 @@ greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	anaplan	-	Anaplan
 greenhouse	astspacemobile	US	AST SpaceMobile
@@ -141,7 +141,7 @@ greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	jumio	-	Jumio
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	mesh	US	Mesh
 greenhouse	minio	-	MinIO
 greenhouse	moovvhealthbv	-	Moovv Health BV
@@ -188,9 +188,8 @@ personio	anyline-gmbh	AT	Anyline GmbH
 personio	auvaria	AT	Auvaria
 personio	barra-technologies	AT	Barra Technologies
 personio	buchmeister	AT	Buchmeister
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	deck13	-	DECK 13 Interactive GmbH
-personio	dreicad-gmbh	DE	DREICAD GmbH
 personio	duh-group-gmbh	DE	d.u.h.Group GmbH
 personio	exnaton-ag	-	Exnaton
 personio	falstaff	AT	Falstaff
@@ -198,11 +197,11 @@ personio	gambit	DE	Gambit Consulting GmbH
 personio	gasser-partner	AT	Voltida Energieprojekte GmbH
 personio	holzkern	AT	Holzkern
 personio	inovisco	DE	DIGOOH Media GmbH
-personio	kitro-ch	CH	Kitro Ch
+personio	kitro-ch	-	Kitro Ch
 personio	matrix42	-	Matrix42
 personio	meister	AT	MeisterLabs Software GmbH
 personio	memodo-gmbh	DE	Memodo GmbH
-personio	neeyo	-	neeyo Group
+personio	neeyo	DE	neeyo Group
 personio	neoom	AT	neoom.jobs.personio.com
 personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
 personio	own3d	AT	StreamTV Media GmbH

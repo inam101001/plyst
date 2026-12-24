@@ -49,7 +49,7 @@ ashby	linear	-	Linear
 ashby	lumilens	SG	Lumilens
 ashby	maneuver-marketing	SG	Maneuver Marketing
 ashby	menlo	SG	Menlo
-ashby	menlosecurity	US	Menlo Security
+ashby	menlosecurity	-	Menlo Security
 ashby	mistral.ai	FR	Mistral
 ashby	mobbin.com	SG	Mobbin
 ashby	monday.com	-	monday.com
@@ -95,9 +95,9 @@ ashby	xbowcareers	-	XBOW
 ashby	zuru	NZ	ZURU
 greenhouse	addepar1	-	Addepar
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	arizeai	US	Arize AI
-greenhouse	axiomtalentplatform	US	Axiom Talent Platform
+greenhouse	axiomtalentplatform	-	Axiom Talent Platform
 greenhouse	chainguard	US	Chainguard
 greenhouse	coinbase	US	Coinbase
 greenhouse	collibra	US	Collibra
@@ -187,5 +187,5 @@ workable	stakefish	-	stakefish
 workable	ten-group	-	Ten Group
 workable	valutico-2	-	Valutico
 workable	volga-partners	-	Volga Partners
-workable	weekday-1	-	Weekday AI
-workable	xenon7	-	Xenon7
+workable	weekday-1	US	Weekday AI
+workable	xenon7	US	Xenon7

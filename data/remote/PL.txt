@@ -105,7 +105,7 @@ ashby	oviva	CH	Oviva
 ashby	parker	US	Parker Group Inc
 ashby	patrianna	-	Patrianna
 ashby	Payward	US	Payward
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	playson	-	Playson
 ashby	plentific	GB	Plentific
@@ -152,7 +152,7 @@ ashby	the-global-talent-co	-	The Global Talent Co.
 ashby	toogoodtogo	-	Too Good To Go
 ashby	trading212	-	Trading212
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	uforce	GB	UFORCE
 ashby	uipath	-	UiPath
 ashby	universe	UA	Universe
@@ -181,7 +181,7 @@ greenhouse	affirm	-	Affirm
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	aura798	US	Aura
@@ -226,7 +226,7 @@ greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	jamf	-	Jamf
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	livecareer	IN	BOLD
 greenhouse	mariadbplc	-	MariaDB plc
 greenhouse	mesh	US	Mesh
@@ -319,7 +319,7 @@ lever	viseven	-	Viseven
 lever	weloglobal	-	Welo Global
 lever	westernacher	-	Westernacher Consulting
 lever	xtb	-	XTB
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	deck13	-	DECK 13 Interactive GmbH
 personio	elokon-gmbh	-	ELOKON Group
 personio	emil-group-gmbh	DE	emil-group-gmbh.jobs.personio.com
@@ -434,7 +434,7 @@ workable	covergo	-	CoverGo
 workable	crystalia-glass	-	Crystalia Glass
 workable	deblock	-	Deblock
 workable	dentons-europe	-	Dentons
-workable	devpro	BR	Dev.Pro
+workable	devpro	-	Dev.Pro
 workable	digital-control	US	Digital Control Inc.
 workable	domes-resorts	GR	Domes Resorts & Reserves
 workable	fabulousco	-	Fabulous
@@ -489,6 +489,6 @@ workable	trivium	-	Trivium
 workable	unit8	-	Unit8 SA
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	volga-partners	-	Volga Partners
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	xcelirate	-	Xcelirate
 workable	zyte	-	Zyte

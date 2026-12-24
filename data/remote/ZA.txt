@@ -26,7 +26,7 @@ ashby	notabene	US	Notabene
 ashby	orchard	US	Orchard Robotics
 ashby	ozow	ZA	Ozow
 ashby	pebl	-	Pebl
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	polygon-labs	US	Polygon Labs
 ashby	prevail-fund	US	Prevail Fund
@@ -45,7 +45,7 @@ ashby	xero	-	Xero
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	agency	-	Invisible Agency
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alu	RW	ALU
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
@@ -60,7 +60,7 @@ greenhouse	failte	US	Failte GH - Main Company
 greenhouse	flyzipline	US	Zipline
 greenhouse	freshprints	PH	Fresh Prints
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	minio	-	MinIO
 greenhouse	okx	-	OKX
 greenhouse	remotepeople	-	Remote People
@@ -131,7 +131,7 @@ workable	d2b-1	PH	D2B
 workable	division50	-	division50
 workable	dotactiv	ZA	DotActiv
 workable	elvtrcom	-	ELVTR
-workable	fairmoney	NG	FairMoney
+workable	fairmoney	-	FairMoney
 workable	fioneer	-	SAP Fioneer
 workable	fuku	-	Fuku
 workable	fusiontek	US	FusionTek

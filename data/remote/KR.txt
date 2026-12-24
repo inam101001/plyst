@@ -66,7 +66,6 @@ lever	telesat	CA	Telesat
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 lever	xsolla	-	Xsolla
-personio	neptune-software	-	Neptune Software
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	innovamarketinsights	-	Innova Market Insights
 recruitee	nearfieldinstruments1	NL	Nearfield Instruments
@@ -93,4 +92,4 @@ workable	pavago	-	Pavago
 workable	pulse-labs	-	Pulse Labs AI, Inc.
 workable	sideinc	-	Side
 workable	volga-partners	-	Volga Partners
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI

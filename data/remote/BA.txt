@@ -40,7 +40,7 @@ ashby	notabene	US	Notabene
 ashby	onhires	-	OnHires
 ashby	opsmill	-	OpsMill
 ashby	parker	US	Parker Group Inc
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	pocket	US	Pocket (YC W26)
 ashby	polygon-labs	US	Polygon Labs
@@ -55,7 +55,7 @@ ashby	supabase	US	Supabase
 ashby	testgorilla	-	TestGorilla
 ashby	textyess	IT	TextYess
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	vClusterLabs	US	vCluster Labs
 ashby	volta	-	Volta
 ashby	wand-ai	-	Wand Synthesis AI Inc
@@ -67,7 +67,7 @@ greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -96,7 +96,7 @@ greenhouse	humansignal	-	HumanSignal
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	mesh	US	Mesh
 greenhouse	minio	-	MinIO
 greenhouse	moovvhealthbv	-	Moovv Health BV
@@ -129,7 +129,7 @@ greenhouse	zencoder	-	Zencoder
 greenhouse	zenrows	-	Zenrows
 lever	rws	-	RWS TrainAI
 lever	weloglobal	-	Welo Global
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 teamtailor	bluestorm	GB	Dazzle: Commercial & Office Cleaning | London
 teamtailor	ebujobs	CH	EBU
 teamtailor	eerpoland	PL	EER Poland

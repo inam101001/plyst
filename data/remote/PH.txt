@@ -154,7 +154,6 @@ lever	traildsoftware	PH	Traildsoftware
 lever	tsmg	-	TSMG
 lever	ttecdigital	IN	TTEC Digital
 lever	weloglobal	-	Welo Global
-personio	neptune-software	-	Neptune Software
 personio	noventive	DE	noventive - IP securely protected
 recruitee	cctalent	PH	CC.Talent
 recruitee	denova	PH	Denova Consulting
@@ -201,7 +200,7 @@ teamtailor	weconnecttechnology	PH	WeConnect Technology (formerly known as Elabra
 workable	ai-acquisition	-	AI Acquisition
 workable	aidey	PH	Aidey
 workable	ajaia	US	AJAIA
-workable	ajaib	ID	Ajaib
+workable	ajaib	-	Ajaib
 workable	anavah-talent	PH	Anavah Talent
 workable	anypear	PH	Anypear
 workable	apply-superstaffjobs	PH	SuperStaff
@@ -227,7 +226,7 @@ workable	cube-asia	TH	Cube
 workable	cxg	-	CXG
 workable	d2b-1	PH	D2B
 workable	design-shopp	PH	Design Shopp
-workable	devpro	BR	Dev.Pro
+workable	devpro	-	Dev.Pro
 workable	donna	PH	Donna
 workable	eandd	PH	Elevate and Delegate
 workable	eatclub	AU	EatClub

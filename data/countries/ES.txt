@@ -73,7 +73,7 @@ greenhouse	airbnb	-	Airbnb
 greenhouse	aircallioinc	-	Aircall
 greenhouse	alarmcom	US	Alarm.com
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alpega	-	Alpega
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
@@ -95,7 +95,6 @@ greenhouse	bidease	-	Bidease
 greenhouse	bidmachine	ES	BidMachine
 greenhouse	blip-global	BR	Blip Global
 greenhouse	boomilp	-	Boomi
-greenhouse	burnt	US	XION
 greenhouse	bursonglobalcareers	-	Burson
 greenhouse	buynomics	-	Buynomics
 greenhouse	bvnk	-	BVNK
@@ -138,6 +137,7 @@ greenhouse	efihr	BE	OMP Careers
 greenhouse	elastic	-	Elastic
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	enginy	ES	Enginy
+greenhouse	eosfitness	US	EōS Fitness
 greenhouse	eqtpartners	-	EQT Group
 greenhouse	esri	US	Esri
 greenhouse	eucalyptus	-	Careers at Eucalyptus
@@ -245,7 +245,7 @@ greenhouse	portwest	-	Portwest
 greenhouse	powerdot	PT	Powerdot
 greenhouse	proton	-	Proton
 greenhouse	protonai	US	Proton.ai
-greenhouse	pubmatic	-	PubMatic
+greenhouse	pubmatic	US	PubMatic
 greenhouse	purestorage	US	Everpure
 greenhouse	quince	US	Quince
 greenhouse	quinstreet	US	QuinStreet
@@ -301,7 +301,7 @@ greenhouse	thunes	-	Thunes
 greenhouse	toloka	US	Toloka
 greenhouse	topsort	-	Topsort
 greenhouse	torq	US	Torq
-greenhouse	tracelinkinc	US	TraceLink, Inc
+greenhouse	tracelinkinc	IN	TraceLink, Inc
 greenhouse	tribalspain	ES	Tribal Worldwide Spain
 greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	ultratendency	-	Ultra Tendency
@@ -359,7 +359,7 @@ lever	larian	-	Larian Studios
 lever	lodgify	ES	Lodgify
 lever	moonpay	US	MoonPay
 lever	netlight	-	Netlight
-lever	octoenergy	-	Octopus Energy Group
+lever	octoenergy	GB	Octopus Energy Group
 lever	palantir	US	Palantir Technologies
 lever	prima	-	Prima
 lever	quantco-	US	QuantCo
@@ -517,9 +517,9 @@ manatal	yeah-global	-	Yeah! Global
 manatal	yurbbanhospitalitygroup	US	Yurbban Hospitality Group
 personio	7education	-	Sdui GmbH
 personio	adsquare	DE	adsquare GmbH
-personio	ailylabs	-	AilyLabs
+personio	ailylabs	ES	AilyLabs
 personio	aimplas	ES	Aimplas
-personio	aioo-tech	-	AiOO
+personio	aioo-tech	ES	AiOO
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	antares-consulting-1	-	Antares Consulting
 personio	arctempus	ES	Trabajos en Arctempus
@@ -582,7 +582,7 @@ personio	gus-germany	DE	Global University Systems GmbH
 personio	harren-group	-	Harren
 personio	hikrobot	-	Hikrobot Europe
 personio	hispavista-sl	ES	Trabajos en HISPAVISTA
-personio	hongfa-europe-gmbh	DE	Hongfa EUrope
+personio	hongfa-europe-gmbh	-	Hongfa EUrope
 personio	ibec	-	Ibec
 personio	ienai-space-personio	ES	IENAI SPACE
 personio	igtp	ES	IGTP
@@ -1032,7 +1032,7 @@ workable	ascendis-pharma	-	Ascendis Pharma
 workable	avomind	-	Avomind
 workable	belmond-uk-ltd	IT	Belmond
 workable	betterhomes	-	Betterhomes
-workable	centrient	IN	Centrient Pharmaceuticals Netherlands
+workable	centrient	-	Centrient Pharmaceuticals Netherlands
 workable	cloudfactory	-	CloudFactory
 workable	cloudtalk	-	Cloudtalk
 workable	crossbordertalents	-	Cross Border Talents

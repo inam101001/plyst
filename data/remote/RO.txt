@@ -64,7 +64,7 @@ ashby	onhires	-	OnHires
 ashby	opsmill	-	OpsMill
 ashby	oyster	-	Oyster
 ashby	parker	US	Parker Group Inc
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	playson	-	Playson
 ashby	pocket	US	Pocket (YC W26)
@@ -94,7 +94,7 @@ ashby	testgorilla	-	TestGorilla
 ashby	textyess	IT	TextYess
 ashby	the-global-talent-co	-	The Global Talent Co.
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	uipath	-	UiPath
 ashby	vClusterLabs	US	vCluster Labs
 ashby	verda	FI	Verda
@@ -109,7 +109,7 @@ greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -143,7 +143,7 @@ greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	interviewengineering	-	Interview Engineering
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	ledgy	GB	Ledgy
 greenhouse	mariadbplc	-	MariaDB plc
 greenhouse	mesh	US	Mesh
@@ -199,7 +199,7 @@ lever	viseven	-	Viseven
 lever	weloglobal	-	Welo Global
 personio	adorsys	-	adorsys GmbH
 personio	astormueller-ag	RO	Astormueller
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	deck13	-	DECK 13 Interactive GmbH
 personio	greencells-gmbh	-	Greencells Group
 personio	matrix42	-	Matrix42

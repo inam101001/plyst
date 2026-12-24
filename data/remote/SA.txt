@@ -21,7 +21,7 @@ ashby	lilt-production	-	LILT (Production)
 ashby	livekit	US	LiveKit
 ashby	lumaai	-	Luma
 ashby	notabene	US	Notabene
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	percona	-	Percona
 ashby	polygon-labs	US	Polygon Labs
 ashby	sarjai	SA	Sarj.ai
@@ -32,7 +32,7 @@ ashby	vClusterLabs	US	vCluster Labs
 ashby	wetravel	-	WeTravel
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	armada	US	Armada
 greenhouse	astspacemobile	US	AST SpaceMobile
@@ -45,7 +45,7 @@ greenhouse	edb	-	EDB
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fxpro	CY	FxPro
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	minio	-	MinIO
 greenhouse	okx	-	OKX
 greenhouse	remotepeople	-	Remote People

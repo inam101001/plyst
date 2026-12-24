@@ -26,7 +26,7 @@ greenhouse	aidocmedical	IL	Aidoc
 greenhouse	airbnb	-	Airbnb
 greenhouse	aksia	-	Aksia
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -35,7 +35,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	betsson	-	Betsson Group
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
-greenhouse	burnt	US	XION
 greenhouse	bvnk	-	BVNK
 greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
@@ -284,6 +283,7 @@ workable	agt-group-1	GR	AGT Group
 workable	alumil	GR	ALUMIL
 workable	antenna	GR	Antenna Group
 workable	apivita	GR	APIVITA S.A
+workable	apt-resources	AE	Apt Resources
 workable	aquamanager	GR	aquaManager
 workable	as-hellas	GR	AS HELLAS
 workable	assogroup	GR	Asso.subsea
@@ -486,4 +486,4 @@ workable	xtm	CA	XTM International
 workable	yodeck	GR	Yodeck
 workable	yourhero-douleutaras	GR	YourHero/Douleutaras
 workable	zeya	GR	Zeya
-workable	ziyut-al-adaa	IQ	Ziyut Al Adaa
+workable	ziyut-al-adaa	-	Ziyut Al Adaa

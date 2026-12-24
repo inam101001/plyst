@@ -94,7 +94,7 @@ ashby	ramp	US	Ramp
 ashby	remarcable-inc	-	Remarcable, Inc.
 ashby	Replicant	-	Replicant
 ashby	reteam	-	Reteam
-ashby	riveron	-	Riveron
+ashby	riveron	US	Riveron
 ashby	Runbook	US	Runbook
 ashby	safe	CA	Safe Software
 ashby	sardine	-	Sardine
@@ -151,7 +151,7 @@ greenhouse	alixpartners	-	AlixPartners
 greenhouse	allbright	CA	Allbright Life
 greenhouse	alliance	CA	Alliance
 greenhouse	aloyoga	US	ALO
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphafmcroles	-	Alpha Financial Markets Consulting
 greenhouse	alveole	CA	Alveole
 greenhouse	alveole-partnerships	-	Alveole Field Operations
@@ -190,7 +190,7 @@ greenhouse	autoscout24	DE	AutoScout24
 greenhouse	autotradercanada	CA	AutoTrader.ca
 greenhouse	auviknetworks	CA	Auvik Networks
 greenhouse	avetta	US	Avetta, LLC
-greenhouse	axiomtalentplatform	US	Axiom Talent Platform
+greenhouse	axiomtalentplatform	-	Axiom Talent Platform
 greenhouse	axon	US	Axon
 greenhouse	axonag	GB	AXON
 greenhouse	axonius	-	Axonius
@@ -287,7 +287,7 @@ greenhouse	daiyafoodsinc	CA	Daiya Foods Inc.
 greenhouse	danielshealth	US	Daniels Health
 greenhouse	danielshealthcanada	CA	Daniels Health Canada
 greenhouse	darkhorseemergency	CA	Darkhorse Emergency
-greenhouse	darkhorseviz	CA	Darkhorse Visualization
+greenhouse	darkhorseviz	-	Darkhorse Visualization
 greenhouse	databricks	US	Databricks
 greenhouse	dataiku	US	Dataiku
 greenhouse	datsolutions	US	DAT
@@ -351,7 +351,7 @@ greenhouse	flygreen	CA	Flygreen
 greenhouse	forbesbrosgroupofcompanies	CA	Forbes Bros. Group of Companies
 greenhouse	forgen	US	Forgen
 greenhouse	formaaiinc	CA	Forma.ai
-greenhouse	fusionhomes	CA	Fusion Homes
+greenhouse	fusionhomes	-	Fusion Homes
 greenhouse	gatewaydental	CA	Gateway Dental
 greenhouse	gatikaiinc	US	Gatik AI
 greenhouse	geotab	-	Geotab
@@ -422,12 +422,13 @@ greenhouse	keelinfrastructure	US	Keel Infrastructure
 greenhouse	kensingtontours	CA	Kensington
 greenhouse	keplergroup	US	Kepler Group
 greenhouse	kindsnacks	US	KIND Snacks
+greenhouse	knightscompaniesinc	US	Knight’s Companies Inc.
 greenhouse	koboldmetals	-	KoBold Metals
 greenhouse	konradgroup	-	Konrad
 greenhouse	kroon	CA	KROON Electric
 greenhouse	laboratoirertingscom	CA	RTINGS.com (FR)
 greenhouse	langanengineeringandenvironmentalservicesllc	US	Langan Engineering & Environmental Services
-greenhouse	lanternstudiosinc	-	Lantern
+greenhouse	lanternstudiosinc	CA	Lantern
 greenhouse	laportefr	CA	LAPORTE L.E.C.
 greenhouse	lasenza	CA	La Senza
 greenhouse	later	US	Later
@@ -540,7 +541,7 @@ greenhouse	prenuvo	US	Prenuvo
 greenhouse	procogia	-	ProCogia
 greenhouse	prolific	-	Prolific
 greenhouse	pslgroup	MX	P\S\L Group
-greenhouse	pubmatic	-	PubMatic
+greenhouse	pubmatic	US	PubMatic
 greenhouse	pulse	GB	Pulse Healthcare
 greenhouse	purestorage	US	Everpure
 greenhouse	quadbridge	CA	Quadbridge
@@ -638,7 +639,7 @@ greenhouse	tenstorrentuniversity	US	Tenstorrent University Jobs
 greenhouse	tenstorrentunlisted	-	Tenstorrent Unlisted/Referral Jobs
 greenhouse	terrestarsolutionsfr	CA	Terrestar
 greenhouse	terrestarsolutionsinc	CA	Terrestar Solutions
-greenhouse	textnowinc	CA	TextNow, Inc.
+greenhouse	textnowinc	-	TextNow, Inc.
 greenhouse	thanx	-	Thanx
 greenhouse	thebrattlegroup	US	The Brattle Group
 greenhouse	thejewishfederationsofnorthamerica	US	The Jewish Federations of North America
@@ -880,7 +881,7 @@ lever	USMobile	-	US Mobile
 lever	util-assist	CA	Util-Assist Inc.
 lever	valgenesis	IN	ValGenesis
 lever	vo2-group	FR	VO2 Group
-lever	vogo	-	Vogo
+lever	vogo	US	Vogo
 lever	waabi	US	Waabi
 lever	waremalcomb	US	Ware Malcomb
 lever	wattpad	US	WEBTOON Entertainment Inc. (Wattpad & WEBTOON Family of Brands)
@@ -1219,7 +1220,7 @@ workable	brc-group-inc	CA	BRC Group Inc.
 workable	burnoutbrands	US	Burnout Brands
 workable	cadmakers	CA	CadMakers
 workable	camtran	CA	Cam Tran
-workable	capgemini-insurance	IN	Capgemini
+workable	capgemini-insurance	-	Capgemini
 workable	carfair	US	Carfair
 workable	cascadia	CA	Cascadia Strategy Consulting Partners
 workable	channel-factory	-	Channel Factory
@@ -1339,7 +1340,7 @@ workable	ryse	US	RYSE Inc
 workable	sandyhillchc	CA	Sandy Hill Community Health Centre
 workable	sapsol-technologies-inc-7	-	Sapsol Technologies Inc
 workable	sarina-homes	CA	Sarina Homes
-workable	savvytalent	-	Savvy Talent
+workable	savvytalent	US	Savvy Talent
 workable	sideinc	-	Side
 workable	sidekicktool	CA	Sidekick
 workable	sidetrade	-	Sidetrade
@@ -1384,7 +1385,7 @@ workable	vlrc	CA	Vision Loss Rehabilitation Canada
 workable	voyago	CA	Voyago
 workable	waterworth	CA	Waterworth
 workable	we-are-social-1	-	We Are Social
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	wilconw	CA	Wilco Contractors Northwest Inc
 workable	winnipeg-football-club	CA	Winnipeg Football Club
 workable	wisedocs-ai	CA	Wisedocs AI

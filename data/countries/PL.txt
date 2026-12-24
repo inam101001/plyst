@@ -67,7 +67,7 @@ greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
 greenhouse	alarmcom	US	Alarm.com
 greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alpega	-	Alpega
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
@@ -88,7 +88,6 @@ greenhouse	billtrust2	-	Billtrust EU
 greenhouse	boomilp	-	Boomi
 greenhouse	boxinc	US	Box
 greenhouse	brainrocketltd	CY	BrainRocket
-greenhouse	burnt	US	XION
 greenhouse	bursonglobalcareers	-	Burson
 greenhouse	buynomics	-	Buynomics
 greenhouse	bvnk	-	BVNK
@@ -227,7 +226,7 @@ greenhouse	sohohouseco	-	Soho House & Co.
 greenhouse	solarwinds	US	SolarWinds
 greenhouse	solita	-	Solita
 greenhouse	sonymusiccareerspoland	PL	Sony Music Entertainment Poland
-greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
 greenhouse	sourceability	-	Sourceability
 greenhouse	spektrum	-	Spektrum
 greenhouse	sportygroup	-	Sporty Group
@@ -579,7 +578,7 @@ workable	d-ploy	-	D-ploy
 workable	dentons-europe	-	Dentons
 workable	emw	BE	EMW, Inc.
 workable	expereo	-	Expereo
-workable	fairmoney	NG	FairMoney
+workable	fairmoney	-	FairMoney
 workable	flexcompute	US	Flexcompute Inc.
 workable	footprint	PL	Footprint
 workable	getresponse	PL	GetResponse

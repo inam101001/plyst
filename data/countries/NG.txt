@@ -12,6 +12,7 @@ ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alnylampharmaceuticals	US	Alnylam Pharmaceuticals
 greenhouse	alxafrica	-	ALX Africa
 greenhouse	beaconpowerservices	GH	Beacon Power Services
 greenhouse	boomilp	-	Boomi
@@ -116,24 +117,24 @@ teamtailor	impactinitiatives	-	IMPACT Initiatives
 teamtailor	naffco	AE	NAFFCO
 teamtailor	solevo-1695109387	-	SOLEVO
 workable	access-bank	-	Access Bank PLC
-workable	alaro-city	NG	Alaro City
-workable	apex-network-1	-	Apex Network
+workable	alaro-city	-	Alaro City
+workable	apex-network-1	GH	Apex Network
 workable	capitalpartnersme	LB	Capital Partners
 workable	catilas-resources-limited	NG	Catilas Resources Limited
 workable	daystar-power-group	-	Daystar Power
 workable	eramtalent-1	SA	Eram Talent
 workable	evidence-action	-	Evidence Action
-workable	fairmoney	NG	FairMoney
-workable	firstepdcng	NG	FIRST Exploration & Petroleum Development Company
+workable	fairmoney	-	FairMoney
+workable	firstepdcng	-	FIRST Exploration & Petroleum Development Company
 workable	helium-health	NG	Helium Health
 workable	iita	ZM	International Institute of Tropical Agriculture(IITA)
-workable	kingmakers	NG	KingMakers
-workable	kuda	NG	Kuda Technologies Ltd
-workable	multigate	NG	Multigate
+workable	kingmakers	-	KingMakers
+workable	kuda	-	Kuda Technologies Ltd
+workable	multigate	-	Multigate
 workable	nutritionintl	-	Nutrition International
 workable	petroapp	EG	PetroApp
 workable	phillips-consulting	NG	Phillips Consulting
-workable	renmoney	NG	Renmoney
+workable	renmoney	RU	Renmoney
 workable	rentokil-initial	-	Rentokil Initial
 workable	streetchildcareers	-	Street Child
 workable	union-maritime	-	Union Maritime

@@ -25,7 +25,7 @@ ashby	oden-technologies	US	Oden Technologies
 ashby	outpostnow	GB	Outpost Technologies
 ashby	overview	-	Overview Corporation
 ashby	passport	-	Passport
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	planhat	-	Planhat
 ashby	pragmatike	-	Pragmatike
 ashby	rehire	AR	Rehire
@@ -53,7 +53,7 @@ greenhouse	aguila	MX	Aguila International Services, S. DE R. L DE C.V.
 greenhouse	airbnb	-	Airbnb
 greenhouse	aircallioinc	-	Aircall
 greenhouse	alertmedia	US	AlertMedia
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphafmcroles	-	Alpha Financial Markets Consulting
 greenhouse	alvys	-	Alvys
 greenhouse	anydesk	-	AnyDesk
@@ -70,7 +70,6 @@ greenhouse	aura798	US	Aura
 greenhouse	authenticbrandsgroup	-	Authentic Brands Group
 greenhouse	avepoint	-	AvePoint
 greenhouse	awin	-	Awin
-greenhouse	axial	-	Axial
 greenhouse	beyondone	MX	Beyond ONE
 greenhouse	binance	-	Binance
 greenhouse	blip-global	BR	Blip Global
@@ -208,7 +207,7 @@ greenhouse	privateidentity	US	Private Identity
 greenhouse	prolific	-	Prolific
 greenhouse	proyectosenmexycentroamerica	-	Médicos Sin Fronteras en México A.C [Proyectos en México y Centroamérica]
 greenhouse	pslgroup	MX	P\S\L Group
-greenhouse	pubmatic	-	PubMatic
+greenhouse	pubmatic	US	PubMatic
 greenhouse	qualio	-	Qualio
 greenhouse	qualtrics	US	Qualtrics
 greenhouse	quinstreet	US	QuinStreet
@@ -235,7 +234,7 @@ greenhouse	signifyd95	US	Signifyd
 greenhouse	simplepractice55	US	SimplePractice
 greenhouse	smartlyio	-	Smartly
 greenhouse	sohohouseco	-	Soho House & Co.
-greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
 greenhouse	sourceability	-	Sourceability
 greenhouse	spacexglobal	-	SpaceX_Global
 greenhouse	spin	MX	Spin Careers
@@ -552,13 +551,14 @@ teamtailor	topdoctors	ES	Top Doctors Group
 teamtailor	vdh	-	VON DER HEIDE
 workable	a2mac1	-	A2MAC1
 workable	alten-mexico-1	MX	ALTEN MÉXICO
+workable	apt-resources	AE	Apt Resources
 workable	arcos	MX	ARCOS
 workable	arkham-technologies	MX	Arkham Technologies
 workable	bakery-agency	MX	Bakery Agency
 workable	belmond-uk-ltd	IT	Belmond
 workable	birdman	MX	Birdman
 workable	boldr-1	-	Boldr
-workable	capgemini-insurance	IN	Capgemini
+workable	capgemini-insurance	-	Capgemini
 workable	carreraskiewitmx	MX	Kiewit Mexico
 workable	cesna-group-2	US	Cesna Recruitment
 workable	charger-logistics-inc	-	Charger Logistics Inc

@@ -39,7 +39,6 @@ lever	rws	-	RWS TrainAI
 lever	tsmg	-	TSMG
 lever	viseven	-	Viseven
 lever	weloglobal	-	Welo Global
-personio	neptune-software	-	Neptune Software
 recruitee	distribusiontechnologies	DE	Distribusion Technologies
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	novakidschool	GE	Novakid School
@@ -57,9 +56,9 @@ workable	covergo	-	CoverGo
 workable	cxg	-	CXG
 workable	euromonitor	-	Euromonitor
 workable	fpmarkets	-	FP Markets
-workable	fundingsocieties	-	Funding Societies | Modalku Group
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
 workable	gotymex	VN	GoTymeX
-workable	iglooinsure	-	Igloo
+workable	iglooinsure	VN	Igloo
 workable	intellecthq	-	Intellect
 workable	mercier-consultancy-group	GR	Mercier Consultancy Group
 workable	pavago	-	Pavago

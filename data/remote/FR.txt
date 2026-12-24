@@ -149,7 +149,7 @@ ashby	paradox	-	Paradox
 ashby	parker	US	Parker Group Inc
 ashby	parloa	DE	Parloa
 ashby	Pelico	FR	Pelico
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	pennylane	FR	Pennylane SAS
 ashby	percona	-	Percona
 ashby	photoroom	FR	Photoroom
@@ -196,7 +196,7 @@ ashby	The-Flex	DZ	The Flex
 ashby	toogoodtogo	-	Too Good To Go
 ashby	trainline	GB	Trainline
 ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	trilitech	GB	Trilitech
 ashby	twin-so	FR	Twin Labs
 ashby	vClusterLabs	US	vCluster Labs
@@ -226,7 +226,7 @@ greenhouse	airship	US	Airship
 greenhouse	akuity	US	Akuity
 greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	algolia	-	Algolia
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -266,7 +266,7 @@ greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	interviewengineering	-	Interview Engineering
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	mesh	US	Mesh
 greenhouse	minio	-	MinIO
 greenhouse	moovvhealthbv	-	Moovv Health BV
@@ -350,7 +350,7 @@ lever	weloglobal	-	Welo Global
 lever	Yassir	DZ	Yassir
 personio	1nce	-	1NCE
 personio	contabo	DE	Contabo GmbH
-personio	cycloid	-	Cycloid
+personio	cycloid	GB	Cycloid
 personio	deck13	-	DECK 13 Interactive GmbH
 personio	ecovacs-europe-gmbh	DE	Ecovacs Europe GmbH
 personio	ep-equipment-europe	DE	Ep Equipment EUrope
@@ -472,7 +472,7 @@ teamtailor	northstarnetwork-1711439398	US	North Star Network
 teamtailor	novarc	FR	Novarc
 teamtailor	owen	-	Owen
 teamtailor	paysend	GB	Paysend
-teamtailor	plissonneau	-	Plissonneau
+teamtailor	plissonneau	FR	Plissonneau
 teamtailor	proevolutionpro-1677599313	FR	PROEVOLUTION
 teamtailor	qargo-1711385673	-	Qargo
 teamtailor	qevlar-1721317262	-	Qevlar AI
@@ -497,7 +497,7 @@ teamtailor	voscours	FR	Vos Cours
 teamtailor	wemaintain-1711647498	-	WeMaintain
 teamtailor	yousign	FR	Yousign
 workable	aperture-london	GB	Aperture
-workable	archimed	-	ARCHIMED
+workable	archimed	FR	ARCHIMED
 workable	avomind	-	Avomind
 workable	azeus-convene	-	Azeus Convene
 workable	belmond-uk-ltd	IT	Belmond
@@ -530,6 +530,6 @@ workable	runware	-	Runware
 workable	rydoo	-	Rydoo
 workable	searoutes	FR	Searoutes
 workable	volga-partners	-	Volga Partners
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	workana-premium	-	Workana
 workable	zhejiang-dingli-machinery-co-dot-ltd	-	Zhejiang Dingli Machinery Co.,ltd

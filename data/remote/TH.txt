@@ -32,7 +32,6 @@ lever	rws	-	RWS TrainAI
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 personio	ling	TH	Ling
-personio	neptune-software	-	Neptune Software
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	pur	-	PUR
 recruitee	rebootmonkey	-	RM Staffing B.V.
@@ -45,7 +44,7 @@ teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
 teamtailor	remotepeople	-	Remote People
 teamtailor	smartrecruitment	PH	SmartRecruitment.com
 teamtailor	tradingview	-	TradingView
-workable	ajaib	ID	Ajaib
+workable	ajaib	-	Ajaib
 workable	arpu-telecommunication-services	EG	Arpu Telecommunication Services
 workable	azeus-convene	-	Azeus Convene
 workable	carazo-enterprise-sl	-	Carazo Enterprise SL
@@ -68,4 +67,4 @@ workable	supportyourapp	-	SupportYourApp
 workable	triptease	-	Triptease
 workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	volga-partners	-	Volga Partners
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI

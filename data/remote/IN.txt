@@ -141,7 +141,7 @@ ashby	Redis	-	Redis
 ashby	refoldai	IN	Refold AI
 ashby	revenuebase-inc	US	RevenueBase Inc
 ashby	Rhythms	IN	Rhythms
-ashby	riveron	-	Riveron
+ashby	riveron	US	Riveron
 ashby	rojointegrations	-	Rojo Integrations
 ashby	sardine	-	Sardine
 ashby	secfix	DE	Secfix
@@ -187,7 +187,7 @@ greenhouse	acklenavenue	-	Acklen Avenue
 greenhouse	airbnb	-	Airbnb
 greenhouse	ajboggs	US	AJ Boggs/ProPower
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphasense	-	AlphaSense
 greenhouse	alphasenseindia	IN	AlphaSense India
 greenhouse	anaplan	-	Anaplan
@@ -230,7 +230,7 @@ greenhouse	interviewengineering	-	Interview Engineering
 greenhouse	jamf	-	Jamf
 greenhouse	jumio	-	Jumio
 greenhouse	karat	US	Karat
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	labelbox	US	Labelbox
 greenhouse	lumimeds	US	Lumimeds
 greenhouse	mariadbplc	-	MariaDB plc
@@ -253,7 +253,7 @@ greenhouse	prathaminternational	IN	Pratham International
 greenhouse	praxisprecisionmedicines	US	Praxis Precision Medicines, Inc.
 greenhouse	precisionaq	US	Precision AQ
 greenhouse	precisionmedicinegroup	US	Precision Medicine Group
-greenhouse	pubmatic	-	PubMatic
+greenhouse	pubmatic	US	PubMatic
 greenhouse	remotepeople	-	Remote People
 greenhouse	remotewoman	-	Remote Woman
 greenhouse	samainc	IN	Sama
@@ -339,14 +339,13 @@ lever	tryjeeves	-	Jeeves
 lever	tsmg	-	TSMG
 lever	ttecdigital	IN	TTEC Digital
 lever	unlimit	-	Unlimit
-lever	vendavo	IN	Vendavo
+lever	vendavo	-	Vendavo
 lever	viseven	-	Viseven
 lever	weekdayworks	IN	Weekday
 lever	weloglobal	-	Welo Global
 lever	westernacher	-	Westernacher Consulting
 lever	zimperium	-	Zimperium
 personio	cuculus-gmbh	IN	Cuculus
-personio	neptune-software	-	Neptune Software
 personio	openprovider	IN	Openprovider
 recruitee	aidigital	-	AI Digital
 recruitee	career.dbfinancial.ae	-	DB Financial
@@ -397,7 +396,7 @@ workable	2070health	IN	2070Health
 workable	99brightminds	JO	99brightminds
 workable	accurant	US	Accurant International
 workable	ajaia	US	AJAIA
-workable	anaqua	IN	Anaqua
+workable	anaqua	-	Anaqua
 workable	apna	IN	Apna
 workable	arcsen	EG	Arcsen
 workable	avomind	-	Avomind
@@ -406,12 +405,12 @@ workable	blackstone-eit-2	AE	BlackStone eIT
 workable	bridge33capital	US	Bridge33 Capital
 workable	bystadium	IN	Stadium
 workable	can-i-build	-	Canibuild Au Pty Ltd
-workable	capgemini-insurance	IN	Capgemini
+workable	capgemini-insurance	-	Capgemini
 workable	careers-at-sleek	-	Sleek
 workable	cequens	EG	CEQUENS
 workable	chaingpt	-	ChainGPT
 workable	cimmyt-1	MX	CIMMYT
-workable	civica-uk-ltd-1	-	Civica
+workable	civica-uk-ltd-1	GB	Civica
 workable	climate-catalyst-1	IN	Climate Catalyst
 workable	cloudstuff	IN	Trackier
 workable	codeninjapk	SA	CodeNinja
@@ -427,14 +426,14 @@ workable	esselenvironmental	US	Essel
 workable	euromonitor	-	Euromonitor
 workable	fioneer	-	SAP Fioneer
 workable	flosum	-	Flosum
-workable	fortanix	IN	Fortanix
+workable	fortanix	-	Fortanix
 workable	g-mass	GB	G MASS
 workable	genetec-inc	CA	Genetec
 workable	gigmos	IN	Gigmo Solutions
 workable	gramian	-	Gramian Consulting Group
 workable	gridlines	-	Gridlines
 workable	groundtruth	-	GroundTruth
-workable	gsstech-group	IN	GSSTech Group
+workable	gsstech-group	AE	GSSTech Group
 workable	gtech	AE	GTECH Information Technology LLC
 workable	hirehawk	-	HireHawk
 workable	huzzle	-	Huzzle
@@ -443,7 +442,7 @@ workable	intellecthq	-	Intellect
 workable	invygo	EG	invygo
 workable	irth-solutions	US	Irth Solutions
 workable	joincheckmate1	US	Checkmate
-workable	jove	IN	JoVE
+workable	jove	-	JoVE
 workable	kaizenams	AE	Kaizen Asset Management Services
 workable	keywords-intl1	-	Keywords Studios
 workable	kooner-fleet-management-solutions	US	Kooner Fleet Management Solutions
@@ -459,7 +458,7 @@ workable	mrsool-3	IN	Mrsool
 workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	mydbsync	-	DBSync Inc
 workable	niva-health-2	US	NIVA Health
-workable	origin-10x	IN	Origin
+workable	origin-10x	US	Origin
 workable	osa	-	Outsourcing Advantage
 workable	packtpublishing	IN	Packt
 workable	pavago	-	Pavago
@@ -467,11 +466,11 @@ workable	peoplecert	GR	PEOPLECERT
 workable	pixelogicmedia	-	Pixelogic Media Partners, LLC
 workable	platinum-list	-	Platinumlist
 workable	portainer	IN	Portainer.io
-workable	proarch-3	IN	ProArch
+workable	proarch-3	US	ProArch
 workable	proficio-inc	US	Proficio
 workable	prox-works	IN	Proximity Works
-workable	quanticate	IN	Quanticate
-workable	raspberrypifoundation	-	Raspberry Pi Foundation
+workable	quanticate	GB	Quanticate
+workable	raspberrypifoundation	GB	Raspberry Pi Foundation
 workable	rolling-arrays-consulting	-	Rolling Arrays - Consulting
 workable	royal-ocean-marine	SG	Royal Ocean Marine
 workable	sago-group	US	Sago
@@ -496,8 +495,8 @@ workable	velsera	US	Velsera
 workable	volga-partners	-	Volga Partners
 workable	wati-dot-i-o	-	WATI.io
 workable	weatherbug	IN	WeatherBug
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	workforceoptimizer	-	Workforce Optimizer Pte Ltd
-workable	xenon7	-	Xenon7
+workable	xenon7	US	Xenon7
 workable	xponentiate	IN	xponentiate
 workable	zenara-health	IN	Zenara Health

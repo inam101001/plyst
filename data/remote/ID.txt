@@ -32,7 +32,6 @@ lever	pocketfm	-	Pocket Entertainment Corp
 lever	rws	-	RWS TrainAI
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
-personio	neptune-software	-	Neptune Software
 personio	sfc	-	SFC
 recruitee	consultdss	-	dss+
 recruitee	eworgmbh	-	EWOR GmbH
@@ -48,12 +47,12 @@ teamtailor	revalue	-	Revalue
 teamtailor	smartrecruitment	PH	SmartRecruitment.com
 teamtailor	sperton	-	Sperton Global AS
 teamtailor	writeedge	-	Write Edge
-workable	ajaib	ID	Ajaib
-workable	amartha	ID	Amartha
+workable	ajaib	-	Ajaib
+workable	amartha	CN	Amartha
 workable	avomind	-	Avomind
 workable	azeus-convene	-	Azeus Convene
 workable	bit-by-bit-inc	-	Bit by Bit Inc
-workable	botsync-1	IN	Botsync
+workable	botsync-1	-	Botsync
 workable	caddi	-	CADDi
 workable	chemin	MY	Chemin
 workable	climateworks-foundation-1	-	ClimateWorks Foundation

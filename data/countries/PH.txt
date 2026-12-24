@@ -85,7 +85,6 @@ greenhouse	moneysmart	SG	MoneySmart Group
 greenhouse	mytechnologyinc	US	My Technology, Inc.
 greenhouse	nasdaq	-	Nasdaq
 greenhouse	netskope	-	Netskope
-greenhouse	neu	US	Fora
 greenhouse	neweratech	US	New Era Technology
 greenhouse	neweratechph	PH	New Era Technology PH
 greenhouse	nice	-	NICE
@@ -112,7 +111,7 @@ greenhouse	shinvestmentsllc	US	Seneca Holdings
 greenhouse	silversky	-	SilverSky
 greenhouse	smartlyio	-	Smartly
 greenhouse	solarwinds	US	SolarWinds
-greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
 greenhouse	spauldingridge	IN	Spaulding Ridge
 greenhouse	sterlingtonpllc	-	Sterlington, PLLC
 greenhouse	taxvalet	PH	TaxValet
@@ -472,7 +471,7 @@ workable	freelancer	-	Freelancer.com
 workable	fuku	-	Fuku
 workable	gavin-zickerman-quinton-samuels-operations	US	G.Z.Q.S.O.
 workable	hunt-st	PH	Hunt St
-workable	iglooinsure	-	Igloo
+workable	iglooinsure	VN	Igloo
 workable	intellecthq	-	Intellect
 workable	ista-2	PH	ISTA Personnel Solutions
 workable	itrs	GB	ITRS
@@ -505,8 +504,8 @@ workable	umpisa-inc	PH	Umpisa Inc.
 workable	universally-speaking	-	Universally Speaking
 workable	vbp	PH	VBP
 workable	waterorg	-	Water.org
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	with-intelligence	PH	With Intelligence
 workable	workforceoptimizer	-	Workforce Optimizer Pte Ltd
 workable	xcellink	SG	Xcellink Pte Ltd
-workable	youtrip	-	YouTrip
+workable	youtrip	SG	YouTrip

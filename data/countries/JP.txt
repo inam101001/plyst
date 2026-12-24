@@ -23,7 +23,7 @@ ashby	kimarutalent	US	KIMARU Talent
 ashby	kraken.com	US	Kraken
 ashby	legora	-	Legora AB
 ashby	Mapbox	-	Mapbox
-ashby	menlosecurity	US	Menlo Security
+ashby	menlosecurity	-	Menlo Security
 ashby	miro	-	Miro
 ashby	nano-qt	JP	Nanofiber Quantum Technologies, Inc.
 ashby	netgear	IN	NETGEAR
@@ -189,7 +189,6 @@ greenhouse	nasdaq	-	Nasdaq
 greenhouse	nebius	-	Nebius
 greenhouse	netcracker	-	Netcracker
 greenhouse	netskope	-	Netskope
-greenhouse	neu	US	Fora
 greenhouse	newrelic	-	New Relic
 greenhouse	nex	HK	Nex
 greenhouse	nice	-	NICE
@@ -318,7 +317,7 @@ lever	matchgroup	US	Match Group
 lever	megaport	-	Megaport
 lever	mujininc	JP	Mujin
 lever	novaspace	FR	Novaspace
-lever	octoenergy	-	Octopus Energy Group
+lever	octoenergy	GB	Octopus Energy Group
 lever	pacificoenergy	JP	Pacifico Energy
 lever	palantir	US	Palantir Technologies
 lever	pinkoi	TW	Pinkoi
@@ -444,7 +443,7 @@ teamtailor	volue	-	Volue
 teamtailor	wsa3	-	WSA APAC
 workable	a2mac1	-	A2MAC1
 workable	ai-robot-association	JP	AI Robot Association
-workable	anaqua	IN	Anaqua
+workable	anaqua	-	Anaqua
 workable	apm-monaco	-	APM Monaco
 workable	avomind	-	Avomind
 workable	c-serv	-	C-Serv

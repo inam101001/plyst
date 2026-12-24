@@ -57,7 +57,6 @@ greenhouse	moneyherogroup	-	MoneyHero Group
 greenhouse	mongodb	-	MongoDB
 greenhouse	monks	-	Monks
 greenhouse	nebius	-	Nebius
-greenhouse	neu	US	Fora
 greenhouse	nintex	US	Nintex
 greenhouse	nuitee	-	Nuitée
 greenhouse	okx	-	OKX
@@ -73,7 +72,7 @@ greenhouse	simplifynext	SG	SimplifyNext
 greenhouse	sitimecorporation	-	SiTime
 greenhouse	solarwinds	US	SolarWinds
 greenhouse	sonyinteractiveentertainmentglobal	US	PlayStation Global
-greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
 greenhouse	srm	-	S-RM
 greenhouse	straitsx	-	StraitsX
 greenhouse	stripe	-	Stripe
@@ -307,7 +306,7 @@ workable	avomind	-	Avomind
 workable	azeus-convene	-	Azeus Convene
 workable	belmond-uk-ltd	IT	Belmond
 workable	bid-operations	MY	BID Operations
-workable	botsync-1	IN	Botsync
+workable	botsync-1	-	Botsync
 workable	carma-1	-	CARMA
 workable	chemin	MY	Chemin
 workable	clinigen	-	Clinigen
@@ -325,10 +324,10 @@ workable	eramtalent-1	SA	Eram Talent
 workable	esr-group	SG	ESR Group
 workable	first-circle	PH	First Circle
 workable	fuku	-	Fuku
-workable	fundingsocieties	-	Funding Societies | Modalku Group
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
 workable	gbg	-	GBG
 workable	halo-industries	US	Halo Industries, Inc.
-workable	iglooinsure	-	Igloo
+workable	iglooinsure	VN	Igloo
 workable	informed-solutions	GB	Informed
 workable	infosys-singaporeand-australia	SG	Infosys Singapore & Australia
 workable	insidersecurity	MY	InsiderSecurity
@@ -350,7 +349,7 @@ workable	rolling-arrays-consulting	-	Rolling Arrays - Consulting
 workable	royal-ocean-marine	SG	Royal Ocean Marine
 workable	sideinc	-	Side
 workable	talent-trader-group	SG	Talent Trader Group
-workable	teleport-careers	-	Teleport
+workable	teleport-careers	MY	Teleport
 workable	trade-nation	-	Trade Nation
 workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	unisongroup	-	Unison Group
@@ -359,4 +358,4 @@ workable	vita-green	CN	Vita Green Health Product Company Limited
 workable	worldfish	MY	WorldFish
 workable	xcellink	SG	Xcellink Pte Ltd
 workable	xtremax-pte-ltd	SG	Xtremax Pte. Ltd.
-workable	youtrip	-	YouTrip
+workable	youtrip	SG	YouTrip

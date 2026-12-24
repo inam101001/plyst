@@ -60,7 +60,7 @@ ashby	Outsmart	US	Outsmart
 ashby	owner	-	Owner.com
 ashby	partsbase	US	PartsBase Inc.
 ashby	pasito	US	Pasito
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	Pocket%20Worlds	US	Pocket Worlds
 ashby	polygon-labs	US	Polygon Labs
 ashby	pragmatike	-	Pragmatike
@@ -97,7 +97,7 @@ greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	acklenavenue	-	Acklen Avenue
 greenhouse	admios	-	Admios Jobs
 greenhouse	agency	-	Invisible Agency
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphalion	CO	Alphalion
 greenhouse	altisales	-	AltiSales
 greenhouse	amperity	US	Amperity
@@ -115,7 +115,7 @@ greenhouse	freshprints	PH	Fresh Prints
 greenhouse	geniussports	-	Genius Sports
 greenhouse	homeward	US	Homeward
 greenhouse	interviewengineering	-	Interview Engineering
-greenhouse	kayzen	US	Kayzen
+greenhouse	kayzen	-	Kayzen
 greenhouse	launchpotato	US	Launch Potato
 greenhouse	lifted	-	Lifted
 greenhouse	lumimeds	US	Lumimeds
@@ -198,7 +198,7 @@ teamtailor	suessa	AR	Suessa
 teamtailor	tribebuilders	-	Tribe Wellness
 workable	acclaro	-	Acclaro
 workable	alabama-solutions	UY	Alabama Solutions
-workable	azumo	-	Azumo
+workable	azumo	AR	Azumo
 workable	beon	AR	BEON.tech
 workable	blue-altair	IN	Blue Altair
 workable	blue-stout	-	Blue Stout
@@ -217,7 +217,7 @@ workable	eandd	PH	Elevate and Delegate
 workable	first-principles	-	First Principles
 workable	flosum	-	Flosum
 workable	followoz	-	OZ Digital LLC
-workable	fpm-global	-	FPM Global
+workable	fpm-global	AR	FPM Global
 workable	fpmarkets	-	FP Markets
 workable	freelance-latin-america	VE	Freelance Latin America
 workable	fromdayone	-	From Day One, Inc.
@@ -228,7 +228,7 @@ workable	hire-overseas	PH	Hire Overseas
 workable	huzzle	-	Huzzle
 workable	imachines	-	Intuition Machines, Inc.
 workable	interlaced	US	Interlaced
-workable	jove	IN	JoVE
+workable	jove	-	JoVE
 workable	keywords-intl1	-	Keywords Studios
 workable	lago-1	PH	Lago
 workable	lawofficesofsabrinali	-	Law Offices of Sabrina Li
@@ -247,9 +247,9 @@ workable	remote-talent-latam	-	Remote Talent LATAM
 workable	rockstar-3	US	Rockstar
 workable	scalesource-1	-	Scalesource
 workable	shadow-light-studios	-	Shadow Light Studios
-workable	stackbuilders	-	Stack Builders
+workable	stackbuilders	EC	Stack Builders
 workable	stafi	-	Voxidea-Stafi
-workable	super-speciosa	-	Super Speciosa
+workable	super-speciosa	US	Super Speciosa
 workable	supportyourapp	-	SupportYourApp
 workable	surglobal	-	Sur
 workable	sweat-pants-agency	-	Sweat Pants Agency
@@ -262,7 +262,7 @@ workable	valatam	-	Valatam
 workable	valsoft-corp	-	Valsoft Corporation
 workable	wallstreetquants	AR	WallStreetQuants
 workable	wati-dot-i-o	-	WATI.io
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	wifi-tribe	GB	WiFi Tribe
 workable	workana-premium	-	Workana
 workable	wpt-global	-	WPT Global

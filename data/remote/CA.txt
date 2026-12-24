@@ -64,7 +64,7 @@ ashby	dedale-intelligence	-	Dedale Intelligence
 ashby	deepgram	US	Deepgram
 ashby	delos-data	US	Delos Data Inc
 ashby	didero	-	Didero
-ashby	directive	-	Directive
+ashby	directive	CA	Directive
 ashby	disco	CA	Disco
 ashby	docebo	-	Docebo
 ashby	docker	US	Docker
@@ -153,7 +153,7 @@ ashby	marqeta-inc	US	Marqeta
 ashby	masabi	-	Masabi
 ashby	maya-htt	CA	Maya HTT
 ashby	mecka.ai	US	Mecka
-ashby	menlosecurity	US	Menlo Security
+ashby	menlosecurity	-	Menlo Security
 ashby	meow	US	Meow
 ashby	meter	US	Meter
 ashby	method-crm	CA	Method Integration Inc.
@@ -211,7 +211,7 @@ ashby	Replicant	-	Replicant
 ashby	resq	US	ResQ
 ashby	rewind	CA	Rewind
 ashby	river	US	River
-ashby	riveron	-	Riveron
+ashby	riveron	US	Riveron
 ashby	rivianvw.tech	US	Rivian and Volkswagen Group Technologies
 ashby	Rose%20Rocket	CA	Rose Rocket
 ashby	safe	CA	Safe Software
@@ -269,7 +269,7 @@ ashby	toolbx	CA	TOOLBX
 ashby	top-hat	CA	Top Hat
 ashby	tradeify	US	Tradeify
 ashby	tradinghub	GB	TradingHub
-ashby	trener-robotics	US	Trener
+ashby	trener-robotics	-	Trener
 ashby	Trexo%20Robotics	US	Trexo Robotics
 ashby	trulioo	CA	Trulioo
 ashby	turbopuffer	-	turbopuffer
@@ -306,7 +306,7 @@ greenhouse	addepar1	-	Addepar
 greenhouse	affirm	-	Affirm
 greenhouse	agency	-	Invisible Agency
 greenhouse	aligned	IL	Aligned
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphasense	-	AlphaSense
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	anthropic	US	Anthropic
@@ -315,7 +315,7 @@ greenhouse	archera	US	Archera
 greenhouse	archlynkllc	IN	ArchLynk
 greenhouse	array	US	Array
 greenhouse	autotradercanada	CA	AutoTrader.ca
-greenhouse	axiomtalentplatform	US	Axiom Talent Platform
+greenhouse	axiomtalentplatform	-	Axiom Talent Platform
 greenhouse	axon	US	Axon
 greenhouse	bestpass	US	Fleetworthy
 greenhouse	beyondtrust	US	BeyondTrust
@@ -688,7 +688,7 @@ workable	impact-clients	-	Impact Clients
 workable	intelligentchange	-	Intelligent Change
 workable	intersog-na	CA	Intersog
 workable	john-brooks-company	CA	John Brooks Company
-workable	jove	IN	JoVE
+workable	jove	-	JoVE
 workable	keycafe	-	Keycafe
 workable	keywords-intl1	-	Keywords Studios
 workable	laravel	-	Laravel
@@ -718,8 +718,8 @@ workable	risingedgegroup	CA	Rising Edge Group
 workable	ryse	US	RYSE Inc
 workable	samacoaching	GB	Sama
 workable	sapsol-technologies-inc-7	-	Sapsol Technologies Inc
-workable	savvytalent	-	Savvy Talent
-workable	shift-collab	CA	Shift Collab
+workable	savvytalent	US	Savvy Talent
+workable	shift-collab	-	Shift Collab
 workable	shiftcare	AU	ShiftCare
 workable	sideinc	-	Side
 workable	sidekicktool	CA	Sidekick
@@ -750,7 +750,7 @@ workable	victor-energy	-	Victor Energy
 workable	volga-partners	-	Volga Partners
 workable	wateraid	GB	WaterAid
 workable	wealth-without-wallstreet	US	Wealth Without Wallstreet
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	xtm	CA	XTM International
 workable	zaelab	MX	Zaelab
 workable	zirtual-llc	US	Zirtual

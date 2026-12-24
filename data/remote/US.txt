@@ -116,7 +116,7 @@ ashby	amplitude	US	Amplitude
 ashby	anatomy-financial	US	Anatomy Financial
 ashby	ande	US	Ande
 ashby	andel	US	Andel
-ashby	andromeda	-	Andromeda Cluster
+ashby	andromeda	US	Andromeda Cluster
 ashby	angi	US	Angi
 ashby	anglehealth	US	Angle Health
 ashby	ankar	GB	Ankar
@@ -177,7 +177,7 @@ ashby	aryahealth.ai	US	Arya Health
 ashby	ascertain	US	Ascertain
 ashby	Ashby	-	Ashby
 ashby	asimov	US	Asimov
-ashby	aso-careers	US	Agresta, Storms & O’Leary, PC
+ashby	aso-careers	-	Agresta, Storms & O’Leary, PC
 ashby	assemble	US	Assemble
 ashby	assembledhq	US	Assembled
 ashby	assembly	US	Assembly
@@ -594,7 +594,7 @@ ashby	dialogica	US	Dialogica
 ashby	didero	-	Didero
 ashby	digacore	US	Digacore Technology Consulting
 ashby	dili	US	Dili
-ashby	directive	-	Directive
+ashby	directive	CA	Directive
 ashby	Discern	US	Discern Inc.
 ashby	displai	US	Displai
 ashby	distributor-wire-cable	US	Distributor Wire & Cable
@@ -779,7 +779,7 @@ ashby	fluidstack	US	Fluidstack
 ashby	FlutterFlow	US	FlutterFlow
 ashby	focal	US	Focal
 ashby	focus	US	Focus
-ashby	focused	DE	Focused
+ashby	focused	US	Focused
 ashby	foley	US	Foley
 ashby	folio	US	Folio
 ashby	fonoa	-	Fonoa
@@ -1272,7 +1272,7 @@ ashby	meetmarvin	US	Marvin Behavioral Health
 ashby	megazone	US	Megazone Cloud US
 ashby	Melio-payments	US	Melio from Xero
 ashby	mend-io	-	Mend.io
-ashby	menlosecurity	US	Menlo Security
+ashby	menlosecurity	-	Menlo Security
 ashby	mentava	US	Mentava
 ashby	mento	US	Mento
 ashby	meow	US	Meow
@@ -1404,7 +1404,7 @@ ashby	notabene	US	Notabene
 ashby	notable	US	Notable
 ashby	notion	US	Notion
 ashby	noto	US	Noto
-ashby	nousresearch	-	Nous Research
+ashby	nousresearch	US	Nous Research
 ashby	nova-talent	US	Nova Talent
 ashby	novaintelligence	US	Nova Intelligence
 ashby	novellia	US	Novellia
@@ -1552,7 +1552,7 @@ ashby	Pearmill	CA	Pearmill
 ashby	pearpop	US	Pearpop
 ashby	pebl	-	Pebl
 ashby	Pelico	FR	Pelico
-ashby	pencil	US	Pencil
+ashby	pencil	-	Pencil
 ashby	people-culture-talent	US	People Culture Talent
 ashby	people-data-labs	US	People Data Labs
 ashby	peopleloop	US	PeopleLoop
@@ -1779,7 +1779,7 @@ ashby	rilla	US	Rilla
 ashby	rillet	US	Rillet
 ashby	rime	US	Rime Labs
 ashby	river	US	River
-ashby	riveron	-	Riveron
+ashby	riveron	US	Riveron
 ashby	rivia	CH	Rivia
 ashby	rivianvw.tech	US	Rivian and Volkswagen Group Technologies
 ashby	Roadrunner	US	Roadrunner
@@ -2415,6 +2415,7 @@ greenhouse	acryldata	US	DataHub
 greenhouse	acuitymd	US	AcuityMD
 greenhouse	acutechgroupinc	-	AcuTech Group, Inc.
 greenhouse	adapter	US	Adapter
+greenhouse	adaptivebiotechnologies	US	Adaptive Biotechnologies
 greenhouse	adcouncil	US	the Ad Council
 greenhouse	addepar1	-	Addepar
 greenhouse	adswerveinc	US	Adswerve, Inc
@@ -2454,7 +2455,7 @@ greenhouse	algolia	-	Algolia
 greenhouse	aligned	IL	Aligned
 greenhouse	allego	US	Allego
 greenhouse	alloy	US	Alloy
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alphafmcroles	-	Alpha Financial Markets Consulting
 greenhouse	alphasense	-	AlphaSense
 greenhouse	altruist	US	Altruist
@@ -2543,7 +2544,7 @@ greenhouse	avetta	US	Avetta, LLC
 greenhouse	aviary	US	Aviary
 greenhouse	avomdincdbaavo	US	Avo
 greenhouse	aweber	US	AWeber
-greenhouse	axiomtalentplatform	US	Axiom Talent Platform
+greenhouse	axiomtalentplatform	-	Axiom Talent Platform
 greenhouse	axios	US	Axios
 greenhouse	axisteletherapy	US	AXIS Teletherapy
 greenhouse	axogen	US	Axogen
@@ -3109,7 +3110,7 @@ greenhouse	kotterinternational	US	Kotter
 greenhouse	kuraoncology	US	Kura Oncology
 greenhouse	labelbox	US	Labelbox
 greenhouse	ladder33	US	Ladder
-greenhouse	lanternstudiosinc	-	Lantern
+greenhouse	lanternstudiosinc	CA	Lantern
 greenhouse	lastpass	US	LastPass
 greenhouse	later	US	Later
 greenhouse	latitude	US	Latitude AI
@@ -3475,6 +3476,7 @@ greenhouse	rvohealth	US	RVO Health
 greenhouse	rxsense	US	RxSense
 greenhouse	sagansystems	US	Gladly
 greenhouse	sage49	US	Sage
+greenhouse	sagecorps	US	Sage Corps Program Applications
 greenhouse	sagehomeloanscorporation	US	Sage Home Loans Corporation
 greenhouse	salesloft	US	Salesloft
 greenhouse	salsify	-	Salsify
@@ -3528,7 +3530,7 @@ greenhouse	solera	US	Solera Health
 greenhouse	soloioinc	US	Solo.io, Inc.
 greenhouse	sonicwall	IN	SonicWall
 greenhouse	sonyinteractiveentertainmentglobal	US	PlayStation Global
-greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
 greenhouse	sourcewhale	US	SourceWhale
 greenhouse	spacex	US	SpaceX
 greenhouse	spauldingridge	IN	Spaulding Ridge
@@ -3642,7 +3644,7 @@ greenhouse	torcrobotics	US	Torc Robotics
 greenhouse	townsquaremedia	US	Townsquare Media
 greenhouse	tpcengineeringholdingsllc	US	Trexon
 greenhouse	tpreducationllc	US	TPR Education, LLC
-greenhouse	tracelinkinc	US	TraceLink, Inc
+greenhouse	tracelinkinc	IN	TraceLink, Inc
 greenhouse	tract	US	Tract
 greenhouse	tractcapitalmanagementlp	US	Tract Capital Management, LP
 greenhouse	transmitsecurity	IL	Transmit Security
@@ -3944,7 +3946,7 @@ lever	chipping-concrete	US	TurFresh
 lever	chownow	US	ChowNow
 lever	ciandt	BR	CI&T
 lever	cimgroup	US	CIM Group, LP
-lever	cin7	-	Cin7
+lever	cin7	US	Cin7
 lever	circadiahealth	US	Circadia Health
 lever	cirrus	US	Cirrus Logic
 lever	clarifyhealth	US	Clarify Health
@@ -4558,7 +4560,7 @@ lever	valiantys	-	Valiantys
 lever	valiantysfederal	US	Valiantys Federal
 lever	velaura	US	Velaura
 lever	velo3d	US	Velo3D
-lever	vendavo	IN	Vendavo
+lever	vendavo	-	Vendavo
 lever	venusaero	US	Venus Aerospace
 lever	vergesense	US	VergeSense
 lever	verifiable	US	Verifiable
@@ -4687,7 +4689,7 @@ personio	impactacoustic	-	ImpactAcoustic
 personio	implico-gmbh	DE	Implico
 personio	jedox	-	Jedox GmbH
 personio	knime	DE	KNIME GmbH
-personio	laserhub-gmbh	US	laserhub-gmbh.jobs.personio.com
+personio	laserhub-gmbh	-	laserhub-gmbh.jobs.personio.com
 personio	liveeo-gmbh	-	LiveEO GmbH
 personio	maltego	DE	Maltego Technologies GmbH
 personio	mogenius	DE	mogenius.jobs.personio.com
@@ -4703,7 +4705,7 @@ personio	powerfulmedical	SK	Powerfulmedical
 personio	rrcpowersolutions	DE	RRC power solutions GmbH
 personio	smartmicro	DE	smartmicro.jobs.personio.com
 personio	spread-gmbh	DE	SPREAD
-personio	stoerk-tronic	-	Störk-Tronic
+personio	stoerk-tronic	DE	Störk-Tronic
 personio	teamative	DE	teamative Germany GmbH
 personio	twaice	-	Twaice
 personio	ultralytics	ES	Ultralytics
@@ -5135,7 +5137,7 @@ workable	curology	US	Curology
 workable	cxg	-	CXG
 workable	cydcor	US	Cydcor
 workable	cynch-ai	US	Cynch AI
-workable	cynet-corp	IN	Cynet Corp
+workable	cynet-corp	-	Cynet Corp
 workable	d-ploy	-	D-ploy
 workable	dane-street-llc	US	Dane Street, LLC
 workable	daniels-solutions	US	Daniels Solutions
@@ -5148,7 +5150,7 @@ workable	deeporigin	US	Deep Origin
 workable	degy	US	Degy Booking International, Inc.
 workable	democracy-alliance	US	Democracy Alliance
 workable	destiny-rescue	US	Destiny Rescue - USA
-workable	devpro	BR	Dev.Pro
+workable	devpro	-	Dev.Pro
 workable	devsu	EC	Devsu
 workable	diamond-communications-1	US	Diamond Communications
 workable	digital-reach-agency	US	Digital Reach Agency
@@ -5166,7 +5168,7 @@ workable	drug-hunter	US	Drug Hunter
 workable	dry-farm-wines-1	US	Dry Farm Wines
 workable	ebeacon	US	Ebeacon
 workable	ecfx	US	ECFX
-workable	econ-one-research	-	Econ One Research, Inc.
+workable	econ-one-research	US	Econ One Research, Inc.
 workable	edges-wellness-center	US	Edges Wellness Center
 workable	education-first-consulting	US	Education First Consulting
 workable	ejam	US	eJam
@@ -5220,7 +5222,7 @@ workable	food-truck-promotions	US	Food Truck Promotions
 workable	footprint	PL	Footprint
 workable	foresight-works	US	Foresight Works Ltd
 workable	formassembly	US	FormAssembly Inc.
-workable	fortanix	IN	Fortanix
+workable	fortanix	-	Fortanix
 workable	fortifycompanies	US	Fortify Companies
 workable	fosteramerica	US	Foster America
 workable	freebird	US	Freebird
@@ -5297,7 +5299,7 @@ workable	infopro-digital	GB	Infopro Digital Services Limited
 workable	infotrack-us	US	InfoTrack US
 workable	innerplant	US	InnerPlant
 workable	innisfreema	US	Innisfree M&A Incorporated
-workable	innovaccer-analytics	IN	Innovaccer Analytics
+workable	innovaccer-analytics	US	Innovaccer Analytics
 workable	inspiroz1	US	Inspiroz
 workable	instanda	-	INSTANDA
 workable	integritym	US	Integrity Management Services, Inc.
@@ -5320,7 +5322,7 @@ workable	jeffreym-consulting	US	JeffreyM Consulting
 workable	jenzabar1	US	Jenzabar
 workable	jmac-lending	US	JMAC Lending
 workable	joincheckmate1	US	Checkmate
-workable	jove	IN	JoVE
+workable	jove	-	JoVE
 workable	jump450	US	Jump 450 Media
 workable	jumpstart-hr	US	Jumpstart HR
 workable	justvision	US	Just Vision
@@ -5355,7 +5357,7 @@ workable	lawofficesofsabrinali	-	Law Offices of Sabrina Li
 workable	lbc-mortgage	US	LBC Mortgage
 workable	leadling	US	Leadling
 workable	learner-education	US	Learner Education
-workable	leenaai	-	Leena AI
+workable	leenaai	US	Leena AI
 workable	lendingone	US	LendingOne
 workable	leupold	US	Leupold + Stevens, Inc.
 workable	lgihomes	US	LGI Homes
@@ -5495,7 +5497,7 @@ workable	primeglobalpeople-join-us	-	Prime
 workable	prince-industries-llc	US	Prince Industries LLC
 workable	prisma-3	US	Prisma International, Inc.
 workable	privy-2	US	Privy
-workable	proarch-3	IN	ProArch
+workable	proarch-3	US	ProArch
 workable	prochant-us	US	Prochant US
 workable	professional-civil-process	US	Professional Civil Process
 workable	proficio-inc	US	Proficio
@@ -5512,7 +5514,7 @@ workable	quanthub	US	QuantHub
 workable	quickhirestaffing	US	Quick Hire Staffing
 workable	quickteam	-	QuickTeam
 workable	racecommunications	US	Race Communications
-workable	raspberrypifoundation	-	Raspberry Pi Foundation
+workable	raspberrypifoundation	GB	Raspberry Pi Foundation
 workable	rcbpi	US	Renewable Concepts
 workable	reaadvisory	US	Rea
 workable	recover-medical-group	US	Recover Medical Group
@@ -5530,7 +5532,7 @@ workable	respro-health	US	ResPro Health
 workable	revive-media	US	Revive Media
 workable	rezilient	US	Rezilient Health
 workable	rhoworld	US	Rho Inc
-workable	richpanel-1	IN	Richpanel
+workable	richpanel-1	US	Richpanel
 workable	righthookdigital	-	Right Hook Digital
 workable	rimkus	US	Rimkus
 workable	rising-medical-solutions-1	US	Rising Medical Solutions
@@ -5551,7 +5553,7 @@ workable	samsung-sds-america	US	Samsung SDS America
 workable	sand-cherry-associates-1	US	Sand Cherry Associates
 workable	sapsol-technologies-inc-7	-	Sapsol Technologies Inc
 workable	satoshi-energy	US	Satoshi Energy
-workable	savvytalent	-	Savvy Talent
+workable	savvytalent	US	Savvy Talent
 workable	sawhorse-productions	US	Sawhorse Productions
 workable	scalable	US	The Scalable Company
 workable	scalepex	MX	Scalepex
@@ -5606,7 +5608,7 @@ workable	stronger-consulting	US	Stronger Consulting
 workable	structureflow	US	StructureFlow
 workable	sumble-inc	US	Sumble Inc
 workable	super-soccer-stars	US	Super Soccer Stars
-workable	super-speciosa	-	Super Speciosa
+workable	super-speciosa	US	Super Speciosa
 workable	suppliedtalent	US	Supplied Talent
 workable	supplycore-1	US	SupplyCore
 workable	sv-academy-1	US	SV Academy
@@ -5665,7 +5667,7 @@ workable	tyk-technologies	-	Tyk Technologies
 workable	umbra-1	US	Umbra
 workable	unbounded	US	UnboundEd
 workable	unifiedpatents	US	Unified Patents
-workable	unifize	IN	Unifize
+workable	unifize	US	Unifize
 workable	unimacts	US	Unimacts Global
 workable	unitedplacementgroup	US	United Placement Group
 workable	universal-tennis	US	UTR Sports
@@ -5701,7 +5703,7 @@ workable	we-are-social-1	-	We Are Social
 workable	wealth-recruitment-llc	US	Wealth Recruitment, LLC
 workable	wealth-without-wallstreet	US	Wealth Without Wallstreet
 workable	weatherbug	IN	WeatherBug
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI
 workable	wider-circle	US	Wider Circle
 workable	wifi-tribe	GB	WiFi Tribe
 workable	wilkinguttenplan	US	WilkinGuttenplan, P.C.
@@ -5715,7 +5717,7 @@ workable	worldviatravel	US	WorldVia
 workable	worthai	US	Worth AI
 workable	woundlocalcareers	US	Woundlocal
 workable	wow-bao	US	Wow Bao
-workable	xenon7	-	Xenon7
+workable	xenon7	US	Xenon7
 workable	xora-innovation	US	Xora Innovation
 workable	yale-advisors	US	Yale Advisors
 workable	yalent-dot-com	EG	Yalent

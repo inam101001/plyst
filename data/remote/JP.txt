@@ -85,7 +85,7 @@ ashby	wayve	-	Wayve
 ashby	whatnot	US	Whatnot
 greenhouse	acquia	US	Acquia
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	circleci	US	CircleCI
 greenhouse	concertai	US	ConcertAI
 greenhouse	cresta	-	Cresta
@@ -132,7 +132,6 @@ lever	weloglobal	-	Welo Global
 lever	xsolla	-	Xsolla
 lever	Zadara	-	Zadara
 lever	zimperium	-	Zimperium
-personio	neptune-software	-	Neptune Software
 personio	ng-voice	DE	ng-voice GmbH
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	eworgmbh	-	EWOR GmbH
@@ -160,7 +159,7 @@ workable	cxg	-	CXG
 workable	cxmdirect	-	CXM Direct LLC
 workable	euromonitor	-	Euromonitor
 workable	intellecthq	-	Intellect
-workable	jove	IN	JoVE
+workable	jove	-	JoVE
 workable	keywords-intl1	-	Keywords Studios
 workable	mercari	JP	Mercari, inc.
 workable	oocahq	-	OOCA
@@ -174,4 +173,4 @@ workable	supplycore-1	US	SupplyCore
 workable	ten-group	-	Ten Group
 workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	volga-partners	-	Volga Partners
-workable	weekday-1	-	Weekday AI
+workable	weekday-1	US	Weekday AI

@@ -42,6 +42,8 @@ export const provider = (url: string) => {
 
 // Most packed feeds unpack to a few megabytes; this bounds what one small answer can take up.
 const MOST_UNPACKED = 200_000_000;
+// The longest a request made outside a search, such as for a pasted link, waits out a refusal.
+const LONGEST_WAIT_OUTSIDE = 60_000;
 
 /** `send` is node's https.request, or in a test one that reaches a local server. */
 export const transport = (send: typeof request = request, most = MOST_UNPACKED): Transport => (url, ask) =>
@@ -56,9 +58,14 @@ export const transport = (send: typeof request = request, most = MOST_UNPACKED):
         const { statusCode = 0, headers } = answer;
         if (statusCode >= 300 && statusCode < 400 && headers.location && !ask.body) {
           answer.resume();
-          const next = new URL(headers.location, address);
-          if (hops >= 5 || next.protocol !== "https:") return reject(new Error("The source sent plyst in circles."));
-          return follow(next.href, hops + 1);
+          // Thrown here, inside node's callback, an error would reach nobody who asked.
+          try {
+            const next = new URL(headers.location, address);
+            if (hops >= 5 || next.protocol !== "https:") return reject(new Error("The source sent plyst in circles."));
+            return follow(next.href, hops + 1);
+          } catch (error) {
+            return reject(error);
+          }
         }
         const chunks: Buffer[] = [];
         let size = 0;
@@ -100,7 +107,7 @@ export class Net {
   // Until when a provider that refused a request asked not to be asked again.
   #held = new Map<string, number>();
   /** When the current search ends; a longer wait than that is left for the next one. */
-  until = Infinity;
+  until: number | null = null;
   #pause: (ms: number) => Promise<unknown>;
 
   constructor(transport: Transport = httpsTransport, pause: (ms: number) => Promise<unknown> = wait) {
@@ -124,13 +131,15 @@ export class Net {
     }
   }
 
-  /** Waits for this request's place in the provider's line; false when that is after the search ends. */
+  /** Waits for this request's place in the provider's line; false when a refusal outlasts what it may wait. */
   async #turn(who: string): Promise<boolean> {
     const spacing = SPACING[who] ?? DEFAULT_SPACING;
     let now = Date.now();
     let at = Math.max(now, this.#next.get(who) ?? 0, this.#held.get(who) ?? 0);
+    const limit = this.until ?? now + LONGEST_WAIT_OUTSIDE;
     for (;;) {
-      if ((this.#held.get(who) ?? 0) > this.until) return false;
+      const refusal = this.#held.get(who) ?? 0;
+      if (refusal > Date.now() && refusal > limit) return false;
       this.#next.set(who, at + spacing);
       if (at > now) await this.#pause(at - now);
       // A refusal that arrived while this request waited holds it back too.

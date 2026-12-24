@@ -43,7 +43,6 @@ greenhouse	justmarkets	CY	JustMarkets
 greenhouse	liquidpersonnel	GB	Liquid Personnel
 greenhouse	mrapple	NZ	Mr Apple
 greenhouse	mrapplecareers	NZ	Mr Apple Careers site
-greenhouse	neu	US	Fora
 greenhouse	neweratech	US	New Era Technology
 greenhouse	neweratechnz	NZ	New Era Technology NZ
 greenhouse	nuitee	-	Nuitée
@@ -62,7 +61,7 @@ greenhouse	unchainedlabs	US	Unchained Labs
 greenhouse	veeamsoftware	-	Veeam Software
 greenhouse	verkada	US	Verkada
 lever	90seconds	-	90 Seconds
-lever	cin7	-	Cin7
+lever	cin7	US	Cin7
 lever	clearpoint	NZ	ClearPoint
 lever	foodstuffs	NZ	Foodstuffs North Island
 lever	ircagroup	-	Irca Group
@@ -198,4 +197,4 @@ workable	theta-systems-ltd	NZ	Theta
 workable	timescapes-co	-	Timescapes
 workable	vessev	NZ	Vessev
 workable	vulcan	AU	Vulcan
-workable	youtapcareers	ID	Youtap Limited
+workable	youtapcareers	-	Youtap Limited

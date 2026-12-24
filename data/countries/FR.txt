@@ -105,7 +105,7 @@ greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	algolia	-	Algolia
 greenhouse	alixpartners	-	AlixPartners
 greenhouse	aloyoga	US	ALO
-greenhouse	alpaca	JP	Alpaca
+greenhouse	alpaca	-	Alpaca
 greenhouse	alpega	-	Alpega
 greenhouse	alphafmcroles	-	Alpha Financial Markets Consulting
 greenhouse	alphafmcrolesearlycareers	-	Alpha Financial Markets Consulting - Early Careers
@@ -138,7 +138,6 @@ greenhouse	bloomreach	-	Bloomreach
 greenhouse	boomilp	-	Boomi
 greenhouse	boxinc	US	Box
 greenhouse	braze	US	Braze
-greenhouse	burnt	US	XION
 greenhouse	bursonglobalcareers	-	Burson
 greenhouse	bvnk	-	BVNK
 greenhouse	c3iot	US	C3 AI
@@ -277,7 +276,7 @@ greenhouse	powerdot	PT	Powerdot
 greenhouse	preciselyinternationaljobs	-	Precisely
 greenhouse	proton	-	Proton
 greenhouse	protonai	US	Proton.ai
-greenhouse	pubmatic	-	PubMatic
+greenhouse	pubmatic	US	PubMatic
 greenhouse	purestorage	US	Everpure
 greenhouse	qualtrics	US	Qualtrics
 greenhouse	quberesearchandtechnologies	-	Qube Research & Technologies
@@ -309,7 +308,7 @@ greenhouse	soficonv	-	Sofico
 greenhouse	sohohouseco	-	Soho House & Co.
 greenhouse	soldejaneiro	US	Sol de Janeiro
 greenhouse	sonymusiccareersfrance	FR	Sony Music Entertainment France
-greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
 greenhouse	sothebys	US	Sotheby's
 greenhouse	sothebysfrance	FR	Sotheby's France
 greenhouse	sourceability	-	Sourceability
@@ -361,7 +360,6 @@ greenhouse	welearn	-	WeLearn
 greenhouse	wheely	-	Wheely
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wizinc	-	Wiz, Inc.
-greenhouse	worldquant	-	WorldQuant
 greenhouse	wpp	-	WPP
 greenhouse	wppmedia	-	WPP Media
 greenhouse	wundermanthompson	-	VML
@@ -421,7 +419,7 @@ lever	matchgroup	US	Match Group
 lever	megaport	-	Megaport
 lever	moka.care	FR	Moka.Care
 lever	novaspace	FR	Novaspace
-lever	octoenergy	-	Octopus Energy Group
+lever	octoenergy	GB	Octopus Energy Group
 lever	odaseva	FR	Odaseva
 lever	orasio	FR	Orasio
 lever	outsight	FR	Outsight
@@ -510,6 +508,7 @@ manatal	hr-hiring	FR	HR Hiring
 manatal	itc-2	CN	ITC
 manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	ithouse	PT	Egor
+manatal	itproposal	-	Itproposal
 manatal	jb-hired	-	JBHired
 manatal	jobskeyconsultancy	-	Jobskey Consultancy
 manatal	kim-luxe-travel	-	Kim Luxe Travel
@@ -542,6 +541,7 @@ manatal	talents-solutions-3	FR	Talents Solutions
 manatal	teccodd	AE	TECCODD
 manatal	telus-international	-	Telus International
 manatal	the-vet-office	ES	The Vet Office
+manatal	thehivecareers	-	thehivecareers.co
 manatal	thexpeople	ES	THEXPEOPLE
 manatal	top-notch-consultancy-2	-	Top Notch Consultancy
 manatal	trainmind	-	TrainMind
@@ -565,9 +565,10 @@ personio	dlubal	DE	Dlubal Software GmbH
 personio	docuware	DE	DocuWare
 personio	elco-solutions	-	Elco Solutions
 personio	flabelus	-	flabelus.jobs.personio.com
+personio	frankfurter-bankgesellschaft-schweiz-ag	FR	Frankfurter Bankgesellschaft Schweiz
 personio	glovis-europe	DE	Glovis Europe GmbH
 personio	hikrobot	-	Hikrobot Europe
-personio	hongfa-europe-gmbh	DE	Hongfa EUrope
+personio	hongfa-europe-gmbh	-	Hongfa EUrope
 personio	ibec	-	Ibec
 personio	ihk-suedlicher-oberrhein	-	IHK Südlicher Oberrhein
 personio	intelligentfood-schweiz-ag	CH	intelligentfood Schweiz AG
@@ -597,7 +598,7 @@ personio	schiller-international-university	-	Schiller International University
 personio	screeningeagle	SG	Screening Eagle Technologies SA
 personio	skytanking	DE	Skytanking Munich GmbH & Co. KG
 personio	soccagroup	HR	SOCCA GROUP
-personio	stoerk-tronic	-	Störk-Tronic
+personio	stoerk-tronic	DE	Störk-Tronic
 personio	sungrow-emea	-	Sungrow Europe
 personio	syroco	FR	Syroco
 personio	technopolis-group	-	Technopolis Group
@@ -792,6 +793,7 @@ recruitee	riveseteaux	FR	RIVES & EAUX DU SUD OUEST (ex CACG)
 recruitee	samassistance	FR	SAM Assistance
 recruitee	scael	FR	SCAEL
 recruitee	sellsy	FR	Sellsy
+recruitee	semag	FR	SEMAAG SEM
 recruitee	sennasearch	NL	Sennasearch Recruitment
 recruitee	sidensiannoreade	FR	SIDEN SIAN NOREADE
 recruitee	signode	-	Signode
@@ -857,6 +859,7 @@ teamtailor	agoravita-1729869314	FR	AgoraVita
 teamtailor	akrecrutement	FR	Ani Kojayan Recrutement
 teamtailor	aktif-1732201762	FR	CLUB AKTIF+
 teamtailor	alhena	FR	Alhena
+teamtailor	alizesrh	FR	ALIZES RH
 teamtailor	almond-board-of-cyber	FR	Almond
 teamtailor	alpazurhotels-1738160088	FR	ALP'AZUR HOTELS
 teamtailor	amarenco	FR	Amarenco
@@ -899,6 +902,7 @@ teamtailor	axelarigato	-	Axel Arigato
 teamtailor	axemerh-1709845460	FR	AXEME
 teamtailor	babcock	FR	Babcock France
 teamtailor	baronphilippederothschild	FR	Baron Philippe de Rothschild
+teamtailor	bastideoutremer-1724937853	US	BASTIDE OUTRE-MER
 teamtailor	batibig-batibig	FR	BATIBIG
 teamtailor	beaumarly	FR	Beaumarly
 teamtailor	benedic-1721128878	FR	Benedic
@@ -1290,7 +1294,7 @@ teamtailor	pix-1718878813	FR	Pix
 teamtailor	pixmania-1669826253	FR	Pixmania
 teamtailor	planity-1651249729	FR	Planity
 teamtailor	playplay	FR	PlayPlay
-teamtailor	plissonneau	-	Plissonneau
+teamtailor	plissonneau	FR	Plissonneau
 teamtailor	polestar	-	Polestar
 teamtailor	polypeptidestrasbourg	FR	PolyPeptide France
 teamtailor	proevolutionpro-1677599313	FR	PROEVOLUTION
@@ -1444,9 +1448,10 @@ workable	a17	FR	AREA 17
 workable	a2mac1	-	A2MAC1
 workable	ai-builders	FR	AI Builders
 workable	allucent	-	Allucent
-workable	anaqua	IN	Anaqua
+workable	anaqua	-	Anaqua
 workable	apm-monaco	-	APM Monaco
-workable	archimed	-	ARCHIMED
+workable	apt-resources	AE	Apt Resources
+workable	archimed	FR	ARCHIMED
 workable	artimon	FR	ARTIMON
 workable	assala-energy	GA	Assala Energy
 workable	atleanworld	PT	Atlean World
@@ -1507,7 +1512,7 @@ workable	next-job-abroad	-	Next Job Abroad
 workable	norgine-2	-	Norgine
 workable	numi	FR	Nūmi
 workable	oikonomakis-law-firm	-	Oikonomakis Law Firm
-workable	one-of-us	IN	One Of Us
+workable	one-of-us	-	One Of Us
 workable	pelesoccer	FR	Pele Soccer
 workable	peoplecert	GR	PEOPLECERT
 workable	pineapple-contracts	GB	Pineapple Contracts
