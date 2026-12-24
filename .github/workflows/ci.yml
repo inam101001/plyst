@@ -46,6 +46,7 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run dist:win
+      - run: npm run test:window
       - run: npm run try:win
         env:
           PLYST_SHOT: shots/windows.png

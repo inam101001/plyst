@@ -2,7 +2,7 @@
 import type { Answer } from "./backups-ipc.ts";
 import type { BackupInfo, View } from "./data/session.ts";
 
-declare const plyst: { backups(action: string, value?: string, more?: string): Promise<Answer> };
+declare const plystHost: { backups(action: string, value?: string, more?: string): Promise<Answer> };
 
 const root = document.getElementById("backups")!;
 const errorLine = document.getElementById("error")!;
@@ -22,7 +22,7 @@ const panel = (warning: boolean, ...children: (Node | null)[]) =>
 const quiet = (text: string) => Object.assign(make("p", text), { className: "quiet" });
 
 async function act(action: string, value?: string, more?: string): Promise<void> {
-  const answer = await plyst.backups(action, value, more);
+  const answer = await plystHost.backups(action, value, more);
   actionError = answer.error;
   draw(answer);
 }
@@ -191,7 +191,7 @@ function draw(answer: Answer): void {
 async function refresh(): Promise<void> {
   // The next look comes even when this one failed, for example while a sync program holds a file.
   setTimeout(() => void refresh(), 3000);
-  draw(await plyst.backups("view"));
+  draw(await plystHost.backups("view"));
 }
 
 void refresh();

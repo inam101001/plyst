@@ -6,7 +6,8 @@ plyst is an Electron app in TypeScript, one code base for Windows and macOS. Rea
 
 - `src/` the app. `npm run build` compiles it to `dist/`.
 - `scripts/` build steps.
-- `tests/` `*.test.ts` run on every change; `*.journey.ts` open a packaged app.
+- `src/shared/i18n/` every text a person reads; `en.ts` is the source and the typecheck holds the others to it.
+- `tests/` `*.test.ts` run on every change; `*.journey.ts` open the app.
 - `.github/workflows/` the checks, the installers and the release.
 
 ## Checks
@@ -18,6 +19,7 @@ npm ci
 npm test            # dependency licences and notices
 npm run typecheck
 npm run dist:win    # or dist:mac; both check licences first
+npm run test:window # opens the built window and uses it; CI runs it on Windows
 npm run try:win     # or try:mac: installs or unpacks the built app and opens it
 ```
 
