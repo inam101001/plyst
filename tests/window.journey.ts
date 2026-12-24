@@ -13,18 +13,16 @@ import { en } from "../src/shared/i18n/en.ts";
 import { CATALOGUES, LANGUAGES } from "../src/shared/i18n/index.ts";
 import { Session } from "../src/data/session.ts";
 import type { Model } from "../src/ui/model.ts";
-import { faults, folders, keep, open, profile, resize, shared, shot } from "./journey-app.ts";
+import { faults, fill, folders, keep, open, press, profile, resize, shared, shot, view } from "./journey-app.ts";
 import { on, sample } from "./sample-jobs.ts";
 
 function saved(folder: string) {
   const data = new DatabaseSync(join(folder, "data", "plyst.db"), { readOnly: true });
   const { value } = data.prepare("SELECT value FROM meta WHERE key = 'settings'").get() as { value: string };
   data.close();
-  return JSON.parse(value) as { theme: string; side: string; language: string; own: { name: string }[] };
+  return JSON.parse(value) as { theme: string; side: string; language: string; music: boolean; own: { name: string }[] };
 }
 
-const fill = (page: Page, model: Model = sample, wish = "") =>
-  page.evaluate(([m, reply]) => window.plyst.show(m, async () => reply), [model, wish] as const);
 
 /** The bar's controls that stand under the window's own buttons, which Windows draws over the page. */
 const underButtons = (page: Page) =>
@@ -59,8 +57,6 @@ const boxOf = (page: Page, selector: string) =>
     const { x, y, width, height } = document.querySelector(s)!.getBoundingClientRect();
     return { x, y, width, height };
   }, selector);
-const view = (page: Page) => page.locator("main").getAttribute("class");
-const press = (page: Page, act: string) => page.locator(`[data-act="${act}"]`).first().click();
 const background = (page: Page) => page.evaluate(() => document.documentElement.style.getPropertyValue("--g"));
 
 test("without an AI the dashboard opens first, with an AI the AI view; the switch and Ctrl+Tab move between them", async () => {
@@ -321,45 +317,76 @@ test("the wish box stops without an AI, makes a theme with one and refuses what 
   }
 });
 
-// Check 6: "reduced motion is respected".
-test("with reduced motion the figure stands still and a new theme cuts in", async () => {
+// The solar system in the AI view, from its approved plan. What needs it drawn is in solar.journey.ts.
+
+const home: Model = { ...sample, cards: [] };
+
+// "Show a still picture where the graphics chip cannot draw the scene."
+test("where the scene cannot be drawn a picture of it stands there and the rest works", async () => {
   const { app, page } = await open();
   try {
-    await fill(page, { ...sample, cards: [] });
-    const lines = () => page.locator(".figure path.w").evaluateAll((paths) => paths.map((p) => p.getAttribute("d")).join());
-    const fades = async (theme: string) => {
-      await press(page, "settings");
-      await page.evaluate(() => {
-        const real = document.startViewTransition.bind(document);
-        document.startViewTransition = ((draw: ViewTransitionUpdateCallback) => {
-          document.documentElement.dataset.faded = "yes";
-          return real(draw);
-        }) as typeof document.startViewTransition;
-        delete document.documentElement.dataset.faded;
-      });
-      await press(page, `theme:${theme}`);
-      const faded = await page.locator("html").getAttribute("data-faded");
-      await press(page, "done");
-      return faded === "yes";
-    };
-
-    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "no-preference" });
-    const turning = await lines();
-    await page.waitForFunction((was) => [...document.querySelectorAll(".figure path.w")].map((p) => p.getAttribute("d")).join() !== was, turning);
-    assert.equal(await fades("dusk"), true);
-
-    // The window draws the figure anew when it hears of the change, which frames on the test's clock
-    // can run ahead of. A listener added after the window's says that has happened.
-    await page.evaluate(() => {
-      (window as { quietened?: Promise<unknown> }).quietened = new Promise((done) =>
-        matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", done, { once: true }));
+    await page.addInitScript(() => {
+      const real = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, kind: string, options?: object) => RenderingContext | null;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, options?: object) {
+        return kind.startsWith("webgl") ? null : real.call(this, kind, options);
+      } as typeof HTMLCanvasElement.prototype.getContext;
     });
-    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-    await page.evaluate(() => (window as { quietened?: Promise<unknown> }).quietened);
-    const still = await lines();
-    await page.evaluate(() => new Promise((done) => setTimeout(done, 400)));
-    assert.equal(await lines(), still);
-    assert.equal(await fades("slate"), false);
+    await page.reload();
+    await page.locator(".toggle").waitFor();
+    await fill(page, home);
+    const picture = page.locator(".solar-still");
+    await page.waitForFunction(() => (document.querySelector<HTMLImageElement>(".solar-still")?.naturalWidth ?? 0) > 0);
+    assert.equal(await picture.isVisible(), true);
+    assert.equal(await page.locator("#solar").count(), 0);
+    await press(page, "view:dash");
+    assert.equal(await view(page), "view-dash");
+    await press(page, "view:ai");
+    assert.equal(await picture.count(), 1);
+  } finally {
+    await app.close();
+  }
+});
+
+// "Music stays, off at first, with one switch in Settings, Look."
+test("music is off until its one switch turns it on, and stays as it was set", async () => {
+  const folder = profile();
+  const listen = async () => {
+    const opened = await open(folder);
+    await opened.page.addInitScript(() => {
+      const Real = window.AudioContext;
+      window.AudioContext = class extends Real {
+        constructor() {
+          super();
+          document.documentElement.dataset.players = String(Number(document.documentElement.dataset.players ?? 0) + 1);
+        }
+      };
+    });
+    await opened.page.reload();
+    await opened.page.locator(".toggle").waitFor();
+    return opened;
+  };
+  const players = (page: Page) => page.evaluate(() => Number(document.documentElement.dataset.players ?? 0));
+  const music = (page: Page) => page.getByRole("switch", { name: en["look.music"] });
+
+  let { app, page } = await listen();
+  try {
+    await press(page, "settings");
+    assert.equal(await music(page).getAttribute("aria-checked"), "false");
+    assert.equal(await players(page), 0);
+    await music(page).click();
+    assert.equal(await music(page).getAttribute("aria-checked"), "true");
+    assert.equal(await players(page), 1);
+    assert.equal(saved(folder).music, true);
+  } finally {
+    await app.close();
+  }
+  ({ app, page } = await listen());
+  try {
+    assert.equal(await players(page), 1);
+    await press(page, "settings");
+    await music(page).click();
+    assert.equal(await music(page).getAttribute("aria-checked"), "false");
+    assert.equal(saved(folder).music, false);
   } finally {
     await app.close();
   }

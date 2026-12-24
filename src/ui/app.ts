@@ -10,15 +10,15 @@ import { resolveLanguage, textDirection } from "../shared/languages.ts";
 import type { Settings } from "../shared/settings.ts";
 import { colours, type Dial, type ReadyId } from "../shared/theme.ts";
 import { aiPage, aiSetup, chosenAi, firstStart, troubleText, welcome, type Ai } from "./ai-setup.ts";
-import { aiBar, aiView, cardPlace, type AiState } from "./ai-view.ts";
+import { aiBar, aiView, cardPlace, helperName, helperState, type AiState } from "./ai-view.ts";
 import { dashboard, dashboardBar } from "./dashboard.ts";
 import { backupsScreen } from "./backups.ts";
 import { formFields, formPage, jobPage, type Pages, results, searchPage } from "./pages.ts";
-import { turn } from "./figure.ts";
 import { button, esc, icon, named, type Draw } from "./html.ts";
 import { asTheme, chosen, makeWish, newLook, remember, worn, type AskAi } from "./look.ts";
 import { EMPTY, type Model } from "./model.ts";
 import { settingsView, type SettingsPage } from "./settings.ts";
+import * as sun from "./solar.ts";
 
 declare global {
   interface Window {
@@ -332,7 +332,14 @@ function render(): void {
     else backups.focus(focused!.dataset.key);
   }
   if (greet) document.querySelector<HTMLElement>(".welcome button")?.focus();
-  turn(document, still.matches ? 0 : performance.now());
+  sun.show({
+    helpers: model.helpers,
+    awake: Boolean(model.ai),
+    dark: dark === 1,
+    name: (helper) => helperName(d, helper),
+    state: (helper) => helperState(d, helper),
+  });
+  sun.setMusic(settings.music);
 }
 
 /** A new theme fades in; with reduced motion it cuts. */
@@ -483,6 +490,7 @@ const ACTIONS: Record<string, (argument: string) => void> = {
     ACTIONS.make!("");
   },
   make: () => { if (askAi && model.ai) void makeWish(settings, look, askAi, shownSide(), fade); },
+  music: () => { settings.music = !settings.music; save(); render(); },
   language: (tag) => { settings.language = tag; save(); render(); },
 };
 
@@ -619,6 +627,13 @@ document.addEventListener("keydown", (event) => {
     else show(view === "ai" ? "dash" : "ai");
     return;
   }
+  if (event.key === "Enter" && target.dataset.act === "message") {
+    if (sun.send(ai.message)) {
+      ai.message = "";
+      (target as HTMLInputElement).value = "";
+    }
+    return;
+  }
   if (event.key === "Enter" && target.dataset.act === "wish") {
     event.preventDefault();
     ACTIONS.make!("");
@@ -708,8 +723,3 @@ setInterval(() => {
 // The fonts decide how wide a label is, so the Timeline is measured again once they are in.
 void document.fonts.ready.then(render);
 document.fonts.addEventListener("loadingdone", render);
-
-requestAnimationFrame(function spin(time) {
-  if (!still.matches) turn(document, time);
-  requestAnimationFrame(spin);
-});

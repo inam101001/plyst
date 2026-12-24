@@ -6,7 +6,8 @@ import { after } from "node:test";
 import electron from "electron";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
 import { Store } from "../src/data/store.ts";
-import { SAMPLE_NOW } from "./sample-jobs.ts";
+import type { Model } from "../src/ui/model.ts";
+import { sample, SAMPLE_NOW } from "./sample-jobs.ts";
 
 /** Removed when the journey file is done. */
 export const folders: string[] = [];
@@ -53,6 +54,12 @@ export async function open(folder = profile(), args: string[] = [], at?: string 
   return { app, page };
 }
 
+export const fill = (page: Page, model: Model = sample, wish = "") =>
+  page.evaluate(([m, reply]) => window.plyst.show(m, async () => reply), [model, wish] as const);
+
+export const view = (page: Page) => page.locator("main").getAttribute("class");
+export const press = (page: Page, act: string) => page.locator(`[data-act="${act}"]`).first().click();
+
 // The window draws itself again a frame after it changes size, and an installed clock runs those
 // frames apart from the screen's. A frame asked for on the same event, after the window's, says that
 // redraw has had its turn.
@@ -93,7 +100,8 @@ export const faults = (page: Page) =>
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const element = node.parentElement!;
       const words = node.textContent!.trim();
-      if (!words || element.closest("svg")) continue;
+      // A planet's name that is not showing, and the list of helpers kept for screen readers.
+      if (!words || element.closest("svg, .said-only") || getComputedStyle(element).visibility === "hidden") continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const box of range.getClientRects()) {

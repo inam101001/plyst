@@ -36,7 +36,7 @@ function world(name: string) {
   return { folder, computer, files: () => readdirSync(folder).filter((file) => file.endsWith(".plystbackup")) };
 }
 
-const german = { language: "de", side: "dark", theme: "harbour", own: [] };
+const german = { language: "de", side: "dark", theme: "harbour", own: [], music: true };
 
 test("settings alone make no backup; with a job search they travel to the other computer", () => {
   const { folder, computer, files } = world("travel");
@@ -96,7 +96,7 @@ function pair(name: string) {
   return { desk, laptop, deskBacksUp };
 }
 
-const japanese = { language: "ja", side: "light", theme: "dune", own: [] };
+const japanese = { language: "ja", side: "light", theme: "dune", own: [], music: false };
 
 test("a setting changed where plyst only looks stays when the other computer's backup is taken in", () => {
   const { desk, laptop, deskBacksUp } = pair("held");
@@ -138,7 +138,7 @@ test("what was set before the folder was picked stays when the other computer th
   desk.chooseFolder(folder);
   const laptop = computer("laptop");
   const mine = { ...READY.dune, name: "Mine" };
-  const set = { language: "de", side: "system", theme: "deepSpace", own: [mine] };
+  const set = { language: "de", side: "system", theme: "deepSpace", own: [mine], music: true };
   laptop.store!.saveSettings(set);
   laptop.chooseFolder(folder);
   desk.store!.saveSettings({ language: "system", side: "dark", theme: "dune", own: [] });

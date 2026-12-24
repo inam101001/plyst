@@ -49,7 +49,7 @@ export type Card = {
   actions: string[];
 };
 
-export type Helper = { id: "search" | "writer" | "checker" | "builder"; live: boolean };
+export type Helper = { id: "search" | "writer" | "checker" | "builder"; live: boolean; waiting?: boolean };
 
 export type Model = {
   /** `plan`: its requests use the person's ChatGPT plan, which the window then says. */

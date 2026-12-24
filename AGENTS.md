@@ -4,7 +4,7 @@ plyst is an Electron app in TypeScript, one code base for Windows and macOS. Rea
 
 ## Layout
 
-- `src/` the app. `npm run build` compiles it to `dist/`.
+- `src/` the app. `npm run build` compiles it to `dist/`. `src/ui/solar/` is the AI view's solar system, plain JavaScript on three.js; `still.webp` beside it is its picture for computers that cannot draw it.
 - `scripts/` build steps.
 - `src/shared/i18n/` every text a person reads; `en.ts` is the source and the typecheck holds the others to it.
 - `tests/` `*.test.ts` run on every change; `*.journey.ts` open the app.
@@ -20,6 +20,7 @@ npm test            # licences and notices, themes, formats, the text catalogue,
 npm run typecheck
 npm run dist:win    # or dist:mac; both check licences first
 npm run test:window # opens the built window and uses it; CI runs it on Windows
+npm run test:sun    # the solar system in the AI view; its own CI job, on Windows
 npm run try:win     # or try:mac: installs or unpacks the built app and opens it
 ```
 
