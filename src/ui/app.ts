@@ -84,8 +84,11 @@ async function askBackups(action: string, value?: string, more?: string): Promis
   let changedHere = at === saves && next.settings !== null && JSON.stringify(next.settings) !== JSON.stringify(settings);
   if (changedHere) {
     Object.assign(settings, next.settings);
-    // Its steps lead back to settings from before that backup.
+    // Its steps lead back to settings from before that backup. A theme being tried stays on, with
+    // one step left that ends the try.
     look.undo.length = 0;
+    const { theme, side, own } = settings;
+    if (look.trial) look.undo.push({ theme, side, own, trial: null, shown: null });
   }
   // What needs the person opens by itself, once: they may leave it and come back.
   const why = !next.view ? "failed" : next.view.mode !== "active" ? next.view.mode : next.failure ? "failed" : null;

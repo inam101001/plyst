@@ -10,6 +10,7 @@ import { after, test } from "node:test";
 import { Session, type Vault } from "../src/data/session.ts";
 import { said } from "../src/shared/backup-words.ts";
 import { CATALOGUES, words } from "../src/shared/i18n/index.ts";
+import { READY } from "../src/shared/theme.ts";
 
 const work = mkdtempSync(join(tmpdir(), "plyst-settings-"));
 const open: Session[] = [];
@@ -77,8 +78,8 @@ test("a setting changed where plyst only looks is kept, and asks about no second
   assert.equal(laptop.view().mode, "looking");
 });
 
-// The same page of decisions: "themes and settings" are in a backup, and nothing a person set is
-// taken from them without their choosing a version.
+// The same page of decisions: "themes and settings" are in a backup. Settings changed while plyst
+// only looks stay, and a backup without settings takes none away.
 function pair(name: string) {
   const { folder, computer } = world(name);
   const desk = computer("desk");
@@ -128,6 +129,44 @@ test("a backup without settings leaves this computer's in place", () => {
   laptop.chooseFolder(folder);
   assert.equal(laptop.store!.list("contact").length, 1);
   assert.deepEqual(laptop.store!.settings, german);
+});
+
+// The approved themes plan: a kept theme stays until the person deletes it.
+test("a language changed where plyst only looks takes no kept theme from either computer", () => {
+  const { desk, laptop, deskBacksUp } = pair("themes");
+  const old = { ...READY.dune, name: "Old" };
+  const fresh = { ...READY.harbour, name: "Fresh" };
+  desk.store!.saveSettings({ ...japanese, own: [old] });
+  deskBacksUp();
+  laptop.store!.saveSettings({ ...japanese, language: "de", own: [old] });
+  // The desk computer drops one theme, keeps another and wears it.
+  desk.store!.saveSettings({ ...japanese, theme: "own:0", own: [fresh] });
+  deskBacksUp();
+  const joined = { ...japanese, language: "de", theme: "own:0", own: [fresh] };
+  assert.deepEqual(laptop.store!.settings, joined);
+
+  laptop.continueHere();
+  assert.equal(desk.view().mode, "looking");
+  assert.deepEqual(desk.store!.settings, joined);
+});
+
+test("a theme kept where plyst only looks stays beside the other's, and a change taken back keeps nothing", () => {
+  const { desk, laptop, deskBacksUp } = pair("both");
+  desk.store!.saveSettings(japanese);
+  deskBacksUp();
+  const mine = { ...READY.dune, name: "Mine" };
+  const theirs = { ...READY.harbour, name: "Theirs" };
+  laptop.store!.saveSettings({ ...japanese, theme: "own:0", own: [mine] });
+  desk.store!.saveSettings({ ...japanese, own: [theirs] });
+  deskBacksUp();
+  const joined = { ...japanese, theme: "own:0", own: [mine, theirs] };
+  assert.deepEqual(laptop.store!.settings, joined);
+
+  laptop.store!.saveSettings({ ...joined, side: "system" });
+  laptop.store!.saveSettings(joined);
+  desk.store!.saveSettings({ ...japanese, side: "dark", own: [theirs] });
+  deskBacksUp();
+  assert.deepEqual(laptop.store!.settings, { ...joined, side: "dark" });
 });
 
 test("a version the person picks comes with its own settings", () => {

@@ -613,7 +613,6 @@ test("the changed dot stays until the dashboard is shown, and an update leaves t
   }
 });
 
-// Check 1: "no cut or covered word" at 600 and 480 pixels, where the panels lie over the view.
 // The window's ask: one switch moves between the views. A press that an update lands in the middle of
 // is still a press.
 test("an update that arrives while a button is held down does not lose the click", async () => {
@@ -639,6 +638,7 @@ test("an update that arrives while a button is held down does not lose the click
   }
 });
 
+// Check 1: "no cut or covered word" at 600 and 480 pixels, where the panels lie over the view.
 test("in a narrow window one panel is open at a time, and opening a card closes it", async () => {
   const { app, page } = await open();
   try {
@@ -798,6 +798,9 @@ test("Backups keeps a half-typed password, and another computer's newer backup b
     await press(page, "theme:dune");
     // A theme is drawn inside its fade, after the click has returned.
     await page.locator('[data-act="undo"]:enabled').waitFor();
+    // And one being tried, which is not saved.
+    await page.locator('input[data-act^="dial:"]').first().fill("40");
+    await page.locator('[data-act="keep"]:enabled').waitFor();
     await press(page, "done");
 
     const elsewhere = mkdtempSync(join(tmpdir(), "plyst-elsewhere-"));
@@ -817,9 +820,13 @@ test("Backups keeps a half-typed password, and another computer's newer backup b
     assert.equal(saved(folder).theme, "harbour");
     assert.deepEqual(await faults(page), []);
     await shot(page, "backups-taken-in-de-600");
-    // Undo has no step back to what was worn before the other computer's settings came.
+    // Undo ends the try and has no step back to what was worn before the other computer's settings
+    // came.
     await press(page, "page-of:look");
-    assert.equal(await page.getByRole("button", { name: CATALOGUES.de!["look.undo"] as string, exact: true }).isDisabled(), true);
+    await press(page, "undo");
+    await page.locator('[data-act="undo"]:disabled').waitFor();
+    assert.equal(await page.locator('[data-act="keep"]').isDisabled(), true);
+    assert.equal(saved(folder).theme, "harbour");
   } finally {
     await app.close();
   }

@@ -9,6 +9,7 @@ import {
 } from "./backup-file.ts";
 import { DamagedError, type Item, type Value, NewerError, SCHEMA, Store } from "./store.ts";
 import { changeLine, type Change } from "../shared/backup-words.ts";
+import { readSettings, withChanges } from "../shared/settings.ts";
 import { en } from "../shared/i18n/en.ts";
 import { words } from "../shared/i18n/index.ts";
 
@@ -549,8 +550,8 @@ export class Session {
   }
 
   // Puts a backup's data in place of this computer's. The data file is swapped in one rename. A
-  // version the person picked comes whole; one taken in by itself leaves the settings held here, and
-  // takes none away where it has none.
+  // version the person picked comes whole; one taken in by itself leaves the settings changed here,
+  // and takes none away where it has none.
   #load(entry: Entry, picked: boolean): void {
     const header = entry.header!;
     const { data } = readBackup(this.#pathOf(entry.file), header.lock ? this.#keyFor(header.lock.salt) : null);
@@ -576,11 +577,17 @@ export class Session {
     // that grew from it have to tell.
     const deleted = (older ? current.deletedIds() : grown.flatMap((other) => other.deleted)).filter((id) => !spared.has(id));
     const mine = current.settings;
-    const held = current.settingsHeld;
+    const changedFrom = current.settingsBefore;
     const next = Store.open(incoming, this.#device.computer.id);
     try {
-      const stays = !picked && (held || next.settings === undefined);
-      next.carrySettings(stays ? mine : undefined, stays && held);
+      const theirs = next.settings;
+      if (picked) next.carrySettings(undefined);
+      else if (theirs === undefined) next.carrySettings(mine, changedFrom);
+      else if (changedFrom !== undefined) {
+        const joined = withChanges(readSettings(changedFrom), readSettings(mine), readSettings(theirs));
+        // Theirs is now what the changes here are counted from.
+        next.carrySettings(joined, isDeepStrictEqual(joined, readSettings(theirs)) ? undefined : theirs);
+      } else next.carrySettings(undefined);
       next.setLineage({ head: header.id, ancestors: header.ancestors, headBy: header.computer.id, kept: header.kept }, next.changes);
       next.applyDeletions(deleted);
     } finally {
@@ -629,7 +636,7 @@ export class Session {
     );
     store.setLineage({ head: id, ancestors, headBy: this.#device.computer.id, kept: lineage.kept }, changes);
     store.lookingOnly = false;
-    store.carrySettings(undefined, false);
+    store.carrySettings(undefined);
     this.#device.writing = null;
     this.#device.lastBackup = created;
     this.#saveDevice();

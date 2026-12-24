@@ -178,28 +178,31 @@ export class Store {
   }
 
   // While this computer only looks they are still kept, but are no work to back up: counted, they
-  // would make the other computer's next backup look like a second version to choose between. They
-  // are held instead, so that taking that backup in does not put its settings in their place.
+  // would make the other computer's next backup look like a second version to choose between. What
+  // they were before is kept instead, so that taking that backup in can tell what was changed here.
   saveSettings(value: Value): void {
     const text = JSON.stringify(value);
-    if (text === this.#meta("settings")) return;
+    const last = this.#meta("settings");
+    if (text === last) return;
     this.#transaction(() => {
       this.#setMeta("settings", text);
-      if (this.lookingOnly) this.#setMeta("held", "1");
-      else this.#count();
+      if (!this.lookingOnly) this.#count();
+      else if (!this.#meta("before")) this.#setMeta("before", last ?? "null");
     });
   }
 
-  get settingsHeld(): boolean {
-    return this.#meta("held") === "1";
+  // Undefined while nothing was changed here that the folder does not have.
+  get settingsBefore(): Value | undefined {
+    const text = this.#meta("before");
+    return text ? (JSON.parse(text) as Value) : undefined;
   }
 
   // What happens to the settings when this data file replaces another, or reaches the folder: never
   // work to back up by itself.
-  carrySettings(value: Value | undefined, held: boolean): void {
+  carrySettings(value: Value | undefined, before?: Value): void {
     this.#transaction(() => {
       if (value !== undefined) this.#setMeta("settings", JSON.stringify(value));
-      this.#setMeta("held", held ? "1" : "");
+      this.#setMeta("before", before === undefined ? "" : JSON.stringify(before));
     });
   }
 
