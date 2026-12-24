@@ -1,0 +1,111 @@
+// One job ad, and whether it is one the person asked for.
+import type { Choice, Places } from "../shared/search.ts";
+import { type Cities, type Mode, modeOf, plain, whereIs } from "./places.ts";
+
+/** An ad as a source gave it. */
+export type Raw = {
+  id: string;
+  title: string;
+  url: string;
+  company?: string;
+  places: string[];
+  /** Countries the source names as data, as codes or names. */
+  countries?: string[];
+  mode?: Mode | null;
+  /** Where a remote ad says it takes people from, when the source says so as data. */
+  accepts?: string[];
+  posted?: string;
+};
+
+export type Job = {
+  id: string;
+  source: string;
+  company: string;
+  companyCountry: string | null;
+  title: string;
+  url: string;
+  place: string;
+  countries: string[];
+  mode: Mode;
+  /** Null when a remote ad names no country. */
+  accepts: string[] | "anywhere" | null;
+  posted: string | null;
+};
+
+export type Marks = { placeUnclear: boolean; countryUnclear: boolean; notFromHome: boolean };
+
+export function jobFrom(raw: Raw, source: string, company: string, companyCountry: string | null, cities: Cities): Job {
+  const text = raw.places.filter(Boolean).join("; ");
+  const read = whereIs(text, cities);
+  const named = (raw.countries ?? []).flatMap((country) => (/^[A-Z]{2}$/.test(country) ? [country] : whereIs(country, cities).countries));
+  const countries = [...new Set(named.length ? named : read.countries)].sort();
+  const mode = raw.mode ?? modeOf(`${text}; ${raw.title}`) ?? "onsite";
+  let accepts: Job["accepts"] = null;
+  if (mode === "remote") {
+    const stated = whereIs((raw.accepts ?? []).join("; "), cities);
+    if (raw.accepts) accepts = stated.anywhere ? "anywhere" : stated.countries.length ? stated.countries : null;
+    else if (read.anywhere) accepts = "anywhere";
+    else if (countries.length) accepts = countries;
+  }
+  return {
+    id: raw.id,
+    source,
+    company: raw.company?.trim() || company,
+    companyCountry,
+    title: raw.title.trim(),
+    url: raw.url,
+    place: text,
+    countries,
+    mode,
+    accepts,
+    posted: raw.posted ?? null,
+  };
+}
+
+// Written without spaces between words, so a title is matched anywhere inside.
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
+const BETWEEN_WORDS = /[^\p{L}\p{M}\p{N}+#]+/u;
+
+export function titleFits(title: string, wanted: string[]): boolean {
+  const have = plain(title);
+  const words = have.split(BETWEEN_WORDS);
+  return wanted.some((phrase) => {
+    const want = plain(phrase);
+    if (UNSPACED.test(want)) return have.includes(want);
+    const parts = want.split(BETWEEN_WORDS).filter(Boolean);
+    // Short words must be whole, so that "IT" does not fit "Italian"; longer ones may go on, as plurals do.
+    return parts.length > 0 && parts.every((part) => words.some((word) => (part.length < 4 ? word === part : word.startsWith(part))));
+  });
+}
+
+const meets = (countries: string[], chosen: Places) => chosen === "world" || countries.some((country) => chosen.includes(country));
+
+/** The marks to show beside a job, or null when it is not one the person asked for. */
+export function fits(job: Job, choice: Choice): Marks | null {
+  if (!choice.anyTitle && !titleFits(job.title, choice.titles)) return null;
+  const marks: Marks = { placeUnclear: false, countryUnclear: false, notFromHome: false };
+  if (job.mode === "remote") {
+    if (!choice.remote) return null;
+    if (job.accepts === null) marks.countryUnclear = true;
+    else if (job.accepts !== "anywhere") {
+      if (!meets(job.accepts, choice.remoteFrom)) return null;
+      marks.notFromHome = choice.home !== null && !job.accepts.includes(choice.home);
+    }
+    return marks;
+  }
+  if (!(job.mode === "hybrid" ? choice.hybrid : choice.onSite)) return null;
+  if (job.countries.length) return meets(job.countries, choice.countries) ? marks : null;
+  // An ad whose place cannot be read is kept only when its employer is in a chosen country.
+  if (choice.countries !== "world" && !(job.companyCountry && choice.countries.includes(job.companyCountry))) return null;
+  marks.placeUnclear = true;
+  return marks;
+}
+
+const LEGAL = /\b(gmbh|mbh|inc|ltd|llc|limited|plc|ag|se|sa|sas|srl|spa|bv|nv|ab|as|oy|aps|co|corp|kg|sl|ltda|pty|pvt|private)\b/g;
+const flat = (text: string) => plain(text).replace(/\([^)]*\b[mwfdx]\b[^)]*\)/g, " ").replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+
+/** Two sources that carry the same ad give it the same key. */
+export function sameKey(job: Job): string {
+  const company = flat(job.company).replace(LEGAL, "").replace(/\s+/g, " ").trim();
+  return `${company}|${flat(job.title)}|${job.countries.length ? job.countries.join(" ") : flat(job.place)}`;
+}

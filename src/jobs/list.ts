@@ -1,0 +1,41 @@
+// What the person sees: the found ads that their choice asks for, each once.
+import type { Choice } from "../shared/search.ts";
+import type { Found } from "./cache.ts";
+import { fits, type Marks, sameKey } from "./job.ts";
+import { SERVICES } from "./public.ts";
+import { system } from "./systems.ts";
+
+export type Credit = { name: string; credit: string; link: string };
+
+export type Listed = Omit<Found, "source" | "accepts" | "countries"> & Marks & { credits: Credit[] };
+
+function creditFor(job: Found): Credit {
+  const service = SERVICES.find((one) => one.id === job.source);
+  if (service) return { name: service.name, credit: service.credit, link: service.id === "himalayas" ? job.url : service.link };
+  const name = system(job.source)?.name ?? job.source;
+  return { name, credit: `From the employer's own job page (${name}).`, link: job.url };
+}
+
+export function listed(found: Found[], choice: Choice): Listed[] {
+  // Ads of different sources with the same employer, title and place are one job. Two ads of the
+  // same source stay two, since that employer posted two.
+  const groups = new Map<string, Found[][]>();
+  for (const job of found) {
+    const group = groups.get(sameKey(job)) ?? [];
+    const open = group.find((ads) => !ads.some((ad) => ad.source === job.source));
+    if (open) open.push(job);
+    else group.push([job]);
+    groups.set(sameKey(job), group);
+  }
+  const jobs: Listed[] = [];
+  for (const ads of [...groups.values()].flat()) {
+    // The employer's own feed comes first: it says more, and it knows first that a job is gone.
+    ads.sort((a, b) => Number(a.closed) - Number(b.closed) || Number(!system(a.source)) - Number(!system(b.source)));
+    const shown = ads.map((ad) => ({ ad, marks: fits(ad, choice) })).filter((one) => one.marks !== null);
+    if (!shown.length) continue;
+    const { ad, marks } = shown[0]!;
+    const { source: _source, accepts: _accepts, countries: _countries, ...job } = ad;
+    jobs.push({ ...job, ...marks!, closed: ads.every((one) => one.closed), credits: ads.map(creditFor) });
+  }
+  return jobs.sort((a, b) => Number(a.closed) - Number(b.closed) || (b.posted ?? "").localeCompare(a.posted ?? "") || a.title.localeCompare(b.title));
+}

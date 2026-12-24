@@ -1,0 +1,81 @@
+// A link the person pasted. plyst reads it once, unless it leads to a board it never reads.
+import { isBlocked, type Net } from "./net.ts";
+import { detect, FeedError, system } from "./systems.ts";
+import { text } from "./xml.ts";
+
+export type Pasted = {
+  url: string;
+  title: string | null;
+  company: string | null;
+  place: string | null;
+  /** The page is gone. */
+  closed: boolean;
+  /** plyst keeps the link and leaves the page unread. */
+  unread: boolean;
+};
+
+export function webAddress(value: string): string {
+  let url: URL;
+  try {
+    url = new URL(value.trim());
+  } catch {
+    throw new Error("notAnAddress");
+  }
+  if (url.protocol !== "https:") throw new Error("notAnAddress");
+  return url.href;
+}
+
+type Posting = {
+  "@type"?: unknown;
+  "@graph"?: unknown;
+  title?: unknown;
+  hiringOrganization?: { name?: unknown };
+  jobLocation?: unknown;
+};
+
+/** The job a page describes for search engines, when it does. */
+function posting(page: string): Posting | undefined {
+  for (const found of page.matchAll(/<script[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let data: unknown;
+    try {
+      data = JSON.parse(found[1]!);
+    } catch {
+      continue;
+    }
+    const nodes = [data].flat().flatMap((node) => [node, ...[(node as Posting | null)?.["@graph"] ?? []].flat()]) as Posting[];
+    const job = nodes.find((node) => [node?.["@type"]].flat().includes("JobPosting"));
+    if (job) return job;
+  }
+  return undefined;
+}
+
+const string = (value: unknown) => (typeof value === "string" && value.trim() ? text(value) : null);
+
+export async function readLink(net: Net, address: string): Promise<Pasted> {
+  const url = webAddress(address);
+  const link: Pasted = { url, title: null, company: null, place: null, closed: false, unread: false };
+  if (isBlocked(url)) return { ...link, unread: true };
+  const feed = detect(url);
+  if (feed?.job) {
+    try {
+      const jobs = await system(feed.system)!.read(net, feed.slug);
+      const job = jobs.find((one) => one.id === feed.job || one.url.includes(feed.job!));
+      if (!job) return { ...link, closed: true };
+      return { ...link, title: job.title, company: job.company ?? feed.slug, place: job.places.join("; ") || null };
+    } catch (error) {
+      // The employer's feed is closed to us or has moved; the page itself may still answer.
+      if (!(error instanceof FeedError)) throw error;
+    }
+  }
+  const reply = await net.get(url);
+  if (reply.status === 404 || reply.status === 410) return { ...link, closed: true };
+  if (reply.status !== 200) return { ...link, unread: true };
+  const job = posting(reply.body);
+  const places = [job?.jobLocation].flat() as ({ address?: { addressLocality?: unknown; addressCountry?: unknown } } | undefined)[];
+  return {
+    ...link,
+    title: string(job?.title) ?? string(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(reply.body)?.[1]),
+    company: string(job?.hiringOrganization?.name),
+    place: places.flatMap((one) => [string(one?.address?.addressLocality), string(one?.address?.addressCountry)]).filter(Boolean).join(", ") || null,
+  };
+}
