@@ -94,7 +94,7 @@ English, plus Spanish, French, Portuguese, German, Arabic, Hindi, Indonesian and
 
 ## Data and backups
 
-- The data lives in one file in the app's local folder, never in a cloud folder. Until that file exists, the theme and the language are kept in `settings.json` there.
+- The data lives in one file in the app's local folder, never in a cloud folder. The theme and the language are kept in that file too, so they travel with a backup.
 - plyst writes a finished backup into a folder the person picks: at most once an hour after a change, when it closes, and right after an application is sent. A cloud folder, a USB stick or a second disk all work.
 - A backup holds jobs, contacts, documents as sent, conversations, themes and settings. It never holds an AI sign-in or a job-site sign-in.
 - One computer works at a time. A second one can look, and takes over with "Continue here". If both changed something, plyst asks which version to continue with and keeps the other until the person deletes it. A version that was not picked opens as it was when it was passed over; what is deleted after that stays deleted. No clock decides which is newer.

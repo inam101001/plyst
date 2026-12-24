@@ -190,7 +190,7 @@ export const pt: Catalogue = {
   "diff.item": "{kind} “{name}”",
   "diff.noName": "sem nome",
   "kind.job": "vaga",
-  "kind.contact": "contacto",
+  "kind.contact": "contato",
   "error.outsideData": "Escolha uma pasta fora da pasta de dados do plyst.",
   "error.pickFolder": "Escolha primeiro uma pasta de backup.",
   "error.updateFirst": "Atualize o plyst primeiro.",

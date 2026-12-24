@@ -42,7 +42,9 @@ let changed = false;
 const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {} };
 const look = newLook();
 // A redraw replaces the box an input method is writing into, so it waits for the word to be done.
+// It also replaces the button under a press, whose click then never comes, so it waits for that too.
 let composing = false;
+let pressed = false;
 let held = false;
 
 // An answer about backups carries the settings as they were when it was asked for.
@@ -80,17 +82,26 @@ async function askBackups(action: string, value?: string, more?: string): Promis
   answer = next;
   // Another computer's backup was taken in, and its settings came with it.
   let changedHere = at === saves && next.settings !== null && JSON.stringify(next.settings) !== JSON.stringify(settings);
-  if (changedHere) Object.assign(settings, next.settings);
+  if (changedHere) {
+    Object.assign(settings, next.settings);
+    // Its steps lead back to settings from before that backup.
+    look.undo.length = 0;
+  }
   // What needs the person opens by itself, once: they may leave it and come back.
   const why = !next.view ? "failed" : next.view.mode !== "active" ? next.view.mode : next.failure ? "failed" : null;
   if (why && why !== needed && page !== "backups") {
     page = "backups";
     ai.allJobs = false;
     changedHere = true;
+    // Nobody asked for this page, so the next Space or Enter must not press a button on it.
+    (document.activeElement as HTMLElement).blur();
   }
   needed = why;
   if (changedHere) render();
-  if (page === "backups") drawBackups();
+  if (page === "backups") {
+    if (composing || pressed) held = true;
+    else drawBackups();
+  }
 }
 
 // Looked at again and again, which is also how another computer's newer backup is noticed.
@@ -122,10 +133,11 @@ function toggle(d: Draw): string {
 }
 
 function render(): void {
-  if (composing) {
+  if (composing || pressed) {
     held = true;
     return;
   }
+  held = false;
   const dark = paint();
   const tag = language();
   const root = document.documentElement;
@@ -308,6 +320,8 @@ function press(target: EventTarget | null): void {
   ACTIONS[colon < 0 ? act : act.slice(0, colon)]?.(colon < 0 ? "" : act.slice(colon + 1));
 }
 
+// The click is on its way, so what it changes is drawn at once.
+document.addEventListener("click", () => { pressed = false; }, true);
 document.addEventListener("click", (event) => {
   if (ai.allJobs && !(event.target as Element).closest(".all")) { ai.allJobs = false; render(); return; }
   press(event.target);
@@ -339,10 +353,28 @@ document.addEventListener("change", (event) => {
 document.addEventListener("compositionstart", () => { composing = true; });
 document.addEventListener("compositionend", () => {
   composing = false;
-  if (held) {
-    held = false;
-    render();
-  }
+  if (held) render();
+});
+
+const pressable = (target: EventTarget | null) =>
+  target instanceof Element && target.closest("button, input, label, [data-act]") !== null;
+// A click follows its release in the same turn, so what waited is drawn in a later one.
+const release = () => setTimeout(() => {
+  pressed = false;
+  if (held) render();
+});
+document.addEventListener("pointerdown", (event) => {
+  if (event.button === 0 && pressable(event.target)) pressed = true;
+});
+document.addEventListener("pointerup", release);
+document.addEventListener("pointercancel", release);
+addEventListener("blur", release);
+// Space presses a button when it is let go; Enter does so at once.
+document.addEventListener("keydown", (event) => {
+  if (event.key === " " && pressable(event.target) && !(event.target instanceof HTMLInputElement)) pressed = true;
+});
+document.addEventListener("keyup", (event) => {
+  if (event.key === " ") release();
 });
 
 document.addEventListener("keydown", (event) => {

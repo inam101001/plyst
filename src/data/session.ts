@@ -234,7 +234,7 @@ export class Session {
     // Past a damaged newest file, a backup this data already grew from brings nothing back, and
     // loading it would take the newer work off this computer.
     const held = header.id === before.head || (mode === "unreadable" && before.ancestors.includes(header.id));
-    if (!held) this.#load(entry);
+    if (!held) this.#load(entry, true);
     const head = held ? before.head : header.id;
     const ancestors = unique([
       ...header.ancestors, before.head, ...before.ancestors,
@@ -507,7 +507,7 @@ export class Session {
     const [only] = news;
     const grewFromMine = news.length === 1 && (lineage.head === null || only.header!.ancestors.includes(lineage.head));
     if (!grewFromMine || this.#unsaved()) return answer("choose", news);
-    this.#load(only);
+    this.#load(only, false);
     return { mode: only.header!.computer.id === me ? "active" : "looking", entries, news: [] };
   }
 
@@ -548,8 +548,10 @@ export class Session {
     return deriveLock(password, header.lock!.salt);
   }
 
-  // Puts a backup's data in place of this computer's. The data file is swapped in one rename.
-  #load(entry: Entry): void {
+  // Puts a backup's data in place of this computer's. The data file is swapped in one rename. A
+  // version the person picked comes whole; one taken in by itself leaves the settings held here, and
+  // takes none away where it has none.
+  #load(entry: Entry, picked: boolean): void {
     const header = entry.header!;
     const { data } = readBackup(this.#pathOf(entry.file), header.lock ? this.#keyFor(header.lock.salt) : null);
     const incoming = join(this.#dataDir, "incoming.db");
@@ -573,8 +575,12 @@ export class Session {
     // Data that grew from the opened backup knows which deletions are its own. Otherwise the backups
     // that grew from it have to tell.
     const deleted = (older ? current.deletedIds() : grown.flatMap((other) => other.deleted)).filter((id) => !spared.has(id));
+    const mine = current.settings;
+    const held = current.settingsHeld;
     const next = Store.open(incoming, this.#device.computer.id);
     try {
+      const stays = !picked && (held || next.settings === undefined);
+      next.carrySettings(stays ? mine : undefined, stays && held);
       next.setLineage({ head: header.id, ancestors: header.ancestors, headBy: header.computer.id, kept: header.kept }, next.changes);
       next.applyDeletions(deleted);
     } finally {
@@ -623,6 +629,7 @@ export class Session {
     );
     store.setLineage({ head: id, ancestors, headBy: this.#device.computer.id, kept: lineage.kept }, changes);
     store.lookingOnly = false;
+    store.carrySettings(undefined, false);
     this.#device.writing = null;
     this.#device.lastBackup = created;
     this.#saveDevice();

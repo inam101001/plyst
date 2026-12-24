@@ -32,6 +32,13 @@ test("a computer whose locale cannot be read at all gets the app language's date
   assert.equal(f.dayAndMonth(day), "5. Jan.");
 });
 
+test("a backup's time names its month in words, in the language's order", () => {
+  // The computer's own clock, which is what the screen shows.
+  const written = new Date(2027, 0, 5, 14, 5, 9).getTime();
+  assert.equal(formats("de", "en-US").moment(written), "5. Jan. 2027, 14:05:09");
+  assert.equal(formats("en", "de-DE").moment(written), "5 Jan 2027, 14:05:09");
+});
+
 test("Japanese words take the Japanese order on any computer", () => {
   assert.equal(formats("ja", "en-US").today(day), "1月5日火曜日");
 });

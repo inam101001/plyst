@@ -77,6 +77,72 @@ test("a setting changed where plyst only looks is kept, and asks about no second
   assert.equal(laptop.view().mode, "looking");
 });
 
+// The same page of decisions: "themes and settings" are in a backup, and nothing a person set is
+// taken from them without their choosing a version.
+function pair(name: string) {
+  const { folder, computer } = world(name);
+  const desk = computer("desk");
+  desk.store!.add("contact", { name: "Ana Moreno" });
+  desk.chooseFolder(folder);
+  const laptop = computer("laptop");
+  laptop.chooseFolder(folder);
+  const deskBacksUp = () => {
+    desk.store!.add("contact", { name: "Priya Nair" });
+    desk.backupNow();
+    assert.equal(laptop.view().mode, "looking");
+    assert.equal(laptop.store!.list("contact").length, desk.store!.list("contact").length);
+  };
+  return { desk, laptop, deskBacksUp };
+}
+
+const japanese = { language: "ja", side: "light", theme: "dune", own: [] };
+
+test("a setting changed where plyst only looks stays when the other computer's backup is taken in", () => {
+  const { desk, laptop, deskBacksUp } = pair("held");
+  desk.store!.saveSettings(japanese);
+  assert.equal(laptop.view().mode, "looking");
+  laptop.store!.saveSettings(german);
+  deskBacksUp();
+  deskBacksUp();
+  assert.deepEqual(laptop.store!.settings, german);
+
+  // Once it is in this computer's own backup it is held no longer.
+  laptop.continueHere();
+  assert.equal(desk.view().mode, "looking");
+  assert.deepEqual(desk.store!.settings, german);
+  desk.continueHere();
+  desk.store!.saveSettings(japanese);
+  desk.backupNow();
+  assert.equal(laptop.view().mode, "looking");
+  assert.deepEqual(laptop.store!.settings, japanese);
+});
+
+test("a backup without settings leaves this computer's in place", () => {
+  const { folder, computer } = world("none");
+  const desk = computer("desk");
+  desk.store!.add("contact", { name: "Ana Moreno" });
+  desk.chooseFolder(folder);
+  // A new computer, where the language is set before the folder is picked.
+  const laptop = computer("laptop");
+  laptop.store!.saveSettings(german);
+  laptop.chooseFolder(folder);
+  assert.equal(laptop.store!.list("contact").length, 1);
+  assert.deepEqual(laptop.store!.settings, german);
+});
+
+test("a version the person picks comes with its own settings", () => {
+  const { desk, laptop } = pair("picked");
+  desk.store!.saveSettings(japanese);
+  desk.backupNow();
+  desk.store!.saveSettings({ ...japanese, side: "dark" });
+  desk.backupNow();
+  assert.equal(laptop.view().mode, "looking");
+  laptop.store!.saveSettings(german);
+  // Newest first, so this is the one before the backup the laptop holds.
+  laptop.continueWith(laptop.view().backups[1]!.file);
+  assert.deepEqual(laptop.store!.settings, japanese);
+});
+
 test("two versions that differ in their settings say so", () => {
   const { folder, computer } = world("choose");
   const desk = computer("desk");

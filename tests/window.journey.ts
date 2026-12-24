@@ -67,10 +67,27 @@ async function open(folder = profile(), args: string[] = [], at?: string): Promi
 const fill = (page: Page, model: Model = sample, wish = "") =>
   page.evaluate(([m, reply]) => window.plyst.show(m, async () => reply), [model, wish] as const);
 
+// The window draws itself again a frame after it changes size, and an installed clock runs those
+// frames apart from the screen's. A frame asked for on the same event, after the window's, says that
+// redraw has had its turn.
 async function resize(app: ElectronApplication, page: Page, width: number, height = 760): Promise<void> {
+  await page.evaluate(([w, h]) => {
+    const fits = () => Math.abs(innerWidth - w) <= 2 && Math.abs(innerHeight - h) <= 2;
+    (window as { redrawn?: Promise<void> }).redrawn = fits() ? Promise.resolve() : new Promise((done) => {
+      let frame = 0;
+      const resized = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          if (!fits()) return;
+          removeEventListener("resize", resized);
+          done();
+        });
+      };
+      addEventListener("resize", resized);
+    });
+  }, [width, height] as const);
   await app.evaluate(({ BrowserWindow }, [w, h]) => BrowserWindow.getAllWindows()[0]!.setContentSize(w, h), [width, height] as const);
-  await page.waitForFunction((w) => Math.abs(innerWidth - w) <= 2, width);
-  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await page.evaluate(() => (window as { redrawn?: Promise<void> }).redrawn);
 }
 
 async function shot(page: Page, name: string): Promise<void> {
@@ -597,6 +614,31 @@ test("the changed dot stays until the dashboard is shown, and an update leaves t
 });
 
 // Check 1: "no cut or covered word" at 600 and 480 pixels, where the panels lie over the view.
+// The window's ask: one switch moves between the views. A press that an update lands in the middle of
+// is still a press.
+test("an update that arrives while a button is held down does not lose the click", async () => {
+  const { app, page } = await open();
+  try {
+    await fill(page);
+    const half = page.locator('[data-act="view:dash"]');
+    const update = () => page.evaluate((model) => window.plyst.show(model), sample);
+    await half.hover();
+    await page.mouse.down();
+    await update();
+    await page.mouse.up();
+    assert.equal(await half.getAttribute("aria-pressed"), "true");
+
+    const back = page.locator('[data-act="view:ai"]');
+    await back.focus();
+    await page.keyboard.down("Space");
+    await update();
+    await page.keyboard.up("Space");
+    assert.equal(await back.getAttribute("aria-pressed"), "true");
+  } finally {
+    await app.close();
+  }
+});
+
 test("in a narrow window one panel is open at a time, and opening a card closes it", async () => {
   const { app, page } = await open();
   try {
@@ -752,6 +794,10 @@ test("Backups keeps a half-typed password, and another computer's newer backup b
     assert.equal(await password.inputValue(), "half typed");
     assert.equal(await password.evaluate((input) => input === document.activeElement), true);
     await shot(page, "backups-empty-600");
+    await press(page, "page-of:look");
+    await press(page, "theme:dune");
+    const undo = page.getByRole("button", { name: en["look.undo"], exact: true });
+    assert.equal(await undo.isEnabled(), true);
     await press(page, "done");
 
     const elsewhere = mkdtempSync(join(tmpdir(), "plyst-elsewhere-"));
@@ -764,10 +810,16 @@ test("Backups keeps a half-typed password, and another computer's newer backup b
 
     await page.getByRole("heading", { name: CATALOGUES.de!["settings.backups"] as string }).waitFor();
     await page.getByRole("heading", { name: "laptop" }).waitFor();
+    // Opened by itself, so a Space already on its way presses nothing.
+    await page.keyboard.press("Space");
+    await page.getByRole("heading", { name: CATALOGUES.de!["settings.backups"] as string }).waitFor({ timeout: 2000 });
     assert.equal(await page.locator("html").getAttribute("lang"), "de");
     assert.equal(saved(folder).theme, "harbour");
     assert.deepEqual(await faults(page), []);
     await shot(page, "backups-taken-in-de-600");
+    // Undo has no step back to what was worn before the other computer's settings came.
+    await press(page, "page-of:look");
+    assert.equal(await page.getByRole("button", { name: CATALOGUES.de!["look.undo"] as string, exact: true }).isDisabled(), true);
   } finally {
     await app.close();
   }

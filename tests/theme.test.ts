@@ -101,7 +101,7 @@ test("an answer without two colours is no theme", () => {
 });
 
 // The approved themes plan: a kept theme stays until the person deletes it, however many there are.
-test("reading the settings file keeps every theme the person kept", () => {
+test("reading the saved settings keeps every theme the person kept", () => {
   const own = Array.from({ length: 51 }, (_, i) => ({ ...READY.dune, name: `Theme ${i}` }));
   const read = readSettings({ theme: "own:50", own });
   assert.equal(read.own.length, 51);
