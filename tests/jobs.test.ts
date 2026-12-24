@@ -17,6 +17,7 @@ import { BlockedError, Net, transport } from "../src/jobs/net.ts";
 import { readCities, whereIs } from "../src/jobs/places.ts";
 import { search } from "../src/jobs/search.ts";
 import { detect, system, SYSTEMS } from "../src/jobs/systems.ts";
+import { CODES, countryName } from "../src/shared/countries.ts";
 import { type Choice, NO_CHOICE, readChoice } from "../src/shared/search.ts";
 import { fixture, recorded } from "./recorded.ts";
 
@@ -191,9 +192,14 @@ test("a search that runs out of time goes on where it stopped", async () => {
   assert.ok(first.report.read > 0 && first.report.remaining > 0);
   const second = await night();
   assert.equal(second.report.total, first.report.total);
-  assert.equal(second.report.remaining, first.report.remaining - second.report.read);
-  const before = new Set(first.asked.map((one) => one.url));
-  assert.deepEqual(second.asked.filter((one) => before.has(one.url) && !one.url.includes("page=")), []);
+  // A system the first night did not get through goes on; one it got through starts again.
+  const kenya = readEmployers(fixtureData("countries/KE.txt")).sort((one, other) => other.slug.length - one.slug.length);
+  const employerOf = (url: string) => kenya.find((employer) => url.includes(employer.slug))!;
+  const reached = new Set(first.asked.map((one) => employerOf(one.url)));
+  const unfinished = new Set(kenya.filter((employer) => !reached.has(employer)).map((employer) => employer.system));
+  const again = second.asked.filter((one) => reached.has(employerOf(one.url)) && unfinished.has(employerOf(one.url).system) && !one.url.includes("page="));
+  assert.ok(unfinished.size > 0);
+  assert.deepEqual(again, []);
 });
 
 test("every system's feed is read into ads with a title, an address and a place", async () => {
@@ -253,8 +259,6 @@ test("an ad whose place cannot be read stays only for an employer of a chosen co
   assert.equal(unread("US"), null);
 });
 
-// The review of the first version named each of the faults below.
-
 test("a state, a province or a longer name is not read as the country inside it", () => {
   const cities = readCities(fixtureData("places.txt"));
   const places: [string, string[]][] = [
@@ -262,25 +266,56 @@ test("a state, a province or a longer name is not read as the country inside it"
     ["Albuquerque, New Mexico", ["US"]], ["Providence, Rhode Island", ["US"]], ["Staten Island, NY", ["US"]],
     ["Sydney, New South Wales, Australia", ["AU"]], ["Belfast, Northern Ireland", ["GB"]],
     ["Vancouver, BC, CA", ["CA"]], ["Melbourne, AU", ["AU"]], ["Dublin, IE", ["IE"]], ["Berlin, DE", ["DE"]], ["Wilmington, DE", ["US"]],
-    ["Paris, TX", ["US"]], ["Nowheresville, CA", []], ["New York; London", ["GB", "US"]], ["Tbilisi, Georgia; New York, NY", ["GE", "US"]], ["Georgia; United States", ["GE", "US"]],
+    ["Paris, TX", ["FR", "US"]], ["Nowheresville, CA", ["US"]],
+    // A code that is also a country's adds nothing after a town known elsewhere, and a state's adds its own.
+    ["Belo Horizonte, MG", ["BR"]], ["Porto Alegre, RS", ["BR"]], ["Curitiba, PR", ["BR"]], ["Saskatoon, SK", ["CA"]], ["Luzern, LU", ["CH"]],
+    ["Basel, BS", ["CH"]], ["Torino, TO", ["IT"]], ["Pune, MH", ["IN"]], ["Adelaide, SA", ["AU"]], ["Perth, WA", ["AU", "US"]], ["Milano, MI", ["IT", "US"]],
+    ["Vake, Tbilisi, Georgia", ["GE"]],
+    // Each side of "/", "or" and "and" is its own place, and a region counts only by itself.
+    ["London, UK or New York, NY", ["GB", "US"]], ["Toronto, Canada / Austin, TX", ["CA", "US"]], ["Lebanon, NH", ["US"]], ["Holland, MI", ["US"]], ["London (EMEA)", ["GB"]],
+    // A state's code after a town plyst does not know, and town names one country mostly means.
+    ["Cambridge, MA", ["US"]], ["Santa Clara, CA", ["US"]], ["Richmond, VA", ["US"]], ["Savannah, GA", ["US"]], ["Portland, OR (Hybrid)", ["US"]], ["New York; London", ["GB", "US"]], ["Tbilisi, Georgia; New York, NY", ["GE", "US"]], ["Georgia; United States", ["GE", "US"]],
   ];
   for (const [text, countries] of places) assert.deepEqual(whereIs(text, cities).countries, countries, text);
 });
 
-test("an employer that always fails holds neither the round nor the others back", async () => {
+test("every country's English name reads as that country", () => {
+  for (const code of CODES) assert.deepEqual(whereIs(countryName(code)).countries, [code], countryName(code));
+  for (const [written, code] of [["Bosnia and Herzegovina", "BA"], ["Trinidad and Tobago", "TT"], ["Democratic Republic of the Congo", "CD"]]) {
+    assert.deepEqual(whereIs(written!).countries, [code], written);
+  }
+  // Not a code any choice holds.
+  assert.deepEqual(jobFrom({ id: "1", title: "Engineer", url: "https://x", places: [], countries: ["UK"] }, "ashby", "Camunda", null, new Map()).countries, ["GB"]);
+});
+
+// Three searches of Kenya's employers with some feeds failing; the addresses each one asked.
+async function threeSearches(fails: (url: string) => boolean): Promise<string[][]> {
   const cache = newCache();
-  const choice = choose({ onSite: true, countries: ["KE"] });
-  const kenya = readEmployers(fixtureData("countries/KE.txt"));
-  const bad = kenya.find((employer) => employer.system === "greenhouse")!;
-  const round = async () => {
-    const { net, asked } = recorded((url) => (url.includes(`/boards/${bad.slug}/`) ? { status: 500, body: "" } : undefined));
-    const report = await search({ choice, follows: [], net, files: new CountryFiles(data), cache });
-    return { report, urls: asked.map((one) => one.url) };
+  const searches: string[][] = [];
+  for (let night = 0; night < 3; night++) {
+    const { net, asked } = recorded((url) => (fails(url) ? { status: 500, body: "" } : undefined));
+    await search({ choice: choose({ onSite: true, countries: ["KE"] }), follows: [], net, files: new CountryFiles(data), cache });
+    searches.push(asked.map((one) => one.url));
+  }
+  return searches;
+}
+
+test("several failing employers, or a system that is down, hold nobody else back", async () => {
+  const greenhouse = readEmployers(fixtureData("countries/KE.txt")).filter((employer) => employer.system === "greenhouse");
+  assert.ok(greenhouse.length > 9);
+  const nine = greenhouse.slice(0, 9).map((employer) => `/boards/${employer.slug}/`);
+  const cases: Record<string, (url: string) => boolean> = {
+    "nine employers": (url) => nine.some((part) => url.includes(part)),
+    "a whole system": (url) => url.includes("greenhouse"),
   };
-  const first = await round();
-  assert.equal(first.report.remaining, 0);
-  const second = await round();
-  assert.deepEqual(second.urls.sort(), first.urls.sort());
+  for (const [name, fails] of Object.entries(cases)) {
+    const [first, ...later] = await threeSearches(fails);
+    const others = first!.filter((url) => !url.includes("greenhouse"));
+    assert.ok(others.length > 0);
+    for (const urls of later) assert.deepEqual(urls.filter((url) => !url.includes("greenhouse")).sort(), others.sort(), name);
+    // Once their system has answered, every one of them is still asked.
+    if (name === "nine employers") assert.ok(nine.every((part) => later[1]!.some((url) => url.includes(part))), name);
+  }
 });
 
 test("the person's stop holds inside a public service and for followed employers", async () => {
@@ -313,6 +348,42 @@ test("with only hybrid work chosen, no service that lists on-site ads alone is a
   const { net, asked } = recorded();
   await search({ choice: choose({ hybrid: true, countries: ["DE", "GB", "TW"] }), follows: [], net, files: noFiles, cache: newCache() });
   assert.deepEqual(asked, []);
+});
+
+test("a title the time did not reach is asked first the next time", async () => {
+  const cache = newCache();
+  const choice = choose({ onSite: true, countries: ["DE"], titles: ["Gesamtprojektleiter", "Vermessungsingenieur", "Gleisbau"], anyTitle: false });
+  const night = async () => {
+    const { net, asked } = recorded();
+    // Every request takes a second, so the time is up after two titles.
+    const report = await search({ choice, follows: [], net, files: noFiles, cache, budgetMs: 1500, now: () => asked.length * 1000 });
+    return { report, titles: asked.map((one) => JSON.parse(one.ask.body!).keywords[0].keyword as string) };
+  };
+  const first = await night();
+  assert.deepEqual([first.report.stopped, first.titles], ["time", choice.titles.slice(0, 2)]);
+  assert.equal((await night()).titles[0], "Gleisbau");
+});
+
+test("a long refusal is waited out by no later request once it has passed, nor by a pasted link", async (context) => {
+  context.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-11-01T00:00:00Z") });
+  let refuse = true;
+  const sent: string[] = [];
+  const net = new Net(async (url) => {
+    sent.push(url);
+    return { status: refuse ? 429 : 200, headers: { "retry-after": "3600" }, body: fixture("eures.json"), bytes: 1 };
+  }, async () => {});
+  const cache = newCache();
+  await search({ choice: germany, follows: [], net, files: noFiles, cache });
+  assert.equal(sent.length, 1);
+  // Between searches a request gives up at once instead of waiting an hour.
+  assert.equal((await net.get("https://europa.eu/eures")).status, 429);
+  assert.equal(sent.length, 1);
+
+  context.mock.timers.tick(3_601_000);
+  refuse = false;
+  await search({ choice: germany, follows: [], net, files: noFiles, cache });
+  assert.equal(sent.length, 2);
+  assert.ok(listed(cache.all(), germany).length > 0);
 });
 
 type Eures = { numberRecords: number; jvs: { id: string; title: string; creationDate: number }[] };
@@ -351,6 +422,11 @@ test("an ad that no source listed for a month is no longer shown as open", async
   assert.ok(listed(cache.all(), germany).every((job) => !job.closed));
   now += 2 * 86_400_000;
   assert.ok(listed(cache.all(), germany).every((job) => job.closed));
+});
+
+test("an ad that names a country and also anywhere takes people from everywhere", () => {
+  const ad = jobFrom({ id: "1", title: "Engineer", url: "https://x", places: ["Worldwide", "Berlin, Germany"], mode: "remote" }, "ashby", "Camunda", null, new Map());
+  assert.equal(ad.accepts, "anywhere");
 });
 
 test("an ad that moved is shown where it is now", async () => {
@@ -420,6 +496,7 @@ test("redirects are followed, one to a board plyst never reads is not, and a hug
   const server = createServer((call, reply) => {
     if (call.url === "/short.example/x") return void reply.writeHead(302, { location: "https://www.linkedin.com/jobs/view/1" }).end();
     if (call.url === "/moved.example/a") return void reply.writeHead(301, { location: "https://moved.example/b" }).end();
+    if (call.url === "/broken.example/") return void reply.writeHead(302, { location: "http://" }).end();
     if (call.url === "/big.example/") return void reply.writeHead(200, { "content-encoding": "gzip" }).end(gzipSync(Buffer.alloc(2_000_000)));
     reply.end("<title>Night nurse</title>");
   });
@@ -435,6 +512,7 @@ test("redirects are followed, one to a board plyst never reads is not, and a hug
   assert.equal((await readLink(net, "https://moved.example/a")).title, "Night nurse");
   assert.equal((await readLink(net, "https://short.example/x")).unread, true);
   await assert.rejects(net.get("https://short.example/x"), BlockedError);
+  await assert.rejects(net.get("https://broken.example/"), /Invalid URL/);
   await assert.rejects(net.get("https://big.example/"), /larger than|too large|buffer/i);
 });
 
