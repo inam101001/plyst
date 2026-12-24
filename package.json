@@ -17,7 +17,7 @@
     "build": "npm run licences && tsc -p . && node scripts/copy-pages.ts",
     "start": "npm run build && electron .",
     "test": "node --test \"tests/*.test.ts\"",
-    "test:window": "node --test --test-concurrency=1 tests/window.journey.ts tests/timeline.journey.ts",
+    "test:window": "node --test --test-concurrency=1 tests/window.journey.ts tests/timeline.journey.ts tests/ai-choice.journey.ts",
     "typecheck": "tsc -p tsconfig.check.json",
     "dist:win": "npm run build && electron-builder --config electron-builder.config.cjs --win --x64 --publish never",
     "dist:mac": "npm run build && electron-builder --config electron-builder.config.cjs --mac --universal --publish never",

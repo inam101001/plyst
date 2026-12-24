@@ -85,6 +85,15 @@ export class AiHost {
     return { main, agreed };
   }
 
+  preferences(): { askSecond: boolean; welcomed: boolean } {
+    const { askSecond, welcomed } = this.#read();
+    return { askSecond: askSecond !== false, welcomed: welcomed === true };
+  }
+
+  prefer(change: { askSecond?: boolean; welcomed?: boolean }): void {
+    this.#write({ ...this.#read(), ...change });
+  }
+
   choose(main: AiId | "none"): void {
     this.#engine.choose(main);
   }

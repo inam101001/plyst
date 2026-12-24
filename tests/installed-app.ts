@@ -16,6 +16,8 @@ export async function openAndCheck(executablePath: string): Promise<void> {
   const app = await _electron.launch({ executablePath, args: [`--user-data-dir=${data}`] });
   try {
     const page = await app.firstWindow();
+    // A first start asks which AI the person has, and goes on without one.
+    await page.getByRole("button", { name: "Start without an AI" }).click();
     await page.locator('[data-act="view:dash"][aria-pressed="true"]').waitFor();
     const [major, minor] = version.split(".");
     const shown = await app.evaluate(({ BrowserWindow }) =>

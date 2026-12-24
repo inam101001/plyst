@@ -10,6 +10,10 @@ export type Choice = {
   agreed: AiId[];
   /** AIs the person signed out of. plyst does not use one until they pick it or sign in again. */
   off?: AiId[];
+  /** Whether plyst asks before a second company gets the CV. Asked until the person turns it off. */
+  askSecond?: boolean;
+  /** The person saw the note OpenAI asks for after the first sign-in with a ChatGPT plan. */
+  welcomed?: boolean;
 };
 
 /** Where the choice is kept. */
@@ -139,9 +143,10 @@ export class Engine {
 
   async signOut(ai: AiId): Promise<void> {
     await this.#connectors[ai].signOut?.();
-    const { main, agreed, off = [] } = this.#choice.read();
+    const choice = this.#choice.read();
+    const { main, agreed, off = [] } = choice;
     // The company has had the CV, so another one still has to be agreed to.
-    this.#choice.write({ main: main === ai ? null : main, agreed, off: [...off.filter((other) => other !== ai), ai] });
+    this.#choice.write({ ...choice, main: main === ai ? null : main, agreed, off: [...off.filter((other) => other !== ai), ai] });
     this.unblock(ai);
   }
 }

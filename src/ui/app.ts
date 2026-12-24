@@ -4,10 +4,12 @@ import type { Answer } from "../backups-ipc.ts";
 import { applications, type Application, type Entry, timeline, writeDay } from "../shared/applications.ts";
 import { localTimeZone, wallAt } from "../shared/calendar.ts";
 import { formats } from "../shared/format.ts";
+import type { Trouble } from "../ai/types.ts";
 import { LANGUAGES, words } from "../shared/i18n/index.ts";
 import { resolveLanguage, textDirection } from "../shared/languages.ts";
 import type { Settings } from "../shared/settings.ts";
 import { colours, type Dial, type ReadyId } from "../shared/theme.ts";
+import { aiPage, aiSetup, chosenAi, firstStart, troubleText, welcome, type Ai } from "./ai-setup.ts";
 import { aiBar, aiView, cardPlace, type AiState } from "./ai-view.ts";
 import { dashboard, dashboardBar } from "./dashboard.ts";
 import { backupsScreen } from "./backups.ts";
@@ -24,6 +26,8 @@ declare global {
       start(): Promise<{ settings: Settings; languages: string[]; locale: string }>;
       save(settings: Settings): Promise<void>;
       overlay(color: string, symbolColor: string): void;
+      ai: Ai;
+      onAi(listener: (message: unknown) => void): void;
       backups(action: string, value?: string, more?: string): Promise<Answer>;
       applications(action: string, value?: Record<string, string>): Promise<Reply>;
       onShowJob(show: (job: string) => void): void;
@@ -38,6 +42,9 @@ const settings = host.settings;
 const darkness = matchMedia("(prefers-color-scheme: dark)");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
+// What the parts that keep jobs hand over, and what the window draws: the chosen AI is added to it.
+let given: Model = EMPTY;
+let givenAsk: AskAi | undefined;
 let model: Model = EMPTY;
 let askAi: AskAi | undefined;
 // Without an AI there is nothing to answer in the AI view, so the dashboard opens first.
@@ -236,6 +243,7 @@ function render(): void {
   const t = words(tag, f.number);
   drawn = jobs.length ? { ...model, jobs: timeline(jobs, t, f, writeDay(now), localTimeZone()) } : model;
   const d: Draw = { t, f, model: drawn, today: now, width: document.body.clientWidth };
+  const choosing = setup.first() && !page;
   const job = jobs.find((one) => one.id === pages.open);
   if (!job) {
     pages.open = null;
@@ -252,12 +260,16 @@ function render(): void {
   const reading = focused?.dataset.scroll;
   const scrolled = new Map([...document.querySelectorAll<HTMLElement>("[data-scroll]")].map((e) => [e.dataset.scroll, e.scrollTop]));
 
-  const bar = page ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d, job ? "job" : pages.sheet);
+  const bar = page || choosing ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d, job ? "job" : pages.sheet);
   const gear = button("settings", icon("gear"), "round gear", `${named(d.t("top.settings"))} ${page ? 'aria-current="page"' : ""}`);
   const trying = look.trial && !page
     ? `<div class="trying" role="status"><span>${esc(d.t("look.trying"))}</span>${button("undo", esc(d.t("look.undo")), "outline")}${button("keep", esc(d.t("look.keep")), "fill")}</div>`
     : "";
-  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), exported)
+  // The wish box says why in the AI's own words for it, such as a limit reached.
+  const chosen = setup.main();
+  const why = page === "look" && look.wish === "failed" && chosen && look.why ? troubleText(d.t, chosen, look.why as Trouble, setup.plan()) : "";
+  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), page === "ai" ? aiPage(d, setup) : "", exported)
+    : choosing ? firstStart(d, setup)
     : view === "ai" ? aiView(d, ai)
       : job && pages.editing ? formPage(d, pages, job)
         : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!)
@@ -268,10 +280,17 @@ function render(): void {
     ? `<div class="trying" role="alert"><span>${esc(problem)}</span>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
   const last = deleted.at(-1);
-  const undo = last && !page && view === "dash"
+  const undo = last && !page && !choosing && view === "dash"
     ? `<div class="trying" role="status"><span>${esc(d.t("job.deleted", { name: last.name }))}</span>${button(`unbin:${last.id}`, esc(d.t("look.undo")), "outline")}${button("keep-deleted", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
-  document.body.innerHTML = `<header class="bar">${toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}${failed}${undo}<main class="${page ? "in-settings" : `view-${view}`}">${main}</main>`;
+  const greet = setup.welcome();
+  const off = greet ? "inert" : "";
+  document.body.innerHTML = `<header class="bar" ${off}>${choosing ? "" : toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}${failed}${undo}<main class="${page || choosing ? "in-settings" : `view-${view}`}" ${off}>${main}</main>${greet ? welcome(d) : ""}`;
+  if (why) {
+    const line = document.querySelector(".wish .answer");
+    if (line) line.textContent = `${why} ${d.t("look.wishFailed")}`;
+    if (look.why === "limit" && setup.plan()) line?.insertAdjacentHTML("afterend", button("ai:usage", esc(d.t("chatgpt.manage")), "fill"));
+  }
   const header = document.querySelector(".bar")!;
   // Measured against the padding, which is the window buttons' room; scrollWidth does not count it.
   const { left, right } = header.getBoundingClientRect();
@@ -312,6 +331,7 @@ function render(): void {
     if (focused!.isConnected) focused!.focus({ preventScroll: true });
     else backups.focus(focused!.dataset.key);
   }
+  if (greet) document.querySelector<HTMLElement>(".welcome button")?.focus();
   turn(document, still.matches ? 0 : performance.now());
 }
 
@@ -355,8 +375,19 @@ function keep(): void {
 /** Every button, by the name its `data-act` starts with. */
 const ACTIONS: Record<string, (argument: string) => void> = {
   view: (to) => show(to as "ai" | "dash"),
+  ai: (argument) => {
+    if (argument === "open") {
+      page = "ai";
+      setup.lookAll();
+      render();
+    } else setup.act(argument);
+  },
   settings: () => { page = "look"; ai.allJobs = false; exported = false; render(); },
-  "page-of": (to) => { page = to as SettingsPage; render(); },
+  "page-of": (to) => {
+    page = to as SettingsPage;
+    if (to === "ai") setup.lookAll();
+    render();
+  },
   done: () => { page = null; render(); },
   select: (id) => { ai.job = id; render(); },
   line: (id) => { ai.job = id; turnTo({}); document.querySelector(".ln.on")?.scrollIntoView({ block: "nearest" }); },
@@ -487,6 +518,7 @@ document.addEventListener("input", (event) => {
     notesWait = setTimeout(() => void saveNotes(), 500);
   } else if (act === "wish") look.words = input.value;
   else if (act === "message") ai.message = input.value;
+  else if (act === "aikey" || act === "aicode") setup.input(act, input.value);
   else if (act === "add") ai.added[cardInFront()!.job] = input.value;
   else if (act === "name" && look.trial) look.trial = { ...look.trial, name: input.value };
   else if (act.startsWith("dial:")) {
@@ -575,8 +607,14 @@ document.addEventListener("keydown", (event) => {
   // Enter and Escape belong to the input method while it is writing a word.
   if (event.isComposing) return;
   const target = event.target as HTMLElement;
+  if (event.key === "Enter" && (target.dataset.act === "aikey" || target.dataset.act === "aicode")) {
+    event.preventDefault();
+    setup.act(target.dataset.act === "aicode" ? "send" : `keysave:${target.closest<HTMLElement>("[data-ai]")!.dataset.ai}`);
+    return;
+  }
   if (event.ctrlKey && event.key === "Tab") {
     event.preventDefault();
+    if (setup.first() && !page) return;
     if (page) { page = null; render(); }
     else show(view === "ai" ? "dash" : "ai");
     return;
@@ -620,23 +658,46 @@ addEventListener("resize", () => {
   resizing = requestAnimationFrame(render);
 });
 
+/** Draws what was handed over, with the chosen AI in it. */
+function take(): void {
+  const tag = language();
+  const own = chosenAi(words(tag, formats(tag, host.locale).number), setup);
+  const next = own ? { ...given, ai: own } : given;
+  const first = !model.ai && next.ai;
+  const before = model;
+  model = next;
+  const chosen = setup.main();
+  askAi = !chosen ? givenAsk : async (request) => {
+    const answered = (await window.plystHost.ai("wish", undefined, request)) as { ok: true; data: unknown } | { ok: false; trouble: string };
+    if (!answered.ok) throw new Error(answered.trouble);
+    return JSON.stringify(answered.data);
+  };
+  // The AI view opens first; without an AI there is nothing to answer in it.
+  if (first && !before.jobs.length) view = "ai";
+  if (before.ai && !next.ai) view = "dash";
+  if (view === "dash") changed = false;
+  else if (before.jobs.length && JSON.stringify(before.jobs) !== JSON.stringify(next.jobs)) changed = true;
+  render();
+}
+
+const setup = aiSetup(window.plystHost.ai, () => take());
+window.plystHost.onAi((message) => setup.heard(message));
 window.plyst = {
   show(next, ask) {
-    const first = !model.ai && next.ai;
-    const before = model;
-    model = next;
-    askAi = ask;
-    if (first && !before.jobs.length) view = "ai";
-    if (before.ai && !next.ai) view = "dash";
-    if (view === "dash") changed = false;
-    else if (before.jobs.length && JSON.stringify(before.jobs) !== JSON.stringify(next.jobs)) changed = true;
-    render();
+    given = next;
+    givenAsk = ask;
+    take();
   },
 };
 
 window.plystHost.onShowJob((id) => { if (jobs.some((job) => job.id === id)) ACTIONS.job!(id); });
 addEventListener("pagehide", () => void saveNotes());
 
+// Read before the first drawing, so a first start never flashes the dashboard.
+await setup.reread();
+if (setup.first()) setup.lookAll();
+else setup.lookMain();
+void setup.readLeft();
 render();
 void ask("view");
 void watchBackups();

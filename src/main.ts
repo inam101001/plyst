@@ -1,6 +1,7 @@
 import { app, BrowserWindow, ipcMain, Menu, nativeTheme } from "electron";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { openAi } from "./ai-ipc.ts";
 import { openApplications, said } from "./applications-ipc.ts";
 import { openBackups } from "./backups-ipc.ts";
 import { localDataHome } from "./folders.ts";
@@ -88,6 +89,7 @@ if (app.requestSingleInstanceLock()) {
     const opened = (data = openBackups(() => BrowserWindow.getAllWindows()));
     nativeTheme.themeSource = opened.settings().side;
     serve(opened);
+    openAi(() => BrowserWindow.getAllWindows(), opened.store);
     const jobs = openApplications({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), show: showWindow, sent: opened.backUp });
     openWindow();
     tray = openTray(() => said(opened.settings()).t, showWindow);

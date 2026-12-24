@@ -143,3 +143,14 @@ test("a key entered after a sign-out, or taking the AI back, lets it be used aga
   assert.equal(await runs(), true);
   assert.equal(host.choice().main, "claude");
 });
+
+test("what the person chose about questions and notes survives a sign-out and a restart", async () => {
+  const { parts: given } = parts();
+  const host = new AiHost(given, connectors({}));
+  assert.deepEqual(host.preferences(), { askSecond: true, welcomed: false });
+  host.prefer({ askSecond: false });
+  host.prefer({ welcomed: true });
+  host.choose("grok");
+  await host.signOut("grok");
+  assert.deepEqual(new AiHost(given, connectors({})).preferences(), { askSecond: false, welcomed: true });
+});

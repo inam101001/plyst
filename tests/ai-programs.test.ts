@@ -173,13 +173,16 @@ test("Google's answer counts only when its program did nothing but answer", asyn
 });
 
 test("Grok has no tools named back on, a time limit of its own, and no reading of its limit", async () => {
-  const silent = standIn([{ when: "--json-schema", hang: true }]);
-  const grok = new Grok(silent.options);
+  // No call is read from this one: a busy computer can end it before the stand-in has noted its start.
+  const grok = new Grok(standIn([{ when: "--json-schema", hang: true }]).options);
   grok.timeoutMs = 1500;
   const reply = await grok.run(job, new AbortController().signal);
   assert.equal(reply.ok === false && reply.trouble, "no-answer");
   assert.equal(reply.left, null);
-  const run = silent.calls()[0];
+
+  const answered = standIn([{ when: "--json-schema", code: 1 }]);
+  await new Grok(answered.options).run(job, new AbortController().signal);
+  const run = answered.calls()[0];
   assert.equal(flagValue(run.args, "--tools"), "todo_write");
   assert.equal(flagValue(run.args, "--disallowed-tools"), "todo_write,search_tool,use_tool,Agent");
   const denied = run.args.flatMap((arg, at) => (run.args[at - 1] === "--deny" ? [arg] : []));

@@ -92,7 +92,7 @@ function jobsList(d: Draw, current: string): string {
 export function aiView(d: Draw, state: AiState): string {
   const { model, width, t } = d;
   if (!model.ai) {
-    return `<div class="ai gate"><div class="gate-in" data-scroll="gate">${figure(false)}<h1>${esc(t("ai.needsTitle"))}</h1><ul class="fits one"><li>${icon("ok")}<span>${esc(t("ai.without"))}</span></li><li>${icon("no")}<span>${esc(t("ai.needs"))}</span></li></ul><p class="later">${esc(t("ai.later"))}</p><p class="actions">${button("view:dash", esc(t("ai.back")), "fill")}</p></div><div class="box off"><input disabled aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.messageOff"))}"></div></div>`;
+    return `<div class="ai gate"><div class="gate-in" data-scroll="gate">${figure(false)}<h1>${esc(t("ai.needsTitle"))}</h1><ul class="fits one"><li>${icon("ok")}<span>${esc(t("ai.without"))}</span></li><li>${icon("no")}<span>${esc(t("ai.needs"))}</span></li></ul><p class="actions">${button("ai:open", esc(t("ai.choose")), "fill")}${button("view:dash", esc(t("ai.back")), "outline")}</p></div><div class="box off"><input disabled aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.messageOff"))}"></div></div>`;
   }
   const folded = width < WIDE || state.bigger;
   const rail = folded ? 0 : Math.min(Math.max(300, Math.round(width * 0.2)), Math.floor((width - 560) / 2));
@@ -106,7 +106,7 @@ export function aiView(d: Draw, state: AiState): string {
   const turn = model.turn
     ? `<div class="turn">${button("chat", own(model.turn.you), "you")}<div class="reply" role="status">${icon("gem")}<span>${own(model.turn.reply)}</span></div></div>`
     : "";
-  return `<div class="ai${folded ? " folded" : ""}" style="--rail:${rail}px;--card:${cardWidth}px"><div class="stage">${current ? card(d, state, current, cardWidth) : home(d)}${pager(d, state)}</div>${turn}<div class="box">${button("attach", icon("clip"), "round", named(t("ai.attach")))}<input data-act="message" maxlength="4000" aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.message"))}" value="${esc(state.message)}"></div>${panel("activity", t("ai.activity"), t("ai.new", { n: model.activity.length }), open.activity, activity)}${panel("jobs", t("ai.jobs"), t("ai.count", { n: model.cards.length }), open.jobs, jobsList(d, current?.job ?? ""))}</div>`;
+  return `<div class="ai${folded ? " folded" : ""}" style="--rail:${rail}px;--card:${cardWidth}px"><div class="stage">${current ? card(d, state, current, cardWidth) : home(d)}${pager(d, state)}</div>${turn}<div class="box">${button("attach", icon("clip"), "round", named(t("ai.attach")))}<input data-act="message" maxlength="4000" aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.message"))}" value="${esc(state.message)}"></div>${model.ai.plan ? `<p class="plan">${esc(t("chatgpt.using"))} · ${button("ai:usage", esc(t("chatgpt.manage")), "text")}</p>` : ""}${panel("activity", t("ai.activity"), t("ai.new", { n: model.activity.length }), open.activity, activity)}${panel("jobs", t("ai.jobs"), t("ai.count", { n: model.cards.length }), open.jobs, jobsList(d, current?.job ?? ""))}</div>`;
 }
 
 export function aiBar(d: Draw, state: AiState): string {

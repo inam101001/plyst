@@ -39,6 +39,9 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     await page.getByRole("heading", { name: "Backups" }).waitFor();
   };
   async function start(computer: string, ready = settings): Promise<{ app: ElectronApplication; page: Page }> {
+    // The question a first start asks is answered, so that the window opens on its views.
+    mkdirSync(join(work, computer, "ai"), { recursive: true });
+    writeFileSync(join(work, computer, "ai", "ai.json"), JSON.stringify({ main: "none", agreed: [], claudeVersion: null }));
     const app = await _electron.launch({
       executablePath: resolve("release", "win-unpacked", "plyst.exe"),
       args: [`--user-data-dir=${join(work, computer)}`],

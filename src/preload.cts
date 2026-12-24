@@ -4,6 +4,8 @@ contextBridge.exposeInMainWorld("plystHost", {
   start: () => ipcRenderer.invoke("plyst:start"),
   save: (settings: unknown) => ipcRenderer.invoke("plyst:save", settings),
   overlay: (color: string, symbolColor: string) => ipcRenderer.send("plyst:overlay", color, symbolColor),
+  ai: (action: string, ai?: string, value?: unknown) => ipcRenderer.invoke("ai", action, ai, value),
+  onAi: (listener: (message: unknown) => void) => ipcRenderer.on("ai-event", (_event, message) => listener(message)),
   backups: (action: string, value?: string, more?: string) => ipcRenderer.invoke("backups", action, value, more),
   applications: (action: string, value?: Record<string, string>) => ipcRenderer.invoke("applications", action, value),
   // A press on a reminder.
