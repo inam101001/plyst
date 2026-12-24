@@ -115,6 +115,13 @@ const onEachOther = (page: Page) =>
     }));
   });
 
+// Found and measured in one turn of the page: a late font redraws the window, and an element found
+// before a redraw has no box after it.
+const boxOf = (page: Page, selector: string) =>
+  page.evaluate((s) => {
+    const { x, y, width, height } = document.querySelector(s)!.getBoundingClientRect();
+    return { x, y, width, height };
+  }, selector);
 const view = (page: Page) => page.locator("main").getAttribute("class");
 const press = (page: Page, act: string) => page.locator(`[data-act="${act}"]`).first().click();
 const background = (page: Page) => page.evaluate(() => document.documentElement.style.getPropertyValue("--g"));
@@ -138,7 +145,7 @@ test("without an AI the dashboard opens first, with an AI the AI view; the switc
     await page.keyboard.press("Control+Tab");
     assert.equal(await view(page), "view-dash");
     assert.equal(await page.locator(".card").count(), 0);
-    const toggle = (await page.locator(".toggle").boundingBox())!;
+    const toggle = await boxOf(page, ".toggle");
     assert.ok(toggle.x < 100 && toggle.y < 52, `the switch stands at the top left, not at ${toggle.x}, ${toggle.y}`);
     await press(page, "view:ai");
     assert.equal(await view(page), "view-ai");
@@ -243,7 +250,7 @@ test("every screen in Arabic, Hindi and Japanese is whole, mirrored for Arabic, 
       assert.equal(await page.locator(".choice small").count(), 8, "eight translations are marked as drafts");
       assert.equal(await page.locator("html").getAttribute("dir"), language === "ar" ? "rtl" : "ltr");
       assert.equal(saved(folder).language, language);
-      const toggle = (await page.locator(".toggle").boundingBox())!;
+      const toggle = await boxOf(page, ".toggle");
       assert.equal(toggle.x > 500, language === "ar", `the switch is at ${toggle.x} in ${language}`);
       for (const width of [1012, 480]) {
         await resize(app, page, width);
@@ -601,8 +608,8 @@ test("close events keep their labels apart, today counts as no days and one pay 
     const line = page.locator('.track[data-act="select:halden"]');
     const boxes = await line.locator(".label").evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect()).map((box) => [box.left, box.right]));
     assert.ok(boxes.length > 0 && boxes.every((box, i) => i === 0 || box[0]! >= boxes[i - 1]![1]!), `labels at ${JSON.stringify(boxes)}`);
-    const band = (await page.locator(".band").boundingBox())!;
-    assert.ok((await line.locator(".sign").boundingBox())!.x >= band.x + band.width, "what is due today stands after today's step");
+    const band = await boxOf(page, ".band");
+    assert.ok((await boxOf(page, '.track[data-act="select:halden"] .sign')).x >= band.x + band.width, "what is due today stands after today's step");
     await shot(page, "timeline-close-events-1012");
     assert.deepEqual(await faults(page), []);
   } finally {
