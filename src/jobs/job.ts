@@ -77,7 +77,9 @@ export function titleFits(title: string, wanted: string[]): boolean {
     if (UNSPACED.test(want)) return have.includes(want);
     const parts = want.split(BETWEEN_WORDS).filter(Boolean);
     // Short words must be whole, so that "IT" does not fit "Italian"; longer ones may go on, as plurals do.
-    return parts.length > 0 && parts.every((part) => words.some((word) => (part.length < 4 ? word === part : word.startsWith(part))));
+    // From six letters a word may also end a longer one, since German, Dutch and others write a title as one word.
+    const has = (part: string) => words.some((word) => (part.length < 4 ? word === part : word.startsWith(part) || (part.length >= 6 && word.endsWith(part))));
+    return parts.length > 0 && parts.every(has);
   });
 }
 
