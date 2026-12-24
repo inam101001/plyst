@@ -2,16 +2,19 @@
 // when an ad names no country; shows one job once and marks a gone one closed; names each source;
 // never reads LinkedIn, Indeed, StepStone or Xing; and a source that is down never stops the others.
 import assert from "node:assert/strict";
+import { createServer, request } from "node:http";
 import { copyFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
+import { gzipSync } from "node:zlib";
 import { Cache } from "../src/jobs/cache.ts";
-import { CountryFiles, readEmployers } from "../src/jobs/files.ts";
+import { CountryFiles, readEmployers, REPOSITORY } from "../src/jobs/files.ts";
 import { fits, jobFrom } from "../src/jobs/job.ts";
 import { readLink } from "../src/jobs/link.ts";
 import { listed } from "../src/jobs/list.ts";
-import { readCities } from "../src/jobs/places.ts";
+import { BlockedError, Net, transport } from "../src/jobs/net.ts";
+import { readCities, whereIs } from "../src/jobs/places.ts";
 import { search } from "../src/jobs/search.ts";
 import { detect, system, SYSTEMS } from "../src/jobs/systems.ts";
 import { type Choice, NO_CHOICE, readChoice } from "../src/shared/search.ts";
@@ -59,7 +62,8 @@ test("with one country chosen, only the sources of that country are asked", asyn
   await search({ choice: choose({ onSite: true, countries: ["KE"] }), follows: [], net, files: new CountryFiles(data, net), cache: newCache() });
 
   const files = asked.filter((one) => one.url.includes("githubusercontent")).map((one) => one.url.split("/data/")[1]);
-  assert.deepEqual(files, ["countries/KE.txt"]);
+  // Besides the two files every search reads: the city names, and which country files there are.
+  assert.deepEqual(files, ["places.txt", "index.txt", "countries/KE.txt"]);
   const feeds = asked.filter((one) => !one.url.includes("githubusercontent"));
   assert.ok(feeds.length > 0);
   for (const { url } of feeds) {
@@ -104,6 +108,10 @@ test("remote from Portugal and Canada: no ad that takes people only from elsewhe
   }
   assert.equal(jobs.find((job) => job.place === "Remote")?.countryUnclear, true);
   assert.equal(jobs.find((job) => job.place === "Remote, Canada")?.countryUnclear, false);
+  // Worded as ads word it: "anywhere" within one country is not the whole world.
+  for (const place of ["Anywhere in the US", "Global Remote (US)"]) {
+    assert.equal(fits(jobFrom({ id: "1", title: "Engineer", url: "https://x", places: [place] }, "ashby", "Camunda", null, new Map()), choice), null, place);
+  }
 });
 
 test("an on-site choice shows no remote ad, and a changed choice shows the other jobs", async () => {
@@ -243,4 +251,205 @@ test("an ad whose place cannot be read stays only for an employer of a chosen co
   const unread = (country: string) => fits(jobFrom({ id: "1", title: "Account Executive UKI", url: "https://x", places: ["Head office"] }, "personio", "Personio", country, cities), choice);
   assert.equal(unread("DE")?.placeUnclear, true);
   assert.equal(unread("US"), null);
+});
+
+// The review of the first version named each of the faults below.
+
+test("a state, a province or a longer name is not read as the country inside it", () => {
+  const cities = readCities(fixtureData("places.txt"));
+  const places: [string, string[]][] = [
+    ["Atlanta, Georgia", ["US"]], ["Tbilisi, Georgia", ["GE"]], ["Jersey City, NJ", ["US"]], ["Newark, New Jersey", ["US"]],
+    ["Albuquerque, New Mexico", ["US"]], ["Providence, Rhode Island", ["US"]], ["Staten Island, NY", ["US"]],
+    ["Sydney, New South Wales, Australia", ["AU"]], ["Belfast, Northern Ireland", ["GB"]],
+    ["Vancouver, BC, CA", ["CA"]], ["Melbourne, AU", ["AU"]], ["Dublin, IE", ["IE"]], ["Berlin, DE", ["DE"]], ["Wilmington, DE", ["US"]],
+    ["Paris, TX", ["US"]], ["Nowheresville, CA", []], ["New York; London", ["GB", "US"]], ["Tbilisi, Georgia; New York, NY", ["GE", "US"]], ["Georgia; United States", ["GE", "US"]],
+  ];
+  for (const [text, countries] of places) assert.deepEqual(whereIs(text, cities).countries, countries, text);
+});
+
+test("an employer that always fails holds neither the round nor the others back", async () => {
+  const cache = newCache();
+  const choice = choose({ onSite: true, countries: ["KE"] });
+  const kenya = readEmployers(fixtureData("countries/KE.txt"));
+  const bad = kenya.find((employer) => employer.system === "greenhouse")!;
+  const round = async () => {
+    const { net, asked } = recorded((url) => (url.includes(`/boards/${bad.slug}/`) ? { status: 500, body: "" } : undefined));
+    const report = await search({ choice, follows: [], net, files: new CountryFiles(data), cache });
+    return { report, urls: asked.map((one) => one.url) };
+  };
+  const first = await round();
+  assert.equal(first.report.remaining, 0);
+  const second = await round();
+  assert.deepEqual(second.urls.sort(), first.urls.sort());
+});
+
+test("the person's stop holds inside a public service and for followed employers", async () => {
+  const stop = new AbortController();
+  const { net, asked } = recorded((url) => (url.includes("europa.eu") ? (stop.abort(), undefined) : undefined));
+  const choice = choose({ onSite: true, countries: ["DE"], titles: ["Gesamtprojektleiter", "Vermessungsingenieur"], anyTitle: false });
+  const follows = ["personio", "gitlab", "a", "b", "c", "d"].map((slug) => follow("personio", slug, slug));
+  await search({ choice, follows, net, files: noFiles, cache: newCache(), stop: stop.signal });
+
+  assert.equal(asked.filter((one) => one.url.includes("europa.eu")).length, 1);
+  // Those already being read finish; no further one is started.
+  assert.equal(asked.filter((one) => one.url.includes("personio")).length, 4);
+});
+
+test("what a service answered before it failed is kept", async () => {
+  const answer = JSON.parse(fixture("eures.json")) as { jvs: object[] };
+  // A full first page of a long answer, and then the service fails.
+  const first = JSON.stringify({ numberRecords: 5000, jvs: Array.from({ length: 50 }, (_, index) => answer.jvs[index % answer.jvs.length]) });
+  let calls = 0;
+  const { net } = recorded((url) => (url.includes("europa.eu") ? (++calls === 1 ? { body: first } : { status: 503, body: "" }) : undefined));
+  const cache = newCache();
+  const choice = choose({ onSite: true, countries: ["DE"] });
+  const report = await search({ choice, follows: [], net, files: noFiles, cache });
+
+  assert.equal(listed(cache.all(), choice).length, 4);
+  assert.deepEqual(report.failures.map((failure) => failure.source), ["EURES"]);
+});
+
+test("with only hybrid work chosen, no service that lists on-site ads alone is asked", async () => {
+  const { net, asked } = recorded();
+  await search({ choice: choose({ hybrid: true, countries: ["DE", "GB", "TW"] }), follows: [], net, files: noFiles, cache: newCache() });
+  assert.deepEqual(asked, []);
+});
+
+type Eures = { numberRecords: number; jvs: { id: string; title: string; creationDate: number }[] };
+const eures = () => JSON.parse(fixture("eures.json")) as Eures;
+const germany = choose({ onSite: true, countries: ["DE"] });
+const answering = (answer: Eures) => recorded((url) => (url.includes("europa.eu") ? { body: JSON.stringify(answer) } : undefined)).net;
+const closedIds = (cache: Cache) => cache.all().filter((job) => job.closed).map((job) => job.id);
+
+test("an ad missing from the newest of a long answer is closed, and an older one is not", async () => {
+  const cache = newCache();
+  await search({ choice: germany, follows: [], net: answering(eures()), files: noFiles, cache });
+  const [newest, second, third, oldest] = eures().jvs;
+  // Too many ads to read them all: every page is full, and neither the second nor the oldest is among them.
+  const page = Array.from({ length: 50 }, (_, index) => [newest!, third!][index % 2]!);
+  const unread = { ...third!, id: oldest!.id.replace(/.$/, "x"), creationDate: oldest!.creationDate - 1 };
+  await search({ choice: germany, follows: [], net: answering({ numberRecords: 5000, jvs: [...page.slice(1), unread] }), files: noFiles, cache });
+  assert.deepEqual(closedIds(cache).sort(), [second!.id, oldest!.id].sort());
+});
+
+test("an answer about one title closes nothing found under another", async () => {
+  const cache = newCache();
+  const all = eures();
+  const titled = (titles: string[]) => choose({ onSite: true, countries: ["DE"], titles, anyTitle: false });
+  await search({ choice: titled(["Gesamtprojektleiter"]), follows: [], net: answering(all), files: noFiles, cache });
+  // EURES's own word search for another title does not return them, though plyst's title match would.
+  await search({ choice: titled(["Gleisbau"]), follows: [], net: answering({ numberRecords: 1, jvs: [all.jvs[2]!] }), files: noFiles, cache });
+  assert.deepEqual(closedIds(cache), []);
+});
+
+test("an ad that no source listed for a month is no longer shown as open", async () => {
+  let now = Date.parse("2026-11-01T00:00:00Z");
+  const cache = new Cache(join(work, "stale.db"), () => now);
+  caches.push(cache);
+  await search({ choice: germany, follows: [], net: answering(eures()), files: noFiles, cache });
+  now += 29 * 86_400_000;
+  assert.ok(listed(cache.all(), germany).every((job) => !job.closed));
+  now += 2 * 86_400_000;
+  assert.ok(listed(cache.all(), germany).every((job) => job.closed));
+});
+
+test("an ad that moved is shown where it is now", async () => {
+  const cache = newCache();
+  const follows = [follow("personio", "personio", "Personio")];
+  await search({ choice: germany, follows, net: recorded().net, files: noFiles, cache });
+  const moved = fixture("personio.xml").replace("<office>Munich</office>", "<office>Madrid</office>");
+  const later = recorded((url) => (url.includes("personio") ? { body: moved } : undefined));
+  await search({ choice: germany, follows, net: later.net, files: noFiles, cache });
+  assert.ok(!listed(cache.all(), germany).some((job) => job.url.endsWith("/2919702")));
+});
+
+test("a job the employer removed is closed although EURES still lists it", async () => {
+  const [posting] = await system("personio")!.read(recorded().net, "personio");
+  const cities = readCities(fixtureData("places.txt"));
+  const own = jobFrom(posting!, "personio", "Personio", "DE", cities);
+  const copy = jobFrom({ id: "eures-1", title: posting!.title, url: "https://europa.eu/eures/1", company: "Personio", places: ["DE"], countries: ["DE"] }, "eures", "", null, cities);
+  const jobs = listed([{ ...copy, closed: false }, { ...own, closed: true }], germany);
+  assert.deepEqual(jobs.map((job) => job.closed), [true]);
+});
+
+test("a newer list in the repository still works, without the systems this version does not know", async () => {
+  const real = fixtureData("countries/KE.txt");
+  const cities = fixtureData("places.txt");
+  const served: Record<string, string> = {
+    "index.txt": "countries/KE\n",
+    "places.txt": `${cities}kisumu-east\tKE\n`,
+    "countries/KE.txt": `${real}successfactors\tacme\tKE\tAcme\n`,
+  };
+  const net = new Net(async (url) => {
+    const body = served[url.slice(REPOSITORY.length + 1)] ?? "";
+    return { status: body ? 200 : 404, headers: {}, body, bytes: body.length };
+  }, async () => {});
+  // Nothing shipped: everything read here came from the repository.
+  const files = new CountryFiles(join(work, "nothing-shipped"), net);
+  assert.equal((await files.cities()).get("kisumu-east"), "KE");
+  const employers = await files.employers(choose({ onSite: true, countries: ["KE"] }), ["KE"]);
+  assert.deepEqual(employers, readEmployers(real));
+});
+
+test("after a refusal every request to that provider waits, and one too long is left for next time", async () => {
+  const pauses: number[] = [];
+  let sent = 0;
+  const refusing = (after: string) => new Net(async () => {
+    sent++;
+    return { status: sent === 1 ? 429 : 200, headers: { "retry-after": after }, body: "", bytes: 0 };
+  }, (ms) => {
+    pauses.push(ms);
+    // A real wait outlasts the first answer; a turn of the event loop does too.
+    return new Promise((done) => setImmediate(done));
+  });
+
+  const net = refusing("30");
+  await Promise.all([net.get("https://api.ashbyhq.com/a"), net.get("https://api.ashbyhq.com/b")]);
+  // The one already waiting its turn and the retry both sit out the half minute.
+  assert.equal(pauses.filter((ms) => ms > 25_000).length, 2);
+
+  sent = 0;
+  const hurried = refusing("3600");
+  hurried.until = Date.now() + 60_000;
+  assert.equal((await hurried.get("https://api.ashbyhq.com/a")).status, 429);
+  assert.equal((await hurried.get("https://api.ashbyhq.com/b")).status, 429);
+  assert.equal(sent, 1);
+});
+
+test("redirects are followed, one to a board plyst never reads is not, and a huge answer is refused", async (context) => {
+  const server = createServer((call, reply) => {
+    if (call.url === "/short.example/x") return void reply.writeHead(302, { location: "https://www.linkedin.com/jobs/view/1" }).end();
+    if (call.url === "/moved.example/a") return void reply.writeHead(301, { location: "https://moved.example/b" }).end();
+    if (call.url === "/big.example/") return void reply.writeHead(200, { "content-encoding": "gzip" }).end(gzipSync(Buffer.alloc(2_000_000)));
+    reply.end("<title>Night nurse</title>");
+  });
+  await new Promise<void>((ready) => server.listen(0, "127.0.0.1", ready));
+  context.after(() => server.close());
+  const { port } = server.address() as { port: number };
+  const send = ((address: string, options: object, answer: () => void) => {
+    const url = new URL(address);
+    return request(`http://127.0.0.1:${port}/${url.host}${url.pathname}`, options, answer);
+  }) as typeof import("node:https").request;
+  const net = new Net(transport(send, 1_000_000), async () => {});
+
+  assert.equal((await readLink(net, "https://moved.example/a")).title, "Night nurse");
+  assert.equal((await readLink(net, "https://short.example/x")).unread, true);
+  await assert.rejects(net.get("https://short.example/x"), BlockedError);
+  await assert.rejects(net.get("https://big.example/"), /larger than|too large|buffer/i);
+});
+
+test("an ad its employer left off the list is not called closed", async () => {
+  const feed = JSON.parse(fixture("ashby.json")) as { jobs: { id: string; isListed: boolean; title: string }[] };
+  const unlisted = feed.jobs[0]!;
+  unlisted.isListed = false;
+  const { net } = recorded((url) => (url.includes("ashbyhq") ? { body: JSON.stringify(feed) } : undefined));
+  const found = await readLink(net, `https://jobs.ashbyhq.com/camunda/${unlisted.id}`);
+  assert.deepEqual([found.closed, found.title], [false, unlisted.title]);
+  // A search still leaves it out.
+  assert.ok((await system("ashby")!.read(net, "camunda")).every((job) => job.id !== unlisted.id));
+});
+
+test("an embedded Greenhouse board names its employer, not 'embed'", () => {
+  assert.deepEqual(detect("https://boards.greenhouse.io/embed/job_board?for=gemini"), { system: "greenhouse", slug: "gemini", job: undefined });
+  assert.equal(detect("https://boards.greenhouse.io/embed/job_board"), null);
 });
