@@ -62,7 +62,7 @@ function stopBeforeNoting(session: Session, data: string) {
 const names = (session: Session) => session.store!.list("contact").map((item) => item.fields.name);
 const header = (path: string) => {
   const bytes = readFileSync(path);
-  return JSON.parse(bytes.subarray(17, 17 + bytes.readUInt32BE(13)).toString()) as { deleted: string[]; lock: { salt: string } | null };
+  return JSON.parse(bytes.subarray(17, 17 + bytes.readUInt32BE(13)).toString()) as { deleted: string[]; computer: { name: string }; lock: { salt: string } | null };
 };
 
 test("backups taken while another process saves open and match one moment", { timeout: 60_000 }, async () => {
@@ -480,6 +480,63 @@ test("a contact deleted after a version was passed over stays deleted when that 
   desk.store!.remove(ana);
   desk.backupNow();
   desk.continueWith(late);
+  assert.deepEqual(names(desk), ["Priya Nair"]);
+});
+
+test("an older backup opened after a choice loses nothing that only the side not picked had deleted", () => {
+  const { root, folder, clock, computer, files, newest } = world("older-after-pick");
+  const laptop = computer("laptop");
+  const ana = laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const base = files()[0];
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  clock.time += DAY;
+  laptop.store!.add("contact", { name: "Priya Nair" });
+  laptop.backupNow();
+  const late = newest();
+  renameSync(join(folder, late), join(root, late));
+  desk.continueHere();
+  desk.store!.remove(ana);
+  desk.backupNow();
+  desk.store!.add("contact", { name: "Tom Baker" });
+  desk.backupNow();
+  renameSync(join(root, late), join(folder, late));
+  laptop.keepThisComputer();
+  laptop.continueWith(base);
+  assert.deepEqual(names(laptop), ["Ana Moreno"]);
+});
+
+test("a contact brought back by a later choice and deleted again does not return from an earlier version", () => {
+  const { root, folder, computer, newest } = world("stale-note");
+  const laptop = computer("laptop");
+  const ana = laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  const hide = (file: string) => renameSync(join(folder, file), join(root, file));
+  const show = (file: string) => renameSync(join(root, file), join(folder, file));
+  laptop.store!.add("contact", { name: "Priya Nair" });
+  laptop.backupNow();
+  const first = newest();
+  hide(first);
+  desk.continueHere();
+  desk.store!.remove(ana);
+  desk.backupNow();
+  show(first);
+  desk.keepThisComputer();
+  // The laptop goes on before the desk computer's work and choice have reached it.
+  const theirs = readdirSync(folder).filter((file) => header(join(folder, file)).computer.name === "desk");
+  theirs.forEach(hide);
+  laptop.store!.add("contact", { name: "Tom Baker" });
+  laptop.backupNow();
+  const second = newest();
+  theirs.forEach(show);
+  desk.continueWith(second);
+  assert.deepEqual(names(desk), ["Ana Moreno", "Priya Nair", "Tom Baker"]);
+  desk.store!.remove(ana);
+  desk.backupNow();
+  desk.continueWith(first);
   assert.deepEqual(names(desk), ["Priya Nair"]);
 });
 

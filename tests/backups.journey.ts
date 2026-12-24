@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
+import { setTimeout as pause } from "node:timers/promises";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
 import { readBackup } from "../src/data/backup-file.ts";
 import { Store } from "../src/data/store.ts";
@@ -126,8 +127,12 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     await stop(desk.app);
 
     // A half-copied newest backup, met by a computer that has nothing yet.
+    const had = new Set(backups());
     await button(laptop.page, "Back up now").click();
-    const newest = backups().at(-1)!;
+    // The press returns before the file is there.
+    let newest: string | undefined;
+    for (const end = Date.now() + 30_000; !newest && Date.now() < end; await pause(50)) newest = backups().find((name) => !had.has(name));
+    assert.ok(newest, "no new backup appeared");
     const whole = readFileSync(join(folder, newest));
     await stop(laptop.app);
     writeFileSync(join(folder, newest), whole.subarray(0, Math.floor(whole.length * 0.7)));

@@ -253,12 +253,14 @@ export class Session {
   }
 
   // The versions passed over, after a choice that left `head` in use. One passed over earlier keeps the
-  // deletions noted then, so that all made since still apply to it.
+  // deletions noted then, so that all made since still apply to it. A choice can bring a noted record
+  // back, and its note is then dropped: deleting it again is newer than the pass.
   #setAsideNow(ids: string[], head: string | null, ...earlier: Record<string, string[]>[]): Record<string, string[]> {
     const deleted = this.#open().deletedIds();
-    const kept = Object.assign(Object.fromEntries(ids.map((id) => [id, deleted])), ...earlier) as Record<string, string[]>;
-    if (head) delete kept[head];
-    return kept;
+    const still = new Set(deleted);
+    const noted = Object.assign(Object.fromEntries(ids.map((id) => [id, deleted])), ...earlier) as Record<string, string[]>;
+    if (head) delete noted[head];
+    return Object.fromEntries(Object.entries(noted).map(([id, gone]) => [id, gone.filter((record) => still.has(record))]));
   }
 
   deleteKept(file: string): void {
@@ -553,7 +555,9 @@ export class Session {
     const grown = scanned
       .flatMap((other) => other.header ?? [])
       .filter((other) => !Object.hasOwn(aside, other.id) && other.ancestors.includes(header.id));
-    const deleted = [...(older ? current.deletedIds() : []), ...grown.flatMap((other) => other.deleted)].filter((id) => !spared.has(id));
+    // Data that grew from the opened backup knows which deletions are its own. Otherwise the backups
+    // that grew from it have to tell.
+    const deleted = (older ? current.deletedIds() : grown.flatMap((other) => other.deleted)).filter((id) => !spared.has(id));
     const next = Store.open(incoming, this.#device.computer.id);
     try {
       next.setLineage({ head: header.id, ancestors: header.ancestors, headBy: header.computer.id, kept: header.kept }, next.changes);
