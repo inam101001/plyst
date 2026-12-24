@@ -5,15 +5,16 @@ import { fits, type Marks, sameKey } from "./job.ts";
 import { SERVICES } from "./public.ts";
 import { system } from "./systems.ts";
 
-export type Credit = { name: string; credit: string; link: string };
+/** `own`: the employer's own feed, not a public job service. */
+export type Credit = { name: string; credit: string; link: string; own: boolean };
 
 export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale"> & Marks & { credits: Credit[] };
 
 function creditFor(job: Found): Credit {
   const service = SERVICES.find((one) => one.id === job.source);
-  if (service) return { name: service.name, credit: service.credit, link: service.id === "himalayas" ? job.url : service.link };
+  if (service) return { name: service.name, credit: service.credit, link: service.id === "himalayas" ? job.url : service.link, own: false };
   const name = system(job.source)?.name ?? job.source;
-  return { name, credit: `From the employer's own job page (${name}).`, link: job.url };
+  return { name, credit: `From the employer's own job page (${name}).`, link: job.url, own: true };
 }
 
 export function listed(found: Found[], choice: Choice): Listed[] {

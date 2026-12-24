@@ -122,8 +122,10 @@ export function openBackups(windows: () => BrowserWindow[]) {
     tidy,
     backUp: () => quietly(() => made?.backupIfChanged()),
     // Undefined while the data file cannot be opened.
-    store: () => {
+    store: (writing = false) => {
       try {
+        // Looking at the folder first says whether this computer may write.
+        if (writing) session().look();
         return session().store;
       } catch {
         return undefined;

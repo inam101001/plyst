@@ -15,14 +15,14 @@ export type Say = {
 
 type Act = (action: string, value?: string, more?: string) => void;
 
-function make<K extends keyof HTMLElementTagNameMap>(tag: K, text = "", ...children: (Node | null)[]): HTMLElementTagNameMap[K] {
+export function make<K extends keyof HTMLElementTagNameMap>(tag: K, text = "", ...children: (Node | null)[]): HTMLElementTagNameMap[K] {
   const element = document.createElement(tag);
   element.textContent = text;
   element.append(...children.filter((child) => child !== null));
   return element;
 }
 
-const classed = <T extends Element>(element: T, name: string): T => Object.assign(element, { className: name });
+export const classed = <T extends Element>(element: T, name: string): T => Object.assign(element, { className: name });
 const row = (...children: (Node | null)[]) => classed(make("div", "", ...children), "presses");
 const notice = (warning: boolean, ...children: (Node | null)[]) =>
   classed(make("section", "", ...children), warning ? "notice warning" : "notice");

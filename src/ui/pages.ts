@@ -7,7 +7,7 @@ import { button, esc, icon, named, own, type Draw } from "./html.ts";
 import type { Job } from "./model.ts";
 
 export type Pages = {
-  sheet: "today" | "search" | "add";
+  sheet: "today" | "search" | "find" | "add";
   /** The application whose page is open. */
   open: string | null;
   editing: boolean;
