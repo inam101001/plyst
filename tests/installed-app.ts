@@ -1,0 +1,24 @@
+// Opens a packaged plyst the way a person would and checks what it shows.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { _electron } from "playwright-core";
+
+const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
+
+// The release workflow sets PLYST_RELEASE; every other build is marked as a test.
+export const mark = process.env.PLYST_RELEASE === "1" ? "" : "test";
+
+export async function openAndCheck(executablePath: string): Promise<void> {
+  const app = await _electron.launch({ executablePath });
+  try {
+    const page = await app.firstWindow();
+    await page.getByRole("heading", { name: "plyst" }).waitFor();
+    const [major, minor] = version.split(".");
+    const shown = await app.evaluate(({ BrowserWindow }) =>
+      BrowserWindow.getAllWindows().map((window) => ({ title: window.getTitle(), visible: window.isVisible() })));
+    assert.deepEqual(shown, [{ title: [`plyst ${major}.${minor}`, mark].filter(Boolean).join(" "), visible: true }]);
+    if (process.env.PLYST_SHOT) await page.screenshot({ path: process.env.PLYST_SHOT });
+  } finally {
+    await app.close();
+  }
+}
