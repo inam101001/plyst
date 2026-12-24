@@ -127,16 +127,19 @@ test("a paid key connects an AI, stays encrypted, and a second company is asked 
     await shot(page, "second-company");
     await press(page, say("setup.back"));
     assert.deepEqual([choice(profile).main, choice(profile).agreed], ["chatgpt", ["chatgpt"]]);
+
+    // Going without an AI stays possible after one was chosen, and ends the question about a company.
+    await press(card(page, "Grok"), say("setup.use", { name: "Grok" }));
+    await page.getByRole("heading", { name: say("setup.confirmTitle", { company: "xAI" }) }).waitFor();
+    await press(page, say("setup.none"));
+    await card(page, "Grok").waitFor();
+    assert.equal(choice(profile).main, "none");
+
     await press(card(page, "Grok"), say("setup.use", { name: "Grok" }));
     await press(page, say("setup.use", { name: "Grok" }));
     await card(page, "Grok").getByText(say("setup.inUse")).waitFor();
     assert.deepEqual([choice(profile).main, choice(profile).agreed], ["grok", ["chatgpt", "grok"]]);
     await shot(page, "settings-ai");
-
-    // Going without an AI stays possible after one was chosen.
-    await press(page, say("setup.none"));
-    await page.getByRole("button", { name: say("setup.none") }).waitFor({ state: "detached" });
-    assert.equal(choice(profile).main, "none");
 
     for (const file of everyFile(join(profile, "ai")).concat(everyFile(join(profile, "data")))) {
       const holds = readFileSync(file);

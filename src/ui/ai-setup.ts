@@ -66,6 +66,8 @@ export function aiSetup(call: Ai, redraw: () => void) {
   }
 
   async function choose(ai: AiId | "none"): Promise<void> {
+    // A saved choice answers any question still open about a company.
+    s.confirm = null;
     await call("choose", ai);
     await reread();
     void readLeft();
@@ -104,7 +106,6 @@ export function aiSetup(call: Ai, redraw: () => void) {
     use,
     none: () => choose("none"),
     confirm: async (ai) => {
-      s.confirm = null;
       await call("agree", ai);
       await choose(ai);
     },
