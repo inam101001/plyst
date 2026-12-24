@@ -796,8 +796,8 @@ test("Backups keeps a half-typed password, and another computer's newer backup b
     await shot(page, "backups-empty-600");
     await press(page, "page-of:look");
     await press(page, "theme:dune");
-    const undo = page.getByRole("button", { name: en["look.undo"], exact: true });
-    assert.equal(await undo.isEnabled(), true);
+    // A theme is drawn inside its fade, after the click has returned.
+    await page.locator('[data-act="undo"]:enabled').waitFor();
     await press(page, "done");
 
     const elsewhere = mkdtempSync(join(tmpdir(), "plyst-elsewhere-"));
