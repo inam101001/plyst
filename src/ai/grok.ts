@@ -52,7 +52,7 @@ export class Grok implements Connector {
 
   /**
    * A stored sign-in goes before XAI_API_KEY, so with a paid key a job gets a folder of plyst's own that
-   * holds none. Signing in and out stay in the person's own folder.
+   * holds none. Signing in stays in the person's own folder.
    */
   #runEnv(): Record<string, string> {
     const key = this.#program.options.key?.();
@@ -126,9 +126,5 @@ export class Grok implements Connector {
 
   async left(): Promise<Left> {
     return null;
-  }
-
-  async signOut(): Promise<void> {
-    await this.#program.ask(["logout"], 45_000, BASE);
   }
 }

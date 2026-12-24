@@ -105,3 +105,16 @@ test("a stopped job is reported as stopped and shuts nothing", async () => {
   assert.equal(await trouble(plyst.run(job)), "stopped");
   assert.deepEqual(made.asked, ["claude", "claude"]);
 });
+
+// Intent: the answer to the review's sign-out question: "plyst only stops using that AI".
+test("an AI the person signed out of is not used until they pick it again", async () => {
+  const { engine: plyst, asked } = engine();
+  plyst.choose("claude");
+  await plyst.signOut("claude");
+  assert.equal(await trouble(plyst.run(job, "claude")), "signed-out");
+  plyst.agree("grok");
+  assert.equal(await trouble(plyst.run(job, "claude")), "signed-out");
+  assert.deepEqual(asked, []);
+  plyst.choose("claude");
+  assert.equal(await trouble(plyst.run(job)), "ok");
+});

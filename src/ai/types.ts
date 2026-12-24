@@ -60,5 +60,9 @@ export interface Connector {
   signIn(steps: SignInSteps): Promise<{ ok: true } | Failure>;
   run(job: Job, signal: AbortSignal): Promise<Reply>;
   left(): Promise<Left>;
-  signOut(): Promise<void>;
+  /**
+   * Only where the sign-in is plyst's own. A company program's sign-in is the person's: they use it
+   * outside plyst too, so signing out in plyst leaves it alone.
+   */
+  signOut?(): Promise<void>;
 }

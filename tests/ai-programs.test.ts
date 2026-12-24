@@ -253,19 +253,17 @@ test("Claude's figures are asked for again once they are old or their window has
 
 test("Grok runs on a paid key even where a sign-in is stored, and each job reads its own instructions", async () => {
   const answer = lines(init([], [{ name: "a-server-of-the-persons" }]), { type: "result", is_error: false, structured_output: { fit: "weak" } });
-  const program = standIn([{ when: "--json-schema", stdout: answer }, { when: "logout" }], { GROK_HOME: "the-persons-own" });
+  const program = standIn([{ when: "--json-schema", stdout: answer }], { GROK_HOME: "the-persons-own" });
   const keyed = new Grok({ ...program.options, key: () => "xai-made-up" });
   const replies = await Promise.all([keyed.run(job, go()), keyed.run({ ...job, system: "Judge another way." }, go())]);
   assert.deepEqual(replies.map((reply) => reply.ok), [true, true]);
-  await keyed.signOut();
   await new Grok(program.options).run(job, go());
 
-  const [first, second, logout, plain] = program.calls();
+  const [first, second, plain] = program.calls();
   for (const run of [first, second]) {
     assert.equal(run.env.XAI_API_KEY, "xai-made-up");
     assert.equal(run.env.GROK_HOME, join(program.options.work, "grok-key"));
   }
-  assert.equal(logout.env.GROK_HOME, "the-persons-own");
   assert.equal(plain.env.GROK_HOME, "the-persons-own");
   assert.equal(plain.env.XAI_API_KEY, undefined);
   const files = [first, second].map((run) => flagValue(run.args, "--system-prompt-file"));
@@ -293,11 +291,11 @@ test("after a stop nothing more is started, and closing ends a short command", a
   assert.equal(reply.ok === false && reply.trouble, "stopped");
   assert.ok(!google.calls().some((call) => call.args[0] === "usage"));
 
-  const hanging = standIn([{ when: "logout", hang: true }]);
+  const hanging = standIn([{ when: "usage", hang: true }]);
   const closing = new AbortController();
   setTimeout(() => closing.abort(), 500);
   const began = Date.now();
-  await new Google({ ...hanging.options, closing: closing.signal }).signOut();
+  await new Google({ ...hanging.options, closing: closing.signal }).left();
   assert.ok(Date.now() - began < 20_000, "the command outlived the close");
 });
 
@@ -318,4 +316,21 @@ test("a new Claude Code without a network is reported as offline", async () => {
   const reply = await host.run(job);
 
   assert.equal(reply.ok === false && reply.trouble, "offline");
+});
+
+// Intent: the answer to the review's sign-out question: "the company's program stays signed in".
+test("signing out in plyst runs no company program's sign-out, and lasts until a new sign-in", async () => {
+  const program = standIn([{ when: "--version", stdout: "2.1.356\n" }, { when: "auth status", stdout: JSON.stringify({ loggedIn: true }) }]);
+  const folder = mkdtempSync(join(tmpdir(), "plyst-host-"));
+  made.push(folder);
+  const cipher = { available: () => false, encrypt: () => Buffer.alloc(0), decrypt: () => "" };
+  const claude = new Claude(program.options, accepted("2.1.356"));
+  const google = new Google(program.options);
+  const grok = new Grok(program.options);
+  const host = new AiHost({ folder, env: {}, cipher, open: () => {}, online: () => true, records: null }, { claude, chatgpt: claude, google, grok });
+
+  for (const ai of ["claude", "google", "grok"] as const) await host.signOut(ai);
+  assert.throws(() => program.calls(), { code: "ENOENT" }, "a program was started");
+  const status = await host.status("claude");
+  assert.deepEqual([status.signedIn, status.off], [true, true]);
 });

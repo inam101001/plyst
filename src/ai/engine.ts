@@ -8,6 +8,8 @@ export type Choice = {
   main: AiId | "none" | null;
   /** The companies the person agreed may get their CV. */
   agreed: AiId[];
+  /** AIs the person signed out of. plyst does not use one until they pick it or sign in again. */
+  off?: AiId[];
 };
 
 /** Where the choice is kept. */
@@ -55,17 +57,25 @@ export class Engine {
     const { agreed } = this.#choice.read();
     const first = main !== "none" && agreed.length === 0;
     this.#choice.write({ main, agreed: first ? [main] : agreed });
+    if (main !== "none") this.use(main);
+  }
+
+  /** Takes an AI back into use after a sign-out. */
+  use(ai: AiId): void {
+    const choice = this.#choice.read();
+    if (choice.off?.includes(ai)) this.#choice.write({ ...choice, off: choice.off.filter((other) => other !== ai) });
   }
 
   agree(ai: AiId): void {
     const { main, agreed } = this.#choice.read();
-    if (!agreed.includes(ai)) this.#choice.write({ main, agreed: [...agreed, ai] });
+    if (!agreed.includes(ai)) this.#choice.write({ ...this.#choice.read(), main, agreed: [...agreed, ai] });
   }
 
   async run(job: Job, ai?: AiId): Promise<Answered> {
     const choice = this.#choice.read();
     const picked = ai ?? (choice.main === "none" ? null : choice.main);
     if (!picked) return { ...failure("signed-out"), left: null, ai: null };
+    if (choice.off?.includes(picked)) return { ...failure("signed-out"), left: null, ai: picked };
     if (!choice.agreed.includes(picked)) return { ...failure("needs-agreement"), left: null, ai: picked };
     const blocked = this.#blocked.get(picked);
     if (blocked) {
@@ -114,8 +124,8 @@ export class Engine {
     this.#records?.add("message", message);
   }
 
-  left(ai: AiId): Promise<Left> {
-    return this.#connectors[ai].left();
+  async left(ai: AiId): Promise<Left> {
+    return this.#choice.read().off?.includes(ai) ? null : this.#connectors[ai].left();
   }
 
   stop(): void {
@@ -128,10 +138,10 @@ export class Engine {
   }
 
   async signOut(ai: AiId): Promise<void> {
-    await this.#connectors[ai].signOut();
-    const { main, agreed } = this.#choice.read();
+    await this.#connectors[ai].signOut?.();
+    const { main, agreed, off = [] } = this.#choice.read();
     // The company has had the CV, so another one still has to be agreed to.
-    this.#choice.write({ main: main === ai ? null : main, agreed });
+    this.#choice.write({ main: main === ai ? null : main, agreed, off: [...off.filter((other) => other !== ai), ai] });
     this.unblock(ai);
   }
 }

@@ -93,9 +93,11 @@ export class AiHost {
     this.#engine.agree(ai);
   }
 
-  async status(ai: AiId): Promise<State & { usesKey: boolean }> {
+  /** `off`: the person signed out of it in plyst, whatever its program still says. */
+  async status(ai: AiId): Promise<State & { usesKey: boolean; off: boolean }> {
     const usesKey = ai !== "google" && this.#secrets.get(`key-${ai}`) !== null;
-    return { ...(await this.#connectors[ai].state()), usesKey };
+    const off = this.#read().off?.includes(ai) ?? false;
+    return { ...(await this.#connectors[ai].state()), usesKey, off };
   }
 
   /** One sign-in at a time: a new one ends the one before. */
@@ -118,7 +120,10 @@ export class AiHost {
     } finally {
       if (this.#signIn === signIn) this.#signIn = null;
     }
-    if (result.ok) this.#engine.unblock(ai);
+    if (result.ok) {
+      this.#engine.unblock(ai);
+      this.#engine.use(ai);
+    }
     return result.ok ? result : this.#offline(result);
   }
 
@@ -132,6 +137,8 @@ export class AiHost {
   }
 
   async signOut(ai: AiId): Promise<void> {
+    clearTimeout(this.#settling.get(ai));
+    this.#settling.delete(ai);
     await this.#engine.signOut(ai);
   }
 

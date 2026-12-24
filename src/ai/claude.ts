@@ -112,6 +112,8 @@ export class Claude implements Connector {
   }
 
   async signIn(steps: SignInSteps): Promise<{ ok: true } | Failure> {
+    // Another account may sign in here, with figures of its own.
+    this.#left = null;
     let opened = false;
     const done = await this.#program.signIn(["auth", "login", "--claudeai"], steps, (printed, send) => {
       const address = companyAddress(printed, /(^|\.)(claude\.ai|claude\.com|anthropic\.com)$/);
@@ -207,10 +209,5 @@ export class Claude implements Connector {
     if (current) return current;
     const usage = await this.#usage();
     return usage ? limitsInUsage(usage.events) : null;
-  }
-
-  async signOut(): Promise<void> {
-    this.#left = null;
-    await this.#program.ask(["auth", "logout"]);
   }
 }

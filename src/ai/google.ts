@@ -121,8 +121,4 @@ export class Google implements Connector {
   async left(): Promise<Left> {
     return (await this.#usage()).left;
   }
-
-  async signOut(): Promise<void> {
-    await this.#program.ask(["logout"], 45_000, BASE);
-  }
 }
