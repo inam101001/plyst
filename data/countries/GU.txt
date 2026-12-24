@@ -1,13 +1,13 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 greenhouse	analyticservicesinc	US	Analytic Services Inc
 greenhouse	hawthornemachineryco	US	Hawthorne Machinery Co.
 greenhouse	thtbc	US	Tlingit Haida Tribal Business Corporation
 lever	true-environmental	US	True Environmental
-manatal	assetara-limited	DE	Assetara Limited
+manatal	assetara-limited	-	Assetara Limited
 manatal	citadel-pacific	PH	CITADEL
-manatal	companium-hospitality	FR	CØMPΛNIUM Hospitality
+manatal	companium-hospitality	-	CØMPΛNIUM Hospitality
 manatal	esr-healthcare	US	ESRhealthcare and EXEC STAFF RECRUITERS
 manatal	schyma-md-staffing-inc	US	MD Staffing Services Inc.
-recruitee	rebootmonkey	US	RM Staffing B.V.
-workable	cxg	FR	CXG
+recruitee	rebootmonkey	-	RM Staffing B.V.
+workable	cxg	-	CXG

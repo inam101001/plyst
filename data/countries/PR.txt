@@ -1,179 +1,111 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
-ashby	Agent	MX	Agent
+# system	slug	country it mostly hires in	employer
 ashby	aghanim	PT	Aghanim
-ashby	agility.io	AR	Agility IO
-ashby	asymmetric.re	AR	asymmetric.re
-ashby	atomic-invest	US	Atomic Invest
-ashby	breakmark	CO	Breakmark
-ashby	clickhouse	US	ClickHouse
-ashby	codex	AR	Codex
-ashby	constructor	DE	Constructor
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
 ashby	deaa6ad2-d184-436b-b69e-17f761da1d94	US	Spring Health
-ashby	devsavant	AR	DevSavant Inc.
-ashby	dtact	NL	DTACT
-ashby	easysoft	PL	EasySoftGroup
-ashby	empirical	MX	Empirical
+ashby	devsavant	-	DevSavant Inc.
+ashby	empirical	-	Empirical
 ashby	every-io	US	Every.io
-ashby	lemlist	FR	lemlist
-ashby	mobilefirst	AR	The Mobile-First Company
-ashby	nexus.xyz	AR	Nexus
-ashby	oden-technologies	AR	Oden Technologies
-ashby	oneleet	US	Oneleet
-ashby	onhires	CY	OnHires
-ashby	Outsmart	US	Outsmart
-ashby	partsbase	US	PartsBase Inc.
-ashby	Pocket%20Worlds	AR	Pocket Worlds
-ashby	polygon-labs	US	Polygon Labs
-ashby	river	US	River
-ashby	simetrik	AR	Simetrik
-ashby	skyflow	US	Jobs
-ashby	squads	AD	Squads
-ashby	supabase	US	Supabase
-ashby	testgorilla	NL	TestGorilla
-ashby	tradeify	US	Tradeify
-ashby	wagmo	US	Wagmo
-ashby	wetravel	NL	WeTravel
-ashby	whippy	US	Whippy
-greenhouse	84674th44metrea9999	US	Metrea
-greenhouse	acklenavenue	AR	Acklen Avenue
-greenhouse	admios	AR	Admios Jobs
-greenhouse	agency	US	Invisible Agency
+ashby	oden-technologies	US	Oden Technologies
+greenhouse	admios	-	Admios Jobs
 greenhouse	airspace	US	Airspace
-greenhouse	alpaca	CA	Alpaca
-greenhouse	alphalion	CO	Alphalion
-greenhouse	altisales	AR	AltiSales
-greenhouse	amplemarket	US	Amplemarket
 greenhouse	apartmentlife	US	Apartment Life
 greenhouse	arcoeducacao	BR	Arco Educação
-greenhouse	arionkoder	AR	Arionkoder
+greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	axial	AR	Axial
-greenhouse	bybit	MY	Bybit
-greenhouse	canonical	UG	Canonical
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	axial	-	Axial
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	cleartelligence	US	Cleartelligence
-greenhouse	cloudbeds	MX	Cloudbeds
-greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
-greenhouse	coderoad	AR	CodeRoad
-greenhouse	cookunity	US	CookUnity
-greenhouse	cresteo	AR	Cresteo
-greenhouse	customerio	AR	Customer.io
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
 greenhouse	dataiku	US	Dataiku
-greenhouse	doitintl	CO	DoiT
-greenhouse	edb	AD	EDB
-greenhouse	encora10	PE	Encora
+greenhouse	edb	-	EDB
+greenhouse	encora10	-	Encora
 greenhouse	energyexemplarllc	IN	Energy Exemplar
-greenhouse	engine	US	Engine
-greenhouse	enumerate	US	Enumerate
-greenhouse	factored	AR	Factored
-greenhouse	freshprints	PH	Fresh Prints
-greenhouse	futurhealth	AR	Futurhealth
+greenhouse	factored	-	Factored
+greenhouse	futurhealth	US	Futurhealth
 greenhouse	gotropical	PR	Grupo Oricteropo Tropical
 greenhouse	headlandsresearch	US	Headlands Research
-greenhouse	homeward	AR	Homeward
-greenhouse	invgate	AR	InvGate
+greenhouse	homeward	US	Homeward
+greenhouse	invgate	-	InvGate
 greenhouse	iterrasolutions	PR	iTerra Solutions
-greenhouse	kayzen	DE	Kayzen
-greenhouse	launchpadtechnologiesinc	AR	Launchpad Technologies
-greenhouse	launchpotato	US	Launch Potato
-greenhouse	lifted	AR	Lifted
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	livecareer	IN	BOLD
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	medialabaiinc	AR	MediaLab.AI Inc.
-greenhouse	metroveincenters	US	Metro Vein Centers
+greenhouse	medialabaiinc	-	MediaLab.AI Inc.
 greenhouse	mettel	US	MetTel
-greenhouse	minitab	US	Minitab
-greenhouse	miqdigital	CN	MiQ Digital
-greenhouse	monks	US	Monks
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
 greenhouse	monsterenergy	US	Monster Energy
-greenhouse	nimblegravity	US	Nimble Gravity
 greenhouse	nix	UA	N-iX
-greenhouse	nortal	AR	Nortal
+greenhouse	nortal	US	Nortal
 greenhouse	nscaleoperationsukltd	US	Nscale
-greenhouse	nttdatausa	CR	NTT DATA, Europe & LATAM, Branch in USA, Inc.
-greenhouse	okx	SG	OKX
-greenhouse	ondofinance	US	Ondo Finance
-greenhouse	opswat	US	OPSWAT
-greenhouse	ora	US	Ora
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
 greenhouse	ordergroove	US	Ordergroove
-greenhouse	particle41llc	IN	Particle41
-greenhouse	perform-careers	BR	Total Performance Consulting
-greenhouse	phdata	US	phData
+greenhouse	perform-careers	-	Total Performance Consulting
 greenhouse	planitroillc	US	PlanITROI LLC
-greenhouse	plative	US	Plative
-greenhouse	privateidentity	AR	Private Identity
-greenhouse	protonai	US	Proton.ai
-greenhouse	qventus	US	Qventus
-greenhouse	realtimeboardglobal	JP	Miro
+greenhouse	plative	CA	Plative
+greenhouse	privateidentity	US	Private Identity
 greenhouse	relocity	US	Relocity
-greenhouse	remotepeople	GB	Remote People
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	sezzle	CO	Sezzle
-greenhouse	sourceability	HU	Sourceability
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	staged	US	KKR
-greenhouse	stripe	US	Stripe
-greenhouse	teachforall	HK	Teach For All
-greenhouse	telnyx54	US	Telnyx
-greenhouse	testlio	US	Testlio
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sezzle	-	Sezzle
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	stripe	-	Stripe
+greenhouse	telnyx54	-	Telnyx
 greenhouse	thoropass	US	Thoropass
 greenhouse	toloka	US	Toloka
-greenhouse	twindo	AD	Twindo
-greenhouse	unispace	US	Unispace
+greenhouse	unispace	-	Unispace
 greenhouse	unitedfirm	US	The United Firm
 greenhouse	veriff	US	Veriff
-greenhouse	warburgpincusllc	GB	Warburg Pincus LLC
-greenhouse	welearn	AR	WeLearn
-greenhouse	wppmedia	GB	WPP Media
-greenhouse	wundermanthompson	US	VML
-greenhouse	xebialatam	AR	LATAM
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wundermanthompson	-	VML
+greenhouse	xebialatam	-	LATAM
 greenhouse	xtillion	PR	Xtillion
 greenhouse	yalochatinc	MX	Yalo Inc.
-lever	aleph	AR	Aleph
+lever	aleph	-	Aleph
 lever	boxlunch	US	BoxLunch & Hot Topic
-lever	distro	US	Distro
-lever	ircagroup	US	Irca Group
+lever	ircagroup	-	Irca Group
 lever	quenchwater	US	Culligan Quench
 lever	sqaservices	US	SQA Services
 lever	zartis	IE	Zartis
 manatal	affinity-travels	US	Affinity Travels
-manatal	assetara-limited	DE	Assetara Limited
-manatal	azeus-systems-limited	PH	Azeus Systems Limited
+manatal	assetara-limited	-	Assetara Limited
+manatal	azeus-systems-limited	-	Azeus Systems Limited
 manatal	big-marketing-solutions-llc	PR	Big Marketing & Solutions, LLC
-manatal	cb-talents	PT	CB Talents SP
+manatal	cb-talents	-	CB Talents SP
 manatal	cyfle	US	Cyfle
 manatal	elcomebackpr	PR	El Comeback
-manatal	fh-collective	ES	FH Collective Academy
-manatal	full-circle-agency	PK	Full Circle Agency
+manatal	fh-collective	-	FH Collective Academy
+manatal	full-circle-agency	-	Full Circle Agency
 manatal	jnr	PR	JNR Receuitment
-manatal	manatal-264	US	Prestige Travel Agency by Mich
+manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	nearshore-business-solutions	CO	Nearshore Business Solutions
 manatal	rapinno-tech-inc	US	Rapinno Tech Inc
 manatal	ser-leader-llc	PR	Ser Leader LLC
 manatal	solvenow-inc	US	Solvenow Inc.
 manatal	sostrabajo	PR	SOS Trabajo
-manatal	thehivecareers	JM	thehivecareers.co
+manatal	thehivecareers	-	thehivecareers.co
 manatal	upturn-co	PR	Upturn Co.
 personio	taav	PR	Taav
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	testerwork	US	Tester Work
-teamtailor	dolead	US	Dolead
+recruitee	rebootmonkey	-	RM Staffing B.V.
 teamtailor	lovisacareers	US	Lovisa
 teamtailor	wsa2	US	WSA Americas
-workable	acclaro	US	Acclaro
-workable	advantmed	US	Advantmed
 workable	barharborhampton	US	Hampton Bar Harbor
 workable	biopharma-consulting-jad-group	PR	BioPharma Consulting JAD Group
 workable	brainhi	PR	BrainHi
-workable	community-sports-partners	CA	Community Sports Partners
-workable	cxg	FR	CXG
+workable	cxg	-	CXG
 workable	greenberg-larraby-inc-gli	US	Greenberg-Larraby, Inc. (GLI)
-workable	hire-resolve-the-top-recruitment-agency	US	Hire Resolve.com
-workable	job-bridge-global-1	GB	Job Bridge Global
+workable	job-bridge-global-1	-	Job Bridge Global
 workable	pan-american-grain	PR	Pan American Grain
-workable	rentokil-initial	IN	Rentokil Initial
-workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	rentokil-initial	-	Rentokil Initial

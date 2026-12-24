@@ -1,36 +1,25 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
-ashby	deepgram	US	Deepgram
-ashby	finch	US	Finch Care
-ashby	hightouch-inc	US	Hightouch
-ashby	The%20Agency%20Fund	IN	The Agency Fund
 greenhouse	affiliateup	MY	AffiliateUp
-greenhouse	akuity	US	Akuity
 greenhouse	aloyoga	US	ALO
 greenhouse	formlabs	US	Formlabs
-greenhouse	infuse	US	INFUSE
-greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	infuse	-	INFUSE
 greenhouse	justmarkets	CY	JustMarkets
 greenhouse	metropublicadjustment	US	Metro Public Adjustment
 greenhouse	neu	US	Fora
-greenhouse	nuitee	ES	Nuitée
-greenhouse	okx	SG	OKX
+greenhouse	nuitee	-	Nuitée
 greenhouse	onrunning	CN	On
-greenhouse	remotepeople	GB	Remote People
 greenhouse	unchainedlabs	US	Unchained Labs
-lever	ircagroup	US	Irca Group
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
-manatal	asialocalize	JP	Asialocalize
-manatal	assetara-limited	DE	Assetara Limited
-manatal	cb-talents	PT	CB Talents SP
+lever	ircagroup	-	Irca Group
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
 manatal	nexussearch	HK	NexusSearch International Limited
 manatal	partner-j-solutions-limited	HK	Partner J. Solutions Limited
 manatal	rgh-global	GB	RGH-Global Limited
 manatal	talentrecruit	MY	Talent Recruit
-personio	moonlaketx	US	Moonlaketx
-personio	neptune-software	US	Neptune Software
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	unu	KZ	United Nations University
-workable	apm-monaco	FR	APM Monaco
-workable	intellecthq	AU	Intellect
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	unu	-	United Nations University
+workable	apm-monaco	-	APM Monaco

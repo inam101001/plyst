@@ -1,6 +1,6 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-greenhouse	civisanalytics	US	Civis Analytics
+# system	slug	country it mostly hires in	employer
+greenhouse	civisanalytics	-	Civis Analytics
 greenhouse	dynamisinc	US	Dynamis, Inc.
 greenhouse	forwardnetworks	US	Forward Networks
 greenhouse	guidepointsecurity	US	GuidePoint Security
@@ -9,9 +9,8 @@ greenhouse	monsterenergy	US	Monster Energy
 greenhouse	pluribusdigital	VA	Pluribus Digital
 greenhouse	rampanttechnologies	US	Rampant Technologies
 greenhouse	weinsteinproperties	US	Weinstein Properties
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
-manatal	assetara-limited	DE	Assetara Limited
-manatal	cross-border-talents-22	DE	Cross Border Talents
-manatal	cross-border-talents-23	GR	Cross Border Talents
-manatal	itc-worldwide-info	US	ITC WORLDWIDE
-personio	moonlaketx	US	Moonlaketx
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	itc-worldwide-info	-	ITC WORLDWIDE

@@ -1,63 +1,63 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	1password	CA	1Password
-ashby	4M	IL	4M
-ashby	acentecom	LT	Acentecom
+# system	slug	country it mostly hires in	employer
+ashby	1password	-	1Password
+ashby	4M	-	4M
+ashby	acentecom	-	Acentecom
 ashby	april	US	april
 ashby	Aquant	US	Aquant
 ashby	bay	US	Bay AI
 ashby	beach-bum	IL	Beach Bum
 ashby	brandlight	IL	Brandlight
-ashby	camunda	GB	Camunda
+ashby	camunda	-	Camunda
 ashby	candex	IL	Candex
-ashby	chainalysis-careers	US	Chainalysis
+ashby	chainalysis-careers	-	Chainalysis
 ashby	chalk	US	Chalk
 ashby	chamelio	IL	Chamelio
-ashby	clickhouse	US	ClickHouse
-ashby	cloudbees	US	Cloudbees
+ashby	clickhouse	-	ClickHouse
+ashby	cloudbees	-	Cloudbees
 ashby	cribl	US	Cribl
 ashby	dash0	US	Dash0
-ashby	doorloop	IL	DoorLoop
+ashby	doorloop	-	DoorLoop
 ashby	drivewealth	US	DriveWealth
 ashby	finout	US	Finout
-ashby	fundamental	ES	Fundamental
-ashby	hercules	US	Hercules
+ashby	fundamental	US	Fundamental
+ashby	hercules	-	Hercules
 ashby	higgsfieldai	KZ	Higgsfield
 ashby	honeybook	IL	HoneyBook
 ashby	HUMAN	US	HUMAN
 ashby	huskeys	IL	Huskeys
-ashby	hypercore	IL	Hypercore Inc.
+ashby	hypercore	-	Hypercore Inc.
 ashby	jiga	US	Jiga
 ashby	kimarutalent	US	KIMARU Talent
 ashby	ledge	IL	Ledge
-ashby	Lemonade	IL	lemonade
+ashby	Lemonade	-	lemonade
 ashby	LevHaolam	IL	Lev Haolam World Ltd.
-ashby	lilt-production	IN	LILT (Production)
+ashby	lilt-production	-	LILT (Production)
 ashby	livekit	US	LiveKit
 ashby	loora	IL	Loora
 ashby	lumana	US	Lumana
 ashby	matia	US	Matia
 ashby	matx	US	MatX
 ashby	Melio-payments	US	Melio from Xero
-ashby	mend-io	IL	Mend.io
-ashby	monday.com	IL	monday.com
+ashby	mend-io	-	Mend.io
+ashby	monday.com	-	monday.com
 ashby	nexxen	US	Nexxen
 ashby	notabene	US	Notabene
 ashby	novidea	IL	Novidea
-ashby	Omnea	GB	Omnea
+ashby	Omnea	-	Omnea
 ashby	openai	US	OpenAI
-ashby	originhq	US	Origin
-ashby	OurRitual	AU	OurRitual
+ashby	originhq	-	Origin
+ashby	OurRitual	-	OurRitual
 ashby	paxos	US	Paxos
-ashby	pencil	GB	Pencil
-ashby	percona	ES	Percona
+ashby	pencil	US	Pencil
+ashby	percona	-	Percona
 ashby	pointfive	IL	PointFive
 ashby	polygon-labs	US	Polygon Labs
-ashby	Redis	US	Redis
+ashby	Redis	-	Redis
 ashby	reindeer-ai	US	Reindeer
-ashby	semperis	IL	Semperis
+ashby	semperis	-	Semperis
 ashby	shield	US	Shield
-ashby	singular	AR	Singular
+ashby	singular	-	Singular
 ashby	sisense	US	Sisense
 ashby	Snappy	US	Snappy
 ashby	snowflake	US	Snowflake
@@ -68,63 +68,63 @@ ashby	surgimate	IL	Surgimate
 ashby	unit	IL	Unit
 ashby	vClusterLabs	US	vCluster Labs
 ashby	Viz.ai	US	Viz.ai
-ashby	wand-ai	US	Wand Synthesis AI Inc
-ashby	wayve	US	Wayve
-ashby	wetravel	NL	WeTravel
-ashby	Windward	US	Windward
+ashby	wand-ai	-	Wand Synthesis AI Inc
+ashby	wayve	-	Wayve
+ashby	wetravel	-	WeTravel
+ashby	Windward	-	Windward
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	CA	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axios	US	Axios
 greenhouse	braze	US	Braze
 greenhouse	coinbase	US	Coinbase
 greenhouse	consensys	US	Consensys
-greenhouse	customerio	AR	Customer.io
+greenhouse	customerio	-	Customer.io
 greenhouse	databento	US	Databento
-greenhouse	doitintl	CO	DoiT
-greenhouse	edb	AD	EDB
+greenhouse	doitintl	-	DoiT
+greenhouse	edb	-	EDB
 greenhouse	escribers	US	eScribers
 greenhouse	failte	US	Failte GH - Main Company
-greenhouse	gitlab	US	GitLab
+greenhouse	gitlab	-	GitLab
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	interviewengineering	AR	Interview Engineering
-greenhouse	kayzen	DE	Kayzen
-greenhouse	minio	US	MinIO
-greenhouse	nebius	US	Nebius
+greenhouse	interviewengineering	-	Interview Engineering
+greenhouse	kayzen	US	Kayzen
+greenhouse	minio	-	MinIO
+greenhouse	nebius	-	Nebius
 greenhouse	nift	US	Nift
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	saasgroup	AD	saas.group
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
 greenhouse	sharegate	CA	ShareGate
 greenhouse	sharegateen	CA	ShareGate- en
-greenhouse	sportygroup	ES	Sporty Group
+greenhouse	sportygroup	-	Sporty Group
 greenhouse	tenableinc	US	Tenable, Inc.
-greenhouse	testlio	US	Testlio
+greenhouse	testlio	-	Testlio
 greenhouse	tulip	US	Tulip Interfaces
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
-greenhouse	zenrows	AD	Zenrows
+greenhouse	zenrows	-	Zenrows
 lever	airslate	PL	airSlate
-lever	getwingapp	PH	Wing Assistant
-lever	houzz	US	Houzz
-lever	lionbridge	IN	Lionbridge
-lever	rws	BR	RWS TrainAI
-lever	tsmg	US	TSMG
-lever	weloglobal	US	Welo Global
+lever	getwingapp	-	Wing Assistant
+lever	houzz	-	Houzz
+lever	lionbridge	-	Lionbridge
+lever	rws	-	RWS TrainAI
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
 lever	z1tech	IN	Z1 Tech
 personio	depoly	IL	Depoly
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	testerwork	US	Tester Work
-recruitee	tgs	US	TransPerfect
-teamtailor	onhiresnew	US	OnHires
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	testerwork	-	Tester Work
+recruitee	tgs	-	TransPerfect
+teamtailor	onhiresnew	-	OnHires
 teamtailor	operanorway	PL	Opera
-teamtailor	teamblue	CZ	team.blue Global
-workable	fpm-global	AR	FPM Global
-workable	huzzle	ZA	Huzzle
+teamtailor	teamblue	-	team.blue Global
+workable	fpm-global	-	FPM Global
+workable	huzzle	-	Huzzle
 workable	myteam	IL	my team
-workable	oikonomakis-law-firm	GR	Oikonomakis Law Firm
+workable	oikonomakis-law-firm	-	Oikonomakis Law Firm
 workable	toloka-ai	US	Mindrift
-workable	volga-partners	GB	Volga Partners
+workable	volga-partners	-	Volga Partners

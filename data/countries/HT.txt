@@ -1,12 +1,9 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+# system	slug	country it mostly hires in	employer
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	goalhaiti	HT	GOAL Haiti
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
-manatal	assetara-limited	DE	Assetara Limited
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
 manatal	nylc-sa	HT	NYLC S.A.
-manatal	thehivecareers	JM	thehivecareers.co
-teamtailor	qualacompany	MX	Quala Internacional
-workable	huzzle	ZA	Huzzle
-workable	quickteam	PH	QuickTeam
-workable	toloka-ai	US	Mindrift
+manatal	thehivecareers	-	thehivecareers.co
+teamtailor	qualacompany	-	Quala Internacional

@@ -1,50 +1,30 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
-ashby	deepgram	US	Deepgram
-ashby	finch	US	Finch Care
-ashby	fmjobs	DE	FirstMate
-ashby	hightouch-inc	US	Hightouch
-ashby	lilt-production	IN	LILT (Production)
 ashby	Niural	NP	Niural
 ashby	passage	CA	Passage
-ashby	The%20Agency%20Fund	IN	The Agency Fund
 greenhouse	abacusinsights	US	Abacus Insights
 greenhouse	affiliateup	MY	AffiliateUp
-greenhouse	agency	US	Invisible Agency
-greenhouse	akuity	US	Akuity
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	agency	-	Invisible Agency
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	formlabs	US	Formlabs
-greenhouse	infuse	US	INFUSE
-greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	infuse	-	INFUSE
 greenhouse	justmarkets	CY	JustMarkets
 greenhouse	neu	US	Fora
-greenhouse	nuitee	ES	Nuitée
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
-greenhouse	ultratendency	DE	Ultra Tendency
+greenhouse	nuitee	-	Nuitée
+greenhouse	ultratendency	-	Ultra Tendency
 greenhouse	unchainedlabs	US	Unchained Labs
-lever	ircagroup	US	Irca Group
-lever	lionbridge	IN	Lionbridge
-lever	weloglobal	US	Welo Global
-manatal	asialocalize	JP	Asialocalize
-manatal	assetara-limited	DE	Assetara Limited
-manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+lever	ircagroup	-	Irca Group
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
 manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
-manatal	itproposal	NL	Itproposal
+manatal	itproposal	-	Itproposal
 manatal	talent-connects	NP	Talent Connects
-personio	neptune-software	US	Neptune Software
-recruitee	hybrid	GB	Hybrid News Limited
-recruitee	rebootmonkey	US	RM Staffing B.V.
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+recruitee	hybrid	-	Hybrid News Limited
+recruitee	rebootmonkey	-	RM Staffing B.V.
 workable	blys	NP	Blys
-workable	chemin	MY	Chemin
-workable	cloudfactory	US	CloudFactory
+workable	cloudfactory	-	CloudFactory
 workable	clusus	NP	Clusus Information Solutions
-workable	covergo	VN	CoverGo
-workable	cxg	FR	CXG
-workable	cxmdirect	TH	CXM Direct LLC
-workable	d2b-1	PH	D2B
+workable	cxg	-	CXG
 workable	ide-global	KH	iDE
-workable	intellecthq	AU	Intellect
-workable	whizz	US	Whizz

@@ -1,68 +1,68 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
 ashby	Agent	MX	Agent
-ashby	agility.io	AR	Agility IO
-ashby	asymmetric.re	AR	asymmetric.re
+ashby	agility.io	-	Agility IO
+ashby	asymmetric.re	-	asymmetric.re
 ashby	atomic-invest	US	Atomic Invest
-ashby	breakmark	CO	Breakmark
-ashby	clickhouse	US	ClickHouse
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
 ashby	constructor	DE	Constructor
-ashby	devsavant	AR	DevSavant Inc.
+ashby	devsavant	-	DevSavant Inc.
 ashby	dtact	NL	DTACT
 ashby	easysoft	PL	EasySoftGroup
-ashby	empirical	MX	Empirical
+ashby	empirical	-	Empirical
 ashby	kira	US	Kira
 ashby	lemlist	FR	lemlist
-ashby	mobilefirst	AR	The Mobile-First Company
-ashby	nexus.xyz	AR	Nexus
+ashby	mobilefirst	-	The Mobile-First Company
+ashby	nexus.xyz	-	Nexus
 ashby	oneleet	US	Oneleet
-ashby	onhires	CY	OnHires
+ashby	onhires	-	OnHires
 ashby	Outsmart	US	Outsmart
 ashby	partsbase	US	PartsBase Inc.
-ashby	Pocket%20Worlds	AR	Pocket Worlds
+ashby	Pocket%20Worlds	US	Pocket Worlds
 ashby	polygon-labs	US	Polygon Labs
 ashby	rehire	AR	Rehire
 ashby	river	US	River
-ashby	simetrik	AR	Simetrik
+ashby	simetrik	-	Simetrik
 ashby	skyflow	US	Jobs
-ashby	squads	AD	Squads
+ashby	squads	-	Squads
 ashby	supabase	US	Supabase
-ashby	telus-digital	US	TELUS Digital
-ashby	testgorilla	NL	TestGorilla
+ashby	telus-digital	-	TELUS Digital
+ashby	testgorilla	-	TestGorilla
 ashby	tradeify	US	Tradeify
 ashby	wagmo	US	Wagmo
-ashby	wetravel	NL	WeTravel
-ashby	whippy	US	Whippy
+ashby	wetravel	-	WeTravel
+ashby	whippy	IE	Whippy
 ashby	wursta	US	Wursta
 greenhouse	84674th44metrea9999	US	Metrea
-greenhouse	acklenavenue	AR	Acklen Avenue
-greenhouse	admios	AR	Admios Jobs
-greenhouse	agency	US	Invisible Agency
-greenhouse	alpaca	CA	Alpaca
+greenhouse	acklenavenue	-	Acklen Avenue
+greenhouse	admios	-	Admios Jobs
+greenhouse	agency	-	Invisible Agency
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphalion	CO	Alphalion
-greenhouse	altisales	AR	AltiSales
+greenhouse	altisales	-	AltiSales
 greenhouse	amplemarket	US	Amplemarket
-greenhouse	bybit	MY	Bybit
+greenhouse	bybit	-	Bybit
 greenhouse	cookunity	US	CookUnity
-greenhouse	cresteo	AR	Cresteo
-greenhouse	customerio	AR	Customer.io
-greenhouse	doitintl	CO	DoiT
+greenhouse	cresteo	-	Cresteo
+greenhouse	customerio	-	Customer.io
+greenhouse	doitintl	-	DoiT
 greenhouse	engine	US	Engine
 greenhouse	enumerate	US	Enumerate
 greenhouse	freshprints	PH	Fresh Prints
-greenhouse	homeward	AR	Homeward
-greenhouse	kayzen	DE	Kayzen
+greenhouse	homeward	US	Homeward
+greenhouse	kayzen	US	Kayzen
 greenhouse	launchpotato	US	Launch Potato
-greenhouse	lifted	AR	Lifted
+greenhouse	lifted	-	Lifted
 greenhouse	lumimeds	US	Lumimeds
 greenhouse	metroveincenters	US	Metro Vein Centers
 greenhouse	minitab	US	Minitab
 greenhouse	nimblegravity	US	Nimble Gravity
-greenhouse	nortal	AR	Nortal
-greenhouse	okx	SG	OKX
+greenhouse	nortal	US	Nortal
+greenhouse	okx	-	OKX
 greenhouse	ondofinance	US	Ondo Finance
-greenhouse	opswat	US	OPSWAT
+greenhouse	opswat	-	OPSWAT
 greenhouse	ora	US	Ora
 greenhouse	particle41llc	IN	Particle41
 greenhouse	phdata	US	phData
@@ -70,33 +70,33 @@ greenhouse	planitroillc	US	PlanITROI LLC
 greenhouse	protonai	US	Proton.ai
 greenhouse	qventus	US	Qventus
 greenhouse	realtimeboardglobal	JP	Miro
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	testlio	US	Testlio
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
 greenhouse	thrivedigital	CA	Thrive Digital
-greenhouse	twindo	AD	Twindo
-lever	bluelightconsulting	MX	Bluelight Consulting
-lever	getwingapp	PH	Wing Assistant
+greenhouse	twindo	-	Twindo
+lever	bluelightconsulting	-	Bluelight Consulting
+lever	getwingapp	-	Wing Assistant
 lever	ltjgroup	SV	Latin Top Jobs Group
-lever	servicerocket	AU	ServiceRocket
-lever	tryjeeves	BR	Jeeves
-recruitee	bitfinex	SV	Bitfinex
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	tether	GB	Tether Operations Limited
-recruitee	theacareer	CO	The A Career
+lever	servicerocket	-	ServiceRocket
+lever	tryjeeves	-	Jeeves
+recruitee	bitfinex	-	Bitfinex
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	tether	-	Tether Operations Limited
+recruitee	theacareer	-	The A Career
 teamtailor	dolead	US	Dolead
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
-teamtailor	tribebuilders	JO	Tribe Wellness
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	tribebuilders	-	Tribe Wellness
 workable	a-la-carte-solutions	US	A La C.A.R.T.E. Solutions
-workable	acclaro	US	Acclaro
-workable	commercial-lending	TR	World Business Lenders, LLC
+workable	acclaro	-	Acclaro
+workable	commercial-lending	US	World Business Lenders, LLC
 workable	community-sports-partners	CA	Community Sports Partners
 workable	drinknilo	SV	NILO BRANDS, INC.
 workable	hire-overseas	PH	Hire Overseas
-workable	koin-limited	AU	Koin Limited
-workable	pairedrecruiting	MX	Paired
-workable	pavago	PK	Pavago
-workable	staffing-for-doctors	PH	Staffing for Doctors
+workable	koin-limited	-	Koin Limited
+workable	pairedrecruiting	-	Paired
+workable	pavago	-	Pavago
+workable	staffing-for-doctors	-	Staffing for Doctors
 workable	toloka-ai	US	Mindrift
-workable	uptalent-dot-i-o	CO	Uptalent.io
-workable	valatam	CO	Valatam
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	valatam	-	Valatam
 workable	virtual-assist	PH	Virtual Assist

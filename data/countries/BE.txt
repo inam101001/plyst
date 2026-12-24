@@ -1,452 +1,276 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	10xteam	GB	10x Team
+# system	slug	country it mostly hires in	employer
 ashby	aaru	US	Aaru
-ashby	acentecom	LT	Acentecom
-ashby	adthena	GB	Adthena
 ashby	alan	FR	Alan
-ashby	Alchemi	US	Alchemi
-ashby	arrive	GB	Arrive
-ashby	Ashby	US	Ashby
-ashby	asymmetric.re	AR	asymmetric.re
-ashby	attio	GB	Attio
-ashby	bidgely-inc	US	Bidgely, Inc
-ashby	breakmark	CO	Breakmark
-ashby	brooklyn-health	US	Brooklyn Health
+ashby	arrive	-	Arrive
 ashby	burga	LT	BURGA
-ashby	camunda	GB	Camunda
-ashby	clickhouse	US	ClickHouse
-ashby	Clipbook	US	Clipbook
-ashby	cohere	CA	Cohere
-ashby	connectly	AD	Connectly Inc
+ashby	clickhouse	-	ClickHouse
 ashby	conveo	US	Conveo.ai
-ashby	crackenagi	GB	Cracken
 ashby	crisp	NL	Crisp
-ashby	cuspai	GB	CuspAI
-ashby	Cyberhaven	US	Cyberhaven
-ashby	dash0	US	Dash0
-ashby	datafold	AD	Datafold
-ashby	deepgram	US	Deepgram
-ashby	doit	HK	Doit
-ashby	dourolabs.xyz	US	Douro Labs
-ashby	drivewealth	US	DriveWealth
-ashby	dtact	NL	DTACT
-ashby	e2b	US	E2B
-ashby	easysoft	PL	EasySoftGroup
-ashby	elevenlabs	GB	ElevenLabs
-ashby	eye-security	NL	Eye Security
-ashby	fieldmaterials	US	Field Materials Inc.
-ashby	finagra	IN	FinAgra
-ashby	founders-factory	GB	Founders Factory
-ashby	fundamental	ES	Fundamental
-ashby	glia	US	Glia
-ashby	GR8-TECH	CY	GR8_TECH
+ashby	cuspai	-	CuspAI
 ashby	greatsky	US	Great Sky
-ashby	greenlight-workforce-solutions	US	GreenLight Workforce Solutions Inc
-ashby	hercules	US	Hercules
-ashby	hightouch-inc	US	Hightouch
-ashby	hirehire	GB	hirehire
-ashby	horizon3ai	US	Horizon3 AI
-ashby	HRS	DE	HRS
+ashby	greenlight-workforce-solutions	-	GreenLight Workforce Solutions Inc
 ashby	industrious	US	Industrious
-ashby	jua	CH	Jua
-ashby	jupus	DE	JUPUS
-ashby	Keyrock	BE	Keyrock
-ashby	kimarutalent	US	KIMARU Talent
-ashby	Kota	IE	Kota
-ashby	kubermatic	BE	Kubermatic GmbH
-ashby	lemlist	FR	lemlist
+ashby	Keyrock	-	Keyrock
 ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
-ashby	lilt-production	IN	LILT (Production)
-ashby	linear	US	Linear
-ashby	livekit	US	LiveKit
-ashby	loop-earplugs	BE	Loop
-ashby	lumaai	US	Luma
-ashby	magiceden	AU	Magic Eden
-ashby	maneuver-marketing	SG	Maneuver Marketing
-ashby	mesh	US	Mesh
-ashby	meshy	US	Meshy LLC
 ashby	microagi	DE	microagi
 ashby	mollie	NL	Mollie
-ashby	neara	US	Neara
-ashby	nebuly	IT	Nebuly
 ashby	neurophos	US	Neurophos
-ashby	nevis	US	Nevis Wealth
-ashby	northflank.com	GB	Northflank
-ashby	notabene	US	Notabene
-ashby	onhires	CY	OnHires
-ashby	opsmill	AD	OpsMill
 ashby	Ouster	US	Ouster
 ashby	parasail	US	Parasail
-ashby	parker	US	Parker Group Inc
-ashby	payflip	BE	Payflip
-ashby	pencil	GB	Pencil
-ashby	percona	ES	Percona
-ashby	phrase	GB	Phrase
-ashby	plasmidsaurus	US	Plasmidsaurus
-ashby	playson	SK	Playson
-ashby	pocket	US	Pocket (YC W26)
-ashby	polygon-labs	US	Polygon Labs
-ashby	predikt	BE	Predikt
+ashby	percona	-	Percona
+ashby	phrase	-	Phrase
 ashby	prefect	US	Prefect
-ashby	primer.io	ZA	Primer.io
-ashby	quantexa	GB	Quantexa
-ashby	qumulo	US	Qumulo
 ashby	rain	US	Rain
-ashby	redlygames	AT	Redly Games
 ashby	rescale	US	Rescale
-ashby	reteam	US	Reteam
-ashby	rewind	CA	Rewind
-ashby	ria-money-transfer	US	Ria Money Transfer
-ashby	river	US	River
-ashby	ruby-labs	UA	Ruby Labs
-ashby	sailpeak	BE	Sailpeak
+ashby	ria-money-transfer	-	Ria Money Transfer
 ashby	salonkee	DE	Salonkee
-ashby	saltz	AT	Saltz Marketplace
-ashby	scoreplay	FR	ScorePlay
-ashby	shield	US	Shield
-ashby	SigNoz	IN	SigNoz
-ashby	simplestudy	PT	SimpleStudy
-ashby	simspace-corporation	US	SimSpace Corporation
-ashby	sitemark	US	Sitemark
-ashby	snowflake	US	Snowflake
-ashby	solidgate	UA	Solidgate
 ashby	spaak	DK	Spaak Technologies
-ashby	squads	AD	Squads
-ashby	supabase	US	Supabase
-ashby	tandem-health	SE	Tandem Health
-ashby	testgorilla	NL	TestGorilla
-ashby	textyess	IT	TextYess
 ashby	toogeza	UA	Toogeza
-ashby	toogoodtogo	US	Too Good To Go
-ashby	Tremendous	US	Tremendous
-ashby	trener-robotics	US	Trener
-ashby	vClusterLabs	US	vCluster Labs
-ashby	verda	FI	Verda
+ashby	toogoodtogo	-	Too Good To Go
 ashby	vinci	US	Vinci
-ashby	volta	GB	Volta
-ashby	wand-ai	US	Wand Synthesis AI Inc
-ashby	warren	BE	Warren
-ashby	wayflyer	IE	Wayflyer
-ashby	wetravel	NL	WeTravel
-ashby	wincent	CZ	Wincent
-ashby	wonderful	IL	Wonderful
-ashby	xds	US	XDS
-ashby	yepoda	DE	Yepoda
-greenhouse	541	GB	Form3 (via Otta)
-greenhouse	84674th44metrea9999	US	Metrea
+ashby	wonderful	-	Wonderful
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	adfinternational	GB	ADF International
-greenhouse	adyen	US	Adyen
-greenhouse	affle	AD	Affle
-greenhouse	agency	US	Invisible Agency
+greenhouse	adyen	-	Adyen
+greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	akqa	DE	AKQA
-greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	AD	Naphora Games Group
-greenhouse	alpaca	CA	Alpaca
+greenhouse	akqa	-	AKQA
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
-greenhouse	amperon	AD	Amperon
-greenhouse	amplemarket	US	Amplemarket
-greenhouse	artefact	FR	Artefact
-greenhouse	artefactlinkedin	FR	LinkedIn Job Wrapping
-greenhouse	asm	US	ASM
-greenhouse	astspacemobile	US	AST SpaceMobile
-greenhouse	atariinc	IN	Atari, Inc.
-greenhouse	avepoint	SG	AvePoint
+greenhouse	amperon	-	Amperon
+greenhouse	artefact	-	Artefact
+greenhouse	artefactlinkedin	-	LinkedIn Job Wrapping
+greenhouse	asm	-	ASM
+greenhouse	atariinc	-	Atari, Inc.
+greenhouse	avepoint	-	AvePoint
 greenhouse	axon	US	Axon
-greenhouse	banyansoftware	US	Banyan Software
-greenhouse	bayasystems	US	Baya Systems
-greenhouse	benjamin	AD	Benjamin
-greenhouse	bidease	CN	Bidease
-greenhouse	bitmovin	US	Bitmovin
-greenhouse	boomilp	US	Boomi
-greenhouse	boosta	UA	Boosta
+greenhouse	banyansoftware	-	Banyan Software
+greenhouse	benjamin	-	Benjamin
+greenhouse	bidease	-	Bidease
+greenhouse	boomilp	-	Boomi
 greenhouse	brunswickgroup	US	Brunswick Group
-greenhouse	burnt	AD	XION
-greenhouse	bursonglobalcareers	US	Burson
-greenhouse	butternutbox	GB	Butternut Box
-greenhouse	bvnk	ES	BVNK
-greenhouse	bybit	MY	Bybit
-greenhouse	calif	AD	Calif
-greenhouse	canonical	UG	Canonical
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
-greenhouse	capco	BR	Capco
-greenhouse	castaigroupinc	DE	Cast AI
-greenhouse	castrol	IN	Castrol
-greenhouse	catawiki	NL	Catawiki
-greenhouse	catonetworks	IL	Cato Networks
-greenhouse	chainguard	US	Chainguard
+greenhouse	burnt	US	XION
+greenhouse	bursonglobalcareers	-	Burson
+greenhouse	butternutbox	-	Butternut Box
+greenhouse	bvnk	-	BVNK
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	capco	-	Capco
+greenhouse	castaigroupinc	-	Cast AI
+greenhouse	castrol	-	Castrol
+greenhouse	catonetworks	-	Cato Networks
 greenhouse	charlesriverassociates	US	Charles River Associates
 greenhouse	cheopsdutch	BE	Cheops (Dutch)
-greenhouse	clinchoice	US	ClinChoice
-greenhouse	cloudbeds	MX	Cloudbeds
-greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
-greenhouse	cognite	IN	Cognite - AI for Industry
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	cognite	-	Cognite - AI for Industry
 greenhouse	coherentsolutions	MD	Coherent Solutions
-greenhouse	colabsoftware	US	CoLab Software
 greenhouse	collibra	US	Collibra
-greenhouse	consensys	US	Consensys
-greenhouse	constellrgmbh	DE	Constellr GmbH
-greenhouse	constructorknowledg	BG	Constructor Knowledge
-greenhouse	coreweaveu	GB	CoreWeave Europe
-greenhouse	customerio	AR	Customer.io
-greenhouse	databento	US	Databento
-greenhouse	datacamp	US	DataCamp
+greenhouse	constructorknowledg	-	Constructor Knowledge
+greenhouse	coreweaveu	-	CoreWeave Europe
+greenhouse	datacamp	-	DataCamp
 greenhouse	deliveroo	GB	Deliveroo
 greenhouse	dim	FR	DIM
-greenhouse	e2openllc	AD	e2open
-greenhouse	easyship	GB	Easyship
-greenhouse	ebury	ES	Ebury
-greenhouse	eclinicalsolutions	IN	eClinical Solutions
-greenhouse	edb	AD	EDB
+greenhouse	e2openllc	-	e2open
+greenhouse	easyship	-	Easyship
+greenhouse	ebury	-	Ebury
+greenhouse	edb	-	EDB
 greenhouse	edgewisetherapeutics	US	Edgewise Therapeutics
 greenhouse	efihr	BE	OMP Careers
-greenhouse	eh2	US	Electric Hydrogen
-greenhouse	elastic	US	Elastic
+greenhouse	elastic	-	Elastic
 greenhouse	elementbiosciences	US	Element Biosciences
-greenhouse	enhesa	US	Enhesa
+greenhouse	enhesa	-	Enhesa
 greenhouse	eositsolutions	US	EOS https://app2.greenhouse.io/job_boards/4008206002/settings
-greenhouse	eqtpartners	SE	EQT Group
-greenhouse	ethernovia	IN	Ethernovia, Inc.
-greenhouse	ewor	US	EWOR GmbH
-greenhouse	exeinspa	IT	Exein
+greenhouse	eqtpartners	-	EQT Group
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
-greenhouse	feverup	ES	FeverUp
-greenhouse	fgsglobal	US	FGS Global
-greenhouse	fieldwire	US	Fieldwire
-greenhouse	finom	ES	Finom
-greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
-greenhouse	flexport	US	Flexport
-greenhouse	form3	GB	Form3 - External
+greenhouse	feverup	-	FeverUp
+greenhouse	fgsglobal	-	FGS Global
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	flexport	-	Flexport
 greenhouse	genscript	US	GenScript/ProBio
-greenhouse	goodman	BE	Goodman
-greenhouse	gradle	AD	Gradle Technologies
-greenhouse	greynoiseintelligence	DE	GreyNoise Intelligence
+greenhouse	goodman	-	Goodman
+greenhouse	gradle	-	Gradle Technologies
+greenhouse	greynoiseintelligence	US	GreyNoise Intelligence
 greenhouse	guardsquare	BE	Guardsquare
-greenhouse	halcyon	US	Halcyon
 greenhouse	hawkeye360	US	HawkEye 360
 greenhouse	heraldapi	US	Herald
-greenhouse	highmetric	US	NewRocket
 greenhouse	highradius	IN	HighRadius
-greenhouse	hootsuite	MX	Hootsuite
-greenhouse	hops	AD	Hops
-greenhouse	hsogroupbv	NL	HSO Group B.V.
-greenhouse	humansignal	DE	HumanSignal
-greenhouse	imc	US	IMC
+greenhouse	hootsuite	-	Hootsuite
+greenhouse	hsogroupbv	-	HSO Group B.V.
+greenhouse	imc	-	IMC
 greenhouse	incadigitalinc	US	Inca Digital, Inc.
-greenhouse	indiecampers	IT	Indie Campers
-greenhouse	indiecampers-linkedin	PT	Indie Campers | LinkedIn
-greenhouse	infuse	US	INFUSE
-greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	indiecampers	-	Indie Campers
+greenhouse	indiecampers-linkedin	-	Indie Campers | LinkedIn
+greenhouse	infuse	-	INFUSE
 greenhouse	inthepocket	BE	In The Pocket
-greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
-greenhouse	jdsports	BE	JD Sports
+greenhouse	jdsports	-	JD Sports
 greenhouse	jdsportsfr	FR	JD Sports France
-greenhouse	jensenhughes	US	Jensen Hughes
+greenhouse	jensenhughes	-	Jensen Hughes
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	justmarkets_tech	AD	JustMarkets Tech
-greenhouse	jwp	MK	JWX
-greenhouse	kayzen	DE	Kayzen
-greenhouse	kimchi	GB	Kimchi
+greenhouse	justmarkets_tech	-	JustMarkets Tech
+greenhouse	jwp	-	JWX
+greenhouse	kimchi	-	Kimchi
 greenhouse	legendcareerseu	BE	Legend Biotech EU
 greenhouse	legendyounggraduateeu	BE	Legend Biotech
-greenhouse	lighthouse	ES	Lighthouse
-greenhouse	lincolninternational	US	Lincoln International
-greenhouse	lucanetgroup	DE	Lucanet Group
+greenhouse	lighthouse	-	Lighthouse
+greenhouse	lincolninternational	-	Lincoln International
+greenhouse	lucanetgroup	-	Lucanet Group
 greenhouse	mediabrands	US	Omnicom Media
-greenhouse	mesh	US	Mesh
-greenhouse	microblink	HR	Microblink
-greenhouse	minio	US	MinIO
-greenhouse	moovvhealthbv	AD	Moovv Health BV
-greenhouse	mozilla	DE	Mozilla
+greenhouse	microblink	US	Microblink
 greenhouse	napoleon	BE	Napoleon Games
-greenhouse	nearai	AD	Near AI
-greenhouse	nebius	US	Nebius
-greenhouse	netcracker	BR	Netcracker
-greenhouse	netskope	US	Netskope
+greenhouse	netcracker	-	Netcracker
+greenhouse	netskope	-	Netskope
 greenhouse	nix	UA	N-iX
-greenhouse	nlighten	DE	nLighten
+greenhouse	nlighten	-	nLighten
 greenhouse	nscaleoperationsukltd	US	Nscale
-greenhouse	nuitee	ES	Nuitée
-greenhouse	ogilvy	GB	Ogilvy
-greenhouse	okx	SG	OKX
+greenhouse	nuitee	-	Nuitée
+greenhouse	ogilvy	-	Ogilvy
+greenhouse	okx	-	OKX
 greenhouse	oliver	GB	OLIVER Agency
 greenhouse	ompexternaljobboards	BE	OMP
-greenhouse	onapsis	RO	Onapsis
-greenhouse	onespan	IN	OneSpan
+greenhouse	onapsis	-	Onapsis
+greenhouse	onespan	-	OneSpan
 greenhouse	onestream	US	OneStream
-greenhouse	opswat	US	OPSWAT
-greenhouse	ora	US	Ora
-greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
-greenhouse	pawnee	AT	Dunder Mifflin
-greenhouse	peakdesign	AD	Peak Design
-greenhouse	picarroinc	US	Picarro, Inc
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawnee	-	Dunder Mifflin
 greenhouse	pindropsecurity	US	Pindrop
-greenhouse	pingidentity	US	Ping Identity
-greenhouse	pleased	AD	Pleased Technologies
+greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
-greenhouse	portwest	GB	Portwest
+greenhouse	portwest	-	Portwest
 greenhouse	protonai	US	Proton.ai
 greenhouse	purestorage	US	Everpure
-greenhouse	radianarc	AD	Radian Arc
-greenhouse	rapidsos	US	RapidSOS
+greenhouse	radianarc	-	Radian Arc
 greenhouse	redwirespaceeurope	BE	Redwire Space
-greenhouse	referralsuseonly	US	Referral Board
-greenhouse	remotepeople	GB	Remote People
-greenhouse	revolutionmedicines	US	Revolution Medicines
-greenhouse	roller	AU	ROLLER
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	saasgroup	AD	saas.group
 greenhouse	safebreach	IL	SafeBreach
 greenhouse	scbitdefendersrl	RO	Bitdefender
-greenhouse	sentinellabs	US	SentinelOne
-greenhouse	seranking	AD	SE Ranking
-greenhouse	sharegate	CA	ShareGate
-greenhouse	sharegateen	CA	ShareGate- en
-greenhouse	showpad	US	Showpad
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	showpad	-	Showpad
 greenhouse	singlestore	US	SingleStore
 greenhouse	skdse	DE	STARK (STARK Defence)
 greenhouse	sociallab	BE	Ogilvy Social.Lab
-greenhouse	soficonv	BE	Sofico
-greenhouse	sohohouseco	US	Soho House & Co.
-greenhouse	solarwinds	US	SolarWinds
-greenhouse	solita	FI	Solita
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	solita	-	Solita
 greenhouse	sonyinteractiveentertainmentglobal	US	PlayStation Global
 greenhouse	sonymusiccareersbelgium	BE	Sony Music Entertainment Belgium
-greenhouse	sourceability	HU	Sourceability
-greenhouse	spektrum	BE	Spektrum
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	spotme	AD	SpotMe
+greenhouse	sourceability	-	Sourceability
+greenhouse	spektrum	-	Spektrum
+greenhouse	sportygroup	-	Sporty Group
 greenhouse	suitsupply	US	Suitsupply
 greenhouse	summlinkbv	BE	Summ.link BV
-greenhouse	sumup	IT	SumUp
-greenhouse	sunriseunitedstatesinc	BE	Sunrise Group
-greenhouse	swordhealth	PT	Sword
-greenhouse	teads1	US	Teads
-greenhouse	tenableinc	US	Tenable, Inc.
+greenhouse	sumup	-	SumUp
+greenhouse	sunriseunitedstatesinc	-	Sunrise Group
+greenhouse	teads1	-	Teads
 greenhouse	terberg-special-vehicles	BE	Terberg Special Vehicles
-greenhouse	testlio	US	Testlio
-greenhouse	thefork	IT	The Fork
+greenhouse	thefork	-	The Fork
 greenhouse	theriversidecompany	BE	The Riverside Company
 greenhouse	thevaluechainnv	BE	TheValueChainNV
-greenhouse	timeleft	ES	Timeleft
 greenhouse	toloka	US	Toloka
-greenhouse	transnetyxcareers	AT	Transnetyx
-greenhouse	tripledotstudios	PL	Tripledot Studios
-greenhouse	tulip	US	Tulip Interfaces
-greenhouse	twindo	AD	Twindo
 greenhouse	unchainedlabs	US	Unchained Labs
-greenhouse	vaynermedia	US	VaynerMedia LLC
-greenhouse	veeamsoftware	US	Veeam Software
-greenhouse	vetto	AT	Vetto
-greenhouse	webbing	LV	Webbing
-greenhouse	welearn	AR	WeLearn
-greenhouse	wirelesslogic	GB	Wireless Logic
-greenhouse	workleap	CA	Workleap - en
-greenhouse	workleapfr	CA	Workleap - fr
-greenhouse	wpp	IN	WPP
-greenhouse	wppmedia	GB	WPP Media
-greenhouse	wrike	CZ	Wrike
-greenhouse	wundermanthompson	US	VML
-greenhouse	yuso	BE	Yuso Website
-greenhouse	zencoder	AD	Zencoder
-greenhouse	zenrows	AD	Zenrows
-greenhouse	zscaler	US	Zscaler
+greenhouse	vetto	-	Vetto
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wpp	-	WPP
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wundermanthompson	-	VML
+greenhouse	yuso	-	Yuso Website
 lever	ae-2	BE	AE
 lever	ajax	UA	Ajax Systems
-lever	apryse	BE	Apryse
-lever	audinate	PH	Audinate
-lever	ChamberofProgress	US	Chamber of Progress
-lever	Civitta	LT	Civitta
+lever	audinate	-	Audinate
+lever	Civitta	-	Civitta
 lever	engelvoelkers	DE	Engel & Völkers
 lever	foresea-technologies	FR	OVRSEA
-lever	global-cxm	FI	Global Commissioning
-lever	ircagroup	US	Irca Group
-lever	kpler	GB	Kpler
-lever	larian	CA	Larian Studios
+lever	global-cxm	-	Global Commissioning
+lever	ircagroup	-	Irca Group
+lever	kpler	-	Kpler
+lever	larian	-	Larian Studios
 lever	matchgroup	US	Match Group
-lever	milltownpartners	US	Milltown Partners
+lever	milltownpartners	-	Milltown Partners
 lever	novaspace	FR	Novaspace
-lever	penumbrainc	US	Penumbra
 lever	Qover	BE	Qover
-lever	quantco-	DE	QuantCo
-lever	rws	BR	RWS TrainAI
+lever	quantco-	US	QuantCo
 lever	sfeir	FR	SFEIR
 lever	silverfin	BE	Silverfin
-lever	source.ai	LT	Source
-lever	tsmg	US	TSMG
+lever	tsmg	-	TSMG
 lever	valpeo.com	BE	VALPEO
 lever	veepee	FR	Veepee
 lever	volta-medical	FR	Volta Medical
-lever	weloglobal	US	Welo Global
 lever	zartis	IE	Zartis
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	aafinlo	BE	Aafinlo
-manatal	aristotle-teachers-2	TZ	Aristotle Teachers
-manatal	assetara-limited	DE	Assetara Limited
+manatal	aristotle-teachers-2	-	Aristotle Teachers
+manatal	assetara-limited	-	Assetara Limited
 manatal	baanclaesen	NL	BaanClaesen Automotive Search
 manatal	boardroom-appointments	ZA	Boardroom Appointments
 manatal	catalyst	SG	Catalyst Talent Strategy Consulting
-manatal	cb-talents	PT	CB Talents SP
-manatal	cbt-12	US	CBT
-manatal	cbt-7	PT	Cross Border Talents
-manatal	cbtalents-10	IT	Velenosi&Meredith
-manatal	cbtalents-12	PT	Nexusbal
-manatal	cbtalents-71	GR	Cross Border Talents
-manatal	cbtalents-78	PT	AVEC Human Resources Services
-manatal	cbtalents-8	BE	CBTalents
+manatal	cb-talents	-	CB Talents SP
+manatal	cbt-12	-	CBT
+manatal	cbt-7	-	Cross Border Talents
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-12	-	Nexusbal
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	cbtalents-78	-	AVEC Human Resources Services
+manatal	cbtalents-8	-	CBTalents
 manatal	cherryconsulting	US	Cherry Consulting
-manatal	claritycx-solutions	DE	ClarityCX Solutions
+manatal	claritycx-solutions	-	ClarityCX Solutions
 manatal	colorcrew	NL	ColorCrew
 manatal	coretecs	BE	Coretecs
-manatal	cross-border-talents-12	DE	Cross Border Talents
-manatal	cross-border-talents-22	DE	Cross Border Talents
-manatal	cross-border-talents-23	GR	Cross Border Talents
-manatal	cross-border-talents-25	PT	Cross Border Talents
+manatal	cross-border-talents-12	-	Cross Border Talents
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-25	-	Cross Border Talents
 manatal	cross-border-talents-29	PT	Cross Border Talents
 manatal	cross-border-talents-35	PT	Cross Border Talents
-manatal	cross-border-talents-47	US	Cross Border Talents
-manatal	cross-border-talents-54	PT	Cross Border Talents
-manatal	cross-border-talents-7	PT	Cross Border Talents
-manatal	cross-border-talents-88	DE	Cross Border Talents
-manatal	devop1	DE	Devop.One
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-54	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	cross-border-talents-88	-	Cross Border Talents
+manatal	devop1	-	Devop.One
 manatal	dhondt-careers	BE	Dhondt Careers
-manatal	eco-plus-solutions-ab-2	ES	Eco Plus Solutions AB
+manatal	eco-plus-solutions-ab-2	-	Eco Plus Solutions AB
 manatal	edana	BE	Edana
 manatal	elwood-roberts	IE	Elwood Roberts
 manatal	engiflex	BE	EngiFlex
-manatal	fh-collective	ES	FH Collective Academy
+manatal	fh-collective	-	FH Collective Academy
 manatal	hr-ways-3	PK	HR Ways
 manatal	humanit	PT	HumanIT Digital Consulting
 manatal	integrate-engineering-resources-ltd	GB	Integrate Engineering Resources Ltd
-manatal	itc-worldwide-info	US	ITC WORLDWIDE
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
 manatal	ithouse	PT	Egor
-manatal	itproposal	NL	Itproposal
+manatal	itproposal	-	Itproposal
 manatal	keystone-solutions	BE	Keystone Solutions
-manatal	languagebear	JP	Languagebear
+manatal	languagebear	-	Languagebear
 manatal	le-recrutheure	FR	Le Recrut'Heure
-manatal	link-compliance-pte-ltd	MY	Link Compliance
+manatal	link-compliance-pte-ltd	-	Link Compliance
 manatal	lunar-recruitment	BE	Lunar Recruitment
 manatal	luza-group	PT	LUZA Group
 manatal	madisonunderwood-bv	BE	MadisonUnderwood bv
-manatal	neoshore	BE	Neoshore
+manatal	neoshore	-	Neoshore
 manatal	nevertouchtheredbutton	BE	Never Touch The Red Button
-manatal	nomadify	PT	Nomadify
-manatal	nordicrecruiters	DE	Nordicrecruiters
-manatal	orca-communications	US	Orca Communications
+manatal	nomadify	-	Nomadify
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	orca-communications	-	Orca Communications
 manatal	primehire-2	BE	Primehire
-manatal	scale-jet	UA	ScaleJet
+manatal	scale-jet	-	ScaleJet
 manatal	sibios	FR	SIBIOS
 manatal	sincerely-valentine	BE	Sincerely Valentine
 manatal	squaredev	GR	SquareDev 🐿️
 manatal	tealsconsulting	BE	Open positions
-manatal	tech-staq-careers	BE	Tech StaQ
-manatal	telus-international	IN	Telus International
+manatal	tech-staq-careers	-	Tech StaQ
+manatal	telus-international	-	Telus International
 manatal	ventimiguis	PT	VENTIMIGUIS
 manatal	veterinary-staff	ES	Veterinary Staff
 manatal	vistah	BE	VistaH
@@ -454,62 +278,52 @@ manatal	warehousingsolutions	GB	Warehousingsolutions
 manatal	wcs-group	BE	WCS Group
 manatal	wire-it	PT	WIRE IT
 manatal	xablu	NL	Xablu
-personio	amberalerteurope	AD	AMBER Alert Europe
-personio	antares-consulting-1	ES	Antares Consulting
+personio	amberalerteurope	-	AMBER Alert Europe
+personio	antares-consulting-1	-	Antares Consulting
 personio	azubis-bauenundleben	DE	BAUEN+LEBEN
-personio	basebeyond	BE	BaseBeyond GmbH
-personio	benda	AD	Benda Motor Europe
+personio	basebeyond	-	BaseBeyond GmbH
+personio	benda	-	Benda Motor Europe
 personio	christ-company	BE	Christ & Company
 personio	christundcompany	BE	Christ Capital GmbH
 personio	coeo-be	BE	coeo
-personio	cycloid	GB	Cycloid
-personio	deck13	AT	DECK 13 Interactive GmbH
 personio	desotec	BE	desotec.jobs.personio.com
 personio	dhme	NL	dhme.jobs.personio.com
-personio	examion-gmbh-center-benelux	BE	EXAMION GMBH CENTER BENELUX
+personio	examion-gmbh-center-benelux	-	EXAMION GMBH CENTER BENELUX
 personio	future-cleantech-architects-ggmbh	BE	Future Cleantech Architects gGmbH
 personio	gimber	BE	GIMBER
 personio	gopacom	BE	Gopacom
-personio	gopagroup	DE	GOPA Group
-personio	ibec	AD	Ibec
+personio	gopagroup	-	GOPA Group
+personio	ibec	-	Ibec
 personio	ilias-solutions	BE	Ilias Solutions
-personio	inspace	NL	InSpace
-personio	intigriti	BE	Intigriti
-personio	ippf	BE	Ippf
-personio	ja-solar	BE	JA Solar GmbH
-personio	metycle	DE	Metycle
-personio	netpresenter	AD	Netpresenter
-personio	nonplusultra	DE	nonplusultra Sales GmbH
-personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
+personio	inspace	-	InSpace
+personio	intigriti	-	Intigriti
+personio	ippf	-	Ippf
+personio	metycle	-	Metycle
+personio	netpresenter	-	Netpresenter
+personio	nonplusultra	-	nonplusultra Sales GmbH
 personio	penneo	BE	Penneo
-personio	polytech-health-aesthetics-gmbh	BE	POLYTECH Health & Aesthetics GmbH
-personio	qivalis-eu	DE	Qivalis
 personio	relu	BE	Relu
 personio	rostudios	NL	Rostudios
 personio	screeningeagle	SG	Screening Eagle Technologies SA
 personio	soccagroup	HR	SOCCA GROUP
-personio	stanley-stella	BE	Stanley Stella
-personio	sungrow-emea	DE	Sungrow Europe
-personio	tdagroup	BE	TDA Group B.V.
-personio	teamative	DE	teamative Germany GmbH
-personio	technopolis-group	FR	Technopolis Group
-personio	timefold	BE	Timefold, where scheduling optimization made easy
+personio	stanley-stella	-	Stanley Stella
+personio	sungrow-emea	-	Sungrow Europe
+personio	tdagroup	-	TDA Group B.V.
+personio	technopolis-group	-	Technopolis Group
 personio	tinkerlist	BE	Cuez
 personio	transmare-chemie	BE	Transmare Chemie
 personio	trg	DE	The Relevance Group
 personio	tuerlinckx-tax-lawyers	BE	Tuerlinckx Tax Lawyers
-personio	vivid	DE	Vivid
+personio	vivid	-	Vivid
 personio	wwf-belgium	BE	Wwf Belgium
-recruitee	8advisory	FR	EIGHT ADVISORY SAS
+recruitee	8advisory	-	EIGHT ADVISORY SAS
 recruitee	ackermansvanhaaren	BE	Ackermans & van Haaren
 recruitee	adesso1	BE	adesso
-recruitee	advancedforcesgroup	NL	Advanced Forces Group
-recruitee	aellia	DE	Aellia
-recruitee	agaseurope	DE	A-Gas
-recruitee	aikidosecurity	BE	Aikido Security
+recruitee	aellia	-	Aellia
+recruitee	agaseurope	-	A-Gas
+recruitee	aikidosecurity	-	Aikido Security
 recruitee	alistar1	NL	Alistar
-recruitee	allego	DE	Allego
-recruitee	allstars	BE	All-Stars
+recruitee	allego	-	Allego
 recruitee	almavivadebelgique	BE	AlmavivA de Belgique
 recruitee	altaresdunbradstreet	NL	Altares - Dun & Bradstreet
 recruitee	alternatebelgie	BE	ALTERNATE België bv
@@ -527,7 +341,7 @@ recruitee	automation	BE	Automation NV
 recruitee	aviapartner	ES	Aviapartner
 recruitee	axi	BE	AXI Holding Services
 recruitee	azumuta	BE	BV Azumuta
-recruitee	balchem	NL	Balchem
+recruitee	balchem	-	Balchem
 recruitee	becosoft	BE	Becosoft BVBA
 recruitee	befood	BE	Be Food!
 recruitee	belies	BE	Beliès N.V.
@@ -538,11 +352,10 @@ recruitee	biolectric	BE	Biolectric
 recruitee	bizzy	BE	Bizzy
 recruitee	bluecrux	BE	Bluecrux
 recruitee	bluedrops	BE	Bluedrops
-recruitee	boggimilano1	IT	Boggi Milano
+recruitee	boggimilano1	-	Boggi Milano
 recruitee	brainsquare	BE	Brainsquare
-recruitee	bti	BE	BUREAU VOOR TECHNISCHE INSPECTIES - BUREAU TECHNIQUE D'INSPECTIONS
 recruitee	bundl	BE	Bundl
-recruitee	bunq	NL	bunq
+recruitee	bunq	-	bunq
 recruitee	catsdogs	BE	Cats & Dogs
 recruitee	chrhautesenne	BE	CHR HAUTE SENNE
 recruitee	circetbenelux	NL	Circet Benelux
@@ -553,21 +366,20 @@ recruitee	cmbtech	BE	CMB.TECH
 recruitee	conformanv	BE	Conforma N.V.
 recruitee	confotherapeutics	BE	Confo Therapeutics
 recruitee	congreshotelliege	BE	Hotel Liège Congrès
-recruitee	consultdss	GR	dss+
+recruitee	consultdss	-	dss+
 recruitee	coreso	BE	Coreso
 recruitee	cpasdewoluwesaintlambert	BE	CPAS de Woluwe-Saint-Lambert
 recruitee	craftzing	BE	Craftzing
 recruitee	crazygames	BE	Maxflow BV / CrazyGames
 recruitee	crisisgroup	BE	International Crisis Group
 recruitee	crunchanalyticscareers	BE	Crunch Analytics
-recruitee	customssupport	DE	Customs Support Group
-recruitee	cyclomediatechnology	NL	Cyclomedia Technology
+recruitee	customssupport	-	Customs Support Group
 recruitee	dataline	BE	Dataline nv
 recruitee	datashift	BE	Datashift NV
 recruitee	dats24	BE	DATS 24 NV
 recruitee	designeroutletluxembourg	BE	Outlet Mall Messancy SRL
-recruitee	doctenasa	BE	Doctena S.A.
-recruitee	donna	DE	Donna
+recruitee	doctenasa	-	Doctena S.A.
+recruitee	donna	-	Donna
 recruitee	dpgmedia	NL	DPG Media
 recruitee	dropsolid	BE	Dropsolid
 recruitee	easypost	FR	Postalia Belgium NV
@@ -589,15 +401,14 @@ recruitee	excap	BE	Excap
 recruitee	exp1consulting	FR	EXP1CONSULTING
 recruitee	extrashop	BE	eXtra Shop
 recruitee	faktionbv1	BE	Faktion BV
-recruitee	fastned	NL	Fastned
+recruitee	fastned	-	Fastned
 recruitee	ferm	BE	Ferm
 recruitee	fieldside	BE	Fieldside
 recruitee	gardec	BE	Gardec
 recruitee	geodis	NL	GEODIS Benelux
 recruitee	geopostcodes	BE	GeoPostcodes
-recruitee	gigastorage	BE	GIGA STORAGE
+recruitee	gigastorage	-	GIGA STORAGE
 recruitee	goodturn	BE	Goodturn
-recruitee	govocal	BE	Go Vocal
 recruitee	grantthorntonbelgium	BE	Grant Thornton Belgium
 recruitee	greenpeacebelgium	BE	Greenpeace Belgium
 recruitee	groeptomheeren	BE	Groep Tom Heeren
@@ -619,7 +430,6 @@ recruitee	internationaledeutscheschulebrussel	BE	Internationale Deutsche Schule 
 recruitee	intouch	BE	InTouch
 recruitee	intusworkforcesolutions	NL	Intus Workforce Solutions B.V.
 recruitee	iodigital	NL	iO
-recruitee	irex	FR	Irex Consulting
 recruitee	itsme	BE	itsme®
 recruitee	jeranexbp	GB	JERA Nex bp
 recruitee	jobr	NL	Jobr
@@ -630,23 +440,20 @@ recruitee	junto	BE	Junto
 recruitee	justrussel	BE	Just Russel
 recruitee	keolis	BE	Keolis
 recruitee	konicaminolta	BE	Konica Minolta Business Solutions
-recruitee	lansweeper	BE	Lansweeper
+recruitee	lansweeper	-	Lansweeper
 recruitee	legalfly	BE	LegalFly
 recruitee	leostevenscie	BE	Leo Stevens Vermogensbeheer
 recruitee	lifeoutdoorliving	NL	Life Outdoor Living International B.V.
 recruitee	loxam	BE	Loxam S.A.
 recruitee	luminus	BE	Luminus
 recruitee	luminussolutions	BE	Luminus Solutions
-recruitee	luzmo	BE	Luzmo
 recruitee	madebytalents	BE	BV MadeByTalents
-recruitee	madewithlove	BE	madewithlove BV
 recruitee	martinmathysnv	BE	Rust-Oleum Europe - Martin Mathys n.v.
 recruitee	maximizd1	NL	Maximizd
 recruitee	megagroupinternational	BE	Mega Group International S.A.
-recruitee	megagrouptrade	NL	MegaGroup Tradeholding B.V.
+recruitee	megagrouptrade	-	MegaGroup Tradeholding B.V.
 recruitee	memo	BE	Memo
 recruitee	miebachconsulting	DE	Miebach Consulting GmbH
-recruitee	mobilae1	IT	Mobilae
 recruitee	mobilexpense	BE	Mobilexpense
 recruitee	mobilityplus	BE	Mobilityplus
 recruitee	molymet	BE	Molymet Belgium NV
@@ -654,24 +461,23 @@ recruitee	momomedical	NL	Momo Medical
 recruitee	monizze	BE	Monizze
 recruitee	montrieurs	NL	Montrieurs
 recruitee	moveup	BE	moveUP
-recruitee	msf	CH	MSF International
+recruitee	msf	-	MSF International
 recruitee	multiminds	BE	MultiMinds
 recruitee	mutasvzw	BE	Mutas vzw
 recruitee	myjewellery	NL	My Jewellery
 recruitee	newelec	BE	Newelec
 recruitee	newpharmagroup	BE	NEWPHARMA
 recruitee	nl.werkenbijcopaco.com	NL	Copaco Nederland BV
-recruitee	nomios	NL	Nomios
+recruitee	nomios	-	Nomios
 recruitee	normecfcbe	BE	Normec Foodcare BE
 recruitee	normechcbe	BE	Normec Healthcare BE
 recruitee	normeclsbe	BE	Normec Safety BE
 recruitee	normecsube	BE	Normec Sustainability BE
-recruitee	novoferm	NL	Novoferm Nederland B.V.
 recruitee	novutech	BE	Novutech
 recruitee	nvb	NL	Nederlandse Vereniging van Banken
 recruitee	o2o	BE	o2o Bicycle Leasing
-recruitee	octiva	BE	Octiva
-recruitee	odysseyhotelgroup	NL	Odyssey Hotel Group
+recruitee	octiva	-	Octiva
+recruitee	odysseyhotelgroup	-	Odyssey Hotel Group
 recruitee	oliviagarden	BE	SA Olivia Garden
 recruitee	ormitbelgium	BE	Ormit Belgium NV
 recruitee	otovo	US	Otovo
@@ -689,18 +495,18 @@ recruitee	produpain	BE	Bakkerij Aernoudt
 recruitee	profilplast1	BE	Profilplast BV
 recruitee	purna	BE	Purna Pharmaceuticals nv
 recruitee	qlfbrands	NL	FittinQ - lampenlicht.nl
-recruitee	quanteo	CA	ECO COMPTEUR
+recruitee	quanteo	-	ECO COMPTEUR
 recruitee	quinaptis	BE	Quinaptis
-recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	roucoucou	BE	Roucoucou
 recruitee	salesup	BE	salesUp
 recruitee	samenflex	NL	SamenFlex
-recruitee	schenk	GB	Schenk Tanktransport
+recruitee	schenk	-	Schenk Tanktransport
 recruitee	scioteq	BE	ScioTeq BV
 recruitee	seafarnv	BE	Seafar NV
 recruitee	sereni	BE	Sereni
 recruitee	shipitmultimodallogistics	BE	Shipit
-recruitee	signode	IN	Signode
+recruitee	signode	-	Signode
 recruitee	sobinco	BE	Sobinco
 recruitee	sparkle2	BE	Sparkle
 recruitee	sspcs	BE	Suspicious Antwerp
@@ -711,13 +517,10 @@ recruitee	superlinear	BE	Superlinear
 recruitee	sureal	BE	Sureal
 recruitee	swordtechnologies	LU	Sword Technologies N.V./S.A.
 recruitee	talenco	BE	Talenco B.V.
-recruitee	techbizglobal	MT	TechBiz Global GmbH
+recruitee	techbizglobal	-	TechBiz Global GmbH
 recruitee	teleperformance	SR	Teleperformance Benelux & Surinam
 recruitee	televic	BE	Televic Rail
 recruitee	tereos	BE	Tereos Starch & Sweeteners Belgium NV
-recruitee	testerwork	US	Tester Work
-recruitee	tether	GB	Tether Operations Limited
-recruitee	tgs	US	TransPerfect
 recruitee	thermotraffichollandbv	NL	Thermotraffic
 recruitee	threon	BE	threon NV
 recruitee	tkhs	BE	TK Home Solutions
@@ -731,7 +534,7 @@ recruitee	valanticbe	BE	valantic CPT
 recruitee	vanbaelbellis	BE	Van Bael & Bellis
 recruitee	vandervalkbeveren	BE	Hotel Beveren
 recruitee	vandervalkluxembourg	BE	Van der Valk Hotel Luxembourg
-recruitee	vandevelde	BE	Van de Velde
+recruitee	vandevelde	-	Van de Velde
 recruitee	vermantautomotivegroup	BE	Vermant Automotive Group
 recruitee	verticalcompute	FR	Vertical Compute
 recruitee	vertuoza	BE	Vertuoza
@@ -740,7 +543,7 @@ recruitee	victussales	BE	Victus Sales
 recruitee	viro	NL	VIRO Group
 recruitee	virya	BE	Virya Energy Grid Solutions Belgium & C&I Belgium
 recruitee	viryaenergy	BE	Virya Energy N.V.
-recruitee	voltairegroup	US	Voltaire Group
+recruitee	voltairegroup	-	Voltaire Group
 recruitee	werkenbijnedcargo	NL	Nedcargo
 recruitee	werkenbijvancranenbroek	NL	Van Cranenbroek
 recruitee	wibra	NL	Wibra
@@ -750,181 +553,158 @@ recruitee	xebiacareers	NL	Xebia
 recruitee	xylos	BE	Xylos
 recruitee	yaya	NL	YAYA
 recruitee	ypto	BE	Ypto NV
-teamtailor	abax	SE	ABAX
+teamtailor	abax	-	ABAX
 teamtailor	abgi	FR	ABGi
-teamtailor	anicuraglobal	DE	AniCura Group
-teamtailor	ascom	DE	Ascom
+teamtailor	anicuraglobal	-	AniCura Group
+teamtailor	ascom	-	Ascom
 teamtailor	autorolabelgium	BE	Autorola Belgium
-teamtailor	birnpartners	DK	Birn+Partners
+teamtailor	birnpartners	-	Birn+Partners
 teamtailor	blurizon	FR	blurizon
-teamtailor	brightanalytics-1744620834	BE	BrightAnalytics
-teamtailor	cainiao	FR	Cainiao
-teamtailor	chapmanfreeborn	DE	Chapman Freeborn
+teamtailor	brightanalytics-1744620834	-	BrightAnalytics
+teamtailor	cainiao	-	Cainiao
+teamtailor	chapmanfreeborn	-	Chapman Freeborn
 teamtailor	cipalschaubroeck	BE	Cipal Schaubroeck
 teamtailor	codra	FR	Codra
 teamtailor	danskindustri	DK	Dansk Industri
-teamtailor	davidantonijevic	RS	Friendly HR
+teamtailor	davidantonijevic	-	Friendly HR
 teamtailor	dfdsbelgium	BE	DFDS Belgium
 teamtailor	dignify	BE	Dignify
 teamtailor	dnpphotoimagingeurope-1732191906	FR	DNP Photo Imaging Europe
 teamtailor	easyfairsbelgium	BE	Easyfairs Belgium
-teamtailor	ebujobs	CH	EBU
-teamtailor	eerpoland	PL	EER Poland
 teamtailor	efta	BE	EFTA
 teamtailor	ekium-1706706638	FR	Ekium
 teamtailor	endel	FR	ALTRAD ENDEL
-teamtailor	epicompany	ES	Epi Company
-teamtailor	etam	FR	Etam
-teamtailor	eworgmbh	GB	EWOR GmbH
+teamtailor	etam	-	Etam
+teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	felyx-1732008592	NL	Felyx
-teamtailor	fgeinternationalbvfiveguysnetherla	HK	Five Guys International
+teamtailor	fgeinternationalbvfiveguysnetherla	-	Five Guys International
 teamtailor	fightclub	NL	Fightclub
-teamtailor	geelyeurope	NL	Geely Europe
 teamtailor	gerantisservicesbv	BE	Careers Gerantis
 teamtailor	gismic	FR	Groupe GISMIC
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
 teamtailor	groupeadf-1729182026	FR	GROUPE ADF
 teamtailor	groupeetam	FR	Groupe ETAM
 teamtailor	groupekoesio	FR	Koesio
 teamtailor	groupena	FR	Groupe NA
-teamtailor	guillinbelgium-demo	BE	Groupe Guillin
 teamtailor	hansandersbelgiebvba	BE	Hans Anders België/Belgique
 teamtailor	hedinautomotivebelgium	BE	Hedin Automotive Belgium
 teamtailor	hotelamigo	BE	Hotel Amigo
-teamtailor	huaweidusseldorf-1719303222	DE	Huawei Europe
+teamtailor	huaweidusseldorf-1719303222	-	Huawei Europe
 teamtailor	hubworkair-1729865321	FR	Hubworkair
 teamtailor	hunteed	FR	Hunteed
 teamtailor	icapps-1677752785	BE	icapps
-teamtailor	impetus	US	Keyrus EPM
+teamtailor	impetus	-	Keyrus EPM
 teamtailor	investsuite	BE	InvestSuite
 teamtailor	ivcevidensia	DE	IVC Evidensia
 teamtailor	jobtalentbelgique	BE	Equip' by job&talent
 teamtailor	kavehome	ES	Kave
-teamtailor	kellydelipartnerships-1692187640	FR	KellyDeli Partnership
+teamtailor	kellydelipartnerships-1692187640	-	KellyDeli Partnership
 teamtailor	keyrusbelgium	BE	Keyrus Belgium
-teamtailor	keyrusgroup	FR	Keyrus Group
+teamtailor	keyrusgroup	-	Keyrus Group
 teamtailor	kidsandus	ES	Kids&Us
-teamtailor	knaufgroup	DE	Knauf Group
+teamtailor	knaufgroup	-	Knauf Group
 teamtailor	knaufinsulationwesterneurope	FR	Knauf Insulation Western Europe
 teamtailor	kompan	GB	KOMPAN
 teamtailor	lafeemaraboutee	FR	la fée maraboutée
-teamtailor	larosee	FR	La Rosée
 teamtailor	legroupesnef	FR	Groupe Snef
 teamtailor	lemoncompaniesbv	BE	Lemon
 teamtailor	lianerh	FR	Liane RH
 teamtailor	lnasante-1713875027	FR	LNA Santé
 teamtailor	lovisacareers	US	Lovisa
 teamtailor	maison123	FR	Maison 123
-teamtailor	maritimeandhealthcaregroup	GR	Maritime & Healthcare Group
-teamtailor	mediaplanet	BE	Mediaplanet
+teamtailor	mediaplanet	-	Mediaplanet
 teamtailor	mind	BE	Mind OSS
 teamtailor	mind-essensium	BE	Mind OSS
 teamtailor	nextlane	PT	Nextlane
 teamtailor	nipro-1745398526	BE	Nipro
 teamtailor	norriqbelgium	BE	NORRIQ
-teamtailor	orbia-orbia-building-infrastructure-wavin	US	Orbia
+teamtailor	orbia-orbia-building-infrastructure-wavin	-	Orbia
 teamtailor	pandox-belgium-careers	BE	Pandox Belgium
-teamtailor	paysend	RS	Paysend
 teamtailor	pix-1718878813	FR	Pix
-teamtailor	polestar	SE	Polestar
+teamtailor	polestar	-	Polestar
 teamtailor	polypeptidebelgium	BE	PolyPeptide Belgium
-teamtailor	qargo-1711385673	BE	Qargo
-teamtailor	qbdbv	BE	QbD Group
-teamtailor	qureosinc	QA	Qureos Inc
-teamtailor	recruit4work	ES	Recruit4Work SL
+teamtailor	qargo-1711385673	-	Qargo
+teamtailor	qbdbv	-	QbD Group
+teamtailor	qureosinc	-	Qureos Inc
+teamtailor	recruit4work	-	Recruit4Work SL
 teamtailor	savaconv	BE	Savaco nv
-teamtailor	sdworxgroup	BE	SD Worx Group
-teamtailor	sdworxnv	DE	SD Worx
+teamtailor	sdworxgroup	-	SD Worx Group
+teamtailor	sdworxnv	-	SD Worx
 teamtailor	sdworxstaffingcareersolutionsnv	NL	SD Worx Jobs & Professionals
-teamtailor	securitas	SE	Securitas
-teamtailor	seedtag	US	Seedtag
-teamtailor	selectabv	NL	Selecta
-teamtailor	shotgun	FR	Shotgun
-teamtailor	silverspin	AD	Silverspin
+teamtailor	securitas	-	Securitas
+teamtailor	seedtag	-	Seedtag
+teamtailor	shotgun	-	Shotgun
+teamtailor	silverspin	-	Silverspin
 teamtailor	sincerius	NL	SINCERIUS
 teamtailor	sitecqualitygroup-1740063076	BE	SITEC Quality Group
 teamtailor	soeur-1711354805	FR	Soeur
 teamtailor	tasteinstitute-1742120765	BE	International Taste Institute
-teamtailor	teamblue	CZ	team.blue Global
-teamtailor	teamlewis	MY	TEAM LEWIS
+teamtailor	teamblue	-	team.blue Global
+teamtailor	teamlewis	-	TEAM LEWIS
 teamtailor	themafoundries	BE	THEMA Foundries
 teamtailor	tigermilk	FR	Tigermilk
-teamtailor	tipgroup	DE	TIP GROUP
-teamtailor	undiz	BE	Undiz
-teamtailor	unitedpetfoodgroup	NL	United Petfood Group
+teamtailor	tipgroup	-	TIP GROUP
+teamtailor	undiz	-	Undiz
+teamtailor	unitedpetfoodgroup	-	United Petfood Group
 teamtailor	vabgroup	BE	VAB
 teamtailor	vandelanotte-1726559849	BE	Vandelanotte
 teamtailor	viqi	FR	VIQI
 teamtailor	visiativ	FR	Visiativ
 teamtailor	viskoteepakbelgium	BE	ViskoTeepak Lommel
-teamtailor	vitamin	FR	Vitamin Well Group
+teamtailor	vitamin	-	Vitamin Well Group
 teamtailor	waterdrop-1732181682	DE	waterdrop®
-teamtailor	zanders	NL	Zanders
-workable	3e	BE	3E
+teamtailor	zanders	-	Zanders
+workable	3e	-	3E
 workable	agilytic	BE	Agilytic
 workable	aidoptation	BE	Aidoptation
 workable	altesia	BE	Altesia
 workable	apixa	BE	Apixa
-workable	apm-monaco	FR	APM Monaco
+workable	apm-monaco	-	APM Monaco
 workable	atleanworld	PT	Atlean World
-workable	avomind	DE	Avomind
+workable	avomind	-	Avomind
 workable	bachelet	BE	Bachelet Inspection
 workable	bepark-izix	BE	BePark
-workable	betterhomes	AE	Betterhomes
+workable	betterhomes	-	Betterhomes
 workable	biztory	BE	Biztory
-workable	boardofinnovation	BE	BOI
-workable	channel-factory	IN	Channel Factory
+workable	boardofinnovation	-	BOI
+workable	channel-factory	-	Channel Factory
 workable	comate	BE	Comate
-workable	covergo	VN	CoverGo
-workable	cowboy	DE	Cowboy
-workable	crossbordertalents	PT	Cross Border Talents
+workable	cowboy	-	Cowboy
+workable	crossbordertalents	-	Cross Border Talents
 workable	customs4trade	BE	Customs4trade
-workable	cxg	FR	CXG
-workable	d-ploy	CZ	D-ploy
-workable	dentons-europe	PL	Dentons
+workable	cxg	-	CXG
+workable	d-ploy	-	D-ploy
+workable	dentons-europe	-	Dentons
 workable	designer-group-1	IE	Designer Group
-workable	eed	AL	European Endowment for Democracy
+workable	eed	-	European Endowment for Democracy
 workable	emw	BE	EMW, Inc.
 workable	entouragevc	BE	Entourage
-workable	envalior	IN	Envalior
+workable	envalior	-	Envalior
 workable	european-dynamics	GR	EUROPEAN DYNAMICS
 workable	eurostar	BE	Eurostar International
-workable	exotec	FR	Exotec
-workable	flosum	US	Flosum
-workable	future-advocacy	BE	Future Advocacy
-workable	genetec-inc	CA	Genetec
+workable	future-advocacy	-	Future Advocacy
 workable	goodtime	GR	Goodtime International Entertainment
 workable	gumption	BE	Gumption
-workable	hi-jobs	VE	Handicap International
-workable	huble	DE	Huble
-workable	huzzle	ZA	Huzzle
+workable	hi-jobs	-	Handicap International
+workable	huble	-	Huble
 workable	hysopt	BE	Hysopt
-workable	infosys-consulting-europe	GB	Infosys Consulting - Europe
-workable	intellecthq	AU	Intellect
-workable	intetics-2	UA	Intetics
 workable	joindelta	BE	Delta by eToro
-workable	keywords-intl1	IN	Keywords Studios
 workable	maxus-capital	BE	Maxus Capital
-workable	mercier-consultancy-group	GR	Mercier Consultancy Group
 workable	mobile-locker-nv	BE	Mobile Locker NV
 workable	motork	IT	MotorK
 workable	msl-engineering	IE	MSL Engineering
 workable	mullers-solutions-1	SA	Müller`s Solutions
-workable	next-job-abroad	GR	Next Job Abroad
-workable	oikonomakis-law-firm	GR	Oikonomakis Law Firm
-workable	openlane-europe	BE	OPENLANE Europe
+workable	next-job-abroad	-	Next Job Abroad
+workable	oikonomakis-law-firm	-	Oikonomakis Law Firm
+workable	openlane-europe	-	OPENLANE Europe
 workable	optimile	BE	Optimile
 workable	otiv	BE	OTIV
 workable	qualcogroup	GR	Qualco Group
-workable	reach-europe	FR	REACH
 workable	river-cleanup	BE	River Cleanup
-workable	rydoo	BE	Rydoo
+workable	rydoo	-	Rydoo
 workable	smappee	BE	Smappee
-workable	soda-data-nv	US	Soda Data
 workable	solvay-executive-education	BE	Solvay Brussels School Lifelong Learning
 workable	uni-systems	GR	Uni Systems
 workable	vesuvius	BE	Vesuvius
-workable	visit	US	Visit.org
-workable	viva	GR	Viva.com
-workable	volga-partners	GB	Volga Partners
-workable	westfalia-fruit	DE	Westfalia Fruit
+workable	visit	-	Visit.org
+workable	viva	-	Viva.com
+workable	westfalia-fruit	-	Westfalia Fruit

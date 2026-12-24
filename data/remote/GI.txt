@@ -1,8 +1,8 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	ARQ	US	ARQ
-ashby	medialicious	GI	Medialicious
-ashby	patrianna	UA	Patrianna
-ashby	playson	SK	Playson
+# system	slug	country it mostly hires in	employer
+ashby	ARQ	-	ARQ
+ashby	medialicious	-	Medialicious
+ashby	patrianna	-	Patrianna
+ashby	playson	-	Playson
 greenhouse	xapo61	GI	Xapo Bank
 lever	aurora-dev	GI	Aurora Labs

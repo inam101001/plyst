@@ -1,39 +1,29 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	column	US	Column
-greenhouse	binance	TW	Binance
+# system	slug	country it mostly hires in	employer
+greenhouse	binance	-	Binance
 greenhouse	dexisconsultinggroup	US	Dexis
-greenhouse	ewor	US	EWOR GmbH
-greenhouse	infuse	US	INFUSE
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	infuse	-	INFUSE
 greenhouse	memx	US	MEMX
-lever	aleph	AR	Aleph
-lever	Civitta	LT	Civitta
-lever	rws	BR	RWS TrainAI
+lever	aleph	-	Aleph
+lever	Civitta	-	Civitta
 lever	visioninvest	UZ	Vision Invest
-lever	weloglobal	US	Welo Global
-lever	xm	CY	XM
 manatal	1st-jobscom	AE	1st-jobs.com
-manatal	assetara-limited	DE	Assetara Limited
-manatal	career-land-center-2	KW	Career Land Center
-manatal	cb-talents	PT	CB Talents SP
-manatal	cbtalents-10	IT	Velenosi&Meredith
-manatal	cross-border-talents-7	PT	Cross Border Talents
-manatal	inhubber	BA	INHUBBER
+manatal	assetara-limited	-	Assetara Limited
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	inhubber	-	INHUBBER
 manatal	ishr	IN	iSHR for IT & Surveillance
 manatal	mekdamtechnicalservices	QA	Mekdam Technical Services
-manatal	one-world-global-services	US	One World Global Services
-manatal	pixelchain	VN	PixelChain
-manatal	scale-jet	UA	ScaleJet
-manatal	summitnext-technologies-sdn-bhd	MY	SummitNext Technologies Sdn Bhd
-manatal	telus-international	IN	Telus International
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	globaljetluxembourg	LU	Global Jet Luxembourg
-recruitee	rebootmonkey	US	RM Staffing B.V.
-teamtailor	abdulrauf1-1741255834	EG	Burjline Builders
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
-teamtailor	knaufgroup	DE	Knauf Group
-teamtailor	qureosinc	QA	Qureos Inc
-workable	cxg	FR	CXG
-workable	intetics-2	UA	Intetics
-workable	libertexgroup	AR	Libertex Group
-workable	progressoft	JO	ProgressSoft
+manatal	one-world-global-services	-	One World Global Services
+manatal	pixelchain	-	PixelChain
+manatal	scale-jet	-	ScaleJet
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+manatal	telus-international	-	Telus International
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	abdulrauf1-1741255834	-	Burjline Builders
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	qureosinc	-	Qureos Inc
+workable	cxg	-	CXG

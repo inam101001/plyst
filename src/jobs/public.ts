@@ -14,11 +14,21 @@ export type Service = {
   link: string;
   /** Whether it can hold anything the person chose. A service of another country is never asked. */
   serves(choice: Choice): boolean;
-  /** `complete` is true when every ad the service holds for this choice was read. */
-  read(net: Net, choice: Choice): Promise<{ jobs: Raw[]; complete: boolean }>;
+  /** Page by page, so that what was read is kept when a later request fails or the time is up. */
+  read(net: Net, choice: Choice): AsyncGenerator<Page, void>;
 };
 
-const onPlace = (choice: Choice) => choice.onSite || choice.hybrid;
+export type Page = {
+  /** The question these ads answer, such as one title in one country. */
+  scope: string;
+  jobs: Raw[];
+  /**
+   * Set on the last page of a question: "all" when every ad it matches was read, "newest" when only
+   * the newest were, sorted so that an ad newer than the oldest of them would be among them.
+   */
+  end?: "all" | "newest";
+};
+
 const chosen = (places: Places, among: string[]) => (places === "world" ? among : among.filter((code) => places.includes(code)));
 const day = (ms: number) => (Number.isFinite(ms) ? new Date(ms).toISOString() : undefined);
 /** No title to search by means one search for everything. */
@@ -35,13 +45,12 @@ const eures: Service = {
   name: "EURES",
   credit: "Source: EURES, the European Employment Services portal.",
   link: "https://europa.eu/eures",
-  serves: (choice) => onPlace(choice) && chosen(choice.countries, EURES_COUNTRIES).length > 0,
-  async read(net, choice) {
+  serves: (choice) => choice.onSite && chosen(choice.countries, EURES_COUNTRIES).length > 0,
+  async *read(net, choice) {
     type Vacancy = { id: string; title: string; creationDate?: number; employer?: { name?: string }; locationMap?: Record<string, unknown> };
     const locationCodes = chosen(choice.countries, EURES_COUNTRIES).map(euresCode);
-    const found = new Map<string, Raw>();
-    let complete = true;
     for (const keyword of queries(choice)) {
+      const scope = `eures|${locationCodes}|${keyword}`;
       for (let page = 1; ; page++) {
         const answer = await json<{ numberRecords: number; jvs: unknown }>(net, "https://europa.eu/eures/api/jv-searchengine/public/jv-search/search", {
           method: "POST",
@@ -54,22 +63,20 @@ const eures: Service = {
           }),
         });
         const vacancies = list<Vacancy>(answer.jvs);
-        for (const vacancy of vacancies) {
+        const jobs = vacancies.map((vacancy): Raw => {
           const countries = Object.keys(vacancy.locationMap ?? {}).map(countryCode);
-          found.set(vacancy.id, {
+          return {
             id: vacancy.id, title: vacancy.title, company: vacancy.employer?.name,
             url: `https://europa.eu/eures/portal/jv-se/jv-details/${encodeURIComponent(vacancy.id)}?lang=en`,
             places: countries, countries, mode: "onsite", posted: day(vacancy.creationDate ?? NaN),
-          });
-        }
-        if (vacancies.length < 50 || page * 50 >= answer.numberRecords) break;
-        if (page === EURES_PAGES) {
-          complete = false;
-          break;
-        }
+          };
+        });
+        const last = vacancies.length < 50 || page * 50 >= answer.numberRecords;
+        const end = last ? "all" : page === EURES_PAGES ? "newest" : undefined;
+        yield { scope, jobs, end };
+        if (end) break;
       }
     }
-    return { jobs: [...found.values()], complete };
   },
 };
 
@@ -81,12 +88,11 @@ const himalayas: Service = {
   credit: "Remote jobs from Himalayas.",
   link: "https://himalayas.app",
   serves: (choice) => choice.remote,
-  async read(net, choice) {
+  async *read(net, choice) {
     type Posting = { guid: string; title: string; companyName: string; applicationLink: string; pubDate?: number; locationRestrictions?: string[] };
-    const found = new Map<string, Raw>();
-    let complete = true;
     for (const country of choice.remoteFrom === "world" ? [""] : choice.remoteFrom) {
       for (const title of queries(choice)) {
+        const scope = `himalayas|${country}|${title}`;
         for (let page = 1; ; page++) {
           const ask = new URL("https://himalayas.app/jobs/api/search");
           if (country) ask.searchParams.set("country", country);
@@ -94,24 +100,22 @@ const himalayas: Service = {
           ask.searchParams.set("sort", "recent");
           ask.searchParams.set("page", String(page));
           const answer = await json<{ jobs: unknown; totalCount: number }>(net, ask.href);
-          const jobs = list<Posting>(answer.jobs);
-          for (const job of jobs) {
+          const postings = list<Posting>(answer.jobs);
+          const jobs = postings.map((job): Raw => {
             const limits = job.locationRestrictions ?? [];
-            found.set(job.guid, {
+            return {
               id: job.guid, title: job.title, company: job.companyName, url: job.applicationLink,
               places: limits.length ? limits : ["Worldwide"], mode: "remote", accepts: limits.length ? limits : ["Worldwide"],
               posted: day((job.pubDate ?? NaN) * 1000),
-            });
-          }
-          if (jobs.length < 20 || page * 20 >= answer.totalCount) break;
-          if (page === HIMALAYAS_PAGES) {
-            complete = false;
-            break;
-          }
+            };
+          });
+          const last = postings.length < 20 || page * 20 >= answer.totalCount;
+          const end = last ? "all" : page === HIMALAYAS_PAGES ? "newest" : undefined;
+          yield { scope, jobs, end };
+          if (end) break;
         }
       }
     }
-    return { jobs: [...found.values()], complete };
   },
 };
 
@@ -120,26 +124,22 @@ const teachingVacancies: Service = {
   name: "Teaching Vacancies",
   credit: "Contains public sector information licensed under the Open Government Licence v3.0, from Teaching Vacancies, Department for Education (England).",
   link: "https://teaching-vacancies.service.gov.uk",
-  serves: (choice) => onPlace(choice) && chosen(choice.countries, ["GB"]).length > 0,
-  async read(net) {
+  serves: (choice) => choice.onSite && chosen(choice.countries, ["GB"]).length > 0,
+  async *read(net) {
     type Posting = {
       title: string; url: string; datePosted?: string; hiringOrganization?: { name?: string };
       jobLocation?: { address?: { addressLocality?: string; addressRegion?: string } };
     };
-    const jobs: Raw[] = [];
     let next: string | null = "https://teaching-vacancies.service.gov.uk/api/v1/jobs.json?page=1";
-    for (let page = 0; next; page++) {
-      if (page === 200) return { jobs, complete: false };
+    for (let page = 1; next && page <= 200; page++) {
       const answer: { data: unknown; links?: { next?: string | null } } = await json(net, next);
-      for (const job of list<Posting>(answer.data)) {
-        jobs.push({
-          id: job.url, title: job.title, url: job.url, company: job.hiringOrganization?.name,
-          places: [job.jobLocation?.address?.addressLocality ?? ""], countries: ["GB"], mode: "onsite", posted: job.datePosted,
-        });
-      }
+      const jobs = list<Posting>(answer.data).map((job): Raw => ({
+        id: job.url, title: job.title, url: job.url, company: job.hiringOrganization?.name,
+        places: [job.jobLocation?.address?.addressLocality ?? ""], countries: ["GB"], mode: "onsite", posted: job.datePosted,
+      }));
       next = answer.links?.next ?? null;
+      yield { scope: "teaching-vacancies", jobs, end: next ? undefined : "all" };
     }
-    return { jobs, complete: true };
   },
 };
 
@@ -151,23 +151,34 @@ const taiwanJobs: Service = {
   name: "TaiwanJobs",
   credit: "Workforce Development Agency, Ministry of Labor (Taiwan), 台灣就業通網站職缺清單, under the Open Government Data License, version 1.0.",
   link: "https://data.gov.tw/dataset/44062",
-  serves: (choice) => onPlace(choice) && chosen(choice.countries, ["TW"]).length > 0,
-  async read(net) {
-    const found = new Map<string, Raw>();
-    let complete = true;
+  serves: (choice) => choice.onSite && chosen(choice.countries, ["TW"]).length > 0,
+  async *read(net) {
+    let failure: unknown;
+    let inARow = 0;
     for (const city of TAIWAN_CITIES) {
-      const reply = await net.get(`https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?city=${city}&count=1000`, { timeoutMs: 90_000 });
-      if (reply.status !== 200 || !reply.body.includes("<")) throw new FeedError(reply.status);
-      // Tags carry their label in full-width brackets, which no XML name allows.
-      const feed = reply.body.replace(/(<\/?[A-Z][A-Z0-9_]*)（[^）]*）>/g, "$1>");
-      const rows = all(feed, "Data");
-      if (rows.length >= 1000) complete = false;
-      for (const row of rows) {
-        const url = first(row, "URL_QUERY");
-        if (url) found.set(url, { id: url, title: first(row, "OCCU_DESC"), url, company: first(row, "COMPNAME"), places: [first(row, "CITYNAME")], countries: ["TW"], mode: "onsite" });
+      // One city that fails does not cost the others; several in a row mean the service is down.
+      if (inARow === 3) break;
+      let jobs: Raw[];
+      let full = false;
+      try {
+        const reply = await net.get(`https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?city=${city}&count=1000`, { timeoutMs: 90_000 });
+        if (reply.status !== 200 || !reply.body.includes("<")) throw new FeedError(reply.status);
+        // Tags carry their label in full-width brackets, which no XML name allows.
+        const rows = all(reply.body.replace(/(<\/?[A-Z][A-Z0-9_]*)（[^）]*）>/g, "$1>"), "Data");
+        full = rows.length >= 1000;
+        jobs = rows.flatMap((row): Raw[] => {
+          const url = first(row, "URL_QUERY");
+          return url ? [{ id: url, title: first(row, "OCCU_DESC"), url, company: first(row, "COMPNAME"), places: [first(row, "CITYNAME")], countries: ["TW"], mode: "onsite" }] : [];
+        });
+        inARow = 0;
+      } catch (error) {
+        failure = error;
+        inARow++;
+        continue;
       }
+      yield { scope: `taiwanjobs|${city}`, jobs, end: full ? undefined : "all" };
     }
-    return { jobs: [...found.values()], complete };
+    if (failure) throw failure;
   },
 };
 

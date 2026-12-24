@@ -1,7 +1,7 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	8090%20Solutions%20Inc	US	8090 Solutions Inc
-ashby	abacum	US	Abacum
+ashby	abacum	-	Abacum
 ashby	access	US	Access Destination Services
 ashby	aegis-ai	US	Aegis AI
 ashby	aevius	US	Aevius Labs
@@ -20,19 +20,19 @@ ashby	averi	US	AVERI
 ashby	avoca	US	Avoca
 ashby	basis-ai	US	Basis AI
 ashby	biograph	US	Biograph
-ashby	bjakcareer	GB	Bjak
+ashby	bjakcareer	-	Bjak
 ashby	blockstream	CH	Blockstream
 ashby	bondora	EE	Bondora
 ashby	boosters	UA	Boosters
-ashby	breakmark	CO	Breakmark
+ashby	breakmark	-	Breakmark
 ashby	buffer	-	Buffer
 ashby	build	US	Build Technologies
 ashby	built-robotics	US	Built Robotics Inc
 ashby	cambium	US	Cambium
-ashby	camunda	GB	Camunda
+ashby	camunda	-	Camunda
 ashby	capsule	US	Capsule
 ashby	careerswift.ai	US	Careerswift
-ashby	centreforeffectivealtruism	GB	Centre for Effective Altruism
+ashby	centreforeffectivealtruism	-	Centre for Effective Altruism
 ashby	certa	IN	Certa
 ashby	cge	PH	Content Growth Engine
 ashby	chartahealth	US	Charta Health
@@ -43,14 +43,14 @@ ashby	Citizen	US	Citizen
 ashby	Clera	US	Clera
 ashby	cluely	US	Cluely
 ashby	coderabbit	US	CodeRabbit
-ashby	codex	AR	Codex
+ashby	codex	-	Codex
 ashby	collegevine.com	US	CollegeVine
-ashby	colonist	RS	Colonist
+ashby	colonist	-	Colonist
 ashby	credo.ai	US	Credo.AI
 ashby	deaa6ad2-d184-436b-b69e-17f761da1d94	US	Spring Health
 ashby	dialogica	US	Dialogica
 ashby	dialogueai	US	Dialogue AI
-ashby	doit	HK	Doit
+ashby	doit	-	Doit
 ashby	double	US	Double
 ashby	duck-duck-go	US	DuckDuckGo
 ashby	easysoft	PL	EasySoftGroup
@@ -63,7 +63,7 @@ ashby	espa	US	Espa Labs
 ashby	Evolve	GB	Evolve AI Ltd
 ashby	fal-ai	US	fal
 ashby	fieldguide	US	Fieldguide
-ashby	finch	US	Finch Care
+ashby	finch	-	Finch Care
 ashby	FirstPrinciples	CA	FirstPrinciples
 ashby	flai	US	Flai
 ashby	flipper	GB	Flipper
@@ -82,23 +82,23 @@ ashby	genmd	US	GenMD
 ashby	geobrowser	-	Geo Browser
 ashby	gismart	UA	Gismart
 ashby	glacis-ai	-	Glacis
-ashby	glitch	AU	Glitch Productions
+ashby	glitch	-	Glitch Productions
 ashby	goodie-ai	US	Goodie AI
 ashby	govdash	US	GovDash
 ashby	GravityClimate	US	Gravity
 ashby	gridunity	-	GridUnity
 ashby	hexa	FR	Hexa
 ashby	higgsfieldai	KZ	Higgsfield
-ashby	hightouch-inc	US	Hightouch
+ashby	hightouch-inc	-	Hightouch
 ashby	hirehire	GB	hirehire
 ashby	hookmusic	US	Hook Music
-ashby	hoyoverse	SG	HoYoverse
+ashby	hoyoverse	-	HoYoverse
 ashby	hud	US	HUD
 ashby	hyperbolic	US	Hyperbolic Labs
-ashby	iceye	FI	ICEYE
+ashby	iceye	-	ICEYE
 ashby	igaminghunt	CY	IGAMINGHUNT
-ashby	Inspectiv	BG	Inspectiv
-ashby	janea-systems	HR	Janea Systems L.L.C.
+ashby	Inspectiv	-	Inspectiv
+ashby	janea-systems	-	Janea Systems L.L.C.
 ashby	join9am	US	9amHealth
 ashby	julius	US	Julius AI
 ashby	Junction	US	Junction
@@ -109,12 +109,12 @@ ashby	Kastle	US	Kastle
 ashby	keenable	US	Keenable.ai
 ashby	kimarutalent	US	KIMARU Talent
 ashby	kindo	-	Kindo
-ashby	kubermatic	BE	Kubermatic GmbH
+ashby	kubermatic	-	Kubermatic GmbH
 ashby	lemon-io	UA	Lemon.io
 ashby	LevHaolam	IL	Lev Haolam World Ltd.
 ashby	lightning	US	Lightning Labs
 ashby	lilt-corporate	US	LILT
-ashby	lilt-production	IN	LILT (Production)
+ashby	lilt-production	-	LILT (Production)
 ashby	listenlabs	US	Listen Labs
 ashby	litmushiring	US	Litmus
 ashby	lovable	SE	Lovable
@@ -122,13 +122,13 @@ ashby	mach9	US	Mach9
 ashby	macrohealth	-	MacroHealth
 ashby	macroscopic	-	Macroscopic
 ashby	Mastra	-	Mastra
-ashby	matchmatch	UA	matchmatch
+ashby	matchmatch	-	matchmatch
 ashby	maven	-	Maven
 ashby	maya-htt	CA	Maya HTT
 ashby	mbdialogues	-	Mirror Biology Dialogues Fund
 ashby	mem.ai	-	Mem
 ashby	mindly	UA	Mindly
-ashby	monarchmoney	US	Monarch Money
+ashby	monarchmoney	-	Monarch Money
 ashby	moneybox	GB	Moneybox
 ashby	moraleshr	-	MoralesHR
 ashby	mossrobotics	US	mossrobotics
@@ -140,7 +140,7 @@ ashby	netic	US	Netic
 ashby	neuroscale	US	Neuroscale AI
 ashby	nova-talent	US	Nova Talent
 ashby	nowadays	US	Nowadays
-ashby	npv	US	npv labs
+ashby	npv	-	npv labs
 ashby	ocra	US	Ocra
 ashby	outcapped	-	Outcapped
 ashby	Paradigm	US	Paradigm
@@ -154,7 +154,7 @@ ashby	pocket	US	Pocket (YC W26)
 ashby	pointr	US	Pointr
 ashby	PostHog	US	Posthog
 ashby	preql	US	Preql AI
-ashby	prevail-fund	AO	Prevail Fund
+ashby	prevail-fund	US	Prevail Fund
 ashby	primer.io	ZA	Primer.io
 ashby	provable	-	Provable
 ashby	queueinc	US	queueinc
@@ -163,9 +163,9 @@ ashby	rarecandy	US	Rare Candy
 ashby	Rasa	US	Rasa
 ashby	reach	US	Reach Security
 ashby	Renterra	-	Renterra
-ashby	Replicant	US	Replicant
+ashby	Replicant	-	Replicant
 ashby	replit	US	Replit
-ashby	reteam	US	Reteam
+ashby	reteam	-	Reteam
 ashby	revenuebase-inc	US	RevenueBase Inc
 ashby	Rezi	KR	Rezi
 ashby	rightfoot	-	Rightfoot
@@ -174,10 +174,10 @@ ashby	rime	US	Rime Labs
 ashby	roebling	-	Roebling
 ashby	rubiconmd	-	RubiconMD
 ashby	rwazi	-	Rwazi, Inc.
-ashby	sardine	US	Sardine
+ashby	sardine	-	Sardine
 ashby	sarvam	IN	Sarvam
 ashby	SASH	SG	Singapore AI Safety Hub
-ashby	scalemath	GB	ScaleMath
+ashby	scalemath	PH	ScaleMath
 ashby	scarlet	GB	Scarlet
 ashby	ScribdInc	US	Scribd, Inc.
 ashby	scribe	US	Scribe
@@ -212,33 +212,33 @@ ashby	Tremendous	US	Tremendous
 ashby	Trenchant	-	Trenchant
 ashby	trilitech	GB	Trilitech
 ashby	trust-wallet	-	Trust Wallet
-ashby	turbopuffer	CA	turbopuffer
+ashby	turbopuffer	-	turbopuffer
 ashby	turnkey	US	Turnkey
 ashby	uncountable	US	Uncountable Inc.
 ashby	uniti	US	Uniti AI
 ashby	unstructured	-	Unstructured Technologies Inc.
-ashby	uplane	DE	Uplane
+ashby	uplane	-	Uplane
 ashby	vanna-health-inc	US	Vanna Health, Inc
 ashby	vector	-	Vector
 ashby	verahealth	US	Vera Health
 ashby	vitalize	US	Vitalize
-ashby	vitvio	US	VitVio
+ashby	vitvio	-	VitVio
 ashby	vote4anthony	US	vote4anthony
 ashby	Voya%20Energy	US	Voya Energy
 ashby	wagmo	US	Wagmo
 ashby	wematch	PL	WeMatch
 ashby	whetstoneresearch	US	Whetstone Research
-ashby	whippy	US	Whippy
+ashby	whippy	IE	Whippy
 ashby	whitecircle	US	White Circle
 ashby	whop	US	Whop
-ashby	windranger	SG	Windranger Labs
+ashby	windranger	US	Windranger Labs
 ashby	with-fulcrum	US	Fulcrum
 ashby	wormholelabs	-	Wormhole Labs
 ashby	yadda	-	Yadda
 ashby	yubo	FR	Yubo
 ashby	zeely	UA	Zeely Inc.
 greenhouse	10alabs	US	10a Labs
-greenhouse	12jlkfsk	US	Orion Global Solutions
+greenhouse	12jlkfsk	-	Orion Global Solutions
 greenhouse	12twenty	-	12twenty
 greenhouse	14technology	US	14 Technology Holdings
 greenhouse	240tutoringinc	US	240 Tutoring, Inc
@@ -246,7 +246,7 @@ greenhouse	3playmedia	US	3Play Media
 greenhouse	55564patriot334567software868575745	US	Patriot Software
 greenhouse	abcellera	US	AbCellera
 greenhouse	abclegalservices	US	ABC Legal Services
-greenhouse	abilitie	AE	Abilitie
+greenhouse	abilitie	-	Abilitie
 greenhouse	abinbev	BR	AB InBev  | Growth Group
 greenhouse	accelschools	US	ACCEL Schools
 greenhouse	accreditedlabs	US	Accredited Labs
@@ -260,13 +260,13 @@ greenhouse	adaptivebiotechnologies	US	Adaptive Biotechnologies
 greenhouse	advohealth	GB	Advo Health
 greenhouse	aegissortation	US	Aegis Sortation
 greenhouse	aestudio	US	AE Studio
-greenhouse	affinipay1	US	8am
+greenhouse	affinipay1	-	8am
 greenhouse	affirmedrxpbc	-	AffirmedRx, PBC
 greenhouse	afresh	US	Afresh
 greenhouse	ag	US	Avathon Government
 greenhouse	ag1	US	AG1
 greenhouse	agebold	US	Age Bold
-greenhouse	agency	US	Invisible Agency
+greenhouse	agency	-	Invisible Agency
 greenhouse	agero	US	Agero
 greenhouse	agilityrobotics	US	Agility Robotics
 greenhouse	ahrefsjobs	US	Ahrefs
@@ -280,14 +280,14 @@ greenhouse	allianceus	-	Alliance US
 greenhouse	alloy	US	Alloy
 greenhouse	allworthfinancial	US	Allworth Financial
 greenhouse	aloyoga	US	ALO
-greenhouse	alpaca	CA	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphalion	CO	Alphalion
 greenhouse	altentechnologyusa	US	ALTEN Technology USA
 greenhouse	altevarcm	US	Alteva RCM
-greenhouse	altisales	AR	AltiSales
+greenhouse	altisales	-	AltiSales
 greenhouse	altruist	US	Altruist
 greenhouse	alu	RW	ALU
-greenhouse	alxafrica	NG	ALX Africa
+greenhouse	alxafrica	-	ALX Africa
 greenhouse	amaehealth	US	Amae Health
 greenhouse	ameelio	-	Ameelio
 greenhouse	amperity	US	Amperity
@@ -320,7 +320,7 @@ greenhouse	array	US	Array
 greenhouse	arrowheadpharmacareers	US	Arrowhead Pharmaceuticals
 greenhouse	articlegroup	-	Article Group
 greenhouse	artofproblemsolving	US	Art of Problem Solving
-greenhouse	asana	US	Asana
+greenhouse	asana	-	Asana
 greenhouse	ascendhealthcare	US	Ascend Healthcare
 greenhouse	ascentiphysio	GB	Ascenti Physio
 greenhouse	ascenttechnologies	-	Ascent
@@ -352,14 +352,14 @@ greenhouse	axisteletherapy	US	AXIS Teletherapy
 greenhouse	axle	US	Axle
 greenhouse	axogen	US	Axogen
 greenhouse	aypapower	US	Aypa Power
-greenhouse	b12	IN	B12
+greenhouse	b12	-	B12
 greenhouse	banza	US	Banza
 greenhouse	barkleyokrp	US	BarkleyOKRP
 greenhouse	bbyo	US	BBYO
 greenhouse	beaconbiosignals	US	Beacon Biosignals
 greenhouse	beamhealthcare	-	Beam Healthcare
 greenhouse	belonghealth	US	Belong Health
-greenhouse	benjamin	AD	Benjamin
+greenhouse	benjamin	-	Benjamin
 greenhouse	bennie	-	Bennie
 greenhouse	bestpass	US	Fleetworthy
 greenhouse	beyondfinance	US	Beyond Finance
@@ -387,7 +387,7 @@ greenhouse	boxinc	US	Box
 greenhouse	bpcs	US	Blueprint Technologies
 greenhouse	brainpop	US	BrainPOP
 greenhouse	braintrusttutors	US	Braintrust Tutors
-greenhouse	brave	CA	Brave
+greenhouse	brave	-	Brave
 greenhouse	breakwatercorp	-	Breakwater Accounting + Advisory
 greenhouse	bridgeway	-	Bridgeway Benefit Technologies
 greenhouse	briefly	-	Outside GC
@@ -395,11 +395,11 @@ greenhouse	brightfield	-	Brightfield
 greenhouse	brilliantearth	US	Brilliant Earth
 greenhouse	britive	IN	Britive
 greenhouse	burnsengineeringinc	US	Burns Engineering, Inc.
-greenhouse	burnt	AD	XION
+greenhouse	burnt	US	XION
 greenhouse	burrislogistics	US	Burris Logistics
 greenhouse	businessolver	US	Businessolver
 greenhouse	businessolverinvitationonly	-	Businessolver - Invitation Only
-greenhouse	buynomics	DE	Buynomics
+greenhouse	buynomics	-	Buynomics
 greenhouse	buzzsolutions	US	Buzz Solutions
 greenhouse	c3iot	US	C3 AI
 greenhouse	cadencehealth	-	Cadence Health
@@ -411,7 +411,7 @@ greenhouse	californiapsychics	-	California Psychics
 greenhouse	cambiareducation	-	Cambiar Education
 greenhouse	cancernavigator	-	CancerNavigator
 greenhouse	candles	US	ED Candles
-greenhouse	canopyconnect	US	Canopy Connect
+greenhouse	canopyconnect	-	Canopy Connect
 greenhouse	canopyworks	US	Canopy Works
 greenhouse	capitalbank	US	Capital Bank
 greenhouse	capitalontap	GB	Capital on Tap
@@ -446,7 +446,7 @@ greenhouse	ciazumano	US	CI Azumano
 greenhouse	ciq	-	CIQ
 greenhouse	circ	-	Circ
 greenhouse	citytherapeutics	US	City Therapeutics
-greenhouse	civisanalytics	US	Civis Analytics
+greenhouse	civisanalytics	-	Civis Analytics
 greenhouse	clarityinnovates	US	Clarity Innovations
 greenhouse	clear	US	CLEAR
 greenhouse	clearlinktechnologiesllc	-	Clearlink Technologies, LLC
@@ -455,7 +455,7 @@ greenhouse	cleo	US	Cleo (US)
 greenhouse	cleoindia	IN	Cleo (India)
 greenhouse	clickstop	US	Clickstop
 greenhouse	climatecabinet	-	Climate Cabinet
-greenhouse	cloudflare	MX	Cloudflare
+greenhouse	cloudflare	-	Cloudflare
 greenhouse	cloudsek	IN	CloudSEK
 greenhouse	cobaltio	US	Cobalt
 greenhouse	cobaltservicepartners	US	Cobalt Service Partners
@@ -464,7 +464,7 @@ greenhouse	codeandtheory	US	Code and Theory
 greenhouse	codeblack	US	CodeBlack
 greenhouse	cofertility	-	Cofertility
 greenhouse	cogresearchfoundation	-	COG Research Foundation, LLC
-greenhouse	coherehealth	IN	Cohere Health
+greenhouse	coherehealth	-	Cohere Health
 greenhouse	coherusbiosciences	US	Coherus Oncology
 greenhouse	colovore	US	Colovore
 greenhouse	comfrt	US	Comfrt
@@ -472,12 +472,12 @@ greenhouse	compasshealthcenter	US	Compass Health Center
 greenhouse	concentric	US	Concentric
 greenhouse	connectder	-	ConnectDER
 greenhouse	connectionshealthsolutions	US	Connections Health Solutions
-greenhouse	connectwise	IN	‎ConnectWise
+greenhouse	connectwise	-	‎ConnectWise
 greenhouse	convelocareers	US	Convelo Insurance Group
 greenhouse	copilotiq	-	CopilotIQ
 greenhouse	corpsyn	US	Corporate Synergies
 greenhouse	correctionalhealthpartners	US	CHP Health
-greenhouse	correlationone	CA	Correlation One
+greenhouse	correlationone	-	Correlation One
 greenhouse	cortex	US	Cortex
 greenhouse	corviascorporateservicesllc	US	Corvias Corporate Services, LLC
 greenhouse	costar	US	Co–Star
@@ -504,7 +504,7 @@ greenhouse	cypresscreekrenewables	US	Cypress Creek Renewables
 greenhouse	danielshealth	US	Daniels Health
 greenhouse	dante	-	Dante
 greenhouse	databento	US	Databento
-greenhouse	datacamp	US	DataCamp
+greenhouse	datacamp	-	DataCamp
 greenhouse	datacor	US	Datacor
 greenhouse	dataflowsecurity	IL	Dataflow Security
 greenhouse	datavant2	US	Datavant
@@ -518,7 +518,7 @@ greenhouse	definitivehc	US	Definitive Healthcare, US
 greenhouse	definiumtherapeutics	US	Definium Therapeutics
 greenhouse	defuselabs	-	Defuse Labs
 greenhouse	demandcom	US	Demand.com
-greenhouse	dept	US	DEPT®
+greenhouse	dept	-	DEPT®
 greenhouse	descope	US	Descope
 greenhouse	deterrencedefenseinc	US	Deterrence Defense, Inc.
 greenhouse	devfuturetalent	US	Dev Talent Network
@@ -535,7 +535,7 @@ greenhouse	distantjob	US	DistantJob
 greenhouse	divergehealth	US	Diverge Health
 greenhouse	dlpcapital	US	DLP Capital
 greenhouse	documocareers	EE	Documo
-greenhouse	doitintl	CO	DoiT
+greenhouse	doitintl	-	DoiT
 greenhouse	donorschoose	US	DonorsChoose
 greenhouse	doppel	US	Doppel
 greenhouse	dremio	PT	Dremio
@@ -543,13 +543,13 @@ greenhouse	drivewhip	US	Whip, Inc.
 greenhouse	dropzoneai	US	Dropzone AI
 greenhouse	dscout	US	Dscout
 greenhouse	duckbilltechnologiesinc	-	Duckbill Technologies, Inc.
-greenhouse	dvtrading	US	DV Trading
+greenhouse	dvtrading	-	DV Trading
 greenhouse	dwelly	GB	Dwelly
 greenhouse	dynamisinc	US	Dynamis, Inc.
 greenhouse	dynetherapeutics	US	Dyne Therapeutics
 greenhouse	dyopath	MX	DYOPATH
 greenhouse	earlymedical	US	Early Medical
-greenhouse	ebanx	BR	EBANX
+greenhouse	ebanx	-	EBANX
 greenhouse	echodynecorp	US	Echodyne Corp
 greenhouse	eclinicalsolutions	IN	eClinical Solutions
 greenhouse	eclipse	-	Eclipse
@@ -583,7 +583,7 @@ greenhouse	eqvilentjobs	MT	Eqvilent
 greenhouse	ergeon	-	Ergeon
 greenhouse	eso	US	ESO
 greenhouse	ethos	-	Ethos
-greenhouse	eudiacounsel	IE	Eudia Counsel
+greenhouse	eudiacounsel	-	Eudia Counsel
 greenhouse	eulerity	US	Eulerity
 greenhouse	everchron	US	Everchron
 greenhouse	evergreennephrology	-	Evergreen Nephrology
@@ -610,17 +610,17 @@ greenhouse	fingerprint	-	Fingerprint
 greenhouse	finyard	CY	Finyard
 greenhouse	firstconnectinsurance	IL	First Connect Insurance
 greenhouse	firstdigitaltrustboards	HK	First Digital Trust
-greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
 greenhouse	firsthand	US	firsthand Health
 greenhouse	firstprinciples	CA	FirstPrinciples
-greenhouse	fleetio	MX	Fleetio
+greenhouse	fleetio	-	Fleetio
 greenhouse	flex	US	Flex
 greenhouse	flodesk	VN	Flodesk
 greenhouse	flohealth	GB	Flo Health
-greenhouse	florafoodgroup	US	Flora Food Group
+greenhouse	florafoodgroup	-	Flora Food Group
 greenhouse	flourish	US	Flourish
 greenhouse	flowater	US	FloWater
-greenhouse	flowfuse	GB	FlowFuse
+greenhouse	flowfuse	-	FlowFuse
 greenhouse	fluency	US	Fluency
 greenhouse	forafinancial	US	Fora Financial
 greenhouse	forcefactor	US	Force Factor
@@ -635,7 +635,7 @@ greenhouse	foundationriskpartners	US	Foundation Risk Partners
 greenhouse	foxen	US	Foxen
 greenhouse	freedomcare	US	FreedomCare
 greenhouse	freenome	US	Freenome
-greenhouse	freestar	GB	Freestar
+greenhouse	freestar	US	Freestar
 greenhouse	fronteracare	US	FronteraCare
 greenhouse	frontlinewildfire	US	Frontline Wildfire Defense
 greenhouse	fschumacherco	US	F. Schumacher & Co.
@@ -646,15 +646,15 @@ greenhouse	fxpro	CY	FxPro
 greenhouse	gameplantech	US	Game Plan Tech
 greenhouse	garnerhealth	US	Garner Health
 greenhouse	genedx	US	GeneDx
-greenhouse	generalassembly	SG	General Assembly
+greenhouse	generalassembly	-	General Assembly
 greenhouse	generallegalllp	US	General Legal
 greenhouse	generatebiomedicines	US	Generate Biomedicines
 greenhouse	gensyn	-	Gensyn
 greenhouse	getbrick	US	Brick
 greenhouse	getwireless	US	GetWireless
-greenhouse	gitlab	US	GitLab
+greenhouse	gitlab	-	GitLab
 greenhouse	gitlabcrm	JP	GitLab Prospects
-greenhouse	givedirectly	CG	GiveDirectly
+greenhouse	givedirectly	-	GiveDirectly
 greenhouse	glide	-	Glide
 greenhouse	globaldimensionsllc	US	Global Dimensions, LLC
 greenhouse	glydways	US	Glydways
@@ -667,7 +667,7 @@ greenhouse	googlefiber	US	GFiber
 greenhouse	goop	US	goop
 greenhouse	gotutorcorps	US	GO Tutor Corps
 greenhouse	gradientai	US	Gradient AI
-greenhouse	granum	US	Granum
+greenhouse	granum	-	Granum
 greenhouse	gravitypayments17	US	Gravity Payments
 greenhouse	greenplaces	-	Greenplaces
 greenhouse	greenthumbindustries	US	Green Thumb
@@ -711,9 +711,9 @@ greenhouse	horizenlabstalentpool	-	Horizen Labs.
 greenhouse	horizonindustrieslimited	US	Horizon Industries
 greenhouse	housebuyersofamerica	US	House Buyers of America
 greenhouse	hover	US	Hover
-greenhouse	hsogroupbv	NL	HSO Group B.V.
+greenhouse	hsogroupbv	-	HSO Group B.V.
 greenhouse	huddleup	US	Huddle Up
-greenhouse	humansignal	DE	HumanSignal
+greenhouse	humansignal	-	HumanSignal
 greenhouse	hummingbirdregtech	-	Hummingbird
 greenhouse	hungryroot	US	Hungryroot
 greenhouse	hvacrntl	US	HVAC RNTL
@@ -726,8 +726,8 @@ greenhouse	ifrsfoundation	GB	IFRS Foundation
 greenhouse	iftother	-	IFT
 greenhouse	illumiallc	US	Illumia, LLC
 greenhouse	imafinancialgroup	US	IMA Financial Group
-greenhouse	imagineworldwide	SL	Imagine Worldwide
-greenhouse	impact	US	Impact.com
+greenhouse	imagineworldwide	-	Imagine Worldwide
+greenhouse	impact	-	Impact.com
 greenhouse	impiricus	US	Impiricus
 greenhouse	imvtcorporation	-	Immunovant
 greenhouse	indigenouspactpbcinc	US	Indigenous Pact PBC, Inc.
@@ -753,8 +753,8 @@ greenhouse	itftherapeutics	US	ITF Therapeutics
 greenhouse	its	US	Intelligent Technical Solutions
 greenhouse	jazzx-ai	IN	JazzX AI
 greenhouse	jellyvision	-	Jellyvision
-greenhouse	jensenhughes	US	Jensen Hughes
-greenhouse	jla	US	Justice League of America
+greenhouse	jensenhughes	-	Jensen Hughes
+greenhouse	jla	-	Justice League of America
 greenhouse	jobsatphamily	US	Phamily
 greenhouse	joinaffect	US	Affect
 greenhouse	joinparadigm	US	Paradigm
@@ -763,31 +763,31 @@ greenhouse	jukeboxhealth	US	Jukebox Health
 greenhouse	julieproducts	-	Julie
 greenhouse	justmarkets	CY	JustMarkets
 greenhouse	justworks	US	Justworks
-greenhouse	juvare	LT	Juvare
+greenhouse	juvare	-	Juvare
 greenhouse	kairospower	US	Kairos Power
 greenhouse	kaleo	US	Kaléo
 greenhouse	kallesgroup	US	Kalles Group
 greenhouse	kandu	-	Kandu
 greenhouse	kardfinancialinc	-	Kard Financial, Inc.
 greenhouse	kasa	US	Kasa
-greenhouse	kayzen	DE	Kayzen
+greenhouse	kayzen	US	Kayzen
 greenhouse	keen	-	Keen
 greenhouse	kellerpostman	US	Keller Postman
 greenhouse	kermagames	MX	Kerma Games
 greenhouse	keros	US	Keros Therapeutics
 greenhouse	ketch	US	Ketch
 greenhouse	keychain	US	Keychain
-greenhouse	keyfactorinc	US	Keyfactor, Inc.
+greenhouse	keyfactorinc	-	Keyfactor, Inc.
 greenhouse	khealthcareers	US	K Health
-greenhouse	kickstarter	CN	Kickstarter PBC
+greenhouse	kickstarter	-	Kickstarter PBC
 greenhouse	kindbridgecorporation	-	Kindbridge Behavioral Health
 greenhouse	kitchfix	US	KitchFix
-greenhouse	kivaorg	CA	Kiva.org
+greenhouse	kivaorg	CO	Kiva.org
 greenhouse	klscottassociates	-	K.L. Scott & Associates
 greenhouse	knit	US	Knit
 greenhouse	knock	-	Knock
-greenhouse	knowbe4	BR	KnowBe4
-greenhouse	koboldmetals	US	KoBold Metals
+greenhouse	knowbe4	-	KnowBe4
+greenhouse	koboldmetals	-	KoBold Metals
 greenhouse	koboldmetalsdrc	CD	KoBold Metals DRC
 greenhouse	kodiaksolutions	US	Kodiak Solutions
 greenhouse	kotterinternational	US	Kotter
@@ -803,7 +803,7 @@ greenhouse	lendingtree	US	LendingTree
 greenhouse	leolabsinc	US	LeoLabs, Inc.
 greenhouse	levelaccess	CA	Level Access
 greenhouse	levitate	CA	Levitate
-greenhouse	lifted	AR	Lifted
+greenhouse	lifted	-	Lifted
 greenhouse	liftoff	US	Liftoff
 greenhouse	lightningai	US	Lightning AI
 greenhouse	lightspeeddms	US	Lightspeed DMS
@@ -825,14 +825,14 @@ greenhouse	m0dbathenextthingltd	US	M0
 greenhouse	m9solutions	US	M9 Solutions
 greenhouse	madisonenergyinfrastructure	US	Madison Energy Infrastructure
 greenhouse	madisonreedcolorbar	US	Madison Reed
-greenhouse	magnamarketing	US	Magna Tech
+greenhouse	magnamarketing	-	Magna Tech
 greenhouse	makeawishamerica	-	Make-A-Wish America
 greenhouse	makina	-	Makina
 greenhouse	malloryalexander	US	Mallory Alexander International Logistics
 greenhouse	manifest	US	Manifest
 greenhouse	mantrahealth	US	Mantra Health
 greenhouse	maplighttherapeutics	US	MapLight Therapeutics
-greenhouse	mariadbplc	BG	MariaDB plc
+greenhouse	mariadbplc	-	MariaDB plc
 greenhouse	mark43	GB	Mark43
 greenhouse	martellgrowthsolutions	CA	Martell Ventures
 greenhouse	materialbank	US	Material Bank
@@ -847,7 +847,7 @@ greenhouse	medicalinformaticsengineering	US	Medical Informatics Engineering/Ente
 greenhouse	medispend	-	MediSpend
 greenhouse	medistrava	GB	MEDiSTRAVA
 greenhouse	megacorplogistics	US	MegaCorp Logistics
-greenhouse	menaconsultant	JO	MENA Consultant
+greenhouse	menaconsultant	-	MENA Consultant
 greenhouse	meradiacanada	-	Meradia Canada
 greenhouse	meridianpartners	-	Meridian Partners
 greenhouse	meritamerica	-	Merit America
@@ -859,7 +859,7 @@ greenhouse	metrostarsystems	US	MetroStar
 greenhouse	metroveincenters	US	Metro Vein Centers
 greenhouse	midihealth	US	Midi Health
 greenhouse	mindsquareag	DE	mindsquare AG
-greenhouse	minio	US	MinIO
+greenhouse	minio	-	MinIO
 greenhouse	minty	-	Minty
 greenhouse	miris	-	Miris
 greenhouse	missionnorth	US	Mission North
@@ -882,7 +882,7 @@ greenhouse	motifneurotech	-	Motif Neurotech
 greenhouse	motivity	-	Motivity
 greenhouse	movementstrategy	-	Movement Strategy
 greenhouse	moxehealth	US	Moxe
-greenhouse	mozilla	DE	Mozilla
+greenhouse	mozilla	-	Mozilla
 greenhouse	mrbeastyoutube	US	MrBeast
 greenhouse	mullins	US	Mullins Mechanical
 greenhouse	muonspace	US	Muon Space
@@ -897,10 +897,10 @@ greenhouse	nasiumtraining	-	Nasium Training
 greenhouse	nationalallianceforpubliccharterschools	-	The National Alliance for Public Charter Schools
 greenhouse	nationalpublicradioinc	US	NPR
 greenhouse	navapbc	-	Nava PBC
-greenhouse	nebius	US	Nebius
+greenhouse	nebius	-	Nebius
 greenhouse	nerostechnologies	US	Neros Technologies
 greenhouse	netbrain	US	NetBrain
-greenhouse	netcraft	GB	Netcraft
+greenhouse	netcraft	-	Netcraft
 greenhouse	netlify	-	Netlify
 greenhouse	netradyne	IN	Netradyne
 greenhouse	neu	US	Fora
@@ -930,9 +930,9 @@ greenhouse	notexternal	US	Only External Postings
 greenhouse	nova401	US	Nova 401(k) Associates
 greenhouse	novacredit	US	Nova Credit
 greenhouse	nozominetworks	US	Nozomi Networks
-greenhouse	nttdatausa	CR	NTT DATA, Europe & LATAM, Branch in USA, Inc.
-greenhouse	nuitee	ES	Nuitée
-greenhouse	numa	DE	Numa
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	nuitee	-	Nuitée
+greenhouse	numa	-	Numa
 greenhouse	numab	-	Numab
 greenhouse	obsidiantherapeutics	US	Obsidian Therapeutics
 greenhouse	octanelending	US	Octane
@@ -956,7 +956,7 @@ greenhouse	onlyone	US	Only One
 greenhouse	onnitlabs	-	Onnit Labs, Inc.
 greenhouse	onsource	US	OnSource
 greenhouse	opaquesystems	RO	Opaque Systems
-greenhouse	opencoreventures	PA	Open Core Ventures
+greenhouse	opencoreventures	-	Open Core Ventures
 greenhouse	opensesame	US	OpenSesame
 greenhouse	openteams	US	OpenTeams
 greenhouse	openup	NL	OpenUp
@@ -989,7 +989,7 @@ greenhouse	pathstream	US	Pathstream
 greenhouse	pathward	US	Pathward, N.A.
 greenhouse	patriotgrowthinsuranceservicesllc	US	Patriot Growth Insurance Services, LLC
 greenhouse	paulaschoiceskincare	-	Paula's Choice Skincare
-greenhouse	pawnee	AT	Dunder Mifflin
+greenhouse	pawnee	-	Dunder Mifflin
 greenhouse	payit	US	PayIt
 greenhouse	paynearmeinc	US	PayNearMe, Inc.
 greenhouse	paypay	JP	PayPay
@@ -1006,7 +1006,7 @@ greenhouse	perryellisinternational	US	Perry Ellis International
 greenhouse	perryhealthinc	-	Perry Health Inc
 greenhouse	personalisinc	US	Personalis, Inc
 greenhouse	petracoach	-	Petra Coach
-greenhouse	phaidra	CA	Phaidra
+greenhouse	phaidra	GB	Phaidra
 greenhouse	phizenix	US	Phizenix
 greenhouse	phoenixcontact	US	Phoenix Contact
 greenhouse	phxproduction	US	The Honest Company
@@ -1024,7 +1024,7 @@ greenhouse	pluribusdigital	VA	Pluribus Digital
 greenhouse	pluspower	US	Plus Power
 greenhouse	polygonus	US	Polygon US
 greenhouse	portable	-	Portable
-greenhouse	postscript	CA	Postscript
+greenhouse	postscript	-	Postscript
 greenhouse	prathaminternational	IN	Pratham International
 greenhouse	praxent	US	Praxent
 greenhouse	praxis-health	US	Praxis Health
@@ -1037,20 +1037,20 @@ greenhouse	primexbt	RU	primexbt
 greenhouse	privacy	US	Privacy
 greenhouse	privategdcareers	BD	GiveDirectly [Private]
 greenhouse	privatehealthmanagement	-	Private Health Management
-greenhouse	privateidentity	AR	Private Identity
+greenhouse	privateidentity	US	Private Identity
 greenhouse	prizepicks	US	PrizePicks
 greenhouse	productpeople	-	Product People
 greenhouse	projectfoodbox	US	Project FoodBox
 greenhouse	prokidney	US	ProKidney
-greenhouse	prolific	US	Prolific
+greenhouse	prolific	-	Prolific
 greenhouse	prolificacademicltd	GB	Prolific Academic Ltd
 greenhouse	prophia	-	Prophia
 greenhouse	proshares	US	ProShares
 greenhouse	prosperhealth	US	Prosper Health
 greenhouse	psiquantum	US	PsiQuantum
-greenhouse	pubmatic	US	PubMatic
+greenhouse	pubmatic	-	PubMatic
 greenhouse	pulse	GB	Pulse Healthcare
-greenhouse	pulumicorporation	GB	Pulumi
+greenhouse	pulumicorporation	-	Pulumi
 greenhouse	punchlistdigital	-	Punch List Digital
 greenhouse	pushpay	US	Pushpay
 greenhouse	qohash	-	Qohash
@@ -1062,15 +1062,15 @@ greenhouse	quantumspacellc	US	Quantum Space
 greenhouse	questdefensesystemssolutionsinc	US	Quest Defense Systems & Solutions, Inc.
 greenhouse	quisitivejobs	US	Quisitive
 greenhouse	rackner	US	Rackner
-greenhouse	radianarc	AD	Radian Arc
+greenhouse	radianarc	-	Radian Arc
 greenhouse	radiclehealth	-	Radicle Health
 greenhouse	railsware	-	Railsware
 greenhouse	rapidfortinc	US	RapidFort, Inc.
 greenhouse	rapporttherapeutics	US	Rapport Therapeutics
 greenhouse	rcxsports	US	RCX Sports
-greenhouse	reach3insights	CA	Reach3 Insights
+greenhouse	reach3insights	-	Reach3 Insights
 greenhouse	reactivate	-	Reactivate
-greenhouse	reallygreatreading	US	Really Great Reading
+greenhouse	reallygreatreading	-	Really Great Reading
 greenhouse	rebuilt	-	Rebuilt
 greenhouse	recall	-	Recall Labs
 greenhouse	recast	-	Recast
@@ -1104,9 +1104,9 @@ greenhouse	rolandfoodsllc	US	Roland Foods, LLC
 greenhouse	roo	-	Roo
 greenhouse	roofr	US	Roofr
 greenhouse	rootstocklabsltd	-	RootstockLabs Ltd.
-greenhouse	rubrik	US	Rubrik Job Board
+greenhouse	rubrik	-	Rubrik Job Board
 greenhouse	rzero	-	R-Zero
-greenhouse	saasgroup	AD	saas.group
+greenhouse	saasgroup	-	saas.group
 greenhouse	sagecorps	-	Sage Corps Program Applications
 greenhouse	saildroneinc	US	Saildrone
 greenhouse	salesmsg	-	Salesmsg
@@ -1128,7 +1128,7 @@ greenhouse	semafor	US	Semafor
 greenhouse	sercante	-	Sercante
 greenhouse	servicetrade	US	ServiceTrade
 greenhouse	sesamestreet	US	Sesame Street
-greenhouse	sesolabor	MX	Seso Inc.,
+greenhouse	sesolabor	-	Seso Inc.,
 greenhouse	sharebite	US	Sharebite
 greenhouse	shieldshealthsolutions	US	Shields Health Solutions
 greenhouse	shift5	US	Shift5
@@ -1165,19 +1165,19 @@ greenhouse	solutionsbytext	-	SBT
 greenhouse	soundagriculture	-	Sound Agriculture
 greenhouse	sourcegraph91	US	Sourcegraph
 greenhouse	southernpolymer	-	Southern Polymer
-greenhouse	spacexglobal	GB	SpaceX_Global
+greenhouse	spacexglobal	-	SpaceX_Global
 greenhouse	sparkadvisors	US	Spark Advisors
 greenhouse	sparkfund	US	Sparkfund
 greenhouse	sparkland	-	Sparkland
 greenhouse	specialtydentalbrands	US	Specialty Dental Brands
 greenhouse	speechify	-	Speechify
-greenhouse	spektrum	BE	Spektrum
+greenhouse	spektrum	-	Spektrum
 greenhouse	sphinxdefense	US	Sphinx Defense
 greenhouse	spins	US	SPINS
 greenhouse	splashfinancial	US	Splash Financial
 greenhouse	splitero	US	Splitero
 greenhouse	spoileralert	-	Spoiler Alert
-greenhouse	sportygroup	ES	Sporty Group
+greenhouse	sportygroup	-	Sporty Group
 greenhouse	spothopper	US	SpotHopper
 greenhouse	sprchrgr	-	SPRCHRGR
 greenhouse	springboard	US	Springboard Roles
@@ -1195,7 +1195,7 @@ greenhouse	startale	JP	Startale Group
 greenhouse	stashinvest	US	Stash
 greenhouse	stealthjobs	-	Stealth
 greenhouse	stelo	-	Stelo
-greenhouse	sterlingtonpllc	BR	Sterlington, PLLC
+greenhouse	sterlingtonpllc	-	Sterlington, PLLC
 greenhouse	stmichaelsinc	US	St. Michael's Inc
 greenhouse	storyblocks	-	Storyblocks
 greenhouse	storyblok	-	Storyblok
@@ -1203,7 +1203,7 @@ greenhouse	straightarrownews	US	Straight Arrow
 greenhouse	stratainformationgroup	IN	Strata Information Group
 greenhouse	stratevi	US	Stratevi
 greenhouse	strike	MT	Strike
-greenhouse	stripe	US	Stripe
+greenhouse	stripe	-	Stripe
 greenhouse	strongpointpartners	US	Strongpoint Partners
 greenhouse	sublimenuclearinc	US	Sublime Nuclear Inc.
 greenhouse	subsplash	-	Subsplash
@@ -1230,7 +1230,7 @@ greenhouse	teleios	US	Teleios Collaborative Network
 greenhouse	telemed2u	US	TeleMed2U
 greenhouse	teletrackingtechnologiesinc	US	TeleTracking Technologies, Inc.
 greenhouse	tellius	-	Tellius
-greenhouse	telnyx54	US	Telnyx
+greenhouse	telnyx54	-	Telnyx
 greenhouse	tensorops	PT	TensorOps
 greenhouse	teracore	US	Teracore
 greenhouse	terakeet	-	Terakeet
@@ -1247,7 +1247,7 @@ greenhouse	thewilshiregroup	-	The Wilshire Group
 greenhouse	thinkacademymy	MY	Think Academy MY
 greenhouse	thinkacademyus	US	Think Academy US
 greenhouse	thinkofus	US	Think of Us
-greenhouse	thrivecart	GB	ThriveCart
+greenhouse	thrivecart	-	ThriveCart
 greenhouse	thrivemarket	US	Thrive Market
 greenhouse	tia	US	Tia
 greenhouse	tmc	-	The Movement Cooperative
@@ -1265,12 +1265,12 @@ greenhouse	tubescience52	US	TubeScience
 greenhouse	tuesdayhealth	US	Tuesday Health
 greenhouse	turbineone	-	TurbineOne
 greenhouse	turncare	-	TurnCare™
-greenhouse	twindo	AD	Twindo
+greenhouse	twindo	-	Twindo
 greenhouse	twinstream	GB	TwinStream
 greenhouse	typeface	US	Typeface
 greenhouse	tyreeanddangelo	US	Tyree and D'Angelo Partners
 greenhouse	uasi	-	UASI
-greenhouse	udacity	AR	Udacity
+greenhouse	udacity	-	Udacity
 greenhouse	umaeducationinc	US	UMA Education
 greenhouse	unanet	US	Unanet
 greenhouse	understoodcare	-	Understood Care
@@ -1280,15 +1280,15 @@ greenhouse	unknownworlds	-	Unknown Worlds
 greenhouse	unlimitedtechnology	US	Unlimited Technology
 greenhouse	upkeep	US	UpKeep
 greenhouse	upstreamusa	-	Upstream USA
-greenhouse	upwork	PT	Upwork
+greenhouse	upwork	-	Upwork
 greenhouse	usenourish	US	Nourish
-greenhouse	usergems	US	UserGems
+greenhouse	usergems	-	UserGems
 greenhouse	vacationinc	US	Vacation Inc.
 greenhouse	vailexa	US	Vailexa
 greenhouse	valerahealth	US	Valera Health
-greenhouse	valtech	IN	Valtech
+greenhouse	valtech	-	Valtech
 greenhouse	vannevarlabs	US	Vannevar
-greenhouse	vaynermedia	US	VaynerMedia LLC
+greenhouse	vaynermedia	-	VaynerMedia LLC
 greenhouse	vectara	US	Vectara
 greenhouse	vectranetworks	US	Vectra
 greenhouse	vegaamericasinternalapplications	US	VEGA Americas
@@ -1299,21 +1299,21 @@ greenhouse	veratherapeuticsinc	US	Vera Therapeutics, Inc.
 greenhouse	veristainc	US	Verista, Inc.
 greenhouse	verkada	US	Verkada
 greenhouse	vertalents	US	VerTALENTS
-greenhouse	verve	US	Verve
-greenhouse	vetto	AT	Vetto
-greenhouse	virtu	US	Virtu Financial
+greenhouse	verve	-	Verve
+greenhouse	vetto	-	Vetto
+greenhouse	virtu	-	Virtu Financial
 greenhouse	vitalfarms	US	Vital Farms
 greenhouse	vitalfarmsinternalcrew	US	Vital Farms - Current Crew Members
 greenhouse	vizmedia	US	Viz Media
 greenhouse	volexity	US	Volexity
 greenhouse	voxel51	-	Voxel51
-greenhouse	voy	GB	Voy
+greenhouse	voy	-	Voy
 greenhouse	voyagertechnologiesinc	US	Voyager Technologies, Inc.
-greenhouse	vumedi	HR	Vumedi Inc.
+greenhouse	vumedi	-	Vumedi Inc.
 greenhouse	walkersands	US	Walker Sands
 greenhouse	watchduty	-	Watch Duty - Volunteers
 greenhouse	watchmakergenomics	US	Watchmaker Genomics
-greenhouse	wavemm1	CD	Wave
+greenhouse	wavemm1	-	Wave
 greenhouse	waymark	US	Waymark
 greenhouse	waymo	US	Waymo
 greenhouse	webchartnow	-	WebChart
@@ -1328,11 +1328,11 @@ greenhouse	workera	GB	Workera AI
 greenhouse	wunderkind	US	Wunderkind
 greenhouse	xealth	US	Xealth
 greenhouse	xohealthinc	IN	XO Health Inc.
-greenhouse	xometryeurope	BG	Xometry Europe
+greenhouse	xometryeurope	-	Xometry Europe
 greenhouse	xsolisinc	US	Xsolis, Inc
 greenhouse	yipitdata	US	YipitData
 greenhouse	yipitdatajobs	US	YipitData (Alternative)
-greenhouse	yld	GB	YLD
+greenhouse	yld	-	YLD
 greenhouse	yoodliinc	US	Yoodli AI Roleplays
 greenhouse	yourstartupoperationsllc	-	Your Startup Operations LLC
 greenhouse	zambold	ZM	KoBold Metals Zambia
@@ -1348,13 +1348,13 @@ greenhouse	zoominfo	US	ZoomInfo Technologies LLC
 lever	accesssoftek	-	Access Softek
 lever	coinspaid	US	Coinspaid
 lever	emilabs	AR	Emi Labs
-lever	fireworkhq	US	Firework
+lever	fireworkhq	-	Firework
 lever	terrific-innovation	MX	Terrific
 personio	1komma5grad	DE	1KOMMA5
-personio	1nce	DE	1NCE
+personio	1nce	-	1NCE
 personio	21future	DE	21future.jobs.personio.com
 personio	4c-services	-	4C Services GmbH
-personio	7education	DE	Sdui GmbH
+personio	7education	-	Sdui GmbH
 personio	7fridays	-	7fridays.jobs.personio.com
 personio	9elements	-	9elements.jobs.personio.com
 personio	a4g	-	a4g.jobs.personio.com
@@ -1398,7 +1398,7 @@ personio	baqend	DE	Baqend
 personio	bavarian-automotive-technologies-gmbh-1	XK	Bavarian Automotive Technologies GmbH
 personio	bea-1	DE	BeA-Group
 personio	beratung-fuer-naturland	-	Beratung für Naturland
-personio	bfgroup	BR	BlackForest Solutions GmbH
+personio	bfgroup	-	BlackForest Solutions GmbH
 personio	bim-glw	-	Building Information Managemetn GLW-GmbH
 personio	bioconstruct	DE	bioconstruct GmbH
 personio	bit-consulting	DE	mymediset
@@ -1438,7 +1438,7 @@ personio	databau-engineer	-	DATABAU Engineer GmbH
 personio	dataforest	-	dataforest GmbH
 personio	dekom-ag	DE	DEKOM GmbH
 personio	demodesk-gmbh	-	Demodesk
-personio	dental21	DE	Dental21.de
+personio	dental21	-	Dental21.de
 personio	dentisratio	-	dentisratio GmbH
 personio	dgap	DE	dgap.jobs.personio.com
 personio	dgo-gmbh	-	DGO Deutschland GmbH
@@ -1479,14 +1479,14 @@ personio	evorait	US	Evorait
 personio	evorait-de	-	Evorait
 personio	ew-animalcare	-	EW Animal Care - EW Nutrition GmbH
 personio	ew-nutrition	DE	EW Nutrition GmbH
-personio	exnaton-ag	AT	Exnaton
+personio	exnaton-ag	-	Exnaton
 personio	expatrio1	CO	Expatrio Global Services GmbH
 personio	fain	DE	FAIN Bildungs-GmbH
 personio	falkemedia	-	falkemedia Gruppe
 personio	fides-technology-gmbh	DE	Fides Technology
 personio	findling	-	findling.jobs.personio.com
 personio	firely	NL	Firely
-personio	flabelus	ES	flabelus.jobs.personio.com
+personio	flabelus	-	flabelus.jobs.personio.com
 personio	fleetloop-gmbh	-	FLEETLOOP GmbH
 personio	floy	DE	Floy
 personio	follow-red-gmbh	DE	follow red GmbH
@@ -1511,8 +1511,8 @@ personio	global-gold-ag	-	GLOBALGOLD AG
 personio	gluecklichegaeste	-	Glückliche Gäste GmbH
 personio	gomedicus-group-gmbh	DE	GoMedicus Group
 personio	goreha	DE	goreha.jobs.personio.com
-personio	green-flexibility	DE	green-flexibility.jobs.personio.com
-personio	greenfieldtechnology	HU	Greenfield Technology AG
+personio	green-flexibility	-	green-flexibility.jobs.personio.com
+personio	greenfieldtechnology	-	Greenfield Technology AG
 personio	gtu	ES	gtu.jobs.personio.com
 personio	hairoboticseurope	NL	Hairoboticseurope
 personio	halloskills-recruiting	-	HalloSkills GmbH
@@ -1526,7 +1526,7 @@ personio	hera-gmbh-co-kg	-	Hera GmbH & Co. KG
 personio	herbrand-gruppe	DE	Herbrand Gruppe
 personio	hfv	DE	hfv.jobs.personio.com
 personio	hltax	-	Hummel Lindner & Partner Steuerberater PartG mbB
-personio	holocene-gmbh	MY	Holocene
+personio	holocene-gmbh	-	Holocene
 personio	holy-technologies-gmbh	DE	Holy Technologies
 personio	hoogland-spine-products-gmbh	-	Hoogland Spine Products
 personio	hpe	DE	hpe.jobs.personio.com
@@ -1544,12 +1544,12 @@ personio	innolume	-	Innolume GmbH
 personio	inovisco	DE	DIGOOH Media GmbH
 personio	insights	GB	insights.jobs.personio.com
 personio	intellity	-	Intellity GmbH
-personio	ionity-gmbh	DE	ionity-gmbh.jobs.personio.com
+personio	ionity-gmbh	-	ionity-gmbh.jobs.personio.com
 personio	iq-solutions-gmbh	-	IQ Solutions
 personio	iscc-system-gmbh	DE	ISCC, Meo, 4C, GRAS, ClimatePal & TYC
 personio	it-guard-gmbh	DE	IT-Guard GmbH
 personio	itacs	DE	itacs GmbH
-personio	ja-solar	BE	JA Solar GmbH
+personio	ja-solar	CZ	JA Solar GmbH
 personio	jad	GB	jad.jobs.personio.com
 personio	jansenit	-	JANSEN IT GmbH
 personio	jedermannmenue	-	Jedermann Menü GmbH
@@ -1578,7 +1578,7 @@ personio	kranus-health-gmbh	DE	Kranus Health GmbH
 personio	kroll-fahrzeugbau	DE	KROLL Fahrzeugbau
 personio	kultbude-gmbh	DE	Kultbude
 personio	kwco	-	kwco.jobs.personio.com
-personio	l-mobile	TN	L-mobile
+personio	l-mobile	-	L-mobile
 personio	l21s-gmbh	-	L21s
 personio	lablions-software-solutions-gmbh	DE	LABLIONS software & solutions GmbH
 personio	labrys-technologies-ltd	-	Labrys Technologies
@@ -1590,7 +1590,7 @@ personio	lichtwart	-	Lichtwart
 personio	lifelink-medical-gmbh	DE	MVZ Diranuk GmbH
 personio	lightbox-animation-studios	-	lightbox-animation-studios.jobs.personio.com
 personio	lisk	-	Lisk
-personio	loyalty-effect-gmbh	BG	LoyaltyEffect GmbH
+personio	loyalty-effect-gmbh	-	LoyaltyEffect GmbH
 personio	lpg	DE	lpg.jobs.personio.com
 personio	lplusp	-	L+P Immobilienbewertungs GmbH, a Newmark Company
 personio	lucas	DE	lucas.jobs.personio.com
@@ -1637,14 +1637,14 @@ personio	naturkost-weber	DE	Naturkost Ernst Weber GmbH
 personio	naturtreu	DE	NATURTREU
 personio	nau	GB	nau.jobs.personio.com
 personio	ndd-medizintechnik-ag	US	ndd Medizintechnik AG
-personio	neeyo	AT	neeyo Group
+personio	neeyo	-	neeyo Group
 personio	neoimpulse	DE	neoimpulse.jobs.personio.com
-personio	neptune-software	US	Neptune Software
+personio	neptune-software	-	Neptune Software
 personio	new	DE	new.jobs.personio.com
 personio	next-mobility-labs	-	Circunomics GmbH
 personio	nexwafe-1	-	Nexwafe
 personio	nfm	DE	NEUREUTER FAIR MEDIA GmbH
-personio	nfon	DE	NFON AG
+personio	nfon	-	NFON AG
 personio	ng-voice	DE	ng-voice GmbH
 personio	nia	DE	Nia Health GmbH
 personio	node-energy	-	node-energy.jobs.personio.com
@@ -1667,7 +1667,7 @@ personio	otto-chemie	-	OTTO-CHEMIE
 personio	own3d	AT	StreamTV Media GmbH
 personio	oxg	DE	OXG Glasfaser GmbH
 personio	p-e-g-einkaufs-und-betriebsgen-eg	DE	P.E.G. Einkaufs- und Betriebsgenossenschaft eG
-personio	pagestreet-legal-solutions-gmbh	DE	Pagestreet Legal Solutions
+personio	pagestreet-legal-solutions-gmbh	-	Pagestreet Legal Solutions
 personio	pannhorst	-	Pannhorst GmbH
 personio	patrick	GB	patrick.jobs.personio.com
 personio	peoplex	DE	PeopleX
@@ -1691,7 +1691,7 @@ personio	raceon	-	RaceOn
 personio	raya-diagnostics	DE	Raya-Diagnostics
 personio	rcslt	GB	rcslt.jobs.personio.com
 personio	rebike-mobility	-	Rebike Mobility GmbH
-personio	recup	DE	RECUP
+personio	recup	-	RECUP
 personio	reisenthel	DE	Reisenthel Accessoires GmbH & Co. KG
 personio	remazing-gmbh	DE	Remazing GmbH
 personio	restor	CH	restor.jobs.personio.com
@@ -1711,7 +1711,7 @@ personio	sailer-gmbh	DE	Sailer GmbH
 personio	salutem-solution-ohg	-	Viktilabs
 personio	samaipata	-	Samaipata
 personio	samhammer	DE	Samhammer
-personio	sammedia	NL	Sammedia
+personio	sammedia	-	Sammedia
 personio	saxpowergmbh	-	SAX Power GmbH
 personio	schiller	GB	schiller.jobs.personio.com
 personio	schnebel-it-systemhaus-gmbh	-	Schnebel IT-Systemhaus GmbH
@@ -1720,7 +1720,7 @@ personio	scrapbees	DE	SchrottBienen
 personio	secontec-gmbh	DE	Secontec
 personio	sgb-energie-gmbh	DE	SGB Energie GmbH
 personio	shield-tech-gmbh	DE	Shield Tech
-personio	sineng-electric-gmbh	DE	SINENG Electric
+personio	sineng-electric-gmbh	-	SINENG Electric
 personio	sinus-bfk	DE	Sinus
 personio	sla	-	SLA
 personio	sll-automotive-group	DE	2trde
@@ -1757,7 +1757,7 @@ personio	tesvolt-gmbh	DE	TESVOLT AG
 personio	teveo-gmbh	DE	TEVEO GmbH
 personio	the-information-lab	-	The Information Lab
 personio	thepeaklab	-	the peak lab. GmbH & Co. KG
-personio	timify	BG	Timify
+personio	timify	-	Timify
 personio	tme-associates	DE	TME Associates
 personio	tmsgmbh	DE	TMS Trademarketing Service GmbH
 personio	tngtech	DE	TNG Technology Consulting
@@ -1782,9 +1782,9 @@ personio	victoria	GB	victoria.jobs.personio.com
 personio	visiolab	US	VisioLab GmbH
 personio	vitbikes	DE	vitbikes.jobs.personio.com
 personio	viu-ventures	DE	VIU Eyewear
-personio	vivid	DE	Vivid
+personio	vivid	-	Vivid
 personio	vivira	DE	Vivira
-personio	vmray-gmbh	DE	VMRay GmbH
+personio	vmray-gmbh	US	VMRay GmbH
 personio	voltus	DE	Voltus GmbH
 personio	vrielmann	DE	Vrielmann GmbH
 personio	water	DE	water IT Security GmbH
@@ -1804,16 +1804,16 @@ personio	yourjobconsult	NL	Moederbedrijf
 personio	ypog-law	DE	YPOG
 recruitee	affideagroup	ES	Affidea BV
 recruitee	aftershoot	IN	Aftershoot
-recruitee	aidigital	US	AI Digital
-recruitee	aikidosecurity	BE	Aikido Security
+recruitee	aidigital	-	AI Digital
+recruitee	aikidosecurity	-	Aikido Security
 recruitee	allright3	UA	All Right
 recruitee	allshoretalent	US	Allshore Talent
 recruitee	allyourbi	NL	All Your BI
 recruitee	altscore	EC	Altscore
 recruitee	armstarkhandelsgmbh	DE	Armstark Handels-GmbH
 recruitee	auditdata	-	Auditdata
-recruitee	biztechlawyers	AU	Biztech Lawyers
-recruitee	career.dbfinancial.ae	IN	DB Financial
+recruitee	biztechlawyers	-	Biztech Lawyers
+recruitee	career.dbfinancial.ae	-	DB Financial
 recruitee	crossing	CH	cross-ING AG
 recruitee	curotec	US	Curotec
 recruitee	decircletalentpartner	US	deCircle
@@ -1829,23 +1829,23 @@ recruitee	happytails	NL	Happy Tails
 recruitee	hardrockdigital	US	Hard Rock Digital
 recruitee	holepunch	-	Holepunch
 recruitee	hostaway	PH	Hostaway
-recruitee	hudsonmanpower	IN	Hudson Manpower
+recruitee	hudsonmanpower	-	Hudson Manpower
 recruitee	hyand	DE	HyPlus Technology GmbH
-recruitee	hydrosat	LU	Hydrosat
+recruitee	hydrosat	-	Hydrosat
 recruitee	infoprolearning	IN	Infopro Learning
-recruitee	invoicefinance	DE	Floryn B.V.
+recruitee	invoicefinance	-	Floryn B.V.
 recruitee	jantellentjantellent	DE	Daniel Tellent
-recruitee	joinready	MX	Join ready
-recruitee	kodland	PL	Kodland
+recruitee	joinready	-	Join ready
+recruitee	kodland	-	Kodland
 recruitee	lekkerdichtbij	NL	Lekker Dichtbij
 recruitee	limeflight	-	LimeFlight
 recruitee	mailerlite	-	MailerLite
 recruitee	majorleaguehacking	US	Major League Hacking
 recruitee	mbagroup	-	Creator Group
 recruitee	medmehealth	CA	MedMe Health
-recruitee	mgid	UA	MGID
+recruitee	mgid	-	MGID
 recruitee	mindfulsouls	DE	Mindful Souls
-recruitee	mrmarinegroup	GR	Mr. Marine
+recruitee	mrmarinegroup	-	Mr. Marine
 recruitee	natuvion	DE	Natuvion GmbH
 recruitee	nextventures	MY	NEXT Ventures
 recruitee	novacard	MX	NOVACARD
@@ -1855,58 +1855,58 @@ recruitee	paralucent	CA	Paralucent
 recruitee	peterson	NL	Peterson
 recruitee	powerprozesse	DE	Powerprozesse
 recruitee	primion	DE	Primion Technology GmbH
-recruitee	pvcase	ES	PVcase
+recruitee	pvcase	-	PVcase
 recruitee	qualifyzegmbh	ES	Qualifyze GmbH
 recruitee	rbr	CA	RBR Ltd.
-recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	rentandroam	NL	Rent&Roam
 recruitee	resourcefultalentgroup	US	Resourceful Talent Group
-recruitee	samy1	ES	SAMY
+recruitee	samy1	-	SAMY
 recruitee	scholarshipowl	-	ScholarshipOwl
 recruitee	sequra	ES	SeQura
 recruitee	sfors	AE	Sfors
-recruitee	signode	IN	Signode
+recruitee	signode	-	Signode
 recruitee	singularitysales	DE	Singularitysales
 recruitee	singularitytalents	-	SingularityTalents
-recruitee	skycellag	IN	SkyCell AG
+recruitee	skycellag	-	SkyCell AG
 recruitee	smartercorp	CY	Smarter Corp
-recruitee	snapsoft	HU	SnapSoft Kft.
+recruitee	snapsoft	-	SnapSoft Kft.
 recruitee	somniosoftware	UY	Somnio Software
 recruitee	speedlinehub	CZ	SpeedlineHub
 recruitee	spocket	-	Spocket Inc
-recruitee	spro	CH	S-PRO
-recruitee	synera	DE	Synera GmbH
+recruitee	spro	-	S-PRO
+recruitee	synera	-	Synera GmbH
 recruitee	talentsam	ZA	Talent Sam
-recruitee	techbizglobal	MT	TechBiz Global GmbH
+recruitee	techbizglobal	-	TechBiz Global GmbH
 recruitee	techpartnerships	NL	Marketplace integrations
-recruitee	tether	GB	Tether Operations Limited
-recruitee	tgs	US	TransPerfect
-recruitee	timedoctor	CA	Time Doctor
-recruitee	toku	IN	Toku Ltd
+recruitee	tether	-	Tether Operations Limited
+recruitee	tgs	-	TransPerfect
+recruitee	timedoctor	-	Time Doctor
+recruitee	toku	-	Toku Ltd
 recruitee	trackman	DK	Trackman A/S
 recruitee	trafilea	AR	Trafilea
 recruitee	tylko	PL	Tylko
 recruitee	verticalcompute	FR	Vertical Compute
 recruitee	vertigis	DE	VertiGIS Group
-recruitee	voltairegroup	US	Voltaire Group
+recruitee	voltairegroup	-	Voltaire Group
 recruitee	wimexgruppe	DE	Wimex-Gruppe
 recruitee	wizdaa	PK	Wizdaa
 recruitee	wordbankllc	US	Wordbank
 recruitee	youngmountain	AT	young mountain marketing gmbh
-recruitee	yourcareer	IT	Recruitee ATS
+recruitee	yourcareer	-	Recruitee ATS
 recruitee	zelh	RS	Zelh
 recruitee	zoi	ES	Zoi
 teamtailor	adavoab	SE	Adavo AB
 teamtailor	ambitiousafrica	-	Ambitious.Africa
 teamtailor	ardonaghadvisory	GB	Everywhen
 teamtailor	b3consultingpoland	PL	B3 Consulting Poland
-teamtailor	bakkenbaeck	DE	Bakken & Bæck
+teamtailor	bakkenbaeck	-	Bakken & Bæck
 teamtailor	breweryinternationalswedenab	SE	Brewery International Sweden AB
 teamtailor	brutindia	IN	Brut India
 teamtailor	bryter	-	BRYTER
 teamtailor	cigames	-	CI Games
 teamtailor	citationgroup	GB	Citation Group
-teamtailor	clickstalentbv-1749060007	US	Clicks Talent
+teamtailor	clickstalentbv-1749060007	-	Clicks Talent
 teamtailor	coinscrap-1740146024	-	COINSCRAP FINANCE SL
 teamtailor	connecttalentsolutionsjobs	US	Connect Talent Solutions
 teamtailor	coverflex	PT	Coverflex
@@ -1917,15 +1917,15 @@ teamtailor	elavate	GB	Elavate
 teamtailor	elunic	DE	elunic AG
 teamtailor	exfluency-1746077743	-	Exfluency
 teamtailor	foodtel	-	Foodtel
-teamtailor	fromitcanwith	EG	Moontech
+teamtailor	fromitcanwith	-	Moontech
 teamtailor	frontrowgroup	US	Front Row Group
 teamtailor	fyghr	AR	FYG | For Your Growth
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
 teamtailor	gonggalaxy-1711637175	FR	GONG
 teamtailor	groupeguillin	FR	Groupe Guillin
-teamtailor	grupoclave	PE	Grupo Clave
+teamtailor	grupoclave	-	Grupo Clave
 teamtailor	gtecombv	NL	GTE
-teamtailor	hadronlabs	KR	Hadron Labs
+teamtailor	hadronlabs	-	Hadron Labs
 teamtailor	hampastudio	-	Hampa Studio
 teamtailor	hod-1737565813	ES	House Group
 teamtailor	hustle	AU	Hustle
@@ -1939,7 +1939,7 @@ teamtailor	ironhackers	ES	Ironhack
 teamtailor	jobsinfitness	GB	Jobs In. Fitness
 teamtailor	jooble	UA	Jooble
 teamtailor	kareschool	FR	Kare School
-teamtailor	keyrusgroup	FR	Keyrus Group
+teamtailor	keyrusgroup	-	Keyrus Group
 teamtailor	keyrususa	US	Keyrus USA
 teamtailor	kuori-1697626074	FI	Kuori
 teamtailor	lanternaeducation	-	Lanterna Education
@@ -1952,16 +1952,16 @@ teamtailor	medefer	GB	Medefer
 teamtailor	memobank	-	Memo Bank
 teamtailor	migranhjalpen	SE	Migränhjälpen
 teamtailor	nordictalent	-	Nordic Talent
-teamtailor	onhiresnew	US	OnHires
+teamtailor	onhiresnew	-	OnHires
 teamtailor	optdigital	NZ	Opt Digital
-teamtailor	owen	SE	Owen
+teamtailor	owen	-	Owen
 teamtailor	peakpath	-	PeakPath
 teamtailor	perceptio	CO	PERCEPTIO S.A.S
 teamtailor	pixiongames	-	Pixion Games
 teamtailor	qtech	ES	Q-Tech
 teamtailor	rdtingenieros	ES	RDT
 teamtailor	rekryteringsspecialisten	SE	Rekryteringsspecialisten
-teamtailor	remotepeople	CA	Remote People
+teamtailor	remotepeople	-	Remote People
 teamtailor	resourcify	-	Resourcify
 teamtailor	rzhrstudio	-	RZ HR Studio
 teamtailor	safeland	SE	Safeland
@@ -1970,17 +1970,16 @@ teamtailor	scaleclientsio	-	ScaleClients.io
 teamtailor	sendsafely	-	SendSafely
 teamtailor	sitecqualitygroup-1740063076	BE	SITEC Quality Group
 teamtailor	skandiamaklarna	SE	SkandiaMäklarna
-teamtailor	sophiesociety-1744788360	AR	Sophiesociety
+teamtailor	sophiesociety-1744788360	-	Sophiesociety
 teamtailor	spidersilk	AE	spiderSilk
 teamtailor	staysuregroup	GB	Staysure Group
 teamtailor	suessa	AR	Suessa
 teamtailor	svenskfast	SE	Svensk Fastighetsförmedling
-teamtailor	sweatcoin	GB	Sweatcoin
+teamtailor	sweatcoin	PT	Sweatcoin
 teamtailor	sybo	DK	SYBO
 teamtailor	teamcubate	RS	Teamcubate ApS
 teamtailor	teampilot-1737641916	SE	Teampilot
-teamtailor	tepegroup	DE	TePe Group
-teamtailor	theindiestone-demo-demo	-	The Indie Stone
+teamtailor	tepegroup	-	TePe Group
 teamtailor	topsalessrl	-	Topsales SRL
 teamtailor	transformtogether-1730125442	GB	Transform Together
 teamtailor	twlglobalservicessrl	RO	Talentwelove
@@ -1997,6 +1996,6 @@ teamtailor	webuyvintage	GB	WeBuyVintage
 teamtailor	weisstechnikfrance-1685692485	FR	Weiss Technik France
 teamtailor	wetworldenergysolutions	SE	Clear Sky touch
 teamtailor	wndyab	-	Wndy
-teamtailor	worksterjobs	PT	Workster Jobs
+teamtailor	worksterjobs	-	Workster Jobs
 teamtailor	yopa	GB	Yopa
 teamtailor	ystrategie	MA	Y Strategie

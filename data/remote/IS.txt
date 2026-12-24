@@ -1,35 +1,35 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
 ashby	Alchemi	US	Alchemi
-ashby	asymmetric.re	AR	asymmetric.re
+ashby	asymmetric.re	-	asymmetric.re
 ashby	attio	GB	Attio
-ashby	camunda	GB	Camunda
-ashby	Clipbook	US	Clipbook
-ashby	cohere	CA	Cohere
-ashby	connectly	AD	Connectly Inc
-ashby	crackenagi	GB	Cracken
+ashby	camunda	-	Camunda
+ashby	Clipbook	-	Clipbook
+ashby	cohere	-	Cohere
+ashby	connectly	US	Connectly Inc
+ashby	crackenagi	US	Cracken
 ashby	dash0	US	Dash0
-ashby	datafold	AD	Datafold
-ashby	dourolabs.xyz	US	Douro Labs
+ashby	datafold	-	Datafold
+ashby	dourolabs.xyz	-	Douro Labs
 ashby	drivewealth	US	DriveWealth
 ashby	dtact	NL	DTACT
 ashby	fieldmaterials	US	Field Materials Inc.
 ashby	finagra	IN	FinAgra
-ashby	founders-factory	GB	Founders Factory
-ashby	fundamental	ES	Fundamental
-ashby	glia	US	Glia
-ashby	GR8-TECH	CY	GR8_TECH
-ashby	hercules	US	Hercules
-ashby	hightouch-inc	US	Hightouch
+ashby	founders-factory	-	Founders Factory
+ashby	fundamental	US	Fundamental
+ashby	glia	-	Glia
+ashby	GR8-TECH	-	GR8_TECH
+ashby	hercules	-	Hercules
+ashby	hightouch-inc	-	Hightouch
 ashby	hirehire	GB	hirehire
-ashby	HRS	DE	HRS
+ashby	HRS	-	HRS
 ashby	jua	CH	Jua
 ashby	jupus	DE	JUPUS
 ashby	kimarutalent	US	KIMARU Talent
 ashby	Kota	IE	Kota
-ashby	lilt-production	IN	LILT (Production)
-ashby	linear	US	Linear
+ashby	lilt-production	-	LILT (Production)
+ashby	linear	-	Linear
 ashby	livekit	US	LiveKit
 ashby	magiceden	AU	Magic Eden
 ashby	meshy	US	Meshy LLC
@@ -37,11 +37,11 @@ ashby	nebuly	IT	Nebuly
 ashby	nevis	US	Nevis Wealth
 ashby	northflank.com	GB	Northflank
 ashby	notabene	US	Notabene
-ashby	onhires	CY	OnHires
-ashby	opsmill	AD	OpsMill
+ashby	onhires	-	OnHires
+ashby	opsmill	-	OpsMill
 ashby	parker	US	Parker Group Inc
-ashby	pencil	GB	Pencil
-ashby	percona	ES	Percona
+ashby	pencil	US	Pencil
+ashby	percona	-	Percona
 ashby	pocket	US	Pocket (YC W26)
 ashby	polygon-labs	US	Polygon Labs
 ashby	primer.io	ZA	Primer.io
@@ -50,93 +50,93 @@ ashby	river	US	River
 ashby	scoreplay	FR	ScorePlay
 ashby	simplestudy	PT	SimpleStudy
 ashby	solidgate	UA	Solidgate
-ashby	squads	AD	Squads
+ashby	squads	-	Squads
 ashby	supabase	US	Supabase
-ashby	testgorilla	NL	TestGorilla
+ashby	testgorilla	-	TestGorilla
 ashby	textyess	IT	TextYess
-ashby	teya	GB	Teya
+ashby	teya	-	Teya
 ashby	Tremendous	US	Tremendous
 ashby	trener-robotics	US	Trener
 ashby	vClusterLabs	US	vCluster Labs
-ashby	volta	GB	Volta
-ashby	wand-ai	US	Wand Synthesis AI Inc
-ashby	wayflyer	IE	Wayflyer
-ashby	wetravel	NL	WeTravel
-ashby	wincent	CZ	Wincent
+ashby	volta	-	Volta
+ashby	wand-ai	-	Wand Synthesis AI Inc
+ashby	wayflyer	-	Wayflyer
+ashby	wetravel	-	WeTravel
+ashby	wincent	-	Wincent
 greenhouse	541	GB	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
-greenhouse	affle	AD	Affle
+greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	AD	Naphora Games Group
-greenhouse	alpaca	CA	Alpaca
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
-greenhouse	bayasystems	US	Baya Systems
+greenhouse	bayasystems	-	Baya Systems
 greenhouse	bitmovin	US	Bitmovin
 greenhouse	boosta	UA	Boosta
-greenhouse	bybit	MY	Bybit
-greenhouse	calif	AD	Calif
-greenhouse	catawiki	NL	Catawiki
+greenhouse	bybit	-	Bybit
+greenhouse	calif	US	Calif
+greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
 greenhouse	colabsoftware	US	CoLab Software
 greenhouse	consensys	US	Consensys
-greenhouse	customerio	AR	Customer.io
+greenhouse	customerio	-	Customer.io
 greenhouse	databento	US	Databento
 greenhouse	doppel	US	Doppel
-greenhouse	easyship	GB	Easyship
-greenhouse	edb	AD	EDB
+greenhouse	easyship	-	Easyship
+greenhouse	edb	-	EDB
 greenhouse	eh2	US	Electric Hydrogen
-greenhouse	ethernovia	IN	Ethernovia, Inc.
+greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	form3	GB	Form3 - External
 greenhouse	genscript	US	GenScript/ProBio
 greenhouse	halcyon	US	Halcyon
 greenhouse	highmetric	US	NewRocket
-greenhouse	hops	AD	Hops
-greenhouse	hsogroupbv	NL	HSO Group B.V.
-greenhouse	humansignal	DE	HumanSignal
+greenhouse	hops	US	Hops
+greenhouse	hsogroupbv	-	HSO Group B.V.
+greenhouse	humansignal	-	HumanSignal
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	ipfabric	CZ	IP Fabric
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	DE	Kayzen
+greenhouse	kayzen	US	Kayzen
 greenhouse	mesh	US	Mesh
-greenhouse	minio	US	MinIO
-greenhouse	moovvhealthbv	AD	Moovv Health BV
-greenhouse	nearai	AD	Near AI
-greenhouse	nebius	US	Nebius
-greenhouse	nuitee	ES	Nuitée
-greenhouse	okx	SG	OKX
+greenhouse	minio	-	MinIO
+greenhouse	moovvhealthbv	-	Moovv Health BV
+greenhouse	nearai	-	Near AI
+greenhouse	nebius	-	Nebius
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
-greenhouse	peakdesign	AD	Peak Design
+greenhouse	peakdesign	-	Peak Design
 greenhouse	picarroinc	US	Picarro, Inc
 greenhouse	protonai	US	Proton.ai
 greenhouse	rapidsos	US	RapidSOS
-greenhouse	remotepeople	GB	Remote People
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	saasgroup	AD	saas.group
-greenhouse	seranking	AD	SE Ranking
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
+greenhouse	seranking	-	SE Ranking
 greenhouse	sharegate	CA	ShareGate
 greenhouse	sharegateen	CA	ShareGate- en
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	spotme	AD	SpotMe
-greenhouse	swordhealth	PT	Sword
-greenhouse	testlio	US	Testlio
-greenhouse	timeleft	ES	Timeleft
-greenhouse	tripledotstudios	PL	Tripledot Studios
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	spotme	US	SpotMe
+greenhouse	swordhealth	-	Sword
+greenhouse	testlio	-	Testlio
+greenhouse	timeleft	-	Timeleft
+greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	tulip	US	Tulip Interfaces
-greenhouse	twindo	AD	Twindo
+greenhouse	twindo	-	Twindo
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
-greenhouse	zencoder	AD	Zencoder
-greenhouse	zenrows	AD	Zenrows
-lever	rws	BR	RWS TrainAI
-lever	weloglobal	US	Welo Global
-personio	cycloid	GB	Cycloid
-recruitee	testerwork	US	Tester Work
-recruitee	tgs	US	TransPerfect
+greenhouse	zencoder	-	Zencoder
+greenhouse	zenrows	-	Zenrows
+lever	rws	-	RWS TrainAI
+lever	weloglobal	-	Welo Global
+personio	cycloid	-	Cycloid
+recruitee	testerwork	-	Tester Work
+recruitee	tgs	-	TransPerfect
 teamtailor	ebujobs	CH	EBU
 teamtailor	eerpoland	PL	EER Poland
-teamtailor	eworgmbh	GB	EWOR GmbH
-teamtailor	paysend	RS	Paysend
-teamtailor	recruit4work	ES	Recruit4Work SL
-workable	acclaro	US	Acclaro
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	paysend	GB	Paysend
+teamtailor	recruit4work	-	Recruit4Work SL
+workable	acclaro	-	Acclaro

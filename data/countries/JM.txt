@@ -1,13 +1,9 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	centerfield	JM	Centerfield
-ashby	clipboard	US	Clipboard
-ashby	hirehangar	ZA	Hire Hangar
-ashby	Scale%20Army%20Careers	EG	Scale Army Careers
-ashby	sellfire	US	Sellfire
-greenhouse	agency	US	Invisible Agency
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
-greenhouse	dept	US	DEPT®
+greenhouse	agency	-	Invisible Agency
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	dept	-	DEPT®
 greenhouse	jamaica	JM	Jamaica
 greenhouse	lhvuk	GB	LHV Bank
 greenhouse	liquidpersonnel	GB	Liquid Personnel
@@ -15,47 +11,38 @@ greenhouse	oosmanagementcorp	US	OOS Management Corp.
 greenhouse	plscareers	US	PLS
 greenhouse	pulse	GB	Pulse Healthcare
 greenhouse	virginactivelimited	GB	Virgin Active & KAUAI
-lever	destinationknot	US	Careers In Travel | Destination Planners
-lever	getwingapp	PH	Wing Assistant
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	affinity-travels	US	Affinity Travels
-manatal	assetara-limited	DE	Assetara Limited
+manatal	assetara-limited	-	Assetara Limited
 manatal	bocobay	AW	Bocobay
 manatal	caribbean-examinations-council	JM	Caribbean Examinations Council
-manatal	destinytravel	US	Destinytravel
+manatal	destinytravel	-	Destinytravel
 manatal	dime	JM	DIME Omnipayment Engine Ltd
 manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
-manatal	elevationtravelpartners	US	Genovaire Travel Group
+manatal	elevationtravelpartners	-	Genovaire Travel Group
 manatal	essence-journey	US	Essence Journey
-manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
-manatal	full-circle-agency	PK	Full Circle Agency
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	full-circle-agency	-	Full Circle Agency
 manatal	getaway-travel-agency	US	Getaway Travel Agency
 manatal	hbtravels	US	HB Travels
 manatal	hjbtravels	US	Hjbtravels
-manatal	hypr-service	PH	HYPR Service
+manatal	hypr-service	-	HYPR Service
 manatal	inspired-2	US	Inspired
-manatal	itc-worldwide-info	US	ITC WORLDWIDE
-manatal	kim-luxe-travel	GB	Kim Luxe Travel
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	kim-luxe-travel	-	Kim Luxe Travel
 manatal	kopp-travels	US	Kopp Travels
-manatal	manatal-264	US	Prestige Travel Agency by Mich
+manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	mountainviewtravel99	US	Mountainviewtravel99
 manatal	orba	JM	Orba
 manatal	princesshotelsjamaica	JM	Princess Hotels & Resorts
 manatal	rudybtravel	US	Rudybtravel
-manatal	sweet-carolina-travels	US	Sweet Carolina Travels
-manatal	tcm-group	MX	TCM Group
-manatal	thehivecareers	JM	thehivecareers.co
-manatal	xperiencexscapetravels	US	Xperience Xscape Travels
-personio	nfon	DE	NFON AG
-recruitee	rebootmonkey	US	RM Staffing B.V.
+manatal	sweet-carolina-travels	-	Sweet Carolina Travels
+manatal	tcm-group	-	TCM Group
+manatal	thehivecareers	-	thehivecareers.co
+manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+recruitee	rebootmonkey	-	RM Staffing B.V.
 teamtailor	estelingenieriayobrassa-1721654438	ES	Estel
-workable	community-sports-partners	CA	Community Sports Partners
-workable	cuso-international	CA	Cuso International
-workable	dentons-europe	PL	Dentons
-workable	hire-overseas	PH	Hire Overseas
-workable	huzzle	ZA	Huzzle
-workable	job-bridge-global-1	GB	Job Bridge Global
-workable	neowork	PH	NeoWork
-workable	pavago	PK	Pavago
-workable	rentokil-initial	IN	Rentokil Initial
-workable	toloka-ai	US	Mindrift
+workable	cuso-international	-	Cuso International
+workable	dentons-europe	-	Dentons
+workable	job-bridge-global-1	-	Job Bridge Global
+workable	rentokil-initial	-	Rentokil Initial

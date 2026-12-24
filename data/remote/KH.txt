@@ -1,18 +1,18 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	deepgram	US	Deepgram
-ashby	finch	US	Finch Care
-ashby	hightouch-inc	US	Hightouch
+ashby	finch	-	Finch Care
+ashby	hightouch-inc	-	Hightouch
 ashby	The%20Agency%20Fund	IN	The Agency Fund
 greenhouse	akuity	US	Akuity
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
-lever	tsmg	US	TSMG
-lever	weloglobal	US	Welo Global
-personio	neptune-software	US	Neptune Software
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
-workable	euromonitor	US	Euromonitor
-workable	intellecthq	AU	Intellect
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+personio	neptune-software	-	Neptune Software
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+workable	euromonitor	-	Euromonitor
+workable	intellecthq	-	Intellect
 workable	the-halo-trust	CO	The HALO Trust
 workable	two95-international-inc-3	MY	Two95 International Inc.

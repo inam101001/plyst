@@ -1,5 +1,5 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 lever	anchorage	US	Anchorage Digital
-lever	arbitrumfoundation	GB	Arbitrum Foundation
-recruitee	eworgmbh	US	EWOR GmbH
+lever	arbitrumfoundation	KY	Arbitrum Foundation
+recruitee	eworgmbh	-	EWOR GmbH

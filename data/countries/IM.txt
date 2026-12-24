@@ -1,16 +1,15 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 greenhouse	liquidpersonnel	GB	Liquid Personnel
 greenhouse	pulse	GB	Pulse Healthcare
 greenhouse	sbg	IM	Shuttleworth Botanic Garden
-greenhouse	wppmedia	GB	WPP Media
+greenhouse	wppmedia	-	WPP Media
 manatal	catalyst-labs	US	Catalyst Labs
-manatal	itproposal	NL	Itproposal
-recruitee	rebootmonkey	US	RM Staffing B.V.
-teamtailor	biotage-1708019070	US	Biotage
+manatal	itproposal	-	Itproposal
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	biotage-1708019070	-	Biotage
 teamtailor	boylesports	IE	BoyleSports
 teamtailor	italentplus	MT	iTalent PLUS
 teamtailor	operagroup	GG	Opera
-teamtailor	talentin	UA	Talentin
-workable	cxg	FR	CXG
+workable	cxg	-	CXG
 workable	vero-hr-ltd	GB	Vero HR Ltd

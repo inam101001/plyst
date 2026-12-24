@@ -1,24 +1,24 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	10xteam	GB	10x Team
-ashby	1password	CA	1Password
+# system	slug	country it mostly hires in	employer
+ashby	10xteam	-	10x Team
+ashby	1password	-	1Password
 ashby	1st%20Formations	GB	1st Formations
 ashby	3E	GB	3E
 ashby	9fin	GB	9fin
 ashby	Abound	GB	Abound
-ashby	abusix	DE	Abusix
-ashby	academia	GB	Academia.edu
+ashby	abusix	-	Abusix
+ashby	academia	-	Academia.edu
 ashby	accurx	GB	Accurx
-ashby	acentecom	LT	Acentecom
-ashby	actcareers	CN	Act
+ashby	acentecom	-	Acentecom
+ashby	actcareers	-	Act
 ashby	adaption	US	adaption
 ashby	adaptyv	CH	Adaptyv
 ashby	adclear	GB	Adclear
 ashby	adthena	GB	Adthena
 ashby	AeroVect	US	AeroVect
-ashby	aios	US	AIOS (YC W20/S21)
+ashby	aios	-	AIOS (YC W20/S21)
 ashby	airspeed	GB	Airspeed
-ashby	airwallex	US	Airwallex
+ashby	airwallex	-	Airwallex
 ashby	Alchemi	US	Alchemi
 ashby	alecto	GB	Alecto
 ashby	allica-bank	GB	Allica Bank
@@ -26,24 +26,24 @@ ashby	alta-ares	FR	Alta Ares
 ashby	amplitude	US	Amplitude
 ashby	Anima	GB	Anima
 ashby	ankar	GB	Ankar
-ashby	anyone-ai	AR	Anyone AI
-ashby	Aphex	CA	Aphex
+ashby	anyone-ai	-	Anyone AI
+ashby	Aphex	-	Aphex
 ashby	apollo	US	Apollo
 ashby	apollo-graphql	US	Apollo GraphQL
 ashby	aptura	GB	Aptura
 ashby	arcticrd	GB	Arctic Research and Development
-ashby	ARQ	US	ARQ
-ashby	arrive	GB	Arrive
+ashby	ARQ	-	ARQ
+ashby	arrive	-	Arrive
 ashby	artificial	GB	Artificial Labs
-ashby	Ashby	US	Ashby
+ashby	Ashby	-	Ashby
 ashby	astronomer	US	Astronomer
-ashby	asymmetric.re	AR	asymmetric.re
+ashby	asymmetric.re	-	asymmetric.re
 ashby	atominvest	GB	Atominvest
 ashby	attio	GB	Attio
 ashby	augur	GB	Augur Initiative Ltd
 ashby	august	US	August
 ashby	aveni	GB	Aveni
-ashby	axelera	EE	Axelera AI
+ashby	axelera	-	Axelera AI
 ashby	axle-careers	GB	Axle Energy
 ashby	baseten	US	Baseten
 ashby	bay	US	Bay AI
@@ -52,11 +52,11 @@ ashby	beamery	GB	Beamery
 ashby	Ben	GB	Ben
 ashby	benchling	US	Benchling
 ashby	beyondmath	GB	BeyondMath
-ashby	billups	CA	billups
+ashby	billups	-	billups
 ashby	birdie	GB	Birdie
-ashby	bjakcareer	GB	Bjak
+ashby	bjakcareer	-	Bjak
 ashby	blitzy	US	Blitzy
-ashby	blp-digital	DE	BLP Digital AG
+ashby	blp-digital	-	BLP Digital AG
 ashby	bobyard	US	Bobyard
 ashby	bodysoul	GB	Body & Soul Studios
 ashby	Bolter	GB	Bolter
@@ -64,59 +64,59 @@ ashby	boltz	GB	Boltz
 ashby	brainco	US	Brain Co.
 ashby	Braintrust	US	Braintrust
 ashby	brandlight	IL	Brandlight
-ashby	breakmark	CO	Breakmark
-ashby	brooklyn-health	US	Brooklyn Health
+ashby	breakmark	-	Breakmark
+ashby	brooklyn-health	-	Brooklyn Health
 ashby	bunch	DE	bunch
-ashby	bynder	NL	Bynder
-ashby	camunda	GB	Camunda
+ashby	bynder	-	Bynder
+ashby	camunda	-	Camunda
 ashby	carwow	GB	Carwow
-ashby	causaly	GB	Causaly
-ashby	centreforeffectivealtruism	GB	Centre for Effective Altruism
+ashby	causaly	-	Causaly
+ashby	centreforeffectivealtruism	-	Centre for Effective Altruism
 ashby	centuro-global-careers	GB	Centuro Global
-ashby	chainalysis-careers	US	Chainalysis
+ashby	chainalysis-careers	-	Chainalysis
 ashby	chalk	US	Chalk
-ashby	change	US	Change.org
+ashby	change	-	Change.org
 ashby	checkatrade	GB	Checkatrade
-ashby	checkout.com	GB	Checkout.com
-ashby	Chromatic	US	Chromatic
-ashby	Cint	US	Cint
+ashby	checkout.com	-	Checkout.com
+ashby	Chromatic	-	Chromatic
+ashby	Cint	-	Cint
 ashby	circuithub	GB	CircuitHub
 ashby	civicmarketplace	US	CivicMarketplace
 ashby	claimsorted	GB	ClaimSorted
-ashby	ClassPass	US	ClassPass
+ashby	ClassPass	-	ClassPass
 ashby	claylabs	US	Clay Labs
 ashby	cleo-2	GB	Cleo
-ashby	clickhouse	US	ClickHouse
+ashby	clickhouse	-	ClickHouse
 ashby	clickup	US	ClickUp
 ashby	clipboard	US	Clipboard
-ashby	Clipbook	US	Clipbook
-ashby	cloudbees	US	Cloudbees
+ashby	Clipbook	-	Clipbook
+ashby	cloudbees	-	Cloudbees
 ashby	cloudscaler	GB	Cloudscaler
 ashby	cmr.london	GB	Cooper Moss Rutland
 ashby	codat	GB	Codat
-ashby	coder	US	Coder
+ashby	coder	-	Coder
 ashby	coderabbit	US	CodeRabbit
-ashby	cognition	US	Cognition
-ashby	cohere	CA	Cohere
+ashby	cognition	-	Cognition
+ashby	cohere	-	Cohere
 ashby	comand-ai	FR	Comand AI
 ashby	companycam	US	CompanyCam
 ashby	compute-desk	GB	Compute Desk
-ashby	condukt	GB	condukt
-ashby	connectly	AD	Connectly Inc
+ashby	condukt	-	condukt
+ashby	connectly	US	Connectly Inc
 ashby	constructor	DE	Constructor
-ashby	contrast-security	GB	Contrast Security
+ashby	contrast-security	-	Contrast Security
 ashby	conveo	US	Conveo.ai
-ashby	crackenagi	GB	Cracken
+ashby	crackenagi	US	Cracken
 ashby	cribl	US	Cribl
-ashby	CUBE	GB	CUBE
-ashby	cuspai	GB	CuspAI
+ashby	CUBE	-	CUBE
+ashby	cuspai	-	CuspAI
 ashby	Cyberhaven	US	Cyberhaven
 ashby	cytix	GB	Cytix
-ashby	cytora.com	GB	Cytora
-ashby	dandy	US	Dandy
+ashby	cytora.com	US	Cytora
+ashby	dandy	-	Dandy
 ashby	dash0	US	Dash0
-ashby	datafold	AD	Datafold
-ashby	datatonic	GB	Datatonic
+ashby	datafold	-	Datafold
+ashby	datatonic	-	Datatonic
 ashby	DatologyAI	US	DatologyAI
 ashby	dayshape	GB	Dayshape
 ashby	deducta	GB	Deducta
@@ -124,203 +124,202 @@ ashby	deepgram	US	Deepgram
 ashby	Deepgram	US	Deepgram
 ashby	deepjudge	CH	DeepJudge
 ashby	DeepL	GB	DeepL
-ashby	delinea	US	Delinea
+ashby	delinea	-	Delinea
 ashby	delos-data	US	Delos Data Inc
-ashby	dentology	GB	Dentology
+ashby	dentology	-	Dentology
 ashby	dex	GB	Dex
-ashby	Dext-Careers	BG	Dext
+ashby	Dext-Careers	-	Dext
 ashby	Distyl	US	Distyl AI
-ashby	docebo	CA	Docebo
+ashby	docebo	-	Docebo
 ashby	docker	US	Docker
-ashby	doit	HK	Doit
+ashby	doit	-	Doit
 ashby	dotfile	FR	Dotfile
-ashby	dourolabs.xyz	US	Douro Labs
+ashby	dourolabs.xyz	-	Douro Labs
 ashby	drata	US	Drata
 ashby	drivewealth	US	DriveWealth
 ashby	dtact	NL	DTACT
 ashby	dualentry	US	DualEntry
 ashby	duffel	GB	Duffel
-ashby	duvo	GB	Duvo Inc
+ashby	duvo	-	Duvo Inc
 ashby	easysoft	PL	EasySoftGroup
 ashby	echeloncareers	SA	Echelon
 ashby	echo.ai	IL	Echo
-ashby	edited	BG	EDITED
+ashby	edited	-	EDITED
 ashby	egym	DE	EGYM
-ashby	elevenlabs	GB	ElevenLabs
-ashby	ElevenLabs	US	ElevenLabs
+ashby	elevenlabs	-	ElevenLabs
+ashby	ElevenLabs	-	ElevenLabs
 ashby	elliptic	US	Elliptic
 ashby	eloquentai	US	Eloquent AI
-ashby	ema	IN	Ema
-ashby	emagine	PL	emagine
+ashby	ema	-	Ema
+ashby	emagine	-	emagine
 ashby	epidemic-sound	SE	Epidemic Sound
 ashby	Escape	US	Escape Technologies
 ashby	euphoric	GB	Euphoric Global
-ashby	everai	MT	EverAI
-ashby	everfield	DE	Everfield
+ashby	everai	-	EverAI
+ashby	everfield	-	Everfield
 ashby	evervault	GB	Evervault
 ashby	exegy	US	Exegy
 ashby	extrac.ai	GB	ExTrac AI
 ashby	f2-ai	US	F2
 ashby	faculty	GB	Faculty
 ashby	fanvue.com	GB	Fanvue
-ashby	fence-finance	US	FENCE TECHNOLOGY INC
+ashby	fence-finance	-	FENCE TECHNOLOGY INC
 ashby	fieldguide	US	Fieldguide
 ashby	fieldmaterials	US	Field Materials Inc.
-ashby	filigran	FR	Filigran
+ashby	filigran	-	Filigran
 ashby	finagra	IN	FinAgra
 ashby	fireworks	US	Fireworks
-ashby	firstwork	GB	Firstwork
-ashby	flagright.com	GB	Flagright
+ashby	firstwork	-	Firstwork
+ashby	flagright.com	-	Flagright
 ashby	flagstone	GB	Flagstone
-ashby	flashpoint.io	GB	Flashpoint
+ashby	flashpoint.io	-	Flashpoint
 ashby	flipper	GB	Flipper
 ashby	flock	GB	Flock
-ashby	fonoa	GB	Fonoa
+ashby	fonoa	-	Fonoa
 ashby	forgd-ai	GB	forgd, inc.
 ashby	foundational	GB	Foundational
-ashby	founders-factory	GB	Founders Factory
+ashby	founders-factory	-	Founders Factory
 ashby	fractile	GB	Fractile
 ashby	freetrade	GB	Freetrade
-ashby	frontify	CH	Frontify
+ashby	frontify	-	Frontify
 ashby	fullstory	US	Fullstory
-ashby	fundamental	ES	Fundamental
+ashby	fundamental	US	Fundamental
 ashby	fundamentalXR	GB	fundamentalXR
 ashby	fundingcircle	GB	Funding Circle
-ashby	G2	IN	G2
-ashby	gainsight	US	Gainsight
+ashby	G2	-	G2
+ashby	gainsight	-	Gainsight
 ashby	gc-ai	US	GC AI
 ashby	GDI	GB	Global Development Incubator
 ashby	gearset	GB	Gearset
-ashby	gen-digital	US	Gen Digital Inc.
+ashby	gen-digital	-	Gen Digital Inc.
 ashby	genesis	US	Genesis
 ashby	genomics	GB	Genomics
 ashby	geordieai	US	Geordie AI
 ashby	getground	GB	GetGround
 ashby	GigaML	US	Giga
 ashby	gigaton	GB	Gigaton
-ashby	gigs	US	Gigs
-ashby	glia	US	Glia
+ashby	gigs	-	Gigs
+ashby	glia	-	Glia
 ashby	glot	GB	Glot
-ashby	goodmaven	GB	Good Maven
+ashby	goodmaven	JP	Good Maven
 ashby	goodstack	GB	Goodstack
-ashby	gorgias	CA	Gorgias
+ashby	gorgias	-	Gorgias
 ashby	goteleport	US	Teleport
-ashby	GR8-TECH	CY	GR8_TECH
-ashby	Graphitehq	MX	Graphite
-ashby	greenlight-workforce-solutions	US	GreenLight Workforce Solutions Inc
+ashby	GR8-TECH	-	GR8_TECH
+ashby	Graphitehq	-	Graphite
+ashby	greenlight-workforce-solutions	-	GreenLight Workforce Solutions Inc
 ashby	griffin	GB	Griffin
-ashby	growthprotocol	US	Growth Protocol
+ashby	growthprotocol	-	Growth Protocol
 ashby	handshake	US	Handshake
 ashby	happl	GB	Happl
 ashby	happyrobot.ai	US	Happyrobot Inc.
 ashby	hargreaves-lansdown	GB	Hargreaves Lansdown
 ashby	harmonic-security-inc	US	Harmonic Security, Inc
-ashby	Harrison.ai	US	Harrison.ai
+ashby	Harrison.ai	-	Harrison.ai
 ashby	harvey	US	Harvey
-ashby	hawk	DE	Hawk
-ashby	hawkeyeinnovations	GB	Hawk-Eye Innovations (HEI)
-ashby	hcompany	FR	H Company
-ashby	headout	IN	Headout
+ashby	hawk	-	Hawk
+ashby	hawkeyeinnovations	-	Hawk-Eye Innovations (HEI)
+ashby	hcompany	-	H Company
+ashby	headout	-	Headout
 ashby	Healthtech-1	GB	Healthtech-1
-ashby	heidihealth.com.au	AU	Heidi
+ashby	heidihealth.com.au	-	Heidi
 ashby	Helsing	DE	Helsing
-ashby	hercules	US	Hercules
+ashby	hercules	-	Hercules
 ashby	higgsfieldai	KZ	Higgsfield
-ashby	hightouch-inc	US	Hightouch
+ashby	hightouch-inc	-	Hightouch
 ashby	hims-and-hers	US	Hims & Hers
 ashby	hirehire	GB	hirehire
 ashby	hive-autonomy	GB	HIVE
 ashby	hived	GB	HIVED
 ashby	hiverge	GB	Hiverge Ltd
-ashby	hiya	US	Hiya
+ashby	hiya	-	Hiya
 ashby	hook	GB	Hook
-ashby	hopper	CA	Hopper
+ashby	hopper	-	Hopper
 ashby	horizon3ai	US	Horizon3 AI
 ashby	hozah	GB	Hozah
-ashby	HRS	DE	HRS
+ashby	HRS	-	HRS
 ashby	HUMAN	US	HUMAN
 ashby	humanoid	GB	Humanoid
-ashby	hyde	IN	Hyde
+ashby	hyde	-	Hyde
 ashby	hyperexponential	GB	hyperexponential
 ashby	i6	GB	i6 Group
 ashby	iambic-therapeutics	US	Iambic Therapeutics, Inc
-ashby	iceye	FI	ICEYE
-ashby	ideals	US	Ideals
+ashby	iceye	-	ICEYE
+ashby	ideals	-	Ideals
 ashby	illumio	US	Illumio
-ashby	immersivelabs	GB	Immersive
+ashby	immersivelabs	-	Immersive
 ashby	Improbable	GB	Improbable
 ashby	imubiosciences	GB	IMU Biosciences
 ashby	incident	US	incident.io
 ashby	Infinite%20Lambda	GB	Infinite Lambda
 ashby	infisical	US	Infisical
 ashby	Influxdata	GB	InfluxData
-ashby	inshur	US	Inshur
+ashby	inshur	-	Inshur
 ashby	instil	GB	Instil Software Ltd
 ashby	instructure	US	Instructure, Inc.
 ashby	investa	GB	Investa
-ashby	inworld-ai	US	Inworld
+ashby	inworld-ai	-	Inworld
 ashby	irissoftwaregroup	GB	IRIS
 ashby	ironcladhq	US	Ironclad
 ashby	isometric	GB	Isometric
 ashby	iterable	US	Iterable
 ashby	iwoca.co.uk	GB	iwoca
-ashby	jellyfishcareers	GB	Jellyfish
+ashby	jellyfishcareers	-	Jellyfish
 ashby	jigsaw	GB	Jigsaw Tech
 ashby	jobs-valence	US	Valence
 ashby	jua	CH	Jua
 ashby	jupus	DE	JUPUS
 ashby	juro	GB	Juro
 ashby	kaluza	GB	Kaluza
-ashby	kandou-ai	IN	Kandou AI
+ashby	kandou-ai	-	Kandou AI
 ashby	kayak	US	KAYAK
-ashby	Keyrock	BE	Keyrock
-ashby	kiddom	US	Kiddom
+ashby	Keyrock	-	Keyrock
 ashby	kimarutalent	US	KIMARU Talent
 ashby	klim	DE	Klim GmbH
 ashby	kong	US	Kong
 ashby	Kota	IE	Kota
 ashby	kraken.com	US	Kraken
-ashby	krakentech	JP	Kraken
-ashby	kyra	GB	Kyra
+ashby	krakentech	-	Kraken
+ashby	kyra	-	Kyra
 ashby	langchain	US	LangChain
-ashby	latentlabs	GB	Latent Labs
+ashby	latentlabs	-	Latent Labs
 ashby	lawhive	US	Lawhive
 ashby	lead-forensics	GB	Lead Forensics
 ashby	legal-500	GB	Legal 500
 ashby	lemfi	GB	LemFi
-ashby	Lemonade	IL	lemonade
-ashby	leovegasgroup	MT	LeoVegas Mobile Gaming Group
+ashby	Lemonade	-	lemonade
+ashby	leovegasgroup	-	LeoVegas Mobile Gaming Group
 ashby	lgads	US	LG Ad Solutions
 ashby	light-inc	GB	Light (finance platform)
 ashby	Lightdash	GB	Lightdash
 ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
 ashby	lilt-corporate	US	LILT
-ashby	lilt-production	IN	LILT (Production)
-ashby	limbic	GB	Limbic
+ashby	lilt-production	-	LILT (Production)
+ashby	limbic	-	Limbic
 ashby	lime	US	Lime
-ashby	linear	US	Linear
+ashby	linear	-	Linear
 ashby	livekit	US	LiveKit
 ashby	liveramp-inc	US	LiveRamp, Inc.
-ashby	localstack	GB	LocalStack
+ashby	localstack	CA	LocalStack
 ashby	lottie	GB	Lottie
 ashby	lovable	SE	Lovable
 ashby	loveholidays	GB	loveholidays
-ashby	lumaai	US	Luma
+ashby	lumaai	-	Luma
 ashby	lumai	GB	Lumai
 ashby	lupapets	GB	Lupa Pets
 ashby	lyrebird-health	AU	Lyrebird Health
 ashby	lyric	IN	Lyric
-ashby	M-KOPA	NG	M-KOPA
+ashby	M-KOPA	-	M-KOPA
 ashby	magentic	GB	Magentic
 ashby	magiceden	AU	Magic Eden
 ashby	maintainx	CA	MaintainX
 ashby	maki	FR	MakiPeople
 ashby	maneuver-marketing	SG	Maneuver Marketing
 ashby	manifest-os	US	Manifest OS
-ashby	Mapbox	US	Mapbox
+ashby	Mapbox	-	Mapbox
 ashby	marqeta-inc	US	Marqeta
 ashby	marshmallow	GB	marshmallow
-ashby	masabi	RO	Masabi
+ashby	masabi	-	Masabi
 ashby	mast	GB	Mast
 ashby	maya-htt	CA	Maya HTT
 ashby	mazedesign	US	Maze
@@ -329,80 +328,80 @@ ashby	menlosecurity	US	Menlo Security
 ashby	meshy	US	Meshy LLC
 ashby	metaview	US	Metaview
 ashby	meter	US	Meter
-ashby	midnite	CA	Midnite
+ashby	midnite	-	Midnite
 ashby	mimica	US	Mimica
-ashby	mindbody	US	Mindbody
+ashby	mindbody	-	Mindbody
 ashby	mistral.ai	FR	Mistral
-ashby	mitti	AU	Mitti
-ashby	monday.com	IL	monday.com
+ashby	mitti	-	Mitti
+ashby	monday.com	-	monday.com
 ashby	moneybox	GB	Moneybox
 ashby	montecarlo.ai	US	Monte Carlo
 ashby	morningconsult	US	Morning Consult
 ashby	moss	DE	Moss
 ashby	motorway	GB	Motorway
 ashby	MUBI	GB	MUBI
-ashby	multiplier-holdings	GB	Multiplier Holdings
+ashby	multiplier-holdings	-	Multiplier Holdings
 ashby	multiverse	GB	Multiverse
-ashby	mustardseed	GB	MustardSeed PMO
+ashby	mustardseed	-	MustardSeed PMO
 ashby	mymoneymatters	GB	My Money Matters
-ashby	n8n	DE	n8n
+ashby	n8n	US	n8n
 ashby	Natter	US	Natter
-ashby	neara	US	Neara
+ashby	neara	-	Neara
 ashby	nebuly	IT	Nebuly
-ashby	neko-health	US	Neko Health
+ashby	neko-health	-	Neko Health
 ashby	netboxlabs	US	NetBox Labs
-ashby	neudata	GB	Neudata
-ashby	neuralconcept	US	Neural Concept
-ashby	neurons-lab.com	PL	Neurons Lab
+ashby	neudata	-	Neudata
+ashby	neuralconcept	-	Neural Concept
+ashby	neurons-lab.com	US	Neurons Lab
 ashby	nevis	US	Nevis Wealth
 ashby	nevoya	US	Nevoya
 ashby	NewOrbit	GB	NewOrbit Space
 ashby	nexos-ai	LT	nexos-ai
 ashby	niantic-spatial	US	Niantic Spatial
-ashby	Nivoda	IN	Nivoda
+ashby	Nivoda	-	Nivoda
 ashby	nord-security	LT	Nord Security
 ashby	northflank.com	GB	Northflank
 ashby	nory	US	Nory
 ashby	notabene	US	Notabene
 ashby	nous	GB	Nous
-ashby	oaknorth	GB	OakNorth
+ashby	oaknorth	-	OakNorth
 ashby	obsidiansystems	US	Obsidian Systems
 ashby	odin	GB	Odin
-ashby	oh	GB	Oh
+ashby	oh	-	Oh
 ashby	olympus	GB	Olympus
 ashby	omaze	GB	Omaze
-ashby	Omnea	GB	Omnea
+ashby	Omnea	-	Omnea
 ashby	onestock	FR	OneStock
-ashby	onhires	CY	OnHires
+ashby	onhires	-	OnHires
 ashby	ontra	US	Ontra
 ashby	openai	US	OpenAI
 ashby	openai-deployment-company	US	OpenAI Deployment Company
 ashby	openclaw-foundation-inc	US	OpenClaw Foundation
-ashby	opsmill	AD	OpsMill
-ashby	optro	US	Optro
-ashby	orbital	GB	Orbital
+ashby	opsmill	-	OpsMill
+ashby	optro	-	Optro
+ashby	orbital	-	Orbital
 ashby	orbitalindustries	GB	Orbital
 ashby	oscilar	US	Oscilar
 ashby	outset	US	Outset
 ashby	oviva	CH	Oviva
 ashby	oxa	GB	Oxa
 ashby	paddle	GB	Paddle
-ashby	padlet	US	Padlet
-ashby	pairs	GB	Pairs
+ashby	padlet	-	Padlet
+ashby	pairs	US	Pairs
 ashby	pandektes	DK	Pandektes
 ashby	parker	US	Parker Group Inc
 ashby	patlytics	US	Patlytics, Inc.
-ashby	PaveBank	MY	Pave Bank
+ashby	PaveBank	-	Pave Bank
 ashby	Payward	US	Payward
 ashby	Pear-VC	US	Pear VC
-ashby	pebl	US	Pebl
+ashby	pebl	-	Pebl
 ashby	peek	MX	Peek
-ashby	pencil	GB	Pencil
-ashby	percona	ES	Percona
-ashby	Perk	ES	Perk
+ashby	pencil	US	Pencil
+ashby	percona	-	Percona
+ashby	Perk	-	Perk
 ashby	perplexity	US	Perplexity
 ashby	Perplexity	US	Perplexity
-ashby	phrase	GB	Phrase
+ashby	phrase	-	Phrase
 ashby	pikl	GB	Pikl
 ashby	plaid	US	Plaid
 ashby	plain	GB	Plain
@@ -410,8 +409,8 @@ ashby	platformed	GB	Platformed
 ashby	Plaud	US	Plaud
 ashby	plentific	GB	Plentific
 ashby	pleo	ES	Pleo
-ashby	pliant	DE	Pliant
-ashby	plumerai	GB	Plumerai
+ashby	pliant	-	Pliant
+ashby	plumerai	-	Plumerai
 ashby	pmmalliance	GB	Product Marketing Alliance
 ashby	pocket	US	Pocket (YC W26)
 ashby	pointr	US	Pointr
@@ -419,16 +418,16 @@ ashby	polygon-labs	US	Polygon Labs
 ashby	poolside	GB	Poolside
 ashby	PostHog	US	Posthog
 ashby	powerverse	GB	Powerverse
-ashby	pragmatike	US	Pragmatike
-ashby	preply	ES	Preply
+ashby	pragmatike	-	Pragmatike
+ashby	preply	-	Preply
 ashby	primer.io	ZA	Primer.io
 ashby	project-expedition	US	Project Expedition
 ashby	projecteleven	GB	Project Eleven
 ashby	projectsbyif	GB	Projects by IF
-ashby	ProvenirInc	US	Provenir Inc
+ashby	ProvenirInc	-	Provenir Inc
 ashby	qorelo	DE	Qorelo
 ashby	quantcast	US	Quantcast
-ashby	quantexa	GB	Quantexa
+ashby	quantexa	-	Quantexa
 ashby	quantum	GB	Quantum
 ashby	qumulo	US	Qumulo
 ashby	radiant	GB	Radiant
@@ -438,74 +437,74 @@ ashby	rapdev	US	RapDev
 ashby	raspberry	US	Raspberry AI
 ashby	ravio	GB	Ravio
 ashby	reacher	US	Reacher
-ashby	reactivemarkets	GB	Reactive Markets
+ashby	reactivemarkets	-	Reactive Markets
 ashby	red-gate	GB	Redgate
-ashby	redlygames	AT	Redly Games
+ashby	redlygames	-	Redly Games
 ashby	redpanda-data	US	Redpanda Data
-ashby	reedsy	GB	Reedsy
+ashby	reedsy	-	Reedsy
 ashby	relationrx	GB	relationrx
 ashby	replit	US	Replit
-ashby	reteam	US	Reteam
-ashby	revenuecat	US	RevenueCat
+ashby	reteam	-	Reteam
+ashby	revenuecat	-	RevenueCat
 ashby	rewind	CA	Rewind
-ashby	ria-money-transfer	US	Ria Money Transfer
+ashby	ria-money-transfer	-	Ria Money Transfer
 ashby	rillet	US	Rillet
 ashby	river	US	River
-ashby	roompricegenie	DE	RoomPriceGenie
+ashby	roompricegenie	-	RoomPriceGenie
 ashby	runna	GB	Runna
 ashby	runpod	US	Runpod
 ashby	runway-ml	US	Runway
 ashby	safe	CA	Safe Software
 ashby	sanity	US	Sanity
-ashby	sardine	US	Sardine
-ashby	saris-ai	CA	Saris AI
+ashby	sardine	-	Sardine
+ashby	saris-ai	GB	Saris AI
 ashby	SASH	SG	Singapore AI Safety Hub
 ashby	scarlet	GB	Scarlet
 ashby	scoreplay	FR	ScorePlay
 ashby	scribe	US	Scribe
 ashby	seccl	GB	Seccl
-ashby	semperis	IL	Semperis
-ashby	sensor-tower	US	Sensor Tower
+ashby	semperis	-	Semperis
+ashby	sensor-tower	-	Sensor Tower
 ashby	seon	HU	Seon
 ashby	seqera.io	ES	Seqera
 ashby	sequence	GB	Sequence
 ashby	sereact	DE	Sereact
 ashby	sfg20	GB	SFG20
 ashby	shield	US	Shield
-ashby	siena	AR	Siena AI
+ashby	siena	-	Siena AI
 ashby	Sievo	FI	Sievo
 ashby	sift	US	Sift
 ashby	siftstack	US	Sift Stack, Inc.
 ashby	signal-ai	GB	Signal AI
 ashby	simplestudy	PT	SimpleStudy
 ashby	singu	PL	SINGU
-ashby	sitecore	US	Sitecore
+ashby	sitecore	-	Sitecore
 ashby	Sitemate	AU	Sitemate
-ashby	SiteMinder	ES	SiteMinder
+ashby	SiteMinder	-	SiteMinder
 ashby	skin-analytics	GB	Skin Analytics Ltd
 ashby	skylo	US	Skylo Technologies
 ashby	smarkets	GB	Smarkets
 ashby	snowflake	US	Snowflake
-ashby	Snyk	US	Snyk
+ashby	Snyk	-	Snyk
 ashby	socket	US	Socket
 ashby	socure	US	Socure
 ashby	solidgate	UA	Solidgate
 ashby	solve.ai	GB	SolveAI
 ashby	Somnia-jobs	GB	Somnia
-ashby	sophos	IN	Sophos
-ashby	sosafe	DE	SoSafe
+ashby	sophos	-	Sophos
+ashby	sosafe	-	SoSafe
 ashby	sourcedev	GB	sourcedev
-ashby	sparta-commodities	GB	Sparta
-ashby	Speckle	GB	Speckle
-ashby	speechmatics	GB	Speechmatics
+ashby	sparta-commodities	-	Sparta
+ashby	Speckle	-	Speckle
+ashby	speechmatics	-	Speechmatics
 ashby	sphere	US	Sphere, Inc.
 ashby	spruce	GB	Spruce
-ashby	squads	AD	Squads
+ashby	squads	-	Squads
 ashby	stack-infrastructure-emea	IT	STACK Infrastructure EMEA
-ashby	stackone	GB	StackOne
+ashby	stackone	-	StackOne
 ashby	stacks	GB	Stacks
-ashby	starknetfoundation	GB	Starknet Foundation
-ashby	statsports-careers	GB	STATSports
+ashby	starknetfoundation	-	Starknet Foundation
+ashby	statsports-careers	-	STATSports
 ashby	stellarentertainment	GB	Stellar Entertainment Software Ltd
 ashby	stotles.com	GB	Stotles
 ashby	stratos	GB	STRATOS Technologies
@@ -513,21 +512,21 @@ ashby	Strava	US	Strava
 ashby	streetgroup	GB	Street Group
 ashby	stuut-ai	US	Stuut
 ashby	substack	US	Substack
-ashby	sugarai	US	SugarAI
+ashby	sugarai	-	SugarAI
 ashby	supabase	US	Supabase
-ashby	super.com	CA	Super.com
+ashby	super.com	-	Super.com
 ashby	supercell	FI	supercell
-ashby	supermodular.ai	DE	supermodular.ai
+ashby	supermodular.ai	-	supermodular.ai
 ashby	swap	GB	Swap
 ashby	sxaler	GB	Sxaler
-ashby	sylvera	GB	Sylvera
+ashby	sylvera	-	Sylvera
 ashby	symbiotic	GB	Symbiotic
 ashby	synthesia	GB	Synthesia
 ashby	tae-power-solutions	US	TAE Power Solutions
-ashby	taktile	US	Taktile
+ashby	taktile	-	Taktile
 ashby	talentful	US	Talentful
-ashby	Talos-Trading	GB	Talos
-ashby	tapcart	AU	Tapcart Inc.
+ashby	Talos-Trading	-	Talos
+ashby	tapcart	-	Tapcart Inc.
 ashby	tasman	GB	Tasman Analytics
 ashby	taxfix.com	DE	Taxfix
 ashby	Technimove	GB	Technimove
@@ -537,21 +536,21 @@ ashby	temporal	US	Temporal Technologies
 ashby	tenex	US	TENEX.AI
 ashby	terac	US	Terac
 ashby	tesslcareers	GB	Tessl
-ashby	testgorilla	NL	TestGorilla
+ashby	testgorilla	-	TestGorilla
 ashby	teton	DK	Teton.ai
 ashby	textyess	IT	TextYess
-ashby	teya	GB	Teya
+ashby	teya	-	Teya
 ashby	tgc	GB	The Generalist Company Ltd
-ashby	The-Flex	GB	The Flex
-ashby	the-rec-hub	GB	The Rec Hub
+ashby	The-Flex	DZ	The Flex
+ashby	the-rec-hub	-	The Rec Hub
 ashby	theflex	GB	The Flex
 ashby	thought-machine	PT	Thought Machine
 ashby	threataware	GB	ThreatAware
-ashby	tillo	GB	Tillo
+ashby	tillo	-	Tillo
 ashby	tin-can	US	Tin Can
 ashby	tonies	DE	tonies
-ashby	toogoodtogo	US	Too Good To Go
-ashby	trading212	GB	Trading212
+ashby	toogoodtogo	-	Too Good To Go
+ashby	trading212	-	Trading212
 ashby	tradinghub	GB	TradingHub
 ashby	trainline	GB	Trainline
 ashby	transficc	GB	TransFICC
@@ -564,50 +563,50 @@ ashby	trulioo	CA	Trulioo
 ashby	trustly	US	Trustly
 ashby	twelve-labs	KR	TwelveLabs
 ashby	uforce	GB	UFORCE
-ashby	uipath	US	UiPath
+ashby	uipath	-	UiPath
 ashby	ultralytics	GB	Ultralytics
 ashby	uncountable	US	Uncountable Inc.
 ashby	uniti	US	Uniti AI
 ashby	unity-advisory	GB	Unity Advisory
 ashby	unlikelyai	GB	UnlikelyAI
-ashby	upguard	AU	UpGuard Inc.
+ashby	upguard	-	UpGuard Inc.
 ashby	validio	SE	Validio
-ashby	vanta	US	Vanta
+ashby	vanta	-	Vanta
 ashby	vClusterLabs	US	vCluster Labs
 ashby	veezu	GB	Veezu
 ashby	vega	GB	Vega
-ashby	velocity	GB	Velocity
+ashby	velocity	-	Velocity
 ashby	Vendelux	US	Vendelux
 ashby	verda	FI	Verda
-ashby	verint	US	Verint
+ashby	verint	-	Verint
 ashby	vertical-aerospace	GB	Vertical Aerospace
-ashby	vertice	GB	Vertice
-ashby	verto	GB	Verto
+ashby	vertice	-	Vertice
+ashby	verto	-	Verto
 ashby	vinny	GB	Vinny
-ashby	vistar	GB	Vistar Media
+ashby	vistar	-	Vistar Media
 ashby	Vitesse	GB	Vitesse
 ashby	voize	DE	voize
 ashby	voleon	US	The Voleon Group
-ashby	volta	GB	Volta
+ashby	volta	-	Volta
 ashby	voyfai	DE	Voyfai
-ashby	vyn	GB	Vyn
-ashby	wand-ai	US	Wand Synthesis AI Inc
-ashby	Watershed	US	Watershed
-ashby	wayflyer	IE	Wayflyer
-ashby	wayve	US	Wayve
+ashby	vyn	-	Vyn
+ashby	wand-ai	-	Wand Synthesis AI Inc
+ashby	Watershed	-	Watershed
+ashby	wayflyer	-	Wayflyer
+ashby	wayve	-	Wayve
 ashby	wearebeyondsports	HU	Beyond Sports
-ashby	wetravel	NL	WeTravel
+ashby	wetravel	-	WeTravel
 ashby	whatnot	US	Whatnot
-ashby	whisk	PL	Whisk
+ashby	whisk	-	Whisk
 ashby	whitecircle	US	White Circle
-ashby	wincent	CZ	Wincent
-ashby	Windward	US	Windward
-ashby	wonderful	IL	Wonderful
+ashby	wincent	-	Wincent
+ashby	Windward	-	Windward
+ashby	wonderful	-	Wonderful
 ashby	wordsmith	GB	Wordsmith AI
 ashby	WRITER	US	WRITER
 ashby	xapien	GB	Xapien
-ashby	xbowcareers	US	XBOW
-ashby	xero	CA	Xero
+ashby	xbowcareers	-	XBOW
+ashby	xero	-	Xero
 ashby	xona-space	US	Xona Space Systems
 ashby	xyz-reality	US	XYZ Reality
 ashby	Zable	GB	Zable
@@ -616,46 +615,46 @@ ashby	zefr	US	Zefr
 ashby	zego	GB	Zego
 ashby	zilch	GB	Zilch
 ashby	zip	US	Zip
-ashby	zoe	GB	ZOE
+ashby	zoe	-	ZOE
 greenhouse	541	GB	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	abacus	US	ABACUS
 greenhouse	ably30	GB	Ably (UK)
-greenhouse	affirm	US	Affirm
-greenhouse	affle	AD	Affle
+greenhouse	affirm	-	Affirm
+greenhouse	affle	-	Affle
 greenhouse	ag1	US	AG1
 greenhouse	akersystems	GB	Aker Systems
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	AD	Naphora Games Group
-greenhouse	algolia	FR	Algolia
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	algolia	-	Algolia
 greenhouse	allego	US	Allego
-greenhouse	alpaca	CA	Alpaca
-greenhouse	alphasense	US	AlphaSense
+greenhouse	alpaca	JP	Alpaca
+greenhouse	alphasense	-	AlphaSense
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	apothecom	GB	ApotheCom
-greenhouse	appspace	CA	Appspace
+greenhouse	appspace	-	Appspace
 greenhouse	aq-international	GB	AQ International
 greenhouse	arcanaanalytics	IN	Arcana Analytics
 greenhouse	asg	US	ASG
 greenhouse	ashfieldmedcomms	GB	Ashfield MedComms
 greenhouse	astspacemobile	US	AST SpaceMobile
-greenhouse	aurosglobal	AU	Auros
+greenhouse	aurosglobal	-	Auros
 greenhouse	axon	US	Axon
-greenhouse	axonius	IL	Axonius
+greenhouse	axonius	-	Axonius
 greenhouse	backblaze	US	Backblaze External Website
 greenhouse	baringa	GB	Baringa
-greenhouse	bayasystems	US	Baya Systems
+greenhouse	bayasystems	-	Baya Systems
 greenhouse	beyondtrust	US	BeyondTrust
 greenhouse	bitmovin	US	Bitmovin
 greenhouse	bitwarden	US	Bitwarden
 greenhouse	bluefishai	US	Bluefish AI
 greenhouse	boosta	UA	Boosta
-greenhouse	brandwatch	GB	Brandwatch
+greenhouse	brandwatch	-	Brandwatch
 greenhouse	braze	US	Braze
-greenhouse	bybit	MY	Bybit
-greenhouse	calif	AD	Calif
-greenhouse	castrol	IN	Castrol
-greenhouse	catawiki	NL	Catawiki
+greenhouse	bybit	-	Bybit
+greenhouse	calif	US	Calif
+greenhouse	castrol	-	Castrol
+greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
 greenhouse	cision	US	Cision
 greenhouse	cobaltio	US	Cobalt
@@ -663,12 +662,11 @@ greenhouse	coinbase	US	Coinbase
 greenhouse	colabsoftware	US	CoLab Software
 greenhouse	consensys	US	Consensys
 greenhouse	controlplane	GB	ControlPlane
-greenhouse	convera	IN	Convera
-greenhouse	coreview	GB	CoreView
-greenhouse	cresta	US	Cresta
-greenhouse	customerio	AR	Customer.io
+greenhouse	convera	-	Convera
+greenhouse	coreview	-	CoreView
+greenhouse	cresta	-	Cresta
+greenhouse	customerio	-	Customer.io
 greenhouse	cutover	US	Cutover
-greenhouse	danieloconnellssons	US	DOC
 greenhouse	databento	US	Databento
 greenhouse	databricks	US	Databricks
 greenhouse	datadog	US	Datadog
@@ -676,15 +674,14 @@ greenhouse	dataiku	US	Dataiku
 greenhouse	daylightsecurity	US	Daylight Security
 greenhouse	dexory	US	Dexory
 greenhouse	digitalextremes	GB	Digital Extremes
-greenhouse	doitintl	CO	DoiT
+greenhouse	doitintl	-	DoiT
 greenhouse	dominodatalab	US	Domino Data Lab
-greenhouse	doppel	US	Doppel
-greenhouse	dotmatics	US	Dotmatics
+greenhouse	dotmatics	-	Dotmatics
 greenhouse	dremio	PT	Dremio
-greenhouse	druva	US	Druva
-greenhouse	easyship	GB	Easyship
+greenhouse	druva	-	Druva
+greenhouse	easyship	-	Easyship
 greenhouse	eclinicalsolutions	IN	eClinical Solutions
-greenhouse	edb	AD	EDB
+greenhouse	edb	-	EDB
 greenhouse	eh2	US	Electric Hydrogen
 greenhouse	elitetechnology	US	Elite Technology
 greenhouse	energyexemplarllc	IN	Energy Exemplar
@@ -692,100 +689,99 @@ greenhouse	ensono	IN	Ensono
 greenhouse	entrupy	IN	Entrupy
 greenhouse	eplusinc	US	ePlus Technology, inc.
 greenhouse	escribers	US	eScribers
-greenhouse	ethernovia	IN	Ethernovia, Inc.
+greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	everway	GB	Everway
 greenhouse	extrahopnetworks	US	ExtraHop
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	feedzai	PT	Feedzai
-greenhouse	feverup	ES	FeverUp
+greenhouse	feverup	-	FeverUp
 greenhouse	firesprite	GB	Firesprite
-greenhouse	five9	US	Five9
+greenhouse	five9	-	Five9
 greenhouse	fivetran	US	Fivetran
-greenhouse	flipdish	IE	Flipdish
+greenhouse	flipdish	-	Flipdish
 greenhouse	flyzipline	US	Zipline
 greenhouse	focalsystems	GB	Focal Systems
 greenhouse	form3	GB	Form3 - External
-greenhouse	forter	US	Forter
-greenhouse	freestar	GB	Freestar
+greenhouse	forter	-	Forter
+greenhouse	freestar	US	Freestar
 greenhouse	genscript	US	GenScript/ProBio
-greenhouse	gitlab	US	GitLab
-greenhouse	globalizationpartners	IE	G-P
-greenhouse	grafanalabs	US	Grafana Labs
+greenhouse	gitlab	-	GitLab
+greenhouse	globalizationpartners	-	G-P
+greenhouse	grafanalabs	-	Grafana Labs
 greenhouse	greenfields	IE	Greenfields
-greenhouse	gympass	BR	Wellhub
+greenhouse	gympass	-	Wellhub
 greenhouse	halcyon	US	Halcyon
 greenhouse	harborglobal	US	Harbor
 greenhouse	hiddenlayer	US	HiddenLayer
 greenhouse	highmetric	US	NewRocket
 greenhouse	honeycomb	US	Honeycomb.io
-greenhouse	hops	AD	Hops
-greenhouse	hostanalytics	US	Planful
-greenhouse	hsogroupbv	NL	HSO Group B.V.
+greenhouse	hops	US	Hops
+greenhouse	hostanalytics	-	Planful
+greenhouse	hsogroupbv	-	HSO Group B.V.
 greenhouse	hudl	US	Hudl
-greenhouse	humansignal	DE	HumanSignal
+greenhouse	humansignal	-	HumanSignal
 greenhouse	huntress	US	Huntress Labs
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	interviewengineering	AR	Interview Engineering
+greenhouse	interviewengineering	-	Interview Engineering
 greenhouse	ipfabric	CZ	IP Fabric
-greenhouse	janes	GB	Janes
-greenhouse	jensenhughes	US	Jensen Hughes
-greenhouse	jumio	IN	Jumio
+greenhouse	janes	-	Janes
+greenhouse	jensenhughes	-	Jensen Hughes
+greenhouse	jumio	-	Jumio
 greenhouse	justmarkets	CY	JustMarkets
 greenhouse	juullabs	US	Juul Labs
 greenhouse	kadmos3	GB	Kadmos
-greenhouse	karbon	AU	Karbon
-greenhouse	kayzen	DE	Kayzen
+greenhouse	karbon	-	Karbon
+greenhouse	kayzen	US	Kayzen
 greenhouse	keepersecurity	US	Keeper Security
-greenhouse	kickstarter	CN	Kickstarter PBC
-greenhouse	koboldmetals	US	KoBold Metals
+greenhouse	kickstarter	-	Kickstarter PBC
+greenhouse	koboldmetals	-	KoBold Metals
 greenhouse	komodohealth	US	Komodo Health
 greenhouse	launchdarkly	US	LaunchDarkly
 greenhouse	life360	US	Life360
 greenhouse	liftoff	US	Liftoff
-greenhouse	lokalise	GB	Lokalise
+greenhouse	lokalise	-	Lokalise
 greenhouse	madisonlogicinc	IN	Madison Logic
 greenhouse	memoryblue	US	memoryBlue
 greenhouse	mesh	US	Mesh
-greenhouse	minio	US	MinIO
+greenhouse	minio	-	MinIO
 greenhouse	moniepoint	NG	Moniepoint
 greenhouse	monzo	GB	Monzo
 greenhouse	monzoreferrals	GB	Referrals Only
-greenhouse	moovvhealthbv	AD	Moovv Health BV
-greenhouse	mozilla	DE	Mozilla
+greenhouse	moovvhealthbv	-	Moovv Health BV
+greenhouse	mozilla	-	Mozilla
 greenhouse	nasuni	IN	Nasuni
 greenhouse	ncinoinc	US	nCino, Inc.
-greenhouse	nearai	AD	Near AI
-greenhouse	nebius	US	Nebius
-greenhouse	netbrain	US	NetBrain
-greenhouse	newsweek	US	Newsweek
+greenhouse	nearai	-	Near AI
+greenhouse	nebius	-	Nebius
+greenhouse	newsweek	-	Newsweek
 greenhouse	nexgencloud	GB	NexGen Cloud
 greenhouse	nextroll	GB	NextRoll
-greenhouse	nice	US	NICE
+greenhouse	nice	-	NICE
 greenhouse	nmcareers	GB	NaturalMotion
 greenhouse	nmi	US	NMI
 greenhouse	nucleus	GB	Nucleus Global
-greenhouse	nuitee	ES	Nuitée
-greenhouse	oagaviationworldwide	GB	OAG Aviation Worldwide
+greenhouse	nuitee	-	Nuitée
+greenhouse	oagaviationworldwide	-	OAG Aviation Worldwide
 greenhouse	obsidiansecurity	US	Obsidian Security
 greenhouse	octopuslegacy	GB	Octopus Legacy
-greenhouse	okta	US	Okta
-greenhouse	okx	SG	OKX
-greenhouse	onespan	IN	OneSpan
+greenhouse	okta	-	Okta
+greenhouse	okx	-	OKX
+greenhouse	onespan	-	OneSpan
 greenhouse	ora	US	Ora
 greenhouse	pacvue	US	Pacvue
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
 greenhouse	partnerize	US	Partnerize
-greenhouse	peakdesign	AD	Peak Design
-greenhouse	pfm	US	Precision for Medicine
-greenhouse	phaidra	CA	Phaidra
+greenhouse	peakdesign	-	Peak Design
+greenhouse	pfm	-	Precision for Medicine
+greenhouse	phaidra	GB	Phaidra
 greenhouse	picarroinc	US	Picarro, Inc
 greenhouse	pingidentity	US	Ping Identity
 greenhouse	planetlabs	US	Planet
 greenhouse	plos	GB	Public Library of Science
-greenhouse	pqshield	GB	PQShield
+greenhouse	pqshield	-	PQShield
 greenhouse	precisionaq	US	Precision AQ
 greenhouse	precisionmedicinegroup	US	Precision Medicine Group
-greenhouse	prolific	US	Prolific
+greenhouse	prolific	-	Prolific
 greenhouse	prolificacademicltd	GB	Prolific Academic Ltd
 greenhouse	protonai	US	Proton.ai
 greenhouse	pulse	GB	Pulse Healthcare
@@ -794,95 +790,94 @@ greenhouse	quince	US	Quince
 greenhouse	rapidsos	US	RapidSOS
 greenhouse	recursionpharmaceuticals	US	Recursion
 greenhouse	reddit	US	Reddit
-greenhouse	redwoodsoftware	IN	Redwood Software
-greenhouse	remotepeople	GB	Remote People
+greenhouse	redwoodsoftware	-	Redwood Software
+greenhouse	remotepeople	-	Remote People
 greenhouse	renaissancelearning-emea	GB	Renaissance Learning EMEA APAC
 greenhouse	rhymetec	US	Rhymetec
 greenhouse	rithum	US	Rithum
 greenhouse	rithumliboard	US	Rithum LinkedIn Board
-greenhouse	riviamind1	US	Rivia Mind
-greenhouse	roboyo	IN	Roboyo
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	saasgroup	AD	saas.group
-greenhouse	salsify	PT	Salsify
+greenhouse	roboyo	-	Roboyo
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
+greenhouse	salsify	-	Salsify
 greenhouse	samsara	US	Samsara
 greenhouse	scileads	GB	SciLeads
 greenhouse	seatgeek	US	SeatGeek
-greenhouse	seranking	AD	SE Ranking
+greenhouse	seranking	-	SE Ranking
 greenhouse	sharegate	CA	ShareGate
 greenhouse	sharegateen	CA	ShareGate- en
 greenhouse	shipbobinc	US	ShipBob, Inc.
-greenhouse	sitimecorporation	US	SiTime
+greenhouse	sitimecorporation	-	SiTime
 greenhouse	slice	XK	Slice
 greenhouse	smartcatplatforminc	US	Smartcat
 greenhouse	solarwinds	US	SolarWinds
 greenhouse	sonicwall	IN	SonicWall
 greenhouse	sonyinteractiveentertainmentglobal	US	PlayStation Global
 greenhouse	sothebys	US	Sotheby's
-greenhouse	sourceability	HU	Sourceability
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	spotme	AD	SpotMe
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	spotme	US	SpotMe
 greenhouse	spycloud	US	SpyCloud
-greenhouse	stripe	US	Stripe
-greenhouse	strivacity	HU	Strivacity
+greenhouse	stripe	-	Stripe
+greenhouse	strivacity	-	Strivacity
 greenhouse	summittherapeutics	US	Summit Therapeutics
 greenhouse	suvoda	US	Suvoda
 greenhouse	swoogo	US	Swoogo
-greenhouse	swordhealth	PT	Sword
+greenhouse	swordhealth	-	Sword
 greenhouse	synack	US	Synack
-greenhouse	syndigo	IN	Syndigo
-greenhouse	tailscale	US	Tailscale
+greenhouse	syndigo	-	Syndigo
+greenhouse	tailscale	-	Tailscale
 greenhouse	tandemmoneylimited	GB	Tandem Bank
 greenhouse	tanium	US	Tanium
 greenhouse	tavily	US	Tavily
-greenhouse	teachforall	HK	Teach For All
-greenhouse	technologyadvice	US	TechnologyAdvice
-greenhouse	telnyx54	US	Telnyx
-greenhouse	testlio	US	Testlio
+greenhouse	teachforall	-	Teach For All
+greenhouse	technologyadvice	-	TechnologyAdvice
+greenhouse	telnyx54	-	Telnyx
+greenhouse	testlio	-	Testlio
 greenhouse	thequalitygroupgmbh2	DE	The Quality Group
 greenhouse	theweathercompany	US	The Weather Company
-greenhouse	timeleft	ES	Timeleft
-greenhouse	tracelinkinc	IN	TraceLink, Inc
-greenhouse	tripledotstudios	PL	Tripledot Studios
+greenhouse	timeleft	-	Timeleft
+greenhouse	tracelinkinc	US	TraceLink, Inc
+greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	triplewhale	US	Triple Whale
 greenhouse	tulip	US	Tulip Interfaces
-greenhouse	twilio	US	Twilio
-greenhouse	twindo	AD	Twindo
-greenhouse	typeform	GB	Typeform
+greenhouse	twilio	-	Twilio
+greenhouse	twindo	-	Twindo
+greenhouse	typeform	US	Typeform
 greenhouse	varicent	CA	Varicent
-greenhouse	veeamsoftware	US	Veeam Software
+greenhouse	veeamsoftware	-	Veeam Software
 greenhouse	veramed	IN	Veramed
 greenhouse	veriff	US	Veriff
-greenhouse	verve	US	Verve
+greenhouse	verve	-	Verve
 greenhouse	via	US	Via
 greenhouse	wekatest	US	WEKA
-greenhouse	wizinc	IL	Wiz, Inc.
+greenhouse	wizinc	-	Wiz, Inc.
 greenhouse	woolpert	US	Woolpert
 greenhouse	workera	GB	Workera AI
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	wunderkind	US	Wunderkind
 greenhouse	yoodliinc	US	Yoodli AI Roleplays
-greenhouse	yuso	BE	Yuso Website
-greenhouse	zencoder	AD	Zencoder
-greenhouse	zenrows	AD	Zenrows
-greenhouse	zinier	IN	Zinier
-greenhouse	zscaler	US	Zscaler
+greenhouse	yuso	-	Yuso Website
+greenhouse	zencoder	-	Zencoder
+greenhouse	zenrows	-	Zenrows
+greenhouse	zinier	-	Zinier
+greenhouse	zscaler	-	Zscaler
 greenhouse	zwift	US	Zwift
-greenhouse	zyngacareers	GB	Zynga
-lever	360learning	FR	360Learning
-lever	aavelabs	GB	Aave Labs
-lever	acceldata	IN	Acceldata
-lever	actian	FR	Actian Corporation
-lever	additionwealth	US	Addition
-lever	adunaglobal	PL	Aduna Global
-lever	airalo	GB	Airalo
+greenhouse	zyngacareers	-	Zynga
+lever	360learning	-	360Learning
+lever	aavelabs	-	Aave Labs
+lever	acceldata	-	Acceldata
+lever	actian	-	Actian Corporation
+lever	additionwealth	-	Addition
+lever	adunaglobal	-	Aduna Global
+lever	airalo	-	Airalo
 lever	airslate	PL	airSlate
 lever	ajax	UA	Ajax Systems
-lever	alimentiv-2	CA	Alimentiv
-lever	arbitrumfoundation	GB	Arbitrum Foundation
+lever	alimentiv-2	-	Alimentiv
+lever	arbitrumfoundation	KY	Arbitrum Foundation
 lever	avalerehealth	US	Avalere Health
-lever	bluecatnetworks	US	BlueCat
+lever	bluecatnetworks	-	BlueCat
 lever	boardintelligence	GB	Board Intelligence
 lever	canarytechnologies	US	Canary Technologies Corp
 lever	caseware	CA	Caseware
@@ -892,20 +887,20 @@ lever	Clearer	GB	Clearer.io
 lever	coalfire	US	Coalfire
 lever	collabora	GB	Collabora
 lever	controlup	US	ControlUp
-lever	coupa	CZ	Coupa Software, Inc.
-lever	crosslaketech	GB	Crosslake Technologies LLC
-lever	crypto-banter	AE	Crypto Banter
-lever	cyderes	IN	Cyderes
+lever	coupa	-	Coupa Software, Inc.
+lever	crosslaketech	US	Crosslake Technologies LLC
+lever	crypto-banter	ZA	Crypto Banter
+lever	cyderes	-	Cyderes
 lever	dataroid	TR	Dataroid
 lever	destinationknot	US	Careers In Travel | Destination Planners
 lever	drivetrain	IN	Drivetrain
-lever	enable	CA	Enable
+lever	enable	-	Enable
 lever	endpointclinical	IN	Endpoint Clinical
-lever	everbridge	US	Everbridge
-lever	firstup	GB	Firstup
+lever	everbridge	-	Everbridge
+lever	firstup	-	Firstup
 lever	floqast	US	FloQast
-lever	getwingapp	PH	Wing Assistant
-lever	ghsmartjobs	US	ghSMART
+lever	getwingapp	-	Wing Assistant
+lever	ghsmartjobs	-	ghSMART
 lever	gohighlevel	IN	HighLevel
 lever	gpdq	GB	GPDQ
 lever	GurobiOptimization	US	Gurobi Optimization
@@ -913,39 +908,39 @@ lever	h1	US	H1
 lever	infinitygroup	GB	INFINITY GROUP
 lever	ivcevidensia	GB	IVC
 lever	jumpcloud	IN	JumpCloud
-lever	kinsta	AU	Kinsta
+lever	kinsta	-	Kinsta
 lever	kitmanlabs	GB	Kitman Labs
-lever	kobie	US	Kobie Marketing
-lever	laminarprojects	GB	Laminar Projects
-lever	lionbridge	IN	Lionbridge
+lever	kobie	IN	Kobie Marketing
+lever	laminarprojects	-	Laminar Projects
+lever	lionbridge	-	Lionbridge
 lever	loadsmart	US	Loadsmart
-lever	magnetforensics	CA	Magnet Forensics
-lever	massive-rocket	BR	Massive Rocket
-lever	matillion	GB	Matillion
-lever	megaport	US	Megaport
+lever	magnetforensics	-	Magnet Forensics
+lever	massive-rocket	GB	Massive Rocket
+lever	matillion	-	Matillion
+lever	megaport	-	Megaport
 lever	merklescience	US	Merkle Science
 lever	metabase	US	Metabase
-lever	mistplay	US	Mistplay
+lever	mistplay	-	Mistplay
 lever	moonpay	US	MoonPay
-lever	octoenergy	GB	Octopus Energy Group
+lever	octoenergy	-	Octopus Energy Group
 lever	offchainlabs	US	Offchain
 lever	olo	GB	Olo
 lever	panopto	US	Panopto
 lever	penumbrainc	US	Penumbra
 lever	pexa	GB	PEXA Group
-lever	pigment	FR	Pigment
+lever	pigment	-	Pigment
 lever	pine-services	US	Pine Services Group
-lever	pioneer-services	GB	Powered by Pioneer
-lever	prima	IT	Prima
-lever	quantummetric	GB	Quantum Metric
+lever	pioneer-services	-	Powered by Pioneer
+lever	prima	-	Prima
+lever	quantummetric	-	Quantum Metric
 lever	rainfocus	US	RainFocus
-lever	revealtech	GB	Reveal Technology
+lever	revealtech	-	Reveal Technology
 lever	revinate	US	Revinate
 lever	sapiosciences	US	Sapio Sciences
 lever	saviynt	US	Saviynt
-lever	smithmicro	PT	Smith Micro Software, Inc.
-lever	sonatype	GB	Sonatype
-lever	sportalliance	PL	Sport Alliance GmbH
+lever	smithmicro	-	Smith Micro Software, Inc.
+lever	sonatype	-	Sonatype
+lever	sportalliance	-	Sport Alliance GmbH
 lever	Sprinto	IN	Sprinto
 lever	starcompliance	GB	StarCompliance
 lever	swiftconnect	US	SwiftConnect
@@ -953,71 +948,71 @@ lever	sysdig	US	Sysdig
 lever	thepieexecsearch	GB	The PIE Executive Search
 lever	titanwh	GB	Titan Wealth Holdings Limited
 lever	too-lost	US	Too Lost
-lever	toptal	US	Toptal
+lever	toptal	-	Toptal
 lever	traildsoftware	PH	Traildsoftware
-lever	tryjeeves	BR	Jeeves
-lever	tsmg	US	TSMG
-lever	valiantys	US	Valiantys
+lever	tryjeeves	-	Jeeves
+lever	tsmg	-	TSMG
+lever	valiantys	-	Valiantys
 lever	verygoodsecurity	US	VGS
-lever	weloglobal	US	Welo Global
+lever	weloglobal	-	Welo Global
 lever	wepclinical	US	WEP Clinical
-lever	wmg	IN	Warner Music Inc.
-lever	workwave	US	WorkWave
-lever	Zadara	IL	Zadara
+lever	wmg	-	Warner Music Inc.
+lever	workwave	-	WorkWave
+lever	Zadara	-	Zadara
 lever	Zeller	AU	Zeller
 lever	zencore	US	Zencore
 lever	zopa	GB	Zopa
-personio	1nce	DE	1NCE
-personio	acaps	GB	acaps.jobs.personio.com
+personio	1nce	-	1NCE
+personio	acaps	-	acaps.jobs.personio.com
 personio	allsaved	GB	Allsaved Ltd
 personio	amiqus	GB	Amiqus
 personio	blue-marine-foundation	GB	Blue Marine Foundation
-personio	bookboost	SE	Bookboost
+personio	bookboost	-	Bookboost
 personio	britishrowing	GB	Britishrowing
 personio	buildhollywood	GB	Buildhollywood
-personio	chrono24	DE	chrono24.jobs.personio.com
+personio	chrono24	-	chrono24.jobs.personio.com
 personio	cronofy	GB	Cronofy
-personio	cycloid	GB	Cycloid
+personio	cycloid	-	Cycloid
 personio	cyted	GB	Cyted
 personio	dmpc	GB	dmpc.jobs.personio.com
-personio	elokon-gmbh	DE	ELOKON Group
-personio	greencells-gmbh	RO	Greencells Group
-personio	hikrobot	NL	Hikrobot Europe
+personio	elokon-gmbh	-	ELOKON Group
+personio	greencells-gmbh	-	Greencells Group
+personio	hikrobot	-	Hikrobot Europe
 personio	holy	DE	holy.jobs.personio.com
-personio	metycle	DE	Metycle
+personio	metycle	-	Metycle
 personio	minor-figures	GB	Minor Figures
-personio	morgan-latif	GB	Morgan Latif B Corp
+personio	morgan-latif	-	Morgan Latif B Corp
 personio	naturemetrics	GB	NatureMetrics
-personio	output-sports	GB	Output Sports
-personio	pando	FR	Pando
+personio	output-sports	-	Output Sports
+personio	pando	-	Pando
 personio	powerfulmedical	SK	Powerfulmedical
 personio	smart-pa	GB	SmartPA
 personio	spectrum-life	GB	Spectrum Life
 personio	stelia	GB	Stelia
-personio	sungrow-emea	DE	Sungrow Europe
+personio	sungrow-emea	-	Sungrow Europe
 personio	testbusters	GB	Testbusters
 personio	thermoteknix	GB	Thermoteknix
 personio	tngtech	DE	TNG Technology Consulting
 personio	ultralytics	ES	Ultralytics
 personio	westwing	DE	Westwing
 recruitee	addepto	PL	Addepto
-recruitee	aegirmarine	NL	AEGIR-Marine
-recruitee	agaseurope	DE	A-Gas
-recruitee	aikidosecurity	BE	Aikido Security
-recruitee	anywhere365	ZA	AnywhereNow
+recruitee	aegirmarine	-	AEGIR-Marine
+recruitee	agaseurope	-	A-Gas
+recruitee	aikidosecurity	-	Aikido Security
+recruitee	anywhere365	-	AnywhereNow
 recruitee	bcngroup	GB	BCN Group
-recruitee	bitfinex	SV	Bitfinex
+recruitee	bitfinex	-	Bitfinex
 recruitee	bromcom	GB	Bromcom Computers Plc
-recruitee	careersdeltacapita	GB	Delta Capita
+recruitee	careersdeltacapita	-	Delta Capita
 recruitee	carlfriedrik	GB	Carl Friedrik
 recruitee	carlislemencap	GB	Carlisle Mencap
-recruitee	customssupport	DE	Customs Support Group
+recruitee	customssupport	-	Customs Support Group
 recruitee	decircletalentpartner	US	deCircle
 recruitee	decoded	GB	Decoded Limited
-recruitee	donna	DE	Donna
-recruitee	eichholtz	NL	Eichholtz
+recruitee	donna	-	Donna
+recruitee	eichholtz	-	Eichholtz
 recruitee	emplyfy	GB	Emplyfy
-recruitee	envipco	GB	Envipco
+recruitee	envipco	-	Envipco
 recruitee	gevgroupltd	US	GEV Wind Power
 recruitee	gravity9	PL	gravity9
 recruitee	hardrockdigital	US	Hard Rock Digital
@@ -1025,40 +1020,40 @@ recruitee	heim	GB	Heim
 recruitee	hometouch	GB	Hometouch
 recruitee	infomedijidoo	GE	INFOMEDIJI d.o.o.
 recruitee	infoprolearning	IN	Infopro Learning
-recruitee	insigniagroup	SK	Insignia Group
-recruitee	instagrid	FR	Instagrid
-recruitee	integratedsystemsevents	DE	Integrated Systems Events
+recruitee	insigniagroup	-	Insignia Group
+recruitee	instagrid	-	Instagrid
+recruitee	integratedsystemsevents	-	Integrated Systems Events
 recruitee	junolegal	GB	Juno
-recruitee	kinly	US	Kinly
-recruitee	korfinancial	AU	KOR Financial
-recruitee	marcusevanscareers	US	Marcus Evans
+recruitee	kinly	-	Kinly
+recruitee	korfinancial	-	KOR Financial
+recruitee	marcusevanscareers	-	Marcus Evans
 recruitee	medica	IE	Medica Group
-recruitee	megagrouptrade	NL	MegaGroup Tradeholding B.V.
+recruitee	megagrouptrade	-	MegaGroup Tradeholding B.V.
 recruitee	mj1	GB	M&J
 recruitee	oneventproductionco	GB	On Event Production Co.
 recruitee	payter	NL	Payter B.V.
 recruitee	perthyn	GB	Perthyn
 recruitee	psymplicity	GB	Psymplicity Healthcare
 recruitee	rentandroam	NL	Rent&Roam
-recruitee	roamlercareers	GB	Roamler
+recruitee	roamlercareers	-	Roamler
 recruitee	rwc	GB	RWC
-recruitee	signode	IN	Signode
-recruitee	snapsoft	HU	SnapSoft Kft.
+recruitee	signode	-	Signode
+recruitee	snapsoft	-	SnapSoft Kft.
 recruitee	stakesterlimited	GB	Stakester Limited
 recruitee	stefphilips	GB	Stef & Philips
-recruitee	testerwork	US	Tester Work
-recruitee	tether	GB	Tether Operations Limited
-recruitee	tgs	US	TransPerfect
+recruitee	testerwork	-	Tester Work
+recruitee	tether	-	Tether Operations Limited
+recruitee	tgs	-	TransPerfect
 recruitee	theconfigteamcareers	GB	The Config Team
 recruitee	theeventacademy	GB	The Event Academy
 recruitee	tritilitylimited	GB	Tritility Limited
 recruitee	trustflight	GB	TrustFlight
-recruitee	vacancies	GB	Arc
+recruitee	vacancies	-	Arc
 recruitee	visionariesclub	GB	Visionaries Club
-recruitee	yopeso	DE	Yopeso Romania SRL
-recruitee	zeotap	GB	Zeotap
+recruitee	yopeso	-	Yopeso Romania SRL
+recruitee	zeotap	-	Zeotap
 teamtailor	airshipinteractive	GB	Airship
-teamtailor	aleidogroup	CN	Aleido Group
+teamtailor	aleidogroup	-	Aleido Group
 teamtailor	amiculum	GB	Amiculum
 teamtailor	apprentifygroup	GB	Apprentify Group
 teamtailor	approvalmax	GB	ApprovalMax
@@ -1067,21 +1062,21 @@ teamtailor	axmed	ES	Axmed
 teamtailor	bachysoletanche-soil-engineering	GB	Soletanche Bachy UK Zone
 teamtailor	benefex	GB	Benifex
 teamtailor	bloqit	PT	Bloq.it
-teamtailor	bluprintx	GB	Bluprintx
+teamtailor	bluprintx	-	Bluprintx
 teamtailor	broadenmanagementpartners	GB	Broaden Management Partners
 teamtailor	bunnynet	SI	bunnynet
-teamtailor	cameramatics-1639649453	GB	CameraMatics
-teamtailor	ciliatech	DE	Ciliatech
+teamtailor	cameramatics-1639649453	-	CameraMatics
+teamtailor	ciliatech	-	Ciliatech
 teamtailor	cinnamonsoftware	GB	Cinnamon
 teamtailor	citationgroup	GB	Citation Group
-teamtailor	clickstalentbv-1749060007	US	Clicks Talent
-teamtailor	clunetech-transfermate	IE	CluneTech
+teamtailor	clickstalentbv-1749060007	-	Clicks Talent
+teamtailor	clunetech-transfermate	-	CluneTech
 teamtailor	codestone	GB	Codestone
-teamtailor	coinpoker	GB	CoinPoker
+teamtailor	coinpoker	-	CoinPoker
 teamtailor	corndel	GB	Corndel
 teamtailor	crimsonacademy	NZ	Crimson Academies
-teamtailor	davidkennedyrecruitment	GR	David Kennedy Recruitment
-teamtailor	dechra	US	Dechra
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	dechra	-	Dechra
 teamtailor	doccla-1743410889	GB	Doccla
 teamtailor	ebujobs	CH	EBU
 teamtailor	eerpoland	PL	EER Poland
@@ -1090,18 +1085,18 @@ teamtailor	electricalcompliancesafetyltd	GB	PTSG Electrical Safety Division
 teamtailor	electricalcompliancesafetyltd-ptsg-electrical-services	GB	PTSG Electrical Safety Division
 teamtailor	energysavingtrust	GB	Energy Saving Trust
 teamtailor	ensek	GB	ENSEK
-teamtailor	eskimi	RO	Eskimi
-teamtailor	eworgmbh	GB	EWOR GmbH
-teamtailor	goldstandard	CH	Gold Standard
+teamtailor	eskimi	-	Eskimi
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	goldstandard	-	Gold Standard
 teamtailor	harperjames	GB	Harper James
-teamtailor	hastensab	SE	Hästens
+teamtailor	hastensab	-	Hästens
 teamtailor	healthcaremanagement-1748525036	GB	Health & Care Management LTD (HCML)
 teamtailor	hertility	GB	Hertility
 teamtailor	huaweiuk	GB	Huawei R&D UK
 teamtailor	humnizenew	GB	Humnize
 teamtailor	impacthr	GB	Impact HR
 teamtailor	impsoftware	GB	IMP Software
-teamtailor	imsm	DE	IMSM
+teamtailor	imsm	-	IMSM
 teamtailor	indigoresearch	US	Indigo Research
 teamtailor	inpost	GB	InPost UK
 teamtailor	interruptlabs	GB	Interrupt Labs
@@ -1110,60 +1105,60 @@ teamtailor	k3capitalgroup-1747925234	GB	K3 Advisory Group
 teamtailor	k3capitalgroup-1747925234-kbs-corporate	GB	K3 Advisory Group
 teamtailor	kompan	GB	KOMPAN
 teamtailor	ladbiblegroup	GB	LADbible Group
-teamtailor	launchmetrics	GB	Launchmetrics
+teamtailor	launchmetrics	-	Launchmetrics
 teamtailor	lineten	GB	LineTen
-teamtailor	linical	AU	Linical
+teamtailor	linical	-	Linical
 teamtailor	livahealthcare	GB	Liva Healthcare
 teamtailor	lrgcareers	GB	LRG
-teamtailor	marisapeer	AE	Marisa Peer
+teamtailor	marisapeer	-	Marisa Peer
 teamtailor	maritimeandhealthcaregroup	GR	Maritime & Healthcare Group
-teamtailor	medius-1661844806	TN	Medius
-teamtailor	mindler	GB	Mindler
+teamtailor	medius-1661844806	-	Medius
+teamtailor	mindler	-	Mindler
 teamtailor	minervavirtualacademyltd	GB	Minerva Virtual Academy
 teamtailor	mintago	GB	Mintago
 teamtailor	mobysoft	GB	Mobysoft
 teamtailor	motherroot	GB	Mother Root
 teamtailor	moto	GB	Moto
 teamtailor	movera-1727257899	GB	Movera
-teamtailor	native	GB	Native
+teamtailor	native	-	Native
 teamtailor	nested	GB	Nested
 teamtailor	node4	GB	Node4
 teamtailor	nss	GB	PTSG Building Access Specialist
-teamtailor	orbia-orbia-building-infrastructure-wavin	US	Orbia
-teamtailor	orderyoyo	DE	OrderYOYO
-teamtailor	owen	SE	Owen
-teamtailor	paysend	RS	Paysend
+teamtailor	orbia-orbia-building-infrastructure-wavin	-	Orbia
+teamtailor	orderyoyo	-	OrderYOYO
+teamtailor	owen	-	Owen
+teamtailor	paysend	GB	Paysend
 teamtailor	personalgroup	GB	Personal Group
 teamtailor	pointer	GB	Pointer Ltd.
 teamtailor	praktika	GB	Praktika
-teamtailor	psc	AU	PSC Consulting
+teamtailor	psc	-	PSC Consulting
 teamtailor	psychuklimited	GB	Psychiatry UK
-teamtailor	pubitygroupltd	GB	Pubity Group Ltd
-teamtailor	qargo-1711385673	BE	Qargo
-teamtailor	quantumsurgical	FR	Quantum Surgical
+teamtailor	pubitygroupltd	-	Pubity Group Ltd
+teamtailor	qargo-1711385673	-	Qargo
+teamtailor	quantumsurgical	-	Quantum Surgical
 teamtailor	quorso	GB	Quorso
 teamtailor	radfieldhomecare	GB	Radfield Home Care
 teamtailor	reapit-internalcareers	GB	Reapit
-teamtailor	recruit4work	ES	Recruit4Work SL
-teamtailor	remotepeople	CA	Remote People
-teamtailor	revalue	GB	Revalue
-teamtailor	sagepublishing	IN	Sage
+teamtailor	recruit4work	-	Recruit4Work SL
+teamtailor	remotepeople	-	Remote People
+teamtailor	revalue	-	Revalue
+teamtailor	sagepublishing	-	Sage
 teamtailor	sanogenetics-1700496574	GB	Sano Genetics
-teamtailor	scissero	GB	Scissero
-teamtailor	securitas	SE	Securitas
-teamtailor	sinclair	NL	Sinclair
+teamtailor	scissero	ZA	Scissero
+teamtailor	securitas	-	Securitas
+teamtailor	sinclair	-	Sinclair
 teamtailor	smartestenergy	GB	SmartestEnergy
 teamtailor	snappyshopper	GB	Snappy Shopper
-teamtailor	sophiesociety-1744788360	AR	Sophiesociety
-teamtailor	sperton	NO	Sperton Global AS
+teamtailor	sophiesociety-1744788360	-	Sophiesociety
+teamtailor	sperton	-	Sperton Global AS
 teamtailor	stiltz-1706106824	GB	Stiltz Homelifts
 teamtailor	stirlingackroyd	GB	Stirling Ackroyd
-teamtailor	sweatcoin	GB	Sweatcoin
+teamtailor	sweatcoin	PT	Sweatcoin
 teamtailor	tabeo	GB	Tabeo
 teamtailor	tanglewoodgameslive-1744291072	GB	Tanglewood Games
-teamtailor	teamblue	CZ	team.blue Global
+teamtailor	teamblue	-	team.blue Global
 teamtailor	teamblueuk	GB	team.blue UK
-teamtailor	teamviewer	PT	TeamViewer Germany GmbH
+teamtailor	teamviewer	-	TeamViewer Germany GmbH
 teamtailor	teenagehelpline	GB	Youth4Youth Ltd
 teamtailor	tfscro	SE	TFS HealthScience
 teamtailor	theardonaghgroup	GB	The Ardonagh Group
@@ -1177,19 +1172,19 @@ teamtailor	ukics	GB	Acacium Group
 teamtailor	wearebulletproof	GB	Worknest Secure
 teamtailor	webuyvintage	GB	WeBuyVintage
 teamtailor	whoz	FR	Whoz
-teamtailor	wowcher-1676895404	GB	Wowcher
+teamtailor	wowcher-1676895404	-	Wowcher
 teamtailor	wrangu	GB	Wrangu
 teamtailor	yopa	GB	Yopa
 teamtailor	zunogroup	GB	Zuno Tech Group
 workable	abm-careers	GB	ABM UK
-workable	acclaro	US	Acclaro
-workable	action1	US	Action1
+workable	acclaro	-	Acclaro
+workable	action1	-	Action1
 workable	actionstep	US	Actionstep
 workable	ag-barr	GB	AG Barr
 workable	agt-group-1	GR	AGT Group
-workable	ai-acquisition	GB	AI Acquisition
-workable	aion	IN	AION
-workable	alex-staff-agency-careers	PL	Alex Staff Agency
+workable	ai-acquisition	-	AI Acquisition
+workable	aion	-	AION
+workable	alex-staff-agency-careers	-	Alex Staff Agency
 workable	alexander-dennis	GB	Alexander Dennis
 workable	allwynuk	GB	Allwyn UK
 workable	and-digital	GB	AND Digital
@@ -1197,140 +1192,140 @@ workable	aperture-london	GB	Aperture
 workable	arbor-education-3	GB	Arbor Education
 workable	astrid-entertainment	GB	Astrid Entertainment
 workable	aurora-3	US	AURORA
-workable	avomind	DE	Avomind
+workable	avomind	-	Avomind
 workable	bask-health-1	US	Bask Health
 workable	biffa	GB	Biffa Waste Services
 workable	bridges-ltd-careers	GB	Bridges Electrical Engineers
 workable	britishecologicalsociety	GB	British Ecological Society
-workable	capitex	AE	Capitex
+workable	capitex	-	Capitex
 workable	centre-for-information-resilience	GB	Centre for Information Resilience
-workable	civica-uk-ltd-1	IN	Civica
+workable	civica-uk-ltd-1	-	Civica
 workable	climax-studios	GB	Climax Studios
-workable	clinigen	US	Clinigen
+workable	clinigen	-	Clinigen
 workable	connectad	GB	ConnectAd
 workable	convosphere	GB	Convosphere
 workable	costello-medical	GB	Costello Medical
-workable	crewai	US	CrewAI
-workable	crossbordertalents	PT	Cross Border Talents
+workable	crewai	-	CrewAI
+workable	crossbordertalents	-	Cross Border Talents
 workable	culligan-uk-limited	GB	Culligan UK limited
 workable	customs4trade	BE	Customs4trade
 workable	d2b-1	PH	D2B
-workable	deblock	PT	Deblock
+workable	deblock	-	Deblock
 workable	decentralized-masters	US	Decentralized Masters
-workable	decisal	GB	Decisal
-workable	deep-science-ventures	GB	Deep Science Ventures
+workable	decisal	-	Decisal
+workable	deep-science-ventures	US	Deep Science Ventures
 workable	delphi-care-solutions	GB	Delphi Care Solutions
-workable	dentons-europe	PL	Dentons
+workable	dentons-europe	-	Dentons
 workable	df-capital	GB	DF Capital
-workable	disco	GB	DISCO
+workable	disco	-	DISCO
 workable	dispel	US	Dispel
-workable	division50	US	division50
+workable	division50	-	division50
 workable	doctor-care-anywhere	GB	Doctor Care Anywhere
 workable	driftrock	GB	Driftrock Limited
 workable	edenconveyancing	GB	Eden Conveyancing
 workable	eight-and-four	GB	eight&four
-workable	emerging-travel-group	AM	Emerging Travel Group
-workable	enermech	US	EnerMech
+workable	emerging-travel-group	-	Emerging Travel Group
+workable	enermech	-	EnerMech
 workable	envirogen-group-uk-limited	US	Envirogen
 workable	environment-bank	GB	Environment Bank
 workable	equus-software	GB	Equus Software
 workable	evolution-recruitment-solutions	GB	Evolution Recruitment Solutions
-workable	excelerate360	GB	Excelerate360
-workable	exus	PH	EXUS
-workable	fe-fundinfo	GB	FE fundinfo
-workable	feeldco	GB	Feeld
+workable	excelerate360	-	Excelerate360
+workable	exus	-	EXUS
+workable	fe-fundinfo	-	FE fundinfo
+workable	feeldco	-	Feeld
 workable	flexcompute	US	Flexcompute Inc.
-workable	flosum	US	Flosum
-workable	fme-us-llc	GB	fme Life Sciences
+workable	flosum	-	Flosum
+workable	fme-us-llc	-	fme Life Sciences
 workable	fuseenergy	GB	Fuse Energy
 workable	futureplc	GB	Future Publishing
 workable	g-mass	GB	G MASS
 workable	gatekeeper-3	CA	Gatekeeper
-workable	gearup2success-1	US	GearUp2Success
+workable	gearup2success-1	GB	GearUp2Success
 workable	genetec-inc	CA	Genetec
 workable	getellipsis	GB	Ellipsis Marketing LTD
 workable	ghostlifestyle	GB	GHOST
-workable	goglobal	RO	GoGlobal
-workable	gramian	CH	Gramian Consulting Group
+workable	goglobal	-	GoGlobal
+workable	gramian	-	Gramian Consulting Group
 workable	green-man-gaming	GB	Green Man Gaming
-workable	gridlines	IN	Gridlines
-workable	gunnebo-entrance-control	IN	Gunnebo Entrance Control
-workable	hack-the-box-ltd	GB	Hack The Box
-workable	hire-resolve-the-top-recruitment-agency	US	Hire Resolve.com
+workable	gridlines	-	Gridlines
+workable	gunnebo-entrance-control	-	Gunnebo Entrance Control
+workable	hack-the-box-ltd	-	Hack The Box
+workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
 workable	holiday-extras	GB	Holiday Extras
-workable	hsi-1	GB	HSI
-workable	huble	DE	Huble
-workable	huzzle	ZA	Huzzle
-workable	impact-clients	US	Impact Clients
+workable	hsi-1	-	HSI
+workable	huble	-	Huble
+workable	huzzle	-	Huzzle
+workable	impact-clients	-	Impact Clients
 workable	infomineo	MA	Infomineo
 workable	infopro-digital	GB	Infopro Digital Services Limited
-workable	infosys-consulting-europe	GB	Infosys Consulting - Europe
-workable	instanda	GB	INSTANDA
-workable	intellecthq	AU	Intellect
-workable	intelligentchange	GB	Intelligent Change
-workable	intertek	IT	Intertek
+workable	infosys-consulting-europe	-	Infosys Consulting - Europe
+workable	instanda	-	INSTANDA
+workable	intellecthq	-	Intellect
+workable	intelligentchange	-	Intelligent Change
+workable	intertek	-	Intertek
 workable	islacare	GB	Isla
 workable	itg	GB	Inspired Thinking Group (ITG)
 workable	karntek	GB	Karntek
-workable	keywords-intl1	IN	Keywords Studios
-workable	koin-limited	AU	Koin Limited
+workable	keywords-intl1	-	Keywords Studios
+workable	koin-limited	-	Koin Limited
 workable	koothjobs	US	Kooth
 workable	lakeside-software	US	Lakeside Software
-workable	laundryheap-2	GB	Laundryheap
-workable	leenaai	US	Leena AI
+workable	laundryheap-2	-	Laundryheap
+workable	leenaai	-	Leena AI
 workable	lgbt-great	GB	LGBT Great
 workable	logistics-uk	GB	Logistics UK
-workable	marcura	GB	Marcura
+workable	marcura	-	Marcura
 workable	marshalls	GB	Marshalls PLC
-workable	marys-meals	GB	Mary's Meals International
+workable	marys-meals	-	Mary's Meals International
 workable	mathspace	AU	Mathspace
-workable	max-accelerate	AE	MaxAccelerate
+workable	max-accelerate	-	MaxAccelerate
 workable	max-borges-agency	US	Max Borges Agency
 workable	mediaradar	US	MediaRadar
 workable	megagen-implants	GB	Megagen Implants
 workable	methods	GB	Methods Business and Digital Technology
 workable	micro-bit-educational-foundation	GB	Micro:bit Educational Foundation
-workable	mint-studios	GB	Mint Studios
+workable	mint-studios	-	Mint Studios
 workable	mmdsmart-ltd	BG	MMDSmart Ltd
 workable	moonshot	GB	Moonshot
 workable	moreton-capital-partners	MX	Moreton Capital Partners
 workable	muchbetteradventures	GB	Much Better Adventures
 workable	mythwright	GB	Mythwright
-workable	nalamoney	AE	NALA
+workable	nalamoney	-	NALA
 workable	nology	GB	_nology
-workable	omilia-natural-language-solutions-ua-ltd	GR	Omilia
-workable	organox	GB	OrganOx
+workable	omilia-natural-language-solutions-ua-ltd	-	Omilia
+workable	organox	-	OrganOx
 workable	ortushealth	GB	Ortus Health
-workable	oversee-1	US	Oversee
-workable	pairedrecruiting	MX	Paired
+workable	oversee-1	-	Oversee
+workable	pairedrecruiting	-	Paired
 workable	panic-stations	GB	Panic Stations
-workable	pavago	PK	Pavago
-workable	payabl	CY	payabl.
+workable	pavago	-	Pavago
+workable	payabl	-	payabl.
 workable	peoplecert	GR	PEOPLECERT
-workable	peopleworth	ZA	peopleworth
+workable	peopleworth	-	peopleworth
 workable	persuit-1	US	PERSUIT
-workable	petlab-co	GB	PetLabCo.
+workable	petlab-co	-	PetLabCo.
 workable	pharmacy2u	GB	Pharmacy2U
 workable	phoenix-software	GB	Phoenix Software
-workable	pixelogicmedia	ZA	Pixelogic Media Partners, LLC
+workable	pixelogicmedia	-	Pixelogic Media Partners, LLC
 workable	plainconcepts	ES	Plain Concepts
-workable	popmenu	BR	Popmenu
+workable	popmenu	-	Popmenu
 workable	portless	US	Portless
 workable	private-secretary-group	GB	Private Secretary Group
 workable	propello-cloud	GB	Propello Cloud
-workable	prosci	MX	Prosci
-workable	qodea	PH	Beyond
+workable	prosci	-	Prosci
+workable	qodea	-	Beyond
 workable	quanticate	IN	Quanticate
 workable	quilter-financial-planning	GB	Quilter Financial Planning
-workable	raspberrypifoundation	GB	Raspberry Pi Foundation
-workable	re7-capital	FR	Re7 Capital
-workable	realpython	CA	Real Python
+workable	raspberrypifoundation	-	Raspberry Pi Foundation
+workable	re7-capital	-	Re7 Capital
+workable	realpython	-	Real Python
 workable	releaf-uk	GB	Releaf
 workable	rhoworld	US	Rho Inc
 workable	ripjar	GB	Ripjar
 workable	rockstar-3	US	Rockstar
-workable	runware	GB	Runware
-workable	salescaptain	GB	SalesCaptain
+workable	runware	-	Runware
+workable	salescaptain	-	SalesCaptain
 workable	samacoaching	GB	Sama
 workable	sasmar	MT	SASMAR
 workable	secondnature	GB	Second Nature
@@ -1338,8 +1333,8 @@ workable	seeq	US	Seeq
 workable	sefirst	GB	Sustainable Energy First
 workable	selecta	GB	Selecta
 workable	sentec	US	Sentec
-workable	sideinc	PT	Side
-workable	simprints	CH	Simprints
+workable	sideinc	-	Side
+workable	simprints	-	Simprints
 workable	skiller-whale	GB	Skiller Whale
 workable	soar-with-us	GB	Soar With Us
 workable	solarcareersuk	GB	Solar Careers UK
@@ -1347,34 +1342,34 @@ workable	soracom	JP	SORACOM
 workable	spotted-zebra	GB	Spotted Zebra
 workable	stitch-consulting-services-inc	US	Stitch Consulting Services, Inc.
 workable	survey-solutions-2	GB	Survey Solutions
-workable	sweat-pants-agency	CA	Sweat Pants Agency
+workable	sweat-pants-agency	-	Sweat Pants Agency
 workable	sword-group	GB	Sword Group
 workable	tekenable	IE	TEKenable
-workable	ten-group	GB	Ten Group
+workable	ten-group	-	Ten Group
 workable	the-halo-trust	CO	The HALO Trust
 workable	the-pure-gold-company-1	GB	The Pure Gold Company
 workable	toloka-ai	US	Mindrift
-workable	trade-nation	GB	Trade Nation
-workable	trivium	US	Trivium
+workable	trade-nation	-	Trade Nation
+workable	trivium	-	Trivium
 workable	ttech	GB	T-Tech
-workable	tyk-technologies	CA	Tyk Technologies
+workable	tyk-technologies	-	Tyk Technologies
 workable	ubteam	GB	Universal Business Team
 workable	umed	GB	uMed
 workable	universalquantum	GB	Universal Quantum
-workable	uptalent-dot-i-o	CO	Uptalent.io
-workable	valsoft-corp	CA	Valsoft Corporation
-workable	valutico-2	CA	Valutico
-workable	veracross	AU	Veracross
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	valsoft-corp	-	Valsoft Corporation
+workable	valutico-2	-	Valutico
+workable	veracross	-	Veracross
 workable	vero-hr-ltd	GB	Vero HR Ltd
 workable	vestd	GB	Vestd
-workable	vinmar-international	US	Vinmar International
+workable	vinmar-international	-	Vinmar International
 workable	vitabiotics	GB	Vitabiotics
-workable	volga-partners	GB	Volga Partners
+workable	volga-partners	-	Volga Partners
 workable	walletconnect	GB	WalletConnect
 workable	wattbike-1	GB	Wattbike
 workable	wearekk	GB	The KK Group
-workable	weekday-1	IN	Weekday AI
+workable	weekday-1	-	Weekday AI
 workable	wifi-tribe	GB	WiFi Tribe
 workable	wifinity-4	GB	Wifinity
-workable	xenon7	US	Xenon7
+workable	xenon7	-	Xenon7
 workable	zoopla	GB	Zoopla

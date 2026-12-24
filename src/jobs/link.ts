@@ -1,5 +1,5 @@
 // A link the person pasted. plyst reads it once, unless it leads to a board it never reads.
-import { isBlocked, type Net } from "./net.ts";
+import { BlockedError, isBlocked, type Net } from "./net.ts";
 import { detect, FeedError, system } from "./systems.ts";
 import { text } from "./xml.ts";
 
@@ -62,7 +62,8 @@ export async function readLink(net: Net, address: string): Promise<Pasted> {
   const feed = detect(url);
   if (feed?.job) {
     try {
-      const jobs = await system(feed.system)!.read(net, feed.slug);
+      // A link can lead to an ad its employer left off the list, so the whole feed is looked through.
+      const jobs = await system(feed.system)!.read(net, feed.slug, true);
       const job = jobs.find((one) => one.id === feed.job || names(one.url, feed.job!));
       if (!job) return { ...link, closed: true };
       return { ...link, title: job.title.trim(), company: job.company ?? feed.slug, place: job.places.join("; ") || null };
@@ -71,7 +72,14 @@ export async function readLink(net: Net, address: string): Promise<Pasted> {
       if (!(error instanceof FeedError)) throw error;
     }
   }
-  const reply = await net.get(url);
+  let reply;
+  try {
+    reply = await net.get(url);
+  } catch (error) {
+    // A short link can lead on to a board plyst never reads.
+    if (error instanceof BlockedError) return { ...link, unread: true };
+    throw error;
+  }
   if (reply.status === 404 || reply.status === 410) return { ...link, closed: true };
   if (reply.status !== 200) return { ...link, unread: true };
   const job = posting(reply.body);

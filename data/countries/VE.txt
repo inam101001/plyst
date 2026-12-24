@@ -1,174 +1,97 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
-ashby	Agent	MX	Agent
+# system	slug	country it mostly hires in	employer
 ashby	aghanim	PT	Aghanim
-ashby	agility.io	AR	Agility IO
-ashby	andotechnologies	AR	Ando Technologies, Inc
-ashby	asymmetric.re	AR	asymmetric.re
-ashby	atomic-invest	US	Atomic Invest
-ashby	breakmark	CO	Breakmark
-ashby	clickhouse	US	ClickHouse
-ashby	codex	AR	Codex
-ashby	constructor	DE	Constructor
-ashby	devsavant	AR	DevSavant Inc.
-ashby	dtact	NL	DTACT
-ashby	easysoft	PL	EasySoftGroup
-ashby	empirical	MX	Empirical
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
+ashby	devsavant	-	DevSavant Inc.
+ashby	empirical	-	Empirical
 ashby	every-io	US	Every.io
-ashby	lemlist	FR	lemlist
-ashby	mobilefirst	AR	The Mobile-First Company
-ashby	newform	US	Newform
-ashby	nexus.xyz	AR	Nexus
-ashby	oden-technologies	AR	Oden Technologies
-ashby	oneleet	US	Oneleet
-ashby	onhires	CY	OnHires
-ashby	Outsmart	US	Outsmart
-ashby	partsbase	US	PartsBase Inc.
-ashby	Pocket%20Worlds	AR	Pocket Worlds
-ashby	polygon-labs	US	Polygon Labs
+ashby	oden-technologies	US	Oden Technologies
 ashby	rehire	AR	Rehire
-ashby	river	US	River
-ashby	simetrik	AR	Simetrik
-ashby	skyflow	US	Jobs
-ashby	squads	AD	Squads
-ashby	supabase	US	Supabase
-ashby	testgorilla	NL	TestGorilla
-ashby	tradeify	US	Tradeify
-ashby	wagmo	US	Wagmo
-ashby	wetravel	NL	WeTravel
-ashby	whippy	US	Whippy
-greenhouse	84674th44metrea9999	US	Metrea
-greenhouse	acklenavenue	AR	Acklen Avenue
-greenhouse	admios	AR	Admios Jobs
-greenhouse	agency	US	Invisible Agency
-greenhouse	alpaca	CA	Alpaca
-greenhouse	alphalion	CO	Alphalion
-greenhouse	altisales	AR	AltiSales
-greenhouse	amplemarket	US	Amplemarket
+greenhouse	admios	-	Admios Jobs
 greenhouse	apiphani	US	apiphani
-greenhouse	arionkoder	AR	Arionkoder
+greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	authenticbrandsgroup	US	Authentic Brands Group
-greenhouse	axial	AR	Axial
+greenhouse	authenticbrandsgroup	-	Authentic Brands Group
+greenhouse	axial	-	Axial
 greenhouse	baltimoreorioles	US	Baltimore Orioles
-greenhouse	bybit	MY	Bybit
-greenhouse	canonical	UG	Canonical
-greenhouse	clara	BR	Clara
+greenhouse	canonical	-	Canonical
+greenhouse	clara	-	Clara
 greenhouse	cleartelligence	US	Cleartelligence
-greenhouse	cloudbeds	MX	Cloudbeds
-greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
-greenhouse	coderoad	AR	CodeRoad
-greenhouse	cookunity	US	CookUnity
-greenhouse	cresteo	AR	Cresteo
-greenhouse	customerio	AR	Customer.io
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
 greenhouse	dataiku	US	Dataiku
-greenhouse	doitintl	CO	DoiT
-greenhouse	edb	AD	EDB
-greenhouse	encora10	PE	Encora
+greenhouse	edb	-	EDB
+greenhouse	encora10	-	Encora
 greenhouse	energyexemplarllc	IN	Energy Exemplar
-greenhouse	engine	US	Engine
-greenhouse	enumerate	US	Enumerate
-greenhouse	factored	AR	Factored
-greenhouse	freshprints	PH	Fresh Prints
-greenhouse	futurhealth	AR	Futurhealth
+greenhouse	factored	-	Factored
+greenhouse	futurhealth	US	Futurhealth
 greenhouse	goalhonduras	VE	GOAL Honduras
-greenhouse	homeward	AR	Homeward
-greenhouse	invgate	AR	InvGate
-greenhouse	kayzen	DE	Kayzen
-greenhouse	launchpadtechnologiesinc	AR	Launchpad Technologies
-greenhouse	launchpotato	US	Launch Potato
-greenhouse	lifted	AR	Lifted
+greenhouse	homeward	US	Homeward
+greenhouse	invgate	-	InvGate
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	medialabaiinc	AR	MediaLab.AI Inc.
-greenhouse	metroveincenters	US	Metro Vein Centers
-greenhouse	minitab	US	Minitab
-greenhouse	miqdigital	CN	MiQ Digital
-greenhouse	monks	US	Monks
-greenhouse	nimblegravity	US	Nimble Gravity
+greenhouse	medialabaiinc	-	MediaLab.AI Inc.
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
 greenhouse	nix	UA	N-iX
-greenhouse	nortal	AR	Nortal
+greenhouse	nortal	US	Nortal
 greenhouse	nscaleoperationsukltd	US	Nscale
-greenhouse	nttdatausa	CR	NTT DATA, Europe & LATAM, Branch in USA, Inc.
-greenhouse	okx	SG	OKX
-greenhouse	ondofinance	US	Ondo Finance
-greenhouse	opswat	US	OPSWAT
-greenhouse	ora	US	Ora
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
 greenhouse	ordergroove	US	Ordergroove
-greenhouse	particle41llc	IN	Particle41
-greenhouse	perform-careers	BR	Total Performance Consulting
-greenhouse	phdata	US	phData
+greenhouse	perform-careers	-	Total Performance Consulting
 greenhouse	planitroillc	US	PlanITROI LLC
-greenhouse	plative	US	Plative
-greenhouse	privateidentity	AR	Private Identity
-greenhouse	protonai	US	Proton.ai
-greenhouse	qventus	US	Qventus
-greenhouse	realtimeboardglobal	JP	Miro
-greenhouse	remotepeople	GB	Remote People
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	sezzle	CO	Sezzle
-greenhouse	sourceability	HU	Sourceability
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	staged	US	KKR
-greenhouse	stripe	US	Stripe
-greenhouse	telnyx54	US	Telnyx
-greenhouse	testlio	US	Testlio
+greenhouse	plative	CA	Plative
+greenhouse	privateidentity	US	Private Identity
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sezzle	-	Sezzle
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	stripe	-	Stripe
+greenhouse	telnyx54	-	Telnyx
 greenhouse	thoropass	US	Thoropass
 greenhouse	toloka	US	Toloka
-greenhouse	twindo	AD	Twindo
-greenhouse	unispace	US	Unispace
+greenhouse	unispace	-	Unispace
 greenhouse	unybrands	US	unybrands
 greenhouse	veriff	US	Veriff
-greenhouse	warburgpincusllc	GB	Warburg Pincus LLC
-greenhouse	welearn	AR	WeLearn
-greenhouse	xebialatam	AR	LATAM
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
+greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
-greenhouse	zinier	IN	Zinier
-lever	getwingapp	PH	Wing Assistant
-lever	ircagroup	US	Irca Group
+lever	ircagroup	-	Irca Group
 lever	redsox	US	Boston Red Sox
 lever	zartis	IE	Zartis
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
-manatal	assetara-limited	DE	Assetara Limited
-manatal	ataraxismgmt	PH	Ataraxis
-manatal	bigtoone-2	BO	Bigtoone
-manatal	bluehilldevs	CR	Bluehill Devs
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	ataraxismgmt	-	Ataraxis
+manatal	bigtoone-2	-	Bigtoone
+manatal	bluehilldevs	-	Bluehill Devs
 manatal	expoempleo-online	VE	Expoempleo.online
-manatal	fh-collective	ES	FH Collective Academy
+manatal	fh-collective	-	FH Collective Academy
 manatal	go-lean-health	PH	Go Lean Health
 manatal	happyagencies	AR	Happy Agencies
-manatal	hiretidal	PH	Tidal
-manatal	m365connect	IN	M365Connect
+manatal	hiretidal	-	Tidal
+manatal	m365connect	-	M365Connect
 manatal	mexo	MX	Mexo
-manatal	operationsarmy-careers	PH	OperationsArmy
-manatal	pro-coffee-gear	PH	Pro Coffee Gear
-manatal	scale-jet	UA	ScaleJet
+manatal	operationsarmy-careers	-	OperationsArmy
+manatal	pro-coffee-gear	-	Pro Coffee Gear
+manatal	scale-jet	-	ScaleJet
 manatal	seamlessassist	US	Seamlessassist
-manatal	solu	AR	#Solu
-manatal	stayd-collective	US	Stayd Collective
+manatal	solu	-	#Solu
+manatal	stayd-collective	-	Stayd Collective
 manatal	tmapp-jobs	CO	T-mapp Jobs
 manatal	tutalentoweb	VE	TuTalentoWeb
-manatal	we-are-tims	VE	We are Tims
-recruitee	bitfinex	SV	Bitfinex
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	theacareer	CO	The A Career
-teamtailor	dolead	US	Dolead
+manatal	we-are-tims	-	We are Tims
+recruitee	rebootmonkey	-	RM Staffing B.V.
 teamtailor	estelingenieriayobrassa-1721654438	ES	Estel
-teamtailor	impactinitiatives	CD	IMPACT Initiatives
-teamtailor	latinolegends-1745873191	MX	Latino Legends
-workable	community-sports-partners	CA	Community Sports Partners
+teamtailor	impactinitiatives	-	IMPACT Initiatives
 workable	eramtalent-1	SA	Eram Talent
 workable	freelance-latin-america	VE	Freelance Latin America
-workable	hi-jobs	VE	Handicap International
-workable	intellecthq	AU	Intellect
-workable	lago-1	PH	Lago
-workable	neowork	PH	NeoWork
-workable	pairedrecruiting	MX	Paired
-workable	pavago	PK	Pavago
-workable	toloka-ai	US	Mindrift
-workable	uptalent-dot-i-o	CO	Uptalent.io
-workable	valatam	CO	Valatam
-workable	winning-assistants	PH	Winning Assistants
-workable	workana-premium	MX	Workana
+workable	hi-jobs	-	Handicap International
+workable	intellecthq	-	Intellect

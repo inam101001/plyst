@@ -1,131 +1,94 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	aaru	US	Aaru
-ashby	acentecom	LT	Acentecom
-ashby	camunda	GB	Camunda
-ashby	clickhouse	US	ClickHouse
-ashby	cuspai	GB	CuspAI
-ashby	dash0	US	Dash0
-ashby	drivewealth	US	DriveWealth
-ashby	hercules	US	Hercules
-ashby	kimarutalent	US	KIMARU Talent
-ashby	livekit	US	LiveKit
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
 ashby	microagi	DE	microagi
-ashby	notabene	US	Notabene
-ashby	pencil	GB	Pencil
-ashby	percona	ES	Percona
-ashby	polygon-labs	US	Polygon Labs
+ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	quartermaster	US	Quartermaster
 ashby	rescale	US	Rescale
-ashby	supabase	US	Supabase
-ashby	vClusterLabs	US	vCluster Labs
 ashby	vinci	US	Vinci
-ashby	wetravel	NL	WeTravel
-greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	AD	Naphora Games Group
-greenhouse	alpaca	CA	Alpaca
-greenhouse	amplemarket	US	Amplemarket
+greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	astspacemobile	US	AST SpaceMobile
-greenhouse	axios	US	Axios
-greenhouse	binance	TW	Binance
-greenhouse	boomilp	US	Boomi
+greenhouse	binance	-	Binance
+greenhouse	boomilp	-	Boomi
 greenhouse	c3el	US	C3EL
-greenhouse	canonical	UG	Canonical
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
-greenhouse	catonetworks	IL	Cato Networks
+greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
-greenhouse	consensys	US	Consensys
-greenhouse	customerio	AR	Customer.io
-greenhouse	databento	US	Databento
-greenhouse	e2openllc	AD	e2open
-greenhouse	edb	AD	EDB
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
 greenhouse	elementbiosciences	US	Element Biosciences
-greenhouse	exeinspa	IT	Exein
+greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
-greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
-greenhouse	generalassembly	SG	General Assembly
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	generalassembly	-	General Assembly
 greenhouse	hawkeye360	US	HawkEye 360
-greenhouse	infuse	US	INFUSE
-greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	infuse	-	INFUSE
 greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	DE	Kayzen
-greenhouse	menaconsultant	JO	MENA Consultant
-greenhouse	minio	US	MinIO
+greenhouse	menaconsultant	-	MENA Consultant
 greenhouse	nscaleoperationsukltd	US	Nscale
-greenhouse	nuitee	ES	Nuitée
-greenhouse	okx	SG	OKX
-greenhouse	onapsis	RO	Onapsis
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
 greenhouse	onestream	US	OneStream
-greenhouse	opswat	US	OPSWAT
+greenhouse	opswat	-	OPSWAT
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	US	Referral Board
-greenhouse	remotepeople	GB	Remote People
-greenhouse	roller	AU	ROLLER
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	saasgroup	AD	saas.group
-greenhouse	sentinellabs	US	SentinelOne
-greenhouse	sharegate	CA	ShareGate
-greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sentinellabs	-	SentinelOne
 greenhouse	singlestore	US	SingleStore
-greenhouse	soficonv	BE	Sofico
-greenhouse	sourceability	HU	Sourceability
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	testlio	US	Testlio
-greenhouse	tulip	US	Tulip Interfaces
-greenhouse	webbing	LV	Webbing
-greenhouse	wirelesslogic	GB	Wireless Logic
-greenhouse	workleap	CA	Workleap - en
-greenhouse	workleapfr	CA	Workleap - fr
-greenhouse	zenrows	AD	Zenrows
-lever	ircagroup	US	Irca Group
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	webbing	-	Webbing
+greenhouse	wirelesslogic	-	Wireless Logic
+lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
-manatal	assetara-limited	DE	Assetara Limited
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
 manatal	azar-human-resource-solutions	JO	Azar Human Resource Solutions
 manatal	caliberly	AE	Caliberly
-manatal	career-land-center-2	KW	Career Land Center
-manatal	domo-ventures-careers	BH	Domo Ventures W.L.L.
-manatal	dynamic-personnel	AE	Dynamic Personnel
+manatal	career-land-center-2	-	Career Land Center
+manatal	domo-ventures-careers	-	Domo Ventures W.L.L.
+manatal	dynamic-personnel	-	Dynamic Personnel
 manatal	faceki	BH	FACEKI
 manatal	grant-thornton-bahrain	BH	Grant Thornton Bahrain
-manatal	jobskeyconsultancy	IN	Jobskey Consultancy
-manatal	kiwi-dab-pvt-ltd	BH	Kiwi Dab (Pvt) Ltd
-manatal	leading-edge	AE	Leading Edge
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	kiwi-dab-pvt-ltd	-	Kiwi Dab (Pvt) Ltd
+manatal	leading-edge	-	Leading Edge
 manatal	madi-international	AE	Madi International
 manatal	mfc-ith	LB	MINDFREE Consulting | Insurance Talent Hub
-manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
 manatal	snk-hr-vacancies	AE	S&K HR Consulting
 manatal	teccodd	AE	TECCODD
-manatal	top-notch-consultancy-2	LB	Top Notch Consultancy
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
 manatal	virtucruit	SA	Virtucruit
-recruitee	career.dbfinancial.ae	IN	DB Financial
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	hudsonmanpower	IN	Hudson Manpower
-recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	hudsonmanpower	-	Hudson Manpower
+recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	saudigeophysical	BH	SAUDI GEOPHYSICAL CONSULTING OFFICE (A Sole Proprietorship)
-teamtailor	abdulrauf1-1741255834	EG	Burjline Builders
-teamtailor	chalhoubgroup	AE	Chalhoub Group
-teamtailor	eworgmbh	GB	EWOR GmbH
+teamtailor	abdulrauf1-1741255834	-	Burjline Builders
+teamtailor	chalhoubgroup	-	Chalhoub Group
+teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	josephgallagher	GB	Joseph Gallagher Limited
-teamtailor	qureosinc	QA	Qureos Inc
+teamtailor	qureosinc	-	Qureos Inc
 teamtailor	qureosltd	AE	Elevon Core
 teamtailor	savillsmiddleeast	EG	Savills Middle East
-teamtailor	tribebuilders	JO	Tribe Wellness
-teamtailor	veog-1741097303	FR	VINCI Energies Oil & Gas
+teamtailor	veog-1741097303	-	VINCI Energies Oil & Gas
 workable	aubh	BH	American University of Bahrain
-workable	azeus-convene	MY	Azeus Convene
-workable	capitex	AE	Capitex
-workable	cxg	FR	CXG
-workable	hirefellows	SA	Hire Fellows
-workable	intellecthq	AU	Intellect
+workable	azeus-convene	-	Azeus Convene
+workable	capitex	-	Capitex
+workable	cxg	-	CXG
+workable	hirefellows	-	Hire Fellows
 workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	sigmadefense	US	Sigma Defense
-workable	teleport-careers	MY	Teleport
+workable	teleport-careers	-	Teleport

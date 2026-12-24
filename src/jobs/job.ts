@@ -21,7 +21,7 @@ export type Job = {
   id: string;
   source: string;
   company: string;
-  companyCountry: string | null;
+  hiresIn: string | null;
   title: string;
   url: string;
   place: string;
@@ -34,7 +34,7 @@ export type Job = {
 
 export type Marks = { placeUnclear: boolean; countryUnclear: boolean; notFromHome: boolean };
 
-export function jobFrom(raw: Raw, source: string, company: string, companyCountry: string | null, cities: Cities): Job {
+export function jobFrom(raw: Raw, source: string, company: string, hiresIn: string | null, cities: Cities): Job {
   const text = raw.places.filter(Boolean).join("; ");
   const read = whereIs(text, cities);
   const named = (raw.countries ?? []).flatMap((country) => (/^[A-Z]{2}$/.test(country) ? [country] : whereIs(country, cities).countries));
@@ -43,15 +43,17 @@ export function jobFrom(raw: Raw, source: string, company: string, companyCountr
   let accepts: Job["accepts"] = null;
   if (mode === "remote") {
     const stated = whereIs((raw.accepts ?? []).join("; "), cities);
-    if (raw.accepts) accepts = stated.anywhere ? "anywhere" : stated.countries.length ? stated.countries : null;
-    else if (read.anywhere) accepts = "anywhere";
-    else if (countries.length) accepts = countries;
+    // A named country outweighs "anywhere": "Anywhere in the US" is not the whole world.
+    const said = raw.accepts ? stated : read;
+    if (said.countries.length) accepts = said.countries;
+    else if (said.anywhere) accepts = "anywhere";
+    else if (!raw.accepts && countries.length) accepts = countries;
   }
   return {
     id: raw.id,
     source,
     company: raw.company?.trim() || company,
-    companyCountry,
+    hiresIn,
     title: raw.title.trim(),
     url: raw.url,
     place: text,
@@ -95,8 +97,8 @@ export function fits(job: Job, choice: Choice): Marks | null {
   }
   if (!(job.mode === "hybrid" ? choice.hybrid : choice.onSite)) return null;
   if (job.countries.length) return meets(job.countries, choice.countries) ? marks : null;
-  // An ad whose place cannot be read is kept only when its employer is in a chosen country.
-  if (choice.countries !== "world" && !(job.companyCountry && choice.countries.includes(job.companyCountry))) return null;
+  // An ad whose place cannot be read is kept only when its employer mostly hires in a chosen one.
+  if (choice.countries !== "world" && !(job.hiresIn && choice.countries.includes(job.hiresIn))) return null;
   marks.placeUnclear = true;
   return marks;
 }

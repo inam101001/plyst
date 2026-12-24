@@ -1,268 +1,170 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
-ashby	Agent	MX	Agent
+# system	slug	country it mostly hires in	employer
 ashby	aghanim	PT	Aghanim
-ashby	agility.io	AR	Agility IO
-ashby	asymmetric.re	AR	asymmetric.re
-ashby	atomic-invest	US	Atomic Invest
-ashby	breakmark	CO	Breakmark
-ashby	clickhouse	US	ClickHouse
-ashby	codex	AR	Codex
-ashby	constructor	DE	Constructor
-ashby	devsavant	AR	DevSavant Inc.
-ashby	dtact	NL	DTACT
-ashby	easysoft	PL	EasySoftGroup
-ashby	empirical	MX	Empirical
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
+ashby	devsavant	-	DevSavant Inc.
+ashby	empirical	-	Empirical
 ashby	every-io	US	Every.io
-ashby	greenlight-workforce-solutions	US	GreenLight Workforce Solutions Inc
-ashby	jbs-dev	CR	JBS Dev
-ashby	lemlist	FR	lemlist
-ashby	manifest-os	US	Manifest OS
-ashby	mimica	US	Mimica
-ashby	mobilefirst	AR	The Mobile-First Company
-ashby	nexus.xyz	AR	Nexus
-ashby	oden-technologies	AR	Oden Technologies
-ashby	oneleet	US	Oneleet
-ashby	onhires	CY	OnHires
-ashby	Outsmart	US	Outsmart
-ashby	owner	US	Owner.com
-ashby	partsbase	US	PartsBase Inc.
-ashby	Pocket%20Worlds	AR	Pocket Worlds
-ashby	polygon-labs	US	Polygon Labs
-ashby	river	US	River
-ashby	Scale%20Army%20Careers	EG	Scale Army Careers
-ashby	simetrik	AR	Simetrik
-ashby	simspace-corporation	US	SimSpace Corporation
-ashby	skyflow	US	Jobs
-ashby	squads	AD	Squads
-ashby	supabase	US	Supabase
-ashby	testgorilla	NL	TestGorilla
-ashby	tradeify	US	Tradeify
-ashby	wagmo	US	Wagmo
-ashby	wetravel	NL	WeTravel
-ashby	whippy	US	Whippy
-greenhouse	6sense	US	6sense
-greenhouse	84674th44metrea9999	US	Metrea
-greenhouse	acklenavenue	AR	Acklen Avenue
-greenhouse	admios	AR	Admios Jobs
-greenhouse	agency	US	Invisible Agency
+ashby	oden-technologies	US	Oden Technologies
+greenhouse	admios	-	Admios Jobs
+greenhouse	agency	-	Invisible Agency
 greenhouse	ajtutoring	US	AJ Tutoring
-greenhouse	alpaca	CA	Alpaca
-greenhouse	alphalion	CO	Alphalion
-greenhouse	altisales	AR	AltiSales
-greenhouse	amplemarket	US	Amplemarket
-greenhouse	arionkoder	AR	Arionkoder
+greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	axial	AR	Axial
+greenhouse	axial	-	Axial
 greenhouse	bluelinkwireless	US	Blue Link Wireless an Authorized Retailer of AT&T
-greenhouse	bugcrowd	US	Bugcrowd
-greenhouse	bybit	MY	Bybit
-greenhouse	canonical	UG	Canonical
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
-greenhouse	clara	BR	Clara
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	clara	-	Clara
 greenhouse	cleartelligence	US	Cleartelligence
-greenhouse	cloudbeds	MX	Cloudbeds
-greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
-greenhouse	coderoad	AR	CodeRoad
-greenhouse	cookunity	US	CookUnity
-greenhouse	cresteo	AR	Cresteo
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
 greenhouse	criticalmass	CR	Critical Mass
-greenhouse	customerio	AR	Customer.io
 greenhouse	databricks	US	Databricks
 greenhouse	datacor	US	Datacor
 greenhouse	dataiku	US	Dataiku
-greenhouse	doitintl	CO	DoiT
-greenhouse	ebanx	BR	EBANX
-greenhouse	edb	AD	EDB
-greenhouse	elastic	US	Elastic
-greenhouse	encora10	PE	Encora
+greenhouse	ebanx	-	EBANX
+greenhouse	edb	-	EDB
+greenhouse	elastic	-	Elastic
+greenhouse	encora10	-	Encora
 greenhouse	energyexemplarllc	IN	Energy Exemplar
-greenhouse	engine	US	Engine
-greenhouse	enumerate	US	Enumerate
 greenhouse	eso	US	ESO
-greenhouse	factored	AR	Factored
-greenhouse	fivetran	US	Fivetran
-greenhouse	freshprints	PH	Fresh Prints
-greenhouse	futurhealth	AR	Futurhealth
+greenhouse	factored	-	Factored
+greenhouse	futurhealth	US	Futurhealth
 greenhouse	greenlightconsulting	CA	Greenlight Consulting
 greenhouse	hark	CR	Hark
-greenhouse	homeward	AR	Homeward
+greenhouse	homeward	US	Homeward
 greenhouse	honehealthmedicalroles	US	Hone Health Medical Roles
 greenhouse	housebuyersofamerica	US	House Buyers of America
-greenhouse	humeai	CR	Hume AI
-greenhouse	infuse	US	INFUSE
-greenhouse	invgate	AR	InvGate
+greenhouse	infuse	-	INFUSE
+greenhouse	invgate	-	InvGate
 greenhouse	itd	US	itD Tech
-greenhouse	kayzen	DE	Kayzen
 greenhouse	keplergroup	US	Kepler Group
 greenhouse	kidango	US	Kidango
 greenhouse	komodohealth	US	Komodo Health
-greenhouse	konradgroup	CA	Konrad
-greenhouse	launchpadtechnologiesinc	AR	Launchpad Technologies
-greenhouse	launchpotato	US	Launch Potato
-greenhouse	lifted	AR	Lifted
+greenhouse	konradgroup	-	Konrad
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	lightforceorthodontics	US	LightForce Orthodontics
-greenhouse	livefront	US	Livefront
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	map	DK	VML MAP
-greenhouse	medialabaiinc	AR	MediaLab.AI Inc.
+greenhouse	map	-	VML MAP
+greenhouse	medialabaiinc	-	MediaLab.AI Inc.
 greenhouse	mejuri	US	Mejuri
-greenhouse	metroveincenters	US	Metro Vein Centers
 greenhouse	micasnetworks	CR	Micas Networks
-greenhouse	minitab	US	Minitab
-greenhouse	miqdigital	CN	MiQ Digital
-greenhouse	monks	US	Monks
-greenhouse	netskope	US	Netskope
-greenhouse	nex	HK	Nex
-greenhouse	nimblegravity	US	Nimble Gravity
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
+greenhouse	netskope	-	Netskope
 greenhouse	nix	UA	N-iX
-greenhouse	nortal	AR	Nortal
+greenhouse	nortal	US	Nortal
 greenhouse	nscaleoperationsukltd	US	Nscale
-greenhouse	nttdatausa	CR	NTT DATA, Europe & LATAM, Branch in USA, Inc.
-greenhouse	okx	SG	OKX
-greenhouse	ondofinance	US	Ondo Finance
-greenhouse	opswat	US	OPSWAT
-greenhouse	ora	US	Ora
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
 greenhouse	ordergroove	US	Ordergroove
-greenhouse	particle41llc	IN	Particle41
-greenhouse	perform-careers	BR	Total Performance Consulting
-greenhouse	phdata	US	phData
+greenhouse	perform-careers	-	Total Performance Consulting
 greenhouse	planitroillc	US	PlanITROI LLC
-greenhouse	plative	US	Plative
-greenhouse	podean	US	Podean
-greenhouse	powerdigitalmarketing	US	Power Digital
-greenhouse	privateidentity	AR	Private Identity
-greenhouse	protonai	US	Proton.ai
-greenhouse	qventus	US	Qventus
-greenhouse	realtimeboardglobal	JP	Miro
+greenhouse	plative	CA	Plative
+greenhouse	podean	-	Podean
+greenhouse	privateidentity	US	Private Identity
 greenhouse	reformation	US	Reformation
-greenhouse	remotepeople	GB	Remote People
-greenhouse	roller	AU	ROLLER
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	sentinellabs	US	SentinelOne
-greenhouse	sezzle	CO	Sezzle
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	sezzle	-	Sezzle
 greenhouse	skhynixamerica	US	SK hynix America
 greenhouse	skhynixmemorysolutionsamericainc	CR	SK hynix memory solutions America Inc.
-greenhouse	smartsheet	US	Smartsheet
-greenhouse	sonicwall	IN	SonicWall
-greenhouse	sourceability	HU	Sourceability
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	staged	US	KKR
-greenhouse	sterlingtonpllc	BR	Sterlington, PLLC
-greenhouse	stripe	US	Stripe
-greenhouse	sumologic	IN	Sumo Logic
+greenhouse	smartsheet	-	Smartsheet
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	sterlingtonpllc	-	Sterlington, PLLC
+greenhouse	stripe	-	Stripe
+greenhouse	sumologic	-	Sumo Logic
 greenhouse	tebra	US	Tebra
-greenhouse	telnyx54	US	Telnyx
-greenhouse	testlio	US	Testlio
+greenhouse	telnyx54	-	Telnyx
 greenhouse	thetradedesk	US	The Trade Desk
 greenhouse	thinkacademyus	US	Think Academy US
 greenhouse	thoropass	US	Thoropass
 greenhouse	toloka	US	Toloka
-greenhouse	trackonomysystems	CR	Trackonomy
-greenhouse	twindo	AD	Twindo
-greenhouse	unispace	US	Unispace
+greenhouse	trackonomysystems	-	Trackonomy
+greenhouse	unispace	-	Unispace
 greenhouse	unitedfirm	US	The United Firm
-greenhouse	utt	CO	Indeed
-greenhouse	veeamsoftware	US	Veeam Software
+greenhouse	utt	-	Indeed
+greenhouse	veeamsoftware	-	Veeam Software
 greenhouse	veriff	US	Veriff
-greenhouse	warburgpincusllc	GB	Warburg Pincus LLC
-greenhouse	welearn	AR	WeLearn
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
 greenhouse	westmonroe4	US	West Monroe
-greenhouse	wundermanthompson	US	VML
-greenhouse	xebialatam	AR	LATAM
+greenhouse	wundermanthompson	-	VML
+greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
 greenhouse	zenoti	IN	Zenoti
-greenhouse	zscaler	US	Zscaler
+greenhouse	zscaler	-	Zscaler
 greenhouse	zuora	US	Zuora
-lever	activecampaign	PL	ActiveCampaign
-lever	aleph	AR	Aleph
-lever	bluecatnetworks	US	BlueCat
-lever	bluelightconsulting	MX	Bluelight Consulting
-lever	chipping-concrete	BR	TurFresh
-lever	cscgeneration-2	US	CSC Generation
-lever	freebalance.com	PL	FreeBalance
-lever	getwingapp	PH	Wing Assistant
+lever	activecampaign	-	ActiveCampaign
+lever	aleph	-	Aleph
+lever	freebalance.com	-	FreeBalance
 lever	idt	US	IDT
-lever	ircagroup	US	Irca Group
+lever	ircagroup	-	Irca Group
 lever	ltjgroup	SV	Latin Top Jobs Group
 lever	penumbrainc	US	Penumbra
 lever	zartis	IE	Zartis
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	affinity-travels	US	Affinity Travels
-manatal	alcor-8	MX	Alcor
-manatal	assetara-limited	DE	Assetara Limited
-manatal	ataraxismgmt	PH	Ataraxis
+manatal	alcor-8	-	Alcor
+manatal	assetara-limited	-	Assetara Limited
+manatal	ataraxismgmt	-	Ataraxis
 manatal	bakertilly	CR	Bakertilly
-manatal	blackfluoai	CA	Blackfluo.ai
-manatal	bluehilldevs	CR	Bluehill Devs
-manatal	destinytravel	US	Destinytravel
+manatal	blackfluoai	-	Blackfluo.ai
+manatal	bluehilldevs	-	Bluehill Devs
+manatal	destinytravel	-	Destinytravel
 manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
-manatal	elevationtravelpartners	US	Genovaire Travel Group
+manatal	elevationtravelpartners	-	Genovaire Travel Group
 manatal	essence-journey	US	Essence Journey
-manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
 manatal	find-job-latam	CO	Find Job Latam
 manatal	getaway-travel-agency	US	Getaway Travel Agency
 manatal	hbtravels	US	HB Travels
-manatal	hiretidal	PH	Tidal
+manatal	hiretidal	-	Tidal
 manatal	hjbtravels	US	Hjbtravels
 manatal	inspired-2	US	Inspired
-manatal	itc-worldwide-info	US	ITC WORLDWIDE
-manatal	kim-luxe-travel	GB	Kim Luxe Travel
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	kim-luxe-travel	-	Kim Luxe Travel
 manatal	kopp-travels	US	Kopp Travels
-manatal	live-the-dash-travel	US	Live the Dash Travel
-manatal	lumieresystems	BR	Lumiere Systems
-manatal	manatal-264	US	Prestige Travel Agency by Mich
+manatal	live-the-dash-travel	-	Live the Dash Travel
+manatal	lumieresystems	-	Lumiere Systems
+manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
-manatal	move-your-biz-2	AL	MOVE Your Biz
+manatal	move-your-biz-2	-	MOVE Your Biz
 manatal	nearshore-business-solutions	CO	Nearshore Business Solutions
 manatal	nowdigitaltalent	CR	Now Digital Talent
-manatal	operationsarmy-careers	PH	OperationsArmy
+manatal	operationsarmy-careers	-	OperationsArmy
 manatal	people-working-corp	HN	People Working Corp
 manatal	phrsrecruitment	AE	PHRS Recruitment
-manatal	pro-coffee-gear	PH	Pro Coffee Gear
+manatal	pro-coffee-gear	-	Pro Coffee Gear
 manatal	rudybtravel	US	Rudybtravel
-manatal	scale-jet	UA	ScaleJet
-manatal	scott-merrick-llp	GB	Scott Merrick LLP
+manatal	scale-jet	-	ScaleJet
+manatal	scott-merrick-llp	-	Scott Merrick LLP
 manatal	sostrabajo	PR	SOS Trabajo
 manatal	staffvirtualph	PH	STAFFVIRTUAL
-manatal	stayd-collective	US	Stayd Collective
-manatal	sweet-carolina-travels	US	Sweet Carolina Travels
+manatal	stayd-collective	-	Stayd Collective
+manatal	sweet-carolina-travels	-	Sweet Carolina Travels
 manatal	travelingmedic	US	Travelingmedic
 manatal	true-adventure-travel	US	True Adventure Travel
-manatal	xperiencexscapetravels	US	Xperience Xscape Travels
-personio	atlantica-agrcola-s-a	CR	Atlantica AGrcola S A
-recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	hiring	CR	Recruitment
-recruitee	primeworks	CO	PrimeWorks
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	tgs	US	TransPerfect
-teamtailor	dolead	US	Dolead
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
-teamtailor	growthaccelerationpartners	CO	Growth Acceleration Partners
-teamtailor	tribebuilders	JO	Tribe Wellness
+manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+personio	atlantica-agrcola-s-a	-	Atlantica AGrcola S A
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	hiring	-	Recruitment
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tgs	-	TransPerfect
 teamtailor	videndumproductionsolutions	US	Videndum
 workable	answerhero	US	AnswerHero
-workable	carazo-enterprise-sl	PA	Carazo Enterprise SL
-workable	commercial-lending	TR	World Business Lenders, LLC
-workable	covergo	VN	CoverGo
-workable	cxg	FR	CXG
-workable	cynet-corp	IN	Cynet Corp
+workable	cxg	-	CXG
 workable	doris-petersand-associates	CR	Doris Peters & Associates
-workable	elvtrcom	MX	ELVTR
-workable	goglobal	RO	GoGlobal
-workable	huzzle	ZA	Huzzle
-workable	lago-1	PH	Lago
-workable	lawnstarter	BR	LawnStarter
 workable	marathon-talent	CO	Marathon Talent
 workable	nextern	CR	Nextern
-workable	osa	DO	Outsourcing Advantage
-workable	pairedrecruiting	MX	Paired
-workable	pavago	PK	Pavago
-workable	toloka-ai	US	Mindrift
-workable	uptalent-dot-i-o	CO	Uptalent.io
-workable	utopia-life-worth-living	ES	Utopia
-workable	valatam	CO	Valatam
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	utopia-life-worth-living	-	Utopia

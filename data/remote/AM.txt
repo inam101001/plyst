@@ -1,28 +1,28 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
-ashby	everai	MT	EverAI
-ashby	GR8-TECH	CY	GR8_TECH
-ashby	jamssoftware	AM	JAMS Software
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
+ashby	everai	-	EverAI
+ashby	GR8-TECH	-	GR8_TECH
+ashby	jamssoftware	-	JAMS Software
 ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
-ashby	lilt-production	IN	LILT (Production)
-ashby	manychat	US	Manychat, Inc
-ashby	pragmatike	US	Pragmatike
+ashby	lilt-production	-	LILT (Production)
+ashby	manychat	-	Manychat, Inc
+ashby	pragmatike	-	Pragmatike
 ashby	salmon-group	PH	Salmon Group
-ashby	sensor-tower	US	Sensor Tower
+ashby	sensor-tower	-	Sensor Tower
 ashby	ServiceTitan	US	ServiceTitan
 lever	provectus	US	Provectus
-lever	tsmg	US	TSMG
-lever	weloglobal	US	Welo Global
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	tether	GB	Tether Operations Limited
-teamtailor	tribebuilders	JO	Tribe Wellness
-workable	crystalia-glass	GE	Crystalia Glass
-workable	emerging-travel-group	AM	Emerging Travel Group
-workable	fpmarkets	CY	FP Markets
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tether	-	Tether Operations Limited
+teamtailor	tribebuilders	-	Tribe Wellness
+workable	crystalia-glass	-	Crystalia Glass
+workable	emerging-travel-group	-	Emerging Travel Group
+workable	fpmarkets	-	FP Markets
 workable	globaldevgroup	PL	Globaldev Group
-workable	intetics-2	UA	Intetics
-workable	life-academy	AR	Life Academy
+workable	intetics-2	-	Intetics
+workable	life-academy	-	Life Academy
 workable	mmdsmart-ltd	BG	MMDSmart Ltd
 workable	toloka-ai	US	Mindrift
-workable	volga-partners	GB	Volga Partners
+workable	volga-partners	-	Volga Partners

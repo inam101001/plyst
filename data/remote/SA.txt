@@ -1,94 +1,94 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
 ashby	alan	FR	Alan
-ashby	Cambly	US	Cambly
-ashby	camunda	GB	Camunda
-ashby	cognition	US	Cognition
-ashby	cohere	CA	Cohere
+ashby	Cambly	-	Cambly
+ashby	camunda	-	Camunda
+ashby	cognition	-	Cognition
+ashby	cohere	-	Cohere
 ashby	dash0	US	Dash0
 ashby	drivewealth	US	DriveWealth
 ashby	echeloncareers	SA	Echelon
-ashby	elevenlabs	GB	ElevenLabs
-ashby	ElevenLabs	US	ElevenLabs
-ashby	hercules	US	Hercules
-ashby	hopper	CA	Hopper
+ashby	elevenlabs	-	ElevenLabs
+ashby	ElevenLabs	-	ElevenLabs
+ashby	hercules	-	Hercules
+ashby	hopper	-	Hopper
 ashby	horizon3ai	US	Horizon3 AI
 ashby	illumio	US	Illumio
-ashby	immersivelabs	GB	Immersive
+ashby	immersivelabs	-	Immersive
 ashby	kimarutalent	US	KIMARU Talent
-ashby	lilt-production	IN	LILT (Production)
+ashby	lilt-production	-	LILT (Production)
 ashby	livekit	US	LiveKit
-ashby	lumaai	US	Luma
+ashby	lumaai	-	Luma
 ashby	notabene	US	Notabene
-ashby	pencil	GB	Pencil
-ashby	percona	ES	Percona
+ashby	pencil	US	Pencil
+ashby	percona	-	Percona
 ashby	polygon-labs	US	Polygon Labs
 ashby	sarjai	SA	Sarj.ai
-ashby	sophos	IN	Sophos
+ashby	sophos	-	Sophos
 ashby	supabase	US	Supabase
-ashby	thndr	BG	Thndr
+ashby	thndr	-	Thndr
 ashby	vClusterLabs	US	vCluster Labs
-ashby	wetravel	NL	WeTravel
+ashby	wetravel	-	WeTravel
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	CA	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	armada	US	Armada
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axios	US	Axios
 greenhouse	beyondtrust	US	BeyondTrust
 greenhouse	consensys	US	Consensys
-greenhouse	customerio	AR	Customer.io
+greenhouse	customerio	-	Customer.io
 greenhouse	databento	US	Databento
-greenhouse	edb	AD	EDB
+greenhouse	edb	-	EDB
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fxpro	CY	FxPro
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	kayzen	DE	Kayzen
-greenhouse	minio	US	MinIO
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	saasgroup	AD	saas.group
+greenhouse	kayzen	US	Kayzen
+greenhouse	minio	-	MinIO
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
 greenhouse	sharegate	CA	ShareGate
 greenhouse	sharegateen	CA	ShareGate- en
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	testlio	US	Testlio
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
 greenhouse	tulip	US	Tulip Interfaces
-greenhouse	veeamsoftware	US	Veeam Software
+greenhouse	veeamsoftware	-	Veeam Software
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
-greenhouse	zenrows	AD	Zenrows
+greenhouse	zenrows	-	Zenrows
 lever	anomali	US	Anomali
 lever	anybotics	CH	ANYbotics
-lever	biocatch	IL	BioCatch
-lever	creatio	PL	Creatio
-lever	quadcode	GE	Quadcode
-lever	rws	BR	RWS TrainAI
+lever	biocatch	-	BioCatch
+lever	creatio	-	Creatio
+lever	quadcode	-	Quadcode
+lever	rws	-	RWS TrainAI
 lever	soum	SA	SOUM
-lever	tsmg	US	TSMG
-recruitee	career.dbfinancial.ae	IN	DB Financial
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	testerwork	US	Tester Work
+lever	tsmg	-	TSMG
+recruitee	career.dbfinancial.ae	-	DB Financial
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	testerwork	-	Tester Work
 recruitee	wordbankllc	US	Wordbank
 teamtailor	bbi	EG	BBI
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
 teamtailor	jadeer2	EG	Jadeer
-teamtailor	remotepeople	CA	Remote People
-teamtailor	ssiamrecruitment-1737448169	NG	Ssiam Recruitment
-teamtailor	stratosasia-1740739088	SA	Stratos Asia
-teamtailor	supersub	AE	Supersub
+teamtailor	remotepeople	-	Remote People
+teamtailor	ssiamrecruitment-1737448169	-	Ssiam Recruitment
+teamtailor	stratosasia-1740739088	-	Stratos Asia
+teamtailor	supersub	-	Supersub
 workable	alwatania-information-systems	SA	Al-Watania Information Systems
-workable	arabicai	JO	Arabic.AI
-workable	avomind	DE	Avomind
-workable	azeus-convene	MY	Azeus Convene
+workable	arabicai	-	Arabic.AI
+workable	avomind	-	Avomind
+workable	azeus-convene	-	Azeus Convene
 workable	flexxon-1	SG	X-PHY
-workable	hire-resolve-the-top-recruitment-agency	US	Hire Resolve.com
-workable	intellecthq	AU	Intellect
+workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
+workable	intellecthq	-	Intellect
 workable	lamdax	EG	Lamdax
 workable	lucidya	SA	Lucidya
 workable	mullers-solutions-1	SA	Müller`s Solutions
-workable	remotebase	BR	Remotebase
+workable	remotebase	-	Remotebase
 workable	squadio23	SA	Squadio
 workable	uxbert-labs-1	SA	Uxbert Labs

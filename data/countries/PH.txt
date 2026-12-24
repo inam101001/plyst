@@ -1,331 +1,194 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	Abode%20Money	US	Abode Money
+# system	slug	country it mostly hires in	employer
 ashby	aghanim	PT	Aghanim
-ashby	airwallex	US	Airwallex
-ashby	allarahealth	US	Allara
-ashby	alpacahealth	US	Alpaca Health
-ashby	annaautismcare	US	Anna Autism Care
-ashby	apollo	US	Apollo
-ashby	aptura	GB	Aptura
-ashby	atlys	IN	Atlys
-ashby	b2spin	BG	B2spin
-ashby	Bevaya	MX	Bevaya
-ashby	bjakcareer	GB	Bjak
+ashby	airwallex	-	Airwallex
+ashby	Bevaya	-	Bevaya
 ashby	bureau	IN	Bureau
 ashby	Cape	US	Cape
-ashby	cas	PH	Cloud Accountant Staffing
-ashby	CasperStudios	US	Casper Studios
-ashby	cge	PH	Content Growth Engine
-ashby	circulareconomysystems	PH	Circular Economy Systems
-ashby	ClassPass	US	ClassPass
-ashby	clickup	US	ClickUp
-ashby	clipboard	US	Clipboard
-ashby	clouted	US	Clouted
-ashby	codes-health	US	Codes Health
-ashby	collective	US	Collective
-ashby	creatoriq	US	CreatorIQ
-ashby	CUBE	GB	CUBE
-ashby	cubic3	IE	Cubic³
-ashby	decimal	US	Decimal
-ashby	dedale-intelligence	FR	Dedale Intelligence
-ashby	deepgram	US	Deepgram
-ashby	delinea	US	Delinea
 ashby	delplayagroup	PH	Del Playa Group
-ashby	doit	HK	Doit
 ashby	ellipsislabs	US	Ellipsis Labs
-ashby	eneba	LT	Eneba
-ashby	envision-horizons	US	Envision Horizons LLC
 ashby	EYT	PH	Extend Your Team
-ashby	finch	US	Finch Care
-ashby	finni-health	US	Finni Health
-ashby	fmjobs	DE	FirstMate
-ashby	foundry-for-good	PH	Foundry for Good
-ashby	getground	GB	GetGround
-ashby	hightouch-inc	US	Hightouch
-ashby	hiredigital	PH	Hire Digital
-ashby	hirehangar	ZA	Hire Hangar
-ashby	hivehealth	PH	Hive Health
-ashby	idinsight	PH	IDinsight
+ashby	idinsight	-	IDinsight
 ashby	infinite-machine	US	Infinite Machine
-ashby	instructure	US	Instructure, Inc.
-ashby	irestore	US	iRESTORE
-ashby	jiga	US	Jiga
-ashby	Junction	US	Junction
-ashby	Kirin	CN	Kirin
-ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
-ashby	lilt-production	IN	LILT (Production)
-ashby	maneuver-marketing	SG	Maneuver Marketing
-ashby	mitti	AU	Mitti
-ashby	multiplymii	PH	MultiplyMii
-ashby	newform	US	Newform
-ashby	optro	US	Optro
-ashby	Panoptyc	BR	Panoptyc
-ashby	partly.com	US	Partly
-ashby	Payscale	US	Payscale
-ashby	readyon.ai	US	ReadyOn
-ashby	ReklameHealth	US	Reklame Health
-ashby	rundoo	US	Rundoo
-ashby	sailorhealth	US	Sailor Health
+ashby	optro	-	Optro
 ashby	salmon-group	PH	Salmon Group
-ashby	scalemath	GB	ScaleMath
-ashby	ShortStory	US	Short Story
-ashby	sitemark	US	Sitemark
-ashby	SiteMinder	ES	SiteMinder
-ashby	snowflake	US	Snowflake
-ashby	sophos	IN	Sophos
-ashby	specright	PH	Specright
-ashby	stealth-healthtech-startup	PH	Stealth HealthTech Startup
-ashby	stemwave	US	StemWave
-ashby	TalentPop	PH	TalentPop
+ashby	sitemark	-	Sitemark
 ashby	tarro	PH	Tarro
-ashby	The%20Agency%20Fund	IN	The Agency Fund
-ashby	theflex	GB	The Flex
-ashby	thumbtack	CA	Thumbtack
-ashby	uipath	US	UiPath
-ashby	upguard	AU	UpGuard Inc.
-ashby	vandenboomassociates	PH	van den Boom & Associates
-ashby	VectorSolutions	US	Vector Solutions
-ashby	versemedical	US	Verse Medical
-ashby	Winona	US	Winona
-ashby	wonderful	IL	Wonderful
+ashby	vandenboomassociates	-	van den Boom & Associates
+ashby	wonderful	-	Wonderful
 ashby	zedfinancial	US	Zed Financial
-greenhouse	3cloud	US	3Cloud
-greenhouse	acklenavenue	AR	Acklen Avenue
 greenhouse	acommerce	TH	aCommerce
-greenhouse	adaptivefinancialconsulting	GB	Adaptive Financial Consulting
-greenhouse	adasiaholdings	JP	AnyMind Group
+greenhouse	adaptivefinancialconsulting	-	Adaptive Financial Consulting
+greenhouse	adasiaholdings	-	AnyMind Group
 greenhouse	affiliateup	MY	AffiliateUp
-greenhouse	agency	US	Invisible Agency
+greenhouse	agency	-	Invisible Agency
 greenhouse	agilysys	US	Agilysys
 greenhouse	agoda	TH	Agoda
-greenhouse	akuity	US	Akuity
-greenhouse	alvys	BR	Alvys
-greenhouse	anaplan	US	Anaplan
-greenhouse	avepoint	SG	AvePoint
-greenhouse	axicorpfinancialservicesptyltd	IN	Axi
+greenhouse	alvys	-	Alvys
+greenhouse	anaplan	-	Anaplan
+greenhouse	avepoint	-	AvePoint
+greenhouse	axicorpfinancialservicesptyltd	-	Axi
 greenhouse	balsambrands	US	Balsam Brands
-greenhouse	belltowerfundgroup	PH	Belltower Fund Group
-greenhouse	binance	TW	Binance
+greenhouse	binance	-	Binance
 greenhouse	bluecubeservices	PH	Blue Cube Services
-greenhouse	boku	GB	Boku
+greenhouse	boku	-	Boku
 greenhouse	bryantparkconsulting	US	Bryant Park Consulting
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	capvision	PH	True North Insights
 greenhouse	celigo	US	Celigo
-greenhouse	clinchoice	US	ClinChoice
-greenhouse	cloudbeds	MX	Cloudbeds
-greenhouse	cloudbedsthirdpartyboard	US	Third-Party Job Posts
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
 greenhouse	codeandtheory	US	Code and Theory
 greenhouse	coefficient	US	Coefficient
 greenhouse	coinbase	US	Coinbase
-greenhouse	complyadvantage	GB	ComplyAdvantage
-greenhouse	connectwise	IN	‎ConnectWise
-greenhouse	convoso	PH	Convoso
+greenhouse	complyadvantage	-	ComplyAdvantage
+greenhouse	connectwise	-	‎ConnectWise
+greenhouse	convoso	-	Convoso
 greenhouse	crisprecruit	US	Crisp Recruit
-greenhouse	cteph	PH	Career Team Enterprises
 greenhouse	d2l	CA	D2L
 greenhouse	dexisconsultinggroup	US	Dexis
 greenhouse	dialpad	US	Dialpad
 greenhouse	dkatalislabs	ID	DKatalis
-greenhouse	echodynecorp	US	Echodyne Corp
-greenhouse	encora10	PE	Encora
-greenhouse	enhesa	US	Enhesa
+greenhouse	encora10	-	Encora
+greenhouse	enhesa	-	Enhesa
 greenhouse	enshored	PH	Enshored Inc.
-greenhouse	entrupy	IN	Entrupy
 greenhouse	eositsolutions	US	EOS https://app2.greenhouse.io/job_boards/4008206002/settings
-greenhouse	episodesixlinkedin	JP	Episode Six US
-greenhouse	eucalyptus	GB	Careers at Eucalyptus
+greenhouse	episodesixlinkedin	-	Episode Six US
+greenhouse	eucalyptus	-	Careers at Eucalyptus
 greenhouse	evismart	CA	Evismart
-greenhouse	ewor	US	EWOR GmbH
+greenhouse	ewor	-	EWOR GmbH
 greenhouse	figureai	US	Figure
 greenhouse	financialtimes33	GB	Financial Times
 greenhouse	find	US	FIND Healthcareers
-greenhouse	finnapp	BR	FINN
-greenhouse	five9	US	Five9
-greenhouse	fivetran	US	Fivetran
-greenhouse	flexport	US	Flexport
+greenhouse	finnapp	-	FINN
+greenhouse	five9	-	Five9
+greenhouse	flexport	-	Flexport
 greenhouse	formlabs	US	Formlabs
 greenhouse	freshprints	PH	Fresh Prints
-greenhouse	geotab	US	Geotab
-greenhouse	globalizationpartners	IE	G-P
 greenhouse	globalli	NG	Globalli
 greenhouse	guidepointsecurity	US	GuidePoint Security
 greenhouse	harborglobal	US	Harbor
-greenhouse	hellofresh	US	HelloFresh
+greenhouse	hellofresh	-	HelloFresh
 greenhouse	housebuyersofamerica	US	House Buyers of America
-greenhouse	hspgroup	US	HSP Group
-greenhouse	indiecampers	IT	Indie Campers
-greenhouse	indiecampers-linkedin	PT	Indie Campers | LinkedIn
-greenhouse	infuse	US	INFUSE
+greenhouse	indiecampers	-	Indie Campers
+greenhouse	indiecampers-linkedin	-	Indie Campers | LinkedIn
+greenhouse	infuse	-	INFUSE
 greenhouse	iniziomedical	PH	Inizio Medical
-greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	ionos2	DE	IONOS
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	karbon	AU	Karbon
-greenhouse	kasa	US	Kasa
-greenhouse	levanta	US	Levanta
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	memoryblue	US	memoryBlue
-greenhouse	miqdigital	CN	MiQ Digital
+greenhouse	miqdigital	-	MiQ Digital
 greenhouse	mitsogoinc	IN	Mitsogo Inc
-greenhouse	moneyherogroup	HK	MoneyHero Group
+greenhouse	moneyherogroup	-	MoneyHero Group
 greenhouse	moneysmart	SG	MoneySmart Group
 greenhouse	mytechnologyinc	US	My Technology, Inc.
-greenhouse	nasdaq	US	Nasdaq
-greenhouse	netskope	US	Netskope
+greenhouse	nasdaq	-	Nasdaq
+greenhouse	netskope	-	Netskope
 greenhouse	neu	US	Fora
 greenhouse	neweratech	US	New Era Technology
 greenhouse	neweratechph	PH	New Era Technology PH
-greenhouse	newsela	US	Newsela
-greenhouse	nice	US	NICE
-greenhouse	nuitee	ES	Nuitée
+greenhouse	nice	-	NICE
+greenhouse	nuitee	-	Nuitée
 greenhouse	offshorelaunch	PH	Offshore Launch
-greenhouse	ogilvy	GB	Ogilvy
-greenhouse	okta	US	Okta
-greenhouse	okx	SG	OKX
-greenhouse	oliverseapac	IN	OLIVER Agency - APAC
+greenhouse	ogilvy	-	Ogilvy
+greenhouse	oliverseapac	-	OLIVER Agency - APAC
 greenhouse	openenergytransition	DE	Open Energy Transition
-greenhouse	openfx	IN	OpenFX
-greenhouse	opentable	CA	OpenTable
-greenhouse	pacvue	US	Pacvue
-greenhouse	palmettocleantech	US	Palmetto Clean Technology
-greenhouse	pantheon	US	Pantheon Systems, Inc
-greenhouse	peakdesign	AD	Peak Design
-greenhouse	perform-careers	BR	Total Performance Consulting
-greenhouse	phoenixmed	PH	Phoenix Med Health
-greenhouse	place	US	PLACE
-greenhouse	placerealestate	PH	PLACE Real Estate
-greenhouse	plative	US	Plative
-greenhouse	plume	US	Plume
-greenhouse	podean	US	Podean
+greenhouse	openfx	-	OpenFX
+greenhouse	opentable	-	OpenTable
+greenhouse	perform-careers	-	Total Performance Consulting
+greenhouse	phoenixmed	-	Phoenix Med Health
+greenhouse	plative	CA	Plative
+greenhouse	plume	-	Plume
+greenhouse	podean	-	Podean
 greenhouse	pointdigitalfinance-ph	PH	Point Digital Finance, Inc. Philippines
-greenhouse	powerdigitalmarketing	US	Power Digital
-greenhouse	remotepeople	GB	Remote People
 greenhouse	reolink	SG	Reolink
 greenhouse	restaurantsupply	PH	Restaurant Supply
-greenhouse	rimestechnologies	SG	Rimes Technologies
-greenhouse	rzr	IN	RZR Global Inc.
+greenhouse	rimestechnologies	-	Rimes Technologies
+greenhouse	rzr	-	RZR Global Inc.
 greenhouse	sapro	ZA	SAPRO
 greenhouse	scbitdefendersrl	RO	Bitdefender
 greenhouse	shinvestmentsllc	US	Seneca Holdings
-greenhouse	silversky	PH	SilverSky
-greenhouse	smartlyio	PH	Smartly
+greenhouse	silversky	-	SilverSky
+greenhouse	smartlyio	-	Smartly
 greenhouse	solarwinds	US	SolarWinds
 greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
 greenhouse	spauldingridge	IN	Spaulding Ridge
-greenhouse	sproutsocial	US	Sprout Social
-greenhouse	sterlingtonpllc	BR	Sterlington, PLLC
-greenhouse	studycareers	US	Study.com
-greenhouse	studycontractors	PH	Study.com C
+greenhouse	sterlingtonpllc	-	Sterlington, PLLC
 greenhouse	taxvalet	PH	TaxValet
-greenhouse	technologyadvice	US	TechnologyAdvice
-greenhouse	tenableinc	US	Tenable, Inc.
 greenhouse	themontageaccessoriescoltd	PH	The Montage Accessories Co. Ltd.
-greenhouse	thunes	ES	Thunes
-greenhouse	ubiquiti	TW	Ubiquiti
-greenhouse	ujet	US	UJET
+greenhouse	thunes	-	Thunes
 greenhouse	unchainedlabs	US	Unchained Labs
-greenhouse	vaynermedia	US	VaynerMedia LLC
-greenhouse	veeamsoftware	US	Veeam Software
+greenhouse	veeamsoftware	-	Veeam Software
 greenhouse	vgw-ph	PH	VGW PH
-greenhouse	whogivesacrap	CN	Who Gives A Crap
-greenhouse	workatbackbase	IN	Backbase
-greenhouse	workato	SG	Workato
+greenhouse	workatbackbase	-	Backbase
+greenhouse	workato	-	Workato
 greenhouse	workstream	US	Workstream
-greenhouse	wppmedia	GB	WPP Media
-greenhouse	wundermanthompson	US	VML
-greenhouse	xendit	SG	Xendit
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wundermanthompson	-	VML
+greenhouse	xendit	-	Xendit
 greenhouse	xla	US	XLA
-greenhouse	zonecompanysoftwareconsultingllc	GB	Zone & Co
-lever	aevi	CZ	Aevi
-lever	airslate	PL	airSlate
-lever	aleph	AR	Aleph
+greenhouse	zonecompanysoftwareconsultingllc	-	Zone & Co
+lever	aleph	-	Aleph
 lever	Aprio	US	Aprio
-lever	assist-world	PH	Assist World
-lever	audinate	PH	Audinate
-lever	blinq	AU	Blinq
-lever	certik	US	CertiK
-lever	Coda	TH	Coda
-lever	coingecko	MY	CoinGecko
+lever	audinate	-	Audinate
+lever	Coda	-	Coda
 lever	coins	PH	Coins.ph
-lever	crosscountry-consulting	US	CrossCountry Consulting
-lever	crypto	US	Crypto.com
-lever	distro	US	Distro
-lever	doola	BR	doola
-lever	edpuzzle	PH	Edpuzzle
-lever	emma-sleep	DE	Emma – The Sleep Company
-lever	evernest	US	Evernest
-lever	fireworkhq	US	Firework
-lever	getwingapp	PH	Wing Assistant
-lever	gofluent	PH	goFluent
-lever	gomaterials	CA	GoMaterials
-lever	gridline	PH	Gridline
-lever	gushwork	IN	Gushwork
-lever	insiderone	TR	Insider One
-lever	ircagroup	US	Irca Group
+lever	crypto	-	Crypto.com
+lever	emma-sleep	-	Emma – The Sleep Company
+lever	getwingapp	-	Wing Assistant
+lever	insiderone	-	Insider One
+lever	ircagroup	-	Irca Group
 lever	jetsupport	US	Jet Support Services, Inc.
-lever	lalamove	HK	Lalamove
-lever	laminarprojects	GB	Laminar Projects
-lever	levelup	PH	LevelUp
-lever	lingarogroup	PL	Lingaro
-lever	loadsmart	US	Loadsmart
-lever	lwolf	US	Lone Wolf Technologies
+lever	lalamove	-	Lalamove
+lever	lingarogroup	-	Lingaro
+lever	lwolf	-	Lone Wolf Technologies
 lever	lyrahealth	US	Lyra Health
 lever	mypassglobal	PH	MyPass Global
 lever	ninjavan	MY	Ninja Van
-lever	outsourcedstaff	PH	Outsourced Staff
-lever	parallelwireless	IL	Parallel Wireless
-lever	payjoy	ID	PayJoy
-lever	qualdoc	US	Qualdoc
-lever	rainfocus	US	RainFocus
-lever	rfa-2	PH	Richard Fleischman & Associates, Inc.
+lever	payjoy	-	PayJoy
 lever	rise	PH	RISE
 lever	rocketpartners	PH	Rocket Partners
 lever	snappr	PH	Snappr
-lever	spreetail	US	Spreetail
-lever	tala	IN	Tala
-lever	traildsoftware	PH	Traildsoftware
-lever	tsmg	US	TSMG
-lever	ttecdigital	IN	TTEC Digital
-lever	viamericas	CO	Viamericas
-lever	weloglobal	US	Welo Global
-lever	westernacher	IN	Westernacher Consulting
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+lever	tala	-	Tala
+lever	tsmg	-	TSMG
+lever	viamericas	-	Viamericas
+lever	westernacher	-	Westernacher Consulting
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	1st-jobscom	AE	1st-jobs.com
 manatal	5-star-recruitment	US	5 Star Recruitment
 manatal	addmore-services	PH	ADDMORE Services LLC
 manatal	adi-recruitment	TH	ADI Group
 manatal	aereach-strategic-partners	PH	Aereach Strategic Partners
 manatal	aetherglobal	PH	Aetherglobal
-manatal	aida-projektai-mb	LT	AIDA Recruitment
+manatal	aida-projektai-mb	-	AIDA Recruitment
 manatal	ajinomoto	PH	Ajinomoto Philippines Corporation
-manatal	alphaiotabpo	PH	Alpha Iota BPO Sdn Bhd
+manatal	alphaiotabpo	-	Alpha Iota BPO Sdn Bhd
 manatal	ameritel-bpo-services-inc-2	PH	Ameritel BPO Services Inc
 manatal	amz-allstars-ph	PH	AMZ Allstars
 manatal	ao-globe-life-worldwide	CA	AO Globe Life
 manatal	aplus-consulting-2	KH	Aplus
 manatal	arky-construction-and-supply	PH	Arky construction and supply
-manatal	asialocalize	JP	Asialocalize
-manatal	assetara-limited	DE	Assetara Limited
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
 manatal	assurance-controls-technologies-co-inc	PH	Assurance Controls Technologies Co., Inc.
-manatal	ataraxismgmt	PH	Ataraxis
+manatal	ataraxismgmt	-	Ataraxis
 manatal	atsourcepro	PH	ATA International Resources, Inc.
 manatal	atticus-advisory-solutions-inc-2	PH	Atticus Advisory Solutions Inc
 manatal	austal-philippines	PH	Austal Philippines
-manatal	autoscale-ventures	PK	AutoScale Ventures
+manatal	autoscale-ventures	-	AutoScale Ventures
 manatal	auxos	PH	Auxilium Outsourcing Pty Ltd
-manatal	azeus-systems-limited	PH	Azeus Systems Limited
+manatal	azeus-systems-limited	-	Azeus Systems Limited
 manatal	beehub-careers	PH	BeeHub Virtual Assistants Co.
 manatal	billease	PH	BillEase
 manatal	blackscale-media	PH	BlackScale Media
 manatal	blaze-commerce	PH	Blaze Commerce
-manatal	boxgreen-pte-ltd-2	MY	Boxgreen Pte Ltd
+manatal	boxgreen-pte-ltd-2	-	Boxgreen Pte Ltd
 manatal	career-focal	SG	Focal Search Pte Ltd
-manatal	career-land-center-2	KW	Career Land Center
+manatal	career-land-center-2	-	Career Land Center
 manatal	cartrack-careers	PH	Cartrack
-manatal	cb-talents	PT	CB Talents SP
-manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
 manatal	cell5	PH	Cell 5
 manatal	cfoutsourcing	PH	CF Outsourcing Solutions
 manatal	citadel-pacific	PH	CITADEL
@@ -336,21 +199,21 @@ manatal	cnk-consulting-vietnam	VN	CNK Consulting Vietnam Co., Ltd
 manatal	cobdenandcarter	PH	Cobden & Carter International
 manatal	communityfirstdental	US	Communityfirstdental
 manatal	concert8-solutions-inc	PH	Concert8 Solutions Inc
-manatal	connect-energy-2	SG	Connect Energy
+manatal	connect-energy-2	-	Connect Energy
 manatal	connexzia	US	Connexzia
 manatal	conquesthealthcare	PH	Conquest Healthcare
-manatal	consult-group	SG	Consult Group
+manatal	consult-group	-	Consult Group
 manatal	cooee-inc	PH	Cooee Inc
 manatal	corporate-executive-search	PH	Corporate Executive Search
-manatal	cross-border-talents-47	US	Cross Border Talents
-manatal	cross-border-talents-7	PT	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
 manatal	cyfle	US	Cyfle
 manatal	datamatics-2	PH	Datamatics Careers- Philippines
 manatal	dermorepubliq	PH	Dermorepubliq Corporation
-manatal	devop1	DE	Devop.One
+manatal	devop1	-	Devop.One
 manatal	dfbooking-recruitement-services	US	Dfbooking Recruitment Services
-manatal	digihyre	PK	DigiHyre
-manatal	dotyeti-design	ID	DotYeti Design
+manatal	digihyre	-	DigiHyre
+manatal	dotyeti-design	-	DotYeti Design
 manatal	eastwest-bank	PH	EastWest Bank
 manatal	eastwestbpo	PH	EastWest BPO
 manatal	eesi-philippines	PH	EESI Philippines
@@ -361,22 +224,22 @@ manatal	energi	IN	Energi
 manatal	eskwelabs	PH	Eskwelabs
 manatal	esquire	PH	Esquire Financing Inc
 manatal	esr-healthcare	US	ESRhealthcare and EXEC STAFF RECRUITERS
-manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
 manatal	evolve-global-services	PH	Evolve Global Services
 manatal	f-g	EG	Future Group
-manatal	feazer	ID	Feazer
+manatal	feazer	-	Feazer
 manatal	filinvest-development-corp	PH	Filinvest Group
-manatal	full-circle-agency	PK	Full Circle Agency
+manatal	full-circle-agency	-	Full Circle Agency
 manatal	fyfe-2	AU	Fyfe
 manatal	gainstrong-careers	PH	Gainstrong Careers
 manatal	gardenia-bakeries-philippines-inc	PH	Gardenia Bakeries (Phils.), Inc.
-manatal	gear-inc-2	VN	Gear Inc
-manatal	gentask-virtual-assistance-services	US	Gentask Virtual Assistance Services
+manatal	gear-inc-2	-	Gear Inc
+manatal	gentask-virtual-assistance-services	-	Gentask Virtual Assistance Services
 manatal	geodata-systems-technologies-inc	PH	Geodata Systems Technologies Inc.
 manatal	getpeopled	NL	PEOPLED.
 manatal	global-coordination-center	PH	Global Coordination Center
 manatal	globalstaffconnections	PH	Global Staff Connections, Inc.
-manatal	globibo	SG	Globibo
+manatal	globibo	-	Globibo
 manatal	go-lean-health	PH	Go Lean Health
 manatal	gus-education-ph	PH	GUS Education Philippines
 manatal	hawodtech	PH	HawodTech Solutions Inc.
@@ -385,8 +248,8 @@ manatal	helmi-talib-llp	SG	Kreston Helmi Talib
 manatal	henedroit-inc-3	PH	Handled
 manatal	hgl	US	High Growth Labs | HGL AI | High Impact Ventures
 manatal	hirearchi	PH	HireArchi
-manatal	hirescout	CO	Hire Scout
-manatal	hiretidal	PH	Tidal
+manatal	hirescout	-	Hire Scout
+manatal	hiretidal	-	Tidal
 manatal	homesourced-inc-2	PH	HomeSourced, Inc
 manatal	hov-careers	PH	High Output Ventures
 manatal	hrminfollc	US	HRM INFO LLC
@@ -394,60 +257,60 @@ manatal	hrshoemakerscareers	PH	Shoemakers Shop Inc.
 manatal	hrtx	PH	HRTX
 manatal	hrtx-careers	PH	HRTX
 manatal	humana	ID	Humana International Group
-manatal	hypr-service	PH	HYPR Service
+manatal	hypr-service	-	HYPR Service
 manatal	ifiveglobal	PH	iFive Global
-manatal	igloo-careers	ID	Axinan Pte Ltd
+manatal	igloo-careers	-	Axinan Pte Ltd
 manatal	in-touch-community-services-inc	PH	In Touch Community Services, Inc.
-manatal	inhubber	BA	INHUBBER
+manatal	inhubber	-	INHUBBER
 manatal	integrated-office-solutions-inc	PH	Integrated Office Solutions Inc.
 manatal	ironbrij-2	PH	Ironbrij
-manatal	itc-worldwide-info	US	ITC WORLDWIDE
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
 manatal	j-recruit	MY	J-Recruit Recruitment Agency
-manatal	jb-hired	TH	JBHired
+manatal	jb-hired	-	JBHired
 manatal	jobs360	PH	Shore360
-manatal	jobskeyconsultancy	IN	Jobskey Consultancy
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
 manatal	jway-group-inc	US	JWay Group, Inc.
 manatal	kate-worthington	TH	Kate Worthington
 manatal	kinettix-inc-2	PH	Kinettix Inc.
 manatal	kmc-solutions-inc	PH	KMC Solutions Inc
 manatal	kreeayt-bpo	PH	Kreeayt BPO
-manatal	leading-edge	AE	Leading Edge
+manatal	leading-edge	-	Leading Edge
 manatal	lifebank	PH	LifeBank Microfinance Foundation, Inc
 manatal	likha-it-inc-	PH	Likha-iT Inc.
-manatal	link-compliance-pte-ltd	MY	Link Compliance
+manatal	link-compliance-pte-ltd	-	Link Compliance
 manatal	love-your-work	AU	Love Your Work
 manatal	luxclusif	PH	Luxclusif
-manatal	m365connect	IN	M365Connect
-manatal	manatal-tech-team-account-prod	TH	Manatal Tech Team Account (Production)
+manatal	m365connect	-	M365Connect
+manatal	manatal-tech-team-account-prod	-	Manatal Tech Team Account (Production)
 manatal	mcvo-talent-outsourcing-services	PH	MCVO Talent Outsourcing Services
 manatal	microsourcing-3	PH	MicroSourcing
-manatal	millennium-technology-services	SG	Millennium Technology Services
+manatal	millennium-technology-services	-	Millennium Technology Services
 manatal	mindplus-pvt-ltd	LK	MindPlus (Pvt) Ltd
-manatal	move-your-biz-2	AL	MOVE Your Biz
-manatal	mycareer	US	MyCareer+
-manatal	neolytix-2	US	Neolytix
+manatal	move-your-biz-2	-	MOVE Your Biz
+manatal	mycareer	-	MyCareer+
+manatal	neolytix-2	-	Neolytix
 manatal	nexusrecruitment	PH	Nexus Recruitment Group
 manatal	nivdella	PH	Niv Della Beauty Innovations
-manatal	nordicrecruiters	DE	Nordicrecruiters
+manatal	nordicrecruiters	-	Nordicrecruiters
 manatal	oakridge-realty-development-corporation	PH	Oakridge Realty Development Corporation
 manatal	obs	PH	OBS
 manatal	odfjell-management-philippines-inc	PH	ODFJELL MANAGEMENT PHILIPPINES, INC/ ODFJELL PHILIPPINES, INC
 manatal	olympia-recruitment-2	TH	OLYMPIA Recruitment
-manatal	one-world-global-services	US	One World Global Services
+manatal	one-world-global-services	-	One World Global Services
 manatal	onspot-global	PH	OnSpot Global
 manatal	open-look-business-solutions-inc	PH	Open Look Business Solutions Inc
-manatal	operationsarmy-careers	PH	OperationsArmy
+manatal	operationsarmy-careers	-	OperationsArmy
 manatal	opsarmy	PH	OpsArmy
 manatal	optimal	PH	OPTIMAL
-manatal	orca-communications	US	Orca Communications
+manatal	orca-communications	-	Orca Communications
 manatal	origo-bpo	PH	Origo BPO
 manatal	ota	PH	OneTeamAnywhere
 manatal	outforce	PH	OutForce
 manatal	outsourcedin	PH	OutsourcedIn
 manatal	outsourcey	PH	Outsourcey Global
 manatal	parlourgroupinc	PH	Parlour Group, Inc.
-manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
 manatal	peo-consulting-limited-2	PH	PEO Consulting Limited
 manatal	people-profilers-vietnam	VN	People Profilers Vietnam
 manatal	peoplegig	PH	Peoplegig
@@ -456,14 +319,14 @@ manatal	pm-consulting-5	PH	PM Consulting
 manatal	pmb-uk-philippine-branch	PH	Pepper Money UK - Philippines Branch
 manatal	premiernx	PK	Premier NX
 manatal	primesync-solutions	PH	PrimeSync Solutions
-manatal	pro-coffee-gear	PH	Pro Coffee Gear
+manatal	pro-coffee-gear	-	Pro Coffee Gear
 manatal	profitmaster-global-outsourcing	PH	Profitmaster Global Outsourcing
-manatal	proto	PH	Proto
+manatal	proto	-	Proto
 manatal	psacc	PH	Philippine Span Asia Carrier Corp
 manatal	psomanila	PH	PSO Manila
 manatal	pt-apex-nusantara-indo	ID	PT Apex Nusantara Indo
 manatal	q2hrsolutions	PH	Q2 HR Solutions - Group of Companies
-manatal	qashier	TH	Qashier
+manatal	qashier	-	Qashier
 manatal	quantum-strides-llc	US	Quantum Strides LLC
 manatal	recruitmentpage	US	Recruitment
 manatal	recruitnest-consulting	PH	RecruitNest Consulting
@@ -473,14 +336,14 @@ manatal	righthireplus	MY	RighthirePlus
 manatal	rippedboxstation	PH	Rippedboxstation
 manatal	roarglobal	LK	Roar Global
 manatal	rudybtravel	US	Rudybtravel
-manatal	scale-jet	UA	ScaleJet
+manatal	scale-jet	-	ScaleJet
 manatal	scale-virtually	PH	Scale Virtually
 manatal	scg-2	TH	SCG
 manatal	seameo-innotech	PH	SEAMEO INNOTECH
 manatal	seamlessassist	US	Seamlessassist
-manatal	second-talent-4	MY	Second Talent
+manatal	second-talent-4	-	Second Talent
 manatal	selectvoicecom	PH	SVCPH Inc.
-manatal	shanghai-bsf-human-resources-co-ltd	US	Shanghai BSF Human Resources Co., Ltd
+manatal	shanghai-bsf-human-resources-co-ltd	-	Shanghai BSF Human Resources Co., Ltd
 manatal	siegensolutions	PH	Siegen HR Solutions, Inc.
 manatal	simplygood	SG	Simplygood
 manatal	smart-suites	PH	Smart Suites
@@ -490,7 +353,7 @@ manatal	sporticulture-2	PH	Sporticulture
 manatal	sprout-solutions-phil-inc	PH	Sprout Solutions Phil. Inc.
 manatal	staffvirtualph	PH	STAFFVIRTUAL
 manatal	success-matcher-recruitment	US	Success Matcher Recruitment
-manatal	summitnext-technologies-sdn-bhd	MY	SummitNext Technologies Sdn Bhd
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
 manatal	sunlifegrepa	PH	Sun Life Grepa Financial, Inc.
 manatal	sunnies-inc	PH	Sunnies Inc
 manatal	talent-bridge-dubai	AE	Talent Bridge HR Consultancy Dubai
@@ -501,18 +364,18 @@ manatal	taptalent-ai	PH	TapTalent.ai
 manatal	tasq-staffing-solutions	PH	TASQ Staffing Solutions
 manatal	team-oa	PH	Outsource Accelerator
 manatal	teemwork	PH	Teemwork
-manatal	telus-international	IN	Telus International
-manatal	thakral-one-4	IN	Thakral One
+manatal	telus-international	-	Telus International
+manatal	thakral-one-4	-	Thakral One
 manatal	the-golden-legacy-financing-corporation-2	PH	The Golden Legacy Financing Corporation
-manatal	the-talent-hunter-hireme	CY	The Talent Hunter
-manatal	thehivecareers	JM	thehivecareers.co
+manatal	the-talent-hunter-hireme	-	The Talent Hunter
+manatal	thehivecareers	-	thehivecareers.co
 manatal	three-peaks-international-pty-ltd	PH	Three Peaks International Pty Ltd
 manatal	tito-solutions-philippines-inc	PH	Tito Solutions Philippines Inc.
 manatal	top-talent-consulting	US	Top Talent Consulting
 manatal	toyota-mobility-solutions-philippines	PH	Toyota Mobility Solutions Philippines
 manatal	toyota-motor-philippines-corporation	PH	Toyota Motor Philippines Corporation
-manatal	triple	ES	Triple
-manatal	ttukoffer	MY	TTUKoffer
+manatal	triple	-	Triple
+manatal	ttukoffer	-	TTUKoffer
 manatal	uprush-social-geekers-inc	PH	UpRush Social Geekers
 manatal	user-experience-researchers-pteltd	SG	User Experience Researchers Pte.Ltd
 manatal	uy-nicolasora-associates-co	PH	Uy, Nicolasora & Associates, Co.
@@ -524,256 +387,126 @@ manatal	virtual-sidekicks	PH	Virtual Sidekicks
 manatal	vital-virtuals-global-hr-solutions-llc	PH	Vital Virtuals Global HR Solutions LLC
 manatal	vorkis	US	VORKIS knows what employer wants
 manatal	vs-industry-berhad	MY	V.S. Industry Berhad
-manatal	vurke-inc	PH	Vurke Inc
+manatal	vurke-inc	-	Vurke Inc
 manatal	wesource	PH	weSource Management Consultancy Firm
 manatal	whistle	ZA	Whistle
 manatal	wilcon-depot-inc	PH	Wilcon Depot, Inc,
 manatal	wizetalent	PH	WizeTalent
 manatal	workhubenteprise	CO	WorkHub Enterprise
-manatal	wsmjobs	PL	WILHELMSEN SHIP MANAGEMENT
-manatal	yeah-global	DE	Yeah! Global
+manatal	wsmjobs	-	WILHELMSEN SHIP MANAGEMENT
+manatal	yeah-global	-	Yeah! Global
 manatal	yshrp	US	Your Startup HR Partners
 personio	chimera-entertainment	PH	Chimera Entertainment
-personio	dynamix	US	Dynamix
+personio	dynamix	-	Dynamix
 personio	dynamix-cebu	PH	Dynamix Cebu
 personio	get-e	NL	Get E
-personio	impactacoustic	DE	ImpactAcoustic
-personio	invensity-group	DE	INVENSITY Stellenportal
-personio	neptune-software	US	Neptune Software
-personio	noventive	DE	noventive - IP securely protected
+personio	impactacoustic	-	ImpactAcoustic
+personio	invensity-group	-	INVENSITY Stellenportal
 personio	parte-verwaltung-gmbh	DE	Parte Verwaltung
 personio	remotecontrol	PH	Remote Control
 personio	solano-immobilien	PH	SOLANO Immobilienmanagement GmbH
-personio	vivid	DE	Vivid
-recruitee	boldergroup	SG	Bolder Group
-recruitee	cbsapac	JP	cbs APAC
-recruitee	cctalent	PH	CC.Talent
+personio	vivid	-	Vivid
+recruitee	boldergroup	-	Bolder Group
+recruitee	cbsapac	-	cbs APAC
 recruitee	counseluniverse	PH	LawAdvisor Ventures Ltd.
 recruitee	cygnific26	PH	Cygnific Manila
-recruitee	denova	PH	Denova Consulting
-recruitee	distribusiontechnologies	DE	Distribusion Technologies
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	hostaway	PH	Hostaway
-recruitee	jobs.yellowstonelocal.com	US	Yellowstone Local
-recruitee	liveaboard	PH	LiveAboard.com BV
-recruitee	lomography	AT	Lomography
-recruitee	lvhglobal	RS	LVH Global Inc
-recruitee	ontarget	CH	OnTarget Communications
-recruitee	photoguru	PH	Photo Guru Ltd
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	resourcefultalentgroup	US	Resourceful Talent Group
-recruitee	samy1	ES	SAMY
-recruitee	tgs	US	TransPerfect
+recruitee	lomography	-	Lomography
+recruitee	ontarget	-	OnTarget Communications
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tgs	-	TransPerfect
 recruitee	unitycommunications	MX	Unity Communications
-recruitee	wingmangroup	PH	Wingman Group PTY LTD
-recruitee	yopeso	DE	Yopeso Romania SRL
-teamtailor	adaptiveteams	RS	Adaptive Teams
-teamtailor	adventus	PH	Adventus
+recruitee	yopeso	-	Yopeso Romania SRL
+teamtailor	adventus	-	Adventus
 teamtailor	atticusadvisorysolutions	PH	Atticus Advisory Solutions
-teamtailor	autolivgroup	MX	Autoliv Group
+teamtailor	autolivgroup	-	Autoliv Group
 teamtailor	bernhardschulte	PH	Bernhard Schulte
 teamtailor	brightlocal	PH	BrightLocal
-teamtailor	bsm	IN	Bernhard Schulte Shipmanagement
-teamtailor	busuu	AU	Busuu
-teamtailor	cartrackasiacareerpage	PH	Cartrack
-teamtailor	cpastaffingpartners	PH	CPA Staffing Partners
-teamtailor	cyberone-security	PH	CyberOne
-teamtailor	davidkennedyrecruitment	GR	David Kennedy Recruitment
+teamtailor	bsm	-	Bernhard Schulte Shipmanagement
+teamtailor	cartrackasiacareerpage	-	Cartrack
 teamtailor	directio	PH	Directio Sp. z o.o.
-teamtailor	endeavor	UA	Endeavor
+teamtailor	endeavor	-	Endeavor
 teamtailor	ernicareersph	PH	ERNI Philippines
 teamtailor	fullpotentialsolutionslive-1746534510	PH	Full Potential Solutions
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
-teamtailor	impetus	US	Keyrus EPM
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	impetus	-	Keyrus EPM
 teamtailor	inaprimesolutions	PH	INA Prime Solutions Inc.
 teamtailor	inspirebrandsasia	MY	Inspire Brands Asia
 teamtailor	isentia-1732508121	PH	Isentia
 teamtailor	itm8ph-1736947275	PH	itm8 PH
-teamtailor	j4rviscareers	AU	J4RVIS
-teamtailor	kambi	GB	Working at Kambi
-teamtailor	keyrusgroup	FR	Keyrus Group
-teamtailor	knaufgroup	DE	Knauf Group
-teamtailor	ludicrumtech	PH	Ludicrum Tech
-teamtailor	niryu	MX	Nir Yu
+teamtailor	kambi	-	Working at Kambi
+teamtailor	keyrusgroup	-	Keyrus Group
+teamtailor	knaufgroup	-	Knauf Group
 teamtailor	orrogroup	PH	Orro Pty Ltd
-teamtailor	pubitygroupltd	GB	Pubity Group Ltd
 teamtailor	recruitgo	PH	RecruitGo
-teamtailor	remotepeople	CA	Remote People
-teamtailor	runremote-1694559579	PH	RunRemote
+teamtailor	remotepeople	-	Remote People
 teamtailor	satelliteoffice-1742766257	PH	Satellite Office
-teamtailor	sinchgroup	US	Sinch
-teamtailor	smartrecruitment	MT	SmartRecruitment.com
+teamtailor	sinchgroup	-	Sinch
+teamtailor	smartrecruitment	PH	SmartRecruitment.com
 teamtailor	sproutsolutions	PH	Sprout Solutions
-teamtailor	teamlewis	MY	TEAM LEWIS
-teamtailor	teamliquid	US	Team Liquid
-teamtailor	tlcworldwide	PH	TLC Worldwide
-teamtailor	toppansecurity	MT	TOPPAN Security
-teamtailor	tribebuilders	JO	Tribe Wellness
-teamtailor	webbfontainegroup	AM	Webb Fontaine Group
+teamtailor	teamlewis	-	TEAM LEWIS
+teamtailor	teamliquid	-	Team Liquid
+teamtailor	tlcworldwide	-	TLC Worldwide
+teamtailor	toppansecurity	-	TOPPAN Security
+teamtailor	webbfontainegroup	-	Webb Fontaine Group
 teamtailor	weconnecttechnology	PH	WeConnect Technology (formerly known as Elabram Systems Inc)
-teamtailor	wsa3	SG	WSA APAC
-workable	2c2p	TH	2C2P
-workable	ai-acquisition	GB	AI Acquisition
-workable	aidey	PH	Aidey
-workable	ajaia	US	AJAIA
-workable	ajaib	ID	Ajaib
-workable	anavah-talent	PH	Anavah Talent
+teamtailor	wsa3	-	WSA APAC
+workable	2c2p	-	2C2P
 workable	angkas	PH	Angkas
-workable	anypear	PH	Anypear
 workable	apply-superstaffjobs	PH	SuperStaff
 workable	apt-resources	AE	Apt Resources
-workable	aux	PH	Aux
-workable	azeus-convene	MY	Azeus Convene
-workable	bit-by-bit-inc	ID	Bit by Bit Inc
-workable	boldr-1	PH	Boldr
-workable	bravos-research	US	Bravos Research
-workable	c9staff	PH	C9 Staff
-workable	carazo-enterprise-sl	PA	Carazo Enterprise SL
-workable	careers-at-sleek	PH	Sleek
-workable	carma-1	MT	CARMA
-workable	cequens	EG	CEQUENS
-workable	chemin	MY	Chemin
+workable	azeus-convene	-	Azeus Convene
+workable	boldr-1	-	Boldr
+workable	carma-1	-	CARMA
 workable	cleeng-1	PL	Cleeng
-workable	client-accelerators	US	Client Accelerators
-workable	clipt	PH	Clipt
-workable	coconutva	PH	Coconut
-workable	collectiveresidential	US	Collective Residential
-workable	cooperidge-consulting-firm	US	Cooperidge Consulting Firm
-workable	core-va-solutions	PH	Core-VA Solutions
-workable	covergo	VN	CoverGo
-workable	creativechaos	PK	Creative Chaos
-workable	crewbloom	PH	CrewBloom
-workable	cube-asia	TH	Cube
-workable	cxg	FR	CXG
+workable	cxg	-	CXG
 workable	d2b-1	PH	D2B
 workable	datacom1	NZ	Datacom
-workable	design-shopp	PH	Design Shopp
-workable	devpro	BR	Dev.Pro
-workable	dof	AU	DOF
-workable	donna	PH	Donna
-workable	dvi-solution	PH	DVI Solution
-workable	eandd	PH	Elevate and Delegate
-workable	eatclub	AU	EatClub
-workable	elvtrcom	MX	ELVTR
+workable	dof	-	DOF
+workable	dvi-solution	-	DVI Solution
 workable	eramtalent-1	SA	Eram Talent
-workable	euromonitor	US	Euromonitor
-workable	exely	ID	Exely
-workable	expereo	GB	Expereo
-workable	exus	PH	EXUS
+workable	expereo	-	Expereo
 workable	first-circle	PH	First Circle
 workable	first-focus	NZ	First Focus
-workable	fiscal-ai	CA	Fiscal.ai
-workable	fpmarkets	CY	FP Markets
-workable	freedup	MX	FreedUp
-workable	freelancer	AU	Freelancer.com
-workable	fuku	SG	Fuku
+workable	freedup	-	FreedUp
+workable	freelancer	-	Freelancer.com
+workable	fuku	-	Fuku
 workable	gavin-zickerman-quinton-samuels-operations	US	G.Z.Q.S.O.
-workable	gmva	PH	Global Medical Virtual Assistants
-workable	goglobal	RO	GoGlobal
-workable	gxa-it	PK	GXA
-workable	hack-the-box-ltd	GB	Hack The Box
-workable	hadley-designs	US	Hadley Designs
-workable	helperheroes	PH	Helper Heroes
-workable	hextrust	HK	Hex Trust
-workable	hicx-solutions	PH	HICX
-workable	hire-overseas	PH	Hire Overseas
-workable	hireframe	PH	Hireframe
-workable	hirehawk	MX	HireHawk
-workable	houst	ZA	Houst
 workable	hunt-st	PH	Hunt St
-workable	huzzle	ZA	Huzzle
-workable	iglooinsure	VN	Igloo
-workable	imachines	PL	Intuition Machines, Inc.
-workable	intellecthq	AU	Intellect
-workable	intetics-2	UA	Intetics
+workable	iglooinsure	-	Igloo
+workable	intellecthq	-	Intellect
 workable	ista-2	PH	ISTA Personnel Solutions
 workable	itrs	GB	ITRS
-workable	job-bridge-global-1	GB	Job Bridge Global
+workable	job-bridge-global-1	-	Job Bridge Global
 workable	jobsxillium	PH	Xillium Professional Services
-workable	joinremotely	PH	Remotely
-workable	kaizenams	AE	Kaizen Asset Management Services
-workable	kasama	PH	Kasama
-workable	keywords-intl1	IN	Keywords Studios
-workable	lago-1	PH	Lago
-workable	lauth-investigations-international-inc-1	US	Lauth Investigations International Inc
-workable	lawnstarter	BR	LawnStarter
-workable	lifely	MY	Lifely
-workable	lovebonito	SG	Love, Bonito
+workable	keywords-intl1	-	Keywords Studios
+workable	lovebonito	-	Love, Bonito
 workable	lrn-corporation	IN	LRN Corporation
-workable	luxasia	MY	LUXASIA
+workable	luxasia	-	LUXASIA
 workable	manilarecruitment	PH	Manila Recruitment
-workable	marcura	GB	Marcura
-workable	matific	LK	Matific
-workable	max-accelerate	AE	MaxAccelerate
+workable	marcura	-	Marcura
+workable	max-accelerate	-	MaxAccelerate
 workable	mediaandgamesinvest	PH	Gamigo Philippines Incorporated
-workable	michaelandassociates	US	Michael & Associates, Attorneys at Law
-workable	mod-careers	PH	MyOutDesk
-workable	mydbsync	IN	DBSync Inc
 workable	mysigrid	PH	MySigrid
-workable	nacrecapital	NL	Nacre Capital
-workable	neowork	PH	NeoWork
 workable	octal-philippines-inc-4	PH	Octal Philippines Inc.
-workable	omilia-natural-language-solutions-ua-ltd	GR	Omilia
-workable	osa	DO	Outsourcing Advantage
-workable	outwork-staffing	CO	Outwork Staffing
-workable	pairedrecruiting	MX	Paired
-workable	pavago	PK	Pavago
-workable	pearltalent	PH	Pearl
-workable	peoplecert	GR	PEOPLECERT
-workable	power-factors	GR	Power Factors
+workable	power-factors	-	Power Factors
 workable	prime-system	PK	Prime System Solutions
-workable	profitcoach	US	ProfitCoach
 workable	purely-optimal-inc	PH	Purely Optimal Inc.
-workable	qodea	PH	Beyond
+workable	qodea	-	Beyond
 workable	questronix-corporation-2	PH	Questronix Corporation
-workable	quickteam	PH	QuickTeam
-workable	ratehawk	RO	RateHawk
-workable	reallygreatteachers	ZA	The Really Great Teacher Company
-workable	reapra-pte-ltd	AU	REAPRA PTE. LTD.
-workable	remote-raven	PH	Remote Raven
-workable	remotepro-dot-p-h	PH	RemotePro.Ph
-workable	rentokil-initial	IN	Rentokil Initial
-workable	reworkssolutions	ZA	ReWorks Solutions
-workable	righthookdigital	US	Right Hook Digital
-workable	rocketams	AU	RocketAMS
-workable	rockstar-3	US	Rockstar
-workable	rolling-arrays-consulting	IN	Rolling Arrays - Consulting
-workable	scale-virtually	PH	Scale Virtually
-workable	scalesource-1	MX	Scalesource
-workable	shadow-light-studios	MX	Shadow Light Studios
-workable	sideinc	PT	Side
-workable	slasify	TW	Slasify
-workable	smart-apartment-data	PH	Smart Apartment Data
+workable	rentokil-initial	-	Rentokil Initial
+workable	sideinc	-	Side
 workable	smartergood	PH	Smarter Good
 workable	staff4me	PH	CallTek
-workable	staffing-for-doctors	PH	Staffing for Doctors
-workable	stakefish	SG	stakefish
 workable	tasq-work	PH	Tasq Staffing Solutions, Inc.
-workable	techfirefly	US	Tech Firefly
+workable	techfirefly	-	Tech Firefly
 workable	testronic	PL	Testronic
-workable	thepeoplegroup	PH	The People Group
-workable	thisisgain	GB	This is Gain Ltd
-workable	town-web	PH	Town Web
-workable	treantly	PH	Treantly
-workable	tutor-me-education-1	US	Tutor Me Education
-workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	twoconnect-careers	PH	Twoconnect
 workable	umpisa-inc	PH	Umpisa Inc.
-workable	unisongroup	SG	Unison Group
-workable	universally-speaking	PH	Universally Speaking
-workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	universally-speaking	-	Universally Speaking
 workable	vbp	PH	VBP
-workable	verneek	US	Verneek
-workable	virtual-assist	PH	Virtual Assist
-workable	virtual-staff-365	PH	Virtual Staff 365
-workable	virtuestaff	PH	VirtueStaff
-workable	volga-partners	GB	Volga Partners
-workable	voltex	AU	Voltex Electrical
-workable	waterorg	ID	Water.org
-workable	weekday-1	IN	Weekday AI
-workable	winning-assistants	PH	Winning Assistants
-workable	wisevu	BA	Wisevu
+workable	waterorg	-	Water.org
+workable	weekday-1	-	Weekday AI
 workable	with-intelligence	PH	With Intelligence
-workable	workforceoptimizer	PH	Workforce Optimizer Pte Ltd
+workable	workforceoptimizer	-	Workforce Optimizer Pte Ltd
 workable	xcellink	SG	Xcellink Pte Ltd
-workable	youtrip	SG	YouTrip
+workable	youtrip	-	YouTrip

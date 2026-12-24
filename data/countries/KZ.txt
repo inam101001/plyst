@@ -1,62 +1,44 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	higgsfieldai	KZ	Higgsfield
-ashby	salmon-group	PH	Salmon Group
-ashby	sensor-tower	US	Sensor Tower
-greenhouse	binance	TW	Binance
-greenhouse	bradken	PE	Bradken
-greenhouse	decimainternational	KZ	Decima International
-greenhouse	ewor	US	EWOR GmbH
-greenhouse	infuse	US	INFUSE
+greenhouse	binance	-	Binance
+greenhouse	bradken	-	Bradken
+greenhouse	decimainternational	-	Decima International
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	infuse	-	INFUSE
 greenhouse	platacard	MX	Plata Card
-greenhouse	portwest	GB	Portwest
-greenhouse	w-high-volume	GR	Wolt High Volume
-greenhouse	wolt	DE	Wolt - English
-lever	aleph	AR	Aleph
-lever	creatio	PL	Creatio
-lever	tsmg	US	TSMG
-lever	weloglobal	US	Welo Global
+greenhouse	portwest	-	Portwest
+greenhouse	w-high-volume	-	Wolt High Volume
+greenhouse	wolt	-	Wolt - English
+lever	aleph	-	Aleph
+lever	creatio	-	Creatio
+lever	tsmg	-	TSMG
 lever	xm	CY	XM
-lever	xsolla	CA	Xsolla
 manatal	1st-jobscom	AE	1st-jobs.com
-manatal	assetara-limited	DE	Assetara Limited
-manatal	career-land-center-2	KW	Career Land Center
-manatal	cb-talents	PT	CB Talents SP
-manatal	cbtalents-10	IT	Velenosi&Meredith
-manatal	cross-border-talents-7	PT	Cross Border Talents
-manatal	devop1	DE	Devop.One
-manatal	domo-ventures-careers	BH	Domo Ventures W.L.L.
-manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
-manatal	exante-eu	GE	EXANTE
-manatal	itc-worldwide-info	US	ITC WORLDWIDE
-manatal	itproposal	NL	Itproposal
-manatal	one-world-global-services	US	One World Global Services
-manatal	people-everywhere-jobs	AE	People Everywhere
-manatal	pixelchain	VN	PixelChain
+manatal	assetara-limited	-	Assetara Limited
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	devop1	-	Devop.One
+manatal	domo-ventures-careers	-	Domo Ventures W.L.L.
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	exante-eu	-	EXANTE
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	itproposal	-	Itproposal
+manatal	one-world-global-services	-	One World Global Services
+manatal	people-everywhere-jobs	-	People Everywhere
+manatal	pixelchain	-	PixelChain
 manatal	pro-globalsearch	KZ	PRO-Global Search GmbH
-manatal	scale-jet	UA	ScaleJet
-manatal	telus-international	IN	Telus International
+manatal	scale-jet	-	ScaleJet
+manatal	telus-international	-	Telus International
 manatal	tenaz-management	KZ	Tenaz Management
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	finbyte	KZ	finbyte GmbH
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	unu	KZ	United Nations University
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	unu	-	United Nations University
 teamtailor	issinternational	IT	ISS International SpA
-teamtailor	knaufgroup	DE	Knauf Group
-workable	crystalia-glass	GE	Crystalia Glass
-workable	cxg	FR	CXG
-workable	cxmdirect	TH	CXM Direct LLC
-workable	dentons-europe	PL	Dentons
-workable	emerging-travel-group	AM	Emerging Travel Group
-workable	enermech	US	EnerMech
+teamtailor	knaufgroup	-	Knauf Group
+workable	cxg	-	CXG
+workable	dentons-europe	-	Dentons
+workable	enermech	-	EnerMech
 workable	eramtalent-1	SA	Eram Talent
-workable	gomining	CY	GoMining
-workable	intellecthq	AU	Intellect
 workable	mullers-solutions-1	SA	Müller`s Solutions
-workable	neo-gg	BY	Neo Group
-workable	pixelogicmedia	ZA	Pixelogic Media Partners, LLC
-workable	progressoft	JO	ProgressSoft
-workable	supportyourapp	UA	SupportYourApp
-workable	toloka-ai	US	Mindrift
-workable	volga-partners	GB	Volga Partners

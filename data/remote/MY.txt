@@ -1,94 +1,94 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	actcareers	CN	Act
-ashby	billups	CA	billups
-ashby	bjakcareer	GB	Bjak
-ashby	ClassPass	US	ClassPass
+# system	slug	country it mostly hires in	employer
+ashby	actcareers	-	Act
+ashby	billups	-	billups
+ashby	bjakcareer	-	Bjak
+ashby	ClassPass	-	ClassPass
 ashby	deepgram	US	Deepgram
-ashby	doit	HK	Doit
-ashby	finch	US	Finch Care
-ashby	gen-digital	US	Gen Digital Inc.
-ashby	grvt	SG	GRVT TECHNOLOGIES
-ashby	hawk	DE	Hawk
-ashby	hightouch-inc	US	Hightouch
+ashby	doit	-	Doit
+ashby	finch	-	Finch Care
+ashby	gen-digital	-	Gen Digital Inc.
+ashby	grvt	-	GRVT TECHNOLOGIES
+ashby	hawk	-	Hawk
+ashby	hightouch-inc	-	Hightouch
 ashby	kraken.com	US	Kraken
-ashby	lilt-production	IN	LILT (Production)
+ashby	lilt-production	-	LILT (Production)
 ashby	partsbase	US	PartsBase Inc.
-ashby	PaveBank	MY	Pave Bank
-ashby	percona	ES	Percona
-ashby	ria-money-transfer	US	Ria Money Transfer
-ashby	sitecore	US	Sitecore
+ashby	PaveBank	-	Pave Bank
+ashby	percona	-	Percona
+ashby	ria-money-transfer	-	Ria Money Transfer
+ashby	sitecore	-	Sitecore
 ashby	snowflake	US	Snowflake
 ashby	The%20Agency%20Fund	IN	The Agency Fund
-ashby	uipath	US	UiPath
-ashby	uptimeai	IN	UptimeAI
+ashby	uipath	-	UiPath
+ashby	uptimeai	-	UptimeAI
 greenhouse	akuity	US	Akuity
-greenhouse	bybit	MY	Bybit
-greenhouse	globalizationpartners	IE	G-P
+greenhouse	bybit	-	Bybit
+greenhouse	globalizationpartners	-	G-P
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	okx	SG	OKX
+greenhouse	okx	-	OKX
 greenhouse	purestorage	US	Everpure
-greenhouse	remotepeople	GB	Remote People
+greenhouse	remotepeople	-	Remote People
 greenhouse	tenableinc	US	Tenable, Inc.
-greenhouse	vaynermedia	US	VaynerMedia LLC
+greenhouse	vaynermedia	-	VaynerMedia LLC
 lever	ajax	UA	Ajax Systems
 lever	BTSE	TW	BTSE
 lever	coingecko	MY	CoinGecko
-lever	getwingapp	PH	Wing Assistant
-lever	parallelwireless	IL	Parallel Wireless
-lever	quadcode	GE	Quadcode
-lever	rws	BR	RWS TrainAI
-lever	tsmg	US	TSMG
-lever	viseven	PL	Viseven
-lever	watchguard	US	WatchGuard Technologies, Inc.
-lever	weloglobal	US	Welo Global
-lever	westernacher	IN	Westernacher Consulting
-lever	xsolla	CA	Xsolla
-personio	holocene-gmbh	MY	Holocene
-personio	neptune-software	US	Neptune Software
-recruitee	career.dbfinancial.ae	IN	DB Financial
-recruitee	eworgmbh	US	EWOR GmbH
+lever	getwingapp	-	Wing Assistant
+lever	parallelwireless	-	Parallel Wireless
+lever	quadcode	-	Quadcode
+lever	rws	-	RWS TrainAI
+lever	tsmg	-	TSMG
+lever	viseven	-	Viseven
+lever	watchguard	-	WatchGuard Technologies, Inc.
+lever	weloglobal	-	Welo Global
+lever	westernacher	-	Westernacher Consulting
+lever	xsolla	-	Xsolla
+personio	holocene-gmbh	-	Holocene
+personio	neptune-software	-	Neptune Software
+recruitee	career.dbfinancial.ae	-	DB Financial
+recruitee	eworgmbh	-	EWOR GmbH
 recruitee	happytails	NL	Happy Tails
-recruitee	marcusevanscareers	US	Marcus Evans
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	tgs	US	TransPerfect
-teamtailor	davidkennedyrecruitment	GR	David Kennedy Recruitment
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
-teamtailor	knaufgroup	DE	Knauf Group
-teamtailor	remotepeople	CA	Remote People
+recruitee	marcusevanscareers	-	Marcus Evans
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tgs	-	TransPerfect
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	remotepeople	-	Remote People
 teamtailor	softswiss	PL	SOFTSWISS
 teamtailor	upgrowthhr	MY	UpGrowth HR Sdn. Bhd.
-teamtailor	writeedge	SG	Write Edge
-workable	avomind	DE	Avomind
+teamtailor	writeedge	-	Write Edge
+workable	avomind	-	Avomind
 workable	bid-operations	MY	BID Operations
-workable	carazo-enterprise-sl	PA	Carazo Enterprise SL
-workable	careers-at-sleek	PH	Sleek
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	careers-at-sleek	-	Sleek
 workable	chemin	MY	Chemin
 workable	conjointly	MY	Conjointly
-workable	covergo	VN	CoverGo
+workable	covergo	-	CoverGo
 workable	crewbloom	PH	CrewBloom
-workable	ebcfinancialgroup	MY	EBC Group
-workable	euromonitor	US	Euromonitor
-workable	fuku	SG	Fuku
-workable	goglobal	RO	GoGlobal
-workable	hack-the-box-ltd	GB	Hack The Box
-workable	huzzle	ZA	Huzzle
+workable	ebcfinancialgroup	-	EBC Group
+workable	euromonitor	-	Euromonitor
+workable	fuku	-	Fuku
+workable	goglobal	-	GoGlobal
+workable	hack-the-box-ltd	-	Hack The Box
+workable	huzzle	-	Huzzle
 workable	ibmcid	ID	IBMC
-workable	intellecthq	AU	Intellect
-workable	keywords-intl1	IN	Keywords Studios
+workable	intellecthq	-	Intellect
+workable	keywords-intl1	-	Keywords Studios
 workable	ksisters	SG	Ksisters
-workable	lifely	MY	Lifely
-workable	maker-lab	SG	Maker Lab
-workable	pavago	PK	Pavago
+workable	lifely	-	Lifely
+workable	maker-lab	-	Maker Lab
+workable	pavago	-	Pavago
 workable	peoplecert	GR	PEOPLECERT
 workable	prismplus	MY	PRISM+
-workable	reapra-pte-ltd	AU	REAPRA PTE. LTD.
-workable	rolling-arrays-consulting	IN	Rolling Arrays - Consulting
-workable	seosherpa	ZA	SEO Sherpa
-workable	shadow-light-studios	MX	Shadow Light Studios
-workable	supportyourapp	UA	SupportYourApp
+workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
+workable	rolling-arrays-consulting	-	Rolling Arrays - Consulting
+workable	seosherpa	-	SEO Sherpa
+workable	shadow-light-studios	-	Shadow Light Studios
+workable	supportyourapp	-	SupportYourApp
 workable	three-trader	CN	ThreeTrader
 workable	two95-international-inc-3	MY	Two95 International Inc.
-workable	volga-partners	GB	Volga Partners
-workable	workmotion	DE	WorkMotion
+workable	volga-partners	-	Volga Partners
+workable	workmotion	-	WorkMotion
 workable	xcellink	SG	Xcellink Pte Ltd

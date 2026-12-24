@@ -1,35 +1,24 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
-ashby	deepgram	US	Deepgram
-ashby	finch	US	Finch Care
-ashby	hightouch-inc	US	Hightouch
-ashby	The%20Agency%20Fund	IN	The Agency Fund
 greenhouse	affiliateup	MY	AffiliateUp
-greenhouse	akuity	US	Akuity
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	formlabs	US	Formlabs
-greenhouse	infuse	US	INFUSE
-greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	infuse	-	INFUSE
 greenhouse	justmarkets	CY	JustMarkets
 greenhouse	neu	US	Fora
-greenhouse	nuitee	ES	Nuitée
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
+greenhouse	nuitee	-	Nuitée
 greenhouse	unchainedlabs	US	Unchained Labs
-lever	ircagroup	US	Irca Group
-lever	parallelwireless	IL	Parallel Wireless
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+lever	ircagroup	-	Irca Group
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	adi-recruitment	TH	ADI Group
-manatal	assetara-limited	DE	Assetara Limited
+manatal	assetara-limited	-	Assetara Limited
 manatal	balijobsrecruitment	ID	Bali Jobs Recruitment
 manatal	cakum-global	PG	Cakum Global
-manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
-manatal	itproposal	NL	Itproposal
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	itproposal	-	Itproposal
 manatal	rgh-global	GB	RGH-Global Limited
 manatal	talentrecruit	MY	Talent Recruit
 manatal	talentstides	AE	Talents Tide
 manatal	taptalent-ai	PH	TapTalent.ai
-personio	neptune-software	US	Neptune Software
-recruitee	rebootmonkey	US	RM Staffing B.V.
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+recruitee	rebootmonkey	-	RM Staffing B.V.

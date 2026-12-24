@@ -1,33 +1,21 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
-ashby	deepgram	US	Deepgram
-ashby	finch	US	Finch Care
-ashby	hightouch-inc	US	Hightouch
-ashby	The%20Agency%20Fund	IN	The Agency Fund
 greenhouse	affiliateup	MY	AffiliateUp
-greenhouse	akuity	US	Akuity
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	ceribell	US	Ceribell, Inc
 greenhouse	formlabs	US	Formlabs
-greenhouse	infuse	US	INFUSE
-greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	infuse	-	INFUSE
 greenhouse	justmarkets	CY	JustMarkets
 greenhouse	medelitellc	US	MedElite Group, LLC.
 greenhouse	neu	US	Fora
-greenhouse	nuitee	ES	Nuitée
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
+greenhouse	nuitee	-	Nuitée
 greenhouse	unchainedlabs	US	Unchained Labs
-lever	ircagroup	US	Irca Group
-lever	weloglobal	US	Welo Global
-lever	xm	CY	XM
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
-manatal	assetara-limited	DE	Assetara Limited
-manatal	cb-talents	PT	CB Talents SP
-manatal	cross-border-talents-7	PT	Cross Border Talents
+lever	ircagroup	-	Irca Group
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	cross-border-talents-7	-	Cross Border Talents
 manatal	msdi	MN	MSDI Consulting Group LLC
 manatal	scc	MN	SCC LLC
 manatal	statera-llc	MN	Statera LLC
-personio	neptune-software	US	Neptune Software
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT

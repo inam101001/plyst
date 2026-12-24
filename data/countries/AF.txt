@@ -1,13 +1,12 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	reteam	US	Reteam
-lever	weloglobal	US	Welo Global
-manatal	assetara-limited	DE	Assetara Limited
+# system	slug	country it mostly hires in	employer
+ashby	reteam	-	Reteam
+manatal	assetara-limited	-	Assetara Limited
 manatal	caliberly	AE	Caliberly
 manatal	professional-employers-pvt-ltd	AF	Professional Employers Pvt Ltd
-manatal	sflinternational	AF	Shelter For Life International
-personio	war-child-alliance	NL	War Child Alliance
+manatal	sflinternational	-	Shelter For Life International
+personio	war-child-alliance	-	War Child Alliance
 recruitee	diuna5	PL	harkonnen
-recruitee	rebootmonkey	US	RM Staffing B.V.
-teamtailor	impactinitiatives	CD	IMPACT Initiatives
-workable	hi-jobs	VE	Handicap International
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	impactinitiatives	-	IMPACT Initiatives
+workable	hi-jobs	-	Handicap International

@@ -1,90 +1,65 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	Aphex	CA	Aphex
+# system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
-ashby	CUBE	GB	CUBE
-ashby	deepgram	US	Deepgram
-ashby	finch	US	Finch Care
-ashby	heymilo	CA	Milo
-ashby	hightouch-inc	US	Hightouch
-ashby	lilt-production	IN	LILT (Production)
-ashby	qlub	SA	qlub
-ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	qlub	-	qlub
 greenhouse	affiliateup	MY	AffiliateUp
-greenhouse	akuity	US	Akuity
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	formlabs	US	Formlabs
-greenhouse	infuse	US	INFUSE
-greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	infuse	-	INFUSE
 greenhouse	jdsportspt	PT	JD Portugal
 greenhouse	justmarkets	CY	JustMarkets
 greenhouse	neu	US	Fora
-greenhouse	nuitee	ES	Nuitée
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
+greenhouse	nuitee	-	Nuitée
 greenhouse	unchainedlabs	US	Unchained Labs
-greenhouse	wppmedia	GB	WPP Media
+greenhouse	wppmedia	-	WPP Media
 lever	dijital-team-pty-ltd	LK	Dijital Team
-lever	freebalance.com	PL	FreeBalance
-lever	ircagroup	US	Irca Group
-lever	petdesk	LK	PetDesk
-lever	tsmg	US	TSMG
-lever	weloglobal	US	Welo Global
+lever	freebalance.com	-	FreeBalance
+lever	ircagroup	-	Irca Group
+lever	petdesk	-	PetDesk
 manatal	3axislabs-2	LK	3axislabs
 manatal	99x-3	LK	99x
-manatal	asialocalize	JP	Asialocalize
-manatal	assetara-limited	DE	Assetara Limited
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
 manatal	axonect	LK	Axonect
 manatal	cal	LK	CAL
 manatal	catalyst-labs	US	Catalyst Labs
-manatal	cb-talents	PT	CB Talents SP
-manatal	ck-funded	AE	CK Funded
+manatal	cb-talents	-	CB Talents SP
+manatal	ck-funded	-	CK Funded
 manatal	creately	LK	Creately
-manatal	european-institute-of-policy-research-and-human-rights-aisbl	GB	European Institute of Policy Research and Human Rights AISBL
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
 manatal	fits-hr	LK	FITS Talent Aquisition Team
 manatal	george-bernard-consulting	LK	George Bernard Consulting
 manatal	ilabs	LK	iLabs
 manatal	intalentasia	PK	InTalent Asia
 manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
 manatal	ithr-360-consulting-fze	IN	ITHR Technologies Consulting LLC
-manatal	jb-hired	TH	JBHired
-manatal	jobskeyconsultancy	IN	Jobskey Consultancy
+manatal	jb-hired	-	JBHired
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
 manatal	konnectbpo	LK	Konnect BPO Technologies
 manatal	mindplus-pvt-ltd	LK	MindPlus (Pvt) Ltd
 manatal	mitesp	LK	Millennium IT ESP
 manatal	mosiac-hr-private-limited	LK	MOSIAC HR Private Limited
 manatal	roarglobal	LK	Roar Global
 manatal	skaleart	LK	Skaleart
-manatal	thakral-one-4	IN	Thakral One
+manatal	thakral-one-4	-	Thakral One
 manatal	tutopiya-pte-ltd	LK	Tutopiya Pte Ltd
-personio	neptune-software	US	Neptune Software
 personio	surf-spirit	PT	Surf Spirit
-recruitee	career.dbfinancial.ae	IN	DB Financial
-recruitee	eworgmbh	US	EWOR GmbH
+recruitee	eworgmbh	-	EWOR GmbH
 recruitee	gpvlanka	LK	GPV Lanka (Private), Ltd.
-recruitee	impactbrands	LT	Impact Brands, LLC
-recruitee	infoconsultinggroup	PL	InfoConsulting Group
-recruitee	kcoverseaseducation	IN	KC Overseas Education
+recruitee	infoconsultinggroup	-	InfoConsulting Group
 recruitee	nextventures	MY	NEXT Ventures
-recruitee	rebootmonkey	US	RM Staffing B.V.
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+recruitee	rebootmonkey	-	RM Staffing B.V.
 teamtailor	hartmannrecruitment	PT	Hartmann Recruitment
 teamtailor	nxtgentechnologyllc-1738565931-next-gen-technology	MY	ADMIN
 teamtailor	sunshinestories	LK	Sunshinestories
 teamtailor	superloop-1733718881	LK	Superloop
 workable	apt-resources	AE	Apt Resources
-workable	blueapache-pty-ltd	AU	blueAPACHE
-workable	exely	ID	Exely
-workable	huzzle	ZA	Huzzle
 workable	inivos	LK	Inivos
-workable	intellecthq	AU	Intellect
+workable	intellecthq	-	Intellect
 workable	international-water-management-institute	LK	International Water Management Institute
-workable	lucida-ai	TR	Lucida AI
-workable	matific	LK	Matific
-workable	niva-health-2	US	NIVA Health
+workable	matific	-	Matific
 workable	oceansxyz	LK	Oceans
-workable	onyx-capital-group	GB	Onyx Capital Group Limited
 workable	orfium	LK	Orfium
-workable	rentokil-initial	IN	Rentokil Initial
+workable	rentokil-initial	-	Rentokil Initial
 workable	sbprivate	LK	S&B Private
 workable	two95-international-inc-3	MY	Two95 International Inc.

@@ -29,6 +29,23 @@ const ALIASES: Record<string, string> = {
 };
 const US_STATES = new Set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split(" "));
 
+// States and provinces, and longer names that hold a country's name: "New Mexico" is not in Mexico.
+// Those that are also a city elsewhere, such as Victoria, are left to the city table.
+const WITHIN: Record<string, string> = Object.fromEntries(Object.entries({
+  US: "alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|district of columbia|florida|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new england|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|jersey city|staten island|long island",
+  CA: "alberta|british columbia|manitoba|new brunswick|newfoundland|nova scotia|ontario|prince edward island|quebec|saskatchewan",
+  AU: "new south wales|queensland|tasmania",
+  GB: "northern ireland",
+}).flatMap(([code, list]) => list.split("|").map((name) => [name, code])));
+const PROVINCES = new Set("AB BC ON QC".split(" "));
+const KNOWN = new Set<string>(CODES);
+
+/** The countries a two-letter code after a place can stand for: "CA" is California and Canada. */
+function codeMeans(code: string): string[] {
+  const means = [US_STATES.has(code) ? "US" : "", PROVINCES.has(code) ? "CA" : "", code === "UK" ? "GB" : KNOWN.has(code) ? code : ""];
+  return [...new Set(means.filter(Boolean))];
+}
+
 let names: Map<string, string> | null = null;
 function countryNames(): Map<string, string> {
   if (names) return names;
@@ -42,6 +59,8 @@ function countryNames(): Map<string, string> {
     }
   }
   for (const [name, code] of Object.entries(ALIASES)) names.set(name, code);
+  // Iceland in German and Swedish, and an ordinary word in English place names.
+  names.delete("island");
   return names;
 }
 
@@ -61,28 +80,50 @@ export const segments = (text: string) =>
   text.split(/[,;|/()[\]•·]|\s[-–—]\s|\s(?:or|and|&|\+)\s|:/i).map((part) => part.trim()).filter(Boolean);
 
 export function whereIs(text: string, cities: Cities = new Map()): Where {
+  // Sources separate locations with ";" or "|": what one of them says settles nothing about another.
+  const each = text.split(/[;|]/).map((location) => whereOne(location, cities));
+  return { countries: [...new Set(each.flatMap((one) => one.countries))].sort(), anywhere: each.some((one) => one.anywhere) };
+}
+
+function whereOne(text: string, cities: Cities): Where {
   const known = countryNames();
   const found = new Set<string>();
-  const fromCity = new Set<string>();
-  const fromState = new Set<string>();
+  // What each part says by itself: a town, or a state or code, which also places the town before it.
+  const towns: (string | null)[] = [];
+  const states: (string | null)[] = [];
+  const codes: { at: number; means: string[] }[] = [];
+  const georgia: number[] = [];
+  let unknown = 0;
   let anywhere = false;
   for (const [index, segment] of segments(text).entries()) {
+    towns[index] = states[index] = null;
     if (ANYWHERE.test(plain(segment))) anywhere = true;
     // Upper case only, because "us" is also a word.
     const short = /\b(US|USA|UK)\b/.exec(segment)?.[1];
     if (short) found.add(short === "UK" ? "GB" : "US");
-    const bare = bareName(segment);
+    else if (index > 0 && /^[A-Z]{2}$/.test(segment) && codeMeans(segment).length) {
+      codes.push({ at: index, means: codeMeans(segment) });
+      continue;
+    }
+    // Looked up before the words around a name are dropped, since "City" is part of this one.
+    const bare = /\bjersey city\b/.test(plain(segment)) ? "jersey city" : bareName(segment);
     if (!bare) continue;
+    if (bare === "georgia") {
+      georgia.push(index);
+      continue;
+    }
     const words = bare.split(" ");
     let matched = false;
-    // The longest run of words that names a country or region, so that "South Africa" is not "Africa".
+    // The longest run of words that names a place, so that "South Africa" is not "Africa".
     for (let start = 0; start < words.length; start++) {
       for (let end = words.length; end > start; end--) {
         const run = words.slice(start, end).join(" ");
+        const within = Object.hasOwn(WITHIN, run) ? WITHIN[run]! : undefined;
         const code = known.get(run);
         const region = Object.hasOwn(REGIONS, run) ? REGIONS[run] : undefined;
-        if (!code && !region) continue;
-        for (const one of code ? [code] : region!.split(" ")) found.add(one);
+        if (!within && !code && !region) continue;
+        if (within) states[index] = within;
+        else for (const one of code ? [code] : region!.split(" ")) found.add(one);
         matched = true;
         start = end - 1;
         break;
@@ -90,11 +131,26 @@ export function whereIs(text: string, cities: Cities = new Map()): Where {
     }
     if (matched) continue;
     const city = cities.get(bare);
-    if (city) fromCity.add(city);
-    else if (index > 0 && US_STATES.has(segment)) fromState.add("US");
+    if (city) towns[index] = city;
+    else unknown++;
   }
-  // A named country outweighs a city of the same name elsewhere, and a city outweighs a state code.
-  const countries = found.size ? found : fromCity.size ? fromCity : fromState;
+  const said = () => new Set([...found, ...towns, ...states]);
+  for (const { at, means } of codes) {
+    // A code with two meanings counts only when the town before it or another part agrees.
+    const agreed = means.length === 1 ? means[0] : (means.find((one) => one === towns[at - 1]) ?? means.find((one) => said().has(one)));
+    if (agreed) states[at] = agreed;
+  }
+  for (const at of georgia) {
+    // The US state when something else points there, or when it follows a town nobody knows.
+    if (said().has("US") || unknown > 0) states[at] = "US";
+    else found.add("GE");
+  }
+  // "Paris, Texas" is not in France.
+  states.forEach((state, index) => {
+    if (state && towns[index - 1] && towns[index - 1] !== state) towns[index - 1] = null;
+  });
+  // A named country outweighs a town of the same name elsewhere.
+  const countries = found.size ? found : new Set([...towns, ...states].filter((one): one is string => typeof one === "string"));
   return { countries: [...countries].sort(), anywhere };
 }
 

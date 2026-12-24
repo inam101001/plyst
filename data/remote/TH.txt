@@ -1,71 +1,71 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	anyone-ai	AR	Anyone AI
-ashby	bjakcareer	GB	Bjak
-ashby	ClassPass	US	ClassPass
+# system	slug	country it mostly hires in	employer
+ashby	anyone-ai	-	Anyone AI
+ashby	bjakcareer	-	Bjak
+ashby	ClassPass	-	ClassPass
 ashby	deepgram	US	Deepgram
-ashby	doit	HK	Doit
-ashby	finch	US	Finch Care
+ashby	doit	-	Doit
+ashby	finch	-	Finch Care
 ashby	GetYourGuide	DE	GetYourGuide
-ashby	halter	NZ	Halter
-ashby	hightouch-inc	US	Hightouch
-ashby	lilt-production	IN	LILT (Production)
-ashby	palo-it	SG	PALO IT
-ashby	sensor-tower	US	Sensor Tower
+ashby	halter	-	Halter
+ashby	hightouch-inc	-	Hightouch
+ashby	lilt-production	-	LILT (Production)
+ashby	palo-it	-	PALO IT
+ashby	sensor-tower	-	Sensor Tower
 ashby	snowflake	US	Snowflake
 ashby	the-studio	QA	The Utopia Venture Platform
 ashby	The%20Agency%20Fund	IN	The Agency Fund
-ashby	uipath	US	UiPath
+ashby	uipath	-	UiPath
 greenhouse	akuity	US	Akuity
 greenhouse	datadog	US	Datadog
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	koddi	US	Koddi
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
-greenhouse	sitimecorporation	US	SiTime
-greenhouse	ubiquiti	TW	Ubiquiti
-greenhouse	zscaler	US	Zscaler
-lever	getwingapp	PH	Wing Assistant
-lever	lionbridge	IN	Lionbridge
-lever	quadcode	GE	Quadcode
-lever	rws	BR	RWS TrainAI
-lever	tsmg	US	TSMG
-lever	weloglobal	US	Welo Global
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	sitimecorporation	-	SiTime
+greenhouse	ubiquiti	-	Ubiquiti
+greenhouse	zscaler	-	Zscaler
+lever	getwingapp	-	Wing Assistant
+lever	lionbridge	-	Lionbridge
+lever	quadcode	-	Quadcode
+lever	rws	-	RWS TrainAI
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
 personio	ling	TH	Ling
-personio	neptune-software	US	Neptune Software
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	pur	CI	PUR
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	tether	GB	Tether Operations Limited
-recruitee	tgs	US	TransPerfect
+personio	neptune-software	-	Neptune Software
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	pur	-	PUR
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tether	-	Tether Operations Limited
+recruitee	tgs	-	TransPerfect
 recruitee	trackman	DK	Trackman A/S
-teamtailor	cartrackasiacareerpage	PH	Cartrack
+teamtailor	cartrackasiacareerpage	-	Cartrack
 teamtailor	crimsonacademy	NZ	Crimson Academies
-teamtailor	davidkennedyrecruitment	GR	David Kennedy Recruitment
-teamtailor	remotepeople	CA	Remote People
-teamtailor	smartrecruitment	MT	SmartRecruitment.com
-teamtailor	tradingview	GE	TradingView
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	remotepeople	-	Remote People
+teamtailor	smartrecruitment	PH	SmartRecruitment.com
+teamtailor	tradingview	-	TradingView
 workable	ajaib	ID	Ajaib
 workable	arpu-telecommunication-services	EG	Arpu Telecommunication Services
-workable	azeus-convene	MY	Azeus Convene
-workable	carazo-enterprise-sl	PA	Carazo Enterprise SL
-workable	covergo	VN	CoverGo
-workable	cxg	FR	CXG
-workable	elvtrcom	MX	ELVTR
-workable	emerging-travel-group	AM	Emerging Travel Group
-workable	euromonitor	US	Euromonitor
-workable	exely	ID	Exely
-workable	exus	PH	EXUS
-workable	fpmarkets	CY	FP Markets
-workable	fuku	SG	Fuku
-workable	influencemap	BR	InfluenceMap
-workable	intellecthq	AU	Intellect
-workable	libertexgroup	AR	Libertex Group
-workable	oocahq	TH	OOCA
-workable	reallygreatteachers	ZA	The Really Great Teacher Company
-workable	solplanet	AU	Solplanet
-workable	supportyourapp	UA	SupportYourApp
-workable	triptease	GB	Triptease
+workable	azeus-convene	-	Azeus Convene
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	covergo	-	CoverGo
+workable	cxg	-	CXG
+workable	elvtrcom	-	ELVTR
+workable	emerging-travel-group	-	Emerging Travel Group
+workable	euromonitor	-	Euromonitor
+workable	exely	-	Exely
+workable	exus	-	EXUS
+workable	fpmarkets	-	FP Markets
+workable	fuku	-	Fuku
+workable	influencemap	-	InfluenceMap
+workable	intellecthq	-	Intellect
+workable	libertexgroup	-	Libertex Group
+workable	oocahq	-	OOCA
+workable	reallygreatteachers	-	The Really Great Teacher Company
+workable	solplanet	-	Solplanet
+workable	supportyourapp	-	SupportYourApp
+workable	triptease	-	Triptease
 workable	two95-international-inc-3	MY	Two95 International Inc.
-workable	volga-partners	GB	Volga Partners
-workable	weekday-1	IN	Weekday AI
+workable	volga-partners	-	Volga Partners
+workable	weekday-1	-	Weekday AI

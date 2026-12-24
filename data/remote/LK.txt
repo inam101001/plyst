@@ -1,33 +1,33 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	Aphex	CA	Aphex
-ashby	CUBE	GB	CUBE
+# system	slug	country it mostly hires in	employer
+ashby	Aphex	-	Aphex
+ashby	CUBE	-	CUBE
 ashby	deepgram	US	Deepgram
-ashby	finch	US	Finch Care
-ashby	heymilo	CA	Milo
-ashby	hightouch-inc	US	Hightouch
-ashby	lilt-production	IN	LILT (Production)
-ashby	qlub	SA	qlub
+ashby	finch	-	Finch Care
+ashby	heymilo	-	Milo
+ashby	hightouch-inc	-	Hightouch
+ashby	lilt-production	-	LILT (Production)
+ashby	qlub	-	qlub
 ashby	The%20Agency%20Fund	IN	The Agency Fund
 greenhouse	akuity	US	Akuity
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
 lever	dijital-team-pty-ltd	LK	Dijital Team
-lever	tsmg	US	TSMG
-lever	weloglobal	US	Welo Global
-personio	neptune-software	US	Neptune Software
-recruitee	career.dbfinancial.ae	IN	DB Financial
-recruitee	eworgmbh	US	EWOR GmbH
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+personio	neptune-software	-	Neptune Software
+recruitee	career.dbfinancial.ae	-	DB Financial
+recruitee	eworgmbh	-	EWOR GmbH
 recruitee	impactbrands	LT	Impact Brands, LLC
-recruitee	infoconsultinggroup	PL	InfoConsulting Group
+recruitee	infoconsultinggroup	-	InfoConsulting Group
 recruitee	kcoverseaseducation	IN	KC Overseas Education
-recruitee	rebootmonkey	US	RM Staffing B.V.
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
 workable	blueapache-pty-ltd	AU	blueAPACHE
-workable	exely	ID	Exely
-workable	huzzle	ZA	Huzzle
-workable	intellecthq	AU	Intellect
+workable	exely	-	Exely
+workable	huzzle	-	Huzzle
+workable	intellecthq	-	Intellect
 workable	lucida-ai	TR	Lucida AI
 workable	niva-health-2	US	NIVA Health
 workable	oceansxyz	LK	Oceans

@@ -1,27 +1,23 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-greenhouse	agency	US	Invisible Agency
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
-lever	bluelightconsulting	MX	Bluelight Consulting
-lever	tsmg	US	TSMG
-lever	weloglobal	US	Welo Global
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+# system	slug	country it mostly hires in	employer
+greenhouse	agency	-	Invisible Agency
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+lever	tsmg	-	TSMG
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	abracadabra-3	SR	Abracadabra
-manatal	assetara-limited	DE	Assetara Limited
-manatal	cbtalents-10	IT	Velenosi&Meredith
+manatal	assetara-limited	-	Assetara Limited
+manatal	cbtalents-10	-	Velenosi&Meredith
 manatal	iperform-suriname-nv	SR	iPerform Suriname NV
-manatal	telus-international	IN	Telus International
-manatal	thehivecareers	JM	thehivecareers.co
+manatal	telus-international	-	Telus International
+manatal	thehivecareers	-	thehivecareers.co
 recruitee	change	NL	Change
-recruitee	customconnect	ZA	Custom Connect
+recruitee	customconnect	-	Custom Connect
 recruitee	globalsupportcompanybv	SR	Global Support Company
 recruitee	happycapitalhrm	NL	Happy Capital HRM
 recruitee	leanupgroup	NL	Lean Up Group
-recruitee	rebootmonkey	US	RM Staffing B.V.
+recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	rosebelgoldmines	SR	Rosebel Gold Mines N.V.
 recruitee	teleperformance	SR	Teleperformance Benelux & Surinam
 recruitee	werkeninsuriname	SR	Werken in Suriname
-teamtailor	veog-1741097303	FR	VINCI Energies Oil & Gas
-workable	enermech	US	EnerMech
-workable	huzzle	ZA	Huzzle
-workable	supportyourapp	UA	SupportYourApp
+teamtailor	veog-1741097303	-	VINCI Energies Oil & Gas
+workable	enermech	-	EnerMech

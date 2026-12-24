@@ -1,32 +1,30 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	ether.fi	KY	Ether.fi
-ashby	options-it	US	Options Technology
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+ashby	options-it	-	Options Technology
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	monsterenergy	US	Monster Energy
 greenhouse	msautomotive	US	Main Street Auto
-lever	aavelabs	GB	Aave Labs
-lever	anchorage	US	Anchorage Digital
-lever	arbitrumfoundation	GB	Arbitrum Foundation
+lever	aavelabs	-	Aave Labs
 manatal	affinity-travels	US	Affinity Travels
-manatal	assetara-limited	DE	Assetara Limited
-manatal	atticus-legal-recruitment-2	SA	Atticus Legal Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	atticus-legal-recruitment-2	-	Atticus Legal Recruitment
 manatal	catalyst-labs	US	Catalyst Labs
-manatal	destinytravel	US	Destinytravel
+manatal	destinytravel	-	Destinytravel
 manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
-manatal	elevationtravelpartners	US	Genovaire Travel Group
+manatal	elevationtravelpartners	-	Genovaire Travel Group
 manatal	getaway-travel-agency	US	Getaway Travel Agency
 manatal	hbtravels	US	HB Travels
 manatal	hjbtravels	US	Hjbtravels
 manatal	inspired-2	US	Inspired
 manatal	kopp-travels	US	Kopp Travels
-manatal	live-the-dash-travel	US	Live the Dash Travel
-manatal	manatal-264	US	Prestige Travel Agency by Mich
+manatal	live-the-dash-travel	-	Live the Dash Travel
+manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	rudybtravel	US	Rudybtravel
-manatal	thehivecareers	JM	thehivecareers.co
-manatal	xperiencexscapetravels	US	Xperience Xscape Travels
-personio	dm-financial	SG	Dm Financial
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	rebootmonkey	US	RM Staffing B.V.
+manatal	thehivecareers	-	thehivecareers.co
+manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+personio	dm-financial	-	Dm Financial
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	rebootmonkey	-	RM Staffing B.V.
 teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
-workable	cxg	FR	CXG
+workable	cxg	-	CXG

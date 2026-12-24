@@ -1,64 +1,64 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
 ashby	Agent	MX	Agent
-ashby	agility.io	AR	Agility IO
-ashby	asymmetric.re	AR	asymmetric.re
+ashby	agility.io	-	Agility IO
+ashby	asymmetric.re	-	asymmetric.re
 ashby	atomic-invest	US	Atomic Invest
-ashby	breakmark	CO	Breakmark
-ashby	clickhouse	US	ClickHouse
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
 ashby	constructor	DE	Constructor
-ashby	devsavant	AR	DevSavant Inc.
+ashby	devsavant	-	DevSavant Inc.
 ashby	dtact	NL	DTACT
 ashby	easysoft	PL	EasySoftGroup
-ashby	empirical	MX	Empirical
+ashby	empirical	-	Empirical
 ashby	lemlist	FR	lemlist
-ashby	mobilefirst	AR	The Mobile-First Company
-ashby	nexus.xyz	AR	Nexus
+ashby	mobilefirst	-	The Mobile-First Company
+ashby	nexus.xyz	-	Nexus
 ashby	oneleet	US	Oneleet
-ashby	onhires	CY	OnHires
+ashby	onhires	-	OnHires
 ashby	Outsmart	US	Outsmart
 ashby	partsbase	US	PartsBase Inc.
-ashby	Pocket%20Worlds	AR	Pocket Worlds
+ashby	Pocket%20Worlds	US	Pocket Worlds
 ashby	polygon-labs	US	Polygon Labs
 ashby	river	US	River
-ashby	simetrik	AR	Simetrik
+ashby	simetrik	-	Simetrik
 ashby	skyflow	US	Jobs
-ashby	squads	AD	Squads
+ashby	squads	-	Squads
 ashby	supabase	US	Supabase
-ashby	testgorilla	NL	TestGorilla
+ashby	testgorilla	-	TestGorilla
 ashby	tradeify	US	Tradeify
 ashby	wagmo	US	Wagmo
-ashby	wetravel	NL	WeTravel
-ashby	whippy	US	Whippy
+ashby	wetravel	-	WeTravel
+ashby	whippy	IE	Whippy
 greenhouse	84674th44metrea9999	US	Metrea
-greenhouse	acklenavenue	AR	Acklen Avenue
-greenhouse	admios	AR	Admios Jobs
-greenhouse	agency	US	Invisible Agency
-greenhouse	alpaca	CA	Alpaca
+greenhouse	acklenavenue	-	Acklen Avenue
+greenhouse	admios	-	Admios Jobs
+greenhouse	agency	-	Invisible Agency
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphalion	CO	Alphalion
-greenhouse	altisales	AR	AltiSales
+greenhouse	altisales	-	AltiSales
 greenhouse	amplemarket	US	Amplemarket
-greenhouse	bybit	MY	Bybit
+greenhouse	bybit	-	Bybit
 greenhouse	cookunity	US	CookUnity
-greenhouse	cresteo	AR	Cresteo
-greenhouse	customerio	AR	Customer.io
-greenhouse	doitintl	CO	DoiT
+greenhouse	cresteo	-	Cresteo
+greenhouse	customerio	-	Customer.io
+greenhouse	doitintl	-	DoiT
 greenhouse	engine	US	Engine
 greenhouse	enumerate	US	Enumerate
 greenhouse	freshprints	PH	Fresh Prints
-greenhouse	homeward	AR	Homeward
-greenhouse	kayzen	DE	Kayzen
+greenhouse	homeward	US	Homeward
+greenhouse	kayzen	US	Kayzen
 greenhouse	launchpotato	US	Launch Potato
-greenhouse	lifted	AR	Lifted
+greenhouse	lifted	-	Lifted
 greenhouse	lumimeds	US	Lumimeds
 greenhouse	metroveincenters	US	Metro Vein Centers
 greenhouse	minitab	US	Minitab
 greenhouse	nimblegravity	US	Nimble Gravity
-greenhouse	nortal	AR	Nortal
-greenhouse	okx	SG	OKX
+greenhouse	nortal	US	Nortal
+greenhouse	okx	-	OKX
 greenhouse	ondofinance	US	Ondo Finance
-greenhouse	opswat	US	OPSWAT
+greenhouse	opswat	-	OPSWAT
 greenhouse	ora	US	Ora
 greenhouse	particle41llc	IN	Particle41
 greenhouse	phdata	US	phData
@@ -66,15 +66,15 @@ greenhouse	planitroillc	US	PlanITROI LLC
 greenhouse	protonai	US	Proton.ai
 greenhouse	qventus	US	Qventus
 greenhouse	realtimeboardglobal	JP	Miro
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	teachforall	HK	Teach For All
-greenhouse	testlio	US	Testlio
-greenhouse	twindo	AD	Twindo
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	teachforall	-	Teach For All
+greenhouse	testlio	-	Testlio
+greenhouse	twindo	-	Twindo
 lever	distro	US	Distro
-recruitee	testerwork	US	Tester Work
+recruitee	testerwork	-	Tester Work
 teamtailor	dolead	US	Dolead
-workable	acclaro	US	Acclaro
+workable	acclaro	-	Acclaro
 workable	advantmed	US	Advantmed
 workable	community-sports-partners	CA	Community Sports Partners
-workable	hire-resolve-the-top-recruitment-agency	US	Hire Resolve.com
-workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
+workable	uptalent-dot-i-o	-	Uptalent.io

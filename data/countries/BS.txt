@@ -1,34 +1,30 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 greenhouse	altevarcm	US	Alteva RCM
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	ceribell	US	Ceribell, Inc
-greenhouse	iovino	BS	Iovino Enterprises
+greenhouse	iovino	-	Iovino Enterprises
 greenhouse	lovable	IT	Lovable
 greenhouse	oosmanagementcorp	US	OOS Management Corp.
-greenhouse	pmc	US	Penske Media Corp.
-greenhouse	sei	BS	SEI
-lever	destinationknot	US	Careers In Travel | Destination Planners
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	affinity-travels	US	Affinity Travels
-manatal	assetara-limited	DE	Assetara Limited
-manatal	destinytravel	US	Destinytravel
+manatal	assetara-limited	-	Assetara Limited
+manatal	destinytravel	-	Destinytravel
 manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
-manatal	elevationtravelpartners	US	Genovaire Travel Group
+manatal	elevationtravelpartners	-	Genovaire Travel Group
 manatal	essence-journey	US	Essence Journey
 manatal	excitingtravelnow	US	Excitingtravelnow
 manatal	getaway-travel-agency	US	Getaway Travel Agency
 manatal	hbtravels	US	HB Travels
 manatal	hjbtravels	US	Hjbtravels
 manatal	inspired-2	US	Inspired
-manatal	kim-luxe-travel	GB	Kim Luxe Travel
+manatal	kim-luxe-travel	-	Kim Luxe Travel
 manatal	kopp-travels	US	Kopp Travels
-manatal	live-the-dash-travel	US	Live the Dash Travel
-manatal	manatal-264	US	Prestige Travel Agency by Mich
+manatal	live-the-dash-travel	-	Live the Dash Travel
+manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	rudybtravel	US	Rudybtravel
-manatal	thehivecareers	JM	thehivecareers.co
-manatal	xperiencexscapetravels	US	Xperience Xscape Travels
-recruitee	rebootmonkey	US	RM Staffing B.V.
+manatal	thehivecareers	-	thehivecareers.co
+manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+recruitee	rebootmonkey	-	RM Staffing B.V.
 workable	eqltech	US	EQL Tech
-workable	rentokil-initial	IN	Rentokil Initial
-workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	rentokil-initial	-	Rentokil Initial

@@ -1,94 +1,57 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	aaru	US	Aaru
-ashby	acentecom	LT	Acentecom
-ashby	camunda	GB	Camunda
-ashby	clickhouse	US	ClickHouse
-ashby	cuspai	GB	CuspAI
-ashby	dash0	US	Dash0
-ashby	drivewealth	US	DriveWealth
-ashby	hercules	US	Hercules
-ashby	kimarutalent	US	KIMARU Talent
-ashby	livekit	US	LiveKit
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
 ashby	microagi	DE	microagi
-ashby	notabene	US	Notabene
-ashby	pencil	GB	Pencil
-ashby	percona	ES	Percona
-ashby	polygon-labs	US	Polygon Labs
+ashby	percona	-	Percona
 ashby	prefect	US	Prefect
-ashby	prevail-fund	AO	Prevail Fund
 ashby	rescale	US	Rescale
-ashby	supabase	US	Supabase
-ashby	The%20Agency%20Fund	IN	The Agency Fund
-ashby	vClusterLabs	US	vCluster Labs
 ashby	vinci	US	Vinci
-ashby	wetravel	NL	WeTravel
-greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	agency	US	Invisible Agency
-greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	AD	Naphora Games Group
-greenhouse	alpaca	CA	Alpaca
-greenhouse	alu	RW	ALU
-greenhouse	amplemarket	US	Amplemarket
-greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	alemnafora	SA	Naphora Games Group
 greenhouse	barbaricum	US	Barbaricum
-greenhouse	boomilp	US	Boomi
-greenhouse	canonical	UG	Canonical
-greenhouse	catonetworks	IL	Cato Networks
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
-greenhouse	consensys	US	Consensys
-greenhouse	customerio	AR	Customer.io
-greenhouse	databento	US	Databento
-greenhouse	deliveryassociates	AO	Delivery Associates
-greenhouse	e2openllc	AD	e2open
-greenhouse	edb	AD	EDB
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
 greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
-greenhouse	exeinspa	IT	Exein
+greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
-greenhouse	firstglobalmanagementservicesinc	US	First Global Management Services, Inc.
-greenhouse	infuse	US	INFUSE
-greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	infuse	-	INFUSE
 greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
 greenhouse	justmarkets	CY	JustMarkets
-greenhouse	kayzen	DE	Kayzen
-greenhouse	minio	US	MinIO
 greenhouse	nscaleoperationsukltd	US	Nscale
-greenhouse	nuitee	ES	Nuitée
-greenhouse	okx	SG	OKX
-greenhouse	onapsis	RO	Onapsis
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
 greenhouse	onestream	US	OneStream
-greenhouse	opswat	US	OPSWAT
-greenhouse	pawapay	BF	PawaPay
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	US	Referral Board
-greenhouse	remotepeople	GB	Remote People
-greenhouse	roller	AU	ROLLER
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	saasgroup	AD	saas.group
-greenhouse	sandtechholdingslimited	US	Sand Tech Holdings Limited
-greenhouse	sentinellabs	US	SentinelOne
-greenhouse	sharegate	CA	ShareGate
-greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
+greenhouse	sentinellabs	-	SentinelOne
 greenhouse	singlestore	US	SingleStore
-greenhouse	soficonv	BE	Sofico
-greenhouse	sourceability	HU	Sourceability
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	testlio	US	Testlio
-greenhouse	tulip	US	Tulip Interfaces
-greenhouse	webbing	LV	Webbing
-greenhouse	welearn	AR	WeLearn
-greenhouse	wirelesslogic	GB	Wireless Logic
-greenhouse	workleap	CA	Workleap - en
-greenhouse	workleapfr	CA	Workleap - fr
-greenhouse	zenrows	AD	Zenrows
-lever	ircagroup	US	Irca Group
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
-manatal	-black-pen-recruitment	ZA	Black Pen Recruitment
-manatal	assetara-limited	DE	Assetara Limited
-manatal	top-notch-consultancy-2	LB	Top Notch Consultancy
-recruitee	rebootmonkey	US	RM Staffing B.V.
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+recruitee	rebootmonkey	-	RM Staffing B.V.

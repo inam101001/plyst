@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
+import { isSampleBoard } from "../src/jobs/files.ts";
 import { EVERY_COUNTRY } from "../src/jobs/public.ts";
 import { jobFrom } from "../src/jobs/job.ts";
 import { Net } from "../src/jobs/net.ts";
@@ -40,7 +41,8 @@ function csv(text: string): string[][] {
 }
 
 type Row = { company: string | null; url: string; country_iso: string | null; is_remote: boolean | null; location: string | null };
-type Employer = { system: string; slug: string; name: string; ads: Map<string, number>; remote: Set<string> };
+// `ads` and `remote` are the files the employer belongs in; `single` counts its ads in one country each.
+type Employer = { system: string; slug: string; name: string; ads: Set<string>; remote: Set<string>; single: Map<string, number> };
 
 const employers = new Map<string, Employer>();
 // Some employers typed an email address where their name belongs.
@@ -49,15 +51,18 @@ const clean = (name: string) => (name.includes("@") && /\S@\S+\.\w/.test(name) ?
 function employer(systemId: string, slug: string, name: string): Employer {
   const key = `${systemId}/${slug}`;
   let known = employers.get(key);
-  if (!known) employers.set(key, (known = { system: systemId, slug, name: clean(name) || slug, ads: new Map(), remote: new Set() }));
+  if (!known) employers.set(key, (known = { system: systemId, slug, name: clean(name) || slug, ads: new Set(), remote: new Set(), single: new Map() }));
   return known;
 }
 
-/** Counts one ad towards the files its employer belongs in. */
-function count(of: Employer, countries: string[], remote: boolean): void {
-  for (const country of countries) of.ads.set(country, (of.ads.get(country) ?? 0) + 1);
-  if (!remote) return;
-  for (const country of countries.length ? countries : ["anywhere"]) of.remote.add(country);
+/** Counts one ad towards the files its employer belongs in, and towards where it mostly hires. */
+function count(of: Employer, countries: string[], remote: boolean, place: string): void {
+  const read = whereIs(place);
+  // An ad for a region or for anywhere says nothing about one country, whatever the data guessed.
+  const region = read.countries.length > 1 || (read.anywhere && !read.countries.length);
+  if (countries.length === 1 && !region) of.single.set(countries[0]!, (of.single.get(countries[0]!) ?? 0) + 1);
+  if (!remote) for (const country of countries) of.ads.add(country);
+  else for (const country of countries.length ? countries : ["anywhere"]) of.remote.add(country);
 }
 
 const slices: { system: string; rows: Row[]; slugs: Map<string, string> }[] = [];
@@ -99,13 +104,13 @@ for (const { system: id, rows, slugs } of slices) {
   for (const row of rows) {
     const found = detect(row.url);
     const slug = found?.system === id ? found.slug : slugs.get(row.company ?? "");
-    if (!slug || !/^[\w.%-]+$/.test(slug)) continue;
+    if (!slug || !/^[\w.%-]+$/.test(slug) || isSampleBoard(id, slug)) continue;
     const job = jobFrom(
       { id: "", title: "", url: row.url, places: [row.location ?? ""], mode: row.is_remote ? "remote" : null },
       id, "", null, cities,
     );
     const countries = row.country_iso ? [row.country_iso] : job.countries;
-    count(employer(id, slug, row.company ?? slug), countries, job.mode === "remote");
+    count(employer(id, slug, row.company ?? slug), countries, job.mode === "remote", job.place);
   }
 }
 
@@ -118,11 +123,11 @@ for (const block of named) {
   const name = block.split("\n")[0]!.replace(/^["']|["']$/g, "");
   const address = /^\s+careers_url:\s*["']?([^\s"']+)/m.exec(block)?.[1] ?? "";
   const found = detect(address);
-  if (!found || employers.has(`${found.system}/${found.slug}`)) continue;
+  if (!found || employers.has(`${found.system}/${found.slug}`) || isSampleBoard(found.system, found.slug)) continue;
   try {
     for (const raw of await system(found.system)!.read(net, found.slug)) {
       const job = jobFrom(raw, found.system, name, null, cities);
-      count(employer(found.system, found.slug, name), job.countries, job.mode === "remote");
+      count(employer(found.system, found.slug, name), job.countries, job.mode === "remote", job.place);
     }
     added++;
   } catch (error) {
@@ -136,8 +141,12 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "countries"), { recursive: true });
 mkdirSync(join(out, "remote"), { recursive: true });
 const index: string[] = [];
-const header = "# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).\n# system\tslug\temployer's country\temployer\n";
-const home = (of: Employer) => [...of.ads].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? "-";
+const header = "# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).\n# system\tslug\tcountry it mostly hires in\temployer\n";
+// Written only when more than half of the ads that name one country name this one.
+function home(of: Employer): string {
+  const total = [...of.single.values()].reduce((sum, n) => sum + n, 0);
+  return [...of.single].find(([, n]) => n * 2 > total)?.[0] ?? "-";
+}
 const sorted = [...employers.values()].sort((a, b) => a.system.localeCompare(b.system) || a.slug.localeCompare(b.slug));
 
 function write(file: string, chosen: Employer[]): void {

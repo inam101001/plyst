@@ -1,48 +1,48 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
-ashby	camunda	GB	Camunda
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
+ashby	camunda	-	Camunda
 ashby	dash0	US	Dash0
 ashby	drivewealth	US	DriveWealth
-ashby	hercules	US	Hercules
+ashby	hercules	-	Hercules
 ashby	kimarutalent	US	KIMARU Talent
-ashby	lilt-production	IN	LILT (Production)
+ashby	lilt-production	-	LILT (Production)
 ashby	livekit	US	LiveKit
 ashby	notabene	US	Notabene
-ashby	pencil	GB	Pencil
-ashby	percona	ES	Percona
+ashby	pencil	US	Pencil
+ashby	percona	-	Percona
 ashby	polygon-labs	US	Polygon Labs
-ashby	prevail-fund	AO	Prevail Fund
+ashby	prevail-fund	US	Prevail Fund
 ashby	supabase	US	Supabase
 ashby	The%20Agency%20Fund	IN	The Agency Fund
 ashby	vClusterLabs	US	vCluster Labs
-ashby	wetravel	NL	WeTravel
+ashby	wetravel	-	WeTravel
 greenhouse	84674th44metrea9999	US	Metrea
-greenhouse	agency	US	Invisible Agency
+greenhouse	agency	-	Invisible Agency
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	CA	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alu	RW	ALU
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	consensys	US	Consensys
-greenhouse	customerio	AR	Customer.io
+greenhouse	customerio	-	Customer.io
 greenhouse	databento	US	Databento
-greenhouse	edb	AD	EDB
+greenhouse	edb	-	EDB
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	kayzen	DE	Kayzen
-greenhouse	minio	US	MinIO
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
-greenhouse	rubrik	US	Rubrik Job Board
-greenhouse	saasgroup	AD	saas.group
+greenhouse	kayzen	US	Kayzen
+greenhouse	minio	-	MinIO
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
 greenhouse	sharegate	CA	ShareGate
 greenhouse	sharegateen	CA	ShareGate- en
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	testlio	US	Testlio
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
 greenhouse	tulip	US	Tulip Interfaces
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
-greenhouse	zenrows	AD	Zenrows
-workable	huzzle	ZA	Huzzle
-workable	intellecthq	AU	Intellect
+greenhouse	zenrows	-	Zenrows
+workable	huzzle	-	Huzzle
+workable	intellecthq	-	Intellect

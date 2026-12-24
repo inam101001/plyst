@@ -1,75 +1,75 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	actcareers	CN	Act
-ashby	bjakcareer	GB	Bjak
+# system	slug	country it mostly hires in	employer
+ashby	actcareers	-	Act
+ashby	bjakcareer	-	Bjak
 ashby	deepgram	US	Deepgram
-ashby	doit	HK	Doit
-ashby	finch	US	Finch Care
-ashby	hightouch-inc	US	Hightouch
+ashby	doit	-	Doit
+ashby	finch	-	Finch Care
+ashby	hightouch-inc	-	Hightouch
 ashby	hostinger	LT	Hostinger
-ashby	idinsight	PH	IDinsight
-ashby	lilt-production	IN	LILT (Production)
+ashby	idinsight	-	IDinsight
+ashby	lilt-production	-	LILT (Production)
 ashby	mobbin.com	SG	Mobbin
-ashby	sensor-tower	US	Sensor Tower
-ashby	sophos	IN	Sophos
+ashby	sensor-tower	-	Sensor Tower
+ashby	sophos	-	Sophos
 ashby	The%20Agency%20Fund	IN	The Agency Fund
-ashby	uipath	US	UiPath
+ashby	uipath	-	UiPath
 greenhouse	akuity	US	Akuity
-greenhouse	doitintl	CO	DoiT
+greenhouse	doitintl	-	DoiT
 greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	okx	SG	OKX
-greenhouse	remotepeople	GB	Remote People
-greenhouse	rzr	IN	RZR Global Inc.
-greenhouse	ubiquiti	TW	Ubiquiti
-greenhouse	zscaler	US	Zscaler
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	rzr	-	RZR Global Inc.
+greenhouse	ubiquiti	-	Ubiquiti
+greenhouse	zscaler	-	Zscaler
 lever	ajax	UA	Ajax Systems
 lever	amarbank	ID	Amar Bank
-lever	ampd-energy	HK	Ampd Energy
+lever	ampd-energy	-	Ampd Energy
 lever	BTSE	TW	BTSE
-lever	csmcy	HR	Columbia Shipmanagement
-lever	getwingapp	PH	Wing Assistant
-lever	pocketfm	JP	Pocket Entertainment Corp
-lever	rws	BR	RWS TrainAI
-lever	tsmg	US	TSMG
-lever	weloglobal	US	Welo Global
-personio	neptune-software	US	Neptune Software
-personio	sfc	NL	SFC
-recruitee	consultdss	GR	dss+
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	lomography	AT	Lomography
-recruitee	marcusevanscareers	US	Marcus Evans
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	tether	GB	Tether Operations Limited
-recruitee	tgs	US	TransPerfect
-teamtailor	cartrackasiacareerpage	PH	Cartrack
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
-teamtailor	remotepeople	CA	Remote People
-teamtailor	revalue	GB	Revalue
-teamtailor	smartrecruitment	MT	SmartRecruitment.com
-teamtailor	sperton	NO	Sperton Global AS
-teamtailor	writeedge	SG	Write Edge
+lever	csmcy	-	Columbia Shipmanagement
+lever	getwingapp	-	Wing Assistant
+lever	pocketfm	-	Pocket Entertainment Corp
+lever	rws	-	RWS TrainAI
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+personio	neptune-software	-	Neptune Software
+personio	sfc	-	SFC
+recruitee	consultdss	-	dss+
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	lomography	-	Lomography
+recruitee	marcusevanscareers	-	Marcus Evans
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tether	-	Tether Operations Limited
+recruitee	tgs	-	TransPerfect
+teamtailor	cartrackasiacareerpage	-	Cartrack
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	remotepeople	-	Remote People
+teamtailor	revalue	-	Revalue
+teamtailor	smartrecruitment	PH	SmartRecruitment.com
+teamtailor	sperton	-	Sperton Global AS
+teamtailor	writeedge	-	Write Edge
 workable	ajaib	ID	Ajaib
 workable	amartha	ID	Amartha
-workable	avomind	DE	Avomind
-workable	azeus-convene	MY	Azeus Convene
-workable	bit-by-bit-inc	ID	Bit by Bit Inc
+workable	avomind	-	Avomind
+workable	azeus-convene	-	Azeus Convene
+workable	bit-by-bit-inc	-	Bit by Bit Inc
 workable	botsync-1	IN	Botsync
-workable	caddi	US	CADDi
+workable	caddi	-	CADDi
 workable	chemin	MY	Chemin
-workable	climateworks-foundation-1	ID	ClimateWorks Foundation
-workable	covergo	VN	CoverGo
-workable	elvtrcom	MX	ELVTR
-workable	euromonitor	US	Euromonitor
-workable	gramian	CH	Gramian Consulting Group
+workable	climateworks-foundation-1	-	ClimateWorks Foundation
+workable	covergo	-	CoverGo
+workable	elvtrcom	-	ELVTR
+workable	euromonitor	-	Euromonitor
+workable	gramian	-	Gramian Consulting Group
 workable	ibmcid	ID	IBMC
-workable	influencemap	BR	InfluenceMap
-workable	intellecthq	AU	Intellect
-workable	keywords-intl1	IN	Keywords Studios
-workable	maker-lab	SG	Maker Lab
-workable	pairedrecruiting	MX	Paired
-workable	reapra-pte-ltd	AU	REAPRA PTE. LTD.
+workable	influencemap	-	InfluenceMap
+workable	intellecthq	-	Intellect
+workable	keywords-intl1	-	Keywords Studios
+workable	maker-lab	-	Maker Lab
+workable	pairedrecruiting	-	Paired
+workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
 workable	toloka-ai	US	Mindrift
 workable	two95-international-inc-3	MY	Two95 International Inc.
-workable	uptalent-dot-i-o	CO	Uptalent.io
-workable	valutico-2	CA	Valutico
-workable	volga-partners	GB	Volga Partners
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	valutico-2	-	Valutico
+workable	volga-partners	-	Volga Partners

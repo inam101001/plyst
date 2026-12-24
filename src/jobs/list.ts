@@ -7,7 +7,7 @@ import { system } from "./systems.ts";
 
 export type Credit = { name: string; credit: string; link: string };
 
-export type Listed = Omit<Found, "source" | "accepts" | "countries"> & Marks & { credits: Credit[] };
+export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale"> & Marks & { credits: Credit[] };
 
 function creditFor(job: Found): Credit {
   const service = SERVICES.find((one) => one.id === job.source);
@@ -30,12 +30,15 @@ export function listed(found: Found[], choice: Choice): Listed[] {
   const jobs: Listed[] = [];
   for (const ads of [...groups.values()].flat()) {
     // The employer's own feed comes first: it says more, and it knows first that a job is gone.
-    ads.sort((a, b) => Number(a.closed) - Number(b.closed) || Number(!system(a.source)) - Number(!system(b.source)));
+    ads.sort((a, b) => Number(!system(a.source)) - Number(!system(b.source)) || Number(a.closed) - Number(b.closed));
     const shown = ads.map((ad) => ({ ad, marks: fits(ad, choice) })).filter((one) => one.marks !== null);
     if (!shown.length) continue;
     const { ad, marks } = shown[0]!;
-    const { source: _source, accepts: _accepts, countries: _countries, ...job } = ad;
-    jobs.push({ ...job, ...marks!, closed: ads.every((one) => one.closed), credits: ads.map(creditFor) });
+    const { source: _source, accepts: _accepts, countries: _countries, stale: _stale, ...job } = ad;
+    // While the employer's own feed is being read it alone decides; otherwise every copy has to be gone.
+    const own = ads.filter((one) => system(one.source) && !one.stale);
+    const closed = (own.length ? own : ads).every((one) => one.closed || one.stale);
+    jobs.push({ ...job, ...marks!, closed, credits: ads.map(creditFor) });
   }
   return jobs.sort((a, b) => Number(a.closed) - Number(b.closed) || (b.posted ?? "").localeCompare(a.posted ?? "") || a.title.localeCompare(b.title));
 }

@@ -10,7 +10,7 @@ import type { Cities } from "./places.ts";
 import { EVERY_COUNTRY, serving } from "./public.ts";
 import { FeedError, system } from "./systems.ts";
 
-/** A search stops taking new employers after this long, and goes on the next time. */
+/** A search stops asking after this long; employers it did not reach come first the next time. */
 export const NIGHT_MS = 30 * 60_000;
 // This many failures in a row mean the system itself is down, and asking on would only burden it.
 const GIVE_UP = 5;
@@ -43,7 +43,8 @@ export type Run = {
   now?: () => number;
 };
 
-type Cursor = { of: string; done: string[] };
+// `done` were tried in this round; `failed` did not answer the last time they were tried.
+type Cursor = { of: string; done: string[]; failed: string[] };
 
 const gone = (error: unknown) => error instanceof FeedError && (error.status === 404 || error.status === 410);
 const keyOf = (employer: Employer) => `${employer.system}/${employer.slug}`;
@@ -54,7 +55,7 @@ async function readEmployer(run: Run, employer: Employer, cities: Cities): Promi
   const feed = system(employer.system)!;
   const raws = await feed.read(run.net, employer.slug);
   const jobs = raws.map((raw) => jobFrom(raw, feed.id, employer.name, employer.country, cities));
-  run.cache.save(keyOf(employer), jobs.filter((job) => fits(job, run.choice)));
+  run.cache.save(keyOf(employer), jobs, (job) => fits(job, run.choice) !== null);
   run.cache.closeMissing(keyOf(employer), new Set(raws.map((raw) => raw.id)));
 }
 
@@ -79,28 +80,50 @@ export async function search(run: Run): Promise<Report> {
     if (known) known.count++;
     else report.failures.push({ source, message, count: 1 });
   };
-  const cities = run.files.cities();
+  const cities = await run.files.cities();
 
   const services = serving(run.choice).map(async (service) => {
+    // What each open question has answered so far.
+    const asked = new Map<string, { seen: Set<string>; oldest: string | null }>();
+    const pages = service.read(run.net, run.choice);
     try {
-      const { jobs: raws, complete } = await service.read(run.net, run.choice);
-      const jobs = raws.map((raw) => jobFrom(raw, service.id, "", null, cities));
-      run.cache.save(service.id, jobs.filter((job) => fits(job, run.choice)));
-      if (complete) run.cache.closeMissing(service.id, new Set(raws.map((raw) => raw.id)), (job: Job) => fits(job, run.choice) !== null);
+      // Asked for before each page, so that the limit and the person's stop hold inside a service too.
+      while (!over()) {
+        const step = await pages.next();
+        if (step.done) break;
+        const { scope, jobs: raws, end } = step.value;
+        const jobs = raws.map((raw) => jobFrom(raw, service.id, "", null, cities));
+        run.cache.save(scope, jobs, (job) => fits(job, run.choice) !== null);
+        const answer = asked.get(scope) ?? { seen: new Set<string>(), oldest: null };
+        asked.set(scope, answer);
+        for (const job of jobs) {
+          answer.seen.add(job.id);
+          if (job.posted && (!answer.oldest || job.posted < answer.oldest)) answer.oldest = job.posted;
+        }
+        const { oldest } = answer;
+        if (end === "all") run.cache.closeMissing(scope, answer.seen);
+        if (end === "newest" && oldest) run.cache.closeMissing(scope, answer.seen, (job) => job.posted !== null && job.posted > oldest);
+        update();
+      }
     } catch (error) {
       failed(service.name, said(error));
     }
     update();
   });
 
-  const follows = run.follows.map(async (employer) => {
-    try {
-      await readEmployer(run, employer, cities);
-    } catch (error) {
-      if (gone(error)) run.cache.closeMissing(keyOf(employer), new Set());
-      failed(employer.name, said(error));
+  // A few at a time, so that the limit and the stop hold for followed employers too.
+  let following = 0;
+  const follows = Array.from({ length: AT_ONCE }, async () => {
+    while (following < run.follows.length && !over()) {
+      const employer = run.follows[following++]!;
+      try {
+        await readEmployer(run, employer, cities);
+      } catch (error) {
+        if (gone(error)) run.cache.closeMissing(keyOf(employer), new Set());
+        failed(employer.name, said(error));
+      }
+      update();
     }
-    update();
   });
 
   const listed = async () => {
@@ -110,10 +133,14 @@ export async function search(run: Run): Promise<Report> {
     const of = createHash("sha256").update(JSON.stringify(run.choice)).digest("hex");
     const saved = run.cache.get<Cursor>("cursor");
     const done = new Set(saved?.of === of ? saved.done : []);
-    const waiting = employers.filter((employer) => !done.has(keyOf(employer)));
+    const failing = new Set(saved?.of === of ? saved.failed : []);
+    // Those that failed last time come after the others, so that they hold nobody up.
+    const waiting = employers
+      .filter((employer) => !done.has(keyOf(employer)))
+      .sort((a, b) => Number(failing.has(keyOf(a))) - Number(failing.has(keyOf(b))));
     report.total = employers.length;
     report.remaining = waiting.length;
-    const keep = () => run.cache.set("cursor", { of, done: [...done] } satisfies Cursor);
+    const keep = () => run.cache.set("cursor", { of, done: [...done], failed: [...failing] } satisfies Cursor);
     let sinceKept = 0;
 
     // One queue per system, so that a slow one does not hold up the others.
@@ -127,17 +154,20 @@ export async function search(run: Run): Promise<Report> {
           try {
             await readEmployer(run, employer, cities);
             inARow = 0;
+            failing.delete(keyOf(employer));
             report.read++;
           } catch (error) {
             if (gone(error)) {
               inARow = 0;
+              failing.delete(keyOf(employer));
               run.cache.closeMissing(keyOf(employer), new Set());
               report.gone++;
             } else {
-              // Left for the next search, so that a source that is down for a night loses nothing.
               inARow++;
               failed(name, said(error));
-              continue;
+              // A source that asks for less was not tried; any other failure waits for the next round.
+              if (error instanceof FeedError && error.status === 429) continue;
+              failing.add(keyOf(employer));
             }
           }
           done.add(keyOf(employer));
@@ -152,10 +182,11 @@ export async function search(run: Run): Promise<Report> {
     }));
     report.stopped = over();
     // A finished round starts again from the first employer.
-    if (!report.stopped && report.remaining === 0) run.cache.set("cursor", { of, done: [] } satisfies Cursor);
-    else keep();
+    if (!report.stopped && report.remaining === 0) done.clear();
+    keep();
   };
 
+  run.net.until = Date.now() + (deadline - now());
   await Promise.all([...services, ...follows, listed()]);
   report.stopped ??= over() === "person" ? "person" : null;
   update();

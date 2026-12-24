@@ -57,7 +57,8 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 - In every country a person can also paste a link, follow an employer, open a search on a local job site in their browser, or add their own free key for a job service.
 - LinkedIn, Indeed, StepStone and Xing are never read. A source whose rules shut out automatic readers is not read.
 - Each country is one text file in this repository (`data/countries/`, and `data/remote/` for remote jobs), checked by a program and by a person before it is added. There is no file for China. plyst reads the newest files from the repository and keeps the ones it shipped with for when that fails.
-- A search stops taking new employers after 30 minutes and goes on from there the next time.
+- A search stops asking after 30 minutes and goes on the next time with the employers it did not reach.
+- An ad that no source has listed for 30 days is shown as closed.
 
 ## The night search
 

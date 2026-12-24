@@ -49,8 +49,8 @@ const iso = (value: string | number | undefined) => {
 export type System = {
   id: string;
   name: string;
-  /** The employer's own feed, which lists every open job. */
-  read(net: Net, slug: string): Promise<Raw[]>;
+  /** The employer's own feed, which lists every open job; `unlisted` adds those it holds but does not list. */
+  read(net: Net, slug: string, unlisted?: boolean): Promise<Raw[]>;
   /** The employer, and the job if the address is one job's, when the address belongs to this system. */
   match(url: URL): { slug: string; job?: string } | null;
 };
@@ -70,6 +70,7 @@ const bySubdomain = (domain: RegExp, jobAt: RegExp) => (url: URL) => {
   return { slug, job: jobAt.exec(url.pathname)?.[1] };
 };
 
+const greenhouseByPath = byPath(/^(job-boards|boards)(\.eu)?\.greenhouse\.io$/, /\/jobs\/(\d+)/);
 const workableByPath = byPath(/^apply\.workable\.com$/, /\/j\/(\w+)/);
 const workableBySubdomain = bySubdomain(/^([\w-]+)\.workable\.com$/, /\/jobs\/(\w+)/);
 
@@ -77,7 +78,13 @@ export const SYSTEMS: System[] = [
   {
     id: "greenhouse",
     name: "Greenhouse",
-    match: byPath(/^(job-boards|boards)(\.eu)?\.greenhouse\.io$/, /\/jobs\/(\d+)/),
+    match: (url) => {
+      const found = greenhouseByPath(url);
+      if (found?.slug !== "embed") return found;
+      // An employer's own page embeds the board and names it in "for".
+      const slug = url.searchParams.get("for");
+      return slug && SLUG.test(slug) ? { slug, job: url.searchParams.get("token") ?? undefined } : null;
+    },
     async read(net, slug) {
       type Posting = { id: number; title: string; absolute_url: string; location?: { name?: string }; first_published?: string; company_name?: string };
       const { jobs } = await json<{ jobs: unknown }>(net, `https://boards-api.greenhouse.io/v1/boards/${slug}/jobs`);
@@ -110,14 +117,14 @@ export const SYSTEMS: System[] = [
     id: "ashby",
     name: "Ashby",
     match: byPath(/^jobs\.ashbyhq\.com$/, /^\/[^/]+\/([\w-]{36})/),
-    async read(net, slug) {
+    async read(net, slug, unlisted) {
       type Address = { postalAddress?: { addressCountry?: string } };
       type Posting = {
         id: string; title: string; jobUrl: string; location?: string; isListed?: boolean; isRemote?: boolean; workplaceType?: string; publishedAt?: string; address?: Address;
         secondaryLocations?: { location?: string; address?: Address }[];
       };
       const { jobs } = await json<{ jobs: unknown }>(net, `https://api.ashbyhq.com/posting-api/job-board/${slug}`);
-      return list<Posting>(jobs).filter((job) => job.isListed !== false).map((job) => {
+      return list<Posting>(jobs).filter((job) => unlisted || job.isListed !== false).map((job) => {
         const every = [job, ...(job.secondaryLocations ?? [])];
         const countries = every.map((one) => one.address?.postalAddress?.addressCountry ?? "").filter(Boolean);
         return {

@@ -1,16 +1,16 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	clipboard	US	Clipboard
-ashby	hirehangar	ZA	Hire Hangar
-ashby	Scale%20Army%20Careers	EG	Scale Army Careers
-ashby	sellfire	US	Sellfire
+ashby	hirehangar	US	Hire Hangar
+ashby	Scale%20Army%20Careers	AR	Scale Army Careers
+ashby	sellfire	-	Sellfire
 lever	destinationknot	US	Careers In Travel | Destination Planners
-lever	getwingapp	PH	Wing Assistant
-personio	nfon	DE	NFON AG
+lever	getwingapp	-	Wing Assistant
+personio	nfon	-	NFON AG
 workable	community-sports-partners	CA	Community Sports Partners
-workable	cuso-international	CA	Cuso International
+workable	cuso-international	-	Cuso International
 workable	hire-overseas	PH	Hire Overseas
-workable	huzzle	ZA	Huzzle
-workable	neowork	PH	NeoWork
-workable	pavago	PK	Pavago
+workable	huzzle	-	Huzzle
+workable	neowork	-	NeoWork
+workable	pavago	-	Pavago
 workable	toloka-ai	US	Mindrift

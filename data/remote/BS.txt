@@ -1,6 +1,6 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 greenhouse	pmc	US	Penske Media Corp.
 greenhouse	sei	BS	SEI
 lever	destinationknot	US	Careers In Travel | Destination Planners
-workable	uptalent-dot-i-o	CO	Uptalent.io
+workable	uptalent-dot-i-o	-	Uptalent.io

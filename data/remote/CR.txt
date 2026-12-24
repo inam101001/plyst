@@ -1,115 +1,115 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
 ashby	Agent	MX	Agent
-ashby	agility.io	AR	Agility IO
-ashby	asymmetric.re	AR	asymmetric.re
+ashby	agility.io	-	Agility IO
+ashby	asymmetric.re	-	asymmetric.re
 ashby	atomic-invest	US	Atomic Invest
-ashby	breakmark	CO	Breakmark
-ashby	clickhouse	US	ClickHouse
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
 ashby	constructor	DE	Constructor
-ashby	devsavant	AR	DevSavant Inc.
+ashby	devsavant	-	DevSavant Inc.
 ashby	dtact	NL	DTACT
 ashby	easysoft	PL	EasySoftGroup
-ashby	empirical	MX	Empirical
-ashby	greenlight-workforce-solutions	US	GreenLight Workforce Solutions Inc
-ashby	jbs-dev	CR	JBS Dev
+ashby	empirical	-	Empirical
+ashby	greenlight-workforce-solutions	-	GreenLight Workforce Solutions Inc
+ashby	jbs-dev	-	JBS Dev
 ashby	lemlist	FR	lemlist
 ashby	manifest-os	US	Manifest OS
 ashby	mimica	US	Mimica
-ashby	mobilefirst	AR	The Mobile-First Company
-ashby	nexus.xyz	AR	Nexus
+ashby	mobilefirst	-	The Mobile-First Company
+ashby	nexus.xyz	-	Nexus
 ashby	oneleet	US	Oneleet
-ashby	onhires	CY	OnHires
+ashby	onhires	-	OnHires
 ashby	Outsmart	US	Outsmart
-ashby	owner	US	Owner.com
+ashby	owner	-	Owner.com
 ashby	partsbase	US	PartsBase Inc.
-ashby	Pocket%20Worlds	AR	Pocket Worlds
+ashby	Pocket%20Worlds	US	Pocket Worlds
 ashby	polygon-labs	US	Polygon Labs
 ashby	river	US	River
-ashby	Scale%20Army%20Careers	EG	Scale Army Careers
-ashby	simetrik	AR	Simetrik
+ashby	Scale%20Army%20Careers	AR	Scale Army Careers
+ashby	simetrik	-	Simetrik
 ashby	simspace-corporation	US	SimSpace Corporation
 ashby	skyflow	US	Jobs
-ashby	squads	AD	Squads
+ashby	squads	-	Squads
 ashby	supabase	US	Supabase
-ashby	testgorilla	NL	TestGorilla
+ashby	testgorilla	-	TestGorilla
 ashby	tradeify	US	Tradeify
 ashby	wagmo	US	Wagmo
-ashby	wetravel	NL	WeTravel
-ashby	whippy	US	Whippy
+ashby	wetravel	-	WeTravel
+ashby	whippy	IE	Whippy
 greenhouse	6sense	US	6sense
 greenhouse	84674th44metrea9999	US	Metrea
-greenhouse	acklenavenue	AR	Acklen Avenue
-greenhouse	admios	AR	Admios Jobs
-greenhouse	agency	US	Invisible Agency
-greenhouse	alpaca	CA	Alpaca
+greenhouse	acklenavenue	-	Acklen Avenue
+greenhouse	admios	-	Admios Jobs
+greenhouse	agency	-	Invisible Agency
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphalion	CO	Alphalion
-greenhouse	altisales	AR	AltiSales
+greenhouse	altisales	-	AltiSales
 greenhouse	amplemarket	US	Amplemarket
-greenhouse	bugcrowd	US	Bugcrowd
-greenhouse	bybit	MY	Bybit
+greenhouse	bugcrowd	-	Bugcrowd
+greenhouse	bybit	-	Bybit
 greenhouse	cookunity	US	CookUnity
-greenhouse	cresteo	AR	Cresteo
-greenhouse	customerio	AR	Customer.io
-greenhouse	doitintl	CO	DoiT
+greenhouse	cresteo	-	Cresteo
+greenhouse	customerio	-	Customer.io
+greenhouse	doitintl	-	DoiT
 greenhouse	engine	US	Engine
 greenhouse	enumerate	US	Enumerate
 greenhouse	fivetran	US	Fivetran
 greenhouse	freshprints	PH	Fresh Prints
-greenhouse	homeward	AR	Homeward
+greenhouse	homeward	US	Homeward
 greenhouse	humeai	CR	Hume AI
-greenhouse	kayzen	DE	Kayzen
+greenhouse	kayzen	US	Kayzen
 greenhouse	launchpotato	US	Launch Potato
-greenhouse	lifted	AR	Lifted
+greenhouse	lifted	-	Lifted
 greenhouse	livefront	US	Livefront
 greenhouse	lumimeds	US	Lumimeds
 greenhouse	metroveincenters	US	Metro Vein Centers
 greenhouse	minitab	US	Minitab
 greenhouse	nex	HK	Nex
 greenhouse	nimblegravity	US	Nimble Gravity
-greenhouse	nortal	AR	Nortal
-greenhouse	okx	SG	OKX
+greenhouse	nortal	US	Nortal
+greenhouse	okx	-	OKX
 greenhouse	ondofinance	US	Ondo Finance
-greenhouse	opswat	US	OPSWAT
+greenhouse	opswat	-	OPSWAT
 greenhouse	ora	US	Ora
 greenhouse	particle41llc	IN	Particle41
 greenhouse	phdata	US	phData
 greenhouse	planitroillc	US	PlanITROI LLC
-greenhouse	podean	US	Podean
-greenhouse	powerdigitalmarketing	US	Power Digital
+greenhouse	podean	-	Podean
+greenhouse	powerdigitalmarketing	-	Power Digital
 greenhouse	protonai	US	Proton.ai
 greenhouse	qventus	US	Qventus
 greenhouse	realtimeboardglobal	JP	Miro
 greenhouse	sonicwall	IN	SonicWall
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	testlio	US	Testlio
-greenhouse	twindo	AD	Twindo
-greenhouse	zscaler	US	Zscaler
-lever	bluecatnetworks	US	BlueCat
-lever	bluelightconsulting	MX	Bluelight Consulting
-lever	chipping-concrete	BR	TurFresh
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
+greenhouse	twindo	-	Twindo
+greenhouse	zscaler	-	Zscaler
+lever	bluecatnetworks	-	BlueCat
+lever	bluelightconsulting	-	Bluelight Consulting
+lever	chipping-concrete	US	TurFresh
 lever	cscgeneration-2	US	CSC Generation
-lever	getwingapp	PH	Wing Assistant
+lever	getwingapp	-	Wing Assistant
 recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
-recruitee	eworgmbh	US	EWOR GmbH
+recruitee	eworgmbh	-	EWOR GmbH
 recruitee	primeworks	CO	PrimeWorks
 teamtailor	dolead	US	Dolead
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
 teamtailor	growthaccelerationpartners	CO	Growth Acceleration Partners
-teamtailor	tribebuilders	JO	Tribe Wellness
-workable	carazo-enterprise-sl	PA	Carazo Enterprise SL
-workable	commercial-lending	TR	World Business Lenders, LLC
-workable	covergo	VN	CoverGo
+teamtailor	tribebuilders	-	Tribe Wellness
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	commercial-lending	US	World Business Lenders, LLC
+workable	covergo	-	CoverGo
 workable	cynet-corp	IN	Cynet Corp
-workable	elvtrcom	MX	ELVTR
-workable	goglobal	RO	GoGlobal
-workable	huzzle	ZA	Huzzle
+workable	elvtrcom	-	ELVTR
+workable	goglobal	-	GoGlobal
+workable	huzzle	-	Huzzle
 workable	lago-1	PH	Lago
-workable	lawnstarter	BR	LawnStarter
-workable	osa	DO	Outsourcing Advantage
-workable	pairedrecruiting	MX	Paired
-workable	pavago	PK	Pavago
+workable	lawnstarter	-	LawnStarter
+workable	osa	-	Outsourcing Advantage
+workable	pairedrecruiting	-	Paired
+workable	pavago	-	Pavago
 workable	toloka-ai	US	Mindrift
-workable	uptalent-dot-i-o	CO	Uptalent.io
-workable	valatam	CO	Valatam
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	valatam	-	Valatam

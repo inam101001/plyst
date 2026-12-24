@@ -40,11 +40,15 @@ export const provider = (url: string) => {
   return name.endsWith(".gov.tw") ? "gov.tw" : name;
 };
 
-export const httpsTransport: Transport = (url, ask) =>
+// Most packed feeds unpack to a few megabytes; this bounds what one small answer can take up.
+const MOST_UNPACKED = 200_000_000;
+
+/** `send` is node's https.request, or in a test one that reaches a local server. */
+export const transport = (send: typeof request = request, most = MOST_UNPACKED): Transport => (url, ask) =>
   new Promise((resolve, reject) => {
     const follow = (address: string, hops: number) => {
       if (isBlocked(address)) return reject(new BlockedError(address));
-      const call = request(address, {
+      const call = send(address, {
         method: ask.method ?? "GET",
         headers: { "user-agent": "plyst/0.1 (desktop job search)", "accept-encoding": "gzip, deflate, br", ...ask.headers },
         signal: AbortSignal.timeout(ask.timeoutMs ?? 30_000),
@@ -68,9 +72,10 @@ export const httpsTransport: Transport = (url, ask) =>
           try {
             let raw: Buffer = Buffer.concat(chunks);
             const encoding = headers["content-encoding"];
-            if (encoding === "gzip") raw = gunzipSync(raw);
-            else if (encoding === "br") raw = brotliDecompressSync(raw);
-            else if (encoding === "deflate") raw = inflateSync(raw);
+            const limit = { maxOutputLength: most };
+            if (encoding === "gzip") raw = gunzipSync(raw, limit);
+            else if (encoding === "br") raw = brotliDecompressSync(raw, limit);
+            else if (encoding === "deflate") raw = inflateSync(raw, limit);
             resolve({ status: statusCode, headers: headers as Record<string, string>, body: raw.toString("utf8"), bytes: size });
           } catch (error) {
             reject(error);
@@ -83,6 +88,8 @@ export const httpsTransport: Transport = (url, ask) =>
     follow(url, 0);
   });
 
+export const httpsTransport = transport();
+
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 export class Net {
@@ -90,6 +97,10 @@ export class Net {
   requests = 0;
   #transport: Transport;
   #next = new Map<string, number>();
+  // Until when a provider that refused a request asked not to be asked again.
+  #held = new Map<string, number>();
+  /** When the current search ends; a longer wait than that is left for the next one. */
+  until = Infinity;
   #pause: (ms: number) => Promise<unknown>;
 
   constructor(transport: Transport = httpsTransport, pause: (ms: number) => Promise<unknown> = wait) {
@@ -99,21 +110,34 @@ export class Net {
 
   async get(url: string, ask: Ask = {}): Promise<Reply> {
     if (isBlocked(url)) throw new BlockedError(url);
+    const who = provider(url);
+    const refused = { status: 429, headers: {}, body: "", bytes: 0 };
     for (let attempt = 0; ; attempt++) {
-      await this.#turn(provider(url));
+      if (!(await this.#turn(who))) return refused;
       this.requests++;
       const reply = await this.#transport(url, ask);
       this.bytes += reply.bytes;
-      if (reply.status !== 429 || attempt > 0) return reply;
+      if (reply.status !== 429) return reply;
       const after = Number(reply.headers["retry-after"]);
-      await this.#pause(Math.min(after > 0 ? after * 1000 : 10_000, 60_000));
+      this.#held.set(who, Date.now() + (after > 0 ? after * 1000 : 10_000));
+      if (attempt > 0) return reply;
     }
   }
 
-  async #turn(who: string): Promise<void> {
-    const now = Date.now();
-    const at = Math.max(now, this.#next.get(who) ?? 0);
-    this.#next.set(who, at + (SPACING[who] ?? DEFAULT_SPACING));
-    if (at > now) await this.#pause(at - now);
+  /** Waits for this request's place in the provider's line; false when that is after the search ends. */
+  async #turn(who: string): Promise<boolean> {
+    const spacing = SPACING[who] ?? DEFAULT_SPACING;
+    let now = Date.now();
+    let at = Math.max(now, this.#next.get(who) ?? 0, this.#held.get(who) ?? 0);
+    for (;;) {
+      if ((this.#held.get(who) ?? 0) > this.until) return false;
+      this.#next.set(who, at + spacing);
+      if (at > now) await this.#pause(at - now);
+      // A refusal that arrived while this request waited holds it back too.
+      const held = this.#held.get(who) ?? 0;
+      if (held <= at) return true;
+      now = at;
+      at = Math.max(held, this.#next.get(who) ?? 0);
+    }
   }
 }

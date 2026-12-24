@@ -1,96 +1,77 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 ashby	atob	US	AtoB
 ashby	brightwheel	US	brightwheel
 ashby	Cape	US	Cape
-ashby	darkroom	US	Darkroom
-ashby	deepgram	US	Deepgram
-ashby	finch	US	Finch Care
-ashby	gratia	BR	Gratia
 ashby	hamstergarage	US	Hamster Garage
-ashby	hightouch-inc	US	Hightouch
 ashby	imagineart	PK	ImagineArt
-ashby	kodifly	HK	Kodifly
-ashby	lilt-production	IN	LILT (Production)
+ashby	kodifly	-	Kodifly
 ashby	metal.so	PK	Metal
-ashby	Overjet	US	Overjet
-ashby	qlub	SA	qlub
-ashby	stellic	US	Stellic
-ashby	The%20Agency%20Fund	IN	The Agency Fund
-greenhouse	acumen	US	Acumen
+ashby	qlub	-	qlub
+greenhouse	acumen	-	Acumen
 greenhouse	affiliateup	MY	AffiliateUp
-greenhouse	agency	US	Invisible Agency
-greenhouse	akuity	US	Akuity
+greenhouse	agency	-	Invisible Agency
 greenhouse	banyancanopygroup	PK	Banyan Canopy Group
-greenhouse	bgbx	CA	BGBx
-greenhouse	binance	TW	Binance
+greenhouse	bgbx	-	BGBx
+greenhouse	binance	-	Binance
 greenhouse	brkz	SA	BRKZ
-greenhouse	bybit	MY	Bybit
-greenhouse	canonical_managed_posts	GB	Canonical_managed_posts
-greenhouse	careem	AE	Careem
-greenhouse	deliveryassociates	AO	Delivery Associates
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	careem	-	Careem
+greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	digitalocean98	US	DigitalOcean
-greenhouse	flipdish	IE	Flipdish
-greenhouse	florafoodgroup	US	Flora Food Group
+greenhouse	flipdish	-	Flipdish
+greenhouse	florafoodgroup	-	Flora Food Group
 greenhouse	formlabs	US	Formlabs
 greenhouse	globalli	NG	Globalli
-greenhouse	gomotive	US	Motive
-greenhouse	infuse	US	INFUSE
-greenhouse	interpetrolsa	CH	Interpetrol Group
-greenhouse	interviewengineering	AR	Interview Engineering
+greenhouse	gomotive	-	Motive
+greenhouse	infuse	-	INFUSE
 greenhouse	joblogic	GB	Joblogic
 greenhouse	justmarkets	CY	JustMarkets
 greenhouse	knowledgecity	PK	KnowledgeCity
 greenhouse	neu	US	Fora
-greenhouse	nuitee	ES	Nuitée
-greenhouse	nysonian	CN	Nysonian
+greenhouse	nuitee	-	Nuitée
+greenhouse	nysonian	-	Nysonian
 greenhouse	octus	US	Octus
-greenhouse	okx	SG	OKX
-greenhouse	payoneer	IN	Payoneer
+greenhouse	payoneer	-	Payoneer
 greenhouse	podium81	US	Podium
-greenhouse	powerdigitalmarketing	US	Power Digital
 greenhouse	quince	US	Quince
-greenhouse	remotepeople	GB	Remote People
 greenhouse	unchainedlabs	US	Unchained Labs
-greenhouse	utt	CO	Indeed
+greenhouse	utt	-	Indeed
 greenhouse	vectara	US	Vectara
-greenhouse	veeamsoftware	US	Veeam Software
-greenhouse	wppmedia	GB	WPP Media
-lever	binance	AE	Binance
+greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	wppmedia	-	WPP Media
+lever	binance	-	Binance
 lever	circadiahealth	US	Circadia Health
-lever	getwingapp	PH	Wing Assistant
 lever	glow.co	PK	Glow
-lever	ircagroup	US	Irca Group
+lever	ircagroup	-	Irca Group
 lever	packagex	PK	PackageX
-lever	smart-working-solutions	IN	Smart Working Solutions
-lever	USMobile	US	US Mobile
-lever	weloglobal	US	Welo Global
+lever	USMobile	-	US Mobile
 manatal	abacus-consulting-3	PK	Abacus Consulting
 manatal	abacus-outsourcing	PK	Abacus  Outsourcing
 manatal	adrem-technologies	PK	Adrem Technologies
-manatal	aida-projektai-mb	LT	AIDA Recruitment
+manatal	aida-projektai-mb	-	AIDA Recruitment
 manatal	aiotac	PK	AIOTAC
-manatal	alphaiotabpo	PH	Alpha Iota BPO Sdn Bhd
+manatal	alphaiotabpo	-	Alpha Iota BPO Sdn Bhd
 manatal	arvionservices	MY	Arvion Services
-manatal	assetara-limited	DE	Assetara Limited
-manatal	autoscale-ventures	PK	AutoScale Ventures
+manatal	assetara-limited	-	Assetara Limited
+manatal	autoscale-ventures	-	AutoScale Ventures
 manatal	bazaar-technologies	PK	Bazaar Technologies
 manatal	cadrespace-llc	PK	CadreSpace LLC
-manatal	ck-funded	AE	CK Funded
+manatal	ck-funded	-	CK Funded
 manatal	clustox	PK	Clustox
 manatal	cordatus-resource-group	PK	Cordatus Resource Group
 manatal	cowlar-design-studio	PK	Cowlar Design Studio
 manatal	darren-caddle-3	US	Darren Caddle
 manatal	darson	PK	Darson Industries Pvt Ltd
 manatal	devdimensions	PK	DevDimensions
-manatal	devop1	DE	Devop.One
-manatal	digihyre	PK	DigiHyre
-manatal	elgrocercom	AE	elGrocer - Online Grocery Delivery
+manatal	devop1	-	Devop.One
+manatal	digihyre	-	DigiHyre
+manatal	elgrocercom	-	elGrocer - Online Grocery Delivery
 manatal	emerald-labs	PK	Emerald Labs
 manatal	evolvedash	PK	EvolveDash
-manatal	fastn	PK	Fastn
+manatal	fastn	-	Fastn
 manatal	fox-point-recruitment-llc	US	Fox Point Recruitment LLC
-manatal	full-circle-agency	PK	Full Circle Agency
+manatal	full-circle-agency	-	Full Circle Agency
 manatal	genz-talent	PK	GenZ Talent
 manatal	gigalabs-private-ltd	PK	Gigalabs (Pvt) Ltd.
 manatal	go-lean-health	PH	Go Lean Health
@@ -103,96 +84,72 @@ manatal	hr-pod-hiring-talent-globally	PK	HR POD - Hiring Talent Globally
 manatal	hr-ways-3	PK	HR Ways
 manatal	hrsi	PK	HRSI
 manatal	hulhub	PK	Hul Hub
-manatal	idenfo-2	AE	Idenfo
+manatal	idenfo-2	-	Idenfo
 manatal	ikonicsolution	PK	Ikonicsolution
 manatal	industryprofessionals	CA	Industry Professionals
 manatal	info-resume-edge	US	Info Resume Edge
 manatal	intalentasia	PK	InTalent Asia
-manatal	integriti-group-inc	US	Integriti
-manatal	itc-worldwide-info	US	ITC WORLDWIDE
+manatal	integriti-group-inc	-	Integriti
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	jibe-enterprise	IN	JiBe Enterprise
-manatal	jobskeyconsultancy	IN	Jobskey Consultancy
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
 manatal	kamayi	PK	Kamayi
-manatal	leading-edge	AE	Leading Edge
-manatal	m365connect	IN	M365Connect
+manatal	leading-edge	-	Leading Edge
+manatal	m365connect	-	M365Connect
 manatal	midas-safety	PK	Midas Safety Pakistan
-manatal	milele-motors-fze-2	AE	MILELE MOTORS FZE
-manatal	paytech-nexus-ltd	SA	PayTech Nexus Ltd
+manatal	milele-motors-fze-2	-	MILELE MOTORS FZE
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
 manatal	premiernx	PK	Premier NX
-manatal	pro-coffee-gear	PH	Pro Coffee Gear
+manatal	pro-coffee-gear	-	Pro Coffee Gear
 manatal	professionalemployers	PK	People Perfect
-manatal	proto	PH	Proto
+manatal	proto	-	Proto
 manatal	qbs-co-pvt-ltd-2	PK	QBS CO Pvt Ltd
 manatal	red-buffer	PK	Red Buffer
-manatal	revinfinity-2	IN	Revinfinity
+manatal	revinfinity-2	-	Revinfinity
 manatal	right-recruit-2	PK	Right Recruit
-manatal	scale-jet	UA	ScaleJet
+manatal	scale-jet	-	ScaleJet
 manatal	sellerprism	PK	SellerPrism
 manatal	shipin-systems	IL	ShipIn Systems
 manatal	spursol	PK	Spursol
 manatal	taraki-search	PK	Taraki
 manatal	techsurge-private-limited	PK	Techsurge Private Limited
 manatal	tekhqs-2	PK	Tekhqs
-manatal	thehivecareers	JM	thehivecareers.co
-manatal	vurke-inc	PH	Vurke Inc
+manatal	thehivecareers	-	thehivecareers.co
+manatal	vurke-inc	-	Vurke Inc
 manatal	werplay	PK	WRP
 manatal	xad-technologies	AE	XAD Technologies
 manatal	xeon-agency	PK	Xeon Agency
-manatal	yeah-global	DE	Yeah! Global
+manatal	yeah-global	-	Yeah! Global
 personio	apollo-private-wealth	GB	Apollo Private Wealth
-personio	neptune-software	US	Neptune Software
-recruitee	adamsmithinternational1	GB	Adam Smith International
-recruitee	career.dbfinancial.ae	IN	DB Financial
-recruitee	eworgmbh	US	EWOR GmbH
+recruitee	adamsmithinternational1	-	Adam Smith International
+recruitee	eworgmbh	-	EWOR GmbH
 recruitee	gustileder	DE	Gusti Leder GmbH
-recruitee	marcusevanscareers	US	Marcus Evans
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	tether	GB	Tether Operations Limited
-recruitee	wizdaa	PK	Wizdaa
-teamtailor	abdulrauf1-1741255834	EG	Burjline Builders
-teamtailor	adaptiveteams	RS	Adaptive Teams
+recruitee	marcusevanscareers	-	Marcus Evans
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	abdulrauf1-1741255834	-	Burjline Builders
 teamtailor	fortrayglobalservices	PK	Fortray Global Services Ltd
 teamtailor	mous-1743693443	GB	Mous Products Ltd
-teamtailor	qureosinc	QA	Qureos Inc
-teamtailor	sperton	NO	Sperton Global AS
+teamtailor	qureosinc	-	Qureos Inc
+teamtailor	sperton	-	Sperton Global AS
 teamtailor	telenortsspakistan-1750856773	PK	TSS Pakistan
-teamtailor	toppansecurity	MT	TOPPAN Security
+teamtailor	toppansecurity	-	TOPPAN Security
 workable	albi	US	Albi
-workable	applause-4	PK	Applause
-workable	autoleap	PK	AutoLeap
-workable	avomind	DE	Avomind
-workable	burq	PK	Burq, Inc.
-workable	bushand-bush-law-group	US	Bush & Bush Law Group
-workable	client-accelerators	US	Client Accelerators
+workable	burq	-	Burq, Inc.
 workable	codeninjapk	SA	CodeNinja
 workable	creativechaos	PK	Creative Chaos
 workable	devsinc-17	PK	Devsinc
-workable	eandd	PH	Elevate and Delegate
 workable	eramtalent-1	SA	Eram Talent
 workable	flatgigs	PK	Flatgigs
-workable	gxa-it	PK	GXA
 workable	hugobank	PK	HugoBank
-workable	huzzle	ZA	Huzzle
 workable	igate-technologies	PK	iGATE Technology
 workable	inbox-business-technologies	PK	Inbox Business Technologies
-workable	intellecthq	AU	Intellect
+workable	intellecthq	-	Intellect
 workable	interwood-mobel	PK	Interwood Mobel
-workable	jeeny	SA	Jeeny
-workable	joinbeam	DE	Beam AI
-workable	mullers-solutions-1	SA	Müller`s Solutions
-workable	osa	DO	Outsourcing Advantage
-workable	pairedrecruiting	MX	Paired
+workable	jeeny	-	Jeeny
+workable	joinbeam	-	Beam AI
 workable	pakistan-mobile-communication-limited-pmcl	PK	JazzWorld
 workable	pakistan-single-window	PK	Pakistan Single Window
-workable	pavago	PK	Pavago
 workable	prime-system	PK	Prime System Solutions
-workable	remote-raven	PH	Remote Raven
-workable	remotebase	BR	Remotebase
-workable	squadio23	SA	Squadio
-workable	sweat-pants-agency	CA	Sweat Pants Agency
-workable	tcp-software-1	PK	TCP Software
-workable	toloka-ai	US	Mindrift
-workable	two95-international-inc-3	MY	Two95 International Inc.
-workable	volga-partners	GB	Volga Partners
+workable	tcp-software-1	-	TCP Software
+workable	volga-partners	-	Volga Partners
 workable	x-up-brands	PK	X UP Brands
-workable	zyte	PL	Zyte

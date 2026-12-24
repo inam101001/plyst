@@ -1,4 +1,4 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
+# system	slug	country it mostly hires in	employer
 workable	geeks-on-site	US	Geeks on Site
-workable	pavago	PK	Pavago
+workable	pavago	-	Pavago

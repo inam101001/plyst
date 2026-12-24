@@ -1,124 +1,124 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
-# system	slug	employer's country	employer
-ashby	acentecom	LT	Acentecom
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
 ashby	Agent	MX	Agent
-ashby	agility.io	AR	Agility IO
-ashby	andotechnologies	AR	Ando Technologies, Inc
-ashby	anyone-ai	AR	Anyone AI
-ashby	asymmetric.re	AR	asymmetric.re
+ashby	agility.io	-	Agility IO
+ashby	andotechnologies	-	Ando Technologies, Inc
+ashby	anyone-ai	-	Anyone AI
+ashby	asymmetric.re	-	asymmetric.re
 ashby	atomic-invest	US	Atomic Invest
-ashby	breakmark	CO	Breakmark
+ashby	breakmark	-	Breakmark
 ashby	canals	US	Canals
-ashby	clickhouse	US	ClickHouse
+ashby	clickhouse	-	ClickHouse
 ashby	constructor	DE	Constructor
 ashby	copilot-money	CL	Copilot Money
 ashby	crossjoin-solutions	PT	Crossjoin Solutions
-ashby	devsavant	AR	DevSavant Inc.
+ashby	devsavant	-	DevSavant Inc.
 ashby	dtact	NL	DTACT
 ashby	easysoft	PL	EasySoftGroup
-ashby	empirical	MX	Empirical
+ashby	empirical	-	Empirical
 ashby	frontcareers	US	Front
-ashby	hirehangar	ZA	Hire Hangar
-ashby	hopper	CA	Hopper
+ashby	hirehangar	US	Hire Hangar
+ashby	hopper	-	Hopper
 ashby	lemlist	FR	lemlist
-ashby	MarcoHire	CL	Marco
-ashby	mobilefirst	AR	The Mobile-First Company
-ashby	nexus.xyz	AR	Nexus
+ashby	MarcoHire	-	Marco
+ashby	mobilefirst	-	The Mobile-First Company
+ashby	nexus.xyz	-	Nexus
 ashby	oneleet	US	Oneleet
-ashby	onhires	CY	OnHires
+ashby	onhires	-	OnHires
 ashby	orchard	US	Orchard Robotics
 ashby	Outsmart	US	Outsmart
 ashby	partsbase	US	PartsBase Inc.
-ashby	Pocket%20Worlds	AR	Pocket Worlds
+ashby	Pocket%20Worlds	US	Pocket Worlds
 ashby	polygon-labs	US	Polygon Labs
-ashby	Red%20Tree%20Engineering	US	Red Tree Engineering
+ashby	Red%20Tree%20Engineering	-	Red Tree Engineering
 ashby	rehire	AR	Rehire
-ashby	ria-money-transfer	US	Ria Money Transfer
+ashby	ria-money-transfer	-	Ria Money Transfer
 ashby	river	US	River
-ashby	simetrik	AR	Simetrik
+ashby	simetrik	-	Simetrik
 ashby	skyflow	US	Jobs
 ashby	snowflake	US	Snowflake
-ashby	squads	AD	Squads
+ashby	squads	-	Squads
 ashby	supabase	US	Supabase
-ashby	testgorilla	NL	TestGorilla
+ashby	testgorilla	-	TestGorilla
 ashby	Toku	CL	Toku
 ashby	tradeify	US	Tradeify
 ashby	wagmo	US	Wagmo
-ashby	wetravel	NL	WeTravel
-ashby	whippy	US	Whippy
+ashby	wetravel	-	WeTravel
+ashby	whippy	IE	Whippy
 greenhouse	84674th44metrea9999	US	Metrea
-greenhouse	acklenavenue	AR	Acklen Avenue
-greenhouse	admios	AR	Admios Jobs
-greenhouse	agency	US	Invisible Agency
-greenhouse	alpaca	CA	Alpaca
+greenhouse	acklenavenue	-	Acklen Avenue
+greenhouse	admios	-	Admios Jobs
+greenhouse	agency	-	Invisible Agency
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphalion	CO	Alphalion
-greenhouse	altisales	AR	AltiSales
+greenhouse	altisales	-	AltiSales
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	axon	US	Axon
-greenhouse	bybit	MY	Bybit
+greenhouse	bybit	-	Bybit
 greenhouse	cookunity	US	CookUnity
-greenhouse	cresteo	AR	Cresteo
-greenhouse	customerio	AR	Customer.io
+greenhouse	cresteo	-	Cresteo
+greenhouse	customerio	-	Customer.io
 greenhouse	datadog	US	Datadog
-greenhouse	doitintl	CO	DoiT
+greenhouse	doitintl	-	DoiT
 greenhouse	engine	US	Engine
 greenhouse	enumerate	US	Enumerate
 greenhouse	freshprints	PH	Fresh Prints
-greenhouse	homeward	AR	Homeward
-greenhouse	kayzen	DE	Kayzen
+greenhouse	homeward	US	Homeward
+greenhouse	kayzen	US	Kayzen
 greenhouse	launchpotato	US	Launch Potato
-greenhouse	lifted	AR	Lifted
+greenhouse	lifted	-	Lifted
 greenhouse	lumimeds	US	Lumimeds
 greenhouse	metroveincenters	US	Metro Vein Centers
 greenhouse	minitab	US	Minitab
 greenhouse	nimblegravity	US	Nimble Gravity
-greenhouse	nortal	AR	Nortal
-greenhouse	okx	SG	OKX
+greenhouse	nortal	US	Nortal
+greenhouse	okx	-	OKX
 greenhouse	ondofinance	US	Ondo Finance
-greenhouse	opswat	US	OPSWAT
+greenhouse	opswat	-	OPSWAT
 greenhouse	ora	US	Ora
 greenhouse	particle41llc	IN	Particle41
 greenhouse	phdata	US	phData
 greenhouse	planitroillc	US	PlanITROI LLC
-greenhouse	powerdigitalmarketing	US	Power Digital
+greenhouse	powerdigitalmarketing	-	Power Digital
 greenhouse	protonai	US	Proton.ai
 greenhouse	qventus	US	Qventus
 greenhouse	realtimeboardglobal	JP	Miro
-greenhouse	sezzle	CO	Sezzle
-greenhouse	sportygroup	ES	Sporty Group
-greenhouse	testlio	US	Testlio
-greenhouse	twindo	AD	Twindo
-greenhouse	workwize	NL	Workwize
-greenhouse	zinier	IN	Zinier
-lever	bluelightconsulting	MX	Bluelight Consulting
-lever	chipping-concrete	BR	TurFresh
-lever	doola	BR	doola
-lever	getwingapp	PH	Wing Assistant
-lever	tsmg	US	TSMG
-recruitee	eworgmbh	US	EWOR GmbH
-recruitee	joinready	MX	Join ready
+greenhouse	sezzle	-	Sezzle
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
+greenhouse	twindo	-	Twindo
+greenhouse	workwize	-	Workwize
+greenhouse	zinier	-	Zinier
+lever	bluelightconsulting	-	Bluelight Consulting
+lever	chipping-concrete	US	TurFresh
+lever	doola	US	doola
+lever	getwingapp	-	Wing Assistant
+lever	tsmg	-	TSMG
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	joinready	-	Join ready
 recruitee	jumpseller	PT	Jumpseller
-recruitee	rebootmonkey	US	RM Staffing B.V.
-recruitee	testerwork	US	Tester Work
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	testerwork	-	Tester Work
 teamtailor	dolead	US	Dolead
-teamtailor	gofluentjobs-1737148459	PH	goFLUENT
-teamtailor	onhiresnew	US	OnHires
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	onhiresnew	-	OnHires
 teamtailor	tenpo	CL	Tenpo
 teamtailor	tinet	CL	TINET
-workable	action1	US	Action1
-workable	azumo	AR	Azumo
-workable	chaingpt	US	ChainGPT
-workable	covergo	VN	CoverGo
-workable	fpmarkets	CY	FP Markets
+workable	action1	-	Action1
+workable	azumo	-	Azumo
+workable	chaingpt	-	ChainGPT
+workable	covergo	-	CoverGo
+workable	fpmarkets	-	FP Markets
 workable	hire-overseas	PH	Hire Overseas
-workable	huzzle	ZA	Huzzle
+workable	huzzle	-	Huzzle
 workable	innovatrics	SK	Innovatrics
 workable	lago-1	PH	Lago
-workable	pavago	PK	Pavago
-workable	scalesource-1	MX	Scalesource
-workable	supportyourapp	UA	SupportYourApp
+workable	pavago	-	Pavago
+workable	scalesource-1	-	Scalesource
+workable	supportyourapp	-	SupportYourApp
 workable	toloka-ai	US	Mindrift
-workable	uptalent-dot-i-o	CO	Uptalent.io
-workable	valutico-2	CA	Valutico
-workable	volga-partners	GB	Volga Partners
-workable	workana-premium	MX	Workana
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	valutico-2	-	Valutico
+workable	volga-partners	-	Volga Partners
+workable	workana-premium	-	Workana
