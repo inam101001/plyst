@@ -16,8 +16,8 @@ const PROGRAM: Record<Exclude<AiId, "chatgpt">, string> = { claude: "Claude Code
 export function aiSetup(call: Ai, redraw: () => void) {
   const s = {
     choice: null as Choice | null,
-    /** plyst's AI settings cannot be read. They are left as they are, and no AI is used. */
-    broken: false,
+    /** The AI files that cannot be read. They are left as they are, and no AI is used. */
+    broken: null as string | null,
     status: {} as Partial<Record<AiId, Status>>,
     left: {} as Partial<Record<AiId, Left>>,
     signing: null as { ai: AiId; code?: string; paste?: boolean } | null,
@@ -33,11 +33,12 @@ export function aiSetup(call: Ai, redraw: () => void) {
 
   async function reread(): Promise<void> {
     try {
-      s.choice = (await call("choice")) as Choice;
-      s.broken = false;
+      const answer = (await call("choice")) as Choice & { damaged?: string[] };
+      s.broken = answer.damaged?.join(", ") ?? null;
+      s.choice = s.broken ? null : answer;
     } catch {
       s.choice = null;
-      s.broken = true;
+      s.broken = "ai.json";
     }
     redraw();
   }
@@ -56,6 +57,12 @@ export function aiSetup(call: Ai, redraw: () => void) {
     if (!ai) return;
     s.left[ai] = (await call("left", ai)) as Left;
     redraw();
+  }
+
+  /** Asks each AI how it stands. A company's program can take a while to answer. */
+  function lookAll(): void {
+    void reread();
+    for (const ai of AIS) void look(ai);
   }
 
   async function choose(ai: AiId | "none"): Promise<void> {
@@ -140,6 +147,13 @@ export function aiSetup(call: Ai, redraw: () => void) {
       await look(ai);
       void readLeft();
     },
+    aside: async () => {
+      await call("setAside");
+      s.status = {};
+      s.left = {};
+      s.failed = null;
+      lookAll();
+    },
     get: (ai) => call("install", ai),
     again: async (ai) => {
       delete s.status[ai];
@@ -164,8 +178,7 @@ export function aiSetup(call: Ai, redraw: () => void) {
     main,
     reread,
     readLeft,
-    /** Asks each AI how it stands. A company's program can take a while to answer. */
-    lookAll: () => { for (const ai of AIS) void look(ai); },
+    lookAll,
     /** Only the chosen AI, so that a start runs no other company's program. */
     lookMain: () => {
       const ai = main();
@@ -226,7 +239,8 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
   const act = (verb: string, label: string, cls = "outline") => button(`ai:${verb}:${ai}`, esc(label), cls);
   const line = (text: string, cls = "") => `<p class="${cls}">${esc(text)}</p>`;
   const signingHere = s.signing?.ai === ai;
-  const ready = status && !status.off && (status.usesKey || (status.installed && status.signedIn === true));
+  // A paid key pays for the job; the company's program still has to run it.
+  const ready = status && !status.off && status.installed && (status.usesKey || status.signedIn === true);
   const inUse = setup.main() === ai && ready;
 
   let said = "";
@@ -248,7 +262,8 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
       + (status.usesKey ? act("keyremove", t("setup.keyRemove")) : act("signout", t("setup.signOut"), "ghost"));
   } else if (!status.installed) {
     said = line(t("setup.missing", { program }));
-    actions = act("get", t("setup.get", { program }), "fill") + act("again", t("setup.again"));
+    actions = act("get", t("setup.get", { program }), "fill") + act("again", t("setup.again"))
+      + (status.usesKey ? act("keyremove", t("setup.keyRemove")) : "");
   } else {
     const signIn = ai === "chatgpt" ? button(`ai:signin:${ai}`, esc(t("chatgpt.continue")), "continue") : act("signin", t("setup.signIn", { name }), "fill");
     // A company program that stayed signed in after a sign-out in plyst needs no new sign-in.
@@ -270,11 +285,13 @@ function usage(d: Draw, setup: AiSetup, ai: AiId): string {
   const left = setup.state.left[ai];
   // A paid key has no plan to run out of.
   if (left === undefined || setup.state.status[ai]?.usesKey) return "";
-  const text = limitText(d.t, left) ?? d.t("usage.unreadable");
+  // Only Grok's plan can be read by nobody. ChatGPT's is read on OpenAI's page, linked below.
+  const none = ai === "grok" ? d.t("usage.unreadable") : ai === "chatgpt" ? undefined : d.t("usage.notRead");
+  const text = limitText(d.t, left) ?? none;
   const manage = ai === "chatgpt"
     ? `<p>${esc(d.t("chatgpt.using"))} · ${button("ai:usage", esc(d.t("chatgpt.manage")), "text")}</p>`
     : "";
-  return `<p class="muted">${esc(text)}</p>${manage}`;
+  return `${text ? `<p class="muted">${esc(text)}</p>` : ""}${manage}`;
 }
 
 /** The four AIs, or the one question that stands before a company gets the CV. */
@@ -290,16 +307,19 @@ export function aiChoices(d: Draw, setup: AiSetup): string {
   return `<div class="ai-confirm"><h2>${esc(t("setup.confirmTitle", { company }))}</h2>${second}${google}<p class="actions">${button(`ai:confirm:${ai}`, esc(t("setup.use", { name: NAME[ai] })), "fill")}${button("ai:back", esc(t("setup.back")), "outline")}</p></div>`;
 }
 
+const without = (d: Draw): string => button("ai:none", esc(d.t("setup.none")), "outline");
+
 export function firstStart(d: Draw, setup: AiSetup): string {
   const { t } = d;
-  return `<div class="scroll" data-scroll="first"><div class="first-run pane"><h1>${esc(t("setup.title"))}</h1><p>${esc(t("setup.text"))}</p>${aiChoices(d, setup)}<div class="without">${button("ai:none", esc(t("setup.none")), "outline")}<p>${esc(t("ai.without"))}</p></div></div></div>`;
+  return `<div class="scroll" data-scroll="first"><div class="first-run pane"><h1>${esc(t("setup.title"))}</h1><p>${esc(t("setup.text"))}</p>${aiChoices(d, setup)}<div class="without">${without(d)}<p>${esc(t("ai.without"))}</p></div></div></div>`;
 }
 
 export function aiPage(d: Draw, setup: AiSetup): string {
   const { t } = d;
-  if (setup.state.broken) return `<h1>${esc(t("settings.ai"))}</h1><p role="alert">${esc(t("setup.damaged"))}</p>`;
-  const asks = setup.state.choice?.askSecond ?? true;
-  return `<h1>${esc(t("settings.ai"))}</h1>${aiChoices(d, setup)}<p>${button("ai:asksecond", `${icon(asks ? "ok" : "no")}<span>${esc(t("setup.askSecond"))}</span>`, "outline", `aria-pressed="${asks}"`)}</p>`;
+  const { broken, choice } = setup.state;
+  if (broken) return `<h1>${esc(t("settings.ai"))}</h1><p role="alert">${esc(t("setup.damaged", { file: broken }))}</p><p>${button("ai:aside", esc(t("setup.setAside")), "fill")}</p>`;
+  const asks = choice?.askSecond ?? true;
+  return `<h1>${esc(t("settings.ai"))}</h1>${aiChoices(d, setup)}${choice?.main === "none" ? "" : `<p>${without(d)}</p>`}<p>${button("ai:asksecond", `${icon(asks ? "ok" : "no")}<span>${esc(t("setup.askSecond"))}</span>`, "outline", `aria-pressed="${asks}"`)}</p>`;
 }
 
 /** What OpenAI asks an app to say after the first sign-in with a ChatGPT plan. */

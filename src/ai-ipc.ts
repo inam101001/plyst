@@ -68,7 +68,11 @@ export function openAi(windows: () => BrowserWindow[], store: () => Store | unde
   };
 
   const actions: Record<string, (ai: unknown, value: unknown) => unknown> = {
-    choice: () => ({ ...host().choice(), ...host().preferences() }),
+    choice: () => {
+      const damaged = host().unreadable();
+      return damaged.length ? { damaged } : { ...host().choice(), ...host().preferences() };
+    },
+    setAside: () => host().setAside(),
     status: (ai) => host().status(which(ai)),
     left: (ai) => host().left(which(ai)),
     choose: (ai) => host().choose(ai === "none" ? "none" : which(ai)),

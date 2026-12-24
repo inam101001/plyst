@@ -80,6 +80,27 @@ export class AiHost {
     renameSync(`${path}.new`, path);
   }
 
+  /** The names of plyst's own AI files that are there and cannot be read. */
+  unreadable(): string[] {
+    return ["ai.json", "secrets.json"].filter((name) => {
+      try {
+        const held: unknown = JSON.parse(readFileSync(join(this.#parts.folder, name), "utf8"));
+        return typeof held !== "object" || held === null;
+      } catch (error) {
+        return (error as NodeJS.ErrnoException).code !== "ENOENT";
+      }
+    });
+  }
+
+  /** Keeps each unreadable file under another name, and has the person choose again. */
+  setAside(): void {
+    for (const name of this.unreadable()) {
+      const path = join(this.#parts.folder, name);
+      renameSync(path, `${path}.unreadable-${Date.now()}`);
+    }
+    this.#write({ ...this.#read(), main: null });
+  }
+
   choice(): Choice {
     const { main, agreed } = this.#read();
     return { main, agreed };

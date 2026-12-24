@@ -6,7 +6,7 @@
 // OpenAI's required words and button. Run `npm run build` first.
 // PLYST_SHOTS names a folder to keep pictures of what each test saw.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -25,9 +25,16 @@ const folder = () => {
 const say = (key: keyof typeof en, values: Record<string, string> = {}) =>
   (en[key] as string).replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
 
-/** An app whose user has none of the companies' programs, and which opens no browser. */
-async function open(profile: string): Promise<{ app: ElectronApplication; page: Page }> {
+/**
+ * An app that opens no browser and whose user has none of the companies' programs, except a stand-in
+ * for Grok Build when asked for: Node under its name, which answers `--version` as a program does.
+ */
+async function open(profile: string, grok = false): Promise<{ app: ElectronApplication; page: Page }> {
   const nobody = folder();
+  if (grok) {
+    mkdirSync(join(nobody, ".grok", "bin"), { recursive: true });
+    copyFileSync(process.execPath, join(nobody, ".grok", "bin", process.platform === "win32" ? "grok.exe" : "grok"));
+  }
   const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => name.toUpperCase() !== "PATH")) as Record<string, string>;
   const app = await _electron.launch({
     executablePath: electron as unknown as string,
@@ -86,24 +93,31 @@ test("a first start offers the four AIs and a way on without one", { timeout: 90
   }
 });
 
+// Claude Code is missing and Grok Build is the stand-in; ChatGPT needs no program.
 test("a paid key connects an AI, stays encrypted, and a second company is asked about", { timeout: 90_000 }, async () => {
   const profile = folder();
-  const keys = { Claude: "not-a-real-claude-key-1111", Grok: "not-a-real-grok-key-2222" };
-  const { app, page } = await open(profile);
+  const keys = { Claude: "not-a-real-claude-key-1111", ChatGPT: "not-a-real-openai-key-3333", Grok: "not-a-real-grok-key-2222" };
+  const { app, page } = await open(profile, true);
   const enter = async (name: keyof typeof keys, company: string) => {
     await press(card(page, name), say("setup.key"));
     const box = card(page, name).getByLabel(say("setup.keyLabel", { company }));
     await box.pressSequentially(keys[name]);
     await box.press("Enter");
-    await card(page, name).getByText(say("setup.usesKey")).waitFor();
+    await card(page, name).getByRole("button", { name: say("setup.keyRemove"), exact: true }).waitFor();
   };
   try {
     await page.getByRole("heading", { name: say("setup.title") }).waitFor();
+    // A key alone runs nothing where the company's program is missing.
     await enter("Claude", "Anthropic");
-    await press(card(page, "Claude"), say("setup.use", { name: "Claude" }));
+    await card(page, "Claude").getByText(say("setup.missing", { program: "Claude Code" })).waitFor();
+    await card(page, "Claude").getByRole("button", { name: say("setup.get", { program: "Claude Code" }) }).waitFor();
+    assert.equal(await card(page, "Claude").getByRole("button", { name: say("setup.use", { name: "Claude" }) }).count(), 0);
+
+    await enter("ChatGPT", "OpenAI");
+    await press(card(page, "ChatGPT"), say("setup.use", { name: "ChatGPT" }));
     // The AI view opens first once an AI is connected.
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
-    assert.deepEqual([choice(profile).main, choice(profile).agreed], ["claude", ["claude"]]);
+    assert.deepEqual([choice(profile).main, choice(profile).agreed], ["chatgpt", ["chatgpt"]]);
 
     await press(page, say("top.settings"));
     await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
@@ -112,12 +126,17 @@ test("a paid key connects an AI, stays encrypted, and a second company is asked 
     await page.getByRole("heading", { name: say("setup.confirmTitle", { company: "xAI" }) }).waitFor();
     await shot(page, "second-company");
     await press(page, say("setup.back"));
-    assert.deepEqual([choice(profile).main, choice(profile).agreed], ["claude", ["claude"]]);
+    assert.deepEqual([choice(profile).main, choice(profile).agreed], ["chatgpt", ["chatgpt"]]);
     await press(card(page, "Grok"), say("setup.use", { name: "Grok" }));
     await press(page, say("setup.use", { name: "Grok" }));
     await card(page, "Grok").getByText(say("setup.inUse")).waitFor();
-    assert.deepEqual([choice(profile).main, choice(profile).agreed], ["grok", ["claude", "grok"]]);
+    assert.deepEqual([choice(profile).main, choice(profile).agreed], ["grok", ["chatgpt", "grok"]]);
     await shot(page, "settings-ai");
+
+    // Going without an AI stays possible after one was chosen.
+    await press(page, say("setup.none"));
+    await page.getByRole("button", { name: say("setup.none") }).waitFor({ state: "detached" });
+    assert.equal(choice(profile).main, "none");
 
     for (const file of everyFile(join(profile, "ai")).concat(everyFile(join(profile, "data")))) {
       const holds = readFileSync(file);
@@ -168,6 +187,15 @@ test("a sign-in shows the code, a failure has its own words, and Google's note c
     await card(page, "Grok").getByRole("alert").getByText(say("trouble.offline")).waitFor();
     await shot(page, "sign-in-failed");
 
+    // Nobody can read Grok's plan; a reading that failed for another says only that.
+    await scripted(app, page, { signedIn: [], signIn: { ok: true } });
+    await press(card(page, "Grok"), say("setup.signIn", { name: "Grok" }));
+    await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
+    await press(page, say("top.settings"));
+    await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
+    await card(page, "Grok").getByText(say("usage.unreadable")).waitFor();
+    await press(page, say("settings.done"));
+
     await scripted(app, page, { signedIn: [], signIn: { ok: true } });
     await press(card(page, "Google"), say("setup.signIn", { name: "Google" }));
     await page.getByRole("heading", { name: say("setup.confirmTitle", { company: "Google" }) }).waitFor();
@@ -175,6 +203,10 @@ test("a sign-in shows the code, a failure has its own words, and Google's note c
     await shot(page, "google-note");
     await press(page, say("setup.use", { name: "Google" }));
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
+    await press(page, say("top.settings"));
+    await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
+    await card(page, "Google").getByText(say("usage.notRead")).waitFor();
+    assert.equal(await page.getByText(say("usage.unreadable")).count(), 0);
   } finally {
     await app.close();
   }
@@ -196,6 +228,11 @@ test("ChatGPT shows OpenAI's words, and a reached limit keeps the typed words", 
     await shot(page, "chatgpt-view");
 
     await press(page, say("top.settings"));
+    await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
+    await card(page, "ChatGPT").getByText(say("chatgpt.using")).waitFor();
+    assert.equal(await page.getByText(say("usage.unreadable")).count() + await page.getByText(say("usage.notRead")).count(), 0);
+    await shot(page, "chatgpt-settings");
+    await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.look"));
     const box = page.getByRole("textbox", { name: say("look.wish") });
     await box.fill("a calm harbour at dusk");
     await box.press("Enter");
@@ -207,18 +244,28 @@ test("ChatGPT shows OpenAI's words, and a reached limit keeps the typed words", 
   }
 });
 
-test("damaged AI settings are left alone, and the window still opens", { timeout: 90_000 }, async () => {
-  const profile = folder();
-  mkdirSync(join(profile, "ai"));
-  writeFileSync(join(profile, "ai", "ai.json"), '{"main":"claude",');
-  const { app, page } = await open(profile);
-  try {
-    await page.locator('[data-act="view:dash"][aria-pressed="true"]').waitFor();
-    await press(page, say("top.settings"));
-    await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
-    await page.getByRole("alert").getByText(say("setup.damaged")).waitFor();
-    assert.equal(readFileSync(join(profile, "ai", "ai.json"), "utf8"), '{"main":"claude",');
-  } finally {
-    await app.close();
-  }
-});
+for (const [file, held] of [["ai.json", '{"main":"claude",'], ["secrets.json", '{"key-grok":']] as const) {
+  test(`a damaged ${file} is left alone until the person sets it aside`, { timeout: 90_000 }, async () => {
+    const profile = folder();
+    mkdirSync(join(profile, "ai"));
+    writeFileSync(join(profile, "ai", "ai.json"), JSON.stringify({ main: "none", agreed: [], claudeVersion: null }));
+    writeFileSync(join(profile, "ai", file), held);
+    const { app, page } = await open(profile);
+    try {
+      await page.locator('[data-act="view:dash"][aria-pressed="true"]').waitFor();
+      await press(page, say("top.settings"));
+      await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
+      await page.getByRole("alert").getByText(say("setup.damaged", { file })).waitFor();
+      assert.equal(readFileSync(join(profile, "ai", file), "utf8"), held);
+      await shot(page, `damaged-${file}`);
+
+      await press(page, say("setup.setAside"));
+      await card(page, "Claude").waitFor();
+      const kept = readdirSync(join(profile, "ai")).find((name) => name.startsWith(`${file}.unreadable-`))!;
+      assert.equal(readFileSync(join(profile, "ai", kept), "utf8"), held);
+      assert.equal(choice(profile).main, null);
+    } finally {
+      await app.close();
+    }
+  });
+}
