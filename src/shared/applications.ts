@@ -187,7 +187,7 @@ function line(job: Application, t: Words, f: Formats, today: string, zone: strin
   };
   const marked = job.done?.day === today ? job.done : null;
   const undo = marked ? true : undefined;
-  const finished = marked && { ...base, group: "done" as const, done: { label: t(`done.${marked.what}`), no: Boolean(job.ended) }, undo, rank: [0, job.company] as Line["rank"] };
+  const finished = marked && { ...base, next: job.ended ? undefined : next, group: "done" as const, done: { label: t(`done.${marked.what}`), no: Boolean(job.ended) }, undo, rank: [0, job.company] as Line["rank"] };
 
   if (job.ended) {
     return finished || { ...base, group: "ended", next: undefined, done: { label: t(`done.${job.ended}`), no: true }, rank: [0, job.company] };

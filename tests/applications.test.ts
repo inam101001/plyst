@@ -50,6 +50,14 @@ test("an interview today stays in what needs the person after a reply is noted o
   assert.equal("aside" in undone(applications([job("a", "Alder Foods", later)])[0]!), false);
 });
 
+test("an application that ended today shows no next step", () => {
+  const [open] = applications([job("a", "Alder Foods", { sent: "2027-01-01" })]);
+  const change = marked(open!, "rejected", "2027-01-05");
+  const [line] = timeline(applications([job("a", "Alder Foods", { sent: "2027-01-01", ...change })]), t, f, "2027-01-05", "Europe/Berlin");
+  assert.equal(line!.group, "done");
+  assert.equal(line!.next, undefined);
+});
+
 test("an application set aside returns on its date", () => {
   const entries = [job("b", "Brightwater", { closes: "2027-01-20", aside: "2027-01-08" })];
   assert.deepEqual(groups(entries, "2027-01-07"), ["Brightwater aside"]);

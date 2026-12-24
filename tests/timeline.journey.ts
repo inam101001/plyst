@@ -239,7 +239,7 @@ test("an application's page takes notes, contacts, dates and files, marks steps,
     };
     await page.getByRole("button", { name: `${en["job.open"]}: cover-letter.txt` }).click();
     await openedTimes(1);
-    // The second time it takes the place of the copy that is there.
+    // Pressed again while the copy is there, as with a program that still shows it.
     await page.getByRole("button", { name: `${en["job.open"]}: cover-letter.txt` }).click();
     copy = await openedTimes(2);
     assert.equal(statSync(copy).mode & 0o200, 0, "the copy can be written over");
@@ -259,7 +259,7 @@ test("an application's page takes notes, contacts, dates and files, marks steps,
   store.close();
 });
 
-// The decisions page: "A second one can look", and "Each deletion can be undone until the window is closed".
+// The decisions page: "One computer works at a time. A second one can look".
 test("a computer that only looks removes nothing when it starts, also what was deleted elsewhere", async () => {
   const folder = holding([]);
   const backups = shared(folder);
@@ -278,6 +278,65 @@ test("a computer that only looks removes nothing when it starts, also what was d
   const store = Store.open(join(folder, "data", "plyst.db"), "journey");
   assert.equal(store.list("job").length, 1);
   store.close();
+});
+
+// The decisions page: a second computer "takes over with "Continue here"". Both texts of a note are
+// the person's own, so neither replaces the other.
+test("a note refused on a computer that only looks is saved after Continue here, beside what was written since", async () => {
+  for (const since of ["", "Written on the laptop."]) {
+    const folder = holding([]);
+    const backups = shared(folder);
+    const elsewhere = mkdtempSync(join(tmpdir(), "plyst-elsewhere-"));
+    folders.push(elsewhere);
+    const vault = { protect: () => "", reveal: () => Buffer.alloc(0) };
+    const other = new Session({ dataDir: elsewhere, computerName: "laptop", vault });
+    const job = other.store!.add("job", { company: "Brightwater", title: "Night planner", notes: "" });
+    other.chooseFolder(backups);
+    const { app, page } = await opened(folder);
+    try {
+      // Opened by itself, since this computer only looks.
+      await press(page, "done");
+      await openJob(page, "Brightwater");
+      await page.getByRole("textbox", { name: en["job.notes"] }).fill("Written on the desk.");
+      await page.getByRole("alert").waitFor();
+      if (since) {
+        other.store!.set(job, { notes: since });
+        other.backupNow();
+        // The look at the folder that takes it in, three seconds apart.
+        await page.waitForTimeout(7000);
+      }
+      await press(page, "settings");
+      await press(page, "page-of:backups");
+      await page.getByRole("button", { name: en["backups.continueHere"] }).click();
+      await press(page, "done");
+      const kept = [since, "Written on the desk."].filter(Boolean).join("\n\n");
+      const box = page.getByRole("textbox", { name: en["job.notes"] });
+      for (let tries = 0; tries < 100 && (await box.inputValue()) !== kept; tries++) await page.waitForTimeout(100);
+      assert.equal(await box.inputValue(), kept);
+    } finally {
+      await app.close();
+      other.close();
+    }
+    const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+    assert.equal(store.list("job")[0]!.fields.notes, [since, "Written on the desk."].filter(Boolean).join("\n\n"));
+    store.close();
+  }
+});
+
+// The ask: "what is due today", which a date the person named is too; and a press shows its result.
+test("a named date due today is on the line, and setting the application aside then shows on its page", async () => {
+  const { app, page } = await opened(holding([
+    { kind: "job", fields: { company: "Halden Logistics", title: "Operations analyst", added: day(-3), sent: day(-2) } },
+    { kind: "date", of: 0, fields: { what: "other", name: "Work sample due", day: TODAY, time: "", zone: "" } },
+  ]));
+  try {
+    await page.locator(".due", { hasText: "Work sample due" }).waitFor();
+    await openJob(page, "Halden Logistics");
+    await press(page, "aside-do");
+    await page.getByRole("button", { name: en["act.back"] }).waitFor();
+  } finally {
+    await app.close();
+  }
 });
 
 // "One search finds anything."

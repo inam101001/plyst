@@ -80,7 +80,14 @@ export function openApplications(options: {
       if (o.id) store.set(jobOf(store, o.id).id, fields);
       else store.add("job", { ...fields, added: today(), colour: store.list("job", "ad").length % 8 });
     },
-    notes: (store, o) => store.set(jobOf(store, o.id).id, { notes: typeof o.notes === "string" ? o.notes.slice(0, 200_000) : "" }),
+    notes: (store, o) => {
+      const job = jobOf(store, o.id);
+      let notes = typeof o.notes === "string" ? o.notes.slice(0, 200_000) : "";
+      // A note that was refused comes with the words it was typed over. When those have changed
+      // since, on another computer, both texts are kept.
+      if (typeof o.over === "string" && o.over !== job.notes && notes !== job.notes) notes = [job.notes, notes].filter(Boolean).join("\n\n");
+      store.set(job.id, { notes });
+    },
     mark: (store, o) => {
       if (!MARKS.has(o.what as Mark)) return;
       const job = jobOf(store, o.id);
@@ -130,8 +137,8 @@ export function openApplications(options: {
       const folder = join(opened(), String(o.id));
       mkdirSync(folder, { recursive: true });
       // Read-only, so that the program that shows it cannot save changes that plyst would not keep.
-      removeCopy(join(folder, name));
-      writeFileSync(join(folder, name), data, { mode: 0o400 });
+      // A stored document never changes, and a copy a program holds could not be written again.
+      if (!existsSync(join(folder, name))) writeFileSync(join(folder, name), data, { mode: 0o400 });
       const failed = await shell.openPath(join(folder, name));
       if (failed) throw new Error(failed);
     },
@@ -176,19 +183,17 @@ export function openApplications(options: {
     }
     for (const folder of folders) {
       try {
-        for (const name of readdirSync(join(opened(), folder))) removeCopy(join(opened(), folder, name));
+        for (const name of readdirSync(join(opened(), folder))) {
+          const copy = join(opened(), folder, name);
+          // On Windows the removal in Electron stops at a read-only file.
+          chmodSync(copy, 0o600);
+          rmSync(copy);
+        }
         rmdirSync(join(opened(), folder));
       } catch (error) {
         console.error(error);
       }
     }
-  }
-
-  /** On Windows the removal in Electron stops at a read-only file, so it is made writable first. */
-  function removeCopy(path: string): void {
-    if (!existsSync(path)) return;
-    chmodSync(path, 0o600);
-    rmSync(path);
   }
 
   function documentOf(store: Store, id: unknown): { name: string; data: Uint8Array } {

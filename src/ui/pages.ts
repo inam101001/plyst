@@ -15,7 +15,7 @@ export type Pages = {
   /** What is typed into the forms of the page, so that a redraw keeps it. */
   fields: Record<string, string>;
   /** Notes typed and not yet saved, by application. */
-  notes: Map<string, string>;
+  notes: Map<string, { text: string; over: string; refused?: boolean }>;
 };
 
 const typed = (ui: Pages, name: string, otherwise = "") => ui.fields[name] ?? otherwise;
@@ -105,7 +105,8 @@ function presses(d: Draw, ui: Pages, job: Application, line: Job): string {
   if (job.ended) return `${undo || button(`reopen:${job.id}`, esc(t("act.reopen")), "fill")}${trash}`;
   const main = !job.sent ? act("sent", "act.sent", "fill")
     : act("followed", "act.followed", line.group === "needs" ? "fill" : "outline") + act("replied", "act.replied");
-  const aside = line.group === "aside" ? button(`back:${job.id}`, esc(t("act.back")), "outline")
+  const aside = job.aside > writeDay(d.today)
+    ? `<span class="hint">${esc(t("dash.backOn", { date: d.f.dayAndMonth(readDay(job.aside)) }))}</span>${button(`back:${job.id}`, esc(t("act.back")), "outline")}`
     : `<form class="aside" data-form="aside"><label><span>${esc(t("act.asideUntil"))}</span><input data-act="f:aside" type="date" required value="${esc(typed(ui, "aside", writeDay(addDays(d.today, 7))))}"></label>${submit("aside-do", t("act.aside"), "outline")}</form>`;
   return `${undo}${main}${aside}${act(job.sent ? "rejected" : "notForMe", job.sent ? "act.rejected" : "act.notForMe")}${trash}`;
 }
@@ -122,6 +123,6 @@ export function jobPage(d: Draw, ui: Pages, job: Application, line: Job): string
   const ad = job.ad.trim()
     ? `<div class="adtext" tabindex="0" data-scroll="ad:${esc(job.id)}" dir="auto" role="group" aria-labelledby="h-ad">${esc(job.ad)}</div>`
     : `<p class="hint">${esc(t("job.noAd"))}</p>`;
-  const notes = `<section aria-labelledby="h-notes"><h2 id="h-notes">${esc(t("job.notes"))}</h2><textarea data-act="notes:${esc(job.id)}" data-scroll="notes:${esc(job.id)}" rows="6" dir="auto" aria-labelledby="h-notes">${esc(ui.notes.get(job.id) ?? job.notes)}</textarea></section>`;
+  const notes = `<section aria-labelledby="h-notes"><h2 id="h-notes">${esc(t("job.notes"))}</h2><textarea data-act="notes:${esc(job.id)}" data-scroll="notes:${esc(job.id)}" rows="6" dir="auto" aria-labelledby="h-notes">${esc(ui.notes.get(job.id)?.text ?? job.notes)}</textarea></section>`;
   return `<div class="scroll" data-scroll="job:${esc(job.id)}">${head}${own_line}<div class="acts">${presses(d, ui, job, line)}</div><div class="parts"><div><section aria-labelledby="h-ad"><h2 id="h-ad">${esc(t("job.ad"))}</h2>${ad}</section>${notes}</div><div>${dates(d, ui, job)}${documents(d, job)}${contacts(d, ui, job)}</div></div></div>`;
 }

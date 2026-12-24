@@ -108,18 +108,23 @@ let notesWait: ReturnType<typeof setTimeout> | undefined;
 async function saveNotes(): Promise<void> {
   clearTimeout(notesWait);
   // All are sent before any answer is awaited: a window that is closing waits for none.
-  await Promise.all([...pages.notes].map(async ([id, notes]) => {
+  await Promise.all([...pages.notes].map(async ([id, note]) => {
     // Nothing to save it to once its application is deleted.
     if (!jobs.some((job) => job.id === id)) return void pages.notes.delete(id);
-    const reply = await window.plystHost.applications("notes", { id, notes });
+    const { text, over, refused } = note;
+    const reply = await window.plystHost.applications("notes", refused ? { id, notes: text, over } : { id, notes: text });
     problem = reply.error;
     if (reply.entries) {
       entries = reply.entries;
       jobs = applications(entries);
     }
+    const now = pages.notes.get(id);
+    if (now && reply.error) now.refused = true;
     // Words typed while this was on its way are still to be saved.
-    if (!reply.error && pages.notes.get(id) === notes) pages.notes.delete(id);
-    if (problem) render();
+    else if (now?.text === text) pages.notes.delete(id);
+    else if (now && !now.refused) now.over = text;
+    // A refused note can have been joined to newer words, which the box then has to show.
+    if (problem || refused) render();
   }));
 }
 
@@ -475,7 +480,9 @@ document.addEventListener("input", (event) => {
     const t = words(language(), formats(language(), host.locale).number);
     document.querySelector("[data-results]")!.innerHTML = results({ t, f: formats(language(), host.locale), model: drawn, today: today(), width: document.body.clientWidth }, jobs, input.value);
   } else if (act.startsWith("notes:")) {
-    pages.notes.set(act.slice(6), input.value);
+    const id = act.slice(6);
+    const note = pages.notes.get(id);
+    pages.notes.set(id, { over: jobs.find((job) => job.id === id)?.notes ?? "", ...note, text: input.value });
     clearTimeout(notesWait);
     notesWait = setTimeout(() => void saveNotes(), 500);
   } else if (act === "wish") look.words = input.value;

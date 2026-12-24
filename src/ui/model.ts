@@ -24,9 +24,9 @@ export type Job = {
   /** Days since either side was heard from, where that is later than the day it went out. */
   silent?: number;
   /** What was finished, or why the line ends. */
+  done?: { label: string; no: boolean };
   /** Something was marked today and can be taken back. */
   undo?: boolean;
-  done?: { label: string; no: boolean };
   next?: { day: Day; icon: "talk" | "flag" | "mail" | "undo" | "none"; label: string };
   /** Why this job comes first, in one sentence. */
   why?: string;
