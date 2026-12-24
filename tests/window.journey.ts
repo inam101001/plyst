@@ -285,7 +285,7 @@ test("every screen in Arabic, Hindi and Japanese is whole, mirrored for Arabic, 
   const { app, page } = await open(folder);
   try {
     const bad: string[] = [];
-    for (const [language, family] of [["ar", "Noto Sans Arabic Variable"], ["hi", "Noto Sans Devanagari Variable"], ["ja", "Noto Sans JP Variable"]] as const) {
+    for (const [language, family, helper] of [["ar", "Noto Sans Arabic Variable", "الباحث"], ["hi", "Noto Sans Devanagari Variable", "खोजी"], ["ja", "Noto Sans JP Variable", "検索係"]] as const) {
       await resize(app, page, 1012);
       await press(page, "settings");
       await press(page, "page-of:language");
@@ -303,6 +303,8 @@ test("every screen in Arabic, Hindi and Japanese is whole, mirrored for Arabic, 
             await press(page, screen);
             const name = `${language}-${filled ? "jobs" : "empty"}-${screen.replace(":", "-")}-${width}`;
             bad.push(...(await faults(page)).map((fault) => `${name}: ${fault}`));
+            // The goal: every text comes from the catalogue, the card's helper among them.
+            if (filled && screen === "view:ai") assert.equal(await page.locator(".card .by").textContent(), `· ${helper}`);
             await shot(page, name);
           }
         }

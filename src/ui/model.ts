@@ -29,7 +29,7 @@ export type Job = {
 
 export type Card = {
   job: string;
-  by: string;
+  by: Helper["id"];
   title: string;
   pay?: { from: number; to: number; currency: string };
   fits: [boolean, string, string][];
