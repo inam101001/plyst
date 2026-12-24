@@ -40,7 +40,8 @@ export function jobFrom(raw: Raw, source: string, company: string, hiresIn: stri
   const read = whereIs(text, cities);
   const named = (raw.countries ?? []).flatMap((country) => (isCode(country) ? [country] : whereIs(country, cities).countries));
   const countries = [...new Set(named.length ? named : read.countries)].sort();
-  const mode = raw.mode ?? modeOf(`${text}; ${raw.title}`) ?? "onsite";
+  // "Home based" in a location means remote; in a title it is often care given in other people's homes.
+  const mode = raw.mode ?? modeOf(`${text}; ${raw.title}`) ?? (/\bhome[- ]?based\b/i.test(text) ? "remote" : "onsite");
   let accepts: Job["accepts"] = null;
   if (mode === "remote") {
     const stated = whereIs((raw.accepts ?? []).join("; "), cities);

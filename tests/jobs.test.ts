@@ -279,6 +279,20 @@ test("a state, a province or a longer name is not read as the country inside it"
   for (const [text, countries] of places) assert.deepEqual(whereIs(text, cities).countries, countries, text);
 });
 
+// Places and addresses as Canonical, JustMarkets and GitLab wrote them in their feeds in December 2026.
+test("a home-based location is remote, a part of Africa is not all of it, and KSA is Saudi Arabia", () => {
+  const cities = readCities(fixtureData("places.txt"));
+  const ad = (title: string, place: string) => jobFrom({ id: "1", title, url: "https://x", places: [place] }, "greenhouse", "Canonical", null, cities);
+  const home = ad("Storytelling and narrative lead", "Home based - EMEA");
+  assert.equal(home.mode, "remote");
+  assert.ok(Array.isArray(home.accepts) && home.accepts.includes("KE") && !home.accepts.includes("US"));
+  const north = whereIs("Middle East & North Africa", cities).countries;
+  assert.ok(north.includes("EG") && north.includes("AE") && !north.includes("KE"));
+  const south = whereIs("Sub-Saharan Africa", cities).countries;
+  assert.ok(south.includes("KE") && !south.includes("EG"));
+  assert.deepEqual(ad("Customer Success Engineer, MEA", "Remote, KSA").accepts, ["SA"]);
+});
+
 test("a title word of six letters or more also finds it at the end of a longer word", () => {
   const titles = (JSON.parse(fixture("eures.json")) as { jvs: { title: string }[] }).jvs.map((ad) => ad.title);
   const found = (wanted: string) => titles.filter((title) => titleFits(title, [wanted])).map((title) => title.split(" ")[0]);

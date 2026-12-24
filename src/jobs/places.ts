@@ -11,6 +11,8 @@ const EU = "AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT
 const LATAM = "AR BO BR CL CO CR CU DO EC GT HN MX NI PA PE PR PY SV UY VE";
 const MIDDLE_EAST = "AE BH EG IL IQ JO KW LB OM PS QA SA TR YE";
 const AFRICA = "AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RW SC SD SL SN SO SS ST SZ TD TG TN TZ UG ZA ZM ZW";
+const NORTH_AFRICA = "DZ EG LY MA SD TN";
+const SUB_SAHARAN = AFRICA.split(" ").filter((code) => !NORTH_AFRICA.split(" ").includes(code)).join(" ");
 const APAC = "AU BD BN CN FJ HK ID IN JP KH KR LA LK MM MN MO MY NP NZ PG PH PK SG TH TW VN";
 
 const REGIONS: Record<string, string> = {
@@ -18,13 +20,16 @@ const REGIONS: Record<string, string> = {
   dach: "DE AT CH", nordics: "DK FI IS NO SE", nordic: "DK FI IS NO SE", benelux: "BE NL LU", baltics: "EE LT LV", cee: "BG CZ EE HR HU LT LV PL RO SI SK",
   latam: LATAM, "latin america": LATAM, "south america": "AR BO BR CL CO EC PE PY UY VE",
   "north america": "CA US MX", americas: `CA US ${LATAM}`, amer: `CA US ${LATAM}`,
-  apac: APAC, asia: APAC, "asia pacific": APAC, "middle east": MIDDLE_EAST, mena: `${MIDDLE_EAST} DZ LY MA TN`, africa: AFRICA, anz: "AU NZ",
+  apac: APAC, asia: APAC, "asia pacific": APAC, "middle east": MIDDLE_EAST, mena: `${MIDDLE_EAST} DZ LY MA TN`, africa: AFRICA,
+  "north africa": NORTH_AFRICA, "sub saharan africa": SUB_SAHARAN,
+  "east africa": "BI DJ ER ET KE RW SO SS TZ UG", "west africa": "BF BJ CI CV GH GM GN GW LR ML MR NE NG SL SN TG",
+  "southern africa": "AO BW LS MW MZ NA SZ ZA ZM ZW", anz: "AU NZ",
 };
 const ANYWHERE = /\b(worldwide|anywhere|global|globally)\b/;
 
 const ALIASES: Record<string, string> = {
   usa: "US", "u.s.": "US", "u.s.a.": "US", "united states of america": "US", uk: "GB", "u.k.": "GB", england: "GB", scotland: "GB", wales: "GB",
-  "great britain": "GB", holland: "NL", korea: "KR", "south korea": "KR", uae: "AE", turkey: "TR", "czech republic": "CZ",
+  "great britain": "GB", holland: "NL", korea: "KR", "south korea": "KR", uae: "AE", ksa: "SA", turkey: "TR", "czech republic": "CZ",
   vietnam: "VN", russia: "RU", "hong kong": "HK", "ivory coast": "CI", brasil: "BR", palestine: "PS", macau: "MO", burma: "MM", myanmar: "MM",
   "democratic republic of the congo": "CD", "democratic republic of congo": "CD", "dr congo": "CD", "republic of the congo": "CG",
 };
