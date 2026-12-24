@@ -74,6 +74,8 @@ const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 const MOST_ANCESTORS = 5000;
 
+const keptIds = (...kept: (Record<string, string[]> | undefined)[]) => new Set(kept.flatMap((one) => Object.keys(one ?? {})));
+
 const unique = (ids: (string | null | undefined)[]) => [...new Set(ids.filter((id): id is string => Boolean(id)))];
 
 export class Session {
@@ -138,7 +140,7 @@ export class Session {
     const { mode, entries, news } = this.#situation();
     if (this.#store) this.#store.lookingOnly = mode !== "active";
     const lineage = this.#store?.lineage;
-    const kept = new Set([...(lineage?.kept ?? []), ...entries.flatMap((entry) => entry.header?.kept ?? [])]);
+    const kept = keptIds(lineage?.kept, ...entries.map((entry) => entry.header?.kept));
     const info = (entry: Entry): BackupInfo => ({
       file: entry.file,
       created: entry.header?.created ?? null,
@@ -160,7 +162,7 @@ export class Session {
       mode,
       computer: this.#device.computer.name,
       folder: this.#device.folder,
-      folderMissing: Boolean(this.#device.folder && !existsSync(this.#device.folder)),
+      folderMissing: Boolean(this.#device.folder && !this.#list(this.#device.folder)),
       lastBackup: this.#device.lastBackup,
       lockOn: this.#device.lock !== null,
       notLocked: this.#device.lock ? this.#notLocked(entries) : [],
@@ -224,11 +226,12 @@ export class Session {
       ...readable.flatMap((tip) => [tip.header!.id, ...tip.header!.ancestors]),
     ]).filter((id) => id !== head);
     const replaced = !held && before.head && !header.ancestors.includes(before.head) ? before.head : null;
+    const aside = unique([replaced, ...readable.map((tip) => tip.header!.id)]);
     this.#open().setLineage({
       head,
       ancestors,
       headBy: this.#device.computer.id,
-      kept: unique([...before.kept, ...header.kept, replaced, ...readable.map((tip) => tip.header!.id)]).filter((id) => id !== head),
+      kept: this.#setAsideNow(aside, head, header.kept, before.kept),
     });
     // A half-copied file that is finished later counts again, and is asked about then.
     this.#ignore(entries.filter((candidate) => candidate.problem !== "newer" && !this.#good(candidate)));
@@ -244,9 +247,18 @@ export class Session {
     this.#open().setLineage({
       ...lineage,
       ancestors: unique([...lineage.ancestors, ...others.flatMap((tip) => [tip.header!.id, ...tip.header!.ancestors])]),
-      kept: unique([...lineage.kept, ...others.map((tip) => tip.header!.id)]),
+      kept: this.#setAsideNow(others.map((tip) => tip.header!.id), lineage.head, lineage.kept),
     });
     this.#write();
+  }
+
+  // The versions passed over, after a choice that left `head` in use. One passed over earlier keeps the
+  // deletions noted then, so that all made since still apply to it.
+  #setAsideNow(ids: string[], head: string | null, ...earlier: Record<string, string[]>[]): Record<string, string[]> {
+    const deleted = this.#open().deletedIds();
+    const kept = Object.assign(Object.fromEntries(ids.map((id) => [id, deleted])), ...earlier) as Record<string, string[]>;
+    if (head) delete kept[head];
+    return kept;
   }
 
   deleteKept(file: string): void {
@@ -281,7 +293,7 @@ export class Session {
     this.#keep(lock);
     this.#use(lock.salt);
     // A half-written file left by a kill is not locked.
-    for (const file of this.#device.folder ? readdirSync(this.#device.folder) : []) {
+    for (const file of (this.#device.folder && this.#list(this.#device.folder)) || []) {
       if (file.endsWith(`${EXTENSION}.partial`)) this.#discard(join(this.#device.folder!, file));
     }
     for (const entry of this.#scan()) {
@@ -327,6 +339,7 @@ export class Session {
   }
 
   #open(): Store {
+    if (!this.#store && !this.#dataProblem) this.#openStore();
     if (!this.#store) throw new Error("The data file cannot be opened.");
     return this.#store;
   }
@@ -352,9 +365,10 @@ export class Session {
 
   #scan(): Entry[] {
     const folder = this.#device.folder;
-    if (!folder || !existsSync(folder)) return [];
+    const files = folder && this.#list(folder);
+    if (!folder || !files) return [];
     const entries: Entry[] = [];
-    for (const file of readdirSync(folder)) {
+    for (const file of files) {
       if (!file.endsWith(EXTENSION)) continue;
       try {
         const path = join(folder, file);
@@ -375,6 +389,20 @@ export class Session {
     return entries;
   }
 
+  // Null when the folder is not there or may not be read.
+  #list(folder: string): string[] | null {
+    try {
+      return readdirSync(folder);
+    } catch {
+      return null;
+    }
+  }
+
+  // Passed over by the person, and still not readable.
+  #passedOver(entry: Entry): boolean {
+    return this.#device.ignored.includes(`${entry.file}:${entry.size}`) && !this.#good(entry);
+  }
+
   #good(entry: Entry): boolean {
     if (entry.problem) return false;
     let whole = this.#whole.get(entry.stamp);
@@ -393,11 +421,7 @@ export class Session {
   // The backups no other one grew from: the newest of each line of work.
   #tips(entries: Entry[]): Entry[] {
     const grownFrom = new Set(entries.flatMap((entry) => entry.header?.ancestors ?? []));
-    return entries.filter(
-      (entry) =>
-        !(entry.header && grownFrom.has(entry.header.id)) &&
-        !(this.#device.ignored.includes(`${entry.file}:${entry.size}`) && !this.#good(entry)),
-    );
+    return entries.filter((entry) => !(entry.header && grownFrom.has(entry.header.id)) && !this.#passedOver(entry));
   }
 
   #hasData(): boolean {
@@ -410,7 +434,7 @@ export class Session {
   }
 
   #changed(): boolean {
-    return this.look() === "active" && this.#device.folder !== null && existsSync(this.#device.folder) && this.#unsaved();
+    return this.look() === "active" && this.#device.folder !== null && this.#list(this.#device.folder) !== null && this.#unsaved();
   }
 
   #needsPassword(entry: Entry): boolean {
@@ -420,7 +444,7 @@ export class Session {
   #notLocked(entries: Entry[]): string[] {
     const files = entries.filter((entry) => entry.header?.lock?.salt !== this.#device.lock).map((entry) => entry.file);
     const folder = this.#device.folder;
-    for (const file of folder && existsSync(folder) ? readdirSync(folder) : []) {
+    for (const file of (folder && this.#list(folder)) || []) {
       if (!file.endsWith(`${EXTENSION}.partial`)) continue;
       try {
         if (lookAtBackup(join(folder!, file)).header?.lock?.salt !== this.#device.lock) files.push(file);
@@ -517,14 +541,19 @@ export class Session {
     const current = this.#open();
     const before = current.lineage;
     // Going back to an older version keeps the deletions made in those that grew from it. Picking
-    // between two versions takes the picked one whole, and so does opening one that was not picked.
+    // between two versions takes the picked one whole. One that was not picked stays out of this, and
+    // opening it brings back only what was already deleted when it was passed over.
     const older = before.head === header.id || before.ancestors.includes(header.id);
-    const others = this.#scan().flatMap((other) => other.header ?? []);
-    const rejected = new Set([...before.kept, ...header.kept, ...others.flatMap((other) => other.kept)]);
-    const grown = others.filter((other) => !rejected.has(other.id) && other.ancestors.includes(header.id));
-    const deleted = new Set(
-      rejected.has(header.id) ? [] : [...(older ? current.deletedIds() : []), ...grown.flatMap((other) => other.deleted)],
-    );
+    const scanned = this.#scan();
+    // A computer with no history of its own goes by the newest of each line of work.
+    const aside: Record<string, string[]> = before.head
+      ? before.kept
+      : Object.assign({}, ...this.#tips(scanned).map((tip) => tip.header?.kept));
+    const spared = new Set(aside[header.id]);
+    const grown = scanned
+      .flatMap((other) => other.header ?? [])
+      .filter((other) => !Object.hasOwn(aside, other.id) && other.ancestors.includes(header.id));
+    const deleted = [...(older ? current.deletedIds() : []), ...grown.flatMap((other) => other.deleted)].filter((id) => !spared.has(id));
     const next = Store.open(incoming, this.#device.computer.id);
     try {
       next.setLineage({ head: header.id, ancestors: header.ancestors, headBy: header.computer.id, kept: header.kept }, next.changes);
@@ -536,20 +565,22 @@ export class Session {
     this.#store = null;
     try {
       renameSync(incoming, this.#databasePath);
-    } finally {
+    } catch (error) {
       this.#openStore();
+      throw error;
     }
     // The lock follows the other computer: on at once, off only when it came after our version.
     // Going back to an older version leaves the password in use as it is.
     if (header.lock) {
       if (!older) this.#use(header.lock.salt);
     } else if (before.head && header.ancestors.includes(before.head)) this.#use(null);
+    this.#openStore();
   }
 
   #write(): void {
     const folder = this.#device.folder;
     if (!folder) return;
-    if (!existsSync(folder)) throw new Error("The backup folder cannot be reached.");
+    if (!this.#list(folder)) throw new Error("The backup folder cannot be reached.");
     const store = this.#open();
     const snapshot = join(this.#dataDir, "snapshot.db");
     rmSync(snapshot, { force: true });
@@ -586,9 +617,9 @@ export class Session {
     const entries = this.#scan();
     const lineage = this.#open().lineage;
     const keep = new Set([...this.#tips(entries).map((tip) => tip.file)]);
-    const pinned = new Set([...lineage.kept, ...entries.flatMap((entry) => entry.header?.kept ?? []), lineage.head]);
+    const pinned = new Set<string | null>([...keptIds(lineage.kept, ...entries.map((entry) => entry.header?.kept)), lineage.head]);
     const newestFirst = entries
-      .filter((entry) => entry.header && !entry.problem)
+      .filter((entry) => entry.header && !entry.problem && !this.#passedOver(entry))
       .sort((a, b) => b.header!.created.localeCompare(a.header!.created));
     const days = new Set<number>();
     const weeks = new Set<number>();
@@ -602,7 +633,7 @@ export class Session {
       weeks.add(week);
     }
     for (const entry of newestFirst) if (!keep.has(entry.file)) this.#discard(join(folder, entry.file));
-    for (const file of readdirSync(folder)) {
+    for (const file of this.#list(folder) ?? []) {
       const path = join(folder, file);
       // Left by a kill during a backup. A day old, so never one still being written.
       if (!file.endsWith(`${EXTENSION}.partial`)) continue;

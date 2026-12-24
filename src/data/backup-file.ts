@@ -22,8 +22,9 @@ export type Header = {
   created: string;
   // Ids of deleted records.
   deleted: string[];
-  // Versions a person did not continue with. They stay until the person deletes them.
-  kept: string[];
+  // Versions a person did not continue with. They stay until the person deletes them. Each comes with
+  // the records already deleted when it was passed over, which opening it does not delete.
+  kept: Record<string, string[]>;
   lock: { salt: string; iv: string } | null;
   length: number;
   sha256: string;

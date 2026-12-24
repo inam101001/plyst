@@ -15,8 +15,9 @@ export class LookingOnlyError extends Error {}
 export type Value = string | number | boolean | null | Uint8Array | Value[] | { [key: string]: Value };
 export type Item = { id: string; kind: string; fields: Record<string, Value>; versions: Record<string, number> };
 // Where this data stands among the backups. `head` is the backup it grew from, and `headBy` the
-// computer that wrote that one. No clock decides which of two versions is newer.
-export type Lineage = { head: string | null; ancestors: string[]; headBy: string | null; kept: string[] };
+// computer that wrote that one. No clock decides which of two versions is newer. `kept` names each
+// version a person did not continue with, and the records already deleted when they passed it over.
+export type Lineage = { head: string | null; ancestors: string[]; headBy: string | null; kept: Record<string, string[]> };
 
 const encode = (value: Value) => (value instanceof Uint8Array ? value : JSON.stringify(value));
 const decode = (value: unknown) => (value instanceof Uint8Array ? value : (JSON.parse(value as string) as Value));
@@ -158,7 +159,7 @@ export class Store {
   }
 
   get lineage(): Lineage {
-    return JSON.parse(this.#meta("lineage") ?? '{"head":null,"ancestors":[],"headBy":null,"kept":[]}') as Lineage;
+    return JSON.parse(this.#meta("lineage") ?? '{"head":null,"ancestors":[],"headBy":null,"kept":{}}') as Lineage;
   }
 
   setLineage(lineage: Lineage, savedChanges?: number): void {

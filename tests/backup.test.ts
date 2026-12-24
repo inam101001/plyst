@@ -16,7 +16,7 @@ import { after, test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { deriveLock, isWhole, readBackup, WrongPasswordError, writeBackup } from "../src/data/backup-file.ts";
 import { Session, type Vault } from "../src/data/session.ts";
-import { LookingOnlyError } from "../src/data/store.ts";
+import { LookingOnlyError, Store } from "../src/data/store.ts";
 
 const work = mkdtempSync(join(tmpdir(), "plyst-backup-"));
 const open: Session[] = [];
@@ -284,7 +284,7 @@ test("a locked backup whose header was rewritten is refused", () => {
   const path = join(root, "locked.plystbackup");
   const lock = deriveLock("correct horse battery");
   writeBackup(path, Buffer.from("data"), {
-    schema: 1, ancestors: [], computer: { id: "1", name: "laptop" }, created: "2026-12-01T09:00:00.000Z", deleted: [], kept: [],
+    schema: 1, ancestors: [], computer: { id: "1", name: "laptop" }, created: "2026-12-01T09:00:00.000Z", deleted: [], kept: {},
   }, lock);
   // Another computer name, with the header's checksum made to fit again.
   const bytes = readFileSync(path);
@@ -454,6 +454,33 @@ test("a version that was not picked is opened as it was, with what the picked on
   assert.deepEqual(names(desk), []);
   desk.continueWith(late);
   assert.deepEqual(names(desk), ["Ana Moreno", "Priya Nair"]);
+  // Picked after all, and she is deleted once more: that one is newer than the pick.
+  desk.store!.remove(ana);
+  desk.backupNow();
+  desk.continueWith(late);
+  assert.deepEqual(names(desk), ["Priya Nair"]);
+});
+
+test("a contact deleted after a version was passed over stays deleted when that version is opened", () => {
+  const { root, folder, computer, newest } = world("deleted-after-pick");
+  const laptop = computer("laptop");
+  const ana = laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  laptop.store!.add("contact", { name: "Priya Nair" });
+  laptop.backupNow();
+  const late = newest();
+  renameSync(join(folder, late), join(root, late));
+  desk.continueHere();
+  desk.store!.add("contact", { name: "Tom Baker" });
+  desk.backupNow();
+  renameSync(join(root, late), join(folder, late));
+  desk.keepThisComputer();
+  desk.store!.remove(ana);
+  desk.backupNow();
+  desk.continueWith(late);
+  assert.deepEqual(names(desk), ["Priya Nair"]);
 });
 
 test("a file passed over while it was still copying counts again once whole, at the same size", () => {
@@ -476,6 +503,64 @@ test("a file passed over while it was still copying counts again once whole, at 
   assert.equal(desk.look(), "active");
   writeFileSync(join(folder, latest), bytes);
   assert.equal(desk.look(), "choose");
+});
+
+test("a backup passed over while it could not be read is never pruned", () => {
+  const { folder, computer, files, newest } = world("passed-over");
+  const laptop = computer("laptop");
+  const ana = laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const good = newest();
+  laptop.store!.add("contact", { name: "Priya Nair" });
+  laptop.backupNow();
+  const latest = files().find((file) => file !== good)!;
+  const unfilled = readFileSync(join(folder, latest));
+  unfilled.fill(0, unfilled.length - 40);
+  writeFileSync(join(folder, latest), unfilled);
+  const desk = computer("desk");
+  desk.chooseFolder(folder);
+  desk.continueWith(good);
+  for (const role of ["Recruiter", "Head of talent"]) {
+    desk.store!.set(ana, { role });
+    desk.backupNow();
+  }
+  assert.ok(files().includes(latest));
+});
+
+test("a backup folder that cannot be listed counts as out of reach, and another can be picked", () => {
+  const { root, folder, computer } = world("unlistable");
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  renameSync(folder, `${folder} away`);
+  // Something is there under that name, and listing it fails.
+  writeFileSync(folder, "");
+  assert.equal(laptop.view().folderMissing, true);
+  laptop.store!.add("contact", { name: "Priya Nair" });
+  laptop.backupIfChanged();
+  laptop.chooseFolder(join(root, "another"));
+  assert.equal(readdirSync(join(root, "another")).length, 1);
+});
+
+test("a data file that cannot be opened right after a backup was loaded is opened at the next look", (t) => {
+  const { root, folder, computer } = world("reopen");
+  const laptop = computer("laptop");
+  laptop.store!.add("contact", { name: "Ana Moreno" });
+  laptop.chooseFolder(folder);
+  const desk = computer("desk");
+  const open = Store.open;
+  let held = true;
+  // Another program takes hold of the data file just as it was swapped in.
+  t.mock.method(Store, "open", (path: string, writer: string) => {
+    if (held && path === join(root, "desk", "plyst.db") && existsSync(path) && readFileSync(path).length > 0) {
+      held = false;
+      throw new Error("database is locked");
+    }
+    return open.call(Store, path, writer);
+  });
+  assert.throws(() => desk.chooseFolder(folder), /cannot be opened right now/);
+  assert.equal(desk.look(), "looking");
+  assert.deepEqual(names(desk), ["Ana Moreno"]);
 });
 
 test("past a damaged newest backup, this computer keeps what it did since the one it grew from", () => {
