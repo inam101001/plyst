@@ -320,7 +320,8 @@ test("a new Claude Code without a network is reported as offline", async () => {
 
 // Intent: the answer to the review's sign-out question: "the company's program stays signed in".
 test("signing out in plyst runs no company program's sign-out, and lasts until a new sign-in", async () => {
-  const program = standIn([{ when: "--version", stdout: "2.1.356\n" }, { when: "auth status", stdout: JSON.stringify({ loggedIn: true }) }]);
+  const answer = lines(init(["StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "weak" } });
+  const program = standIn([...claudeAnswer(answer), { when: "auth status", stdout: JSON.stringify({ loggedIn: true }) }]);
   const folder = mkdtempSync(join(tmpdir(), "plyst-host-"));
   made.push(folder);
   const cipher = { available: () => false, encrypt: () => Buffer.alloc(0), decrypt: () => "" };
@@ -333,4 +334,11 @@ test("signing out in plyst runs no company program's sign-out, and lasts until a
   assert.throws(() => program.calls(), { code: "ENOENT" }, "a program was started");
   const status = await host.status("claude");
   assert.deepEqual([status.signedIn, status.off], [true, true]);
+
+  // The company's own sign-in page is not there to finish in a test.
+  claude.signIn = async () => ({ ok: true });
+  assert.deepEqual(await host.signIn("claude", () => {}), { ok: true });
+  assert.equal((await host.status("claude")).off, false);
+  host.agree("claude");
+  assert.equal((await host.run(job, "claude")).ok, true);
 });

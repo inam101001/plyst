@@ -93,6 +93,11 @@ export class AiHost {
     this.#engine.agree(ai);
   }
 
+  /** Takes back an AI the person signed out of. A program that stayed signed in needs no new sign-in. */
+  use(ai: AiId): void {
+    this.#engine.use(ai);
+  }
+
   /** `off`: the person signed out of it in plyst, whatever its program still says. */
   async status(ai: AiId): Promise<State & { usesKey: boolean; off: boolean }> {
     const usesKey = ai !== "google" && this.#secrets.get(`key-${ai}`) !== null;
@@ -145,6 +150,8 @@ export class AiHost {
   setKey(ai: KeyedAi, key: string): void {
     this.#secrets.set(`key-${ai}`, key.trim() || null);
     this.#engine.unblock(ai);
+    // Entering a key asks plyst to use that AI, also after a sign-out.
+    if (key.trim()) this.#engine.use(ai);
   }
 
   openInstallPage(ai: Exclude<AiId, "chatgpt">): void {

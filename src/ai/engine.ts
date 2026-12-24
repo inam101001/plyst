@@ -54,9 +54,9 @@ export class Engine {
    * A second company still has to be agreed to before it gets the CV.
    */
   choose(main: AiId | "none"): void {
-    const { agreed } = this.#choice.read();
-    const first = main !== "none" && agreed.length === 0;
-    this.#choice.write({ main, agreed: first ? [main] : agreed });
+    const choice = this.#choice.read();
+    const first = main !== "none" && choice.agreed.length === 0;
+    this.#choice.write({ ...choice, main, agreed: first ? [main] : choice.agreed });
     if (main !== "none") this.use(main);
   }
 
@@ -67,8 +67,8 @@ export class Engine {
   }
 
   agree(ai: AiId): void {
-    const { main, agreed } = this.#choice.read();
-    if (!agreed.includes(ai)) this.#choice.write({ ...this.#choice.read(), main, agreed: [...agreed, ai] });
+    const choice = this.#choice.read();
+    if (!choice.agreed.includes(ai)) this.#choice.write({ ...choice, agreed: [...choice.agreed, ai] });
   }
 
   async run(job: Job, ai?: AiId): Promise<Answered> {

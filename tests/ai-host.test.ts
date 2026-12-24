@@ -124,3 +124,22 @@ test("a file that cannot be read is never written over", () => {
     assert.equal(readFileSync(join(folder, name), "utf8"), '{"chatgpt":"');
   }
 });
+
+test("a key entered after a sign-out, or taking the AI back, lets it be used again", async () => {
+  const { parts: given } = parts();
+  const host = new AiHost(given, connectors({ run: async () => ({ ok: true, data: { fit: "weak" }, left: null }) }));
+  host.choose("claude");
+  host.agree("grok");
+  const runs = async () => (await host.run(job, "grok")).ok;
+
+  await host.signOut("grok");
+  host.setKey("grok", "");
+  assert.equal(await runs(), false);
+  host.setKey("grok", "xai-made-up");
+  assert.equal(await runs(), true);
+
+  await host.signOut("grok");
+  host.use("grok");
+  assert.equal(await runs(), true);
+  assert.equal(host.choice().main, "claude");
+});
