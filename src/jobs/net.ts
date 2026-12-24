@@ -95,7 +95,8 @@ export const transport = (send: typeof request = request, most = MOST_UNPACKED):
     follow(url, 0);
   });
 
-export const httpsTransport = transport();
+// Node's request is looked up at each call, so that a test of the built app can stand in for the network.
+export const httpsTransport: Transport = (url, ask) => transport()(url, ask);
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
