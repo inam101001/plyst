@@ -196,7 +196,7 @@ test("without an AI the dashboard opens first, with an AI the AI view; the switc
   }
 });
 
-// Check 1: "both views match the APPL-25 drawings, light and dark, at 1012, 860, 600 and 480
+// Check 1: "both views match the approved drawings, light and dark, at 1012, 860, 600 and 480
 // pixels, with no cut or covered word".
 test("no word is cut or covered in either view at any width, light or dark", async () => {
   const { app, page } = await open();
