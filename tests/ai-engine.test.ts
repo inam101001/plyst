@@ -52,10 +52,14 @@ test("after a limit message the same AI is not asked again until the limit opens
   for (const ai of ["claude", "grok"] as const) plyst.agree(ai);
   for (const ai of ["claude", "claude", "grok", "grok"] as const) assert.equal(await trouble(plyst.run(job, ai)), "limit");
   assert.deepEqual(asked, ["claude", "grok"]);
-  time = Date.parse("2026-12-24T16:00:00Z");
+  // Claude named its reset time. Grok named none, so it stays shut for longer than a night.
+  time = Date.parse("2026-12-24T21:00:00Z");
   await plyst.run(job, "claude");
   await plyst.run(job, "grok");
   assert.deepEqual(asked, ["claude", "grok", "claude"]);
+  time = Date.parse("2026-12-24T23:00:00Z");
+  await plyst.run(job, "grok");
+  assert.deepEqual(asked, ["claude", "grok", "claude", "grok"]);
 });
 
 test("an answer in another shape is refused, whatever the company promised", async () => {
@@ -79,4 +83,24 @@ test("a typed message stays through every failure and every change of AI", async
     ["person", "grok", "And now?"],
     ["ai", "grok", ""],
   ]);
+});
+
+test("after a sign-out, a second company still has to be agreed to", async () => {
+  const { engine: plyst, asked } = engine();
+  plyst.choose("claude");
+  await plyst.run(job);
+  await plyst.signOut("claude");
+  plyst.choose("grok");
+  assert.equal(await trouble(plyst.run(job)), "needs-agreement");
+  assert.deepEqual(asked, ["claude"]);
+});
+
+test("a stopped job is reported as stopped and shuts nothing", async () => {
+  let plyst: Engine;
+  const made = engine(() => (plyst.stop(), { ok: false, trouble: "limit", left: null }));
+  plyst = made.engine;
+  plyst.choose("claude");
+  assert.equal(await trouble(plyst.run(job)), "stopped");
+  assert.equal(await trouble(plyst.run(job)), "stopped");
+  assert.deepEqual(made.asked, ["claude", "claude"]);
 });

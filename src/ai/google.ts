@@ -8,29 +8,24 @@ const DENY = JSON.stringify({
   permissions: { deny: ["command(*)", "read_file(*)", "write_file(*)", "read_url(*)", "execute_url(*)", "download_url(*)", "mcp(*)"] },
 });
 const MODEL = { judge: "gemini-4-hydrogen-medium", write: "gemini-4-hydrogen-low" };
-// The steps of a run in which nothing was done but answering.
-const ANSWERING = ["user_input", "agent_response", "finish"];
+// The steps of a run in which nothing was done. An action is a step of type "tool"; any step not listed
+// here counts as one. Real answering runs also hold error_message and checkpoint steps.
+const ANSWERING = ["user_input", "agent_response", "finish", "error_message", "checkpoint"];
 const BASE = { AGY_CLI_DISABLE_AUTO_UPDATE: "true" };
 
-/** Reads every limit in `agy usage --json`, wherever the program puts it. */
-export function limitsInUsage(value: unknown): Left {
-  const found: Window[] = [];
-  const walk = (node: any) => {
-    if (typeof node !== "object" || node === null) return;
-    if (typeof node.remaining_fraction === "number") {
-      found.push({
-        name: /5|hour/i.test(`${node.bucket_id ?? ""} ${node.window ?? ""}`) ? "five-hours" : "week",
-        usedPercent: Math.round((1 - node.remaining_fraction) * 100),
-        resetsAt: typeof node.reset_time === "string" ? node.reset_time : undefined,
-      });
-    }
-    Object.values(node).forEach(walk);
-  };
-  walk(value);
-  // Several groups of models have limits of their own; the fullest one is the one that stops a run.
-  const fullest = new Map<string, Window>();
-  for (const window of found) if (window.usedPercent >= (fullest.get(window.name)?.usedPercent ?? 0)) fullest.set(window.name, window);
-  return fullest.size > 0 ? [...fullest.values()] : null;
+/** Gemini's limits in `agy usage --json`. The other groups are for models that plyst never asks. */
+export function limitsInUsage(value: any): Left {
+  const groups: any[] = value?.command?.data?.groups ?? [];
+  const found: Window[] = groups
+    .filter((group) => /^gemini/i.test(group.name ?? ""))
+    .flatMap((group) => group.buckets ?? [])
+    .filter((bucket: any) => Number.isFinite(bucket.remaining_fraction))
+    .map((bucket: any) => ({
+      name: /5|hour/i.test(`${bucket.id} ${bucket.window}`) ? "five-hours" : "week",
+      usedPercent: Math.round((1 - bucket.remaining_fraction) * 100),
+      resetsAt: typeof bucket.reset_time === "string" ? bucket.reset_time : undefined,
+    }));
+  return found.length > 0 ? found : null;
 }
 
 /**
@@ -81,8 +76,8 @@ export class Google implements Connector {
     return failure(OFFLINE.test(done.printed) ? "offline" : "signed-out");
   }
 
-  async #usage(): Promise<{ left: Left; error: string }> {
-    const result = await this.#program.ask(["usage", "--json"], 45_000, BASE);
+  async #usage(signal?: AbortSignal): Promise<{ left: Left; error: string }> {
+    const result = await this.#program.ask(["usage", "--json"], 45_000, BASE, signal);
     if (!result || result.code !== 0) return { left: null, error: result?.stderr ?? "" };
     try {
       return { left: limitsInUsage(JSON.parse(result.stdout)), error: result.stderr };
@@ -113,7 +108,9 @@ export class Google implements Connector {
     if (result.missing) return { ...missing, left: null };
     const events = jsonLines(result.stdout);
     acted ||= events.some((event) => event.event === "step_update" && !ANSWERING.includes(event.step_update?.step_type));
-    const usage = await this.#usage();
+    // After a stop nothing more is started.
+    if (signal.aborted) return { ...failure("stopped"), left: null };
+    const usage = await this.#usage(signal);
     if (acted) return { ...failure("bad-answer", "It tried to act instead of only answering."), left: usage.left };
     const answer = events.findLast((event) => event.event === "result")?.result;
     if (answer?.structured_output) return { ok: true, data: answer.structured_output, left: usage.left };

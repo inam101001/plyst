@@ -21,8 +21,10 @@ export class Secrets {
   #all(): Record<string, string> {
     try {
       return JSON.parse(readFileSync(this.#path, "utf8")) as Record<string, string>;
-    } catch {
-      return {};
+    } catch (error) {
+      // Only a file that is not there yet is empty. Writing over one that could not be read would lose it.
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return {};
+      throw error;
     }
   }
 

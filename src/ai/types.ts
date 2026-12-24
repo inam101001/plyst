@@ -15,6 +15,7 @@ export type Trouble =
   | "bad-answer"
   | "needs-update"
   | "needs-agreement"
+  | "stopped"
   | "unknown";
 
 export type Window = { name: "five-hours" | "week"; usedPercent: number; resetsAt?: string };

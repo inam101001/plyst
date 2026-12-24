@@ -39,6 +39,7 @@ export class AiHost {
   #connectors: Record<AiId, Connector>;
   #engine: Engine;
   #signIn: Pending | null = null;
+  #closing = new AbortController();
   #settling = new Map<AiId, NodeJS.Timeout>();
 
   constructor(parts: HostParts, connectors?: Record<AiId, Connector>) {
@@ -46,7 +47,7 @@ export class AiHost {
     const work = join(parts.folder, "work");
     mkdirSync(join(work, "empty"), { recursive: true });
     this.#secrets = new Secrets(join(parts.folder, "secrets.json"), parts.cipher);
-    const program = (ai: "claude" | "google" | "grok") => ({ command: () => locate(ai, parts.env), env: parts.env, work });
+    const program = (ai: "claude" | "google" | "grok") => ({ command: () => locate(ai, parts.env), env: parts.env, work, closing: this.#closing.signal });
     const key = (ai: KeyedAi) => () => this.#secrets.get(`key-${ai}`);
     this.#connectors = connectors ?? {
       claude: new Claude({ ...program("claude"), key: key("claude") }, {
@@ -66,9 +67,10 @@ export class AiHost {
   #read(): Saved {
     try {
       return JSON.parse(readFileSync(join(this.#parts.folder, "ai.json"), "utf8")) as Saved;
-    } catch {
-      // No file yet: the person has not chosen.
-      return { main: null, agreed: [], claudeVersion: null };
+    } catch (error) {
+      // No file yet: the person has not chosen. Any other failure must not end in the file being written over.
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return { main: null, agreed: [], claudeVersion: null };
+      throw error;
     }
   }
 
@@ -101,17 +103,21 @@ export class AiHost {
     this.cancelSignIn();
     const signIn: Pending = { stop: new AbortController() };
     this.#signIn = signIn;
-    const result = await this.#connectors[ai].signIn({
-      open: (url) => this.#parts.open(url),
-      show: (code) => tell({ code }),
-      paste: () => new Promise((resolve, reject) => {
-        signIn.paste = resolve;
-        signIn.stop.signal.addEventListener("abort", () => reject(new Error("The sign-in was stopped.")));
-        tell({ paste: true });
-      }),
-      signal: signIn.stop.signal,
-    });
-    if (this.#signIn === signIn) this.#signIn = null;
+    let result: { ok: true } | Failure;
+    try {
+      result = await this.#connectors[ai].signIn({
+        open: (url) => this.#parts.open(url),
+        show: (code) => tell({ code }),
+        paste: () => new Promise((resolve, reject) => {
+          signIn.paste = resolve;
+          signIn.stop.signal.addEventListener("abort", () => reject(new Error("The sign-in was stopped.")));
+          tell({ paste: true });
+        }),
+        signal: signIn.stop.signal,
+      });
+    } finally {
+      if (this.#signIn === signIn) this.#signIn = null;
+    }
     if (result.ok) this.#engine.unblock(ai);
     return result.ok ? result : this.#offline(result);
   }
@@ -158,6 +164,7 @@ export class AiHost {
   /** Ends everything that is running, so that no program outlives the app. */
   close(): void {
     this.cancelSignIn();
+    this.#closing.abort();
     this.#engine.stop();
     for (const timer of this.#settling.values()) clearTimeout(timer);
     this.#settling.clear();

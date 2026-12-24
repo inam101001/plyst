@@ -1,5 +1,6 @@
 // Grok: the person's own, unchanged Grok Build. No tools, no memory, no web, nothing read from the computer.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { companyAddress, failure, missing, OFFLINE, Program, type ProgramOptions } from "./connector.ts";
 import { jsonLines, run, type Run } from "./program.ts";
@@ -21,9 +22,9 @@ const BASE: Record<string, string> = {
 };
 const ALLOWED_TOOL = "StructuredOutput";
 
+// Only tools count: Grok lists the servers a person set up even when the run has no way to call them.
 const unsafe = (event: Record<string, any>) =>
-  event.type === "system" && event.subtype === "init" &&
-  ((event.tools ?? []).some((tool: string) => tool !== ALLOWED_TOOL) || (event.mcp_servers ?? []).length > 0);
+  event.type === "system" && event.subtype === "init" && (event.tools ?? []).some((tool: string) => tool !== ALLOWED_TOOL);
 
 export function grokFailure(said: string, result: Pick<Run, "missing" | "timedOut">): Failure {
   if (result.missing) return missing;
@@ -49,16 +50,20 @@ export class Grok implements Connector {
     this.#program = new Program(options);
   }
 
-  #env(): Record<string, string> {
+  /**
+   * A stored sign-in goes before XAI_API_KEY, so with a paid key a job gets a folder of plyst's own that
+   * holds none. Signing in and out stay in the person's own folder.
+   */
+  #runEnv(): Record<string, string> {
     const key = this.#program.options.key?.();
-    return { ...BASE, ...(key ? { XAI_API_KEY: key } : {}) };
+    return key ? { ...BASE, XAI_API_KEY: key, GROK_HOME: join(this.#program.options.work, "grok-key") } : BASE;
   }
 
   async state(): Promise<State> {
     const version = await this.#program.version();
     if (!version) return { installed: this.#program.options.command() !== null, signedIn: null };
     if (this.#program.options.key?.()) return { installed: true, signedIn: true, version };
-    const models = await this.#program.ask(["--no-auto-update", "models"], 30_000, this.#env());
+    const models = await this.#program.ask(["--no-auto-update", "models"], 30_000, BASE);
     const signedIn = models?.code === 0 ? !/not authenticated|not signed in/i.test(models.stdout + models.stderr) : null;
     return { installed: true, signedIn, version };
   }
@@ -77,7 +82,7 @@ export class Grok implements Connector {
         shown = true;
         steps.show(code);
       }
-    }, this.#env());
+    }, BASE);
     if (!done) return missing;
     if (done.code === 0) return { ok: true };
     return failure(OFFLINE.test(done.printed) ? "offline" : "signed-out");
@@ -87,7 +92,8 @@ export class Grok implements Connector {
     const command = this.#program.options.command();
     if (!command) return { ...missing, left: null };
     mkdirSync(this.#program.folder, { recursive: true });
-    const instructions = join(this.#program.options.work, `grok-${job.kind}.txt`);
+    // A file for this run alone: another job may run beside it.
+    const instructions = join(this.#program.options.work, `grok-${randomUUID()}.txt`);
     writeFileSync(instructions, job.system);
     let tooMuch = false;
     const result = await run(
@@ -97,13 +103,13 @@ export class Grok implements Connector {
         "--model", MODEL, "--reasoning-effort", EFFORT[job.kind], "-p"],
       {
         cwd: this.#program.folder,
-        env: this.#program.env(this.#env()),
+        env: this.#program.env(this.#runEnv()),
         input: job.input,
         timeoutMs: this.timeoutMs,
         signal,
         onLine: (line) => (tooMuch = tooMuch || jsonLines(line).some(unsafe)),
       },
-    );
+    ).finally(() => rmSync(instructions, { force: true }));
     const events = jsonLines(result.stdout);
     // Nobody can read what is left of a Grok plan.
     const left = null;
@@ -120,6 +126,6 @@ export class Grok implements Connector {
   }
 
   async signOut(): Promise<void> {
-    await this.#program.ask(["logout"], 45_000, this.#env());
+    await this.#program.ask(["logout"], 45_000, BASE);
   }
 }

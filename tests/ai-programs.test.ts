@@ -3,7 +3,7 @@
 // refused each show their own message") and the rules of the two test nights. What the programs print here
 // is what they printed on those nights, or what their own documentation says they print.
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -46,7 +46,10 @@ const limitEvent = (five: number, week: number, status = "allowed") => ({
 });
 const version = { when: "--version", stdout: "2.1.356 (Claude Code)\n" };
 const claudeAnswer = (stdout: string, code = 0) => [version, { when: "--system-prompt", stdout, code }];
-const flagValue = (args: string[], flag: string) => args[args.indexOf(flag) + 1];
+const flagValue = (args: string[], flag: string) => {
+  assert.ok(args.includes(flag), `${flag} is missing`);
+  return args[args.indexOf(flag) + 1];
+};
 
 test("Claude gets the facts on standard input, no tools, no personal settings, never --bare", async () => {
   const program = standIn(claudeAnswer(lines(init(["StructuredOutput"]), limitEvent(0.09, 0.15), { type: "result", is_error: false, structured_output: { fit: "weak" } })),
@@ -106,7 +109,16 @@ test("Claude's refusals each get their own name", async () => {
   }
 });
 
-const usage = (remaining: number) => JSON.stringify({ command: { data: { groups: [{ buckets: [{ bucket_id: "gemini-weekly", remaining_fraction: remaining }] }] } } });
+const usage = (remaining: number) => JSON.stringify({
+  command: {
+    data: {
+      groups: [
+        { name: "Gemini Models", buckets: [{ id: "gemini-weekly", window: "weekly", remaining_fraction: remaining, reset_time: "2026-12-31T08:15:22Z" }] },
+        { name: "Claude and GPT models", buckets: [{ id: "3p-weekly", window: "weekly", remaining_fraction: 0 }] },
+      ],
+    },
+  },
+});
 const googleRun = (run: object, asked: object) => standIn([
   { when: "--version", stdout: "1.6.2\n" },
   { when: "usage --json", ...asked },
@@ -135,7 +147,7 @@ test("Google's answer counts only when its program did nothing but answer", asyn
   const answered = (...steps: string[]) => ({
     stdout: lines(...steps.map((step_type) => ({ event: "step_update", step_update: { step_type } })), { event: "result", result: { status: "SUCCESS", structured_output: { fit: "weak" } } }),
   });
-  const clean = googleRun(answered("user_input", "agent_response", "finish"), { stdout: usage(0.4633) });
+  const clean = googleRun(answered("user_input", "error_message", "checkpoint", "agent_response", "finish"), { stdout: usage(0.4633) });
   const reply = await new Google(clean.options).run(job, new AbortController().signal);
   assert.deepEqual(reply.ok && reply.data, { fit: "weak" });
   assert.deepEqual(reply.left?.map((window) => [window.name, window.usedPercent]), [["week", 54]]);
@@ -144,7 +156,7 @@ test("Google's answer counts only when its program did nothing but answer", asyn
   assert.match(run.stdin, /daily SQL/);
   assert.deepEqual(JSON.parse(flagValue(run.args, "--settings")).permissions.deny.filter((rule: string) => /^(command|read_file|write_file|read_url|mcp)\(\*\)$/.test(rule)).length, 5);
 
-  const acted = googleRun(answered("user_input", "run_command", "finish"), { stdout: usage(0.4) });
+  const acted = googleRun(answered("user_input", "tool", "finish"), { stdout: usage(0.4) });
   const second = await new Google(acted.options).run(job, new AbortController().signal);
   assert.equal(second.ok === false && second.trouble, "bad-answer");
 });
@@ -157,7 +169,10 @@ test("Grok has no tools named back on, a time limit of its own, and no reading o
   assert.equal(reply.ok === false && reply.trouble, "no-answer");
   assert.equal(reply.left, null);
   const run = silent.calls()[0];
-  assert.equal(flagValue(run.args, "--tools"), flagValue(run.args, "--disallowed-tools").split(",")[0]);
+  assert.equal(flagValue(run.args, "--tools"), "todo_write");
+  assert.equal(flagValue(run.args, "--disallowed-tools"), "todo_write,search_tool,use_tool,Agent");
+  const denied = run.args.flatMap((arg, at) => (run.args[at - 1] === "--deny" ? [arg] : []));
+  assert.deepEqual(denied, ["Bash", "Read", "Edit", "Write", "Grep", "WebFetch", "WebSearch", "MCPTool"]);
   assert.equal(run.env.GROK_CLAUDE_HOOKS_ENABLED, "false");
   assert.equal(run.stdin, job.input);
 
@@ -172,4 +187,105 @@ test("a program is found where its installer puts it, and reported missing when 
   const installed = join(home, "AppData", "Local", "agy", "bin", "agy.exe");
   assert.deepEqual(locate("google", env, "win32", (path) => path === installed), { file: installed });
   assert.equal(locate("google", env, "win32", () => false), null);
+});
+
+const go = () => new AbortController().signal;
+
+test("a new Claude Code that shows no plan limits gets no job and is not remembered", async () => {
+  for (const [loggedIn, trouble] of [[true, "needs-update"], [false, "signed-out"]] as const) {
+    const program = standIn([
+      { when: "--version", stdout: "2.1.999 (Claude Code)\n" },
+      { when: "/usage", stdout: lines(init([]), { type: "result", is_error: false, result: "You are using an API key." }) },
+      { when: "auth status", stdout: JSON.stringify({ loggedIn }) },
+    ]);
+    const remembered: string[] = [];
+    const reply = await new Claude(program.options, { read: () => null, write: (seen) => remembered.push(seen) }).run(job, go());
+    assert.equal(reply.ok === false && reply.trouble, trouble);
+    assert.deepEqual(remembered, []);
+  }
+});
+
+test("a number Claude leaves out stays unknown and breaks nothing", async () => {
+  const event = { type: "rate_limit_event", rate_limit_info: { status: "rejected", unifiedWindows: { five_hour: {}, seven_day: {} } } };
+  const failed = [{ type: "assistant", error: "rate_limit" }, { type: "result", is_error: true, api_error_status: 429, result: "You've hit your limit" }];
+  const reply = await new Claude(standIn(claudeAnswer(lines(event, ...failed), 1)).options, accepted("2.1.356")).run(job, go());
+  assert.equal(reply.ok === false && reply.trouble, "limit");
+  assert.equal(reply.ok === false && reply.resetsAt, undefined);
+  assert.equal(reply.left, null);
+});
+
+test("Claude's figures are asked for again once they are old or their window has reset", async (context) => {
+  const start = Date.parse("2026-12-24T10:00:00Z");
+  context.mock.timers.enable({ apis: ["Date"], now: start });
+  const window = (utilization: number, after: number) => ({ utilization, resetsAt: start / 1000 + after });
+  const event = { type: "rate_limit_event", rate_limit_info: { status: "allowed", unifiedWindows: { five_hour: window(0.09, 120), seven_day: window(0.15, 86_400) } } };
+  const report = { usage_report: { rate_limits: { limits: [{ kind: "session", percent: 1 }, { kind: "weekly_all", percent: 16 }] } } };
+  const answer = { type: "result", is_error: false, structured_output: { fit: "weak" } };
+  const program = standIn([version, { when: "/usage", stdout: lines(report) }, { when: "--system-prompt", stdout: lines(event, answer) }]);
+  const claude = new Claude(program.options, accepted("2.1.356"));
+  const five = async () => (await claude.left())?.[0]?.usedPercent;
+
+  await claude.run(job, go());
+  assert.equal(await five(), 9);
+  context.mock.timers.setTime(start + 121_000);
+  assert.equal(await five(), 1, "the window had reset");
+
+  context.mock.timers.setTime(start);
+  await claude.run(job, go());
+  context.mock.timers.setTime(start + 100_000);
+  assert.equal(await five(), 9);
+  context.mock.timers.setTime(start - 10 * 60_000);
+  await claude.run(job, go());
+  context.mock.timers.setTime(start - 4 * 60_000);
+  assert.equal(await five(), 1, "the figures were old");
+});
+
+test("Grok runs on a paid key even where a sign-in is stored, and each job reads its own instructions", async () => {
+  const answer = lines(init([], [{ name: "a-server-of-the-persons" }]), { type: "result", is_error: false, structured_output: { fit: "weak" } });
+  const program = standIn([{ when: "--json-schema", stdout: answer }, { when: "logout" }], { GROK_HOME: "the-persons-own" });
+  const keyed = new Grok({ ...program.options, key: () => "xai-made-up" });
+  const replies = await Promise.all([keyed.run(job, go()), keyed.run({ ...job, system: "Judge another way." }, go())]);
+  assert.deepEqual(replies.map((reply) => reply.ok), [true, true]);
+  await keyed.signOut();
+  await new Grok(program.options).run(job, go());
+
+  const [first, second, logout, plain] = program.calls();
+  for (const run of [first, second]) {
+    assert.equal(run.env.XAI_API_KEY, "xai-made-up");
+    assert.equal(run.env.GROK_HOME, join(program.options.work, "grok-key"));
+  }
+  assert.equal(logout.env.GROK_HOME, "the-persons-own");
+  assert.equal(plain.env.GROK_HOME, "the-persons-own");
+  assert.equal(plain.env.XAI_API_KEY, undefined);
+  const files = [first, second].map((run) => flagValue(run.args, "--system-prompt-file"));
+  assert.notEqual(files[0], files[1]);
+  assert.deepEqual(files.map((file) => existsSync(file)), [false, false]);
+});
+
+test("Grok's limit, refusal and lost network each get their own name", async () => {
+  // No real limit was met yet, so these are the status lines an HTTP service and its client print.
+  for (const [trouble, stderr] of [
+    ["limit", "Error: 429 Too Many Requests: usage limit reached"],
+    ["refused", "Error: 403 Forbidden: your account does not include Grok Build"],
+    ["offline", "Error: error sending request for url (https://cli-chat-proxy.grok.com/v1/responses)"],
+  ]) {
+    const reply = await new Grok(standIn([{ when: "--json-schema", stderr, code: 1 }]).options).run(job, go());
+    assert.equal(reply.ok === false && reply.trouble, trouble);
+  }
+});
+
+test("after a stop nothing more is started, and closing ends a short command", async () => {
+  const google = standIn([{ when: "--input-format", hang: true }, { when: "usage", stdout: usage(0.5) }]);
+  const stop = new AbortController();
+  setTimeout(() => stop.abort(), 1500);
+  const reply = await new Google(google.options).run(job, stop.signal);
+  assert.equal(reply.ok === false && reply.trouble, "stopped");
+  assert.ok(!google.calls().some((call) => call.args[0] === "usage"));
+
+  const hanging = standIn([{ when: "logout", hang: true }]);
+  const closing = new AbortController();
+  setTimeout(() => closing.abort(), 500);
+  const began = Date.now();
+  await new Google({ ...hanging.options, closing: closing.signal }).signOut();
+  assert.ok(Date.now() - began < 20_000, "the command outlived the close");
 });

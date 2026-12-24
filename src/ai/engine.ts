@@ -23,13 +23,16 @@ export type Message = { from: "person" | "ai"; ai: AiId; text: string; at: strin
 
 export type Answered = Reply & { ai: AiId | null };
 
+// For a limit message that names no reset time. Longer than one night, so a night stops at the first one.
+const BLOCK_WITHOUT_RESET_MS = 12 * 60 * 60_000;
+
 export class Engine {
   #connectors: Record<AiId, Connector>;
   #choice: ChoiceStore;
   #records: Records | null;
   #running = new Set<AbortController>();
   /** An AI that said its limit is reached is not asked again before the limit opens. */
-  #blocked = new Map<AiId, string | undefined>();
+  #blocked = new Map<AiId, { until: number; resetsAt?: string }>();
   #check = new Ajv({ strict: false });
   #now: () => number;
 
@@ -64,17 +67,22 @@ export class Engine {
     const picked = ai ?? (choice.main === "none" ? null : choice.main);
     if (!picked) return { ...failure("signed-out"), left: null, ai: null };
     if (!choice.agreed.includes(picked)) return { ...failure("needs-agreement"), left: null, ai: picked };
-    if (this.#blocked.has(picked)) {
-      const until = this.#blocked.get(picked);
-      if (!until || Date.parse(until) > this.#now()) return { ...failure("limit", undefined, until), left: null, ai: picked };
+    const blocked = this.#blocked.get(picked);
+    if (blocked) {
+      if (blocked.until > this.#now()) return { ...failure("limit", undefined, blocked.resetsAt), left: null, ai: picked };
       this.#blocked.delete(picked);
     }
     const stop = new AbortController();
     this.#running.add(stop);
     try {
       const reply = await this.#connectors[picked].run(job, stop.signal);
+      // A stopped job fails in whatever way the stop left it, and none of that is news.
+      if (stop.signal.aborted) return { ...failure("stopped"), left: reply.left, ai: picked };
       if (!reply.ok) {
-        if (reply.trouble === "limit") this.#blocked.set(picked, reply.resetsAt);
+        if (reply.trouble === "limit") {
+          const until = reply.resetsAt ? Date.parse(reply.resetsAt) : this.#now() + BLOCK_WITHOUT_RESET_MS;
+          this.#blocked.set(picked, { until, resetsAt: reply.resetsAt });
+        }
         return { ...reply, ai: picked };
       }
       // No company's promise about the shape is taken on trust.
@@ -122,7 +130,8 @@ export class Engine {
   async signOut(ai: AiId): Promise<void> {
     await this.#connectors[ai].signOut();
     const { main, agreed } = this.#choice.read();
-    this.#choice.write({ main: main === ai ? null : main, agreed: agreed.filter((other) => other !== ai) });
+    // The company has had the CV, so another one still has to be agreed to.
+    this.#choice.write({ main: main === ai ? null : main, agreed });
     this.unblock(ai);
   }
 }

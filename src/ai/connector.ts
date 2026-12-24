@@ -10,6 +10,8 @@ export type ProgramOptions = {
   work: string;
   /** The person's own paid key, when they chose to use one. */
   key?: () => string | null;
+  /** Aborted when the app closes, so that no short command outlives it. */
+  closing?: AbortSignal;
 };
 
 export const missing: Failure = { ok: false, trouble: "not-installed" };
@@ -30,15 +32,17 @@ export class Program {
   }
 
   /** A short command that only asks the program something. `null` when the program is not installed. */
-  async ask(args: string[], timeoutMs = 45_000, extra: Record<string, string> = {}): Promise<Run | null> {
+  async ask(args: string[], timeoutMs = 45_000, extra: Record<string, string> = {}, signal?: AbortSignal): Promise<Run | null> {
     const command = this.options.command();
     if (!command) return null;
-    const result = await run(command, args, { cwd: this.folder, env: this.env(extra), timeoutMs });
+    const { closing } = this.options;
+    const stop = signal && closing ? AbortSignal.any([signal, closing]) : (signal ?? closing);
+    const result = await run(command, args, { cwd: this.folder, env: this.env(extra), timeoutMs, signal: stop });
     return result.missing ? null : result;
   }
 
-  async version(): Promise<string | undefined> {
-    const result = await this.ask(["--version"]);
+  async version(signal?: AbortSignal): Promise<string | undefined> {
+    const result = await this.ask(["--version"], 45_000, {}, signal);
     return /\d+\.\d+\.\d+/.exec(result?.stdout ?? "")?.[0];
   }
 

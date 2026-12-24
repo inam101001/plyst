@@ -3,7 +3,7 @@
 // their own message"; "the ChatGPT one is encrypted"; the test nights' "read the share again about a
 // minute after a run" (Google) and "offline gives no answer at all" (Grok).
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -111,4 +111,15 @@ test("Google's share is read again a minute after a run", async (context) => {
   context.mock.timers.tick(1_000);
   await new Promise(setImmediate);
   assert.deepEqual(read, [["google", [...later]]]);
+});
+
+test("a file that cannot be read is never written over", () => {
+  const { parts: given, folder } = parts();
+  const host = new AiHost(given);
+  for (const [name, change] of [["secrets.json", () => host.setKey("claude", "made-up")], ["ai.json", () => host.choose("claude")]] as const) {
+    // What a half-written file looks like.
+    writeFileSync(join(folder, name), '{"chatgpt":"');
+    assert.throws(change);
+    assert.equal(readFileSync(join(folder, name), "utf8"), '{"chatgpt":"');
+  }
 });

@@ -32,13 +32,13 @@ const codeOf = (body: any): string => body?.error?.code ?? body?.error?.type ?? 
 
 export function chatGptFailure(status: number | null, code: string, message?: string): Failure {
   const said = [status, code, message].filter(Boolean).join(" ");
-  if (code === "subscription_sharing_usage_limit_exceeded") return failure("limit", said);
+  // Only these two mean that nothing is left. Any other 429 passes in a moment.
+  if (code === "subscription_sharing_usage_limit_exceeded" || code === "insufficient_quota") return failure("limit", said);
   if (/not_eligible|scope_not_authorized|invalid_authorization_context|route_not_supported/.test(code)) return failure("refused", said);
   if (code === "subscription_sharing_unsupported_capability") return failure("needs-update", said);
   if (status === 401) return failure("signed-out", said);
   if (status === 403) return failure("refused", said);
-  if (status === 429) return failure("limit", said);
-  if ((status ?? 0) >= 500 || /unavailable|server_error|overloaded/.test(code)) return failure("busy", said);
+  if (status === 429 || (status ?? 0) >= 500 || /unavailable|server_error|overloaded/.test(code)) return failure("busy", said);
   return failure("unknown", said);
 }
 
@@ -54,8 +54,10 @@ export class ChatGpt implements Connector {
   #secrets: Secrets;
   #key: () => string | null;
   #at: OpenAiAddresses;
-  /** A client ID that a refused sign-in was given. It is used once more, then plyst registers anew. */
+  /** A client ID that a refused sign-in used. It is used once more, then plyst registers anew. */
   #kept: string | null = null;
+  /** The refresh under way. A refresh token works once, so every caller waits for the same one. */
+  #refreshing: Promise<string | Failure> | null = null;
   timeoutMs = 240_000;
 
   constructor(secrets: Secrets, key: () => string | null = () => null, addresses: OpenAiAddresses = OPENAI) {
@@ -75,16 +77,18 @@ export class ChatGpt implements Connector {
 
   /** One press of "Continue with ChatGPT": fresh secret values, one listener, one exchange of the code. */
   async signIn(steps: SignInSteps): Promise<{ ok: true } | Failure> {
-    let host = this.#secrets.get("chatgpt-host");
-    if (!host) {
-      host = `urn:uuid:${randomUUID()}`;
-      this.#secrets.set("chatgpt-host", host);
-    }
-    const known = this.#kept;
+    const retry = this.#kept;
     this.#kept = null;
     const [state, nonce, verifier] = [24, 24, 48].map((bytes) => base64(randomBytes(bytes)));
     const server = createServer();
     try {
+      let host = this.#secrets.get("chatgpt-host");
+      if (!host) {
+        host = `urn:uuid:${randomUUID()}`;
+        this.#secrets.set("chatgpt-host", host);
+      }
+      // OpenAI's registration of plyst on this computer, kept apart from the tokens so that it lasts.
+      const known = retry ?? this.#secrets.get("chatgpt-client");
       await new Promise<void>((listening, failed) => server.once("error", failed).listen(0, "127.0.0.1", listening));
       const redirect = `http://127.0.0.1:${(server.address() as { port: number }).port}/auth/callback`;
       const query = new URLSearchParams({
@@ -109,9 +113,9 @@ export class ChatGpt implements Connector {
           steps.signal.removeEventListener("abort", stop);
         });
         server.on("request", (request, response) => {
-          const url = new URL(request.url ?? "/", redirect);
+          const url = URL.canParse(request.url ?? "/", redirect) ? new URL(request.url ?? "/", redirect) : null;
           // Another page on this computer cannot finish a sign-in it did not start.
-          if (url.pathname !== "/auth/callback" || url.searchParams.get("state") !== state) {
+          if (url?.pathname !== "/auth/callback" || url.searchParams.get("state") !== state) {
             response.writeHead(404).end();
             return;
           }
@@ -134,7 +138,8 @@ export class ChatGpt implements Connector {
       }));
       const tokens = (await answer.json().catch(() => ({}))) as any;
       if (!answer.ok) {
-        if (!known) this.#kept = clientId;
+        if (!retry) this.#kept = clientId;
+        else if (codeOf(tokens) === "invalid_grant") this.#secrets.set("chatgpt-client", null);
         // Seen on a free account: OpenAI allows the sign-in and refuses this last step.
         return failure(codeOf(tokens) === "invalid_grant" ? "refused" : "unknown", `${answer.status} ${codeOf(tokens)}`);
       }
@@ -147,6 +152,7 @@ export class ChatGpt implements Connector {
         idToken: tokens.id_token,
         until: Date.now() + (tokens.expires_in - 60) * 1000,
       } satisfies SignIn));
+      this.#secrets.set("chatgpt-client", clientId);
       return { ok: true };
     } catch (error) {
       return networkFailure(error);
@@ -182,15 +188,22 @@ export class ChatGpt implements Connector {
     const saved = this.#saved();
     if (!saved) return failure("signed-out");
     if (Date.now() < saved.until) return saved.accessToken;
+    return (this.#refreshing ??= this.#refresh(saved).finally(() => (this.#refreshing = null)));
+  }
+
+  async #refresh(saved: SignIn): Promise<string | Failure> {
     const answer = await fetch(`${this.#at.auth}/oauth/token`, form({
       grant_type: "refresh_token", client_id: saved.clientId, refresh_token: saved.refreshToken, resource: RESOURCE,
     }));
     const tokens = (await answer.json().catch(() => ({}))) as any;
+    // A sign-out or a new sign-in while OpenAI was answering wins over this answer.
+    const same = this.#saved()?.refreshToken === saved.refreshToken;
     if (!answer.ok) {
       if (!DEAD.includes(codeOf(tokens))) return chatGptFailure(answer.status, codeOf(tokens));
-      this.#secrets.set("chatgpt", null);
+      if (same) this.#secrets.set("chatgpt", null);
       return failure("signed-out", codeOf(tokens));
     }
+    if (!same) return failure("signed-out");
     this.#secrets.set("chatgpt", JSON.stringify({
       ...saved,
       accessToken: tokens.access_token,

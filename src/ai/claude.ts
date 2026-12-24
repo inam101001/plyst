@@ -15,16 +15,25 @@ const unsafe = (event: Record<string, any>) =>
   event.type === "system" && event.subtype === "init" &&
   ((event.tools ?? []).some((tool: string) => tool !== ALLOWED_TOOL) || (event.mcp_servers ?? []).length > 0);
 
-const window = (name: Window["name"], usedPercent: number, resets?: number | string): Window => ({
+// A time that cannot be read is left out, never guessed.
+const time = (resets: unknown): string | undefined => {
+  const date = new Date(typeof resets === "number" ? resets * 1000 : typeof resets === "string" ? resets : NaN);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+};
+
+const window = (name: Window["name"], usedPercent: number, resets?: unknown): Window => ({
   name,
   usedPercent: Math.round(usedPercent),
-  resetsAt: resets === undefined || resets === null ? undefined : new Date(typeof resets === "number" ? resets * 1000 : resets).toISOString(),
+  resetsAt: time(resets),
 });
+
+// How long the figures plyst last saw stand in for asking again.
+const FRESH_MS = 5 * 60_000;
 
 /** Both limits come with every answer. */
 export function limitsInAnswer(events: Record<string, any>[]): Left {
   const windows = events.findLast((event) => event.type === "rate_limit_event")?.rate_limit_info?.unifiedWindows;
-  if (!windows?.five_hour || !windows.seven_day) return null;
+  if (!Number.isFinite(windows?.five_hour?.utilization) || !Number.isFinite(windows?.seven_day?.utilization)) return null;
   return [
     window("five-hours", windows.five_hour.utilization * 100, windows.five_hour.resetsAt),
     window("week", windows.seven_day.utilization * 100, windows.seven_day.resetsAt),
@@ -53,7 +62,7 @@ export function claudeFailure(result: Run, events: Record<string, any>[]): Failu
   const limit = events.findLast((event) => event.type === "rate_limit_event")?.rate_limit_info;
   if (error === "rate_limit") {
     return limit?.status === "rejected"
-      ? failure("limit", said, new Date(limit.resetsAt * 1000).toISOString())
+      ? failure("limit", said, time(limit.resetsAt))
       : failure("busy", said);
   }
   if (["oauth_org_not_allowed", "account_on_hold", "billing_error"].includes(error)) return failure("refused", said);
@@ -71,6 +80,7 @@ export class Claude implements Connector {
   /** The newest version of Claude Code that passed plyst's check. */
   #accepted: { read(): string | null; write(version: string): void };
   #left: Left = null;
+  #leftAt = 0;
   timeoutMs = 240_000;
 
   constructor(options: ProgramOptions, accepted: { read(): string | null; write(version: string): void }) {
@@ -117,27 +127,31 @@ export class Claude implements Connector {
     return state.signedIn ? { ok: true } : failure(OFFLINE.test(done.printed) ? "offline" : "signed-out");
   }
 
-  /** Asks `/usage`, which costs nothing and names the tools and sign-in that a run would have. */
-  async #usage(): Promise<{ result: Run; events: Record<string, any>[] } | null> {
-    const result = await this.#program.ask(["-p", "/usage", "--output-format", "stream-json", "--verbose", ...LEAN], 45_000, this.#env());
+  /** Asks `/usage`, which costs nothing, names the tools a run would have and shows a plan's limits. */
+  async #usage(signal?: AbortSignal): Promise<{ result: Run; events: Record<string, any>[] } | null> {
+    const result = await this.#program.ask(["-p", "/usage", "--output-format", "stream-json", "--verbose", ...LEAN], 45_000, this.#env(), signal);
     return result && { result, events: jsonLines(result.stdout) };
   }
 
   /** A version of Claude Code that plyst has not seen must pass before it gets a job. */
-  async #accept(): Promise<Failure | null> {
-    const version = await this.#program.version();
+  async #accept(signal: AbortSignal): Promise<Failure | null> {
+    const version = await this.#program.version(signal);
+    if (signal.aborted) return failure("stopped");
     if (!version) return missing;
     if (version === this.#accepted.read()) return null;
-    const usage = await this.#usage();
+    const usage = await this.#usage(signal);
+    if (signal.aborted) return failure("stopped");
     if (!usage) return missing;
+    const limits = limitsInUsage(usage.events);
     const init = usage.events.find((event) => event.type === "system" && event.subtype === "init");
-    if (!init || unsafe(init)) {
+    // Limits show that the plan sign-in still works. A paid key has none.
+    if (!init || unsafe(init) || (!this.#key() && !limits)) {
       // Signed out, `/usage` only says that it is not available, so the program is asked who is signed in.
       if ((await this.state()).signedIn === false) return failure("signed-out");
       const why = claudeFailure(usage.result, usage.events);
       return why.trouble === "offline" || why.trouble === "signed-out" ? why : failure("needs-update", version);
     }
-    this.#left = limitsInUsage(usage.events);
+    this.#remember(limits);
     this.#accepted.write(version);
     return null;
   }
@@ -145,8 +159,8 @@ export class Claude implements Connector {
   async run(job: Job, signal: AbortSignal): Promise<Reply> {
     const command = this.#program.options.command();
     if (!command) return { ...missing, left: null };
-    const refused = await this.#accept();
-    if (refused) return { ...refused, left: this.#left };
+    const refused = await this.#accept(signal);
+    if (refused) return { ...refused, left: this.#current() };
     let tooMuch = false;
     const result = await run(
       command,
@@ -163,16 +177,31 @@ export class Claude implements Connector {
       },
     );
     const events = jsonLines(result.stdout);
-    this.#left = this.#key() ? null : (limitsInAnswer(events) ?? this.#left);
-    if (tooMuch || events.some(unsafe)) return { ...failure("needs-update", "It started with tools of its own."), left: this.#left };
+    const answered = this.#key() ? null : limitsInAnswer(events);
+    if (answered) this.#remember(answered);
+    const left = answered ?? this.#current();
+    if (tooMuch || events.some(unsafe)) return { ...failure("needs-update", "It started with tools of its own."), left };
     const answer = events.findLast((event) => event.type === "result");
-    if (answer && !answer.is_error && answer.structured_output) return { ok: true, data: answer.structured_output, left: this.#left };
-    return { ...claudeFailure(result, events), left: this.#left };
+    if (answer && !answer.is_error && answer.structured_output) return { ok: true, data: answer.structured_output, left };
+    return { ...claudeFailure(result, events), left };
+  }
+
+  #remember(left: Left): void {
+    this.#left = left;
+    this.#leftAt = Date.now();
+  }
+
+  /** The figures plyst last saw, while they are recent and their windows have not reset. */
+  #current(): Left {
+    const now = Date.now();
+    const holds = now - this.#leftAt < FRESH_MS && this.#left?.every((window) => !window.resetsAt || Date.parse(window.resetsAt) > now);
+    return !this.#key() && holds ? this.#left : null;
   }
 
   async left(): Promise<Left> {
     if (this.#key()) return null;
-    if (this.#left) return this.#left;
+    const current = this.#current();
+    if (current) return current;
     const usage = await this.#usage();
     return usage ? limitsInUsage(usage.events) : null;
   }
