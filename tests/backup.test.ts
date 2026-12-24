@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createInterface } from "node:readline";
 import { after, test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { deriveLock, isWhole, readBackup, WrongPasswordError, writeBackup } from "../src/data/backup-file.ts";
@@ -70,12 +71,19 @@ test("backups taken while another process saves open and match one moment", { ti
   const laptop = computer("laptop");
   const id = laptop.store!.add("job", { title: "Backend developer, Utrecht", note: "" });
   laptop.chooseFolder(folder);
-  const child = spawn(process.execPath, [join(import.meta.dirname, "save-forever.ts"), join(root, "laptop", "plyst.db"), id]);
-  await new Promise((started) => child.stdout.once("data", started));
+  const BURST = 40;
+  const child = spawn(process.execPath, [join(import.meta.dirname, "save-forever.ts"), join(root, "laptop", "plyst.db"), id, String(BURST)]);
+  const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+  const reached = async (line: string) => {
+    for (let next = await lines.next(); next.value !== line; next = await lines.next()) assert.ok(!next.done, "the writer stopped");
+  };
+  await reached("ready");
   let words = 0;
+  let during = 0;
   try {
     for (let round = 0; round < 8; round++) {
-      await new Promise((done) => setTimeout(done, 30));
+      child.stdin.write("go\n");
+      await reached(String(round * BURST + 1));
       laptop.backupNow();
       const copy = join(root, "opened.db");
       writeFileSync(copy, readBackup(join(folder, newest()), null).data);
@@ -88,9 +96,11 @@ test("backups taken while another process saves open and match one moment", { ti
       assert.ok([Math.floor(typed / 5), Math.floor((typed - 1) / 5)].includes(interviews), `${typed} words, ${interviews} interviews`);
       assert.ok(typed >= words);
       words = typed;
+      if (typed < (round + 1) * BURST) during++;
       db.close();
+      await reached(String((round + 1) * BURST));
     }
-    assert.ok(words > 0);
+    assert.ok(during > 0, "no backup was taken while the writer was saving");
   } finally {
     const closed = new Promise((done) => child.on("close", done));
     child.kill("SIGKILL");
