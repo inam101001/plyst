@@ -4,6 +4,10 @@ const { version } = require("./package.json");
 const release = process.env.PLYST_RELEASE === "1";
 const mark = release ? "" : "-test";
 
+// Without this, electron-builder leaves a pull request's Mac build unsigned. The switch exists to
+// keep certificates away from strangers' changes; the ad hoc signature below uses none.
+process.env.CSC_FOR_PULL_REQUEST = "true";
+
 module.exports = {
   appId: "site.applyst.plyst",
   productName: "plyst",
