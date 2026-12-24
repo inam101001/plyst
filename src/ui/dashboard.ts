@@ -135,7 +135,7 @@ function chosenPanel(d: Draw, job: Job): string {
     `<li class="${s.state}"><span class="step">${s.state === "later" ? "" : icon(s.state === "done" ? "ok" : "go")}</span><b>${own(s.name)}</b><span>${own(s.detail)}</span></li>`).join("");
   const met = job.met ? `<span class="met">${esc(d.t("dash.needsMet", { n: job.met[0], of: job.met[1] }))}</span>` : "";
   const talk = d.model.ai ? button(`talk:${job.id}`, icon("talk") + esc(d.t("dash.talk")), "quiet") : "";
-  return `<section class="chosen" aria-label="${esc(d.t("dash.chosen"))}"><div class="who">${mark(job)}<div><b>${own(job.name)}</b><span>${own(job.title)}<br>${own(job.place)}</span></div></div><ul class="steps">${steps}</ul><div class="side">${met}${talk}</div></section>`;
+  return `<section class="chosen" data-scroll="chosen:${esc(job.id)}" aria-label="${esc(d.t("dash.chosen"))}"><div class="who">${mark(job)}<div><b>${own(job.name)}</b><span>${own(job.title)}<br>${own(job.place)}</span></div></div><ul class="steps">${steps}</ul><div class="side">${met}${talk}</div></section>`;
 }
 
 function group(d: Draw, g: Layout, title: string, jobs: Job[], selected: string, note = ""): string {
@@ -162,7 +162,7 @@ export function dashboard(d: Draw, selected: string): string {
   const sheet = (inner: string) => `<div class="sheet" role="group" aria-label="${esc(d.t("dash.timeline"))}">${axis(d, g)}${bands(d, g)}${inner}</div>`;
   const hero = (title: string, text: string, aside = "") => `<div class="hero"><div><h1>${esc(title)}</h1><p>${own(text)}</p></div>${aside}</div>`;
   if (!jobs.length) {
-    return `<div class="scroll">${hero(d.t("dash.emptyTitle"), d.t("dash.emptyText"))}${sheet(`<div class="group"><h3>${esc(d.t("dash.howLine"))}</h3><span>${esc(d.t("dash.example"))}</span></div>${examples(d, g)}`)}</div>`;
+    return `<div class="scroll" data-scroll="dash">${hero(d.t("dash.emptyTitle"), d.t("dash.emptyText"))}${sheet(`<div class="group"><h3>${esc(d.t("dash.howLine"))}</h3><span>${esc(d.t("dash.example"))}</span></div>${examples(d, g)}`)}</div>`;
   }
   const needs = jobs.filter((job) => job.group === "needs");
   const waiting = jobs.filter((job) => job.group === "waiting");
@@ -172,7 +172,7 @@ export function dashboard(d: Draw, selected: string): string {
   const lastNight = night ? `<p class="night">${icon("moon")}${esc(d.t("dash.lastNight", { read: night.read, kept: night.kept }))}</p>` : "";
   const chosen = jobs.find((job) => job.id === selected) ?? jobs[0]!;
   const dots = g.past ? `<span>${esc(d.t("dash.oneDot"))}</span>` : "";
-  return `<div class="scroll">${hero(title, due[0]?.why ?? "", lastNight)}${sheet(group(d, g, d.t("dash.needsYou"), needs, chosen.id) + group(d, g, d.t("dash.waiting"), waiting, chosen.id, dots))}</div>${chosenPanel(d, chosen)}`;
+  return `<div class="scroll" data-scroll="dash">${hero(title, due[0]?.why ?? "", lastNight)}${sheet(group(d, g, d.t("dash.needsYou"), needs, chosen.id) + group(d, g, d.t("dash.waiting"), waiting, chosen.id, dots))}</div>${chosenPanel(d, chosen)}`;
 }
 
 export const dashboardBar = (d: Draw) =>

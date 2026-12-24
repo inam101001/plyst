@@ -1,5 +1,5 @@
 // The window: one view at a time behind the switch at the top left, and Settings over either.
-import { localTimeZone, nextZonedFire, wallAt } from "../shared/calendar.ts";
+import { localTimeZone, wallAt } from "../shared/calendar.ts";
 import { formats } from "../shared/format.ts";
 import { LANGUAGES, words } from "../shared/i18n/index.ts";
 import { resolveLanguage, textDirection } from "../shared/languages.ts";
@@ -16,7 +16,7 @@ import { settingsView, type SettingsPage } from "./settings.ts";
 declare global {
   interface Window {
     plystHost: {
-      start(): Promise<{ settings: Settings; languages: string[]; locale: string; platform: string }>;
+      start(): Promise<{ settings: Settings; languages: string[]; locale: string }>;
       save(settings: Settings): Promise<void>;
       overlay(color: string, symbolColor: string): void;
     };
@@ -50,6 +50,9 @@ const computerSide = (): 0 | 1 => (darkness.matches ? 1 : 0);
 const shownSide = (): 0 | 1 =>
   look.side ?? (settings.side === "system" ? computerSide() : settings.side === "dark" ? 1 : 0);
 const cardInFront = () => model.cards[cardPlace(model.cards, ai)];
+const today = () => wallAt(Date.now(), localTimeZone());
+const dayOf = ({ year, month, day }: ReturnType<typeof today>) => `${year}-${month}-${day}`;
+let drawnDay = "";
 
 function paint(): 0 | 1 {
   const dark = shownSide();
@@ -82,20 +85,23 @@ function render(): void {
   const root = document.documentElement;
   root.lang = tag;
   root.dir = textDirection(tag);
-  root.dataset.platform = host.platform;
   const f = formats(tag, host.locale);
-  const now = wallAt(Date.now(), localTimeZone());
+  const now = today();
+  drawnDay = dayOf(now);
+  // The card in front makes its job the chosen one, so a card put before it cannot take its place.
+  const front = view === "ai" && !ai.cardsDown ? cardInFront() : undefined;
+  if (front) {
+    ai.job = front.job;
+    ai.at = model.cards.indexOf(front);
+  }
   const d: Draw = { t: words(tag, f.number), f, model, today: now, width: document.body.clientWidth };
 
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const key = focused?.dataset.act;
   const caret = focused instanceof HTMLInputElement && focused.type !== "range" ? focused.selectionStart : null;
-  // How far down a person had read belongs to the screen it was on.
-  const screen = page ?? (view === "ai" ? `ai ${cardInFront()?.job}` : "dash");
-  const scrolled = document.body.dataset.screen === screen
-    ? [...document.querySelectorAll(".scroll, .body")].map((e) => e.scrollTop)
-    : [];
-  document.body.dataset.screen = screen;
+  // A scroller's name says what it holds, so how far down a person had read stays with that.
+  const reading = focused?.dataset.scroll;
+  const scrolled = new Map([...document.querySelectorAll<HTMLElement>("[data-scroll]")].map((e) => [e.dataset.scroll, e.scrollTop]));
 
   const bar = page ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d);
   const gear = button("settings", icon("gear"), "round gear", `${named(d.t("top.settings"))} ${page ? 'aria-current="page"' : ""}`);
@@ -109,12 +115,21 @@ function render(): void {
   // Measured against the padding, which is the window buttons' room; scrollWidth does not count it.
   const { left, right } = header.getBoundingClientRect();
   const { paddingLeft, paddingRight } = getComputedStyle(header);
+  const all = header.querySelector(".all");
+  if (all) {
+    const centred = all.getBoundingClientRect();
+    header.classList.toggle("inline", d.width < 620 || [...header.children].some((part) => {
+      const box = part.getBoundingClientRect();
+      return part !== all && box.left < centred.right + 4 && box.right > centred.left - 4;
+    }));
+  }
   header.classList.toggle("tall", [...header.children].some((part) => {
     const box = part.getBoundingClientRect();
     return box.left < left + parseFloat(paddingLeft) - 0.5 || box.right > right - parseFloat(paddingRight) + 0.5;
   }));
 
-  document.querySelectorAll(".scroll, .body").forEach((e, i) => { e.scrollTop = scrolled[i] ?? 0; });
+  document.querySelectorAll<HTMLElement>("[data-scroll]").forEach((e) => { e.scrollTop = scrolled.get(e.dataset.scroll) ?? 0; });
+  if (reading) document.querySelector<HTMLElement>(`[data-scroll="${CSS.escape(reading)}"]`)?.focus({ preventScroll: true });
   if (key) {
     let same = document.querySelector<HTMLElement>(`[data-act="${CSS.escape(key)}"]:not(div)`)
       ?? document.querySelector<HTMLElement>('.toggle [aria-pressed="true"]');
@@ -136,12 +151,12 @@ function fade(): void {
 }
 
 function show(next: "ai" | "dash"): void {
-  if (view === "ai" && !ai.job) ai.job = cardInFront()?.job ?? "";
   view = next;
   page = null;
   ai.allJobs = false;
   if (next === "dash") changed = false;
   render();
+  if (next === "dash") document.querySelector(".ln.on")?.scrollIntoView({ block: "nearest" });
 }
 
 function step(by: number): void {
@@ -325,12 +340,8 @@ window.plyst = {
   show(next, ask) {
     const first = !model.ai && next.ai;
     const before = model;
-    const had = before.cards.some((c) => c.job === ai.job);
-    ai.at = cardPlace(before.cards, ai);
     model = next;
     askAi = ask;
-    // The card in front is gone, so the one now in its place is in front.
-    if (had && view === "ai") ai.job = cardInFront()?.job ?? ai.job;
     if (first && !before.jobs.length) view = "ai";
     if (before.ai && !next.ai) view = "dash";
     if (view === "dash") changed = false;
@@ -339,16 +350,11 @@ window.plyst = {
   },
 };
 
-function redrawAtMidnight(): void {
-  const now = Date.now();
-  setTimeout(() => {
-    render();
-    redrawAtMidnight();
-  }, nextZonedFire(now, 0, 0, localTimeZone()) - now);
-}
-
 render();
-redrawAtMidnight();
+// Looked at every minute: one timer set for midnight stands still while a Mac sleeps.
+setInterval(() => {
+  if (dayOf(today()) !== drawnDay) render();
+}, 60_000);
 // The fonts decide how wide a label is, so the Timeline is measured again once they are in.
 void document.fonts.ready.then(render);
 document.fonts.addEventListener("loadingdone", render);

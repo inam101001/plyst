@@ -45,8 +45,9 @@ function openWindow(): void {
     minHeight: 480,
     backgroundColor: background,
     titleBarStyle: "hidden",
+    // On the Mac the overlay only tells the page where the three buttons stand, on either side.
     ...(process.platform === "darwin"
-      ? { trafficLightPosition: { x: 16, y: 18 } }
+      ? { trafficLightPosition: { x: 16, y: 18 }, titleBarOverlay: { height: BAR } }
       : { titleBarOverlay: { color: background, symbolColor: "#808a9f", height: BAR } }),
     webPreferences: { preload: join(import.meta.dirname, "preload.cjs") },
   });
@@ -63,7 +64,6 @@ function serve(): void {
     languages: app.getPreferredSystemLanguages(),
     // The regional format the person set, which names their country, not their language.
     locale: app.getSystemLocale(),
-    platform: process.platform,
   }));
   ipcMain.handle("plyst:save", (_event, value: unknown) => saveSettings(value));
   ipcMain.on("plyst:overlay", (event, color: string, symbolColor: string) => {

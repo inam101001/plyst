@@ -48,5 +48,5 @@ function languagePage(d: Draw, settings: Settings): string {
 
 export function settingsView(d: Draw, page: SettingsPage, settings: Settings, look: Look, dark: 0 | 1, canWish: boolean): string {
   const nav = (id: SettingsPage, key: Key) => button(`page-of:${id}`, esc(d.t(key)), "", id === page ? 'aria-current="page"' : "");
-  return `<div class="scroll"><div class="settings"><nav aria-label="${esc(d.t("settings.title"))}">${button("done", icon("back") + esc(d.t("settings.done")))}${nav("look", "settings.look")}${nav("language", "settings.language")}</nav><div class="pane">${page === "look" ? lookPage(d, settings, look, dark, canWish) : languagePage(d, settings)}</div></div></div>`;
+  return `<div class="scroll" data-scroll="settings:${page}"><div class="settings"><nav aria-label="${esc(d.t("settings.title"))}">${button("done", icon("back") + esc(d.t("settings.done")))}${nav("look", "settings.look")}${nav("language", "settings.language")}</nav><div class="pane">${page === "look" ? lookPage(d, settings, look, dark, canWish) : languagePage(d, settings)}</div></div></div>`;
 }

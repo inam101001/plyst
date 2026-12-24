@@ -42,8 +42,8 @@ async function open(folder = profile(), args: string[] = [], at?: string): Promi
 const fill = (page: Page, model: Model = sample, wish = "") =>
   page.evaluate(([m, reply]) => window.plyst.show(m, async () => reply), [model, wish] as const);
 
-async function resize(app: ElectronApplication, page: Page, width: number): Promise<void> {
-  await app.evaluate(({ BrowserWindow }, w) => BrowserWindow.getAllWindows()[0]!.setContentSize(w, 760), width);
+async function resize(app: ElectronApplication, page: Page, width: number, height = 760): Promise<void> {
+  await app.evaluate(({ BrowserWindow }, [w, h]) => BrowserWindow.getAllWindows()[0]!.setContentSize(w, h), [width, height] as const);
   await page.waitForFunction((w) => Math.abs(innerWidth - w) <= 2, width);
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
 }
@@ -102,6 +102,17 @@ const underButtons = (page: Page) =>
         return box.top < room.bottom && (box.left < room.left - 1 || box.right > room.right + 1);
       })
       .map((e) => e.dataset.act);
+  });
+
+/** Pairs of the bar's controls that lie on each other. */
+const onEachOther = (page: Page) =>
+  page.evaluate(() => {
+    const parts = [...document.querySelectorAll<HTMLElement>(".bar button")].filter((e) => !e.closest(".menu") && e.getClientRects().length);
+    return parts.flatMap((a, i) => parts.slice(i + 1).flatMap((b) => {
+      const x = a.getBoundingClientRect();
+      const y = b.getBoundingClientRect();
+      return x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1 ? [`${a.dataset.act} on ${b.dataset.act}`] : [];
+    }));
   });
 
 const view = (page: Page) => page.locator("main").getAttribute("class");
@@ -173,12 +184,14 @@ test("the bar stays clear of the window's buttons in every language, on either s
     const { app, page } = await open(folder, [...args]);
     try {
       await fill(page);
-      for (const width of [480, 600, 1012]) {
+      // At 640, "All jobs" centred on the window would lie on the switch of a mirrored bar.
+      for (const width of [480, 600, 640, 1012]) {
         await resize(app, page, width);
         for (const half of ["ai", "dash"]) {
           await press(page, `view:${half}`);
           const name = `bar-${language}${args.join("")}-${half}-${width}`;
           bad.push(...(await underButtons(page)).map((act) => `${name}: ${act}`));
+          bad.push(...(await onEachOther(page)).map((pair) => `${name}: ${pair}`));
           if (width === 480) bad.push(...(await faults(page)).map((fault) => `${name}: ${fault}`));
           await shot(page, name);
         }
@@ -361,6 +374,8 @@ test("with reduced motion the figure stands still and a new theme cuts in", asyn
     assert.equal(await fades("dusk"), true);
 
     await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    // The page hears of the change in its next frame; before that the figure may still turn.
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
     const still = await lines();
     await page.evaluate(() => new Promise((done) => setTimeout(done, 400)));
     assert.equal(await lines(), still);
@@ -571,15 +586,90 @@ test("close events keep their labels apart, today counts as no days and one pay 
 });
 
 // Check 5: dates follow the person's own calendar day, also in a window left open overnight.
-test("a window left open past midnight shows the new day", async () => {
-  const { app, page } = await open(profile(), [], "2027-01-05T23:59:30");
+test("a window left open while the computer slept shows the new day within a minute", async () => {
+  const { app, page } = await open(profile(), [], "2027-01-05T09:30:00");
   try {
     await fill(page);
     await press(page, "view:dash");
     const today = () => page.locator(".ax-now i").textContent();
     assert.match((await today())!, /5/);
-    await page.clock.fastForward("02:00");
+    // The clock moves on with no timer run, as after a night asleep.
+    await page.clock.setSystemTime(new Date("2027-01-06T08:00:00"));
+    await page.clock.runFor("01:00");
     assert.match((await today())!, /6/);
+  } finally {
+    await app.close();
+  }
+});
+
+// The approved drawing of the AI view: the top card's job is the chosen one, so an update never
+// swaps the open card, also before the person has chosen anything.
+test("an untouched card stays in front when a new one is put before it", async () => {
+  const { app, page } = await open();
+  try {
+    await fill(page);
+    const front = () => page.locator(".card .job-link").textContent();
+    const chosen = () => page.locator(".nm[aria-current]").getAttribute("data-act");
+    assert.equal(await front(), "Halden Rail");
+    const again = { job: "lindqvist", by: "writer" as const, title: "Write again to Lindqvist Audio?", fits: [], actions: ["Write"] };
+    await fill(page, { ...sample, cards: [again, ...sample.cards] });
+    assert.equal(await front(), "Halden Rail");
+
+    // A waiting job has no card here: the AI view shows another, and that one is then chosen.
+    await fill(page);
+    await page.keyboard.press("Control+Tab");
+    await press(page, "select:lindqvist");
+    await page.keyboard.press("Control+Tab");
+    const shown = await front();
+    await fill(page, { ...sample, cards: [again, ...sample.cards].filter((card) => card.job !== "lindqvist") });
+    assert.equal(await front(), shown);
+    await page.keyboard.press("Control+Tab");
+    assert.equal(await chosen(), "select:halden");
+  } finally {
+    await app.close();
+  }
+});
+
+/** The sample search with many more applications waiting for an answer. */
+const long: Model = {
+  ...sample,
+  jobs: [...sample.jobs, ...Array.from({ length: 20 }, (_, i) => ({ ...sample.jobs.at(-1)!, id: `more-${i}`, name: `Fernbach ${i + 2}` }))],
+};
+
+// The approved drawings: an update from the AI redraws the view and leaves the person's place.
+test("an update keeps each list where it was read, and the keyboard in the card", async () => {
+  const { app, page } = await open();
+  try {
+    await fill(page, long);
+    await resize(app, page, 1012, 480);
+    await press(page, "alljobs");
+    const places = () => page.evaluate(() => [".panel.jobs", ".menu", ".card .body"].map((s) => document.querySelector(s)!.scrollTop));
+    await page.evaluate(() => [".panel.jobs", ".menu", ".card .body"].forEach((s) => { document.querySelector(s)!.scrollTop = 60; }));
+    await page.locator(".card .body").focus();
+    const before = await places();
+    assert.ok(before.every((top) => top > 0), `each list scrolls: ${before}`);
+    await fill(page, { ...long, activity: [{ age: "1m", text: "One more ad read" }] });
+    assert.deepEqual(await places(), before);
+    assert.equal(await page.evaluate(() => document.activeElement?.className), "body");
+  } finally {
+    await app.close();
+  }
+});
+
+// The approved drawings of both views: the dashboard opens with the job chosen and in sight.
+test("showing a job's line brings it into sight in a long list", async () => {
+  const { app, page } = await open();
+  try {
+    await fill(page, long);
+    await resize(app, page, 1012, 480);
+    await press(page, "alljobs");
+    await press(page, "line:more-19");
+    const seen = await page.evaluate(() => {
+      const list = document.querySelector(".scroll")!.getBoundingClientRect();
+      const line = document.querySelector(".ln.on")!.getBoundingClientRect();
+      return line.top >= list.top && line.bottom <= list.bottom + 1;
+    });
+    assert.ok(seen, "the chosen line is outside the list's window");
   } finally {
     await app.close();
   }

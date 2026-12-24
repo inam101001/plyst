@@ -53,7 +53,7 @@ function card(d: Draw, state: AiState, item: Card, width: number): string {
   const actions = item.actions
     .map((label, i) => button(`choose:${i}`, `${own(label)}${i < 2 ? `<kbd dir="ltr">Ctrl+${i + 1}</kbd>` : ""}`, i ? "outline" : "fill"))
     .reverse().join("");
-  return `<article class="card" aria-labelledby="card-title"><header><span class="badge">${esc(d.t("ai.decision"))}</span>${button(`line:${job.id}`, own(job.name), "job-link")}<span class="by">· ${own(item.by)}</span><span class="tools">${tool("point", "point", d.t("ai.point"))}${tool("find", "find", d.t("ai.find"))}${tool("bigger", state.bigger ? "less" : "more", d.t(state.bigger ? "ai.smaller" : "ai.bigger"))}${tool("cards:down", "min", d.t("ai.putDown"))}</span></header><h1 id="card-title">${own(item.title)}</h1>${strip(d, job, width - 40)}<div class="body" tabindex="0" role="group" aria-labelledby="card-title"><p><bdi>${esc(job.title)}, ${esc(job.place)}${esc(pay)}</bdi></p><h2>${esc(d.t("ai.fits"))}</h2><ul class="fits">${fits}</ul>${question}</div><div class="add">${icon("clip")}<input data-act="add" maxlength="4000" aria-label="${esc(d.t("ai.addLabel"))}" placeholder="${esc(d.t("ai.add"))}" value="${esc(state.added[item.job] ?? "")}"><kbd dir="ltr">Ctrl+Shift+L</kbd></div><footer><div class="facts"><span>${job.met ? esc(d.t("dash.needsMet", { n: job.met[0], of: job.met[1] })) : ""}</span>${button(`line:${job.id}`, esc(d.t("ai.showLine")), "text")}</div><div class="actions">${actions}${button("chat", icon("chat") + esc(d.t("ai.chat")), "ghost")}</div></footer></article>`;
+  return `<article class="card" aria-labelledby="card-title"><header><span class="badge">${esc(d.t("ai.decision"))}</span>${button(`line:${job.id}`, own(job.name), "job-link")}<span class="by">· ${own(item.by)}</span><span class="tools">${tool("point", "point", d.t("ai.point"))}${tool("find", "find", d.t("ai.find"))}${tool("bigger", state.bigger ? "less" : "more", d.t(state.bigger ? "ai.smaller" : "ai.bigger"))}${tool("cards:down", "min", d.t("ai.putDown"))}</span></header><h1 id="card-title">${own(item.title)}</h1>${strip(d, job, width - 40)}<div class="body" data-scroll="card:${esc(job.id)}" tabindex="0" role="group" aria-labelledby="card-title"><p><bdi>${esc(job.title)}, ${esc(job.place)}${esc(pay)}</bdi></p><h2>${esc(d.t("ai.fits"))}</h2><ul class="fits">${fits}</ul>${question}</div><div class="add">${icon("clip")}<input data-act="add" maxlength="4000" aria-label="${esc(d.t("ai.addLabel"))}" placeholder="${esc(d.t("ai.add"))}" value="${esc(state.added[item.job] ?? "")}"><kbd dir="ltr">Ctrl+Shift+L</kbd></div><footer><div class="facts"><span>${job.met ? esc(d.t("dash.needsMet", { n: job.met[0], of: job.met[1] })) : ""}</span>${button(`line:${job.id}`, esc(d.t("ai.showLine")), "text")}</div><div class="actions">${actions}${button("chat", icon("chat") + esc(d.t("ai.chat")), "ghost")}</div></footer></article>`;
 }
 
 function pager(d: Draw, state: AiState): string {
@@ -71,7 +71,7 @@ const home = (d: Draw) =>
     .join("")}</ul></div></div>`;
 
 function panel(id: "activity" | "jobs", title: string, summary: string, open: boolean, body: string): string {
-  return `<aside class="panel ${id}${open ? " open" : ""}" aria-label="${esc(title)}">${button(`panel:${id}`, `<b>${esc(title)}</b>${open ? "" : `<span>${esc(summary)}</span>`}${icon(open ? "down" : "up")}`, "head", `aria-expanded="${open}"`)}${open ? body : ""}</aside>`;
+  return `<aside data-scroll="${id}" class="panel ${id}${open ? " open" : ""}" aria-label="${esc(title)}">${button(`panel:${id}`, `<b>${esc(title)}</b>${open ? "" : `<span>${esc(summary)}</span>`}${icon(open ? "down" : "up")}`, "head", `aria-expanded="${open}"`)}${open ? body : ""}</aside>`;
 }
 
 function jobsList(d: Draw, current: string): string {
@@ -92,7 +92,7 @@ function jobsList(d: Draw, current: string): string {
 export function aiView(d: Draw, state: AiState): string {
   const { model, width, t } = d;
   if (!model.ai) {
-    return `<div class="ai gate"><div class="gate-in">${figure(false)}<h1>${esc(t("ai.needsTitle"))}</h1><ul class="fits one"><li>${icon("ok")}<span>${esc(t("ai.without"))}</span></li><li>${icon("no")}<span>${esc(t("ai.needs"))}</span></li></ul><p class="later">${esc(t("ai.later"))}</p><p class="actions">${button("view:dash", esc(t("ai.back")), "fill")}</p></div><div class="box off"><input disabled aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.messageOff"))}"></div></div>`;
+    return `<div class="ai gate"><div class="gate-in" data-scroll="gate">${figure(false)}<h1>${esc(t("ai.needsTitle"))}</h1><ul class="fits one"><li>${icon("ok")}<span>${esc(t("ai.without"))}</span></li><li>${icon("no")}<span>${esc(t("ai.needs"))}</span></li></ul><p class="later">${esc(t("ai.later"))}</p><p class="actions">${button("view:dash", esc(t("ai.back")), "fill")}</p></div><div class="box off"><input disabled aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.messageOff"))}"></div></div>`;
   }
   const folded = width < WIDE || state.bigger;
   const rail = folded ? 0 : Math.min(Math.max(300, Math.round(width * 0.2)), Math.floor((width - 560) / 2));
@@ -114,7 +114,7 @@ export function aiBar(d: Draw, state: AiState): string {
   if (!ai || !jobs.length) return "";
   const count = cards.length ? `<span class="count"><i class="sig ask" aria-hidden="true"></i>${esc(d.f.number(cards.length))}</span>` : "";
   const menu = state.allJobs
-    ? `<div class="menu">${jobs.map((j) => {
+    ? `<div class="menu" data-scroll="menu">${jobs.map((j) => {
       const waits = cards.some((c) => c.job === j.id);
       return button(`${waits ? "open" : "line"}:${j.id}`, `<span>${own(j.name)}</span><i class="sig ${waits ? "ask" : "wait"}" aria-hidden="true"></i>`);
     }).join("")}</div>`
