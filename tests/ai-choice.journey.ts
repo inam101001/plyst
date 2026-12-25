@@ -120,7 +120,7 @@ test("a paid key connects an AI, stays encrypted, and a second company is asked 
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
     assert.deepEqual([choice(profile).main, choice(profile).agreed], ["chatgpt", ["chatgpt"]]);
     // The planets are drawn from this list, which is there on a computer that cannot draw them.
-    assert.deepEqual(await page.locator(".said-only li").allTextContents(), ["Search: free", "Writer: free", "Checker: free", "Builder: free"]);
+    assert.deepEqual(await page.locator(".said-only li").allTextContents(), (["search", "writer", "checker", "builder"] as const).map((helper) => `${say(`helper.${helper}`)}: ${say("helper.free")}`));
 
     await press(page, say("top.settings"));
     await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));

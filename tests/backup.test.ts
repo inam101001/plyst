@@ -18,6 +18,7 @@ import { DatabaseSync } from "node:sqlite";
 import { deriveLock, isWhole, readBackup, WrongPasswordError, writeBackup } from "../src/data/backup-file.ts";
 import { Session, type Vault } from "../src/data/session.ts";
 import { LookingOnlyError, Store } from "../src/data/store.ts";
+import { en } from "../src/shared/i18n/en.ts";
 
 const work = mkdtempSync(join(tmpdir(), "plyst-backup-"));
 const open: Session[] = [];
@@ -316,7 +317,7 @@ test("a backup from a newer plyst is refused, and nothing in the folder changes"
   laptop.store!.lookingOnly = false;
   assert.equal(laptop.look(), "update");
   assert.throws(() => laptop.backupNow());
-  assert.throws(() => laptop.continueWith(newest()), /Update plyst/);
+  assert.throws(() => laptop.continueWith(newest()), { message: en["error.updateFirst"] });
   laptop.backupIfChanged();
   assert.deepEqual(digest(), before);
 });

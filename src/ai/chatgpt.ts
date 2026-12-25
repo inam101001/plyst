@@ -120,7 +120,7 @@ export class ChatGpt implements Connector {
             return;
           }
           response.writeHead(200, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", connection: "close" });
-          response.end("You can close this page and go back to plyst.");
+          response.end("You can now close this page and return to plyst.");
           done(url.searchParams);
         });
         if (steps.signal.aborted) stop();

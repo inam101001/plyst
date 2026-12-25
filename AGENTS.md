@@ -29,6 +29,17 @@ npm run try:win     # or try:mac: installs or unpacks the built app and opens it
 
 CI also scans the whole history for secrets with [gitleaks](https://github.com/gitleaks/gitleaks). The whole CI run has to stay within five minutes.
 
+## Writing
+
+These rules cover every text a person reads: headings, lines, details, buttons, messages, errors, empty states, settings, the installers, the download website and what the AI says in the app, in every language plyst offers.
+
+- Write proper business language: professional, correct, polite and clear. No slang, jokes or chatty phrases.
+- Keep it short and easy for people whose first language is not English. Buttons and labels have little room: check them at 480 pixels.
+- Use the formal address where a language has one: Sie in German, vous in French, usted in Spanish. Brazilian Portuguese uses você.
+- In English, say "Please" when asking a person to fix or retry something. Other languages follow their own business custom.
+- A person's own words, job ads and quotes stay as they are. So do another company's required words, such as OpenAI's for ChatGPT.
+- A change to `en.ts` changes the eight translations in the same pull request.
+
 ## Rules
 
 - **Dependencies.** Every dependency needs an open licence that fits AGPL 3.0. `scripts/check-licences.ts` holds the allowed list; add a licence only after reading it. The Claude Agent SDK and OpenAI's Sign in with ChatGPT DevKit are never added.

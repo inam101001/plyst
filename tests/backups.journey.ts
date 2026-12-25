@@ -1,4 +1,4 @@
-// Intent (the ask for plyst's backups): backups go to a folder the person picks; "Continue here"
+// Intent (the ask for plyst's backups): backups go to a folder the person picks; en["backups.continueHere"]
 // moves the work to another computer; two computers that both changed data are asked about; a
 // half-copied backup is refused and the last good one offered; a locked backup cannot be read
 // without the password, and the app says a lost password cannot be recovered; an older app refuses
@@ -16,6 +16,14 @@ import { setTimeout as pause } from "node:timers/promises";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
 import { readBackup } from "../src/data/backup-file.ts";
 import { Store } from "../src/data/store.ts";
+import { en } from "../src/shared/i18n/en.ts";
+
+const say = (key: keyof typeof en, values: Record<string, string>) =>
+  (en[key] as string).replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
+const literally = (words: string) => words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// A catalogue text up to, or after, the value plyst puts into it.
+const starts = (key: keyof typeof en) => new RegExp(`^${literally((en[key] as string).split("{")[0]!)}`);
+const ends = (key: keyof typeof en) => new RegExp(`${literally((en[key] as string).split("}").at(-1)!)}$`);
 
 test("backups between computers, in the packaged app", { timeout: 180_000 }, async () => {
   const work = mkdtempSync(join(tmpdir(), "plyst-journey-"));
@@ -34,9 +42,9 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
 
   // Backups is a page of Settings. It opens by itself when it needs the person; otherwise by two presses.
   const settings = async (page: Page) => {
-    await page.getByRole("button", { name: "Settings" }).click();
-    await page.getByRole("button", { name: "Backups", exact: true }).click();
-    await page.getByRole("heading", { name: "Backups" }).waitFor();
+    await page.getByRole("button", { name: en["settings.title"] }).click();
+    await page.getByRole("button", { name: en["settings.backups"], exact: true }).click();
+    await page.getByRole("heading", { name: en["settings.backups"] }).waitFor();
   };
   async function start(computer: string, ready = settings): Promise<{ app: ElectronApplication; page: Page }> {
     // The question a first start asks is answered, so that the window opens on its views.
@@ -69,9 +77,9 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
   try {
     // A first day with nothing saved yet has no backup, and nothing to warn about.
     const first = await start("first");
-    await button(first.page, "Choose a folder").click();
-    await text(first.page, /^Folder:/);
-    assert.equal(await first.page.getByText(/more than 7 days/).count(), 0);
+    await button(first.page, en["backups.choose"]).click();
+    await text(first.page, starts("backups.folder"));
+    assert.equal(await first.page.getByText(en["backups.overdue"]).count(), 0);
     await stop(first.app);
     assert.equal(backups().length, 0);
 
@@ -79,12 +87,12 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     mkdirSync(join(work, "old folder"));
     writeFileSync(join(work, "overdue", "data", "this-computer.json"), JSON.stringify({ folder: join(work, "old folder"), lastBackup: "2026-01-01T09:00:00.000Z" }));
     const overdue = await start("overdue");
-    await text(overdue.page, "There has been no backup for more than 7 days.");
+    await text(overdue.page, en["backups.overdue"]);
     await stop(overdue.app);
 
     // A data file that cannot be opened at all still gives a window that says so.
     mkdirSync(join(work, "unopenable", "data", "plyst.db"), { recursive: true });
-    const unopenable = await start("unopenable", (page) => page.getByRole("alert").getByText("The data file cannot be opened right now.").waitFor());
+    const unopenable = await start("unopenable", (page) => page.getByRole("alert").getByText(en["error.notNow"]).waitFor());
     await shot(unopenable.page, "00-cannot-open");
     await stop(unopenable.app);
 
@@ -93,10 +101,10 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
       store.add("contact", { name: "Ana Moreno", role: "Recruiter" });
     });
     let laptop = await start("laptop");
-    await text(laptop.page, /No backup folder/);
+    await text(laptop.page, en["backups.noFolder"]);
     await shot(laptop.page, "01-no-folder");
-    await button(laptop.page, "Choose a folder").click();
-    await text(laptop.page, /^Last backup from this computer:/);
+    await button(laptop.page, en["backups.choose"]).click();
+    await text(laptop.page, starts("backups.last"));
     await shot(laptop.page, "02-folder-picked");
     assert.equal(backups().length, 1);
 
@@ -108,36 +116,36 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     opened.close();
 
     let desk = await start("desk");
-    await button(desk.page, "Choose a folder").click();
-    await text(desk.page, /is working$/);
-    await text(desk.page, "On this computer: job: 1, contact: 1");
+    await button(desk.page, en["backups.choose"]).click();
+    await text(desk.page, ends("backups.working"));
+    await text(desk.page, say("backups.onComputer", { list: `${en["kind.job"]}: 1, ${en["kind.contact"]}: 1` }));
     await shot(desk.page, "03-only-looking");
 
     // Both change: the laptop saves while closed, and the desk computer takes over.
     await stop(laptop.app);
     save("laptop", (store) => store.set(store.list("job")[0].id, { note: "Ask about salary" }));
-    await button(desk.page, "Continue here").click();
-    await button(desk.page, "Back up now").waitFor();
+    await button(desk.page, en["backups.continueHere"]).click();
+    await button(desk.page, en["backups.now"]).waitFor();
     await stop(desk.app);
     save("desk", (store) => store.add("contact", { name: "Priya Nair", role: "Hiring manager" }));
     laptop = await start("laptop");
-    await text(laptop.page, "Two versions. Which one should plyst continue with?");
-    await text(laptop.page, "Changed: job “Backend developer, Utrecht”");
+    await text(laptop.page, en["backups.two"]);
+    await text(laptop.page, say("diff.changed", { item: say("diff.item", { kind: en["kind.job"], name: "Backend developer, Utrecht" }) }));
     await shot(laptop.page, "04-both-changed");
-    await button(laptop.page, "Keep this computer's version").click();
-    await text(laptop.page, /kept version/);
+    await button(laptop.page, en["backups.keepMine"]).click();
+    await text(laptop.page, en["backups.noteKept"]);
     await shot(laptop.page, "05-kept-one-kept-the-other");
 
     // The desk computer added a contact it never backed up, so it asks instead of taking over.
     desk = await start("desk");
-    await text(desk.page, "Two versions. Which one should plyst continue with?");
-    await text(desk.page, "On this computer: job: 1, contact: 2");
-    await text(desk.page, "Only on this computer: contact “Priya Nair”");
+    await text(desk.page, en["backups.two"]);
+    await text(desk.page, say("backups.onComputer", { list: `${en["kind.job"]}: 1, ${en["kind.contact"]}: 2` }));
+    await text(desk.page, say("diff.here", { item: say("diff.item", { kind: en["kind.contact"], name: "Priya Nair" }) }));
     await stop(desk.app);
 
     // A half-copied newest backup, met by a computer that has nothing yet.
     const had = new Set(backups());
-    await button(laptop.page, "Back up now").click();
+    await button(laptop.page, en["backups.now"]).click();
     // The press returns before the file is there.
     let newest: string | undefined;
     for (const end = Date.now() + 30_000; !newest && Date.now() < end; await pause(50)) newest = backups().find((name) => !had.has(name));
@@ -146,24 +154,24 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     await stop(laptop.app);
     writeFileSync(join(folder, newest), whole.subarray(0, Math.floor(whole.length * 0.7)));
     const spare = await start("spare");
-    await button(spare.page, "Choose a folder").click();
-    await text(spare.page, "The newest backup cannot be read");
+    await button(spare.page, en["backups.choose"]).click();
+    await text(spare.page, en["backups.unreadable"]);
     await shot(spare.page, "06-half-copied");
-    await button(spare.page, /^Open the last good backup/).click();
-    await text(spare.page, /On this computer:/);
+    await button(spare.page, starts("backups.openLastGood")).click();
+    await text(spare.page, starts("backups.onComputer"));
     await shot(spare.page, "07-last-good-opened");
 
     // Locked with a password, through the system's own protected storage.
-    await spare.page.getByLabel("Password", { exact: true }).fill("correct horse battery");
-    await spare.page.getByLabel("Type it again").fill("correct horse battery");
-    await button(spare.page, "Lock backups").click();
+    await spare.page.getByLabel(en["backups.password"], { exact: true }).fill("correct horse battery");
+    await spare.page.getByLabel(en["backups.again"]).fill("correct horse battery");
+    await button(spare.page, en["backups.lockBackups"]).click();
     // The half-copied file cannot be rewritten, and the screen names it until it is gone.
-    await text(spare.page, "On, but your password does not lock these files in the folder:");
+    await text(spare.page, en["backups.notLocked"]);
     await text(spare.page, newest);
     await shot(spare.page, "08a-not-locked");
     rmSync(join(folder, newest));
-    await text(spare.page, "On. Backups can only be read with your password.");
-    await text(spare.page, /cannot recover a lost password/);
+    await text(spare.page, en["backups.lockOn"]);
+    await text(spare.page, en["backups.lost"]);
     await shot(spare.page, "08-lock-on");
     // The smallest window plyst has.
     await spare.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(480, 800));
@@ -177,17 +185,17 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     }
 
     const other = await start("other");
-    await button(other.page, "Choose a folder").click();
-    await text(other.page, "The newest backup is locked");
-    await text(other.page, /cannot recover a lost password/);
+    await button(other.page, en["backups.choose"]).click();
+    await text(other.page, en["backups.locked"]);
+    await text(other.page, en["backups.lost"]);
     await shot(other.page, "09-locked");
-    await other.page.getByLabel("Backup password").fill("wrong horse battery");
-    await button(other.page, "Unlock").click();
-    await text(other.page, "That password does not open this backup.");
+    await other.page.getByLabel(en["backups.backupPassword"]).fill("wrong horse battery");
+    await button(other.page, en["backups.unlock"]).click();
+    await text(other.page, en["error.wrong"]);
     await shot(other.page, "10-wrong-password");
-    await other.page.getByLabel("Backup password").fill("correct horse battery");
-    await button(other.page, "Unlock").click();
-    await text(other.page, /is working$/);
+    await other.page.getByLabel(en["backups.backupPassword"]).fill("correct horse battery");
+    await button(other.page, en["backups.unlock"]).click();
+    await text(other.page, ends("backups.working"));
     await stop(other.app);
 
     // Data saved by a newer plyst.
@@ -199,7 +207,7 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     const digest = () => createHash("sha256").update(readFileSync(data)).digest("hex");
     const before = digest();
     const newer = await start("newer");
-    await text(newer.page, /saved by a newer plyst/);
+    await text(newer.page, en["backups.newerData"]);
     await shot(newer.page, "11-newer-data");
     await stop(newer.app);
     assert.equal(digest(), before);

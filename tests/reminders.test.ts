@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Entry } from "../src/shared/applications.ts";
 import { formats } from "../src/shared/format.ts";
+import { en } from "../src/shared/i18n/en.ts";
 import { words } from "../src/shared/i18n/index.ts";
 import { dueReminders } from "../src/shared/reminders.ts";
 
@@ -80,7 +81,7 @@ test("after 10 days of silence plyst asks once, and counts afresh from the next 
   const sent = job({ sent: "2027-01-05" });
   const shown = new Set<string>();
   const seen = shownAt([sent], [["2027-01-15T08:59:00+01:00"], ["2027-01-15T09:00:00+01:00"], ["2027-01-25T09:00:00+01:00"]], shown);
-  assert.deepEqual(seen, [[], ["No reply from Halden Logistics: 10 days without a reply. Ask them?"], []]);
+  assert.deepEqual(seen, [[], [`${en["remind.silent"].replace("{name}", "Halden Logistics")}: ${en["remind.silentBody"].other.replace("{n}", "10")}`], []]);
 
   const written = job({ sent: "2027-01-05", followed: "2027-01-25" });
   assert.deepEqual(shownAt([written], [["2027-02-03T09:00:00+01:00"], ["2027-02-04T09:00:00+01:00"]], shown).map((list) => list.length), [0, 1]);

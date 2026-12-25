@@ -176,7 +176,7 @@ test("every screen in Arabic, Hindi and Japanese is whole, mirrored for Arabic, 
   const { app, page } = await open(folder);
   try {
     const bad: string[] = [];
-    for (const [language, family, helper] of [["ar", "Noto Sans Arabic Variable", "الباحث"], ["hi", "Noto Sans Devanagari Variable", "खोजी"], ["ja", "Noto Sans JP Variable", "検索係"]] as const) {
+    for (const [language, family] of [["ar", "Noto Sans Arabic Variable"], ["hi", "Noto Sans Devanagari Variable"], ["ja", "Noto Sans JP Variable"]] as const) {
       await resize(app, page, 1012);
       await press(page, "settings");
       await press(page, "page-of:language");
@@ -195,7 +195,7 @@ test("every screen in Arabic, Hindi and Japanese is whole, mirrored for Arabic, 
             const name = `${language}-${filled ? "jobs" : "empty"}-${screen.replace(":", "-")}-${width}`;
             bad.push(...(await faults(page)).map((fault) => `${name}: ${fault}`));
             // The goal: every text comes from the catalogue, the card's helper among them.
-            if (filled && screen === "view:ai") assert.equal(await page.locator(".card .by").textContent(), `· ${helper}`);
+            if (filled && screen === "view:ai") assert.equal(await page.locator(".card .by").textContent(), `· ${CATALOGUES[language]["helper.search"]}`);
             await shot(page, name);
           }
         }
@@ -632,7 +632,7 @@ test("close events keep their labels apart, today counts as no days and one pay 
     assert.match((await page.locator('.panel.jobs [data-act="line:kopra"] .key').textContent())!, /^0/);
     await resize(app, page, 1012);
     await press(page, "view:dash");
-    assert.equal(await page.locator('[data-act="select:kopra"] .silent').textContent(), "0 days silent");
+    assert.equal(await page.locator('[data-act="select:kopra"] .silent').textContent(), en["dash.silent"].other.replace("{n}", "0"));
     const line = page.locator('.track[data-act="select:halden"]');
     const boxes = await line.locator(".label").evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect()).map((box) => [box.left, box.right]));
     assert.ok(boxes.length > 0 && boxes.every((box, i) => i === 0 || box[0]! >= boxes[i - 1]![1]!), `labels at ${JSON.stringify(boxes)}`);

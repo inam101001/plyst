@@ -102,7 +102,7 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 - Both views share one set of colours and typefaces (Space Grotesk and JetBrains Mono).
 - Themes: ready-made ones, sliders, and a theme made from a wish in words. A theme changes colours only, keeps every word readable, and never changes how a CV or letter looks.
 - The smallest window is 480 pixels wide.
-- A theme made from a wish needs an AI. Every other part of Settings works without one. Nothing a wish or a slider makes is saved before "Keep it".
+- A theme made from a wish needs an AI. Every other part of Settings works without one. Nothing a wish or a slider makes is saved before "Save theme".
 - The first start takes three steps: which AI, your CV, one job you like.
 - People can ask for small extra views. They run closed off: a copy of job names, places and pay, no CV, letter, mail or contact, and no internet.
 - People can connect mail and a calendar. plyst never sends or deletes a mail on its own.

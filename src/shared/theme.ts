@@ -227,7 +227,7 @@ export function wishRequest(words: string, current: Theme): string {
   const { d, l, c, h, a, k, s } = current;
   const now = { side: d ? "dark" : "light", lightness: l, tint: c, tintHue: h, accentHue: a, accentStrength: k, strength: s };
   return [
-    "Answer with one JSON object and nothing else, with these fields: name (at most 40 characters),",
+    "Answer with one JSON object and nothing else, with these fields: name (at most 40 characters, in plain professional words),",
     'side ("light" or "dark"), background (#rrggbb), accent (#rrggbb), strength (0 to 1).',
     `The theme on screen is: ${JSON.stringify(now)}.`,
     `The person wishes: ${JSON.stringify(words.slice(0, 200))}`,
