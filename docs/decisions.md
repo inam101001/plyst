@@ -94,7 +94,7 @@ These pages can be read as not allowing what plyst does with a person's subscrip
 ## Writing and applying
 
 - Nothing is invented in a CV or a letter. Every sentence about the person rests on a fact they confirmed, and plain code checks that. No proof is asked of the person.
-- Each AI must pass the same test letters before plyst offers it for writing.
+- plyst offers all four AIs for writing. A release waits until Claude invents nothing in the test letters (`scripts/test-letters.ts`). Google, Grok and ChatGPT are tested as far as free plans allow, so some of them may be offered untested.
 - An application's CV and letter are written on its own page. Names, employers, job titles, dates and skills are copied from the facts by code; the AI writes the sentences and translates.
 - A sentence is unfinished, and blocks the PDF, while it links no fact, or an AI's sentence holds a number its facts do not state or something the ad asks for that no fact holds. plyst asks whether the person has that thing; only their yes adds it.
 - What plyst can check in plain code is those links, numbers and demanded words. It cannot tell whether a sentence says more than its facts in other ways, so the person reads before sending.

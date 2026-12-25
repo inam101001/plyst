@@ -4,7 +4,7 @@ import { app, type BrowserWindow, dialog, ipcMain, nativeImage } from "electron"
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AiHost } from "./ai/host.ts";
-import { type AiId, AIS, type Trouble } from "./ai/types.ts";
+import { type AiId, type Trouble } from "./ai/types.ts";
 import { said } from "./applications-ipc.ts";
 import { LookingOnlyError, type Store, type Value } from "./data/store.ts";
 import { readCities, whereIs } from "./jobs/places.ts";
@@ -35,9 +35,6 @@ export type WritingReply = {
   /** A PDF that was saved, and how many pages it came to. */
   saved?: { which: Which; pages: number; wanted: number; to: "file" | "application" };
 };
-
-/** The AIs plyst offers for writing. One stays here only while it passes the test letters of scripts/test-letters.ts. */
-export const WRITERS: readonly AiId[] = AIS;
 
 const MOST_PHOTO = 20 * 1024 * 1024;
 
@@ -94,13 +91,12 @@ export function openWriting(options: {
   function view(id: unknown): Writing {
     const job = jobOf(id);
     const facts = options.profile.view().facts;
-    const ai = chosen();
     return {
       job: { id: job.id, company: job.company, title: job.title, ad: job.ad.trim() !== "" },
       draft: draftOf(job, facts),
       facts,
       photo: photoAddress(),
-      ai: ai && WRITERS.includes(ai) ? ai : null,
+      ai: chosen(),
     };
   }
 
@@ -114,7 +110,7 @@ export function openWriting(options: {
     write: async (o, reply) => {
       const job = jobOf(o.job);
       const ai = chosen();
-      if (!ai || !WRITERS.includes(ai)) return;
+      if (!ai) return;
       const facts = options.profile.view().facts;
       const draft = draftOf(job, facts);
       const words = typeof o.reply === "string" ? o.reply.trim().slice(0, 2000) : undefined;
