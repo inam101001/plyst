@@ -73,6 +73,18 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 - Typed or spoken words never send anything. Only a press on the Send button does.
 - A CV and a letter keep the language and writing direction of their job. They are printed from the app itself.
 
+## Applications and reminders
+
+- A person adds each role with its employer, and may add the place, the link, the closing date and the ad's words. The words stay in plyst when the employer removes the ad.
+- Each application has one page with its ad, documents, notes, contacts and dates. A date keeps the time zone it was entered in.
+- The buttons of that page say what happened: sent, written to again, replied, turned down. What was marked today can be undone, and so can a deletion until the window is closed.
+- An application can be set aside until a day. On that day it comes back.
+- Reminders are the system's own messages: the day before and the hour before an interview, three days and one day before the closing date of an application not sent, and once after 10 days without a reply. Each is shown once per computer. One that no longer says anything is dropped; several that are due at once arrive as one.
+- Closing the window leaves plyst running as a small icon by the clock, which opens or quits it. plyst does not start by itself with the computer: after a restart, reminders wait until it is opened.
+- A document opens as a read-only copy, so that no change is saved that plyst would not keep. plyst removes these copies when it starts and when it quits.
+- One search looks through roles, ads, notes, contacts, document names and dates. It does not read inside documents.
+- "Export everything" writes one JSON file with every application and its parts. It is not locked.
+
 ## The window
 
 - Two views, one switch at the top left, also Ctrl+Tab. One view shows at a time.
@@ -95,7 +107,7 @@ English, plus Spanish, French, Portuguese, German, Arabic, Hindi, Indonesian and
 ## Data and backups
 
 - The data lives in one file in the app's local folder, never in a cloud folder. The theme and the language are kept in that file too, so they travel with a backup.
-- plyst writes a finished backup into a folder the person picks: at most once an hour after a change, when it closes, and right after an application is sent. A cloud folder, a USB stick or a second disk all work.
+- plyst writes a finished backup into a folder the person picks: at most once an hour after a change, when its window is closed or it quits, and right after an application is sent. A cloud folder, a USB stick or a second disk all work.
 - A backup holds jobs, contacts, documents as sent, conversations, themes and settings. It never holds an AI sign-in or a job-site sign-in.
 - One computer works at a time. A second one can look, and takes over with "Continue here". If both changed something, plyst asks which version to continue with and keeps the other until the person deletes it. A version that was not picked opens as it was when it was passed over; what is deleted after that stays deleted. No clock decides which is newer.
 - The folder keeps the newest two backups, one for each of the last 7 days and one for each of the last 4 weeks. A deleted contact is gone from older backups after four weeks, and opening an older backup does not bring it back.
@@ -123,4 +135,4 @@ A release is published only after the project's owner approves it.
 - How many employer forms plyst can fill in.
 - Starting, reminders, updates and the night search on a Mac installed without Apple's programme.
 - A real OneDrive, iCloud or Google Drive backup folder. The checks use a plain folder.
-- Use with a screen reader.
+- Use with a screen reader. The checks read what Windows would be told, not what a screen reader says.

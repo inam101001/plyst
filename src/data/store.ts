@@ -114,11 +114,12 @@ export class Store {
   }
 
   get(id: string): Item | undefined {
-    return this.#items("AND r.id = ?", id)[0];
+    return this.#items("AND r.id = ?", [id])[0];
   }
 
-  list(kind?: string): Item[] {
-    return kind === undefined ? this.#items("") : this.#items("AND r.kind = ?", kind);
+  // `without` names a field to leave unread, such as the bytes of every attached file.
+  list(kind?: string, without?: string): Item[] {
+    return kind === undefined ? this.#items("", [], without) : this.#items("AND r.kind = ?", [kind], without);
   }
 
   // How many records of each kind there are, without reading their text.
@@ -211,10 +212,10 @@ export class Store {
     this.#db.prepare("VACUUM INTO ?").run(path);
   }
 
-  #items(where: string, ...args: string[]): Item[] {
+  #items(where: string, args: string[], without = ""): Item[] {
     const rows = this.#db
-      .prepare(`SELECT r.id, r.kind, f.name, f.value, f.version FROM records r LEFT JOIN fields f ON f.record = r.id WHERE r.deleted = 0 ${where} ORDER BY r.rowid`)
-      .all(...args);
+      .prepare(`SELECT r.id, r.kind, f.name, f.value, f.version FROM records r LEFT JOIN fields f ON f.record = r.id AND f.name <> ? WHERE r.deleted = 0 ${where} ORDER BY r.rowid`)
+      .all(without, ...args);
     const items = new Map<string, Item>();
     for (const row of rows) {
       const id = row.id as string;

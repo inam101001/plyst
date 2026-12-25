@@ -12,7 +12,6 @@ const later = (name: string, detail: string) => ({ state: "later" as const, name
 
 export const sample: Model = {
   ai: { name: "Claude", limit: "12%" },
-  canSearch: true,
   night: { read: 214, kept: 3 },
   jobs: [
     { id: "halden", name: "Halden Rail", initials: "HR", title: "Senior UX researcher", place: "Hamburg or remote", colour: 0, group: "needs",

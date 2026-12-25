@@ -24,7 +24,7 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
   const backups = () => readdirSync(folder).filter((name) => name.endsWith(".plystbackup")).sort();
   const running = new Set<ElectronApplication>();
 
-  // The app has no screen that adds jobs yet, so data is saved through its own store while it is closed.
+  // Saved through the app's own store while it is closed, so each step starts from exactly these records.
   const save = (computer: string, change: (store: Store) => void) => {
     mkdirSync(join(work, computer, "data"), { recursive: true });
     const store = Store.open(join(work, computer, "data", "plyst.db"), "journey");

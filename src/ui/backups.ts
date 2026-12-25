@@ -3,6 +3,7 @@
 import type { Answer } from "../backups-ipc.ts";
 import type { BackupInfo, View } from "../data/session.ts";
 import { changeLine, kindName, said } from "../shared/backup-words.ts";
+import { apart } from "../shared/format.ts";
 import type { Words } from "../shared/i18n/index.ts";
 
 export type Say = {
@@ -26,8 +27,6 @@ const row = (...children: (Node | null)[]) => classed(make("div", "", ...childre
 const notice = (warning: boolean, ...children: (Node | null)[]) =>
   classed(make("section", "", ...children), warning ? "notice warning" : "notice");
 const quiet = (text: string) => classed(make("p", text), "hint");
-// A path or a name in another script keeps its own reading order inside a right-to-left sentence.
-const apart = (text: string) => `\u2068${text}\u2069`;
 
 export function backupsScreen(act: Act) {
   const problem = classed(make("p"), "notice warning");

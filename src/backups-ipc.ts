@@ -2,6 +2,7 @@
 import { app, type BrowserWindow, dialog, ipcMain, nativeTheme, safeStorage } from "electron";
 import { homedir, hostname } from "node:os";
 import { join } from "node:path";
+import { purge } from "./applications-ipc.ts";
 import { Session, type Vault, type View } from "./data/session.ts";
 import { cloudFolders } from "./folders.ts";
 import { readSettings, type Settings } from "./shared/settings.ts";
@@ -18,6 +19,8 @@ export type Answer = {
   backupFailed: boolean;
   // What the data file holds, which changes when another computer's backup is taken in.
   settings: Settings | null;
+  // Changes with every change to the data, so that the window knows to read it again.
+  revision: string;
 };
 
 const vault: Vault = {
@@ -77,9 +80,10 @@ export function openBackups(windows: () => BrowserWindow[]) {
       const view = session().view();
       const settings = stored();
       if (settings) nativeTheme.themeSource = settings.side;
-      return { view, suggestions: suggestions(), error, failure, backupFailed, settings };
+      const store = session().store;
+      return { view, suggestions: suggestions(), error, failure, backupFailed, settings, revision: store ? `${store.lineage.head} ${store.changes}` : "" };
     } catch (caught) {
-      return { view: null, suggestions: [], error, failure: said(caught), backupFailed: false, settings: null };
+      return { view: null, suggestions: [], error, failure: said(caught), backupFailed: false, settings: null, revision: "" };
     }
   });
 
@@ -94,12 +98,37 @@ export function openBackups(windows: () => BrowserWindow[]) {
     }
   };
   setInterval(() => quietly(() => session().backupIfDue()), 60_000);
-  app.on("will-quit", () => {
+  // Takes out what was deleted. A computer that only looks changes nothing, which is known only
+  // after it has looked.
+  const tidy = () => quietly(() => {
+    const open = session();
+    open.look();
+    if (open.store) purge(open.store);
+  });
+  // What was deleted goes before the backup that follows it is made.
+  const settle = () => {
+    if (!made) return;
+    tidy();
     quietly(() => made?.backupIfChanged());
+  };
+  app.on("will-quit", () => {
+    settle();
     made?.close();
   });
 
   return {
+    /** The person is done for now: the window is closed, and with it the offers to undo. */
+    settle,
+    tidy,
+    backUp: () => quietly(() => made?.backupIfChanged()),
+    // Undefined while the data file cannot be opened.
+    store: () => {
+      try {
+        return session().store;
+      } catch {
+        return undefined;
+      }
+    },
     // The defaults while the data file cannot be opened: the window has to open in any case.
     settings(): Settings {
       try {

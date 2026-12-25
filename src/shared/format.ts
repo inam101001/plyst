@@ -48,3 +48,9 @@ export function formats(language: string, computer: string) {
 }
 
 export type Formats = ReturnType<typeof formats>;
+
+/**
+ * A name, path or date put into a sentence keeps its own reading order: without this, two Latin
+ * names with only punctuation between them swap places in an Arabic sentence.
+ */
+export const apart = (text: string) => `\u2068${text}\u2069`;

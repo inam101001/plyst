@@ -1,9 +1,11 @@
 import { app, BrowserWindow, ipcMain, Menu, nativeTheme } from "electron";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { openApplications, said } from "./applications-ipc.ts";
 import { openBackups } from "./backups-ipc.ts";
 import { localDataHome } from "./folders.ts";
 import { readSettings } from "./shared/settings.ts";
+import { openTray } from "./tray.ts";
 
 const about = JSON.parse(readFileSync(join(app.getAppPath(), "package.json"), "utf8")) as { plystRelease?: boolean };
 const [major, minor] = app.getVersion().split(".");
@@ -13,10 +15,13 @@ const title = `plyst ${major}.${minor}${about.plystRelease ? "" : " test"}`;
 const home = localDataHome(process.platform, process.env.LOCALAPPDATA, app.commandLine.hasSwitch("user-data-dir"));
 if (home) app.setPath("userData", home);
 
+// Windows shows messages only for a program it can name; the installer's shortcut carries the same id.
+if (process.platform === "win32") app.setAppUserModelId("site.applyst.plyst");
+
 /** The page's top bar is this high; Windows draws its own buttons into it, which keeps their names and Snap. */
 const BAR = 52;
 
-function openWindow(): void {
+function openWindow(): BrowserWindow {
   const background = nativeTheme.shouldUseDarkColors ? "#05070d" : "#eef1f7";
   const window = new BrowserWindow({
     title,
@@ -37,7 +42,19 @@ function openWindow(): void {
   window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   window.webContents.on("will-navigate", (event) => event.preventDefault());
   void window.loadFile(join(import.meta.dirname, "ui", "index.html"));
+  return window;
 }
+
+function showWindow(): BrowserWindow {
+  const [window] = BrowserWindow.getAllWindows();
+  if (!window) return openWindow();
+  if (window.isMinimized()) window.restore();
+  window.focus();
+  return window;
+}
+
+let tray: ReturnType<typeof openTray> | undefined;
+let data: ReturnType<typeof openBackups> | undefined;
 
 function serve(data: ReturnType<typeof openBackups>): void {
   ipcMain.handle("plyst:start", () => ({
@@ -50,6 +67,8 @@ function serve(data: ReturnType<typeof openBackups>): void {
     const settings = readSettings(value);
     data.save(settings);
     nativeTheme.themeSource = settings.side;
+    // Its menu is in the language just chosen.
+    tray?.refresh();
   });
   ipcMain.on("plyst:overlay", (event, color: string, symbolColor: string) => {
     if (process.platform === "win32") {
@@ -59,25 +78,25 @@ function serve(data: ReturnType<typeof openBackups>): void {
 }
 
 if (app.requestSingleInstanceLock()) {
+  // Before the app is ready there is nothing to show yet, and the window is on its way.
   app.on("second-instance", () => {
-    const [window] = BrowserWindow.getAllWindows();
-    if (window?.isMinimized()) window.restore();
-    window?.focus();
+    if (app.isReady()) showWindow();
   });
   // macOS keeps its default menu: without one, Cmd+Q and copy and paste stop working.
   if (process.platform !== "darwin") Menu.setApplicationMenu(null);
   void app.whenReady().then(() => {
-    const data = openBackups(() => BrowserWindow.getAllWindows());
-    nativeTheme.themeSource = data.settings().side;
-    serve(data);
+    const opened = (data = openBackups(() => BrowserWindow.getAllWindows()));
+    nativeTheme.themeSource = opened.settings().side;
+    serve(opened);
+    const jobs = openApplications({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), show: showWindow, sent: opened.backUp });
     openWindow();
-    app.on("activate", () => {
-      if (BrowserWindow.getAllWindows().length === 0) openWindow();
-    });
+    tray = openTray(() => said(opened.settings()).t, showWindow);
+    opened.tidy();
+    jobs.start();
+    app.on("activate", showWindow);
   });
-  app.on("window-all-closed", () => {
-    if (process.platform !== "darwin") app.quit();
-  });
+  // plyst stays by the clock and goes on reminding until it is quit from there.
+  app.on("window-all-closed", () => data?.settle());
 } else {
   app.quit();
 }
