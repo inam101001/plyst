@@ -150,6 +150,21 @@ test("a sentence the person typed stays theirs when the AI returns it unchanged"
   assert.deepEqual(next.change!.marked, []);
 });
 
+// From the ask: what a person types is theirs, so a reply may not drop it for naming no fact.
+test("a reply's request marks the sentences the person typed and says they stay", () => {
+  const typed = draft();
+  typed.summary = [
+    { id: "mine", text: "Ich mag klare Absprachen.", facts: [], by: "person" },
+    { id: "theirs", text: "Ich leite ein Lager.", facts: ["j"], by: "ai" },
+  ];
+  const sent = writeJob({ facts, job, draft: typed, ui: "en", rules: [], reply: "kürzer" });
+  assert.deepEqual(JSON.parse(sent.input).current.summary, [
+    { text: "Ich mag klare Absprachen.", facts: [], own: true },
+    { text: "Ich leite ein Lager.", facts: ["fact-3"] },
+  ]);
+  assert.match(sent.system, /marked "own".*stays word for word/);
+});
+
 test("the request holds neither the date of birth nor the name of a fact's file", () => {
   const sent = writeJob({ facts, job, draft: draft(), ui: "en", rules: ["Keine Ausrufezeichen."] });
   assert.ok(!sent.input.includes(latin.birth));

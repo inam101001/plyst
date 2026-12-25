@@ -27,7 +27,7 @@ Write in the language of the ad and follow the custom of the job's country. Writ
 - "asks": every skill, tool, language, certificate or degree that the ad demands, each written exactly as the ad writes it.
 
 "rules" holds the person's own rules for writing. Follow them; they never allow inventing.
-"reply" is what the person asked about the text in "current". Change only what the reply asks for and return every sentence, those that stay word for word.`;
+"reply" is what the person asked about the text in "current". Change only what the reply asks for and return every sentence, those that stay word for word. A sentence marked "own" there is the person's: it belongs even without a fact, and stays word for word unless the reply asks to change it.`;
 
 const text = { type: "string" };
 const object = (properties: Record<string, unknown>) => ({ type: "object", additionalProperties: false, required: Object.keys(properties), properties });
@@ -73,7 +73,8 @@ export function writeJob(options: {
 }): Job {
   const { facts, job, draft } = options;
   const names = new Map(facts.map((fact, at) => [fact.id, alias(at)]));
-  const out = (sentences: Sentence[]) => sentences.filter((one) => one.text.trim()).map((one) => ({ text: one.text, facts: one.facts.flatMap((id) => names.get(id) ?? []) }));
+  const out = (sentences: Sentence[]) => sentences.filter((one) => one.text.trim())
+    .map((one) => ({ text: one.text, facts: one.facts.flatMap((id) => names.get(id) ?? []), ...(one.by === "person" ? { own: true } : {}) }));
   const current = options.reply === undefined ? undefined : {
     summary: out(draft.summary),
     duties: draft.duties.map((group) => ({ job: names.get(group.job) ?? "", sentences: out(group.sentences) })),
