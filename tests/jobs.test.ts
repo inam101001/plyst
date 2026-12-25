@@ -631,9 +631,9 @@ test("a list that could not be made is told, and is made when asked again", asyn
     if (fails) throw new Error("database is locked");
     return { jobs: [], total: 0 };
   }, () => {});
-  assert.deepEqual([(await list.results(germany, 100, false)).listing, list.broken], [false, "database is locked"]);
+  assert.deepEqual([(await list.results(germany, 100, true)).listing, list.broken], [false, "database is locked"]);
   fails = false;
-  assert.deepEqual([(await list.results(germany, 100, false)).listing, list.broken], [false, null]);
+  assert.deepEqual([(await list.results(germany, 100, true)).listing, list.broken], [false, null]);
   list.close();
 });
 
