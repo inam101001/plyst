@@ -4,26 +4,19 @@
 // as it asks" and "a source that is down never stops the others". Run `npm run build` first.
 // PLYST_SHOTS names a folder to keep pictures of what each test saw.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { after, test } from "node:test";
+import { test } from "node:test";
 import electron from "electron";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
 import { en } from "../src/shared/i18n/en.ts";
-import { Store } from "../src/data/store.ts";
+import { keep, profile as answered } from "./journey-app.ts";
 import { fixture } from "./recorded.ts";
 
-const folders: string[] = [];
-after(() => folders.forEach((folder) => rmSync(folder, { recursive: true, force: true, maxRetries: 5 })));
-
+/** A first start whose question about an AI is answered, in the given language. */
 function profile(language: "en" | "de" = "en"): string {
-  const folder = mkdtempSync(join(tmpdir(), "plyst-search-"));
-  folders.push(folder);
-  mkdirSync(join(folder, "data"), { recursive: true });
-  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
-  store.saveSettings({ language });
-  store.close();
+  const folder = answered();
+  keep(folder, { language });
   return folder;
 }
 
