@@ -376,7 +376,9 @@ function render(): void {
   document.querySelectorAll<HTMLElement>("[data-scroll]").forEach((e) => { e.scrollTop = scrolled.get(e.dataset.scroll) ?? 0; });
   if (reading) document.querySelector<HTMLElement>(`[data-scroll="${CSS.escape(reading)}"]`)?.focus({ preventScroll: true });
   if (key) {
+    // In the AI view a button that went away leaves the focus in the message box, where a second press answers no card.
     let same = document.querySelector<HTMLElement>(`[data-act="${CSS.escape(key)}"]:not(div)`)
+      ?? (view === "ai" && !page ? document.querySelector<HTMLElement>('[data-act="message"]:not(:disabled)') : null)
       ?? document.querySelector<HTMLElement>('.toggle [aria-pressed="true"]');
     if (same?.matches(":disabled")) {
       const controls = [...document.querySelectorAll<HTMLElement>("button, input")];
@@ -948,8 +950,15 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "Enter" && target.dataset.act === "correct") {
     const text = ai.correct;
+    if (!text.trim()) return;
     ai.correct = "";
-    if (text.trim()) void tell("correct", { text });
+    (target as HTMLInputElement).value = "";
+    void tell("correct", { text }).then((done) => {
+      if (done) return;
+      ai.correct ||= text;
+      render();
+      focusOn('[data-act="correct"]');
+    });
     return;
   }
   if (event.key === "Enter" && target.dataset.act === "rule") {
@@ -1039,8 +1048,10 @@ window.plyst = {
 };
 
 window.plystHost.onSearch((state) => {
+  // Progress comes every second; a redraw empties a half-typed date, so only what shows it is drawn again.
+  const turned = state.running !== search.running;
   search = state;
-  if (page || view !== "ai") return;
+  if (page || view !== "ai" || (!turned && ai.helper !== "search")) return;
   if (composing || pressed) held = true;
   else render();
 });

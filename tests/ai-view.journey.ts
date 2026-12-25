@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
+import { DatabaseSync } from "node:sqlite";
 import type { Page } from "playwright-core";
 import { Store } from "../src/data/store.ts";
 import { en } from "../src/shared/i18n/en.ts";
@@ -267,6 +268,8 @@ test("ten waiting cards are answered by keyboard alone, each answer can be taken
     await page.keyboard.press("Enter");
     await page.locator(".card").waitFor();
     assert.equal(records(folder, "job").filter((job) => job.ended === "notForMe").length, 9);
+    // The button that was pressed is gone; the focus stays by the cards, not at the top of the window.
+    await until(() => page.evaluate(() => document.activeElement?.getAttribute("data-act") === "message"), 2000);
   } finally {
     await app.close();
   }
@@ -317,6 +320,59 @@ test("a correction typed on a working helper's record ends the answer and is ans
     assert.equal(jobsAsked(folder)[1]!.input.message, "Write to Velder Bikes instead");
     assert.deepEqual(records(folder, "message").filter((m) => m.from === "person").map((m) => m.state ?? ""), ["replaced", ""]);
     await shot(page, "ai-view-corrected");
+  } finally {
+    await app.close();
+  }
+});
+
+// The goal: helpers the person can open, correct and stop. Typed words are not lost when the data
+// file is locked, such as by a program that reads it for a backup.
+test("a correction that cannot be saved stays in its field", only, async () => {
+  const folder = profile(FOUR, "hang");
+  const { app, page } = await start(folder);
+  const other = new DatabaseSync(join(folder, "data", "plyst.db"));
+  try {
+    await say(page, "Write to Halden Rail");
+    await until(() => jobsAsked(folder).length === 1);
+    await press(page, "helper:writer");
+    other.exec("BEGIN IMMEDIATE");
+    const correct = page.locator('.card.record input[data-act="correct"]');
+    await correct.fill("Write to Velder Bikes instead");
+    await correct.press("Enter");
+    await page.locator('[role="alert"]').waitFor({ timeout: 20_000 });
+    assert.equal(await correct.inputValue(), "Write to Velder Bikes instead");
+  } finally {
+    other.close();
+    await app.close();
+  }
+});
+
+// The spec: a working helper is lit and its record has its steps. The job search reports about
+// once a second for up to half an hour, sent here as the app's own main process sends it.
+test("a running job search leaves the card's fields alone and counts only what there is to count", only, async () => {
+  const { app, page } = await start(profile());
+  const started = new Date().toISOString();
+  const report = (read: number, total: number) => ({ total, read, remaining: total - read, gone: 0, failures: [], stopped: null, ms: 1000 });
+  const counted = (read: number, total: number) => en["find.read"].replace("{read}", String(read)).replace("{total}", String(total));
+  const send = async (state: object) => {
+    const heard = page.evaluate(() => new Promise<void>((done) => (window as any).plystHost.onSearch(() => done())));
+    await page.evaluate(() => 0);
+    await app.evaluate(({ BrowserWindow }, sent) => BrowserWindow.getAllWindows()[0]!.webContents.send("search-event", sent), state);
+    await heard;
+  };
+  try {
+    await send({ running: true, started, report: null });
+    await page.locator('.card [data-act^="putting:"]').click();
+    const field = page.locator('[data-act="aside-day"]');
+    await field.evaluate((input) => { input.dataset.drawn = "once"; });
+    await send({ running: true, started, report: report(0, 0) });
+    assert.equal(await field.getAttribute("data-drawn"), "once");
+    await press(page, "helper:search");
+    const record = page.locator(".card.record .body");
+    await record.locator("li", { hasText: en["record.search"] }).waitFor();
+    assert.ok(!(await record.textContent())!.includes(counted(0, 0)));
+    await send({ running: true, started, report: report(3, 40) });
+    await record.locator("li", { hasText: counted(3, 40) }).waitFor();
   } finally {
     await app.close();
   }

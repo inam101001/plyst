@@ -152,9 +152,11 @@ export function recordView(d: Draw, desk: Desk, helper: Helper, name: string, st
     ? `<ol class="steps-done">${done.map(([at, what]) => `<li><time>${esc(time.format(at))}</time><span>${esc(what)}</span></li>`).join("")}</ol>`
     : `<p class="muted">${esc(d.t("record.none"))}</p>`;
   const stop = (act: string) => `<footer><div class="actions">${button(act, esc(d.t("chat.stop")), "fill")}</div></footer>`;
-  const steer = work?.running
-    ? `<div class="add"><input data-act="correct" maxlength="4000" aria-label="${esc(d.t("record.correct"))}" placeholder="${esc(d.t("record.correct"))}" value="${esc(typed)}"></div>${stop("work:stop")}`
-    : helper.id === "search" && desk.search.running ? stop("stop-search:") : "";
+  // A correction that could not be saved stays in its field after the answer it was for has stopped.
+  const field = work && (work.running || typed)
+    ? `<div class="add"><input data-act="correct" maxlength="4000" aria-label="${esc(d.t("record.correct"))}" placeholder="${esc(d.t("record.correct"))}" value="${esc(typed)}"></div>`
+    : "";
+  const steer = field + (work?.running ? stop("work:stop") : helper.id === "search" && desk.search.running ? stop("stop-search:") : "");
   return `<article class="card record" aria-label="${esc(name)}">${head(d, d.t("record.title"), name, "helper:close")}<p class="state">${esc(state)}</p><div class="body" data-scroll="record:${helper.id}" tabindex="0" role="group" aria-label="${esc(name)}">${steps}<p>${esc(d.t("record.may", { what: d.t(`record.may.${helper.id}`) }))}</p><p>${esc(d.t("record.mayNot"))}</p></div>${steer}</article>`;
 }
 
@@ -165,7 +167,8 @@ function searched(d: Draw, { started, report }: SearchState): [number, string][]
   const steps: [number, string][] = [[start, d.t("record.search")]];
   if (!report) return steps;
   const at = start + report.ms;
-  steps.push([at, d.t("find.read", { read: report.read, total: report.total })]);
+  // Nothing to count until the list of employers is read.
+  if (report.total) steps.push([at, d.t("find.read", { read: report.read, total: report.total })]);
   if (report.stopped) steps.push([at, d.t(report.stopped === "person" ? "find.stoppedPerson" : "find.stoppedTime")]);
   return steps;
 }
