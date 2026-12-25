@@ -69,7 +69,7 @@ export const en = {
   "setup.cancel": "Cancel",
   "setup.signOut": "Sign out",
   "setup.tryAgain": "Try again",
-  "setup.paused": "{company} refused the last request. plyst has paused {name} and sends it nothing until you select Try again. Your messages are kept. You may also choose another AI.",
+  "setup.paused": "{company} refused the last request. plyst has paused {name} and sends it nothing until you press Try again. Your messages are kept. You may also choose another AI.",
   "setup.perUse": "{program} is signed in to a pay-per-use account. {company} bills you for each request, and plyst cannot show a limit.",
   "setup.unusable": "{program} has access from a setting or an environment variable, such as a cloud provider or a key helper. plyst does not use it. Sign in with an account, or enter your own paid key.",
   "setup.terms": "You are responsible for your own AI account and for following its provider's terms. AI can make mistakes: check every fact it writes before you rely on it.",
