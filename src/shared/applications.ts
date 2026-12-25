@@ -2,7 +2,7 @@
 // buttons make of them. Calendar days are "YYYY-MM-DD" on the person's own calendar.
 import type { Job } from "../ui/model.ts";
 import { wallAt, zonedInstant } from "./calendar.ts";
-import { addDays, daysFrom, type Day, type Formats } from "./format.ts";
+import { addDays, apart, daysFrom, type Day, type Formats } from "./format.ts";
 import type { Words } from "./i18n/index.ts";
 
 /** A record as the window gets it: a file's bytes stay behind. */
@@ -195,10 +195,9 @@ function line(job: Application, t: Words, f: Formats, today: string, zone: strin
   // What is due today comes before a set-aside and before what was already done today.
   if (due) {
     const interview = due.what === "interview";
-    // Today's box cuts a long label at its end, and the time is what has to survive.
     return {
-      ...base, undo, group: "needs", step: { label: [due.time, called(due)].filter(Boolean).join(" "), icon: interview ? "talk" : "flag", minutes: interview ? MINUTES.interview : MINUTES.date },
-      why: interview ? t("dash.whyInterview", { name: job.company }) : t("dash.whyDate", { name: job.company, what: withTime(due) }),
+      ...base, undo, group: "needs", step: { time: due.time, label: called(due), icon: interview ? "talk" : "flag", minutes: interview ? MINUTES.interview : MINUTES.date },
+      why: interview ? t("dash.whyInterview", { name: apart(job.company) }) : t("dash.whyDate", { name: apart(job.company), what: apart(withTime(due)) }),
       rank: [0, due.time],
     };
   }
@@ -211,14 +210,14 @@ function line(job: Application, t: Words, f: Formats, today: string, zone: strin
     return {
       ...base, group: "needs",
       step: closed ? { label: t("step.closed"), icon: "ask", minutes: MINUTES.closed } : { label: t("step.apply"), icon: "send", minutes: MINUTES.apply },
-      why: closed ? undefined : job.closes ? t("dash.whyCloses", { name: job.company, date: short(job.closes) }) : t("dash.whyApply", { name: job.company }),
+      why: closed ? undefined : job.closes ? t("dash.whyCloses", { name: apart(job.company), date: apart(short(job.closes)) }) : t("dash.whyApply", { name: apart(job.company) }),
       rank: closed ? [4, job.added] : job.closes ? [1, job.closes] : [3, job.added],
     };
   }
   if (silent >= SILENT_DAYS && !coming) {
     return {
       ...base, group: "needs", step: { label: t("step.ask"), icon: "mail", minutes: MINUTES.ask },
-      why: t("dash.whySilent", { name: job.company, n: silent }), rank: [2, heard],
+      why: t("dash.whySilent", { name: apart(job.company), n: silent }), rank: [2, heard],
     };
   }
   return { ...base, group: "waiting", silent, rank: [0, next.icon === "none" ? "9999" : writeDay(next.day)] };

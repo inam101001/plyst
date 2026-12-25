@@ -42,8 +42,8 @@ test("an interview today stays in what needs the person after a reply is noted o
   for (const change of [marked(sent!, "replied", "2027-01-05"), { aside: "2027-01-09" }]) {
     const [line] = timeline(applications([job("a", "Alder Foods", { sent: "2027-01-01", ...change }), interview]), t, f, "2027-01-05", "Europe/Berlin");
     assert.equal(line!.group, "needs", JSON.stringify(change));
-    // Today's box cuts a long label at its end, so the time of what is due comes first.
-    assert.equal(line!.step!.label, "14:00 Interview");
+    // The time goes apart from the name, so that today's box can put it first and keep it.
+    assert.equal(line!.step!.time, "14:00");
     assert.equal(Boolean(line!.undo), "done" in change);
   }
   // Without anything due, a set-aside made after today's reply takes it off the list, and its undo leaves the day set.

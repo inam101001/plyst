@@ -339,6 +339,46 @@ test("a named date due today is on the line, and setting the application aside t
   }
 });
 
+// Check 5, "right to left": names in Latin letters inside an Arabic window.
+test("in an Arabic window the time of a long Latin date name can be read, and the headline's sentence starts with its name", async () => {
+  const folder = holding([
+    { kind: "job", fields: { company: "Halden Logistics", title: "Operations analyst", added: day(-3), sent: day(-2) } },
+    { kind: "date", of: 0, fields: { what: "other", name: "Work sample for the operations team due", day: TODAY, time: "14:00", zone: localTimeZone() } },
+  ]);
+  keep(folder, { language: "ar" });
+  const { app, page } = await opened(folder);
+  try {
+    const seen = await page.evaluate(() => {
+      /** Where the first occurrence of these characters is drawn inside the element. */
+      const placed = (element: Element, words: string) => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const at = node.textContent!.indexOf(words);
+          if (at < 0) continue;
+          const range = document.createRange();
+          range.setStart(node, at);
+          range.setEnd(node, at + words.length);
+          return range.getBoundingClientRect();
+        }
+        throw new Error(`no ${words}`);
+      };
+      const box = document.querySelector(".due b")!;
+      const around = box.getBoundingClientRect();
+      const time = placed(box, "14:00");
+      const sentence = document.querySelector(".hero p")!;
+      return {
+        cut: box.scrollWidth > box.clientWidth,
+        timeInside: time.left >= around.left - 1 && time.right <= around.right + 1,
+        nameRightOfStop: placed(sentence, "Halden").left > placed(sentence, ".").left,
+      };
+    });
+    await shot(page, "arabic-long-name");
+    assert.deepEqual(seen, { cut: true, timeInside: true, nameRightOfStop: true });
+  } finally {
+    await app.close();
+  }
+});
+
 // "One search finds anything."
 test("search finds an application by its ad, a contact or a file, and opens it", async () => {
   const { app, page } = await opened(holding(applicationsOf()));

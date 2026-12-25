@@ -1,6 +1,6 @@
 // The Timeline: one line per job under shared days, with today as the wide band. Every position is
 // measured from the side reading starts on, so a right-to-left window mirrors by itself.
-import { addDays, daysFrom } from "../shared/format.ts";
+import { apart, addDays, daysFrom } from "../shared/format.ts";
 import { button, esc, icon, named, own, type Draw } from "./html.ts";
 import type { Job } from "./model.ts";
 
@@ -115,7 +115,7 @@ export function track(d: Draw, g: Layout, job: Job, first = false): string {
       }).join("");
     }
     if (job.step) {
-      html += `<i class="rail" style="${at(now, g.band)}"></i><span class="due${first ? " first" : ""}" style="${at(now + 7, g.band - 14)}">${icon(job.step.icon)}<b>${own(job.step.label)}</b><span>${esc(d.t("dash.minutes", { n: job.step.minutes }))}</span></span>`;
+      html += `<i class="rail" style="${at(now, g.band)}"></i><span class="due${first ? " first" : ""}" style="${at(now + 7, g.band - 14)}">${icon(job.step.icon)}<b>${job.step.time ? `${esc(job.step.time)} ` : ""}${own(job.step.label)}</b><span>${esc(d.t("dash.minutes", { n: job.step.minutes }))}</span></span>`;
     } else if (job.done) {
       // Room at the end of the box for the Undo button that lies over it.
       html += `<span class="due done" style="${at(now + 7, g.band - 14)}">${icon(job.done.no ? "no" : "ok")}<b>${own(job.done.label)}</b></span>`;
@@ -140,7 +140,7 @@ export { axis, bands };
 
 /** A line as one sentence, which is what a screen reader says for it. */
 function spoken(d: Draw, job: Job): string {
-  const today = job.step?.label ?? job.done?.label
+  const today = (job.step && [job.step.time, job.step.label].filter(Boolean).join(" ")) ?? job.done?.label
     ?? (job.group !== "waiting" || !job.sent ? "" : d.t("dash.silent", { n: job.silent ?? daysFrom(job.sent, d.today) }));
   return d.t("dash.lineSpoken", { name: job.name, title: job.title, today, next: job.next?.label ?? "" });
 }
@@ -186,7 +186,7 @@ function upcoming(d: Draw, jobs: Job[]): string {
   const [first] = jobs
     .filter((job) => job.group !== "needs" && job.next && job.next.icon !== "none")
     .sort((a, b) => daysFrom(b.next!.day, a.next!.day));
-  return first ? d.t("dash.next", { name: first.name, what: first.next!.label }) : "";
+  return first ? d.t("dash.next", { name: apart(first.name), what: apart(first.next!.label) }) : "";
 }
 
 export function dashboard(d: Draw, selected: string, link = ""): string {
@@ -194,7 +194,7 @@ export function dashboard(d: Draw, selected: string, link = ""): string {
   measureAfresh();
   const { jobs, night } = d.model;
   const sheet = (inner: string) => `<div class="sheet" role="group" aria-label="${esc(d.t("dash.timeline"))}">${axis(d, g)}${bands(d, g)}${inner}</div>`;
-  const hero = (title: string, text: string, aside = "") => `<div class="hero"><div><h1>${esc(title)}</h1><p>${own(text)}</p></div>${aside}</div>`;
+  const hero = (title: string, text: string, aside = "") => `<div class="hero"><div><h1>${esc(title)}</h1><p>${esc(text)}</p></div>${aside}</div>`;
   if (!jobs.length) {
     const start = `<form class="start field" data-form="start"><input data-act="f:start-link" inputmode="url" maxlength="2000" aria-label="${esc(d.t("add.link"))}" placeholder="https://" value="${esc(link)}"><button type="submit" data-act="start-add" class="fill">${esc(d.t("top.addRole"))}</button></form>`;
     return `<div class="scroll" data-scroll="dash">${hero(d.t("dash.emptyTitle"), d.t("dash.emptyText"))}${start}${sheet(`<div class="group"><h3>${esc(d.t("dash.howLine"))}</h3><span>${esc(d.t("dash.example"))}</span></div>${examples(d, g)}`)}</div>`;

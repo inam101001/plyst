@@ -16,8 +16,11 @@ export type Job = {
   colour: number;
   /** Done: finished today, with Undo. Aside: put away until a day. Ended: no longer followed. */
   group: "needs" | "waiting" | "done" | "aside" | "ended";
-  /** What is due today, when the job needs the person. */
-  step?: { label: string; icon: Icon; minutes: number };
+  /**
+   * What is due today, when the job needs the person. `time` is apart from the label so that the
+   * window, not the label's first letter, places it first.
+   */
+  step?: { time?: string; label: string; icon: Icon; minutes: number };
   past?: { day: Day; label: string }[];
   /** The day the application went out, when it waits for an answer. */
   sent?: Day;
