@@ -44,7 +44,8 @@ export function findScreen(ask: Ask, redraw: () => void) {
     title.dataset.key = key;
     const details = make("details", "", title, ...content);
     details.open = opened.has(key);
-    details.addEventListener("toggle", () => void (details.open ? opened.add(key) : opened.delete(key)));
+    // Noted at the press, before the fold turns: `toggle` comes later, after a redraw may have read this.
+    title.addEventListener("click", () => void (details.open ? opened.delete(key) : opened.add(key)));
     return details;
   }
 
