@@ -11,6 +11,8 @@ export type Look = {
   undo: (Pick<Settings, "theme" | "side" | "own"> & { trial: Theme | null; shown: 0 | 1 | null })[];
   words: string;
   wish: "idle" | "busy" | "refused" | "failed";
+  /** Why the AI gave no theme, as `askAi` named it. */
+  why?: string;
 };
 
 export type AskAi = (request: string) => Promise<string>;
@@ -49,6 +51,7 @@ export async function makeWish(settings: Settings, look: Look, askAi: AskAi, onS
   const words = look.words.trim();
   if (!words || look.wish === "busy") return;
   look.wish = "busy";
+  look.why = undefined;
   redraw();
   try {
     const theme = readWish(firstObject(await askAi(wishRequest(words, { ...asTheme(worn(settings, look)), d: onScreen }))));
@@ -60,8 +63,9 @@ export async function makeWish(settings: Settings, look: Look, askAi: AskAi, onS
     } else {
       look.wish = "refused";
     }
-  } catch {
+  } catch (error) {
     look.wish = "failed";
+    look.why = (error as Error).message;
   }
   redraw();
 }

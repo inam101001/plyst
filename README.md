@@ -2,7 +2,7 @@
 
 A desktop app for Windows and macOS that helps with a job search, using your own AI subscription. No plyst account, no plyst server.
 
-**Status: you can keep your applications in it.** Today plyst holds each application on a timeline with its ad, documents, notes, contacts and dates, reminds you before an interview or a closing date and after 10 days of silence, searches all of it and exports it as one file. It has settings for themes, for nine languages (eight of them AI-made drafts) and for backups: a backup folder, "Continue here" between computers and a password lock. It cannot connect an AI, look for jobs or write anything yet.
+**Status: you can keep your applications in it and connect an AI.** Today plyst holds each application on a timeline with its ad, documents, notes, contacts and dates, reminds you before an interview or a closing date and after 10 days of silence, searches all of it and exports it as one file. At the first start it asks which AI you have: Claude, ChatGPT, Google or Grok, through your own subscription or, except for Google, a paid key of your own; you can also start without one. It has settings for themes, for your AI, for nine languages (eight of them AI-made drafts) and for backups: a backup folder, "Continue here" between computers and a password lock. Apart from making a theme from your words, nothing uses the AI yet: plyst cannot look for jobs or write anything. The ChatGPT sign-in has not been tried with a paid ChatGPT account, and connecting an AI has not been tried on a Mac.
 
 Closing the window keeps plyst running as a small icon by the clock, so that reminders still arrive. Quit it from that icon. [docs/decisions.md](docs/decisions.md) says what it is going to do.
 
@@ -22,7 +22,7 @@ To remove it, open Settings, Apps, Installed apps, and uninstall plyst. Your job
 
 Open the `.dmg` and drag plyst to Applications. It runs on Apple and Intel processors. macOS refuses the first start because plyst uses no Apple developer account: open **System Settings**, **Privacy & Security**, press **Open Anyway** and enter your password.
 
-To remove it, drag plyst from Applications to the Bin. Your job search stays on the Mac: to delete it too, delete the folder `~/Library/Application Support/plyst`.
+To remove it, drag plyst from Applications to the Bin. Your job search stays on the Mac: to delete it too, delete the folder `~/Library/Application Support/plyst`, and the item `plyst` in Keychain Access if you connected an AI.
 
 ## Build it yourself
 

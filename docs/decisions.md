@@ -40,6 +40,8 @@ Claude, ChatGPT, Google and Grok, all four from version 1.0. "Start without an A
 - People sign in on the company's own page. plyst never sees a password.
 - Before the first use, plyst names the company that will receive the CV. For Google it says that staff may read what people send, and how to switch that off.
 - One AI is the main one. plyst asks before a second company gets the CV; a setting can change that.
+- Signing out in plyst only stops plyst using that AI. Claude Code, Antigravity and Grok Build stay signed in, because people use them outside plyst. The ChatGPT sign-in belongs to plyst alone, so it is removed.
+- On a Mac, the key that locks plyst's own sign-in and paid keys is kept in the Keychain through Apple's `security` program, which does not ask for the Mac password after each update. Other programs of the same person can read that key without asking.
 - Screens say "your AI" wherever any of the four can be meant, and a document says which AI wrote it.
 - plyst never shows a limit it cannot read.
 - Not used inside plyst: the Claude Agent SDK (not open source) and OpenAI's Sign in with ChatGPT DevKit (noncommercial licence). The build refuses both.

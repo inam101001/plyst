@@ -24,6 +24,9 @@ export function profile(): string {
   const folder = mkdtempSync(join(tmpdir(), "plyst-window-"));
   folders.push(folder);
   keep(folder, { language: "en" });
+  // The question a first start asks is answered, so that the window opens on its views.
+  mkdirSync(join(folder, "ai"));
+  writeFileSync(join(folder, "ai", "ai.json"), JSON.stringify({ main: "none", agreed: [], claudeVersion: null }));
   return folder;
 }
 

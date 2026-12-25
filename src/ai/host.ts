@@ -1,0 +1,237 @@
+// What the app's main process does with the four AIs. Electron's parts are handed in, so that all of
+// it runs in a test.
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { ChatGpt } from "./chatgpt.ts";
+import { Claude } from "./claude.ts";
+import { type Answered, type Choice, Engine, type Records } from "./engine.ts";
+import { Google } from "./google.ts";
+import { Grok } from "./grok.ts";
+import { INSTALL_PAGE, locate } from "./program.ts";
+import { type Cipher, Secrets } from "./secrets.ts";
+import type { AiId, Connector, Failure, Job, Left, State } from "./types.ts";
+
+/** Google's program signs in with a Google account only. */
+export type KeyedAi = Exclude<AiId, "google">;
+
+export type SignInEvent = { code: string } | { paste: true };
+
+export type HostParts = {
+  /** plyst's own folder for the AIs, outside the data file and its backups. */
+  folder: string;
+  env: NodeJS.ProcessEnv;
+  cipher: Cipher;
+  /** Opens a page in the person's own browser. */
+  open: (url: string) => void;
+  online: () => boolean;
+  records: Records | null;
+  /** A company's counter caught up after a job. */
+  leftRead?: (ai: AiId, left: Left) => void;
+};
+
+type Saved = Choice & { claudeVersion: string | null };
+
+type Pending = { stop: AbortController; paste?: (code: string) => void };
+
+export class AiHost {
+  #parts: HostParts;
+  #secrets: Secrets;
+  #connectors: Record<AiId, Connector>;
+  #engine: Engine;
+  #signIn: Pending | null = null;
+  #closing = new AbortController();
+  #settling = new Map<AiId, NodeJS.Timeout>();
+
+  constructor(parts: HostParts, connectors?: Record<AiId, Connector>) {
+    this.#parts = parts;
+    const work = join(parts.folder, "work");
+    mkdirSync(join(work, "empty"), { recursive: true });
+    this.#secrets = new Secrets(join(parts.folder, "secrets.json"), parts.cipher);
+    const program = (ai: "claude" | "google" | "grok") => ({ command: () => locate(ai, parts.env), env: parts.env, work, closing: this.#closing.signal });
+    const key = (ai: KeyedAi) => () => this.#secrets.get(`key-${ai}`);
+    this.#connectors = connectors ?? {
+      claude: new Claude({ ...program("claude"), key: key("claude") }, {
+        read: () => this.#read().claudeVersion,
+        write: (claudeVersion) => this.#write({ ...this.#read(), claudeVersion }),
+      }),
+      chatgpt: new ChatGpt(this.#secrets, key("chatgpt")),
+      google: new Google(program("google")),
+      grok: new Grok({ ...program("grok"), key: key("grok") }),
+    };
+    this.#engine = new Engine(this.#connectors, {
+      read: () => this.#read(),
+      write: (choice) => this.#write({ ...this.#read(), ...choice }),
+    }, parts.records);
+  }
+
+  #read(): Saved {
+    try {
+      return JSON.parse(readFileSync(join(this.#parts.folder, "ai.json"), "utf8")) as Saved;
+    } catch (error) {
+      // No file yet: the person has not chosen. Any other failure must not end in the file being written over.
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return { main: null, agreed: [], claudeVersion: null };
+      throw error;
+    }
+  }
+
+  #write(saved: Saved): void {
+    const path = join(this.#parts.folder, "ai.json");
+    writeFileSync(`${path}.new`, JSON.stringify(saved));
+    renameSync(`${path}.new`, path);
+  }
+
+  /** The names of plyst's own AI files that are there and cannot be read. */
+  unreadable(): string[] {
+    return ["ai.json", "secrets.json"].filter((name) => {
+      try {
+        const held: unknown = JSON.parse(readFileSync(join(this.#parts.folder, name), "utf8"));
+        return typeof held !== "object" || held === null;
+      } catch (error) {
+        return (error as NodeJS.ErrnoException).code !== "ENOENT";
+      }
+    });
+  }
+
+  /** Keeps each unreadable file under another name, and has the person choose again. */
+  setAside(): void {
+    for (const name of this.unreadable()) {
+      const path = join(this.#parts.folder, name);
+      renameSync(path, `${path}.unreadable-${Date.now()}`);
+    }
+    this.#write({ ...this.#read(), main: null });
+  }
+
+  choice(): Choice {
+    const { main, agreed } = this.#read();
+    return { main, agreed };
+  }
+
+  preferences(): { askSecond: boolean; welcomed: boolean } {
+    const { askSecond, welcomed } = this.#read();
+    return { askSecond: askSecond !== false, welcomed: welcomed === true };
+  }
+
+  prefer(change: { askSecond?: boolean; welcomed?: boolean }): void {
+    this.#write({ ...this.#read(), ...change });
+  }
+
+  choose(main: AiId | "none"): void {
+    this.#engine.choose(main);
+  }
+
+  agree(ai: AiId): void {
+    this.#engine.agree(ai);
+  }
+
+  /** Takes back an AI the person signed out of. A program that stayed signed in needs no new sign-in. */
+  use(ai: AiId): void {
+    this.#engine.use(ai);
+  }
+
+  /** `off`: the person signed out of it in plyst, whatever its program still says. */
+  async status(ai: AiId): Promise<State & { usesKey: boolean; off: boolean }> {
+    const usesKey = ai !== "google" && this.#secrets.get(`key-${ai}`) !== null;
+    const off = this.#read().off?.includes(ai) ?? false;
+    return { ...(await this.#connectors[ai].state()), usesKey, off };
+  }
+
+  /** One sign-in at a time: a new one ends the one before. */
+  async signIn(ai: AiId, tell: (event: SignInEvent) => void): Promise<{ ok: true } | Failure> {
+    this.cancelSignIn();
+    const signIn: Pending = { stop: new AbortController() };
+    this.#signIn = signIn;
+    let result: { ok: true } | Failure;
+    try {
+      result = await this.#connectors[ai].signIn({
+        open: (url) => this.#parts.open(url),
+        show: (code) => tell({ code }),
+        paste: () => new Promise((resolve, reject) => {
+          signIn.paste = resolve;
+          signIn.stop.signal.addEventListener("abort", () => reject(new Error("The sign-in was stopped.")));
+          tell({ paste: true });
+        }),
+        signal: signIn.stop.signal,
+      });
+    } finally {
+      if (this.#signIn === signIn) this.#signIn = null;
+    }
+    if (result.ok) {
+      this.#engine.unblock(ai);
+      this.#engine.use(ai);
+    }
+    return result.ok ? result : this.#offline(result);
+  }
+
+  paste(code: string): void {
+    this.#signIn?.paste?.(code);
+  }
+
+  cancelSignIn(): void {
+    this.#signIn?.stop.abort();
+    this.#signIn = null;
+  }
+
+  async signOut(ai: AiId): Promise<void> {
+    clearTimeout(this.#settling.get(ai));
+    this.#settling.delete(ai);
+    await this.#engine.signOut(ai);
+  }
+
+  setKey(ai: KeyedAi, key: string): void {
+    this.#secrets.set(`key-${ai}`, key.trim() || null);
+    this.#engine.unblock(ai);
+    // Entering a key asks plyst to use that AI, also after a sign-out.
+    if (key.trim()) this.#engine.use(ai);
+  }
+
+  openInstallPage(ai: Exclude<AiId, "chatgpt">): void {
+    this.#parts.open(INSTALL_PAGE[ai]);
+  }
+
+  /** The page OpenAI asks apps to send people to from "Manage usage". */
+  openChatGptUsage(): void {
+    this.#parts.open("https://chatgpt.com/settings/usage");
+  }
+
+  async run(job: Job, ai?: AiId): Promise<Answered> {
+    return this.#after(await this.#engine.run(job, ai));
+  }
+
+  async ask(text: string, job: Job, ai?: AiId): Promise<Answered> {
+    return this.#after(await this.#engine.ask(text, job, ai));
+  }
+
+  left(ai: AiId): Promise<Left> {
+    return this.#engine.left(ai);
+  }
+
+  /** Ends everything that is running, so that no program outlives the app. */
+  close(): void {
+    this.cancelSignIn();
+    this.#closing.abort();
+    this.#engine.stop();
+    for (const timer of this.#settling.values()) clearTimeout(timer);
+    this.#settling.clear();
+  }
+
+  /** Without a network, a company's program fails in ways that do not say so. */
+  #offline<T extends Failure>(failed: T): T {
+    // A new Claude Code cannot be checked without a network, and then looks like one that needs an update.
+    const unexplained = ["no-answer", "unknown", "needs-update"].includes(failed.trouble);
+    return unexplained && !this.#parts.online() ? { ...failed, trouble: "offline" } : failed;
+  }
+
+  #after(answered: Answered): Answered {
+    if (!answered.ok) return this.#offline(answered);
+    const ai = answered.ai!;
+    const wait = this.#connectors[ai].settlesAfterMs;
+    if (wait !== undefined) {
+      clearTimeout(this.#settling.get(ai));
+      this.#settling.set(ai, setTimeout(() => {
+        this.#settling.delete(ai);
+        void this.#engine.left(ai).then((left) => this.#parts.leftRead?.(ai, left));
+      }, wait));
+    }
+    return answered;
+  }
+}
