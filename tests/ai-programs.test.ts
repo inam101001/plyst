@@ -205,17 +205,50 @@ test("a program is found where its installer puts it, and reported missing when 
 
 const go = () => new AbortController().signal;
 
-test("a new Claude Code that shows no plan limits gets no job and is not remembered", async () => {
-  for (const [loggedIn, trouble] of [[true, "needs-update"], [false, "signed-out"]] as const) {
+// What Claude Code 2.1.356 answered to `auth status --json` and `/usage` with a made-up key and a plan's absence.
+const noLimits = { type: "result", is_error: false, result: "Estimated cost: $0.0000" };
+const signedInAs = (authMethod: string) => JSON.stringify({ loggedIn: true, authMethod });
+
+test("a new Claude Code that shows no plan limits where a plan has them gets no job and is not remembered", async () => {
+  for (const [status, trouble] of [[signedInAs("claude.ai"), "no-limits"], [JSON.stringify({ loggedIn: false }), "signed-out"]] as const) {
     const program = standIn([
       { when: "--version", stdout: "2.1.999 (Claude Code)\n" },
-      { when: "/usage", stdout: lines(init([]), { type: "result", is_error: false, result: "You are using an API key." }) },
-      { when: "auth status", stdout: JSON.stringify({ loggedIn }) },
+      { when: "/usage", stdout: lines(init([]), noLimits) },
+      { when: "auth status", stdout: status },
     ]);
     const remembered: string[] = [];
     const reply = await new Claude(program.options, { read: () => null, write: (seen) => remembered.push(seen) }).run(job, go());
     assert.equal(reply.ok === false && reply.trouble, trouble);
     assert.deepEqual(remembered, []);
+  }
+});
+
+test("a Claude Code signed in to a pay-per-use account says so and gets the job", async () => {
+  const program = standIn([
+    { when: "--version", stdout: "2.1.999 (Claude Code)\n" },
+    { when: "/usage", stdout: lines(init([]), noLimits) },
+    { when: "auth status", stdout: signedInAs("api_key") },
+    { when: "--system-prompt", stdout: lines(init(["StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "weak" } }) },
+  ]);
+  const claude = new Claude(program.options, accepted(null));
+  assert.equal((await claude.state()).perUse, true);
+  const reply = await claude.run(job, go());
+  assert.deepEqual(reply.ok && reply.data, { fit: "weak" });
+  assert.equal(reply.left, null);
+});
+
+test("access that plyst leaves out is told apart from being signed out", async () => {
+  const out = JSON.stringify({ loggedIn: false, authMethod: "none" });
+  // As plyst runs it, without the person's settings, it has no access. With them it has.
+  const settings = [
+    { when: "--version", stdout: "2.1.356 (Claude Code)\n" },
+    { when: "--setting-sources  auth status", stdout: out },
+    { when: "auth status", stdout: signedInAs("third_party") },
+  ];
+  const variable = [version, { when: "auth status", stdout: out }];
+  for (const [script, env, unusable] of [[settings, {}, true], [variable, { CLAUDE_CODE_USE_BEDROCK: "1" }, true], [variable, {}, false]] as const) {
+    const state = await new Claude(standIn([...script], env).options, accepted(null)).state();
+    assert.deepEqual([state.signedIn, state.unusable], [false, unusable]);
   }
 });
 

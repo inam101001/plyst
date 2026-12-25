@@ -8,6 +8,10 @@ const MODEL = "claude-opus-5-6";
 // No tools, none of the person's own settings, hooks or servers, nothing saved, no question to anyone.
 const LEAN = ["--tools", "", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence", "--permission-prompts", "none"];
 const BASE = { DISABLE_AUTOUPDATER: "1", CLAUDE_CODE_MAX_RETRIES: "2" };
+// Access that a person's environment can give Claude Code, and that plyst strips before it starts it.
+const OUTSIDE = /^(ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN|CLAUDE_CODE_OAUTH_TOKEN|CLAUDE_CODE_USE_(BEDROCK|VERTEX|FOUNDRY))$/i;
+
+type SignIn = { loggedIn: boolean; authMethod?: string };
 // The one tool a run may start with: it only hands the answer back in the asked shape.
 const ALLOWED_TOOL = "StructuredOutput";
 
@@ -101,14 +105,25 @@ export class Claude implements Connector {
     const version = await this.#program.version();
     if (!version) return { installed: this.#program.options.command() !== null, signedIn: null };
     if (this.#key()) return { installed: true, signedIn: true, version };
-    const status = await this.#program.ask(["auth", "status", "--json"], 45_000, this.#env());
-    let signedIn: boolean | null = null;
+    const signIn = await this.#signedIn();
+    if (!signIn) return { installed: true, signedIn: null, version };
+    if (signIn.loggedIn) return { installed: true, signedIn: true, version, perUse: signIn.authMethod === "api_key" };
+    // With the person's settings read, as in their own terminal, it may have access after all.
+    const unusable = Object.keys(this.#program.options.env).some((name) => OUTSIDE.test(name))
+      || (await this.#signedIn([]))?.loggedIn === true;
+    return { installed: true, signedIn: false, version, unusable };
+  }
+
+  /** Who is signed in for a run of plyst's, which reads none of the person's settings. `null`: it did not say. */
+  async #signedIn(settings = ["--setting-sources", ""], signal?: AbortSignal): Promise<SignIn | null> {
+    const status = await this.#program.ask([...settings, "auth", "status", "--json"], 45_000, this.#env(), signal);
     try {
-      signedIn = JSON.parse(status!.stdout).loggedIn === true;
+      const said = JSON.parse(status!.stdout);
+      return { loggedIn: said.loggedIn === true, authMethod: said.authMethod };
     } catch {
-      // It said nothing that can be read, so plyst does not guess.
+      // Nothing that can be read, so plyst does not guess.
+      return null;
     }
-    return { installed: true, signedIn, version };
   }
 
   async signIn(steps: SignInSteps): Promise<{ ok: true } | Failure> {
@@ -146,12 +161,18 @@ export class Claude implements Connector {
     if (!usage) return missing;
     const limits = limitsInUsage(usage.events);
     const init = usage.events.find((event) => event.type === "system" && event.subtype === "init");
-    // Limits show that the plan sign-in still works. A paid key has none.
-    if (!init || !listsTools(usage.events) || unsafe(init) || (!this.#key() && !limits)) {
+    const sound = init && listsTools(usage.events) && !unsafe(init);
+    // Limits show that the plan sign-in still works. A paid key and a pay-per-use sign-in have none.
+    if (!sound || (!limits && !this.#key())) {
       // Signed out, `/usage` only says that it is not available, so the program is asked who is signed in.
-      if ((await this.state()).signedIn === false) return failure("signed-out");
-      const why = claudeFailure(usage.result, usage.events);
-      return why.trouble === "offline" || why.trouble === "signed-out" ? why : failure("needs-update", version);
+      const signIn = this.#key() ? null : await this.#signedIn(undefined, signal);
+      if (signal.aborted) return failure("stopped");
+      if (signIn?.loggedIn === false) return failure("signed-out");
+      if (!sound || signIn?.authMethod !== "api_key") {
+        const why = claudeFailure(usage.result, usage.events);
+        if (why.trouble === "offline" || why.trouble === "signed-out") return why;
+        return failure(sound ? "no-limits" : "needs-update", version);
+      }
     }
     this.#remember(limits);
     this.#accepted.write(version);

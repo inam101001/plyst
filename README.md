@@ -6,6 +6,10 @@ A desktop app for Windows and macOS that helps with a job search, using your own
 
 Closing the window keeps plyst running as a small icon by the clock, so that reminders still arrive. Quit it from that icon. [docs/decisions.md](docs/decisions.md) says what it is going to do.
 
+## Your AI account
+
+plyst uses your own AI account. You are responsible for that account and for following its provider's terms. AI can make mistakes: check every fact it writes before you rely on it. A provider can change its rules and block its AI in plyst without notice.
+
 ## Try a test build
 
 Every change on `main` builds test installers. Open the latest run of [Checks and installers](https://github.com/inam101001/plyst/actions/workflows/ci.yml?query=branch%3Amain), then download `plyst-test-windows` or `plyst-test-mac` at the bottom of the page. GitHub asks you to sign in for that, and keeps the files for a limited time.

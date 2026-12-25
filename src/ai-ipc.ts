@@ -77,6 +77,7 @@ export function openAi(windows: () => BrowserWindow[], store: () => Store | unde
     left: (ai) => host().left(which(ai)),
     choose: (ai) => host().choose(ai === "none" ? "none" : which(ai)),
     agree: (ai) => host().agree(which(ai)),
+    resume: (ai) => host().resume(which(ai)),
     signIn: (ai) => host().signIn(which(ai), (event) => send({ ai, ...event })),
     paste: (_ai, value) => host().paste(text(value)),
     cancel: () => host().cancelSignIn(),

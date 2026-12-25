@@ -49,6 +49,23 @@ Claude, ChatGPT, Google and Grok, all four from version 1.0. "Start without an A
 
 Without an AI the job lists, the timeline, reminders, contacts, a hand-written CV with its PDF, and backups still work.
 
+## Accounts, terms and Anthropic's rules
+
+- Each person is responsible for their own AI account and for following its provider's terms. An AI can make mistakes, so every fact it writes has to be checked before anyone relies on it. plyst says both where the AI is chosen, and the download page will say them too.
+- plyst starts the Claude Code each person installed, unchanged, and signs in only with Claude Code's own sign-in on Anthropic's page. It never sees a password or a token, and it pays for and resells nothing.
+- Claude Code signed in to a pay-per-use account works like a paid key. plyst says that Anthropic bills each request. There is no plan limit, so no limit is read or shown.
+- plyst starts Claude Code without the person's own settings and environment variables, so that no hook, tool or forgotten key comes along. Access that exists only there, such as a cloud provider or a key helper, is therefore not used, and plyst says so.
+- When Anthropic refuses an account, plyst pauses Claude: it sends nothing more until the person asks it to try again. Messages are kept, and plyst never changes to another AI by itself.
+
+What Anthropic's pages said on 25 December 2026:
+
+- [Claude Code's legal page](https://code.claude.com/docs/en/legal-and-compliance): a product that runs Claude Code needs the maker's agreement to the [Commercial Terms](https://www.anthropic.com/legal/commercial-terms). It must not modify the program, remove or restrict any of its sign-in methods, or pay for or resell its users' use. A person may sign in to the unmodified program with their own subscription.
+- The same page: developers building products should use API keys. Anthropic does not permit them to offer Claude.ai sign-in in their own applications or to send requests through people's plan sign-ins on their behalf, and it may enforce this without notice.
+- [The Agent SDK page](https://code.claude.com/docs/en/agent-sdk/overview): the same about offering Claude.ai sign-in, unless approved beforehand.
+- The Commercial Terms, section D.3: users must be told not to rely on facts in an AI's answers without checking them.
+
+These pages can be read as not allowing what plyst does with a person's subscription, and leaving settings unread can be read as restricting a sign-in method. The project's owner has accepted the risk that Anthropic blocks Claude in plyst. No approval was asked from Anthropic, and version 1.0 does not wait for one or for a separate acceptance of the terms.
+
 ## Finding jobs
 
 - Each person chooses where plyst searches: one or more countries or the whole world, the kind of job, and for remote jobs, which countries they must accept people from. Nothing is ticked in advance.
@@ -66,7 +83,7 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 - Plain code filters first: place, new since the last run, job title, language, copies. Only what is left goes to the AI: a small model reads each ad, and a strong model judges the best ones against the CV.
 - The best 10 ads are judged. A person can set 5 to 30.
 - A night uses at most 40% of a limit. A person can set 5% to 60%. For Claude it stops at 40 points of its own use or when the five-hour limit reaches 60%, whichever comes first. It does not start above 50% of the five-hour limit or 80% of the week, and it stops at 85% of the week.
-- It never moves into paid extra use. If a limit cannot be read where it should be, the AI is not started and plyst says so.
+- It never moves into paid extra use. If a limit cannot be read where it should be, the AI is not started and plyst says so. A paid key or a pay-per-use account has no plan limit to read.
 - It starts between 2:30 and 3:00 AM when the computer is awake and plugged in. Otherwise it runs once after plyst is opened. It never wakes the computer.
 - Nothing is lost when it stops early: every new job is listed, and one button judges the rest.
 

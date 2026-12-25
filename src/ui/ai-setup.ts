@@ -6,7 +6,7 @@ import { button, esc, icon, type Draw } from "./html.ts";
 import type { Model } from "./model.ts";
 
 export type Ai = (action: string, ai?: string, value?: unknown) => Promise<unknown>;
-export type Status = State & { usesKey: boolean; off: boolean };
+export type Status = State & { usesKey: boolean; off: boolean; paused?: boolean };
 type Choice = { main: AiId | "none" | null; agreed: AiId[]; askSecond: boolean; welcomed: boolean };
 type Result = { ok: true } | { ok: false; trouble: Trouble };
 
@@ -123,6 +123,11 @@ export function aiSetup(call: Ai, redraw: () => void) {
       await call("paste", undefined, s.code);
       s.signing.paste = false;
       redraw();
+    },
+    resume: async (ai) => {
+      await call("resume", ai);
+      s.failed = null;
+      await look(ai);
     },
     signout: async (ai) => {
       await call("signOut", ai);
@@ -255,9 +260,13 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
     said = line(t("setup.checking"), "muted");
   } else if (ready) {
     said = line(status.usesKey ? t("setup.usesKey") : t("setup.ready"))
+      + (status.paused ? line(t("setup.paused", { company: COMPANY[ai], name })) : "")
+      // Said before the person chooses it, because every request then costs money.
+      + (status.perUse ? line(t("setup.perUse", { program, company: COMPANY[ai] })) : "")
       + (inUse ? line(t("setup.inUse"), "muted") + usage(d, setup, ai) : "")
       + (status.usesKey || ai === "chatgpt" ? "" : line(t("setup.stays", { program }), "muted"));
-    actions = (inUse ? "" : act("use", t("setup.use", { name }), "fill"))
+    actions = (status.paused ? act("resume", t("setup.tryAgain"), "fill") : "")
+      + (inUse ? "" : act("use", t("setup.use", { name }), "fill"))
       + (status.usesKey ? act("keyremove", t("setup.keyRemove")) : act("signout", t("setup.signOut"), "ghost"));
   } else if (!status.installed) {
     said = line(t("setup.missing", { program }));
@@ -266,7 +275,8 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
   } else {
     const signIn = ai === "chatgpt" ? button(`ai:signin:${ai}`, esc(t("chatgpt.continue")), "continue") : act("signin", t("setup.signIn", { name }), "fill");
     // A company program that stayed signed in after a sign-out in plyst needs no new sign-in.
-    said = line(status.off && status.signedIn ? t("setup.off") : status.signedIn === null ? t("setup.unknown") : t("setup.signedOut"));
+    said = line(status.off && status.signedIn ? t("setup.off") : status.signedIn === null ? t("setup.unknown") : t("setup.signedOut"))
+      + (status.unusable ? line(t("setup.unusable", { program })) : "");
     actions = (status.off && status.signedIn ? act("use", t("setup.use", { name }), "fill") : signIn) + act("again", t("setup.again"));
   }
 
@@ -283,7 +293,7 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
 function usage(d: Draw, setup: AiSetup, ai: AiId): string {
   const left = setup.state.left[ai];
   // A paid key has no plan to run out of.
-  if (left === undefined || setup.state.status[ai]?.usesKey) return "";
+  if (left === undefined || setup.state.status[ai]?.usesKey || setup.state.status[ai]?.perUse) return "";
   // Only Grok's plan can be read by nobody. ChatGPT's is read on OpenAI's page, linked below.
   const none = ai === "grok" ? d.t("usage.unreadable") : ai === "chatgpt" ? undefined : d.t("usage.notRead");
   const text = limitText(d.t, left) ?? none;
@@ -297,7 +307,7 @@ function usage(d: Draw, setup: AiSetup, ai: AiId): string {
 export function aiChoices(d: Draw, setup: AiSetup): string {
   const { t } = d;
   const ai = setup.state.confirm;
-  if (!ai) return `<div class="ai-cards">${AIS.map((each) => card(d, setup, each)).join("")}</div>`;
+  if (!ai) return `<div class="ai-cards">${AIS.map((each) => card(d, setup, each)).join("")}</div><p class="terms">${esc(t("setup.terms"))}</p>`;
   const company = COMPANY[ai];
   const google = ai === "google"
     ? `<p>${esc(t("setup.confirmGoogle"))}</p><p>${button("ai:terms", esc(t("setup.googleTerms")), "outline")}</p>`

@@ -63,6 +63,31 @@ test("after a limit message the same AI is not asked again until the limit opens
   assert.deepEqual(asked, ["claude", "grok", "claude", "grok"]);
 });
 
+test("after Claude refuses the account, nothing more is sent until the person says to try again", async () => {
+  let reply: Reply = { ok: false, trouble: "refused", left: null };
+  const { engine: plyst, asked } = engine(() => reply);
+  plyst.choose("claude");
+  plyst.agree("grok");
+  assert.equal((await plyst.ask("Is this one for me?", job)).ok, false);
+  reply = good;
+  assert.equal((await plyst.ask("And now?", job)).ai, "claude");
+  // Nothing was sent again, to Claude or to another AI, and both messages are kept.
+  assert.deepEqual(asked, ["claude"]);
+  assert.deepEqual(plyst.history().map((message) => message.from === "person" && message.text), ["Is this one for me?", "And now?"]);
+  assert.equal(plyst.choice().main, "claude");
+  plyst.resume("claude");
+  assert.equal(await trouble(plyst.run(job)), "ok");
+  assert.deepEqual(asked, ["claude", "claude"]);
+});
+
+test("another AI's refusal pauses nothing", async () => {
+  const { engine: plyst, asked } = engine(() => ({ ok: false, trouble: "refused", left: null }));
+  plyst.choose("google");
+  await plyst.run(job);
+  await plyst.run(job);
+  assert.deepEqual(asked, ["google", "google"]);
+});
+
 test("an answer in another shape is refused, whatever the company promised", async () => {
   const { engine: plyst } = engine(() => ({ ok: true, data: { fit: "splendid" }, left: null }));
   plyst.choose("claude");
