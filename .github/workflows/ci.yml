@@ -32,6 +32,8 @@ jobs:
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
 
+  # The whole run has to stay within five minutes (AGENTS.md). That is why the window tests and
+  # the Mac's tests run beside the installer builds, not ahead of or after them.
   windows:
     name: Windows
     runs-on: windows-latest
@@ -46,7 +48,6 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run dist:win
-      - run: npm run test:window
       - run: npm run try:win
         env:
           PLYST_SHOT: shots/windows.png
@@ -55,10 +56,38 @@ jobs:
           name: ${{ inputs.release && 'plyst-windows' || 'plyst-test-windows' }}
           path: release/*.exe
           if-no-files-found: error
+          compression-level: 0
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: screenshot-windows
           path: shots/
+
+  windows-window:
+    name: Windows window tests
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run test:window
+
+  mac-test:
+    name: Mac tests
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
 
   mac:
     name: Mac
@@ -71,13 +100,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm test
       - run: npm run dist:mac
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ inputs.release && 'plyst-mac' || 'plyst-test-mac' }}
           path: release/*.dmg
           if-no-files-found: error
+          compression-level: 0
 
   mac-open:
     name: Open on ${{ matrix.processor }} Mac
