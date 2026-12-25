@@ -2,7 +2,6 @@
 // The AI chooses and words sentences. It hands over no name, employer or skill: those are copied from
 // the facts by plyst, so that there is nothing of that kind to invent.
 import type { Job } from "../ai/types.ts";
-import { custom } from "../shared/customs.ts";
 import { documentWords, SECTIONS } from "../shared/document-words.ts";
 import type { Fact, Values } from "../shared/facts.ts";
 import { dated, type Draft, factText, figures, fresh, holds, pagesWanted, type Sentence, sentence, sentencesOf, unheld } from "../shared/writing.ts";
@@ -86,7 +85,7 @@ export function writeJob(options: {
     input: JSON.stringify({
       ui: options.ui,
       country: draft.country,
-      pages: pagesWanted(draft) ?? custom(draft.country).pages,
+      pages: pagesWanted(draft),
       job: { company: job.company, title: job.title, place: job.place, ad: job.ad.slice(0, MOST_AD) },
       facts: facts
         // Neither has a place in a sentence, so neither is sent.
@@ -109,70 +108,111 @@ const tidy = (value: string) => value
 const same = (value: string) => value.normalize("NFKC").replace(/\s+/g, " ").trim();
 
 /** The answer put into the draft. What the person wrote and the AI left as it was stays theirs. */
-export function written(answer: unknown, options: { facts: Fact[]; job: ForJob; draft: Draft; ai: string; reply?: string }): Draft {
+export function written(answer: unknown, options: {
+  facts: Fact[];
+  job: ForJob;
+  draft: Draft;
+  ai: string;
+  reply?: string;
+  /** The draft was saved before, so it may hold work of the person's that this answer replaces. */
+  kept?: boolean;
+}): Draft {
   const { facts, job, draft } = options;
   const given = answer as Answer;
   const ids = new Map(facts.map((fact, at) => [alias(at), fact.id]));
-  const before = new Map([...sentencesOf({ ...draft, omit: [] }, "cv"), ...sentencesOf(draft, "letter")].map((one) => [same(one.text), one]));
-  const taken = (sentences: Written[]): Sentence[] => sentences.flatMap((one) => {
-    const words = tidy(one.text);
+  // Each earlier sentence is taken up once, the one in the same place first: two jobs may hold one duty.
+  const before = [
+    ...draft.summary.map((one) => ({ one, at: "summary" })),
+    ...draft.duties.flatMap((group) => group.sentences.map((one) => ({ one, at: group.job }))),
+    ...sentencesOf(draft, "letter").map((one) => ({ one, at: "letter" })),
+  ];
+  const used = new Set<Sentence>();
+  const taken = (sentences: Written[], at: string): Sentence[] => sentences.flatMap((given) => {
+    const words = tidy(given.text);
     if (!words) return [];
-    const kept = before.get(same(words));
-    return [kept ? { ...kept } : sentence(words, [...new Set(one.facts.flatMap((name) => ids.get(name) ?? []))], "ai")];
+    const alike = before.filter((old) => !used.has(old.one) && same(old.one.text) === same(words));
+    const kept = (alike.find((old) => old.at === at) ?? alike[0])?.one;
+    if (!kept) return [sentence(words, [...new Set(given.facts.flatMap((name) => ids.get(name) ?? []))], "ai")];
+    used.add(kept);
+    return [{ ...kept }];
   });
   const language = /^[a-z]{2,3}(-[A-Za-z0-9]+)*$/.test(given.language) ? given.language : draft.language;
   const words = documentWords(language);
-  const next: Draft = {
-    ...fresh(facts, job, language, draft.country),
-    photo: draft.photo, birth: draft.birth, pages: draft.pages, omit: draft.omit, ai: options.ai,
-    headings: Object.fromEntries(SECTIONS.map((section) => [section, given.headings[section]?.trim() || words[section]])) as Draft["headings"],
-    summary: taken(given.summary),
-  };
   const jobs = facts.filter((fact) => fact.type === "job").map((fact) => fact.id);
   const groups = new Map<string, Sentence[]>([...jobs, ""].map((id) => [id, []]));
   for (const group of given.duties) {
-    const id = ids.get(group.job) ?? "";
-    groups.get(jobs.includes(id) ? id : "")!.push(...taken(group.sentences));
+    const found = ids.get(group.job) ?? "";
+    const id = jobs.includes(found) ? found : "";
+    groups.get(id)!.push(...taken(group.sentences, id));
   }
-  next.duties = [...groups].map(([id, sentences]) => ({ job: id, sentences }));
+  const summary = taken(given.summary, "summary");
+  const paragraphs = given.letter.paragraphs.map((paragraph) => taken(paragraph, "letter")).filter((paragraph) => paragraph.length);
+  const asked = [...new Set([...draft.missing.map((one) => one.term), ...given.asks.map((term) => term.trim()).filter(Boolean)])];
+  const missing = asked
+    .filter((term) => !facts.some((fact) => holds(factText(fact), term)))
+    .map((term) => draft.missing.find((one) => one.term === term) ?? { term });
+  // Words outside a sentence name no fact, so they are taken only without a demanded skill and without
+  // a number that neither the facts nor, for the subject, the job's title holds.
+  const not = unheld({ ...draft, missing }, facts);
+  const known = facts.flatMap((fact) => figures(factText(fact)));
+  const line = (value: string, or: string, about = "") => {
+    const found = tidy(value);
+    const fits = figures(found).every((figure) => known.includes(figure) || figures(about).includes(figure))
+      && !not.some((term) => holds(found, term) && !holds(about, term));
+    return found && fits ? found : or;
+  };
+  const typed = (box: string) => draft.typed.includes(box);
+  const next: Draft = {
+    ...fresh(facts, job, language, draft.country),
+    photo: draft.photo, birth: draft.birth, pages: draft.pages, ticked: draft.ticked, typed: draft.typed, ai: options.ai,
+    headings: Object.fromEntries(SECTIONS.map((section) =>
+      [section, typed(`h:${section}`) ? draft.headings[section] : line(given.headings[section] ?? "", words[section])])) as Draft["headings"],
+    summary,
+    duties: [...groups].map(([id, sentences]) => ({ job: id, sentences })),
+    missing,
+    questions: given.questions.map(tidy).filter(Boolean),
+  };
   next.letter = {
     to: draft.letter.to,
     // A date the person left as it was follows the ad's language.
-    date: draft.letter.date === dated(draft.language) ? dated(language) : draft.letter.date,
-    subject: given.letter.subject.trim() || draft.letter.subject,
-    greeting: given.letter.greeting.trim() || words.greeting,
-    closing: given.letter.closing.trim() || words.closing,
-    paragraphs: given.letter.paragraphs.map(taken).filter((paragraph) => paragraph.length),
+    date: !typed("l:date") && draft.letter.date === dated(draft.language) ? dated(language) : draft.letter.date,
+    subject: typed("l:subject") ? draft.letter.subject : line(given.letter.subject, job.title, job.title),
+    greeting: typed("l:greeting") ? draft.letter.greeting : line(given.letter.greeting, words.greeting),
+    closing: typed("l:closing") ? draft.letter.closing : line(given.letter.closing, words.closing),
+    paragraphs,
   };
-  const asked = [...new Set([...draft.missing.map((one) => one.term), ...given.asks.map((term) => term.trim()).filter(Boolean)])];
-  next.missing = asked
-    .filter((term) => !facts.some((fact) => holds(factText(fact), term)))
-    .map((term) => draft.missing.find((one) => one.term === term) ?? { term });
-  next.questions = given.questions.map(tidy).filter(Boolean);
-  // A translation may not bring a number or a skill the fact does not have.
-  const not = unheld(next, facts);
+  const reach = (fact: Fact) => ["name", "email", "phone", "address", "link", "birth"].includes(fact.type);
   for (const item of given.wording) {
     const fact = facts.find((one) => one.id === ids.get(item.fact));
-    if (!fact || ["name", "email", "phone", "address", "link", "birth"].includes(fact.type)) continue;
+    if (!fact || reach(fact)) continue;
     const parts: Partial<Values> = {};
     for (const part of WORDED) {
       const value = tidy(item[part] ?? "");
+      // A translation may not bring a number or a skill the fact does not have.
       if (value && fact[part] && figures(value).join() === figures(fact[part]).join() && !not.some((term) => holds(value, term))) parts[part] = value;
     }
     if (Object.keys(parts).length) next.wording[fact.id] = parts;
   }
-  if (options.reply !== undefined) next.change = marks(draft, next);
+  // The person's own words for a fact come back over the translation. No AI words a contact line.
+  for (const [id, parts] of Object.entries(draft.wording)) {
+    for (const part of WORDED) if (typed(`f:${id}:${part}`)) next.wording[id] = { ...next.wording[id], [part]: parts[part] };
+  }
+  const replaced = options.kept && [...sentencesOf({ ...draft, ticked: {} }, "cv"), ...sentencesOf(draft, "letter")].some((one) => one.text.trim());
+  if (options.reply !== undefined || replaced) next.change = marks(draft, next);
   return next;
 }
 
-/** What a reply changed: the new or reworded sentences, and the ones that are gone. */
+/** What an answer changed: the new or reworded sentences, and the sentences and letter lines that are gone. */
 export function marks(before: Draft, after: Draft): Draft["change"] {
-  const all = (draft: Draft) => [...sentencesOf({ ...draft, omit: [] }, "cv"), ...sentencesOf(draft, "letter")];
+  const all = (draft: Draft) => [...sentencesOf({ ...draft, ticked: {} }, "cv"), ...sentencesOf(draft, "letter")];
+  const lines = (["subject", "greeting", "closing"] as const)
+    .filter((name) => before.letter[name].trim() && same(before.letter[name]) !== same(after.letter[name]))
+    .map((name) => before.letter[name]);
   const old = new Set(all(before).map((one) => same(one.text)));
   const now = new Set(all(after).map((one) => same(one.text)));
   return {
     marked: all(after).filter((one) => !old.has(same(one.text))).map((one) => one.id),
-    removed: all(before).filter((one) => one.text.trim() && !now.has(same(one.text))).map((one) => one.text),
+    removed: [...all(before).filter((one) => one.text.trim() && !now.has(same(one.text))).map((one) => one.text), ...lines],
     before: JSON.stringify({ ...before, change: null }),
   };
 }

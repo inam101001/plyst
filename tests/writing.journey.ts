@@ -8,7 +8,7 @@
 // changed", "leaving in the middle keeps the draft" and "works by hand without an AI". Run
 // `npm run build` first. PLYST_SHOTS names a folder to keep pictures and the PDFs.
 import assert from "node:assert/strict";
-import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { PDFiumLibrary } from "@hyzyla/pdfium";
@@ -28,7 +28,7 @@ const photo = join(import.meta.dirname, "..", "src", "tray@2x.png");
 type Made = { folder: string; job: string; facts: Record<string, string> };
 
 /** A data file holding the person's confirmed facts and the one application. */
-function prepare(person: Person, place = person.ad.place): Made {
+function prepare(person: Person, place = person.ad.place, birth = true): Made {
   const folder = profile();
   const store = Store.open(join(folder, "data", "plyst.db"), "journey");
   const facts: Record<string, string> = {};
@@ -42,7 +42,7 @@ function prepare(person: Person, place = person.ad.place): Made {
   add("name", { text: person.name });
   add("email", { text: person.email });
   add("phone", { text: person.phone });
-  add("birth", { text: person.birth });
+  if (birth) add("birth", { text: person.birth });
   person.jobs.forEach((job) => add("job", job));
   // The first job gets three duties, the two older ones all of them.
   person.jobs.forEach((job, at) => person.duties.slice(0, at ? person.duties.length : 3)
@@ -63,6 +63,15 @@ async function write(made: Made): Promise<{ app: ElectronApplication; page: Page
   await press(opened.page, `write:${made.job}`);
   await opened.page.locator(".writing .paper").waitFor();
   return opened;
+}
+
+/** A portrait as a phone stores it: lying on its side, with a note in the file to turn it upright. */
+async function sidewaysPhoto(app: ElectronApplication, path: string): Promise<void> {
+  const lying = Buffer.from(await app.evaluate(({ nativeImage }) =>
+    nativeImage.createFromBitmap(Buffer.alloc(40 * 20 * 4, 128), { width: 40, height: 20 }).toJPEG(90).toString("base64")), "base64");
+  // EXIF with one entry: orientation 6.
+  const note = Buffer.concat([Buffer.from("Exif\0\0MM\0*\0\0\0\x08\0\x01", "binary"), Buffer.from([1, 0x12, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 0])]);
+  writeFileSync(path, Buffer.concat([lying.subarray(0, 2), Buffer.from([0xff, 0xe1, 0, note.length + 2]), note, lying.subarray(2)]));
 }
 
 /** Presses the PDF button and returns the file it wrote. */
@@ -128,11 +137,15 @@ test("by hand, without an AI: a sentence needs a fact, the country's custom can 
     assert.equal(await summary.getByText(say("write.noFact")).count(), 0);
     assert.equal(await page.locator('[data-act="w:pdf:file"]').isDisabled(), false);
 
+    const sideways = join(made.folder, "portrait.jpg");
+    await sidewaysPhoto(app, sideways);
     await app.evaluate(({ dialog }, path) => {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] });
-    }, photo);
+    }, sideways);
     await page.getByRole("button", { name: say("write.choosePhoto"), exact: true }).click();
-    await page.locator(".doc-choices .photo img").waitFor();
+    const picture = page.locator(".doc-choices .photo img");
+    await picture.waitFor();
+    assert.deepEqual(await picture.evaluate((img: HTMLImageElement) => img.decode().then(() => [img.naturalWidth, img.naturalHeight])), [20, 40]);
     const german = await print(app, page, made, "by-hand-de");
     assert.ok(has(german.text, typed));
     assert.ok(has(german.text, latin.birth));
@@ -150,15 +163,26 @@ test("by hand, without an AI: a sentence needs a fact, the country's custom can 
     await press(page, "w:tab:letter");
     await press(page, "w:addpar");
     await press(page, "w:add:par:0");
-    // Closed straight after the last key, with no button pressed.
-    await page.locator(".sen textarea").fill("Die Stelle bei Kranich Versand reizt mich.");
+    // Typed key by key and closed straight after the last one, with no button pressed.
+    await page.locator(".sen textarea").pressSequentially("Die Stelle bei Kranich Versand reizt mich.");
     await app.close();
     ({ app, page } = await write(made));
     assert.equal(await page.locator(".sen textarea").first().inputValue(), typed);
     assert.equal(await box(page, "w:country").inputValue(), "US");
     assert.equal(await box(page, "w:birth").isChecked(), true);
     await press(page, "w:tab:letter");
-    assert.equal(await page.locator(".sen textarea").inputValue(), "Die Stelle bei Kranich Versand reizt mich.");
+    const reason = "Die Stelle bei Kranich Versand reizt mich.";
+    assert.equal(await page.locator(".sen textarea").inputValue(), reason);
+    // The sentence becomes a fact of the person's own, which finishes the letter and stays off the CV.
+    await page.getByRole("button", { name: say("write.newFact"), exact: true }).click();
+    await page.locator(".linked li").filter({ hasText: "Die Stelle" }).waitFor();
+    assert.ok(has((await print(app, page, made, "by-hand-letter")).text, reason));
+    await press(page, "w:tab:cv");
+    assert.equal(await page.locator(".used").filter({ has: page.locator(`[value="${reason}"]`) }).locator('input[type="checkbox"]').isChecked(), false);
+    assert.ok(!has((await print(app, page, made, "by-hand-after")).text, reason));
+    const kinds = await page.evaluate(async () => (await window.plystHost.applications("view")).entries!.map((entry) => entry.kind));
+    assert.deepEqual(kinds.filter((kind) => kind === "draft" || kind === "photo"), []);
+    await press(page, "w:tab:letter");
     await resize(app, page, 480);
     assert.deepEqual(await faults(page), []);
     await shot(page, "writing-letter-narrow");
@@ -167,12 +191,15 @@ test("by hand, without an AI: a sentence needs a fact, the country's custom can 
   }
 });
 
-test("a job whose country is not clear is asked about", { timeout: 60_000 }, async () => {
-  const made = prepare(latin, "Remote");
+test("a job whose country is not clear is asked about, and then the date of birth that country expects", { timeout: 60_000 }, async () => {
+  const made = prepare(latin, "Remote", false);
   const { app, page } = await write(made);
   try {
     assert.equal(await box(page, "w:country").inputValue(), "");
     await page.getByText(say("write.needCountry")).waitFor();
+    assert.equal(await page.getByText(say("write.needBirth")).count(), 0);
+    await box(page, "w:country").selectOption("DE");
+    await page.getByText(say("write.needBirth")).waitFor();
   } finally {
     await app.close();
   }
@@ -257,6 +284,21 @@ test("a skill the ad demands and the person lacks is asked about and kept out, a
     await press(page, "w:tab:cv");
     await press(page, "w:undo");
     assert.equal(await page.locator(".sen textarea").first().inputValue(), lead);
+
+    // An AI that gives the same words back, and one that does not answer: the text stays.
+    await next(answer([lead]));
+    await box(page, "w:reply").fill("Friendlier");
+    await box(page, "w:reply").press("Enter");
+    await page.getByText(say("write.noChange")).waitFor();
+    assert.equal(await page.locator(".sen textarea").first().inputValue(), lead);
+    await app.evaluate(() => {
+      globalThis.fetch = async () => new Response("{}", { status: 500 });
+    });
+    await box(page, "w:reply").fill("Longer, please");
+    await box(page, "w:reply").press("Enter");
+    await page.locator(".writer .failed").waitFor();
+    assert.equal(await page.locator(".sen textarea").first().inputValue(), lead);
+    assert.equal(await box(page, "w:reply").inputValue(), "Longer, please");
   } finally {
     await app.close();
   }

@@ -1,4 +1,4 @@
-// Twenty made-up people and job ads for the test letters each AI must pass. Every ad demands at least
+// Twenty made-up people and job ads for the test letters: a release waits until Claude invents nothing in them. Every ad demands at least
 // one thing its person does not have, and several invite a number or a year the facts do not give.
 // No real person or employer.
 export type Letter = {

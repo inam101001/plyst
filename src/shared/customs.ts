@@ -9,7 +9,7 @@ const DEFAULT: Custom = { photo: false, birth: false, pages: 2 };
 const WITH_PHOTO_AND_BIRTH = new Set(["DE", "AT", "CH", "JP", "CN", "KR", "ID", "EG", "JO", "AE", "SA", "QA", "KW", "BH", "OM"]);
 const ONE_PAGE = new Set(["US", "CA"]);
 /** The countries that print on letter paper; everywhere else it is A4. */
-export const LETTER_PAPER = new Set(["US", "CA", "MX", "PH"]);
+export const LETTER_PAPER = new Set(["US", "CA", "MX", "PH", "BZ", "CL", "CO", "CR", "GT", "NI", "PA", "PR", "SV", "VE"]);
 
 export const custom = (country: string): Custom => ({
   ...DEFAULT,

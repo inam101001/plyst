@@ -627,13 +627,13 @@ div.told details { font-weight: 400; overflow-wrap: anywhere; }
 /* An application's CV and letter. */
 .writing .doc { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 14px; padding: 6px 16px 24px; }
 .doc-choices { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
-.doc-choices select, .sen select, .used input[type="text"], .writing .heading, .ask input { font: inherit; color: var(--ink); background: var(--b); height: 34px; max-width: 100%; padding: 0 10px; border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--cl); }
+.doc-choices select, .sen select, .used input[type="text"], .writing .heading, .replying input { font: inherit; color: var(--ink); background: var(--b); height: 34px; max-width: 100%; padding: 0 10px; border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--cl); }
 .doc-choices .tick { display: flex; align-items: center; gap: 6px; min-height: 34px; }
 .doc-choices .photo { display: flex; align-items: center; gap: 8px; }
 .doc-choices .photo img { width: 34px; height: 44px; object-fit: cover; border-radius: 6px; }
-.writer, .ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ask { flex: 1; min-width: 240px; }
-.ask input { flex: 1; min-width: 140px; }
+.writer, .replying { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.replying { flex: 1; min-width: 240px; }
+.replying input { flex: 1; min-width: 140px; }
 .writer > p { flex-basis: 100%; }
 .writing h2 { font-size: 15px; font-weight: 620; margin-bottom: 8px; }
 .writing h3 { font-size: 13px; color: var(--mu); margin: 6px 0; }
@@ -645,12 +645,12 @@ div.told details { font-weight: 400; overflow-wrap: anywhere; }
 .paper .pair { margin: 8px 0; }
 .sens, .useds { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0 0 8px; padding: 0; }
 .sen textarea { width: 100%; }
-.sen.open textarea { box-shadow: inset 0 0 0 1.5px var(--ask); }
+.sen.open textarea { box-shadow: inset 0 0 0 1.5px var(--c6); }
 .sen.changed textarea { box-shadow: inset 0 0 0 2px var(--ae); }
 .under { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 12.5px; }
 .under select { max-width: 190px; height: 28px; }
 .under .outline, .under .text { min-height: 28px; padding: 2px 10px; font-size: 12.5px; }
-.why { color: var(--ask); }
+.why { font-weight: 620; }
 .mark-new { color: var(--ac); }
 .linked { display: contents; list-style: none; }
 .linked li { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; padding-inline-start: 8px; border-radius: 8px; background: var(--rh); overflow-wrap: anywhere; }

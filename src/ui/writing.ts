@@ -8,7 +8,7 @@ import { type Fact, type FactType, FIELDS, type Part } from "../shared/facts.ts"
 import type { Key } from "../shared/i18n/index.ts";
 import { ownLanguageName, textDirection } from "../shared/languages.ts";
 import {
-  birthWanted, dated, type Draft, factText, type LetterLine, newId, pagesWanted, photoWanted, problem, type Sentence, unfinished, unheld, type Which,
+  birthWanted, dated, type Draft, factText, inCv, type LetterLine, newId, pagesWanted, photoWanted, problem, type Sentence, unfinished, unheld, type Which,
 } from "../shared/writing.ts";
 import { troubleText } from "./ai-setup.ts";
 import { button, esc, icon, named, type Draw } from "./html.ts";
@@ -18,23 +18,27 @@ export type WritingCall = (action: string, value?: unknown) => Promise<WritingRe
 const LANGUAGES_OFFERED = ["en", "de", "es", "fr", "pt", "ar", "hi", "id", "ja", "it", "nl", "pl", "sv", "da", "nb", "fi", "tr", "zh", "ko"];
 const NAMES: Record<AiId, string> = { claude: "Claude", chatgpt: "ChatGPT", google: "Google", grok: "Grok" };
 
-export function writingScreen(call: WritingCall, addFact: (type: FactType, text: string) => Promise<Fact | undefined>, redraw: () => void) {
+/** Saves a fact of the person's own; `apart` keeps a sentence of a letter off the CV's list. */
+export type AddFact = (type: FactType, text: string, apart: boolean) => Promise<{ fact?: Fact; error: string | null }>;
+
+export function writingScreen(call: WritingCall, addFact: AddFact, redraw: () => void) {
   const s = {
     job: "",
     data: null as Writing | null,
     tab: "cv" as Which,
-    busy: false,
+    /** The application an AI is writing for, "" while none is. One is written at a time. */
+    writing: "",
     reply: "",
     error: null as string | null,
     trouble: null as WritingReply["trouble"] | null,
     saved: null as WritingReply["saved"] | null,
   };
-  // Saves go out one after the other, so that an older draft never lands on a newer one.
-  let saving: Promise<unknown> = Promise.resolve();
+  /** What went wrong writing for an application the person had left, shown when they come back. */
+  const held = new Map<string, WritingReply>();
+  const busy = () => s.writing !== "" && s.writing === s.job;
 
   async function send(action: string, more: Record<string, unknown> = {}): Promise<WritingReply> {
     const job = s.job;
-    await saving;
     const reply = await call(action, { job, ...more });
     // The person may have moved to another application while this was on its way.
     if (job !== s.job) return reply;
@@ -49,6 +53,12 @@ export function writingScreen(call: WritingCall, addFact: (type: FactType, text:
   async function load(job: string): Promise<void> {
     if (s.job !== job) Object.assign(s, { job, data: null, tab: "cv", reply: "", error: null, trouble: null, saved: null });
     await send("open");
+    const failed = held.get(job);
+    if (!failed || s.job !== job) return;
+    held.delete(job);
+    s.error = failed.error ?? null;
+    s.trouble = failed.trouble ?? null;
+    redraw();
   }
 
   /** Keeps what was just changed. Nothing waits for a button, so leaving in the middle loses nothing. */
@@ -57,14 +67,19 @@ export function writingScreen(call: WritingCall, addFact: (type: FactType, text:
     const job = s.job;
     const draft = structuredClone(s.data.draft);
     s.saved = null;
-    saving = saving.then(async () => {
-      const reply = await call("save", { job, draft });
+    // Sent at once, so that closing the window loses nothing: calls arrive in the order they are made.
+    void call("save", { job, draft }).then((reply) => {
       if (reply.error && job === s.job) {
         s.error = reply.error;
         redraw();
       }
     });
   }
+
+  /** A box the person typed in keeps their words, whatever an AI answers later. */
+  const own = (draft: Draft, box: string) => {
+    if (!draft.typed.includes(box)) draft.typed.push(box);
+  };
 
   const sentences = (draft: Draft): Sentence[][] => [draft.summary, ...draft.duties.map((group) => group.sentences), ...draft.letter.paragraphs];
   const find = (id: string): { list: Sentence[]; at: number; one: Sentence } | undefined => {
@@ -86,9 +101,16 @@ export function writingScreen(call: WritingCall, addFact: (type: FactType, text:
       if (!found) return;
       found.one.text = value;
       found.one.by = "person";
-    } else if (kind === "h") draft.headings[first as Section] = value;
-    else if (kind === "l") draft.letter[first as LetterLine] = value;
-    else if (kind === "f") draft.wording[first] = { ...draft.wording[first], [second]: value };
+    } else if (kind === "h") {
+      draft.headings[first as Section] = value;
+      own(draft, name);
+    } else if (kind === "l") {
+      draft.letter[first as LetterLine] = value;
+      own(draft, name);
+    } else if (kind === "f") {
+      draft.wording[first] = { ...draft.wording[first], [second]: value };
+      own(draft, name);
+    }
     keep();
   }
 
@@ -98,7 +120,7 @@ export function writingScreen(call: WritingCall, addFact: (type: FactType, text:
     const { draft } = s.data;
     const [kind, first = ""] = name.split(":");
     const checked = (element as HTMLInputElement).checked;
-    if (kind === "inc") draft.omit = checked ? draft.omit.filter((id) => id !== first) : [...draft.omit, first];
+    if (kind === "inc") draft.ticked[first] = checked;
     else if (kind === "country") draft.country = element.value;
     else if (kind === "photo") draft.photo = checked;
     else if (kind === "birth") draft.birth = checked;
@@ -122,15 +144,19 @@ export function writingScreen(call: WritingCall, addFact: (type: FactType, text:
   }
 
   async function write(reply?: string): Promise<void> {
-    if (s.busy) return;
-    s.busy = true;
+    if (s.writing) return;
+    const job = s.job;
+    s.writing = job;
+    held.delete(job);
     s.trouble = s.saved = null;
     redraw();
     try {
       const done = await send("write", reply ? { reply } : {});
-      if (reply && !done.trouble && !done.error) s.reply = "";
+      if (done.trouble || done.error) {
+        if (job !== s.job) held.set(job, done);
+      } else if (reply && job === s.job) s.reply = "";
     } finally {
-      s.busy = false;
+      s.writing = "";
       redraw();
     }
   }
@@ -141,7 +167,7 @@ export function writingScreen(call: WritingCall, addFact: (type: FactType, text:
     const [what, first = "", second = ""] = argument.split(":");
     if (what === "tab") s.tab = first as Which;
     else if (what === "ai") return void write();
-    else if (what === "agree") return void call("open", { job: s.job }).then(() => window.plystHost.ai("agree", first)).then(() => write(s.reply.trim() || undefined));
+    else if (what === "agree") return void window.plystHost.ai("agree", first).then(() => write(s.reply.trim() || undefined));
     else if (what === "photo") return void send("photo");
     else if (what === "nophoto") return void send("noPhoto");
     else if (what === "pdf") {
@@ -177,13 +203,12 @@ export function writingScreen(call: WritingCall, addFact: (type: FactType, text:
       } else {
         const words = one ? one.text.trim() : term;
         if (!words) return;
-        return void addFact(one ? "other" : "skill", words).then(async (fact) => {
-          if (!fact) return;
-          if (one) {
-            one.facts = [...one.facts, fact.id];
-            // It is already said in its sentence, so it is not listed a second time.
-            draft.omit.push(fact.id);
+        return void addFact(one ? "other" : "skill", words, !!one).then(async ({ fact, error }) => {
+          if (!fact) {
+            s.error = error;
+            return redraw();
           }
+          if (one) one.facts = [...one.facts, fact.id];
           keep();
           await send("open");
         });
@@ -218,7 +243,7 @@ export function writingScreen(call: WritingCall, addFact: (type: FactType, text:
     const others = facts.filter((fact) => !one.facts.includes(fact.id))
       .map((fact) => `<option value="${esc(fact.id)}">${esc(`${t(`fact.${fact.type}` as Key)}: ${factLabel(fact)}`)}</option>`).join("");
     return `<li class="sen${wrong ? " open" : ""}${marked ? " changed" : ""}">
-<textarea data-act="w:s:${one.id}" rows="2" dir="auto" aria-label="${esc(t("write.sentence"))}" ${s.busy ? "disabled" : ""}>${esc(one.text)}</textarea>
+<textarea data-act="w:s:${one.id}" rows="2" dir="auto" aria-label="${esc(t("write.sentence"))}" ${busy() ? "disabled" : ""}>${esc(one.text)}</textarea>
 <div class="under">${marked ? `<b class="mark-new">${esc(t("write.changed"))}</b>` : ""}${wrong ? `<span class="why">${esc(t(`write.${wrong}`))}</span>` : ""}<ul class="linked" aria-label="${esc(t("write.facts"))}">${chips}</ul>
 <select data-act="w:link:${one.id}" aria-label="${esc(t("write.link"))}"><option value="">${esc(t("write.link"))}</option>${others}</select>
 ${wrong === "noFact" && one.text.trim() ? button(`w:newfact:${one.id}`, esc(t("write.newFact")), "outline") : ""}${button(`w:del:${one.id}`, esc(t("write.delete")), "text")}</div></li>`;
@@ -238,7 +263,7 @@ ${wrong === "noFact" && one.text.trim() ? button(`w:newfact:${one.id}`, esc(t("w
   function factRow(d: Draw, data: Writing, fact: Fact): string {
     const { draft } = data;
     const words = { ...fact, ...draft.wording[fact.id] };
-    const inside = !draft.omit.includes(fact.id);
+    const inside = inCv(draft, fact);
     const inputs = FIELDS[fact.type].filter((part: Part) => fact[part]).map((part: Part) =>
       `<input data-act="w:f:${fact.id}:${part}" type="text" dir="auto" maxlength="4000" aria-label="${esc(`${d.t(`fact.${fact.type}` as Key)}: ${fact[part]}`)}" value="${esc(words[part])}">`).join("");
     return `<li class="used${inside ? "" : " out"}"><input type="checkbox" data-act="w:inc:${fact.id}" ${inside ? "checked" : ""} aria-label="${esc(d.t("write.include", { fact: factLabel(fact) }))}"><div>${inputs}</div></li>`;
@@ -251,7 +276,7 @@ ${wrong === "noFact" && one.text.trim() ? button(`w:newfact:${one.id}`, esc(t("w
     const section = (name: Section, items: Fact[]) => (items.length ? `<section>${heading(d, draft, name)}${list(items)}</section>` : "");
     const top = of("name", "headline", "email", "phone", "address", "link", ...(birthWanted(draft) ? ["birth" as const] : []));
     const jobs = of("job").map((job) =>
-      `<div class="one-job">${list([job])}${draft.omit.includes(job.id) ? "" : rows(d, draft.duties.find((group) => group.job === job.id)?.sentences ?? [], data, `w:add:job:${job.id}`)}</div>`).join("");
+      `<div class="one-job">${list([job])}${!inCv(draft, job) ? "" : rows(d, draft.duties.find((group) => group.job === job.id)?.sentences ?? [], data, `w:add:job:${job.id}`)}</div>`).join("");
     const loose = draft.duties.find((group) => group.job === "")?.sentences ?? [];
     return `<section aria-label="${esc(d.t("write.you"))}"><h2>${esc(d.t("write.you"))}</h2>${list(top)}</section>
 <section>${heading(d, draft, "summary")}${rows(d, draft.summary, data, "w:add:summary")}</section>
@@ -310,8 +335,8 @@ ${section("education", of("education"))}${section("skills", of("skill"))}${secti
 ${tick("photo", t("write.photo"), photoWanted(draft))}${tick("birth", t("write.birth"), birthWanted(draft))}${
         photoWanted(draft) && photo ? `<span class="photo"><img src="${esc(photo)}" alt="${esc(t("write.photo"))}">${button("w:photo", esc(t("write.changePhoto")), "text")}${button("w:nophoto", esc(t("write.removePhoto")), "text")}</span>` : ""}` : ""}</div>`;
     const writer = ai
-      ? `${button("w:ai", esc(t(draft.ai ? "write.again" : "write.with", { ai: NAMES[ai] })), "fill", s.busy ? "disabled" : "")}${
-        draft.ai ? `<form class="ask" data-form="w:reply"><input data-act="w:reply" type="text" maxlength="2000" dir="auto" aria-label="${esc(t("write.replyLabel"))}" placeholder="${esc(t("write.replyHint"))}" value="${esc(s.reply)}"><button type="submit" class="outline" ${s.busy ? "disabled" : ""}>${esc(t("write.replySend"))}</button></form>` : ""}`
+      ? `${button("w:ai", esc(t(draft.ai ? "write.again" : "write.with", { ai: NAMES[ai] })), "fill", s.writing ? "disabled" : "")}${
+        draft.ai ? `<form class="replying" data-form="w:reply"><input data-act="w:reply" type="text" maxlength="2000" dir="auto" aria-label="${esc(t("write.replyLabel"))}" placeholder="${esc(t("write.replyHint"))}" value="${esc(s.reply)}"><button type="submit" class="outline" ${s.writing ? "disabled" : ""}>${esc(t("write.replySend"))}</button></form>` : ""}`
       : `<p class="hint">${esc(t("write.byHand"))}</p>`;
     const by = draft.ai && AIS.includes(draft.ai as AiId) ? `<p class="hint">${esc(t("write.writtenBy", { ai: NAMES[draft.ai as AiId] }))}</p>` : "";
     const failed = s.trouble?.ai
@@ -322,8 +347,8 @@ ${tick("photo", t("write.photo"), photoWanted(draft))}${tick("birth", t("write.b
     const open = unfinished(draft, s.tab, facts).length;
     const saved = s.saved && s.saved.which === s.tab
       ? `<p role="status">${esc(t(s.saved.to === "file" ? "write.savedFile" : "write.savedApplication", { n: s.saved.pages }))}${s.saved.pages > s.saved.wanted ? ` <b>${esc(t("write.tooLong", { n: s.saved.wanted }))}</b>` : ""}</p>` : "";
-    const print = `<div class="printing">${open ? `<p class="why">${esc(t("write.unfinished", { n: open }))}</p>` : ""}<p class="presses">${button("w:pdf:file", esc(t("write.savePdf")), "fill", open || s.busy ? "disabled" : "")}${button("w:pdf:application", icon("clip") + esc(t("write.attach")), "outline", open || s.busy ? "disabled" : "")}</p>${saved}</div>`;
-    return `<div class="scroll writing" data-scroll="writing">${head}<div class="doc">${settings}<div class="writer">${writer}${s.busy ? `<p role="status">${esc(t("write.busy"))}</p>` : ""}${by}${failed}${s.error ? `<p class="failed" role="alert">${esc(s.error)}</p>` : ""}</div>${change}${needs(d, data)}
+    const print = `<div class="printing">${open ? `<p class="why">${esc(t("write.unfinished", { n: open }))}</p>` : ""}<p class="presses">${button("w:pdf:file", esc(t("write.savePdf")), "fill", open || busy() ? "disabled" : "")}${button("w:pdf:application", icon("clip") + esc(t("write.attach")), "outline", open || busy() ? "disabled" : "")}</p>${saved}</div>`;
+    return `<div class="scroll writing" data-scroll="writing">${head}<div class="doc">${settings}<div class="writer">${writer}${busy() ? `<p role="status">${esc(t("write.busy"))}</p>` : ""}${by}${failed}${s.error ? `<p class="failed" role="alert">${esc(s.error)}</p>` : ""}</div>${change}${needs(d, data)}
 <div class="paper" lang="${esc(draft.language)}" dir="${textDirection(draft.language)}">${s.tab === "cv" ? cv(d, data) : letter(d, data)}</div>${print}</div></div>`;
   }
 

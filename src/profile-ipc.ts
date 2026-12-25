@@ -40,7 +40,7 @@ export function openProfile(options: { store: () => Store | undefined; settings:
       const path = picked.filePaths[0];
       return picked.canceled || !path ? undefined : profile.read(path);
     },
-    add: (o) => void profile.add(o.type, o),
+    add: (o) => void profile.add(o.type, o, o.apart === true),
     accept: (o) => profile.accept(o.id, o.changed as Given | undefined),
     acceptAll: (o) => profile.acceptAll(o.ids),
     reject: (o) => profile.reject(o.id),

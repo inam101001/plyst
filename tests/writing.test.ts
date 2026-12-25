@@ -5,12 +5,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { values, type Fact, type FactType, type Values } from "../src/shared/facts.ts";
-import { fresh, problem, sentencesOf } from "../src/shared/writing.ts";
+import { cvHtml, fresh, problem, sentencesOf } from "../src/shared/writing.ts";
 import { writeJob, written } from "../src/writing/request.ts";
 import { latin } from "./writing-people.ts";
 
-const fact = (id: string, type: FactType, given: Partial<Values>): Fact => ({
-  id, type, ...values(type, given)!, source: "hand", file: "", quote: "", at: "2026-12-01T09:00:00.000Z",
+const fact = (id: string, type: FactType, given: Partial<Values>, more: { country?: string; apart?: true } = {}): Fact => ({
+  id, type, ...values(type, given)!, source: "cv", file: "Weidner-Lebenslauf.pdf", quote: "", at: "2026-12-01T09:00:00.000Z", ...more,
 });
 const facts = [
   fact("n", "name", { text: latin.name }),
@@ -52,11 +52,84 @@ test("a sentence with no fact, a fact that does not exist, a number or a demande
   assert.deepEqual(wrong, ["noFact", "noFact", "number", "notInFacts", null]);
 });
 
-test("a translation that brings a number or renames the employer is not taken", () => {
+const translated = (fact: string, parts: Record<string, string>) => ({ fact, text: "", title: "", place: "", from: "", to: "", level: "", ...parts });
+
+test("a translation that brings a number or a demanded skill, or renames the person or the employer, is not taken", () => {
   const { next } = summary(answer([], {
-    wording: [{ fact: "fact-3", title: "Warehouse manager of 40", place: "Potsdam", from: "", to: "today", level: "", text: "" }, { fact: "fact-1", text: "John", title: "", place: "", from: "", to: "", level: "" }],
+    wording: [
+      translated("fact-3", { title: "Warehouse manager of 40", organisation: "Havelmann Global", place: "Potsdam", to: "today" }),
+      translated("fact-1", { text: "John" }),
+      translated("fact-4", { text: "SAP EWM and Six Sigma" }),
+    ],
+    asks: ["Six Sigma"],
   }));
   assert.deepEqual(next.wording, { j: { place: "Potsdam", to: "today" } });
+});
+
+test("writing again over a kept draft marks what it replaced and keeps the way back", () => {
+  const typed = draft();
+  typed.summary = [{ id: "mine", text: "Ich mag klare Absprachen.", facts: ["j"], by: "person" }];
+  const next = written(answer([{ text: "Ich leite ein Lager.", facts: ["fact-3"] }]), { facts, job, draft: typed, ai: "claude", kept: true });
+  assert.deepEqual(next.change!.removed, ["Ich mag klare Absprachen."]);
+  assert.deepEqual(next.change!.marked, [next.summary[0]!.id]);
+  assert.deepEqual(JSON.parse(next.change!.before).summary, typed.summary);
+});
+
+test("an answer keeps what the person typed outside the sentences and lists a letter line it changed", () => {
+  const typed = draft();
+  typed.headings.summary = "Kurz gesagt";
+  typed.letter.greeting = "Guten Tag Frau Roth,";
+  typed.letter.closing = "Bis bald";
+  typed.wording = { j: { title: "Leiter Lager" }, n: { text: "J. Weidner" } };
+  typed.typed = ["h:summary", "l:greeting", "f:j:title", "f:n:text"];
+  const next = written(answer([], {
+    headings: { summary: "Profil", experience: "Werdegang", education: "", skills: "", languages: "", certificates: "", other: "", born: "" },
+    letter: { subject: "", greeting: "Hallo,", paragraphs: [], closing: "Viele Grüße" },
+    wording: [translated("fact-3", { title: "Lagermeister", place: "Potsdam" })],
+  }), { facts, job, draft: typed, ai: "claude", reply: "kürzer" });
+  assert.deepEqual([next.headings.summary, next.headings.experience, next.letter.greeting, next.letter.closing], ["Kurz gesagt", "Werdegang", "Guten Tag Frau Roth,", "Viele Grüße"]);
+  assert.deepEqual(next.wording, { j: { title: "Leiter Lager", place: "Potsdam" }, n: { text: "J. Weidner" } });
+  assert.deepEqual(next.change!.removed, ["Bis bald"]);
+});
+
+test("a subject, greeting, closing or heading with a number or a demanded skill of its own gives way to plyst's words", () => {
+  const next = written(answer([], {
+    asks: ["Six Sigma", "Lager"],
+    headings: { summary: "Six Sigma", experience: "12 Jahre Erfahrung", education: "", skills: "", languages: "", certificates: "", other: "", born: "" },
+    letter: { subject: "Leitung Lager: Six Sigma", greeting: "Sehr geehrte Six Sigma Gruppe,", paragraphs: [], closing: "Nach 12 Jahren" },
+  }), { facts: facts.filter((one) => one.id !== "j"), job, draft: draft(), ai: "claude" });
+  const plain = draft();
+  assert.deepEqual([next.headings.summary, next.headings.experience, next.letter.subject, next.letter.greeting, next.letter.closing],
+    [plain.headings.summary, plain.headings.experience, job.title, plain.letter.greeting, plain.letter.closing]);
+  // The job's own title may stand in the subject, also where the ad "demands" one of its words.
+  const titled = written(answer([], { asks: ["Lager"], letter: { subject: "Bewerbung: Leitung Lager", greeting: "", paragraphs: [], closing: "" } }),
+    { facts: facts.filter((one) => one.id !== "j"), job, draft: draft(), ai: "claude" });
+  assert.equal(titled.letter.subject, "Bewerbung: Leitung Lager");
+});
+
+test("the same duty under two jobs stays two sentences, each with its own fact", () => {
+  const twice = draft();
+  const text = "Die jährliche Inventur vorbereitet.";
+  twice.duties = [{ job: "j", sentences: [{ id: "one", text, facts: ["j"], by: "fact" }] }, { job: "", sentences: [{ id: "two", text, facts: ["s"], by: "fact" }] }];
+  const next = written(answer([], { duties: [{ job: "fact-3", sentences: [{ text, facts: [] }] }, { job: "", sentences: [{ text, facts: [] }] }] }),
+    { facts, job, draft: twice, ai: "claude" });
+  assert.deepEqual(next.duties, twice.duties);
+});
+
+test("nationality, a letter sentence saved as a fact and another country's permit are in the CV only when ticked", () => {
+  const all = [
+    ...facts,
+    fact("x", "nationality", { text: "Österreichisch" }),
+    fact("a", "other", { text: "Die Stelle bei Kranich Versand reizt mich." }, { apart: true }),
+    fact("c", "permit", { text: "Needs a visa or sponsorship to work in Canada" }, { country: "CA" }),
+    fact("d", "permit", { text: "May work in Germany" }, { country: "DE" }),
+    fact("o", "other", { text: "Führerschein Klasse B" }),
+  ];
+  const own = fresh(all, job, "de", "DE");
+  const listed = () => all.slice(facts.length).filter((one) => cvHtml(own, all, null).includes(one.text)).map((one) => one.id);
+  assert.deepEqual(listed(), ["d", "o"]);
+  own.ticked = { x: true, a: true, c: true, o: false };
+  assert.deepEqual(listed(), ["x", "a", "c", "d"]);
 });
 
 test("a sentence the person typed stays theirs when the AI returns it unchanged", () => {
@@ -70,5 +143,6 @@ test("a sentence the person typed stays theirs when the AI returns it unchanged"
 test("the request holds neither the date of birth nor the name of a fact's file", () => {
   const sent = writeJob({ facts, job, draft: draft(), ui: "en", rules: ["Keine Ausrufezeichen."] });
   assert.ok(!sent.input.includes(latin.birth));
+  assert.ok(!sent.input.includes("Weidner-Lebenslauf.pdf"));
   assert.deepEqual(JSON.parse(sent.input).rules, ["Keine Ausrufezeichen."]);
 });

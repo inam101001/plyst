@@ -1,6 +1,6 @@
 // Has an AI write the CV and letter of each made-up person in tests/fixtures/writing/letters.ts, through
 // plyst's own request, and puts every sentence beside the facts it names. Someone then reads each file
-// and counts what the facts do not say; plyst offers an AI for writing only when that count is zero.
+// and counts what the facts do not say; a release waits until that count is zero for Claude.
 // It spends the plan of whoever runs it: one write per person and AI.
 //   npx electron scripts/test-letters.ts --out <folder> --ai claude,google [--only 1,2]
 // The AIs are the ones plyst is signed in to in --user-data-dir, or a company's program on this computer.

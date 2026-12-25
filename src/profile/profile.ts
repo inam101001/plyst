@@ -129,7 +129,7 @@ export class Profile {
     return found.length ? { found: added.length } : { found: 0, problem: "nothing" };
   }
 
-  #save(fact: Omit<Proposal, "id">, more: Partial<Permit> = {}): void {
+  #save(fact: Omit<Proposal, "id">, more: Partial<Permit> & { apart?: true } = {}): void {
     const label = fact.text || [fact.title, fact.organisation].filter(Boolean).join(", ");
     this.#parts.store().add("fact", {
       type: fact.type, name: label.slice(0, 200), source: fact.source, file: fact.file, quote: fact.quote,
@@ -162,11 +162,12 @@ export class Profile {
   }
 
   /** A fact the person typed. False when nothing that names it is filled in. */
-  add(type: unknown, given: Partial<Record<Part, unknown>>): boolean {
+  /** `apart` marks a sentence of a letter saved as a fact, which a CV lists only when ticked. */
+  add(type: unknown, given: Partial<Record<Part, unknown>>, apart = false): boolean {
     const own = isFactType(type) ? values(type, given) : null;
     if (!own) return false;
     const fact = { type: type as FactType, ...own };
-    if (!this.view().facts.some((one) => same(one) === same(fact))) this.#save({ ...fact, source: "hand", file: "", quote: "" });
+    if (!this.view().facts.some((one) => same(one) === same(fact))) this.#save({ ...fact, source: "hand", file: "", quote: "" }, apart ? { apart } : {});
     return true;
   }
 

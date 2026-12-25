@@ -22,8 +22,10 @@ export type Draft = {
   /** Which AI wrote it, `null` for one written by hand. */
   ai: string | null;
   headings: Record<Section, string>;
-  /** Facts the person left out of the CV. */
-  omit: string[];
+  /** The ticks the person set on facts of the CV, by fact id. A fact without one follows `inCv`. */
+  ticked: Record<string, boolean>;
+  /** The boxes the person typed in, as the window names them. No answer of an AI replaces those. */
+  typed: string[];
   /** Words used in place of a fact's own, translated or typed. The fact stays as it is. */
   wording: Record<string, Partial<Values>>;
   summary: Sentence[];
@@ -59,17 +61,17 @@ export function duties(facts: Fact[]): Duties[] {
   return [...groups].map(([job, sentences]) => ({ job, sentences }));
 }
 
-/** A draft as it starts, from the facts alone: what a person without an AI works from. */
 /** Today as a letter in this language writes it. */
 export const dated = (language: string): string => new Intl.DateTimeFormat(language, { day: "numeric", month: "long", year: "numeric" }).format(new Date());
 
+/** A draft as it starts, from the facts alone: what a person without an AI works from. */
 export function fresh(facts: Fact[], job: { company: string; title: string; place: string }, language: string, country: string): Draft {
   const words = documentWords(language);
   return {
     language, country, photo: null, birth: null, pages: null, ai: null,
     headings: Object.fromEntries(SECTIONS.map((section) => [section, words[section]])) as Draft["headings"],
-    // Nationality is left to the person: in many countries an employer must not ask for it.
-    omit: facts.filter((fact) => fact.type === "nationality").map((fact) => fact.id),
+    ticked: {},
+    typed: [],
     wording: {},
     summary: facts.filter((fact) => fact.type === "summary").map((fact) => sentence(fact.text, [fact.id], "fact")),
     duties: duties(facts),
@@ -79,6 +81,16 @@ export function fresh(facts: Fact[], job: { company: string; title: string; plac
     },
     missing: [], questions: [], change: null,
   };
+}
+
+/**
+ * Whether the CV holds a fact. Three kinds stay out until ticked: nationality, which many employers must
+ * not ask for; a sentence saved as a fact, which was meant for its letter; and a permit for a country
+ * other than the job's.
+ */
+export function inCv(draft: Draft, fact: Fact & { country?: string; apart?: boolean }): boolean {
+  const elsewhere = fact.type === "permit" && !!fact.country && fact.country !== draft.country;
+  return draft.ticked[fact.id] ?? !(fact.type === "nationality" || fact.apart || elsewhere);
 }
 
 export const photoWanted = (draft: Draft): boolean => draft.photo ?? custom(draft.country).photo;
@@ -123,14 +135,14 @@ export function problem(draft: Draft, one: Sentence, facts: Fact[]): Problem | n
 
 export const sentencesOf = (draft: Draft, which: Which): Sentence[] =>
   which === "cv"
-    ? [...draft.summary, ...draft.duties.filter((group) => !draft.omit.includes(group.job)).flatMap((group) => group.sentences)]
+    ? [...draft.summary, ...draft.duties.filter((group) => draft.ticked[group.job] !== false).flatMap((group) => group.sentences)]
     : draft.letter.paragraphs.flat();
 
 export const unfinished = (draft: Draft, which: Which, facts: Fact[]): Sentence[] =>
   sentencesOf(draft, which).filter((one) => one.text.trim() && problem(draft, one, facts) !== null);
 
 export const shown = (draft: Draft, facts: Fact[], ...types: FactType[]): Fact[] =>
-  facts.filter((fact) => types.includes(fact.type) && !draft.omit.includes(fact.id)).map((fact) => worded(draft, fact));
+  facts.filter((fact) => types.includes(fact.type) && inCv(draft, fact)).map((fact) => worded(draft, fact));
 
 export const period = (fact: Partial<Values>): string => [fact.from, fact.to].filter(Boolean).join(" – ");
 

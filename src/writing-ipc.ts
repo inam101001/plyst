@@ -1,11 +1,11 @@
 // What the window asks about an application's CV and letter: the draft kept in the data file, the
 // person's AI writing it, their photo and the PDF files.
-import { app, type BrowserWindow, dialog, ipcMain, nativeImage } from "electron";
+import { app, type BrowserWindow, dialog, ipcMain, type WebContents } from "electron";
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AiHost } from "./ai/host.ts";
 import { type AiId, type Trouble } from "./ai/types.ts";
-import { said } from "./applications-ipc.ts";
+import { said, today } from "./applications-ipc.ts";
 import { LookingOnlyError, type Store, type Value } from "./data/store.ts";
 import { readCities, whereIs } from "./jobs/places.ts";
 import { pdfPages } from "./profile/pdf.ts";
@@ -37,6 +37,28 @@ export type WritingReply = {
 };
 
 const MOST_PHOTO = 20 * 1024 * 1024;
+
+/**
+ * The picture as a JPEG large enough to print sharp and small enough for every backup. Drawn in the page:
+ * a phone notes a portrait's rotation in the file, which Chromium follows and Electron's nativeImage drops.
+ */
+function smallJpeg(page: WebContents, file: Buffer): Promise<Uint8Array | null> {
+  return page.executeJavaScript(`(async () => {
+    const bytes = Uint8Array.from(atob("${file.toString("base64")}"), (mark) => mark.charCodeAt(0));
+    const image = await createImageBitmap(new Blob([bytes])).catch(() => null);
+    if (!image) return null;
+    const scale = Math.min(1, 800 / image.height);
+    const canvas = new OffscreenCanvas(Math.round(image.width * scale), Math.round(image.height * scale));
+    const draw = canvas.getContext("2d");
+    // A JPEG holds no transparency.
+    draw.fillStyle = "#fff";
+    draw.fillRect(0, 0, canvas.width, canvas.height);
+    draw.imageSmoothingQuality = "high";
+    draw.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const jpeg = await canvas.convertToBlob({ type: "image/jpeg", quality: 0.88 });
+    return new Uint8Array(await jpeg.arrayBuffer());
+  })()`) as Promise<Uint8Array | null>;
+}
 
 export function openWriting(options: {
   store: () => Store | undefined;
@@ -122,7 +144,8 @@ export function openWriting(options: {
         reply.trouble = { ai: answered.ai, trouble: answered.trouble };
         return;
       }
-      keep(job.id, written(answered.data, { facts, job, draft: draftOf(job, facts), ai, reply: words || undefined }));
+      const kept = record(job.id) !== undefined;
+      keep(job.id, written(answered.data, { facts, job, draft: draftOf(job, facts), ai, reply: words || undefined, kept }));
     },
     photo: async () => {
       const [window] = options.windows();
@@ -130,10 +153,9 @@ export function openWriting(options: {
       const path = picked.filePaths[0];
       if (picked.canceled || !path) return;
       if (statSync(path).size > MOST_PHOTO) throw new Error(t()("error.tooBig"));
-      const image = nativeImage.createFromPath(path);
-      if (image.isEmpty()) throw new Error(t()("write.photoUnread"));
-      // Large enough to print sharp, small enough for every backup.
-      const data = (image.getSize().height > 800 ? image.resize({ height: 800, quality: "best" }) : image).toJPEG(88);
+      const jpeg = await smallJpeg(window!.webContents, readFileSync(path));
+      if (!jpeg) throw new Error(t()("write.photoUnread"));
+      const data = Buffer.from(jpeg);
       dropPhotos();
       open().add("photo", { data, size: data.length });
     },
@@ -169,7 +191,7 @@ export function openWriting(options: {
         if (tight.pages < result.pages) result = tight;
       }
       if (to === "file") writeFileSync(path, result.pdf);
-      else open().add("document", { job: job.id, name, size: result.pdf.length, data: result.pdf, added: new Date().toISOString().slice(0, 10) });
+      else open().add("document", { job: job.id, name, size: result.pdf.length, data: result.pdf, added: today() });
       reply.saved = { which, pages: result.pages, wanted, to };
     },
   };

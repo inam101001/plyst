@@ -1,6 +1,7 @@
 // The window: one view at a time behind the switch at the top left, and Settings over either.
 import type { Reply } from "../applications-ipc.ts";
 import type { Answer } from "../backups-ipc.ts";
+import { plain } from "../shared/facts.ts";
 import { applications, type Application, type Entry, timeline, writeDay } from "../shared/applications.ts";
 import { localTimeZone, wallAt } from "../shared/calendar.ts";
 import { formats } from "../shared/format.ts";
@@ -407,10 +408,12 @@ function searchReady(): boolean {
 /** What the search step shows outside the choices themselves. */
 const searchShows = () => JSON.stringify([permitCountries(), searchReady()]);
 const profile = profileScreen(window.plystHost.profile, () => render());
-const writing = writingScreen(window.plystHost.writing, async (type, text) => {
-  const reply = await window.plystHost.profile("add", { type, text });
+const writing = writingScreen(window.plystHost.writing, async (type, text, apart) => {
+  const reply = await window.plystHost.profile("add", { type, text, apart });
   await profile.load();
-  return reply.profile?.facts.filter((fact) => fact.type === type && fact.text === text.trim()).at(-1);
+  // Matched as the profile matches, which saves no second fact that differs only in punctuation.
+  const fact = reply.profile?.facts.filter((one) => one.type === type && plain(one.text) === plain(text)).at(-1);
+  return { fact, error: reply.error ?? null };
 }, () => render());
 /** The last step is done: the search starts where the choice is complete. */
 async function finish(): Promise<void> {

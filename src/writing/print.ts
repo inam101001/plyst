@@ -7,7 +7,7 @@ import { textDirection } from "../shared/languages.ts";
 export type Sheet = { body: string; language: string; letterPaper: boolean; compact: boolean };
 
 export async function printPdf(page: string, sheet: Sheet): Promise<Buffer> {
-  const window = new BrowserWindow({ show: false, webPreferences: { javascript: true } });
+  const window = new BrowserWindow({ show: false });
   try {
     await window.loadFile(join(page, "print.html"));
     const root = JSON.stringify({ lang: sheet.language, dir: textDirection(sheet.language), body: sheet.body, compact: sheet.compact });
