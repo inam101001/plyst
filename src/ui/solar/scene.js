@@ -56,6 +56,10 @@ export const canvas = document.createElement("canvas");
 canvas.id = "solar";
 export const labels = document.createElement("div");
 labels.id = "solar-labels";
+// Asked for first: where there is none, three.js logs console errors of its own before it throws.
+const probe = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+if (!probe) throw new Error("no WebGL2 context");
+probe.getExtension("WEBGL_lose_context")?.loseContext();
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
 renderer.setClearColor(0x000000, 0);
 renderer.toneMapping = THREE.NoToneMapping;

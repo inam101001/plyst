@@ -324,6 +324,8 @@ const home: Model = { ...sample, cards: [] };
 // "Show a still picture where the graphics chip cannot draw the scene."
 test("where the scene cannot be drawn a picture of it stands there and the rest works", async () => {
   const { app, page } = await open();
+  const errors: string[] = [];
+  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   try {
     await page.addInitScript(() => {
       const real = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, kind: string, options?: object) => RenderingContext | null;
@@ -342,6 +344,7 @@ test("where the scene cannot be drawn a picture of it stands there and the rest 
     assert.equal(await view(page), "view-dash");
     await press(page, "view:ai");
     assert.equal(await picture.count(), 1);
+    assert.deepEqual(errors, []);
   } finally {
     await app.close();
   }
