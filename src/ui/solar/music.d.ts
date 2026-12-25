@@ -1,1 +1,1 @@
-export const music: { on: boolean; toggle(on?: boolean): void };
+export const music: { on: boolean; level: number; toggle(on?: boolean): void };

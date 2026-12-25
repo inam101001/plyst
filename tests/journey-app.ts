@@ -42,16 +42,29 @@ export function shared(folder: string): string {
 
 export async function open(folder = profile(), args: string[] = [], at?: string | null): Promise<{ app: ElectronApplication; page: Page }> {
   const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`, ...args] });
-  const page = await app.firstWindow();
+  // A plyst left open by a failed start would keep the test run from ever ending.
+  const page = await started(app, () => app.firstWindow());
   // A time given runs on from there; without one the clock stands still on the drawings' morning.
   // Null leaves the computer's own clock, which the main process reads too.
   if (at) await app.context().clock.install({ time: new Date(at) });
   else if (at === undefined) await app.context().clock.setFixedTime(new Date(SAMPLE_NOW));
   // Playwright answers "light" for the colour scheme unless told otherwise.
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.reload();
-  await page.locator(".toggle").waitFor();
+  await started(app, async () => {
+    await page.reload();
+    await page.locator(".toggle").waitFor();
+  });
   return { app, page };
+}
+
+/** Runs a step of opening plyst, and closes it where the step fails. */
+export async function started<T>(app: ElectronApplication, step: () => Promise<T>): Promise<T> {
+  try {
+    return await step();
+  } catch (error) {
+    await app.close();
+    throw error;
+  }
 }
 
 export const fill = (page: Page, model: Model = sample, wish = "") =>

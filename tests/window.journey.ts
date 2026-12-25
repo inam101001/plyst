@@ -347,6 +347,31 @@ test("where the scene cannot be drawn a picture of it stands there and the rest 
   }
 });
 
+// The setting's own words: "more notes the more helpers are working". The sun need not be on screen.
+test("music plays more notes with helpers at work, also while Settings covers the sun", async () => {
+  const { app, page } = await open();
+  try {
+    await page.addInitScript(() => {
+      const real = OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start = function (this: OscillatorNode, when?: number) {
+        document.documentElement.dataset.notes = String(Number(document.documentElement.dataset.notes ?? 0) + 1);
+        real.call(this, when);
+      };
+    });
+    await page.reload();
+    await page.locator(".toggle").waitFor();
+    await fill(page, { ...home, helpers: home.helpers.map((helper) => ({ ...helper, live: true })) });
+    await press(page, "settings");
+    await page.getByRole("switch", { name: en["look.music"] }).click();
+    // Each note is four tones. A bar with nobody working is a bass of two, four held notes of three
+    // and one note played: 18 tones.
+    const tones = await page.evaluate(() => Number(document.documentElement.dataset.notes));
+    assert.ok(tones > 18, `${tones} tones`);
+  } finally {
+    await app.close();
+  }
+});
+
 // "Music stays, off at first, with one switch in Settings, Look."
 test("music is off until its one switch turns it on, and stays as it was set", async () => {
   const folder = profile();

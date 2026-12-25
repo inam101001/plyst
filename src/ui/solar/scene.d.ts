@@ -13,7 +13,8 @@ export const solar: {
   tell(id: string, name: string, task: string): void;
 };
 export function resize(): void;
-export function home(): void;
+/** The angle and distance the scene is seen from. */
+export function eye(): [number, number];
 export function step(seconds: number): void;
 export function skip(seconds: number): void;
 export function draw(): void;

@@ -5,10 +5,11 @@ import { Vector2 } from "three";
 
 const NOISE = /* glsl */ `
 // The noise below only asks at whole-numbered corners, so integers give each corner its direction.
+// The multipliers are odd numbers drawn at random for plyst.
 vec3 h3(vec3 p){
   uvec3 n=uvec3(ivec3(p)+32768);
-  uvec3 h=(n.x*1597334673u+n.y*3812015803u+n.z*2798796413u)*uvec3(2246822519u,3266489917u,2029384663u);
-  h^=h>>15u; h*=747796405u; h^=h>>16u;
+  uvec3 h=(n.x*2217501189u+n.y*2616268131u+n.z*2162801165u)*uvec3(2394475635u,2182512881u,2419308819u);
+  h^=h>>15u; h*=2273677077u; h^=h>>16u;
   return vec3(h)/2147483647.5-1.;
 }
 float h1(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
@@ -211,7 +212,7 @@ void main(){
   gl_Position = projectionMatrix*viewMatrix*w;
 }`;
 export const COLLAR_FRAG = /* glsl */ `
-uniform float uFlow, uThink, uListen, uGlint; uniform vec3 uHot, uEye;
+uniform float uFlow, uThink, uListen; uniform vec3 uHot, uEye;
 varying float vI; varying vec3 vN, vW;
 ${NOISE}
 void main(){
@@ -223,8 +224,6 @@ void main(){
   float on = smoothstep(.08,.3,noise(vec3(vI*.21,uFlow*9.,2.)));
   c += uEye*on*outer*(.10+.75*uThink)*(1.-min(uListen*3.,1.));
   c += uEye*uListen*1.5;
-  float run = abs(fract(vI/150.-uFlow*4.)-.5)*2.;
-  c += vec3(1.,.9,.7)*uGlint*(.12+1.6*smoothstep(.90,1.,run));
   gl_FragColor = vec4(c,1.);
 }`;
 
@@ -376,7 +375,7 @@ void main(){
 }`;
 
 export const PLANET_FRAG = /* glsl */ `
-uniform int uType; uniform float uSeed, uHeat, uWork, uFail, uDone, uTime, uDim, uTok;
+uniform int uType; uniform float uSeed, uHeat, uWork, uDone, uTime, uDim, uTok;
 uniform vec3 uA, uB, uC, uAir, uStatus;
 varying vec3 vP, vN, vW;
 ${NOISE}
@@ -438,31 +437,21 @@ void main(){
   c+=vec3(1.,.82,.6)*pow(max(dot(reflect(-L,N),V),0.),42.)*gloss*1.3*(1.-cloud);
 
   // The dark side shows the work: lit veins that pulse while the agent runs.
-#ifdef SAVER
   if(day<1.&&uWork>0.){
-#endif
   float vn=noise(p*2.1+s*1.7);
   float vein=pow(max(1.-abs(vn)*8.,0.),3.)*(.45+.55*sin(vn*34.+noise(p*2.+s)*16.-uTime*3.4));
   vec3 cid=floor(p*13.); float city=step(.80,h1(cid+s))*smoothstep(.42,.12,length(fract(p*13.)-.5));
   emit+=uStatus*(max(vein,0.)*.95+city*1.3*smoothstep(-.1,.25,vn))*(1.-day)*uWork;
-#ifdef SAVER
   }
-#endif
 
-  // Newborn planets are molten; failing ones crack open again.
-#ifdef SAVER
-  if(uHeat>0.||uFail>0.){
-#endif
+  // Newborn planets are molten.
+  if(uHeat>0.){
   float cr=pow(max(1.-abs(fbm(p*3.1+s+uTime*.05))*4.2,0.),3.);
   float lv=cr+.5+fbm(p*4.+s)*1.1;
   vec3 lava=mix(vec3(.10,.008,.006),vec3(1.25,.20,.03),smoothstep(.35,.95,lv)); lava=mix(lava,vec3(1.9,.85,.28),smoothstep(1.,1.6,lv));
   float hot=smoothstep(1.05-uHeat*1.35,1.5-uHeat*1.1,lv*.75+.1);
   c=mix(c,lava,clamp(hot*step(.001,uHeat)+uHeat*uHeat*.8,0.,1.));
-  c=mix(c*(1.-uFail*.65),c+vec3(3.2,.22,.12)*cr*2.,uFail);
-#ifdef SAVER
   }
-#endif
-  emit+=vec3(1.6,.10,.08)*uFail*pow(1.-ndv,2.);
 
   float fres=pow(1.-ndv,3.);
   c+=mix(uAir,uStatus,.35)*fres*(.09+day*.60)*(1.-uHeat*.6);
@@ -500,7 +489,7 @@ void main(){
 }`;
 
 export const HALO_FRAG = /* glsl */ `
-uniform float uTime, uWait, uSel, uCheck; uniform vec3 uColor;
+uniform float uTime, uWait, uSel; uniform vec3 uColor;
 varying vec2 vUv;
 void main(){
   vec2 p=(vUv-.5)*2.; float r=length(p), a=atan(p.y,p.x), w=fwidth(r)*1.1, o=0.;
@@ -511,10 +500,6 @@ void main(){
   o+=smoothstep(w*1.4,0.,abs(r-.40))*.75*uWait;
   float tick=smoothstep(.55,.62,abs(cos(a*2.+uTime*.25)));
   o+=smoothstep(w*1.3,0.,abs(r-.52))*tick*.8*uSel;
-  if(uCheck>.001){
-    float dash=smoothstep(-.15,.15,sin(a*14.)), arc=smoothstep(1.1,.0,mod(uTime*1.1-a,6.2831853));
-    o+=smoothstep(w*1.4,0.,abs(r-.43))*(dash*.42+arc*1.2)*uCheck;
-  }
   vec3 c=uColor*o;
   gl_FragColor=vec4(c,1.);
 }`;
@@ -543,21 +528,6 @@ void main(){
   vC=aC*pow(1.-u,1.6)*min(px,1.);
   gl_PointSize=clamp(px,1.,40.);
 }`;
-
-/** Lines that say how agents relate: a reviewer's tie, a moon ring with its share done. */
-export const LINE_FRAG = /* glsl */ `
-uniform float uFade, uShare, uFlowing, uTime; uniform vec3 uColor, uLit; varying float vT; varying float vD;
-void main(){
-  float a=.20+uFlowing*(.15+.75*pow(1.-abs(fract(vT-uTime*.55)-.5)*2.,8.));
-  vec3 c=vT<uShare?uLit*1.0:uColor*a;
-  gl_FragColor=vec4(c*uFade*smoothstep(1.5,6.,vD),1.);
-}`;
-
-export const GLOW_FRAG = /* glsl */ `
-uniform vec3 uColor; uniform float uFade; varying vec2 vUv;
-void main(){ float r=length(vUv-.5)*2.; gl_FragColor=vec4(uColor*uFade*(exp(-r*r*26.)*.9+exp(-r*4.6)*.20)*smoothstep(1.,.5,r),1.); }`;
-
-// ---------------------------------------------------------------- the shows
 
 /** A flat ring round the sun: ice for Saturn, fire for the black hole. */
 export const BAND_FRAG = /* glsl */ `
@@ -632,9 +602,7 @@ vec3 glow=vec3(0.);
 vec3 at(vec2 uv){ return film(texture2D(tDiffuse,uv).rgb+glow); }
 float luma(vec3 c){ return sqrt(dot(c,vec3(.299,.587,.114))); }
 void main(){
-#ifdef SAVER
   glow=texture2D(tGlow,vUv).rgb;
-#endif
   // Edge smoothing (the short form of FXAA), on tone-mapped colour.
   // Copyright (c) 2011 Armin Ronacher, Copyright (c) 2014 Matt DesLauriers; their terms are in NOTICE.
   vec3 m=at(vUv);

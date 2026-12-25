@@ -28,10 +28,17 @@ let cannotDraw = false;
 let wanted: Place | null = null;
 let host: HTMLElement | null = null;
 let measured = "";
+let covered = "";
 let settled = "";
 let dirty = true;
 let running = false;
 let last = 0;
+/** How sharp the scene is still drawn; a computer that cannot keep up gets less. */
+let sharpest = 1.5;
+/** When the screen last asked for a picture, how many such gaps have passed and what the latest 90 add up to. */
+let seen = 0;
+let beats = 0;
+let slow = 0;
 /** The planet each helper is out as. A helper on its way home keeps its old one until it is gone. */
 const planets = new Map<Helper["id"], string>();
 let spawned = 0;
@@ -70,15 +77,29 @@ function measure(): void {
       return { left: r.left - all.left, right: r.right - all.left, top: r.top - all.top, bottom: r.bottom - all.top };
     }),
   });
-  scene.pace.dpr = Math.min(devicePixelRatio, 1.5);
+  scene.pace.dpr = Math.min(devicePixelRatio, sharpest);
   // Where the sun stands, so a person's press on it can be tried from outside.
   scene.canvas.dataset.sun = `${Math.round(scene.box.cx)},${Math.round(scene.box.cy)}`;
-  const now = JSON.stringify([scene.box, scene.pace.dpr]);
+  const { avoid, ...stands } = scene.box;
+  const words = JSON.stringify(avoid);
+  if (words !== covered) dirty = true;
+  covered = words;
+  const now = JSON.stringify([stands, scene.pace.dpr]);
   if (now === measured) return;
   measured = now;
   scene.resize();
-  scene.home();
-  dirty = true;
+  // A canvas given a new size is empty, so it is drawn before the screen shows it.
+  paint(0.0001);
+}
+
+function paint(dt: number): void {
+  const { canvas, step, draw, pace, playing, eye } = scene!;
+  step(dt);
+  draw();
+  canvas.dataset.frames = String(pace.frames);
+  canvas.dataset.playing = playing();
+  // With the sun's place, this lets what a person turned the view to be checked from outside.
+  canvas.dataset.eye = eye().map((value) => value.toFixed(2)).join();
 }
 
 /** Sends out the planets the helpers call for and brings the others home. */
@@ -120,27 +141,41 @@ function wakeUp(): void {
 }
 
 function frame(at: number): void {
-  const { canvas, quiet, step, draw, pace, playing } = scene!;
   // No picture is drawn that nobody could see: behind a card, on another view or minimized.
-  if (!canvas.isConnected || document.hidden) {
+  if (!scene?.canvas.isConnected || document.hidden) {
     running = false;
+    seen = 0;
     return;
   }
   requestAnimationFrame(frame);
+  const { quiet, pace } = scene;
   let dt = 0.0001;
   if (still.matches) {
     if (!dirty) return;
   } else {
+    soften(at);
     // A little under the full gap, so a screen's own rhythm does not halve the rate.
     if (at - last < 1000 / (quiet() ? QUIET_FPS : FPS) - 4) return;
     dt = Math.min(0.05, (at - last) / 1000);
     last = at;
   }
   dirty = false;
-  step(dt);
-  draw();
-  canvas.dataset.frames = String(pace.frames);
-  canvas.dataset.playing = playing();
+  paint(dt);
+}
+
+/** A computer that cannot hold the rate gets a softer picture, not a slower one. */
+function soften(at: number): void {
+  const gap = at - seen;
+  // The first gaps go to building the shaders, and a long one to a pause, not to drawing.
+  if (seen && gap < 120 && ++beats > 90) slow += gap;
+  seen = at;
+  if (beats < 180) return;
+  if (slow / 90 > 23 && scene!.pace.dpr > 0.8) {
+    sharpest = Math.max(0.8, scene!.pace.dpr * 0.8);
+    measure();
+  }
+  beats = 90;
+  slow = 0;
 }
 
 /** Where the graphics chip cannot draw the scene, a picture of it stands in its place. */
@@ -181,6 +216,8 @@ async function load(): Promise<void> {
 /** Called after each redraw of the window. */
 export function show(place: Place): void {
   wanted = place;
+  // More notes the more helpers are working, whether or not the sun is on screen or can be drawn.
+  music.level = place.awake ? Math.min(1, place.helpers.filter((h) => h.live && !h.waiting).length / 8) : 0;
   host = spot();
   watch.disconnect();
   if (!host) {

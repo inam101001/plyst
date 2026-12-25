@@ -91,8 +91,8 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 
 - Two views, one switch at the top left, also Ctrl+Tab. One view shows at a time.
 - The **AI view** opens first. It puts one question at a time on a card, with replies under the card, visible helpers that can be stopped, and rules the person states once. It can be talked to; speech is turned into text on the computer.
-- In the middle of the AI view stands a **solar system**: a sun with a face is plyst, and the helpers are planets. Search, Writer and Checker are always out, and Builder flies out while a small view is made. The sun sleeps without an AI. A typed message breaks into dust and flies into it.
-- With reduced motion it is one still picture, redrawn only on a change. Nothing is drawn while a card, the dashboard or Settings covers it or the window is minimized; otherwise 30 pictures a second, 60 while something quick happens. A computer that cannot draw it shows a still picture.
+- In the middle of the AI view stands a **solar system**: a sun with a face is plyst, and the helpers are planets. In a light theme it is drawn in daylight, without the stars. Search, Writer and Checker are always out, and Builder flies out while a small view is made. The sun sleeps without an AI. A typed message breaks into dust and flies into it.
+- With reduced motion it is one still picture, redrawn only on a change. Nothing is drawn while a card, the dashboard or Settings covers it or the window is minimized; otherwise 30 pictures a second, 60 while something quick happens, and a computer that cannot keep up draws it less sharp. A computer that cannot draw it shows a still picture.
 - Its music is made as it plays. It is off until switched on in Settings, Look.
 - The **dashboard** is a timeline: one line per job under shared days, with today as the wide band. It shows every job and date at once. Without an AI, plyst opens here.
 - Both views show the same list of open questions. What is answered in one is answered in the other.

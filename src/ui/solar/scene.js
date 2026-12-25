@@ -4,7 +4,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { Crew, MOONS, ORBITS, SEATS, TIERS } from "./crew.js";
+import { Crew, ORBITS, SEATS } from "./crew.js";
 import { music } from "./music.js";
 import * as S from "./shaders.js";
 import { frameOf, GESTURES, SHOWS, smooth } from "./shows.js";
@@ -22,7 +22,6 @@ const val = (value) => ({ value });
 
 // ---- plyst: the room it stands in, in pixels, and where the sun stands in that room
 export const box = { w: 800, h: 600, cx: 400, cy: 300, ref: 800, clear: false };
-const saver = { on: true };
 let nextSide = 1;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -33,49 +32,23 @@ const ORBIT_R = Array.from({ length: ORBITS }, (_, i) => 5.3 + i * 1.32 + i * i 
 const ORBIT_W = ORBIT_R.map((r) => 1.05 * r ** -1.25);
 const ORBIT_TILT = ORBIT_R.map((_, i) => ({ inc: 0.05 * Math.sin(i * 2.4 + 0.6), node: i * 2.1 }));
 const orbitAngle = ORBIT_R.map(() => rand(TAU));
-/** A moon's width as a share of the planet it circles. */
-const MOON_SIZE = 0.5;
-/** Seats round the planet in the order they fill, so two or three moons are already spread out. */
-const MOON_SEAT = [0, 2, 4, 1, 3, 5];
-const MOON_TILT = 0.12;
-const TIMES = { flight: 2.6, moonFlight: 1.5, home: 2.9, moonHome: 1.3, breakup: 1.7 };
+const TIMES = { flight: 2.6, home: 2.9 };
 
 const STATUS = {
   working: { color: "#ffb35c", work: 1 },
   waiting: { color: "#b99cff", work: 0.35 },
-  checking: { color: "#7fdcf5", work: 0.45 },
   idle: { color: "#7f95c4", work: 0.06 },
   done: { color: "#6fffb9", work: 0 },
-  failed: { color: "#ff5344", work: 0 },
 };
 for (const s of Object.values(STATUS)) s.lin = lin(s.color);
 
-// The stronger the model, the grander the planet: rock, ice, living world, ringed giant.
+// One kind of planet for each helper: a small rock, an ice planet, a living planet and the ringed giant.
 const LOOKS = {
-  light: [
-    { type: 3, a: "#54392e", b: "#b08668", c: "#e0bf9f", air: "#ffb38a", r: 0.34 },
-    { type: 3, a: "#363a48", b: "#8a92a6", c: "#d3daea", air: "#a9b8e0", r: 0.33 },
-    { type: 3, a: "#5a2f26", b: "#c0694a", c: "#f0b48a", air: "#ff9a7a", r: 0.35 },
-  ],
-  medium: [
-    { type: 2, a: "#5f9cc4", b: "#e0f4ff", c: "#1f5f9c", air: "#a8e4ff", r: 0.45 },
-    { type: 2, a: "#8a4526", b: "#e09a5e", c: "#ffdf9a", air: "#ffc48a", r: 0.44 },
-    { type: 2, a: "#5a4a94", b: "#c9b8f4", c: "#33206a", air: "#c9b0ff", r: 0.45 },
-  ],
-  strong: [
-    { type: 0, a: "#0b3f6b", b: "#3f7040", c: "#c2a468", air: "#6fb8ff", r: 0.54 },
-    { type: 4, a: "#2a2344", b: "#57468c", c: "#ff5fa2", air: "#c58bff", r: 0.52 },
-    { type: 0, a: "#5b2a70", b: "#c4684a", c: "#f3c676", air: "#ff9ec2", r: 0.53 },
-    { type: 4, a: "#0f3638", b: "#1f6f66", c: "#5affc8", air: "#7fffe0", r: 0.52 },
-  ],
-  strongest: [
-    { type: 1, a: "#2f5fa8", b: "#86b9ea", c: "#eef6ff", air: "#7fb8ff", r: 0.66, ring: "#cfe0f5" },
-    { type: 1, a: "#c47f48", b: "#f3dfba", c: "#7d3d26", air: "#ffcf9a", r: 0.7, ring: "#f3dcb4" },
-    { type: 1, a: "#a3526f", b: "#f3bfc4", c: "#5e2850", air: "#ffb0cf", r: 0.67, ring: "#f0c3b0" },
-  ],
+  light: { type: 3, a: "#54392e", b: "#b08668", c: "#e0bf9f", air: "#ffb38a", r: 0.34 },
+  medium: { type: 2, a: "#5f9cc4", b: "#e0f4ff", c: "#1f5f9c", air: "#a8e4ff", r: 0.45 },
+  strong: { type: 0, a: "#0b3f6b", b: "#3f7040", c: "#c2a468", air: "#6fb8ff", r: 0.54 },
+  strongest: { type: 1, a: "#2f5fa8", b: "#86b9ea", c: "#eef6ff", air: "#7fb8ff", r: 0.66, ring: "#cfe0f5" },
 };
-const nextLook = { light: 0, medium: 0, strong: 0, strongest: 0 };
-
 
 // --------------------------------------------------------------- the stage
 
@@ -108,7 +81,7 @@ composer.addPass(grade);
 // One set of clocks and moods, shared by every material that reads them.
 const U = {
   uTime: val(0), uFlow: val(0), uThink: val(0), uPulse: val(0), uPx: val(1), uDpr: val(1),
-  uDark: val(0), uDim: val(0), uBright: val(0), uListen: val(0), uHush: val(0), uGlint: val(0), uSpin: val(0), uRush: val(0),
+  uDark: val(0), uDim: val(0), uBright: val(0), uListen: val(0), uHush: val(0), uSpin: val(0), uRush: val(0),
   uDeep: val(lin("#4a0a10")), uMid: val(lin("#ea4312")), uHot: val(lin("#ff9430", 1.1)),
   uWhite: val(lin("#ffeec8", 1.5)), uRose: val(lin("#d43a63")), uEye: val(lin("#6fdcff")),
   uC0: val(lin("#ffb060")), uC1: val(lin("#e0526a")), uC2: val(lin("#7a4fd8")), uC3: val(lin("#2f7be0")),
@@ -116,15 +89,7 @@ const U = {
 const share = (...names) => Object.fromEntries(names.map((n) => [n, U[n]]));
 const glow = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
 const shader = (vertexShader, fragmentShader, uniforms, extra = {}) =>
-  thrift(new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms, ...extra }));
-/** Picks a shader's lighter path when power saver is on. Most have only the one. */
-function thrift(material) {
-  if (!/SAVER/.test(material.vertexShader + material.fragmentShader)) return material;
-  if (saver.on) material.defines.SAVER = "";
-  else delete material.defines.SAVER;
-  material.needsUpdate = true;
-  return material;
-}
+  new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms, ...extra });
 const add = (object, order = 0) => {
   object.renderOrder = order;
   object.frustumCulled = false;
@@ -159,7 +124,7 @@ let sky;
 
 // ----------------------------------------------------------------- the disc
 
-/** Power saver paints the fog at half size first; it is soft, so nothing is lost. */
+/** The fog is painted at half size first; it is soft, so nothing is lost. */
 const fog = { room: new THREE.Scene(), half: new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }) };
 /** Fractal noise painted once into a texture; the haze and the corona only look it up. */
 const clouds = new THREE.WebGLRenderTarget(1024, 1024, { type: THREE.HalfFloatType, wrapS: THREE.MirroredRepeatWrapping, wrapT: THREE.MirroredRepeatWrapping, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
@@ -224,7 +189,7 @@ const COLLAR_REST = 0.5;
 const collar = (() => {
   const n = 150, g = new THREE.BoxGeometry(0.03, 0.15, 0.1), m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = vec(0, 1, 0);
   g.setAttribute("aI", new THREE.InstancedBufferAttribute(Float32Array.from({ length: n }, (_, i) => i), 1));
-  const ring = new THREE.InstancedMesh(g, shader(S.COLLAR_VERT, S.COLLAR_FRAG, share("uFlow", "uThink", "uHot", "uEye", "uListen", "uGlint")), n);
+  const ring = new THREE.InstancedMesh(g, shader(S.COLLAR_VERT, S.COLLAR_FRAG, share("uFlow", "uThink", "uHot", "uEye", "uListen")), n);
   for (let i = 0; i < n; i++) {
     const a = (i / n) * TAU, tall = i % 10 === 0 ? 1.7 : 1;
     q.setFromAxisAngle(up, -a);
@@ -400,26 +365,15 @@ const wakeGeos = ORBIT_R.map((_, i) => {
   g.attributes.aT.array.forEach((t, k, list) => (list[k] = t * TAU - 1e-4));
   return g;
 });
-const moonGeo = circle(96, (v, a) => v.set(Math.cos(a), 0, Math.sin(a)));
-const lineOf = (geometry, color, lit = color) =>
-  add(new THREE.Line(geometry, shader(S.TRAIL_VERT, S.LINE_FRAG, { uFade: val(0), uShare: val(0), uFlowing: val(0), uColor: val(color), uLit: val(lit), ...share("uTime") }, glow)), 1);
-
 // ---- spawning
 
-function spawn(options = {}) {
-  const helper = !!options.parent;
-  const tier = options.tier ?? (helper ? "light" : TIERS[[0, 1, 1, 2, 2, 2, 3, 3][Math.floor(rand(8))]]);
-  const agent = crew.spawn({
-    id: options.id, tier, parent: options.parent, reviews: options.reviews,
-    name: options.name ?? "",
-    task: options.task ?? "",
-  });
+function spawn({ id, tier }) {
+  const agent = crew.spawn({ id, tier });
   if (!agent) return null;
 
-  const look = { ...LOOKS[tier][helper ? nextLook[tier]++ % LOOKS[tier].length : 0] };
-  if (helper) Object.assign(look, { r: bodies.get(options.parent).look.r * MOON_SIZE, ring: null });
+  const look = { ...LOOKS[tier] };
   const u = {
-    uType: val(look.type), uSeed: val(rand(3, 60)), uHeat: val(1), uWork: val(0), uFail: val(0), uDone: val(0), uTok: val(0),
+    uType: val(look.type), uSeed: val(rand(3, 60)), uHeat: val(1), uWork: val(0), uDone: val(0), uTok: val(0),
     uDim: val(1), uTime: U.uTime, uA: val(lin(look.a)), uB: val(lin(look.b)), uC: val(lin(look.c)),
     uAir: val(lin(look.air)), uStatus: val(STATUS.working.lin.clone()), uGlow: val(1),
   };
@@ -441,7 +395,7 @@ function spawn(options = {}) {
     mesh.renderOrder = 2;
     group.add(mesh);
   }
-  const halo = { uTime: U.uTime, uWait: val(0), uSel: val(0), uCheck: val(0), uColor: u.uStatus };
+  const halo = { uTime: U.uTime, uWait: val(0), uSel: val(0), uColor: u.uStatus };
   const haloMesh = new THREE.Mesh(quad, shader(S.QUAD_VERT, S.HALO_FRAG, halo, glow));
   haloMesh.scale.setScalar(look.r * 3.6);
   haloMesh.renderOrder = 2;
@@ -449,7 +403,7 @@ function spawn(options = {}) {
   scene.add(group);
 
   // The orbit is drawn as the planet's wake: bright behind it, faint ahead.
-  const wake = helper ? null : add(new THREE.Line(wakeGeos[agent.orbit], shader(S.TRAIL_VERT, S.TRAIL_FRAG, { uAng: val(0), uFade: val(0), uStatus: u.uStatus, uRush: U.uRush }, glow)));
+  const wake = add(new THREE.Line(wakeGeos[agent.orbit], shader(S.TRAIL_VERT, S.TRAIL_FRAG, { uAng: val(0), uFade: val(0), uStatus: u.uStatus, uRush: U.uRush }, glow)));
 
   const label = document.createElement("div");
   label.className = "label";
@@ -460,34 +414,31 @@ function spawn(options = {}) {
 
   // It leaves from the sun's edge as you see it, so the flare is always in view.
   const swirl = 1.25;
-  if (!helper && ![...crew.agents.values()].some((o) => o !== agent && !o.parent && o.orbit === agent.orbit)) {
+  if (![...crew.agents.values()].some((o) => o !== agent && o.orbit === agent.orbit)) {
     const toward = Math.atan2(camera.position.z, camera.position.x);
     orbitAngle[agent.orbit] = toward + (nextSide *= -1) * rand(1.05, 1.85) + swirl;
   }
   const target = seatAngle(agent), from = target - swirl;
   const dir = vec(Math.cos(from), rand(-0.12, 0.3), Math.sin(from)).normalize();
-  if (helper) dir.copy(bodies.get(agent.parent).world).normalize();
   const body = {
-    agent, look, u, group, planet, haloMesh, halo, ring, wake, label, world, from, dir, target0: target, swirl, tie: null, moons: null,
-    launch: U.uTime.value + (helper ? 0.05 : 0.42), lift: dir.y * SUN_R + rand(0.4, 1.1), leaving: 0, launched: false, emit: 0,
-    spin: rand(0.12, 0.3) * pick([-1, 1]), size: 1, fit: 1, moonRoom: 0, mode: null, seat: vec(), slide: null, away: vec(),
+    agent, look, u, group, planet, haloMesh, halo, ring, wake, label, world, from, dir, target0: target, swirl,
+    launch: U.uTime.value + 0.42, lift: dir.y * SUN_R + rand(0.4, 1.1), leaving: 0, launched: false, emit: 0,
+    spin: rand(0.12, 0.3) * pick([-1, 1]), size: 1, mode: null, seat: vec(), slide: null,
     packet: null, nextPacket: U.uTime.value + rand(5, 9), tok: { at: -10, k: 0 }, phase: rand(TAU), screen: { x: 0, y: 0, r: 0, seen: false },
   };
   bodies.set(agent.id, body);
   group.visible = false;
 
-  if (!helper) {
-    flare.dir.copy(dir);
-    flare.at = U.uTime.value;
-    attend(dir.clone().multiplyScalar(5), 1.5);
-    mood("surprised", 1.1);
-  }
+  flare.dir.copy(dir);
+  flare.at = U.uTime.value;
+  attend(dir.clone().multiplyScalar(5), 1.5);
+  mood("surprised", 1.1);
   refresh();
   return agent.id;
 }
 
-function end(id, how) {
-  if (!crew.end(id, how)) return false;
+function end(id) {
+  if (!crew.end(id)) return false;
   if (selected === id) selected = null;
   refresh();
   return true;
@@ -501,20 +452,16 @@ function setStatus(id, status) {
 /** A finished request: the planet brightens, more for bigger ones. */
 function tokens(id, count) {
   const k = clamp(Math.log(Math.max(100, count) / 100) / Math.log(5000)), b = bodies.get(id);
-  if (id === "sun") U.uPulse.value = Math.max(U.uPulse.value, 0.1 + 0.35 * k);
-  else if (b) b.tok = { at: U.uTime.value, k: Math.max(0.2 + 0.8 * k, b.u.uTok.value) };
-  return id === "sun" || !!b;
+  b.tok = { at: U.uTime.value, k: Math.max(0.2 + 0.8 * k, b.u.uTok.value) };
 }
 function dispose(body) {
-  const { id, parent } = body.agent;
-  for (const o of [body.group, body.wake, body.tie, body.moons]) if (o) scene.remove(o);
+  const { id } = body.agent;
+  for (const o of [body.group, body.wake]) scene.remove(o);
   body.group.traverse((o) => o.material?.dispose());
-  for (const o of [body.wake, body.tie, body.moons]) o?.material.dispose();
-  body.tie?.geometry.dispose();
+  body.wake.material.dispose();
   body.label.remove();
   bodies.delete(id);
   crew.remove(id);
-  if (parent) tokens(parent, 60000);
   if (hovered === id) hovered = null;
   refresh();
 }
@@ -530,46 +477,21 @@ function trail(body, dt, rate, color, k, spread, life, size) {
 
 // ---- where everyone belongs
 
-function modeOf(a) {
-  if (a.parent) return "moon";
-  if (a.reviews && a.phase !== "arriving" && bodies.has(a.reviews)) return `review:${a.reviews}`;
-  return `orbit:${a.orbit}:${a.seat}`;
-}
+const modeOf = (a) => `orbit:${a.orbit}:${a.seat}`;
 const q1 = vec(), q2 = vec();
-/** The place a body is headed for right now, and how big it should be there. */
-function seatOf(out, body, now) {
-  const a = body.agent;
-  if (a.parent) {
-    const p = bodies.get(a.parent), r = moonReach(p), t = now * 0.62 + (MOON_SEAT[a.moon] / MOONS) * TAU;
-    out.set(Math.cos(t) * r, Math.sin(t) * r * Math.sin(MOON_TILT), Math.sin(t) * r * Math.cos(MOON_TILT)).add(p.world);
-    return p.fit;
-  }
-  if (a.reviews && a.phase !== "arriving" && bodies.has(a.reviews)) {
-    const p = bodies.get(a.reviews), t = now * 0.5 + body.phase;
-    // Further out while the work has moons, so it never passes through one.
-    const r = lerp(p.look.r * p.fit * (p.ring ? 2.2 : 1.3) + 0.75, moonReach(p) + p.fit * (p.look.r * MOON_SIZE + body.look.r * 0.72 + 0.15), p.moonRoom);
-    q1.copy(p.world).setY(0).normalize();
-    out.copy(p.world).addScaledVector(q1, Math.cos(t) * r).addScaledVector(Y, Math.sin(t) * r * 0.8).addScaledVector(q2.crossVectors(q1, Y), Math.sin(t) * r * 0.6);
-    return 0.72 * p.fit;
-  }
-  onOrbit(out, a.orbit, seatAngle(a));
-  return 1;
-}
-/** How far out moons ride: clear of the planet, and of its rings if it has them. */
-const moonReach = (p) => p.fit * (p.look.r * ((p.ring ? 2.16 : 1) + MOON_SIZE) + (p.ring ? 0.1 : 0.26));
 
 function stepBody(body, dt, now) {
-  const { agent, u, group } = body, home = !agent.parent;
+  const { agent, u, group } = body;
   if (now < body.launch) return;
   if (!body.launched) launch(body);
 
   // A change of place glides from wherever it was.
   const mode = modeOf(agent), target = tmp.set(0, 0, 0);
-  const fit = seatOf(target, body, now);
+  onOrbit(target, agent.orbit, seatAngle(agent));
   if (mode !== body.mode) {
     if (body.mode) body.slide = { off: body.seat.clone().sub(target), t: 0 };
     body.mode = mode;
-    if (body.wake) body.wake.geometry = wakeGeos[agent.orbit];
+    body.wake.geometry = wakeGeos[agent.orbit];
   }
   if (body.slide) {
     body.slide.t += dt / 1.6;
@@ -577,83 +499,55 @@ function stepBody(body, dt, now) {
     else target.addScaledVector(body.slide.off, 1 - smooth(0, 1, body.slide.t));
   }
   body.seat.copy(target);
-  body.fit = lerp(body.fit, fit, body.group.visible ? ease(3, dt) : 1);
-  const orbiting = mode.startsWith("orbit") && !body.slide;
+  const orbiting = !body.slide;
   let size = 1, wake = orbiting ? 1 : 0, angle = seatAngle(agent), gone = false;
   const pos = q1.copy(target);
 
   if (agent.phase === "arriving") {
-    const t = clamp((now - body.launch) / (agent.parent ? TIMES.moonFlight : TIMES.flight)), k = 1 - (1 - t) ** 2.6;
-    if (home) {
-      angle = body.from + (body.swirl + angle - body.target0) * (1 - (1 - t) ** 2);
-      onOrbit(pos, agent.orbit, angle, lerp(SUN_R * 0.9, ORBIT_R[agent.orbit], k));
-      pos.y += body.lift * (1 - k);
-    } else {
-      const start = agent.parent ? bodies.get(agent.parent).world : q2.copy(body.dir).multiplyScalar(SUN_R * 0.9);
-      pos.lerpVectors(start, target, k);
-      pos.y += Math.sin(k * PI) * (agent.parent ? 0.25 : 1.5);
-    }
+    const t = clamp((now - body.launch) / TIMES.flight), k = 1 - (1 - t) ** 2.6;
+    angle = body.from + (body.swirl + angle - body.target0) * (1 - (1 - t) ** 2);
+    onOrbit(pos, agent.orbit, angle, lerp(SUN_R * 0.9, ORBIT_R[agent.orbit], k));
+    pos.y += body.lift * (1 - k);
     size = lerp(0.22, 1, smooth(0, 0.75, t));
     wake *= smooth(0.55, 1, t);
     body.world.copy(pos);
-    if (dt) trail(body, dt, (agent.parent ? 50 : 150) * (1 - t * 0.75), MOLTEN, 1.7, agent.parent ? 0.15 : 0.5, agent.parent ? 0.6 : 1.5, agent.parent ? 0.045 : 0.085);
+    if (dt) trail(body, dt, 150 * (1 - t * 0.75), MOLTEN, 1.7, 0.5, 1.5, 0.085);
     if (t >= 1) {
       crew.land(agent.id);
       refresh();
     }
   } else {
-    u.uHeat.value = Math.max(0, u.uHeat.value - dt / (agent.parent ? 2 : 5.5));
+    u.uHeat.value = Math.max(0, u.uHeat.value - dt / 5.5);
   }
 
-  if (agent.phase === "orbiting" && home && orbiting) ride(body, pos, now);
+  if (agent.phase === "orbiting" && orbiting) ride(body, pos, now);
 
   if (agent.phase === "leaving") {
     body.leaving += dt;
-    if (agent.ending === "done") {
-      const t = body.leaving / (agent.parent ? TIMES.moonHome : TIMES.home), k = smooth(0.12, 1, t) ** 1.8;
-      u.uDone.value = smooth(0, 0.16, t);
-      if (home && orbiting) onOrbit(pos, agent.orbit, (angle += 2.7 * k), lerp(ORBIT_R[agent.orbit], SUN_R * 0.72, k));
-      else {
-        const nest = agent.parent ? bodies.get(agent.parent).world : q2.copy(pos).normalize().multiplyScalar(SUN_R * 0.72);
-        pos.lerp(nest, k);
-        if (!agent.parent) pos.y += Math.sin(k * PI) * 1.2;
-      }
-      size = lerp(1, 0.3, smooth(0.55, 1, t));
-      wake *= 1 - smooth(0.05, 0.4, t);
-      body.world.copy(pos);
-      if (dt) trail(body, dt, (60 + 130 * k) * (agent.parent ? 0.35 : 1), STATUS.done.lin, 1.3, agent.parent ? 0.12 : 0.35, agent.parent ? 0.6 : 1.3, agent.parent ? 0.045 : 0.075);
-      if (t > 0.75 && !body.watched && !agent.parent) {
-        body.watched = true;
-        mood("happy", 2.4);
-      }
-      if (t >= 1) {
-        if (!agent.parent) absorb(body);
-        gone = true;
-      }
-    } else {
-      const t = body.leaving / TIMES.breakup;
-      u.uFail.value = smooth(0, 0.6, t);
-      wake *= 1 - smooth(0.4, 1, t);
-      size = 1 + 0.1 * smooth(0.75, 1, t);
-      if (!calm.matches) pos.add(q2.randomDirection().multiplyScalar(0.05 * u.uFail.value * body.fit));
-      body.world.copy(pos);
-      if (dt) trail(body, dt, 40 + 90 * t, STATUS.failed.lin, 1.2, 0.8, 0.9, 0.06);
-      if (t > 0.1 && !body.watched) {
-        body.watched = true;
-        attend(body.world, 2.6);
-        mood("worried", 3);
-        if (!agent.parent) gesture("confused", true);
-      }
-      if (t >= 1) {
-        shatter(body);
-        gone = true;
-      }
+    const t = body.leaving / TIMES.home, k = smooth(0.12, 1, t) ** 1.8;
+    u.uDone.value = smooth(0, 0.16, t);
+    if (orbiting) onOrbit(pos, agent.orbit, (angle += 2.7 * k), lerp(ORBIT_R[agent.orbit], SUN_R * 0.72, k));
+    else {
+      pos.lerp(q2.copy(pos).normalize().multiplyScalar(SUN_R * 0.72), k);
+      pos.y += Math.sin(k * PI) * 1.2;
+    }
+    size = lerp(1, 0.3, smooth(0.55, 1, t));
+    wake *= 1 - smooth(0.05, 0.4, t);
+    body.world.copy(pos);
+    if (dt) trail(body, dt, 60 + 130 * k, STATUS.done.lin, 1.3, 0.35, 1.3, 0.075);
+    if (t > 0.75 && !body.watched) {
+      body.watched = true;
+      mood("happy", 2.4);
+    }
+    if (t >= 1) {
+      absorb(body);
+      gone = true;
     }
   }
 
   body.world.copy(pos);
   group.position.copy(pos);
-  group.scale.setScalar(Math.max(0.001, size * body.fit));
+  group.scale.setScalar(Math.max(0.001, size));
   if (body.ring) {
     body.ring.uFade.value = 1 - smooth(0.25, 0.9, u.uHeat.value);
     body.ring.uR.value = body.look.r * group.scale.x;
@@ -671,54 +565,15 @@ function stepBody(body, dt, now) {
   u.uGlow.value = 1 + 1.1 * u.uTok.value;
   const { halo } = body;
   halo.uWait.value = lerp(halo.uWait.value, agent.status === "waiting" ? 1 : 0, k);
-  halo.uCheck.value = lerp(halo.uCheck.value, agent.status === "checking" ? 1 : 0, k);
   halo.uSel.value = lerp(halo.uSel.value, selected === agent.id ? 1 : 0, ease(12, dt || 0.016));
-  if (body.wake) {
-    const w = body.wake.material.uniforms, a = seatAngle(agent);
-    w.uAng.value = (((agent.phase === "orbiting" ? a : angle) % TAU) + TAU) % TAU;
-    body.wakeFade = lerp(body.wakeFade ?? 0, wake, orbiting ? 1 : ease(5, dt));
-    w.uFade.value = body.wakeFade * (agent.status === "idle" ? 0.45 : 1) * (1 - F.flat);
-    body.wake.visible = body.wakeFade > 0.01;
-    if (body.wake.visible) {
-      body.wake.scale.setScalar(ORBIT_R[agent.orbit]);
-    }
-  }
-  stepTies(body, dt);
+  const w = body.wake.material.uniforms, a = seatAngle(agent);
+  w.uAng.value = (((agent.phase === "orbiting" ? a : angle) % TAU) + TAU) % TAU;
+  body.wakeFade = lerp(body.wakeFade ?? 0, wake, orbiting ? 1 : ease(5, dt));
+  w.uFade.value = body.wakeFade * (agent.status === "idle" ? 0.45 : 1) * (1 - F.flat);
+  body.wake.visible = body.wakeFade > 0.01;
+  if (body.wake.visible) body.wake.scale.setScalar(ORBIT_R[agent.orbit]);
   stepPacket(body, dt, now);
   if (gone) dispose(body);
-}
-
-/** The ring its moons ride, filled in as they finish, and a reviewer's line to the work. */
-function stepTies(body, dt) {
-  const { agent } = body, busy = crew.helpers(agent.id).length > 0;
-  body.moonRoom = lerp(body.moonRoom, busy ? 1 : 0, ease(2, dt));
-  if (busy && !body.moons) body.moons = lineOf(moonGeo, lin("#9fb0d8"), STATUS.done.lin);
-  if (body.moons) {
-    const m = body.moons, w = m.material.uniforms;
-    w.uFade.value = lerp(w.uFade.value, busy && agent.phase === "orbiting" ? 1 : 0, ease(3, dt));
-    w.uShare.value = lerp(w.uShare.value, agent.parts.total ? agent.parts.done / agent.parts.total : 0, ease(4, dt));
-    m.position.copy(body.world);
-    m.scale.setScalar(moonReach(body));
-    m.rotation.x = -MOON_TILT; // the plane the moons ride in seatOf
-  }
-  const work = agent.reviews && agent.phase === "orbiting" ? bodies.get(agent.reviews) : null;
-  if (work && !body.tie) {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
-    g.setAttribute("aT", new THREE.BufferAttribute(new Float32Array([0, 1]), 1));
-    body.tie = lineOf(g, STATUS.working.lin);
-    body.tie.material.uniforms.uFlowing.value = 1;
-  }
-  if (body.tie) {
-    const f = body.tie.material.uniforms.uFade;
-    f.value = lerp(f.value, work ? 1 : 0, ease(work ? 2 : 8, dt));
-    if (work) {
-      const p = body.tie.geometry.attributes.position;
-      p.setXYZ(0, body.world.x, body.world.y, body.world.z);
-      p.setXYZ(1, work.world.x, work.world.y, work.world.z);
-      p.needsUpdate = true;
-    }
-  }
 }
 
 /** While it works, an agent now and then sends a streak of light home. */
@@ -731,30 +586,26 @@ function stepPacket(body, dt, now) {
     }
     return;
   }
-  const p = body.packet, nest = agent.parent && bodies.get(agent.parent);
-  p.t += dt / (nest ? 0.8 : 1.5);
+  const p = body.packet;
+  p.t += dt / 1.5;
   const k = p.t * p.t * (3 - 2 * p.t);
-  if (nest) tmp.lerpVectors(p.from, nest.world, k);
-  else {
-    tmp.copy(p.from).multiplyScalar(lerp(1, (SUN_R * 0.98) / p.from.length(), k));
-    tmp.y += Math.sin(k * PI) * p.bend;
-    tmp.applyAxisAngle(Y, -0.45 * k);
-  }
+  tmp.copy(p.from).multiplyScalar(lerp(1, (SUN_R * 0.98) / p.from.length(), k));
+  tmp.y += Math.sin(k * PI) * p.bend;
+  tmp.applyAxisAngle(Y, -0.45 * k);
   if (dt) {
-    streak(p.was, tmp, STATUS.working.lin, nest ? 0.7 : 1.3, 0.2, nest ? 0.045 : 0.085, 0.05);
-    if (!nest) for (let j = 0; j < 2; j++) sparks.emit(tmp, vel.randomDirection().multiplyScalar(0.12), STATUS.working.lin, 1.1, rand(0.3, 0.9), 0.06);
+    streak(p.was, tmp, STATUS.working.lin, 1.3, 0.2, 0.085, 0.05);
+    for (let j = 0; j < 2; j++) sparks.emit(tmp, vel.randomDirection().multiplyScalar(0.12), STATUS.working.lin, 1.1, rand(0.3, 0.9), 0.06);
     p.was.copy(tmp);
   }
   if (p.t >= 1) {
     body.packet = null;
     body.nextPacket = now + rand(4, 10);
-    if (!nest) U.uPulse.value = Math.max(U.uPulse.value, 0.12);
+    U.uPulse.value = Math.max(U.uPulse.value, 0.12);
   }
 }
 
 function launch(body) {
   body.launched = true;
-  if (body.agent.parent) return;
   spray(q1.copy(body.dir).multiplyScalar(SUN_R * 1.02), body.dir, calm.matches ? 40 : 190, 0.55, 0.5, 5.4, Math.random() < 0.6 ? HOT : MOLTEN, 1.6, 1.8, 0.09, 1.3);
   U.uPulse.value = Math.max(U.uPulse.value, 0.35);
 }
@@ -807,7 +658,6 @@ function crumble(text) {
 }
 /** Sends a message to the sun; `heard` runs once most of it has arrived. */
 function sendMessage(text, heard) {
-  if (off.has("light")) return heard();
   const swarm = swarms.find((s) => !s.on) ?? swarms[0];
   if (swarm.on) tell(swarm);
   swarm.on = { t: -LIFT, side: (post.side *= -1), told: false, heard, ...crumble(text) };
@@ -861,17 +711,6 @@ function absorb(body) {
   // Most homecomings get a smile; every fourth is worth a little more.
   if (++homecomings % 4 === 0) gesture("celebrate", true);
 }
-function shatter(body) {
-  const n = body.agent.parent ? 60 : 260, size = body.fit;
-  for (let i = 0; i < n; i++) {
-    tmp.randomDirection();
-    vel.copy(tmp).multiplyScalar(rand(0.2, 3.4) * Math.random() ** 0.6 * size);
-    tmp.multiplyScalar(body.look.r * 0.8 * size).add(body.world);
-    const ember = Math.random() < 0.55;
-    sparks.emit(tmp, vel, ember ? STATUS.failed.lin : body.u.uB.value, ember ? rand(0.8, 2.6) : rand(0.3, 0.8), rand(0.7, 3.2), rand(0.025, 0.1), 1.5);
-  }
-}
-
 // ---------------------------------------------- what the shows do to the planets
 
 /** Moves an orbiting planet with the wormholes and the supernova; at rest it changes nothing. */
@@ -901,7 +740,6 @@ const MOODS = {
   focus: { open: 0.88, brow: 0.3, tilt: 0.42, w: 1.05, h: 0.95 },
   surprised: { open: 1.02, w: 1.1, h: 1.2 },
   happy: { open: 1, happy: 1, w: 1.08 },
-  worried: { open: 0.98, brow: 0.2, tilt: -0.75, w: 0.98 },
 };
 const feel = { name: "asleep", until: Infinity, open: 0.02, happy: 0, brow: 0, tilt: 0, w: 1, h: 1 };
 const eyes = { x: 0, y: 0, blink: 0, nextBlink: 3, again: false, wander: { x: 0, y: 0, until: 0 }, look: null, until: 0 };
@@ -923,7 +761,7 @@ function attend(position, seconds) {
 // ---- playing clips
 
 export const off = new Set();
-let act = null, tidy = null, idleAt = 30, lastShow = null;
+let act = null, idleAt = 30, lastShow = null;
 /** `soft` gives way to whatever is already playing. */
 function gesture(name, soft = false) {
   if (!GESTURES[name] || !awake() || (soft && act)) return false;
@@ -960,23 +798,8 @@ function stepAct(dt) {
       act.was = t;
     }
   }
-  if (tidy) {
-    // Tidying its memory: the collar draws tight, motes stream in, then it springs back.
-    const t = real - tidy.at, k = smooth(0, 0.9, t) * (tidy.off ? 1 - smooth(0, 0.5, real - tidy.off) : 1);
-    const pop = tidy.off ? Math.sin(clamp((real - tidy.off) / 0.8) * PI) : 0;
-    F.sx = F.sy = F.sx * (1 - 0.14 * k + 0.05 * pop);
-    F.collar *= 1 - 0.27 * k;
-    F.lid = Math.max(F.lid, 0.42 * k, tidy.off ? Math.sin(clamp((real - tidy.off - 0.35) / 0.7) * PI) : 0);
-    F.bright += 0.16 * k + 0.3 * pop;
-    U.uGlint.value = k;
-    if (dt && k > 0.3 && !tidy.off) for (tidy.rate = (tidy.rate ?? 0) + dt * 26; tidy.rate >= 1; tidy.rate--) {
-      tmp.randomDirection().multiplyScalar(rand(4.6, 6.4));
-      sparks.emit(tmp, vel.copy(tmp).multiplyScalar(-1.15), pick([ICE, WHITE]), 1.5, rand(0.7, 1), 0.07, 1.3);
-    }
-    if (tidy.off && real - tidy.off > 1.2) { tidy = null; U.uGlint.value = 0; }
-  }
   // Left alone, it finds something to do.
-  const alone = awake() && !act && !tidy && !busy() && !listening() && !hovered && !selected && !press && real > feel.until;
+  const alone = awake() && !act && !busy() && !listening() && !hovered && !selected && !press && real > feel.until;
   if (!alone) idleAt = Math.max(idleAt, real + 9);
   else if (real > idleAt) {
     const pool = idlePool();
@@ -1003,7 +826,7 @@ function stepMeteors(dt) {
       sparks.emit(m.p, STILL, WHITE, m.k * 1.5 * fade, 0.05, m.size * 1.9);
       m.shed?.(m, fade);
       // Its light catches the planets it passes.
-      for (const b of bodies.values()) if (!b.agent.parent && b.u.uTok.value < 0.1 && b.world.distanceTo(m.p) < 3.2) b.tok = { at: U.uTime.value, k: 0.45 };
+      for (const b of bodies.values()) if (b.u.uTok.value < 0.1 && b.world.distanceTo(m.p) < 3.2) b.tok = { at: U.uTime.value, k: 0.45 };
     }
     if (m.t >= m.life) meteors.splice(i, 1);
   }
@@ -1152,7 +975,7 @@ function stepSun(dt) {
   // The head follows you, turns a little after its own eyes, and carries the gesture on top.
   mind.aim.up.copy(view.up);
   mind.aim.lookAt(q1.copy(view.near).addScaledVector(view.right, eyes.x * 0.3).addScaledVector(view.up, eyes.y * 0.2 - 0.03 + Math.sin(real * 0.7) * 0.012 * (1 - heard)));
-  mind.lean = lerp(mind.lean, name === "worried" ? 0.1 : name === "focus" ? -0.05 : 0, ease(3, dt));
+  mind.lean = lerp(mind.lean, name === "focus" ? -0.05 : 0, ease(3, dt));
   mind.aim.rotateZ(mind.lean);
   mind.base.slerp(mind.aim.quaternion, mind.placed ? ease(4.5, dt) : 1);
   mind.placed = true;
@@ -1225,7 +1048,7 @@ function nearest(x, y) {
   for (const [id, b] of bodies) {
     if (!b.screen.seen || b.agent.ending) continue;
     const d = Math.hypot(b.screen.x - x, b.screen.y - y);
-    if (d < b.screen.r + (b.agent.parent ? 7 : 16) && d < dist) [best, dist] = [id, d];
+    if (d < b.screen.r + 16 && d < dist) [best, dist] = [id, d];
   }
   return best;
 }
@@ -1274,13 +1097,13 @@ function stepLabels() {
     s.y = (0.5 - p.y * 0.5) * h;
     s.r = (b.look.r * b.group.scale.x * perPx) / d;
     s.seen = b.group.visible && p.z < 1 && near > SUN_R * 0.99;
-    const drop = lerp((b.ring ? 1.5 : 1.25) * s.r, ((moonReach(b) * 0.52 + b.look.r * b.fit * MOON_SIZE) * perPx) / d, b.moonRoom) + 7;
+    const drop = (b.ring ? 1.5 : 1.25) * s.r + 7;
     // Nor does a name sit on the sun's face.
     const behind = d > camera.position.length() && Math.hypot(s.x - sunAt.x, s.y + drop + 11 - sunAt.y) < sunAt.r;
     const open = id === hovered || id === selected;
-    const wanted = open || (!a.parent && !a.reviews && (!crowded || a.status === "waiting"));
+    const wanted = open || !crowded || a.status === "waiting";
     let show = s.seen && a.phase !== "arriving" && (!behind || open) && wanted && !(busyShow && !open);
-    // Two names never print over each other: the agent that came first keeps its own.
+    // Two names never print over each other: the planet that came first keeps its own.
     const half = 14 + a.name.length * 4;
     if (show && !open) show = !taken.some((t) => Math.abs(t.x - s.x) < t.half + half && Math.abs(t.y - s.y - drop) < 19);
     if (box.avoid?.some((r) => s.x + half > r.left && s.x - half < r.right && s.y + drop + 24 > r.top && s.y + drop < r.bottom)) show = false;
@@ -1304,31 +1127,42 @@ function refresh() {
 export const pace = { dpr: Math.min(devicePixelRatio, 2), frames: 0 };
 const homeView = vec(0, 9.2, 20.8);
 const place = { home: homeView.clone() };
+let sized = "";
+/** Fits the scene to `box` and keeps the angle and zoom a person has turned it to. */
 export function resize() {
   const { w, h, cx, cy } = box;
   camera.aspect = w / h;
   camera.setViewOffset(w, h, w / 2 - cx, h / 2 - cy, w, h);
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(pace.dpr);
-  renderer.setSize(w, h, false);
-  composer.setPixelRatio(pace.dpr);
-  composer.setSize(w, h);
-  fog.half.setSize(Math.ceil((w * pace.dpr) / 2), Math.ceil((h * pace.dpr) / 2));
+  // Setting a canvas's size empties it, so it is left alone while only the sun's place moves.
+  if (sized !== `${w} ${h} ${pace.dpr}`) {
+    sized = `${w} ${h} ${pace.dpr}`;
+    renderer.setPixelRatio(pace.dpr);
+    renderer.setSize(w, h, false);
+    composer.setPixelRatio(pace.dpr);
+    composer.setSize(w, h);
+    fog.half.setSize(Math.ceil((w * pace.dpr) / 2), Math.ceil((h * pace.dpr) / 2));
+  }
   U.uPx.value = (h * pace.dpr) / 2 / Math.tan((camera.fov * PI) / 360);
   U.uDpr.value = pace.dpr;
   // The sun's size follows the free room, not the window's height: `ref` is the height at which it is as designed.
+  const was = place.home.length();
   place.home = homeView.clone().multiplyScalar(h / box.ref);
+  if (camera.position.lengthSq()) camera.position.multiplyScalar(place.home.length() / was);
+  else camera.position.copy(place.home);
   scene.background = box.clear ? null : sky;
   grade.uniforms.uClear.value = box.clear ? 1 : 0;
 }
+/** The angle and distance it is seen from. */
+export const eye = () => [controls.getAzimuthalAngle(), controls.getDistance()];
 fog.mesh.material = fog.laid;
 bloom.blendMaterial.visible = false;
 grade.uniforms.tGlow.value = bloom.renderTargetsHorizontal[0].texture;
 let stirred = -9, rate = 1;
 for (const e of ["pointermove", "pointerdown", "wheel", "keydown"]) addEventListener(e, () => (stirred = real), { passive: true });
 /** Nothing quick on screen and nobody at the mouse. */
-export const quiet = () => !act && !swarms.some((x) => x.on) && !tidy && !press && !meteors.length && real - stirred > 1.5
-  && ![...bodies.values()].some((b) => b.slide || (!b.agent.parent && b.agent.phase !== "orbiting"));
+export const quiet = () => !act && !swarms.some((x) => x.on) && !press && !meteors.length && real - stirred > 1.5
+  && ![...bodies.values()].some((b) => b.slide || b.agent.phase !== "orbiting");
 export function step(dt) {
   real += dt;
   rate = lerp(rate, hovered ? 0.12 : 1, ease(7, dt));
@@ -1336,7 +1170,7 @@ export function step(dt) {
   U.uTime.value += slow;
   const now = U.uTime.value;
   let homeReach = 4.6;
-  for (const a of crew.agents.values()) if (!a.parent) homeReach = Math.max(homeReach, ORBIT_R[a.orbit]);
+  for (const a of crew.agents.values()) homeReach = Math.max(homeReach, ORBIT_R[a.orbit]);
   if (!zoomed) camera.position.setLength(lerp(camera.position.length(), place.home.length() * clamp(homeReach / 10, 1, 2.4), ease(0.7, dt)));
   controls.autoRotate = !calm.matches && !hovered && !selected && !press && !act?.clip.big;
   controls.update(dt);
@@ -1351,7 +1185,6 @@ export function step(dt) {
   stepMessages(dt);
   stepMeteors(slow);
   for (const body of [...bodies.values()]) stepBody(body, slow, now);
-  music.level = lerp(music.level, clamp(crew.count("working") / 8), ease(0.5, dt));
   sparks.flush();
   stepLabels();
 }
@@ -1366,11 +1199,6 @@ export function draw() {
 /** Moves time on without drawing, so a still picture can start from any moment. */
 export function skip(seconds) {
   for (let t = 0; t < seconds; t += 0.04) step(0.04);
-}
-export function home() {
-  camera.position.copy(place.home);
-  controls.update(0);
-  zoomed = false;
 }
 export function wake(on) {
   if (on && !awake()) {
@@ -1391,21 +1219,19 @@ const ANSWERS = [
   [/\b(remember|note that|keep in mind)\b/i, "tuck"],
   [/^(ok|okay|yes|sure|fine|got it)\b[.! ]*$/i, "nod"],
 ];
-export function hear(text, then) {
+export function hear(text) {
   sendMessage(text, () => {
     const said = text.replace(/[, ]*\bplyst\b/i, "").trim();
     const answer = ANSWERS.find(([words]) => words.test(said || "hi"))?.[1];
     gesture(answer ?? (text.endsWith("?") ? "ponder" : "salute"));
     if (!answer) surge = real + 1.9;
-    then?.(answer);
   });
 }
 export const words = (say, dock) => Object.assign(talk, { say, dock });
 /** The show or gesture it is acting out, or "". */
 export const playing = () => act?.name ?? "";
 export const solar = {
-  spawn, set: setStatus, finish: (id) => end(id, "done"), fail: (id) => end(id, "failed"), tokens, gesture, play: playShow,
-  agents: () => [...crew.agents.values()],
+  spawn, set: setStatus, finish: end,
   tell(id, name, task) {
     const a = crew.agents.get(id);
     if (a) Object.assign(a, { name, task });
@@ -1414,4 +1240,4 @@ export const solar = {
 };
 
 /** Nothing on the sun's face but its eyes, wide open or asleep. */
-export const calmFace = () => !act && !tidy && !swarms.some((x) => x.on) && real > surge + 1 && eyes.blink === 0;
+export const calmFace = () => !act && !swarms.some((x) => x.on) && real > surge + 1 && eyes.blink === 0;

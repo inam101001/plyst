@@ -1,5 +1,5 @@
 // Calm music the page writes as it plays: a low drone, slow chords and a few
-// soft keys, more of them as more agents work. No recordings, no downloads.
+// soft keys, more of them as more helpers work. No recordings, no downloads.
 
 const hz = (note) => 440 * 2 ** ((note - 69) / 12);
 // Bass note, then the chord above it. D minor and its neighbours, wide apart.
@@ -71,7 +71,6 @@ const hold = (g, at) => (g.cancelAndHoldAtTime ?? g.cancelScheduledValues).call(
 export class Music {
   on = false;
   level = 0;
-  volume = 1;
   #ctx; #room; #timer; #chord = 0; #due = 0;
 
   toggle(on = !this.on) {
@@ -80,7 +79,7 @@ export class Music {
     if (on) {
       this.#ctx = new AudioContext();
       this.#room = room(this.#ctx, 0.0001);
-      this.#room.master.gain.exponentialRampToValueAtTime(this.volume, this.#ctx.currentTime + 2.5);
+      this.#room.master.gain.exponentialRampToValueAtTime(1, this.#ctx.currentTime + 2.5);
       this.#due = this.#ctx.currentTime + 0.15;
       this.#write();
       this.#timer = setInterval(() => this.#write(), 500);
@@ -102,14 +101,7 @@ export class Music {
       this.#due += BAR;
     }
   }
-  setVolume(v) {
-    this.volume = Math.max(0.0001, v);
-    if (!this.#ctx) return;
-    const g = this.#room.master.gain, now = this.#ctx.currentTime;
-    hold(g, now);
-    g.setTargetAtTime(this.volume, now, 0.1);
-  }
-  /** Two soft notes when an agent comes home, one when a message arrives. */
+  /** Two soft notes when a planet comes home, one when a message arrives. */
   chime(notes = [81, 86]) {
     if (!this.#ctx) return;
     const t = this.#ctx.currentTime + 0.02;
