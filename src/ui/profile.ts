@@ -43,7 +43,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
   async function send(action: string, value?: unknown): Promise<ProfileReply> {
     const reply = await call(action, value);
     if (reply.profile) s.view = reply.profile;
-    if (action !== "view") s.error = reply.error ?? null;
+    s.error = reply.error ?? null;
     redraw();
     return reply;
   }
@@ -247,8 +247,10 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
 
   /** The Profile page of Settings. */
   function page(d: Draw, setup: AiSetup): string {
-    if (!s.view) return "";
-    return `<h1>${esc(d.t("settings.profile"))}</h1><p>${esc(d.t("profile.pageText"))}</p>${files(d, setup)}${status(d, setup)}${sheet(d, setup)}`;
+    const head = `<h1>${esc(d.t("settings.profile"))}</h1>`;
+    // Without a view the facts could not be read, and the reason is all there is to show.
+    if (!s.view) return head + status(d, setup);
+    return `${head}<p>${esc(d.t("profile.pageText"))}</p>${files(d, setup)}${status(d, setup)}${sheet(d, setup)}`;
   }
 
   return {

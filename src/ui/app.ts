@@ -454,6 +454,8 @@ function keep(): void {
 const ACTIONS: Record<string, (argument: string) => void> = {
   view: (to) => show(to as "ai" | "dash"),
   p: (argument) => {
+    // Back to the AI step offers every AI again; a start at a later step looked at the chosen one only.
+    if (argument === "go:ai") setup.lookAll();
     if (argument === "go:done") void finish();
     else profile.act(argument);
   },

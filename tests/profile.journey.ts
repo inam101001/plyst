@@ -6,7 +6,7 @@
 // multiple countries would be good enough", so the whole world is not offered. Run `npm run build`
 // first. PLYST_SHOTS names a folder to keep pictures of what each step showed.
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
+import { mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -14,7 +14,7 @@ import electron from "electron";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
 import { Store } from "../src/data/store.ts";
 import { en } from "../src/shared/i18n/en.ts";
-import { faults, folders, keep, resize, shot, started } from "./journey-app.ts";
+import { faults, folders, keep, nobody, profile as answered, resize, shot, started } from "./journey-app.ts";
 import { answerFromRecordings, asked } from "./recorded-window.ts";
 
 const say = (key: keyof typeof en, values: Record<string, string> = {}) =>
@@ -27,12 +27,10 @@ const folder = (start: string) => {
 
 /** An app whose user has none of the companies' programs, and whose file dialog picks `file`. */
 async function open(profile: string, file: string): Promise<{ app: ElectronApplication; page: Page }> {
-  const nobody = folder("plyst-nobody-");
-  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => name.toUpperCase() !== "PATH")) as Record<string, string>;
   const app = await _electron.launch({
     executablePath: electron as unknown as string,
-    args: [".", `--user-data-dir=${profile}`, "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
-    env: { ...env, PATH: "", HOME: nobody, USERPROFILE: nobody, LOCALAPPDATA: nobody },
+    args: [".", `--user-data-dir=${profile}`],
+    env: nobody(),
   });
   const page = await started(app, () => app.firstWindow());
   await app.evaluate(({ dialog }, path) => {
@@ -64,8 +62,6 @@ test("a first start without an AI: each step is kept, only a yes saves, and the 
   };
   try {
     await heading("setup.title").waitFor();
-    // The sun wakes to greet a new person.
-    await page.waitForFunction(() => document.querySelector<HTMLElement>("#solar")?.dataset.playing === "greet", null, { timeout: 30_000 });
     await shot(page, "step-1-ai");
     await press(say("setup.none"));
 
@@ -76,6 +72,10 @@ test("a first start without an AI: each step is kept, only a yes saves, and the 
     await again();
 
     await heading("profile.cvTitle").waitFor();
+    // Opened again at a later step, the AI step still says how each AI stands.
+    await press(say("setup.back"));
+    await page.getByRole("region", { name: "Claude", exact: true }).getByText(say("setup.missing", { program: "Claude Code" })).waitFor();
+    await press(say("profile.continue"));
     await press(say("profile.chooseLinkedin"));
     await heading("profile.factsTitle").waitFor();
     await shot(page, "step-3-facts");
@@ -172,6 +172,23 @@ test("with nothing left to choose, finishing says that it searches, and searches
     await press(say("profile.finish"));
     await page.locator(".find .results li").first().waitFor();
     assert.ok((await asked(app)).length > 0);
+  } finally {
+    await app.close();
+  }
+});
+
+// From the ask, "closing the app at any step continues there next time": a kept step that cannot be read is
+// left as it is, and the Profile page says why it shows nothing.
+test("a profile that cannot be read says so in Settings", { timeout: 90_000 }, async () => {
+  const profile = answered();
+  // A folder in the file's place is a read that fails with the file there.
+  mkdirSync(join(profile, "profile.json"));
+  const { app, page } = await open(profile, "");
+  try {
+    await page.getByRole("button", { name: say("top.settings"), exact: true }).click();
+    await page.getByRole("navigation", { name: say("settings.title") }).getByRole("button", { name: say("settings.profile") }).click();
+    await page.getByRole("heading", { name: say("settings.profile"), exact: true }).waitFor();
+    await page.getByText(/EISDIR/).waitFor();
   } finally {
     await app.close();
   }

@@ -2,26 +2,34 @@
 // system in the AI view, quoted at each test. Run `npm run build` first. Where there is no graphics
 // chip the scene is drawn in software, which is slow, so these have their own CI job.
 import assert from "node:assert/strict";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import type { ElectronApplication, Page } from "playwright-core";
 import { en } from "../src/shared/i18n/en.ts";
 import { CATALOGUES } from "../src/shared/i18n/index.ts";
 import type { Model } from "../src/ui/model.ts";
-import { fill, open, press, profile, resize, started } from "./journey-app.ts";
+import { fill, folders, keep, nobody, open, press, profile, resize, started } from "./journey-app.ts";
 import { sample } from "./sample-jobs.ts";
 
 /** Opens plyst with the sun drawn even where only software can draw it, as on a machine with no graphics chip. */
-async function openDrawn(folder = profile()): Promise<{ app: ElectronApplication; page: Page }> {
-  const opened = await open(folder, ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]);
+async function openDrawn(folder = profile(), newcomer?: Record<string, string>): Promise<{ app: ElectronApplication; page: Page }> {
+  const opened = await open(folder, ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"], undefined, newcomer);
   await started(opened.app, async () => {
     await opened.page.addInitScript(() => {
+      // A clip lasts seconds, so what played is noted as it happens and not looked for afterwards.
+      const played: string[] = [];
+      Object.assign(window, { played });
+      new MutationObserver((changes) => changes.forEach((change) => played.push((change.target as HTMLElement).dataset.playing ?? "")))
+        .observe(document, { subtree: true, attributeFilter: ["data-playing"] });
       const real = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, kind: string, options?: object) => RenderingContext | null;
       HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, options?: object) {
         return real.call(this, kind, { ...options, failIfMajorPerformanceCaveat: false });
       } as typeof HTMLCanvasElement.prototype.getContext;
     });
     await opened.page.reload();
-    await opened.page.locator(".toggle").waitFor();
+    await opened.page.locator(newcomer ? ".first-run" : ".toggle").waitFor();
     // The smallest window plyst takes, or nearly: software draws every pixel.
     await resize(opened.app, opened.page, 600, 520);
   });
@@ -67,6 +75,19 @@ test("each helper is a planet named in the person's language with its state, and
     const german = ([CATALOGUES.de["helper.checker"], CATALOGUES.de["helper.search"], CATALOGUES.de["helper.writer"]] as string[]).map((name) => name[0]!.toUpperCase() + name.slice(1)).sort();
     await drawsOn(page, 0);
     assert.deepEqual(await planets(page), german);
+  } finally {
+    await app.close();
+  }
+});
+
+// From the ask for the first start: "the captain's solar system from APPL-70 greets the person, and the sun wakes".
+test("at a first start the sun wakes and greets the person", async () => {
+  const folder = mkdtempSync(join(tmpdir(), "plyst-first-sun-"));
+  folders.push(folder);
+  keep(folder, { language: "en" });
+  const { app, page } = await openDrawn(folder, nobody());
+  try {
+    await page.waitForFunction(() => (window as unknown as { played: string[] }).played.includes("greet"), null, SLOW);
   } finally {
     await app.close();
   }
