@@ -278,7 +278,7 @@ function render(): void {
   const chosen = setup.main();
   const why = page === "look" && look.wish === "failed" && chosen && look.why ? troubleText(d.t, chosen, look.why as Trouble, setup.plan()) : "";
   const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), page === "ai" ? aiPage(d, setup) : page === "profile" ? profile.page(d, setup) : "", exported)
-    : choosing ? profile.firstRun(d, setup, tag, permitCountries())
+    : choosing ? profile.firstRun(d, setup, tag, permitCountries(), searchReady())
     : view === "ai" ? aiView(d, ai)
       : job && pages.editing ? formPage(d, pages, job)
         : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!)
@@ -323,7 +323,7 @@ function render(): void {
     slot.replaceWith(backups.node);
     drawBackups();
   }
-  permitted = JSON.stringify(permitCountries());
+  shownBySearch = searchShows();
   const found = document.querySelector("[data-find]");
   if (found) {
     found.replaceWith(finding.node);
@@ -372,12 +372,12 @@ const finding = findScreen(window.plystHost.find, () => {
   else drawFind();
 });
 // The search step draws the same choices as the Find jobs page, in an element of its own.
-let permitted = "";
+let shownBySearch = "";
 const choosingSearch = findScreen(window.plystHost.find, () => {
   if (composing || pressed) held = true;
-  // The work permit questions follow the countries chosen above them. The rest of the window is
-  // left alone otherwise, so that an open list is not closed by the search's own polling.
-  else if (JSON.stringify(permitCountries()) !== permitted) render();
+  // The work permit questions and the line about searching follow the choices made above them. The
+  // rest of the window is left alone otherwise, so that an open list is not closed by the search's own polling.
+  else if (searchShows() !== shownBySearch) render();
   else drawChoice();
 }, true);
 function drawChoice(): void {
@@ -389,12 +389,19 @@ function permitCountries(): string[] {
   const choice = choosingSearch.choice();
   return choice && (choice.onSite || choice.hybrid) && Array.isArray(choice.countries) ? choice.countries : [];
 }
+/** True once nothing is left to choose, so that finishing the first start also searches. */
+function searchReady(): boolean {
+  const choice = choosingSearch.choice();
+  return Boolean(choice && !missing(choice).length);
+}
+/** What the search step shows outside the choices themselves. */
+const searchShows = () => JSON.stringify([permitCountries(), searchReady()]);
 const profile = profileScreen(window.plystHost.profile, () => render());
 /** The last step is done: the search starts where the choice is complete. */
 async function finish(): Promise<void> {
-  const choice = choosingSearch.choice();
+  const ready = searchReady();
   await profile.go("done");
-  if (choice && !missing(choice).length) {
+  if (ready) {
     turnTo({ sheet: "find" });
     finding.start();
   } else show(model.ai ? "ai" : "dash");
@@ -793,7 +800,7 @@ addEventListener("pagehide", () => void saveNotes());
 // Read before the first drawing, so a first start never flashes the dashboard.
 await setup.reread();
 await profile.load();
-if (setup.first() || profile.state.view?.step === "ai") setup.lookAll();
+if (profile.state.view?.step === "ai") setup.lookAll();
 else setup.lookMain();
 void setup.readLeft();
 render();

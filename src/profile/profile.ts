@@ -6,7 +6,7 @@ import { readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname } from "node:path";
 import type { AiId, Job, Trouble } from "../ai/types.ts";
 import type { Item, Store } from "../data/store.ts";
-import { type Fact, type FactType, isFactType, type Part, PARTS, type Proposal, same, type Source, values, type Values } from "../shared/facts.ts";
+import { type Fact, type FactType, isFactType, type Part, PARTS, type Proposal, same, type Source, values } from "../shared/facts.ts";
 import { docxText } from "./docx.ts";
 import { borneOut, extractJob, type Read } from "./extract.ts";
 import { linkedinFacts } from "./linkedin.ts";
@@ -43,8 +43,15 @@ export class Profile {
   }
 
   #state(): State {
+    let held: string | undefined;
     try {
-      const kept = JSON.parse(readFileSync(this.#parts.file, "utf8")) as State;
+      held = readFileSync(this.#parts.file, "utf8");
+    } catch (error) {
+      // Only a missing file may be replaced. One that is there and cannot be read holds answers still waiting.
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+    try {
+      const kept = JSON.parse(held!) as State;
       if (STEPS.includes(kept.step) && Array.isArray(kept.proposals)) return kept;
     } catch {
       // No file yet, or one cut short. What the person confirmed is in the data file either way.
@@ -154,7 +161,7 @@ export class Profile {
     this.#drop(new Set([String(id)]));
   }
 
-  /** A fact the person typed. False when its first field is empty. */
+  /** A fact the person typed. False when nothing that names it is filled in. */
   add(type: unknown, given: Partial<Record<Part, unknown>>): boolean {
     const own = isFactType(type) ? values(type, given) : null;
     if (!own) return false;
@@ -168,7 +175,9 @@ export class Profile {
     const own = fact && values(fact.type, given);
     if (!fact || !own) return false;
     const label = own.text || [own.title, own.organisation].filter(Boolean).join(", ");
-    this.#parts.store().set(fact.id, { ...own, name: label.slice(0, 200) } satisfies Values & { name: string });
+    // The stored country and answer were given for the old words, and could now contradict the new ones.
+    const reworded = fact.type === "permit" && own.text !== fact.text;
+    this.#parts.store().set(fact.id, { ...own, name: label.slice(0, 200), ...(reworded ? { country: "", may: "" } : {}) });
     return true;
   }
 

@@ -2,9 +2,9 @@
 // LinkedIn export file", "CVs in English, German, Arabic and Japanese give correct facts, and a
 // missing one stays empty", "nothing enters the profile without the person's yes" and "closing the
 // app at any step continues there next time". The CVs in tests/fixtures/cv are of invented people and
-// were saved by Microsoft Word.
+// were saved by Microsoft Word, the one named for ReportLab by that library.
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -26,6 +26,8 @@ const WRITTEN: Record<string, string[]> = {
     "Gesundheits- und Krankenpfleger, Seniorenzentrum Am Lindenhof, Göttingen", "Deutsch (Muttersprache), Englisch (B1)"],
   "cv-ar.pdf": ["ليلى حداد", "العنوان: عمّان، الأردن", "محاسبة أولى، شركة النخيل للتجارة، عمّان", "من 2021 حتى الآن",
     "بكالوريوس محاسبة، جامعة اليرموك، 2013 - 2017", "العربية (اللغة الأم)، الإنجليزية"],
+  // This one names a predefined Japanese character map and carries no table of its own back to Unicode.
+  "cv-ja-reportlab.pdf": ["氏名: 高橋 陽斗", "住所: 北海道札幌市", "2019年4月 株式会社ひかり物流 入社 配車担当", "日本語（母語）、英語"],
   "cv-ja.pdf": ["氏名: 佐藤 美咲", "住所: 神奈川県横浜市", "2020年4月 株式会社みなとデザイン 入社 ウェブデザイナー", "Figma、HTML、CSS", "日本語（母語）、英語"],
 };
 
@@ -78,7 +80,7 @@ function person(more: Partial<Parts> = {}) {
     ai: { main: () => null, run: async () => assert.fail("there is no AI to ask") },
     ...more,
   };
-  return { store, profile: new Profile(parts), again: () => new Profile({ ...parts, isNew: () => false }) };
+  return { folder, store, profile: new Profile(parts), again: () => new Profile({ ...parts, isNew: () => false }) };
 }
 
 test("a file's facts wait for a yes: nothing is saved before it, and closing plyst loses nothing", async () => {
@@ -118,6 +120,27 @@ test("without an AI a CV is not read, and what the person types is saved as thei
     ["Go", "hand", ""],
     ["May work in Germany", "hand", ""],
   ]);
+});
+
+// From the same ask: "closing the app at any step continues there next time".
+test("a kept step that cannot be read is left as it is, not started over", () => {
+  const { folder, profile } = person();
+  // A folder in the file's place is a read that fails with the file there, on every system.
+  mkdirSync(join(folder, "profile.json"));
+  assert.throws(() => profile.view(), { code: "EISDIR" });
+  assert.ok(!existsSync(join(folder, "profile.json.new")));
+});
+
+// From the same ask: every CV and letter is written only from the facts, so a permit must not say one thing and hold another.
+test("rewording a work permit drops the answer given for the old words", () => {
+  const { store, profile } = person();
+  profile.permit("DE", "no", "Needs a visa or sponsorship to work in Germany");
+  const { id } = profile.view().facts[0]!;
+  const held = () => store.list("fact").map((record) => [record.fields.name, record.fields.country, record.fields.may]);
+  profile.change(id, { text: "Needs a visa or sponsorship to work in Germany" });
+  assert.deepEqual(held(), [["Needs a visa or sponsorship to work in Germany", "DE", "no"]]);
+  profile.change(id, { text: "May work in Germany" });
+  assert.deepEqual(held(), [["May work in Germany", "", ""]]);
 });
 
 test("someone who used plyst before this is not sent through the first start", () => {

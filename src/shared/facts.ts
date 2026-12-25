@@ -20,7 +20,7 @@ export type Proposal = Values & { id: string; type: FactType; source: Source; fi
 /** A fact the person confirmed or typed. */
 export type Fact = Proposal & { at: string };
 
-/** The fields a form shows for a type. The first one of them must be filled. */
+/** The fields a form shows for a type. `values` says which of them must be filled. */
 export const FIELDS: Record<FactType, Part[]> = {
   name: ["text"], headline: ["text"], email: ["text"], phone: ["text"], address: ["text"], link: ["text"],
   birth: ["text"], nationality: ["text"], summary: ["text"],

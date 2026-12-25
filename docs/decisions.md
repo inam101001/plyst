@@ -116,7 +116,7 @@ English, plus Spanish, French, Portuguese, German, Arabic, Hindi, Indonesian and
 
 - The data lives in one file in the app's local folder, never in a cloud folder. The theme and the language are kept in that file too, so they travel with a backup.
 - plyst writes a finished backup into a folder the person picks: at most once an hour after a change, when its window is closed or it quits, and right after an application is sent. A cloud folder, a USB stick or a second disk all work.
-- A backup holds jobs, contacts, documents as sent, conversations, themes and settings. It never holds an AI sign-in or a job-site sign-in.
+- A backup holds jobs, contacts, documents as sent, conversations, themes, settings and the person's confirmed facts, date of birth, nationality and work permits among them. Facts still waiting for an answer stay on the computer and are in no backup. A backup never holds an AI sign-in or a job-site sign-in.
 - One computer works at a time. A second one can look, and takes over with "Continue here". If both changed something, plyst asks which version to continue with and keeps the other until the person deletes it. A version that was not picked opens as it was when it was passed over; what is deleted after that stays deleted. No clock decides which is newer.
 - The folder keeps the newest two backups, one for each of the last 7 days and one for each of the last 4 weeks. A deleted contact is gone from older backups after four weeks, and opening an older backup does not bring it back.
 - A half-copied or damaged backup is not opened, and plyst offers the last good one. A backup or data file from a newer plyst is left as it is.

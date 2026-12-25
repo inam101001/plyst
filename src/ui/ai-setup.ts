@@ -205,8 +205,6 @@ export function aiSetup(call: Ai, redraw: () => void) {
       else if (s.signing?.ai === m.ai) Object.assign(s.signing, m.code ? { code: m.code } : { paste: true });
       redraw();
     },
-    /** Whether the person still has to choose, which is what a first start shows. */
-    first: () => s.choice !== null && s.choice.main === null,
     plan: () => main() === "chatgpt" && s.status.chatgpt?.usesKey === false,
     welcome: () => main() === "chatgpt" && !s.choice!.welcomed && s.status.chatgpt?.usesKey === false,
   };

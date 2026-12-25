@@ -15,6 +15,7 @@ import { _electron, type ElectronApplication, type Page } from "playwright-core"
 import { Store } from "../src/data/store.ts";
 import { en } from "../src/shared/i18n/en.ts";
 import { faults, folders, keep, resize, shot, started } from "./journey-app.ts";
+import { answerFromRecordings, asked } from "./recorded-window.ts";
 
 const say = (key: keyof typeof en, values: Record<string, string> = {}) =>
   (en[key] as string).replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
@@ -63,7 +64,8 @@ test("a first start without an AI: each step is kept, only a yes saves, and the 
   };
   try {
     await heading("setup.title").waitFor();
-    await page.locator(".solar-spot").waitFor({ state: "attached" });
+    // The sun wakes to greet a new person.
+    await page.waitForFunction(() => document.querySelector<HTMLElement>("#solar")?.dataset.playing === "greet", null, { timeout: 30_000 });
     await shot(page, "step-1-ai");
     await press(say("setup.none"));
 
@@ -87,6 +89,12 @@ test("a first start without an AI: each step is kept, only a yes saves, and the 
     await fact("Senior Backend Developer").getByRole("button", { name: say("profile.change"), exact: true }).click();
     await page.locator('[data-form="p:edit"]').getByLabel(say("part.title.job")).fill("Lead Developer");
     await press(say("profile.saveFact"));
+    // A form that names no fact says so and keeps what was typed.
+    const adding = page.locator('[data-form="p:add"]');
+    await adding.getByLabel(say("part.place")).fill("Leeds");
+    await adding.getByRole("button").click();
+    await adding.getByRole("alert").getByText(say("profile.fillEither", { first: say("part.title.job"), second: say("part.organisation.job") })).waitFor();
+    assert.equal(await adding.getByLabel(say("part.place")).inputValue(), "Leeds");
     await press(say("profile.yesAll", { n: "3" }));
     await page.getByLabel(say("profile.kind")).selectOption("phone");
     await page.locator('[data-form="p:add"]').getByLabel(say("fact.phone")).fill("+44 20 7946 0958");
@@ -117,6 +125,7 @@ test("a first start without an AI: each step is kept, only a yes saves, and the 
     await page.getByRole("button", { name: say("find.remove", { name: "Germany" }) }).waitFor();
     assert.ok(await page.getByRole("checkbox", { name: say("find.onSite") }).isChecked());
     // No job title yet: plyst opens all the same, and searches nothing.
+    assert.equal(await page.getByText(say("profile.finishSearches")).count(), 0);
     await press(say("profile.finish"));
     await page.locator('[data-act="view:dash"][aria-pressed="true"]').waitFor();
     await again();
@@ -141,4 +150,29 @@ test("a first start without an AI: each step is kept, only a yes saves, and the 
     "skill: Kubernetes (linkedin)",
     "skill: PostgreSQL (linkedin)",
   ]);
+});
+
+// The ask: "choose where and what plyst searches". Finishing a complete choice starts that search, so it says so first.
+test("with nothing left to choose, finishing says that it searches, and searches", { timeout: 120_000 }, async () => {
+  const profile = folder("plyst-finish-");
+  keep(profile, { language: "en" });
+  const { app, page } = await open(profile, "");
+  const press = (name: string) => page.getByRole("button", { name, exact: true }).first().click();
+  try {
+    await answerFromRecordings(app);
+    await press(say("setup.none"));
+    await press(say("profile.skip"));
+    await page.getByRole("checkbox", { name: say("find.onSite") }).check();
+    await page.getByRole("combobox", { name: say("find.addCountry") }).first().selectOption("US");
+    assert.equal(await page.getByText(say("profile.finishSearches")).count(), 0);
+    await page.getByRole("checkbox", { name: say("find.anyTitle") }).check();
+    await page.getByText(say("profile.finishSearches")).waitFor();
+    await shot(page, "step-4-search-ready");
+    assert.deepEqual(await asked(app), []);
+    await press(say("profile.finish"));
+    await page.locator(".find .results li").first().waitFor();
+    assert.ok((await asked(app)).length > 0);
+  } finally {
+    await app.close();
+  }
 });

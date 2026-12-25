@@ -3,7 +3,7 @@
 import type { ProfileReply } from "../profile-ipc.ts";
 import type { ProfileView, ReadResult, Step } from "../profile/profile.ts";
 import { COMPANY, type AiId } from "../ai/types.ts";
-import { FACT_TYPES, FIELDS, type Fact, type FactType, type Part, type Proposal } from "../shared/facts.ts";
+import { FACT_TYPES, FIELDS, type Fact, type FactType, type Part, type Proposal, values } from "../shared/facts.ts";
 import type { Key } from "../shared/i18n/index.ts";
 import { aiChoices, troubleText, without, type AiSetup } from "./ai-setup.ts";
 import { button, esc, icon, type Draw } from "./html.ts";
@@ -35,6 +35,8 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
     /** The offer or fact whose removal waits for a second press. */
     removing: null as string | null,
     adding: "job" as FactType,
+    /** The form that was sent without a field that names its fact. */
+    unnamed: null as string | null,
     typed: {} as Record<string, string>,
   };
 
@@ -47,7 +49,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
   }
 
   async function go(step: Step): Promise<void> {
-    s.editing = s.removing = null;
+    s.editing = s.removing = s.unnamed = null;
     s.result = null;
     await send("go", { step });
     document.querySelector<HTMLElement>(".first-run h1")?.focus();
@@ -77,7 +79,15 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
     for (const key of Object.keys(s.typed)) if (key.startsWith(`${form}.`)) delete s.typed[key];
   };
 
+  /** A form that names no fact stays as typed, and says what is missing. */
+  function refused(form: string, type: FactType): boolean {
+    s.unnamed = values(type, typed(form)) ? null : form;
+    if (s.unnamed) redraw();
+    return s.unnamed !== null;
+  }
+
   async function add(form: "add" | "language", type: FactType): Promise<void> {
+    if (refused(form, type)) return;
     const reply = await send("add", { type, ...typed(form) });
     if (reply.error) return;
     clear(form);
@@ -96,11 +106,12 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
     edit: (id) => {
       const fact = known(id)!;
       s.editing = id;
+      s.unnamed = null;
       clear("edit");
       for (const part of FIELDS[fact.type]) s.typed[`edit.${part}`] = fact[part];
       redraw();
     },
-    cancel: () => { s.editing = s.removing = null; redraw(); },
+    cancel: () => { s.editing = s.removing = s.unnamed = null; redraw(); },
     remove: (id) => {
       if (s.removing !== id) {
         s.removing = id;
@@ -137,6 +148,14 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
     return `${cv}<p>${button("p:pick:linkedin", esc(t("profile.chooseLinkedin")), "outline", off)}</p><p class="hint">${esc(t("profile.linkedinHint"))}</p>`;
   }
 
+  /** `values` takes the organisation alone for these three, so either field will do. */
+  function missingName(d: Draw, type: FactType): string {
+    const [first, second] = FIELDS[type];
+    return type === "job" || type === "education" || type === "certificate"
+      ? d.t("profile.fillEither", { first: label(d, type, first!), second: label(d, type, second!) })
+      : d.t("profile.fill", { field: label(d, type, first!) });
+  }
+
   function form(d: Draw, name: string, type: FactType, submit: string, more = ""): string {
     const boxes = FIELDS[type].map((part) => {
       const value = esc(s.typed[`${name}.${part}`] ?? "");
@@ -145,7 +164,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
         : `<input data-act="p:${name}.${part}" value="${value}">`;
       return `<label><span>${esc(label(d, type, part))}</span>${box}</label>`;
     }).join("");
-    return `<form class="fact-form" data-form="p:${name}">${boxes}<p class="actions"><button type="submit" class="fill">${esc(submit)}</button>${more}</p></form>`;
+    return `<form class="fact-form" data-form="p:${name}">${boxes}${s.unnamed === name ? `<p class="told" role="alert">${esc(missingName(d, type))}</p>` : ""}<p class="actions"><button type="submit" class="fill">${esc(submit)}</button>${more}</p></form>`;
   }
 
   function item(d: Draw, fact: Proposal | Entry, waiting: boolean): string {
@@ -205,7 +224,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
   }
 
   /** One step of the first start: the sun, and below it what the step asks. */
-  function firstRun(d: Draw, setup: AiSetup, tag: string, countries: string[]): string {
+  function firstRun(d: Draw, setup: AiSetup, tag: string, countries: string[], searches: boolean): string {
     const { t } = d;
     const step = s.view!.step;
     const head = (title: Key) => `<h1 tabindex="-1">${esc(t(title))}</h1>`;
@@ -221,7 +240,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
     } else if (step === "facts") {
       body = `${head("profile.factsTitle")}${status(d, setup)}${sheet(d, setup)}${foot("cv", "search", "profile.continue")}`;
     } else {
-      body = `${head("profile.searchTitle")}<p>${esc(t("profile.searchText"))}</p><div data-find-choice></div>${asked(d, countries, tag)}${s.error ? status(d, setup) : ""}${foot("facts", "done", "profile.finish")}`;
+      body = `${head("profile.searchTitle")}<p>${esc(t("profile.searchText"))}</p><div data-find-choice></div>${asked(d, countries, tag)}${s.error ? status(d, setup) : ""}${searches ? `<p class="hint">${esc(t("profile.finishSearches"))}</p>` : ""}${foot("facts", "done", "profile.finish")}`;
     }
     return `<div class="ai gate first"><div class="gate-in" data-scroll="first:${step}"><div class="solar-spot"></div><div class="plate first-run pane">${body}</div></div></div>`;
   }
@@ -249,6 +268,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
     change(name: string, box: HTMLSelectElement): void {
       if (name === "type") {
         s.adding = box.value as FactType;
+        s.unnamed = null;
         clear("add");
         redraw();
       } else if (name.startsWith("permit.")) {
@@ -260,6 +280,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
       else if (name === "language") void add("language", "language");
       else if (s.editing) {
         const id = s.editing;
+        if (refused("edit", known(id)!.type)) return;
         s.editing = null;
         void send(offered(id) ? "accept" : "change", offered(id) ? { id, changed: typed("edit") } : { id, ...typed("edit") });
       }
