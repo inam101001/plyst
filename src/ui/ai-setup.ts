@@ -1,4 +1,4 @@
-// Choosing an AI: the first start, the AI page of Settings, and what a chosen AI adds to the window.
+// Choosing an AI: its step of the first start, the AI page of Settings, and what a chosen AI adds to the window.
 // No company's logo is drawn; a company is named only as text.
 import { AIS, COMPANY, type AiId, type Left, type State, type Trouble } from "../ai/types.ts";
 import type { Key, Words } from "../shared/i18n/index.ts";
@@ -205,8 +205,6 @@ export function aiSetup(call: Ai, redraw: () => void) {
       else if (s.signing?.ai === m.ai) Object.assign(s.signing, m.code ? { code: m.code } : { paste: true });
       redraw();
     },
-    /** Whether the person still has to choose, which is what a first start shows. */
-    first: () => s.choice !== null && s.choice.main === null,
     plan: () => main() === "chatgpt" && s.status.chatgpt?.usesKey === false,
     welcome: () => main() === "chatgpt" && !s.choice!.welcomed && s.status.chatgpt?.usesKey === false,
   };
@@ -308,12 +306,7 @@ export function aiChoices(d: Draw, setup: AiSetup): string {
   return `<div class="ai-confirm"><h2>${esc(t("setup.confirmTitle", { company }))}</h2>${second}${google}<p class="actions">${button(`ai:confirm:${ai}`, esc(t("setup.use", { name: NAME[ai] })), "fill")}${button("ai:back", esc(t("setup.back")), "outline")}</p></div>`;
 }
 
-const without = (d: Draw): string => button("ai:none", esc(d.t("setup.none")), "outline");
-
-export function firstStart(d: Draw, setup: AiSetup): string {
-  const { t } = d;
-  return `<div class="scroll" data-scroll="first"><div class="first-run pane"><h1>${esc(t("setup.title"))}</h1><p>${esc(t("setup.text"))}</p>${aiChoices(d, setup)}<div class="without">${without(d)}<p>${esc(t("ai.without"))}</p></div></div></div>`;
-}
+export const without = (d: Draw): string => button("ai:none", esc(d.t("setup.none")), "outline");
 
 export function aiPage(d: Draw, setup: AiSetup): string {
   const { t } = d;

@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { _electron } from "playwright-core";
+import { en } from "../src/shared/i18n/en.ts";
 
 const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
 
@@ -16,8 +17,10 @@ export async function openAndCheck(executablePath: string): Promise<void> {
   const app = await _electron.launch({ executablePath, args: [`--user-data-dir=${data}`] });
   try {
     const page = await app.firstWindow();
-    // A first start asks which AI the person has, and goes on without one.
-    await page.getByRole("button", { name: "Start without an AI" }).click();
+    // A first start asks which AI the person has, then for a CV and a search; each can be passed over.
+    for (const key of ["setup.none", "profile.skip", "profile.finish"] as const) {
+      await page.getByRole("button", { name: en[key], exact: true }).click();
+    }
     await page.locator('[data-act="view:dash"][aria-pressed="true"]').waitFor();
     const [major, minor] = version.split(".");
     const shown = await app.evaluate(({ BrowserWindow }) =>

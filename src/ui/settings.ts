@@ -5,7 +5,7 @@ import { colours, RANGES, READY, type Dial, type ReadyId, type Theme } from "../
 import { button, esc, icon, type Draw } from "./html.ts";
 import { asTheme, worn, type Look } from "./look.ts";
 
-export type SettingsPage = "look" | "ai" | "language" | "backups";
+export type SettingsPage = "look" | "profile" | "ai" | "language" | "backups";
 
 const WISHES: Key[] = ["look.wishWarmer", "look.wishForest", "look.wishPaper", "look.wishContrast"];
 
@@ -47,12 +47,12 @@ function languagePage(d: Draw, settings: Settings): string {
   return `<h1>${esc(d.t("settings.language"))}</h1><p>${esc(d.t("lang.follows"))}</p><div class="choices" role="group" aria-label="${esc(d.t("settings.language"))}">${choice("system", d.t("lang.system"), false)}${LANGUAGES.map((tag) => choice(tag, ownLanguageName(tag), isDraft(tag))).join("")}</div><p class="note">${esc(d.t("lang.draftNote"))}</p>`;
 }
 
-export function settingsView(d: Draw, page: SettingsPage, settings: Settings, look: Look, dark: 0 | 1, canWish: boolean, ai: string, exported = false): string {
+export function settingsView(d: Draw, page: SettingsPage, settings: Settings, look: Look, dark: 0 | 1, canWish: boolean, own: string, exported = false): string {
   const nav = (id: SettingsPage, key: Key) => button(`page-of:${id}`, esc(d.t(key)), "", id === page ? 'aria-current="page"' : "");
   // The window puts the Backups page's own element where this one marks its place.
   const pane = page === "look" ? lookPage(d, settings, look, dark, canWish)
     : page === "language" ? languagePage(d, settings)
-      : page === "ai" ? ai
+      : page === "ai" || page === "profile" ? own
       : `<h1>${esc(d.t("settings.backups"))}</h1><div data-backups></div><section><h2>${esc(d.t("data.title"))}</h2><p>${esc(d.t("data.hint"))}</p><p class="yours">${button("export", esc(d.t("data.export")), "outline")}<span role="status">${exported ? esc(d.t("data.exported")) : ""}</span></p></section>`;
-  return `<div class="scroll" data-scroll="settings:${page}"><div class="settings"><nav aria-label="${esc(d.t("settings.title"))}">${button("done", icon("back") + esc(d.t("settings.done")))}${nav("look", "settings.look")}${nav("ai", "settings.ai")}${nav("language", "settings.language")}${nav("backups", "settings.backups")}</nav><div class="pane">${pane}</div></div></div>`;
+  return `<div class="scroll" data-scroll="settings:${page}"><div class="settings"><nav aria-label="${esc(d.t("settings.title"))}">${button("done", icon("back") + esc(d.t("settings.done")))}${nav("look", "settings.look")}${nav("profile", "settings.profile")}${nav("ai", "settings.ai")}${nav("language", "settings.language")}${nav("backups", "settings.backups")}</nav><div class="pane">${pane}</div></div></div>`;
 }

@@ -176,10 +176,13 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     }
     try {
       const chosen = choice();
+      // Read before the list is waited for: a search that ends meanwhile would be answered as over, with
+      // the list from before its end, and the window would not ask again.
+      const searching = running !== null;
       const found = missing(chosen).length ? { results: [], total: 0, listing: false }
-        : await list.results(chosen, typeof most === "number" ? most : 100, running !== null);
+        : await list.results(chosen, typeof most === "number" ? most : 100, searching);
       return {
-        choice: chosen, follows: records<Follow>("follow"), links: records<Link>("link"), running: running !== null, report,
+        choice: chosen, follows: records<Follow>("follow"), links: records<Link>("link"), running: searching, report,
         ...found, sources: SOURCES, problem: failed ?? problem ?? list.broken,
       };
     } catch (caught) {

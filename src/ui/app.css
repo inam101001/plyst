@@ -523,7 +523,32 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 }
 
 /* Choosing an AI. */
-.first-run { width: 100%; margin: auto; padding: 16px 20px 32px; }
+.ai.gate.first { padding-bottom: 8px; }
+@media (min-height: 621px) { .first .solar-spot { height: 140px; } }
+.ai.first .gate-in { width: min(760px, 100%); }
+.first .plate.first-run { width: 100%; align-items: stretch; margin-bottom: auto; padding: 14px 20px 24px; gap: 13px; }
+.first-run h1:focus { outline: none; }
+.first-run > p, .first-run > .hint { text-align: center; }
+.first-run .find-choice, .first-run .find { max-width: none; padding: 0; }
+.first-run section, .first-run .find, .first-run .fact-form, .first-run .facts ul { text-align: start; }
+.first-run .actions { justify-content: center; }
+.first-run section .actions, .first-run .fact-form .actions { justify-content: flex-start; }
+.steps-on { padding-top: 8px; }
+.told { font-weight: 600; }
+.told:empty { display: none; }
+.facts, .adding, .permits, .spoken { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.facts h3 { margin: 0; font-size: 13.5px; font-weight: 620; }
+.facts ul, .spoken ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.facts li, .spoken li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--ln); overflow-wrap: anywhere; }
+.facts li q { color: var(--mu); }
+.facts li small, .facts li span { color: var(--mu); }
+.facts li .actions, .spoken li .actions { margin: 2px 0 0; justify-content: flex-start; }
+.fact-form { display: flex; flex-direction: column; align-self: stretch; gap: 8px; }
+.fact-form label, .permits label { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.fact-form input, .fact-form textarea, .adding > select, .permits select { font: inherit; color: var(--ink); background: var(--b); max-width: 100%; border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--cl); }
+.fact-form input, .fact-form textarea { align-self: stretch; padding: 8px 12px; }
+.adding > select, .permits select { height: 36px; align-self: flex-start; padding: 0 8px; }
+.fact-form .actions { margin: 0; }
 .ai-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ai-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--ln); }
 .ai-card.on { box-shadow: inset 0 0 0 2px var(--ink); }

@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld("plystHost", {
   find: (action: string, value?: string, most?: number) => ipcRenderer.invoke("find", action, value, most),
   backups: (action: string, value?: string, more?: string) => ipcRenderer.invoke("backups", action, value, more),
   applications: (action: string, value?: Record<string, string>) => ipcRenderer.invoke("applications", action, value),
+  profile: (action: string, value?: unknown) => ipcRenderer.invoke("profile", action, value),
   // A press on a reminder.
   onShowJob: (show: (job: string) => void) => ipcRenderer.on("plyst:show-job", (_event, job: string) => show(job)),
 });

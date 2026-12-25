@@ -94,7 +94,7 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 
 - Two views, one switch at the top left, also Ctrl+Tab. One view shows at a time.
 - The **AI view** opens first. It puts one question at a time on a card, with replies under the card, visible helpers that can be stopped, and rules the person states once. It can be talked to; speech is turned into text on the computer.
-- In the middle of the AI view stands a **solar system**: a sun with a face is plyst, and the helpers are planets. In a light theme it is drawn in daylight, without the stars. Search, Writer and Checker are always out, and Builder flies out while a small view is made. The sun sleeps without an AI. A typed message breaks into dust and flies into it.
+- In the middle of the AI view stands a **solar system**: a sun with a face is plyst, and the helpers are planets. In a light theme it is drawn in daylight, without the stars. Search, Writer and Checker are always out, and Builder flies out while a small view is made. The sun sleeps without an AI; only the first start wakes it, to greet the person. A typed message breaks into dust and flies into it.
 - With reduced motion it is one still picture, redrawn only on a change. Nothing is drawn while a card, the dashboard or Settings covers it or the window is minimized; otherwise 30 pictures a second, 60 while something quick happens, and a computer that cannot keep up draws it less sharp. A computer that cannot draw it shows a still picture.
 - Its music is made as it plays. It is off until switched on in Settings, Look.
 - The **dashboard** is a timeline: one line per job under shared days, with today as the wide band. It shows every job and date at once. Without an AI, plyst opens here.
@@ -103,7 +103,7 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 - Themes: ready-made ones, sliders, and a theme made from a wish in words. A theme changes colours only, keeps every word readable, and never changes how a CV or letter looks.
 - The smallest window is 480 pixels wide.
 - A theme made from a wish needs an AI. Every other part of Settings works without one. Nothing a wish or a slider makes is saved before "Keep it".
-- The first start takes three steps: which AI, your CV, one job you like.
+- The first start takes four steps: which AI, your CV or LinkedIn export, a yes, change or no to each fact found, and what to search for. Each step can be skipped, and closing plyst keeps the place.
 - People can ask for small extra views. They run closed off: a copy of job names, places and pay, no CV, letter, mail or contact, and no internet.
 - People can connect mail and a calendar. plyst never sends or deletes a mail on its own.
 - "People who can help" holds only contacts the person adds. They stay on the person's computer.
@@ -116,7 +116,7 @@ English, plus Spanish, French, Portuguese, German, Arabic, Hindi, Indonesian and
 
 - The data lives in one file in the app's local folder, never in a cloud folder. The theme and the language are kept in that file too, so they travel with a backup.
 - plyst writes a finished backup into a folder the person picks: at most once an hour after a change, when its window is closed or it quits, and right after an application is sent. A cloud folder, a USB stick or a second disk all work.
-- A backup holds jobs, contacts, documents as sent, conversations, themes and settings. It never holds an AI sign-in or a job-site sign-in.
+- A backup holds jobs, contacts, documents as sent, conversations, themes, settings and the person's confirmed facts, date of birth, nationality and work permits among them. Facts still waiting for an answer stay on the computer and are in no backup. A backup never holds an AI sign-in or a job-site sign-in.
 - One computer works at a time. A second one can look, and takes over with "Continue here". If both changed something, plyst asks which version to continue with and keeps the other until the person deletes it. A version that was not picked opens as it was when it was passed over; what is deleted after that stays deleted. No clock decides which is newer.
 - The folder keeps the newest two backups, one for each of the last 7 days and one for each of the last 4 weeks. A deleted contact is gone from older backups after four weeks, and opening an older backup does not bring it back.
 - A half-copied or damaged backup is not opened, and plyst offers the last good one. A backup or data file from a newer plyst is left as it is.

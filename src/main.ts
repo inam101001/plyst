@@ -5,6 +5,7 @@ import { openAi } from "./ai-ipc.ts";
 import { openApplications, said } from "./applications-ipc.ts";
 import { openBackups } from "./backups-ipc.ts";
 import { openSearch } from "./jobs/ipc.ts";
+import { openProfile } from "./profile-ipc.ts";
 import { localDataHome } from "./folders.ts";
 import { readSettings } from "./shared/settings.ts";
 import { openTray } from "./tray.ts";
@@ -90,7 +91,8 @@ if (app.requestSingleInstanceLock()) {
     const opened = (data = openBackups(() => BrowserWindow.getAllWindows()));
     nativeTheme.themeSource = opened.settings().side;
     serve(opened);
-    openAi(() => BrowserWindow.getAllWindows(), opened.store);
+    const ai = openAi(() => BrowserWindow.getAllWindows(), opened.store);
+    openProfile({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), ai });
     openSearch(() => BrowserWindow.getAllWindows(), opened.store);
     const jobs = openApplications({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), show: showWindow, sent: opened.backUp });
     openWindow();

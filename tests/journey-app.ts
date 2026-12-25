@@ -40,8 +40,17 @@ export function shared(folder: string): string {
   return backups;
 }
 
-export async function open(folder = profile(), args: string[] = [], at?: string | null): Promise<{ app: ElectronApplication; page: Page }> {
-  const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`, ...args] });
+/** The environment of a computer with none of the companies' programs, so that a first start runs none of the real ones. */
+export function nobody(): Record<string, string> {
+  const home = mkdtempSync(join(tmpdir(), "plyst-nobody-"));
+  folders.push(home);
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => name.toUpperCase() !== "PATH")) as Record<string, string>;
+  return { ...env, PATH: "", HOME: home, USERPROFILE: home, LOCALAPPDATA: home };
+}
+
+/** `newcomer` is such an environment, for a folder whose window opens on the first start and not on its views. */
+export async function open(folder = profile(), args: string[] = [], at?: string | null, newcomer?: Record<string, string>): Promise<{ app: ElectronApplication; page: Page }> {
+  const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`, ...args], env: newcomer });
   // A plyst left open by a failed start would keep the test run from ever ending.
   const page = await started(app, () => app.firstWindow());
   // A time given runs on from there; without one the clock stands still on the drawings' morning.
@@ -52,7 +61,7 @@ export async function open(folder = profile(), args: string[] = [], at?: string 
   await page.emulateMedia({ colorScheme: "dark" });
   await started(app, async () => {
     await page.reload();
-    await page.locator(".toggle").waitFor();
+    await page.locator(newcomer ? ".first-run" : ".toggle").waitFor();
   });
   return { app, page };
 }

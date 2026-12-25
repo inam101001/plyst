@@ -9,12 +9,14 @@ import { LANGUAGES, words } from "../shared/i18n/index.ts";
 import { resolveLanguage, textDirection } from "../shared/languages.ts";
 import type { Settings } from "../shared/settings.ts";
 import { colours, type Dial, type ReadyId } from "../shared/theme.ts";
-import { aiPage, aiSetup, chosenAi, firstStart, troubleText, welcome, type Ai } from "./ai-setup.ts";
+import { aiPage, aiSetup, chosenAi, troubleText, welcome, type Ai } from "./ai-setup.ts";
 import { aiBar, aiView, cardPlace, helperName, helperState, type AiState } from "./ai-view.ts";
 import { dashboard, dashboardBar } from "./dashboard.ts";
 import { backupsScreen } from "./backups.ts";
 import { formFields, formPage, jobPage, type Pages, results, searchPage } from "./pages.ts";
 import { findScreen } from "./find.ts";
+import { profileScreen, type ProfileCall } from "./profile.ts";
+import { missing } from "../shared/search.ts";
 import type { SearchAnswer } from "../jobs/ipc.ts";
 import { button, esc, icon, named, type Draw } from "./html.ts";
 import { asTheme, chosen, makeWish, newLook, remember, worn, type AskAi } from "./look.ts";
@@ -34,6 +36,7 @@ declare global {
       applications(action: string, value?: Record<string, string>): Promise<Reply>;
       onShowJob(show: (job: string) => void): void;
       find(action: string, value?: string, most?: number): Promise<SearchAnswer>;
+      profile: ProfileCall;
     };
     /** Where the parts that keep jobs and connect an AI hand the window what to draw. */
     plyst: { show(model: Model, askAi?: AskAi): void };
@@ -246,7 +249,9 @@ function render(): void {
   const t = words(tag, f.number);
   drawn = jobs.length ? { ...model, jobs: timeline(jobs, t, f, writeDay(now), localTimeZone()) } : model;
   const d: Draw = { t, f, model: drawn, today: now, width: document.body.clientWidth };
-  const choosing = setup.first() && !page;
+  const step = profile.state.view?.step ?? "done";
+  // The first start takes the whole window until it is finished, whatever step plyst was closed at.
+  const choosing = step !== "done" && !page;
   const job = jobs.find((one) => one.id === pages.open);
   if (!job) {
     pages.open = null;
@@ -256,7 +261,7 @@ function render(): void {
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const key = focused?.dataset.act;
   const inBackups = focused !== null && backups.node.contains(focused);
-  const inFinding = focused !== null && finding.node.contains(focused);
+  const inFinding = focused !== null && (finding.node.contains(focused) || choosingSearch.node.contains(focused));
   const writes = (e: Element | null | undefined): e is HTMLInputElement | HTMLTextAreaElement =>
     (e instanceof HTMLInputElement && e.type !== "range") || e instanceof HTMLTextAreaElement;
   const caret = writes(focused) ? focused.selectionStart : null;
@@ -272,8 +277,8 @@ function render(): void {
   // The wish box says why in the AI's own words for it, such as a limit reached.
   const chosen = setup.main();
   const why = page === "look" && look.wish === "failed" && chosen && look.why ? troubleText(d.t, chosen, look.why as Trouble, setup.plan()) : "";
-  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), page === "ai" ? aiPage(d, setup) : "", exported)
-    : choosing ? firstStart(d, setup)
+  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), page === "ai" ? aiPage(d, setup) : page === "profile" ? profile.page(d, setup) : "", exported)
+    : choosing ? profile.firstRun(d, setup, tag, permitCountries(), searchReady())
     : view === "ai" ? aiView(d, ai)
       : job && pages.editing ? formPage(d, pages, job)
         : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!)
@@ -318,12 +323,19 @@ function render(): void {
     slot.replaceWith(backups.node);
     drawBackups();
   }
+  shownBySearch = searchShows();
   const found = document.querySelector("[data-find]");
   if (found) {
     found.replaceWith(finding.node);
     drawFind();
   }
   finding.shown(onFind());
+  const choiceSlot = document.querySelector("[data-find-choice]");
+  if (choiceSlot) {
+    choiceSlot.replaceWith(choosingSearch.node);
+    drawChoice();
+  }
+  choosingSearch.shown(Boolean(choiceSlot));
 
   document.querySelectorAll<HTMLElement>("[data-scroll]").forEach((e) => { e.scrollTop = scrolled.get(e.dataset.scroll) ?? 0; });
   if (reading) document.querySelector<HTMLElement>(`[data-scroll="${CSS.escape(reading)}"]`)?.focus({ preventScroll: true });
@@ -345,8 +357,9 @@ function render(): void {
   }
   if (greet) document.querySelector<HTMLElement>(".welcome button")?.focus();
   sun.show({
-    helpers: model.helpers,
-    awake: Boolean(model.ai),
+    // The sun wakes to greet a new person. Planets fly out only with an AI.
+    helpers: model.ai ? model.helpers : [],
+    awake: Boolean(model.ai) || (choosing && step === "ai"),
     dark: dark === 1,
     name: (helper) => helperName(d, helper),
     state: (helper) => helperState(d, helper),
@@ -358,6 +371,41 @@ const finding = findScreen(window.plystHost.find, () => {
   if (composing || pressed) held = true;
   else drawFind();
 });
+// The search step draws the same choices as the Find jobs page, in an element of its own.
+let shownBySearch = "";
+const choosingSearch = findScreen(window.plystHost.find, () => {
+  if (composing || pressed) held = true;
+  // The work permit questions and the line about searching follow the choices made above them. The
+  // rest of the window is left alone otherwise, so that an open list is not closed by the search's own polling.
+  else if (searchShows() !== shownBySearch) render();
+  else drawChoice();
+}, true);
+function drawChoice(): void {
+  const tag = language();
+  const f = formats(tag, host.locale);
+  choosingSearch.draw({ t: words(tag, f.number), ...f }, tag);
+}
+function permitCountries(): string[] {
+  const choice = choosingSearch.choice();
+  return choice && (choice.onSite || choice.hybrid) && Array.isArray(choice.countries) ? choice.countries : [];
+}
+/** True once nothing is left to choose, so that finishing the first start also searches. */
+function searchReady(): boolean {
+  const choice = choosingSearch.choice();
+  return Boolean(choice && !missing(choice).length);
+}
+/** What the search step shows outside the choices themselves. */
+const searchShows = () => JSON.stringify([permitCountries(), searchReady()]);
+const profile = profileScreen(window.plystHost.profile, () => render());
+/** The last step is done: the search starts where the choice is complete. */
+async function finish(): Promise<void> {
+  const ready = searchReady();
+  await profile.go("done");
+  if (ready) {
+    turnTo({ sheet: "find" });
+    finding.start();
+  } else show(model.ai ? "ai" : "dash");
+}
 const onFind = () => !page && view === "dash" && !pages.open && pages.sheet === "find";
 function drawFind(): void {
   const tag = language();
@@ -405,6 +453,12 @@ function keep(): void {
 /** Every button, by the name its `data-act` starts with. */
 const ACTIONS: Record<string, (argument: string) => void> = {
   view: (to) => show(to as "ai" | "dash"),
+  p: (argument) => {
+    // Back to the AI step offers every AI again; a start at a later step looked at the chosen one only.
+    if (argument === "go:ai") setup.lookAll();
+    if (argument === "go:done") void finish();
+    else profile.act(argument);
+  },
   ai: (argument) => {
     if (argument === "open") {
       page = "ai";
@@ -416,6 +470,7 @@ const ACTIONS: Record<string, (argument: string) => void> = {
   "page-of": (to) => {
     page = to as SettingsPage;
     if (to === "ai") setup.lookAll();
+    if (to === "profile") void profile.load();
     render();
   },
   done: () => { page = null; render(); },
@@ -551,6 +606,7 @@ document.addEventListener("input", (event) => {
   } else if (act === "wish") look.words = input.value;
   else if (act === "message") ai.message = input.value;
   else if (act === "aikey" || act === "aicode") setup.input(act, input.value);
+  else if (act.startsWith("p:")) profile.input(act.slice(2), input.value);
   else if (act === "add") ai.added[cardInFront()!.job] = input.value;
   else if (act === "name" && look.trial) look.trial = { ...look.trial, name: input.value };
   else if (act.startsWith("dial:")) {
@@ -567,6 +623,8 @@ document.addEventListener("input", (event) => {
 document.addEventListener("change", (event) => {
   const input = event.target as HTMLInputElement;
   if (input.dataset.act?.startsWith("dial:")) render();
+  const list = event.target;
+  if (list instanceof HTMLSelectElement && list.dataset.act?.startsWith("p:")) profile.change(list.dataset.act.slice(2), list);
   if (input.dataset.act?.startsWith("notes:")) void saveNotes();
 });
 
@@ -578,6 +636,7 @@ document.addEventListener("submit", (event) => {
   const clear = (start: string) => {
     for (const name of Object.keys(pages.fields)) if (name.startsWith(start)) delete pages.fields[name];
   };
+  if (form.dataset.form?.startsWith("p:")) return profile.submit(form.dataset.form.slice(2));
   switch (form.dataset.form) {
     case "start":
       turnTo({ sheet: "add", fields: { link: values["start-link"]! } });
@@ -646,7 +705,7 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.ctrlKey && event.key === "Tab") {
     event.preventDefault();
-    if (setup.first() && !page) return;
+    if ((profile.state.view?.step ?? "done") !== "done" && !page) return;
     if (page) { page = null; render(); }
     else show(view === "ai" ? "dash" : "ai");
     return;
@@ -719,7 +778,15 @@ function take(): void {
   render();
 }
 
-const setup = aiSetup(window.plystHost.ai, () => take());
+let chose: string | null | undefined;
+const setup = aiSetup(window.plystHost.ai, () => {
+  const main = setup.state.choice?.main;
+  // Choosing an AI, or to have none, is that step's answer.
+  const answered = chose !== undefined && main !== undefined && main !== chose && main !== null;
+  if (main !== undefined) chose = main;
+  take();
+  if (answered && profile.state.view?.step === "ai") void profile.go("cv");
+});
 window.plystHost.onAi((message) => setup.heard(message));
 window.plyst = {
   show(next, ask) {
@@ -734,7 +801,8 @@ addEventListener("pagehide", () => void saveNotes());
 
 // Read before the first drawing, so a first start never flashes the dashboard.
 await setup.reread();
-if (setup.first()) setup.lookAll();
+await profile.load();
+if (profile.state.view?.step === "ai") setup.lookAll();
 else setup.lookMain();
 void setup.readLeft();
 render();
