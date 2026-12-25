@@ -114,6 +114,8 @@ test("nothing is ticked and nothing is asked until the person has chosen", async
       assert.equal(await find.inputValue(), "");
     }
     await find.fill("united");
+    // Only the countries the words are in stay in the list.
+    assert.equal(await page.locator('[data-key^="countries:pick:"]:visible').count(), 3);
     await key(page, "countries:pick:GB").check();
     await key(page, "countries:pick:US").check();
     await shot(page, "search-countries-picking");
