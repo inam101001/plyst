@@ -9,8 +9,8 @@ const EVERY = 10_000;
 const TIMES_AS_LONG = 5;
 // An answer waits this long for the list, so that a small one comes with the press that changed it.
 const WAIT = 300;
-// plyst goes on running by the clock after its window closed, so a list nobody asked for this long
-// is let go of; asking again reads the saved ads anew.
+// plyst goes on running by the clock after its window closed, so the thread that holds the whole list
+// ends when nobody asked for this long. The rows already answered are kept.
 const IDLE = 60_000;
 
 export type Results = { results: Listed[]; total: number; listing: boolean };
@@ -20,9 +20,11 @@ export class Lister {
   #ask: (ask: ListAsk) => Promise<ListReply>;
   #release: () => void;
   #times: Times;
-  // The list last made, and how long reading the saved ads for it took.
+  // The rows last answered, and how long reading the saved ads for them took.
   #made: (ListReply & { of: string; most: number; at: number; took: number }) | null = null;
   #stale = false;
+  // Whether the thread holds no list, so that whatever is asked of it next reads the saved ads.
+  #empty = true;
   #making: Promise<void> | null = null;
   #idle: NodeJS.Timeout | null = null;
   /** Why the last list could not be made. A press tries again. */
@@ -48,14 +50,16 @@ export class Lister {
     const due = known ? known.at + (running ? Math.max(this.#times.every, TIMES_AS_LONG * known.took) : 0) : 0;
     const old = this.#stale && known !== null && Date.now() >= due;
     if (!this.#making && (!known || more || old)) {
-      const again = !known || old;
+      const again = !known || old || this.#empty;
       if (again) this.#stale = false;
       const at = again ? Date.now() : known!.at;
       this.#making = this.#ask({ choice, most, again })
         .then((reply) => {
+          this.#empty = false;
           this.#made = { ...reply, of, most, at, took: again ? Date.now() - at : known!.took };
           this.broken = null;
         }, (error: unknown) => {
+          this.#empty = true;
           this.#made = null;
           this.broken = error instanceof Error ? error.message : String(error);
         })
@@ -72,10 +76,11 @@ export class Lister {
     return { results: now?.jobs.slice(0, most) ?? [], total: now?.total ?? 0, listing };
   }
 
+  /** Ends the thread; the next list that is wanted starts a new one. */
   close(): void {
     if (this.#idle) clearTimeout(this.#idle);
     this.#idle = null;
-    this.#made = null;
+    this.#empty = true;
     this.#release();
   }
 

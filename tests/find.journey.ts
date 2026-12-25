@@ -185,6 +185,9 @@ test("a source that is down is named and the others are still shown", async () =
     await searchNow(page);
     await page.locator(".find details summary").click();
     assert.match(await page.locator(".find details li").innerText(), /^Himalayas: antwortete mit 503 /);
+    // The list of what was not read is drawn anew by the next search, and stays open.
+    await searchNow(page);
+    await page.locator(".find details li").waitFor({ timeout: 10_000 });
     await results(page).filter({ hasText: "Account Executive, Netherlands Public Sector" }).waitFor();
     await shot(page, "search-source-down");
   } finally {
@@ -249,6 +252,10 @@ test("an ad that names many places shows the first of them and the rest at a pre
     assert.equal(await ad.getByText("United Kingdom").isVisible(), false);
     await ad.getByText(en["find.morePlaces"].other.replace("{n}", "30")).click();
     await ad.getByText("United Kingdom").waitFor();
+    // Another home draws the list anew, with a mark on this ad.
+    await key(page, "home").selectOption("BR");
+    await ad.getByText(en["find.notFromHome"].replace("{country}", "Brazil")).waitFor();
+    assert.equal(await ad.getByText("United Kingdom").isVisible(), true);
     await shot(page, "search-many-places");
   } finally {
     await app.close();

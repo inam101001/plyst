@@ -36,6 +36,17 @@ export function findScreen(ask: Ask, redraw: () => void) {
   let timer = 0;
   let built = "";
   let fill: (say: Say, tag: string) => void = () => {};
+  // What the person opened stays open when its part of the page is drawn anew.
+  const opened = new Set<string>();
+
+  function fold(key: string, summary: string, ...content: Node[]): HTMLDetailsElement {
+    const title = make("summary", summary);
+    title.dataset.key = key;
+    const details = make("details", "", title, ...content);
+    details.open = opened.has(key);
+    details.addEventListener("toggle", () => void (details.open ? opened.add(key) : opened.delete(key)));
+    return details;
+  }
 
   async function act(action: string, value?: string): Promise<SearchAnswer> {
     const at = ++sent;
@@ -200,11 +211,11 @@ export function findScreen(ask: Ask, redraw: () => void) {
 
     const open = (label: string, url: string, key: string) => press(label, key, () => void act("open", url), "open");
     const own = (text: string) => make("bdi", text);
-    const placed = (place: string) => {
+    const placed = (place: string, key: string) => {
       const all = place.split("; ");
       return all.length <= PLACES + 1 ? [own(place)] : [
         own(all.slice(0, PLACES).join("; ")),
-        make("details", "", make("summary", t("find.morePlaces", { n: all.length - PLACES })), own(all.slice(PLACES).join("; "))),
+        fold(key, t("find.morePlaces", { n: all.length - PLACES }), own(all.slice(PLACES).join("; "))),
       ];
     };
     const tags = (...words: (string | false)[]) => words.filter(Boolean).map((word) => classed(make("span", word as string), "tag"));
@@ -250,7 +261,7 @@ export function findScreen(ask: Ask, redraw: () => void) {
         const failures = report.failures.map((one) => make("li", "", own(`${one.source}: ${why(one.message)} (${say.number(one.count)})`)));
         return [
           make("p", lines.filter(Boolean).join(" ")),
-          failures.length ? make("details", "", make("summary", t("find.failed")), make("ul", "", ...failures)) : null,
+          failures.length ? fold("failed", t("find.failed"), make("ul", "", ...failures)) : null,
         ];
       });
 
@@ -267,7 +278,7 @@ export function findScreen(ask: Ask, redraw: () => void) {
           const posted = /^(\d{4})-(\d\d)-(\d\d)/.exec(job.posted ?? "");
           return classed(make("li", "",
             open(job.title, job.url, `job:${job.url}`),
-            classed(make("div", "", own(job.company), ...(job.place ? placed(job.place) : []),
+            classed(make("div", "", own(job.company), ...(job.place ? placed(job.place, `places:${job.url}`) : []),
               job.hiresIn ? make("span", t("find.employerIn", { country: names.of(job.hiresIn) ?? job.hiresIn })) : null,
               posted ? make("span", t("find.posted", { date: dated(Number(posted[1]), Number(posted[2]), Number(posted[3])) })) : null), "meta"),
             classed(make("p", "", ...tags(
@@ -287,7 +298,7 @@ export function findScreen(ask: Ask, redraw: () => void) {
 
       links.draw(answer.links, () => [make("ul", "", ...answer!.links.map((one) => make("li", "",
         open(one.title ?? one.url, one.url, `link:${one.id}`),
-        classed(make("div", "", ...(one.company ? [own(one.company)] : []), ...(one.place ? placed(one.place) : [])), "meta"),
+        classed(make("div", "", ...(one.company ? [own(one.company)] : []), ...(one.place ? placed(one.place, `places:link:${one.id}`) : [])), "meta"),
         classed(make("p", "", ...tags(one.closed && t("find.closed"), one.unread && t("find.unreadLink"))), "tags"),
         Object.assign(press("×", `unlink:${one.id}`, () => void act("removeLink", one.id), "round drop"), {
           ariaLabel: t("find.remove", { name: one.title ?? one.url }), title: t("find.remove", { name: one.title ?? one.url }),

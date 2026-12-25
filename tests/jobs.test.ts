@@ -657,20 +657,27 @@ test("while a search runs, a list that took long to make is made again less ofte
   list.close();
 });
 
-test("a list nobody asked for is let go of, but never while it is being made", async () => {
+test("a list nobody asked for loses its thread, not the rows shown, and never while it is being made", async () => {
+  const cache = newCache();
+  await search({ choice: germany, follows: [], net: answering(eures()), files: noFiles, cache });
+  const jobs = listed(cache.all(), germany);
   const asks: boolean[] = [];
   let released = 0;
   const list = new Lister(async (ask) => {
     asks.push(ask.again);
     await turn(120);
-    return { jobs: [], total: 0 };
+    return { jobs: jobs.slice(0, ask.most), total: jobs.length };
   }, () => released++, { wait: 1, idle: 40 });
-  await list.results(germany, 100, false);
+  await list.results(germany, 1, false);
   await turn(80);
   assert.equal(released, 0);
   await turn(150);
   assert.equal(released, 1);
-  await list.results(germany, 100, false);
+  // Opening an ad asks for the same rows: they are there, and no thread is started for them.
+  assert.deepEqual(await list.results(germany, 1, false), { results: jobs.slice(0, 1), total: jobs.length, listing: false });
+  assert.deepEqual(asks, [true]);
+  // "Show more" needs the new thread, which holds no list yet and so reads the saved ads.
+  await list.results(germany, 2, false);
   assert.deepEqual(asks, [true, true]);
   await turn(200);
   list.close();
