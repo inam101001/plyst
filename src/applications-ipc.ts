@@ -19,6 +19,11 @@ const OPENABLE = new Set([".pdf", ".doc", ".docx", ".odt", ".rtf", ".txt", ".md"
 const MARKS = new Set<Mark>(["sent", "followed", "replied", "notForMe", "rejected"]);
 
 const today = () => writeDay(wallAt(Date.now(), localTimeZone()));
+
+/** A new application, saved today. */
+export function addJob(store: Store, fields: Record<"company" | "title" | "place" | "link" | "closes" | "sent" | "ad", string>): void {
+  store.add("job", { ...fields, added: today(), colour: store.list("job", "ad").length % 8 });
+}
 const read = (store: Store): Entry[] => store.list(undefined, "data");
 /** Deleted by the person, or a part of an application that was. */
 const gone = (entries: Entry[]) => {
@@ -78,7 +83,7 @@ export function openApplications(options: {
         ad: typeof o.ad === "string" ? o.ad.slice(0, 200_000) : "",
       };
       if (o.id) store.set(jobOf(store, o.id).id, fields);
-      else store.add("job", { ...fields, added: today(), colour: store.list("job", "ad").length % 8 });
+      else addJob(store, fields);
     },
     notes: (store, o) => {
       const job = jobOf(store, o.id);

@@ -2,7 +2,7 @@
 // and the newest ones are read from plyst's public repository, so a fix needs no new version.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Choice, Places } from "../shared/search.ts";
+import type { Choice } from "../shared/search.ts";
 import type { Net } from "./net.ts";
 import { type Cities, readCities } from "./places.ts";
 import { system } from "./systems.ts";
@@ -35,12 +35,11 @@ export function readEmployers(text: string, newer = false): Employer[] {
 }
 
 /** The files a choice needs: by where an on-site job is, and by where a remote job takes people from. */
-export function filesFor(choice: Choice, every: string[]): string[] {
-  const codes = (places: Places) => (places === "world" ? every : places);
+export function filesFor(choice: Choice): string[] {
   const files: string[] = [];
-  if (choice.onSite || choice.hybrid) files.push(...codes(choice.countries).map((code) => `countries/${code}`));
+  if (choice.onSite || choice.hybrid) files.push(...choice.countries.map((code) => `countries/${code}`));
   // A remote ad that names no country may take people from anywhere.
-  if (choice.remote) files.push("remote/anywhere", ...codes(choice.remoteFrom).map((code) => `remote/${code}`));
+  if (choice.remote) files.push("remote/anywhere", ...choice.remoteFrom.map((code) => `remote/${code}`));
   return files;
 }
 
@@ -65,14 +64,14 @@ export class CountryFiles {
   }
 
   /** The employers to ask for this choice, each once. */
-  async employers(choice: Choice, every: string[]): Promise<Employer[]> {
+  async employers(choice: Choice): Promise<Employer[]> {
     const index = await (this.#index ??= this.#read("index.txt", (text) => {
       const files = text.split("\n").map((line) => line.trim()).filter(Boolean);
       if (!files.every((file) => /^(countries|remote)\/(\w\w|anywhere)$/.test(file))) throw new Error("Not the index");
       return new Set(files);
     }));
     const found = new Map<string, Employer>();
-    for (const file of filesFor(choice, every)) {
+    for (const file of filesFor(choice)) {
       // A country without a file has no employer to ask, so nothing is requested for it.
       if (!index.has(file)) continue;
       const employers = await this.#read(`${file}.txt`, readEmployers);

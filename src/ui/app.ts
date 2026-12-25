@@ -370,6 +370,12 @@ function render(): void {
 const finding = findScreen(window.plystHost.find, () => {
   if (composing || pressed) held = true;
   else drawFind();
+}, {
+  kept: () => void ask("view"),
+  add: (fields) => {
+    turnTo({ sheet: "add", fields });
+    focusOn('[data-act="f:company"]');
+  },
 });
 // The search step draws the same choices as the Find jobs page, in an element of its own.
 let shownBySearch = "";
@@ -379,7 +385,7 @@ const choosingSearch = findScreen(window.plystHost.find, () => {
   // rest of the window is left alone otherwise, so that an open list is not closed by the search's own polling.
   else if (searchShows() !== shownBySearch) render();
   else drawChoice();
-}, true);
+});
 function drawChoice(): void {
   const tag = language();
   const f = formats(tag, host.locale);

@@ -1,10 +1,10 @@
 // Public job services whose rules let a program read them. Each is named as it asks.
-import { CODES, EURES_COUNTRIES } from "../shared/countries.ts";
+import { EURES_COUNTRIES } from "../shared/countries.ts";
 import type { Choice, Places } from "../shared/search.ts";
 import type { Raw } from "./job.ts";
 import type { Net } from "./net.ts";
-import { FeedError, json, list } from "./systems.ts";
-import { all, first } from "./xml.ts";
+import { FeedError, json, list, UNREADABLE } from "./feed.ts";
+import { all, first, text } from "./xml.ts";
 
 export type Service = {
   id: string;
@@ -17,6 +17,8 @@ export type Service = {
   /** Page by page, so that what was read is kept when a later request fails or the time is up. */
   /** `after` is the scope of the question to begin after, when an earlier search ran out of time. */
   read(net: Net, choice: Choice, after?: string): AsyncGenerator<Page, void>;
+  /** The words of one ad, where the service gives them by its id. */
+  ad?(net: Net, id: string): Promise<string | null>;
 };
 
 export type Page = {
@@ -31,7 +33,7 @@ export type Page = {
   end?: "all" | "newest" | "some";
 };
 
-const chosen = (places: Places, among: string[]) => (places === "world" ? among : among.filter((code) => places.includes(code)));
+const chosen = (places: Places, among: string[]) => among.filter((code) => places.includes(code));
 /** The questions in turn, beginning after the one named. */
 function from<T>(questions: T[], after: string | undefined, scope: (question: T) => string): T[] {
   const at = questions.findIndex((question) => scope(question) === after) + 1;
@@ -47,12 +49,32 @@ const countryCode = (eures: string) => (eures === "EL" ? "GR" : eures);
 
 const EURES_PAGES = 20;
 
+/**
+ * In six of seven long searches EURES answered 400 to one request among identical ones it accepted,
+ * at no fixed page. The same request is asked again, after the wait its robots file asks for.
+ */
+async function passing<T>(ask: () => Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await ask();
+    } catch (error) {
+      if (attempt === 3 || !(error instanceof FeedError) || error.status !== 400) throw error;
+    }
+  }
+}
+
 const eures: Service = {
   id: "eures",
   name: "EURES",
   credit: "Source: EURES, the European Employment Services portal.",
   link: "https://europa.eu/eures",
   serves: (choice) => choice.onSite && chosen(choice.countries, EURES_COUNTRIES).length > 0,
+  async ad(net, id) {
+    const answer = await passing(() => json<{ preferredLanguage?: string; jvProfiles?: Record<string, { description?: string }> }>(
+      net, `https://europa.eu/eures/api/jv-searchengine/public/jv/id/${encodeURIComponent(id)}?requestLang=en`));
+    const profiles = answer.jvProfiles ?? {};
+    return (profiles[answer.preferredLanguage ?? ""] ?? Object.values(profiles)[0])?.description ?? null;
+  },
   async *read(net, choice, after) {
     type Vacancy = { id: string; title: string; creationDate?: number; employer?: { name?: string }; locationMap?: Record<string, unknown> };
     const locationCodes = chosen(choice.countries, EURES_COUNTRIES).map(euresCode);
@@ -60,7 +82,7 @@ const eures: Service = {
     for (const keyword of from(queries(choice), after, scopeOf)) {
       const scope = scopeOf(keyword);
       for (let page = 1; ; page++) {
-        const answer = await json<{ numberRecords: number; jvs: unknown }>(net, "https://europa.eu/eures/api/jv-searchengine/public/jv-search/search", {
+        const answer = await passing(() => json<{ numberRecords: number; jvs: unknown }>(net, "https://europa.eu/eures/api/jv-searchengine/public/jv-search/search", {
           method: "POST",
           headers: { "content-type": "application/json", accept: "application/json" },
           body: JSON.stringify({
@@ -69,7 +91,7 @@ const eures: Service = {
             publicationPeriod: null, occupationUris: [], skillUris: [], requiredExperienceCodes: [], positionScheduleCodes: [], sectorCodes: [],
             educationAndQualificationLevelCodes: [], positionOfferingCodes: [], euresFlagCodes: [], otherBenefitsCodes: [], requiredLanguages: [], minNumberPost: null,
           }),
-        });
+        }));
         const vacancies = list<Vacancy>(answer.jvs);
         const jobs = vacancies.map((vacancy): Raw => {
           const countries = Object.keys(vacancy.locationMap ?? {}).map(countryCode);
@@ -98,12 +120,11 @@ const himalayas: Service = {
   serves: (choice) => choice.remote,
   async *read(net, choice, after) {
     type Posting = { guid: string; title: string; companyName: string; applicationLink: string; pubDate?: number; locationRestrictions?: string[] };
-    const countries = choice.remoteFrom === "world" ? [""] : choice.remoteFrom;
-    const questions = countries.flatMap((country) => queries(choice).map((title) => ({ country, title, scope: `himalayas|${country}|${title}` })));
+    const questions = choice.remoteFrom.flatMap((country) => queries(choice).map((title) => ({ country, title, scope: `himalayas|${country}|${title}` })));
     for (const { country, title, scope } of from(questions, after, (question) => question.scope)) {
       for (let page = 1; ; page++) {
         const ask = new URL("https://himalayas.app/jobs/api/search");
-        if (country) ask.searchParams.set("country", country);
+        ask.searchParams.set("country", country);
         if (title) ask.searchParams.set("q", title);
         ask.searchParams.set("sort", "recent");
         ask.searchParams.set("page", String(page));
@@ -189,9 +210,44 @@ const taiwanJobs: Service = {
   },
 };
 
-export const SERVICES: Service[] = [eures, himalayas, teachingVacancies, taiwanJobs];
+const JOB_BANK_PAGES = 5;
+
+// Read only through the feed Job Bank publishes. Its terms forbid automated devices to people who
+// register an account there; plyst registers none and reads no other page of its own accord.
+const jobBank: Service = {
+  id: "jobbank",
+  name: "Job Bank",
+  credit: "Source: Job Bank, Government of Canada.",
+  link: "https://www.jobbank.gc.ca",
+  serves: (choice) => choice.onSite && chosen(choice.countries, ["CA"]).length > 0,
+  async *read(net, choice, after) {
+    const scopeOf = (title: string) => `jobbank|${title}`;
+    for (const title of from(queries(choice), after, scopeOf)) {
+      const scope = scopeOf(title);
+      for (let page = 1; ; page++) {
+        const ask = new URL("https://www.jobbank.gc.ca/jobsearch/feed/jobSearchRSSfeed");
+        ask.search = new URLSearchParams({ searchstring: title, sort: "D", rows: "100", page: String(page) }).toString();
+        const reply = await net.get(ask.href);
+        if (reply.status !== 200) throw new FeedError(reply.status);
+        if (!reply.body.includes("<feed")) throw new FeedError(reply.status, UNREADABLE);
+        const entries = all(reply.body, "entry");
+        const jobs = entries.flatMap((entry): Raw[] => {
+          const url = /<link\b[^>]*\bhref="(https:\/\/www\.jobbank\.gc\.ca\/jobsearch\/jobposting\/\d+)/.exec(entry)?.[1];
+          const summary = first(entry, "summary");
+          const field = (name: string) => text(new RegExp(`<strong>${name}:</strong>([^<]*)`).exec(summary)?.[1] ?? "");
+          return url ? [{
+            id: url, title: first(entry, "title"), url, company: field("Employer"),
+            places: [field("Location")], countries: ["CA"], mode: "onsite", posted: day(Date.parse(first(entry, "updated"))),
+          }] : [];
+        });
+        const end = entries.length < 100 ? "all" : page === JOB_BANK_PAGES ? "newest" : undefined;
+        yield { scope, jobs, end };
+        if (end) break;
+      }
+    }
+  },
+};
+
+export const SERVICES: Service[] = [eures, himalayas, teachingVacancies, taiwanJobs, jobBank];
 
 export const serving = (choice: Choice) => SERVICES.filter((service) => service.serves(choice));
-
-/** Every country a search of the whole world covers. */
-export const EVERY_COUNTRY = CODES.filter((code) => code !== "CN");

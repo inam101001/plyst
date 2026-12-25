@@ -19,7 +19,7 @@ import { readCities, whereIs } from "../src/jobs/places.ts";
 import { search } from "../src/jobs/search.ts";
 import { detect, system, SYSTEMS } from "../src/jobs/systems.ts";
 import { CODES, countryName } from "../src/shared/countries.ts";
-import { type Choice, NO_CHOICE, readChoice } from "../src/shared/search.ts";
+import { type Choice, missing, NO_CHOICE, readChoice } from "../src/shared/search.ts";
 import { fixture, recorded } from "./recorded.ts";
 
 const data = join(import.meta.dirname, "..", "data");
@@ -48,7 +48,7 @@ test("before the person chose, nothing is asked", async () => {
     NO_CHOICE,
     { ...NO_CHOICE, onSite: true, anyTitle: true },
     { ...NO_CHOICE, onSite: true, countries: ["DE"] },
-    { ...NO_CHOICE, remote: true, anyTitle: true, countries: "world" },
+    { ...NO_CHOICE, remote: true, anyTitle: true, countries: ["DE"] },
   ];
   for (const choice of half) {
     const { net, asked } = recorded();
@@ -56,6 +56,18 @@ test("before the person chose, nothing is asked", async () => {
     await search({ choice, follows, net, files: new CountryFiles(data, net), cache: newCache() });
     assert.deepEqual(asked, []);
   }
+});
+
+test("a person who had chosen the whole world is asked to choose countries", async () => {
+  const saved = readChoice({ onSite: true, remote: true, anyTitle: true, countries: "world", remoteFrom: "world" });
+  assert.deepEqual([saved.countries, saved.remoteFrom, saved.hadWorld], [[], [], true]);
+  assert.deepEqual(missing(saved), ["countries", "remoteFrom"]);
+  const { net, asked } = recorded();
+  await search({ choice: saved, follows: [], net, files: new CountryFiles(data, net), cache: newCache() });
+  assert.deepEqual(asked, []);
+  // Saved again and read again, it is still known, so they are still told why.
+  assert.deepEqual(readChoice(JSON.parse(JSON.stringify(saved))), saved);
+  assert.equal(readChoice({ onSite: true, countries: ["DE"] }).hadWorld, undefined);
 });
 
 test("with one country chosen, only the sources of that country are asked", async () => {
@@ -483,7 +495,7 @@ test("a newer list in the repository still works, without the systems this versi
   const served: Record<string, string> = {
     "index.txt": "countries/KE\n",
     "places.txt": `${cities}kisumu-east\tKE\n`,
-    "countries/KE.txt": `${real}successfactors\tacme\tKE\tAcme\n`,
+    "countries/KE.txt": `${real}latersystem\tacme\tKE\tAcme\n`,
   };
   const net = new Net(async (url) => {
     const body = served[url.slice(REPOSITORY.length + 1)] ?? "";
@@ -492,7 +504,7 @@ test("a newer list in the repository still works, without the systems this versi
   // Nothing shipped: everything read here came from the repository.
   const files = new CountryFiles(join(work, "nothing-shipped"), net);
   assert.equal((await files.cities()).get("kisumu-east"), "KE");
-  const employers = await files.employers(choose({ onSite: true, countries: ["KE"] }), ["KE"]);
+  const employers = await files.employers(choose({ onSite: true, countries: ["KE"] }));
   assert.deepEqual(employers, readEmployers(real));
 });
 
@@ -642,7 +654,7 @@ test("while a search runs, a list that took long to make is made again less ofte
   let made = 0;
   const list = new Lister(async () => {
     made++;
-    // As long as a whole-world list takes.
+    // As long as a list for many countries takes.
     context.mock.timers.tick(9_000);
     return { jobs: [], total: 0 };
   }, () => {});

@@ -8,7 +8,11 @@ import { system } from "./systems.ts";
 /** `own`: the employer's own feed, not a public job service. */
 export type Credit = { name: string; credit: string; link: string; own: boolean };
 
-export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale"> & Marks & { credits: Credit[] };
+export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale"> & Marks & {
+  credits: Credit[];
+  /** Already an application of the person's. */
+  kept?: boolean;
+};
 
 function creditFor(job: Found): Credit {
   const service = SERVICES.find((one) => one.id === job.source);

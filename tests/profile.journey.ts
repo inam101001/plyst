@@ -105,10 +105,9 @@ test("a first start without an AI: each step is kept, only a yes saves, and the 
 
     await heading("profile.searchTitle").waitFor();
     assert.equal(await page.getByRole("checkbox", { checked: true }).count(), 0);
-    assert.equal(await page.getByText(say("find.world")).count(), 0);
     await shot(page, "step-4-search-empty");
     await page.getByRole("checkbox", { name: say("find.onSite") }).check();
-    await page.getByRole("combobox", { name: say("find.addCountry") }).first().selectOption("DE");
+    await page.getByRole("checkbox", { name: "Germany", exact: true }).check();
     await page.getByRole("combobox", { name: say("profile.permitIn", { country: "Germany" }) }).selectOption("no");
     await page.locator('[data-form="p:language"]').getByLabel(say("fact.language")).fill("German");
     await page.locator('[data-form="p:language"]').getByLabel(say("part.level")).fill("B1");
@@ -163,7 +162,7 @@ test("with nothing left to choose, finishing says that it searches, and searches
     await press(say("setup.none"));
     await press(say("profile.skip"));
     await page.getByRole("checkbox", { name: say("find.onSite") }).check();
-    await page.getByRole("combobox", { name: say("find.addCountry") }).first().selectOption("US");
+    await page.getByRole("checkbox", { name: "United States", exact: true }).check();
     assert.equal(await page.getByText(say("profile.finishSearches")).count(), 0);
     await page.getByRole("checkbox", { name: say("find.anyTitle") }).check();
     await page.getByText(say("profile.finishSearches")).waitFor();

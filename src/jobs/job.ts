@@ -16,6 +16,8 @@ export type Raw = {
   /** Where a remote ad says it takes people from, when the source says so as data. */
   accepts?: string[];
   posted?: string;
+  /** The words of the ad, when the list carries them; kept only when the person keeps the job. */
+  ad?: string;
 };
 
 export type Job = {
@@ -84,7 +86,7 @@ export function titleFits(title: string, wanted: string[]): boolean {
   });
 }
 
-const meets = (countries: string[], chosen: Places) => chosen === "world" || countries.some((country) => chosen.includes(country));
+const meets = (countries: string[], chosen: Places) => countries.some((country) => chosen.includes(country));
 
 /** The marks to show beside a job, or null when it is not one the person asked for. */
 export function fits(job: Job, choice: Choice): Marks | null {
@@ -102,7 +104,7 @@ export function fits(job: Job, choice: Choice): Marks | null {
   if (!(job.mode === "hybrid" ? choice.hybrid : choice.onSite)) return null;
   if (job.countries.length) return meets(job.countries, choice.countries) ? marks : null;
   // An ad whose place cannot be read is kept only when its employer mostly hires in a chosen one.
-  if (choice.countries !== "world" && !(job.hiresIn && choice.countries.includes(job.hiresIn))) return null;
+  if (!(job.hiresIn && choice.countries.includes(job.hiresIn))) return null;
   marks.placeUnclear = true;
   return marks;
 }

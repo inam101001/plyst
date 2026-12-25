@@ -29,6 +29,9 @@ const SPACING: Record<string, number> = {
   "service.gov.uk": 500,
   "manatal.com": 500,
   "githubusercontent.com": 50,
+  "gc.ca": 5_000, // Job Bank's robots file asks for this
+  // About 800 requests at five a second were refused; over a thousand at one a second were not.
+  "personio.de": 1_000,
 };
 const DEFAULT_SPACING = 200;
 
@@ -114,6 +117,8 @@ export class Net {
   #next = new Map<string, number>();
   // Until when a provider that refused a request asked not to be asked again.
   #held = new Map<string, number>();
+  // The spacing a robots file asked for, where it is wider than plyst's own.
+  #slow = new Map<string, number>();
   /** When the current search ends; a longer wait than that is left for the next one. */
   until: number | null = null;
   /** Ends the current search's waits and keeps it from asking again. */
@@ -133,7 +138,12 @@ export class Net {
     const other = new Net(this.#transport, this.#pause);
     other.#next = this.#next;
     other.#held = this.#held;
+    other.#slow = this.#slow;
     return other;
+  }
+
+  slow(url: string, ms: number): void {
+    this.#slow.set(provider(url), ms);
   }
 
   async get(url: string, ask: Ask = {}): Promise<Reply> {
@@ -155,7 +165,7 @@ export class Net {
 
   /** Waits for this request's place in the provider's line; false when a refusal outlasts what it may wait. */
   async #turn(who: string): Promise<boolean> {
-    const spacing = SPACING[who] ?? DEFAULT_SPACING;
+    const spacing = Math.max(SPACING[who] ?? DEFAULT_SPACING, this.#slow.get(who) ?? 0);
     let now = Date.now();
     let at = Math.max(now, this.#next.get(who) ?? 0, this.#held.get(who) ?? 0);
     const limit = this.until ?? now + LONGEST_WAIT_OUTSIDE;

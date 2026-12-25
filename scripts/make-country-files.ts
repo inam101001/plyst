@@ -9,9 +9,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
-import { isCode } from "../src/shared/countries.ts";
+import { CODES, isCode } from "../src/shared/countries.ts";
 import { isSampleBoard } from "../src/jobs/files.ts";
-import { EVERY_COUNTRY } from "../src/jobs/public.ts";
 import { jobFrom } from "../src/jobs/job.ts";
 import { Net } from "../src/jobs/net.ts";
 import { bareName, type Cities, segments, whereIs } from "../src/jobs/places.ts";
@@ -67,13 +66,40 @@ function count(of: Employer, countries: string[], remote: boolean, place: string
 }
 
 const slices: { system: string; rows: Row[]; slugs: Map<string, string> }[] = [];
-for (const { id } of SYSTEMS) {
-  const file = await download(`${DATA}/${id}/jobs.parquet`, `${id}.parquet`);
+// The data's name for a system, where it differs from plyst's.
+const DATASET: Record<string, string> = { zoho: "zoho_recruit" };
+
+/** The slug of one line of a system's list of employers. */
+function listedSlug(id: string, row: Record<string, string>): string | undefined {
+  const address = row.url ?? "";
+  if (id === "phenom") {
+    const language = (row.locale ?? "").split("_")[0];
+    const host = /^https:\/\/([^/]+)/.exec(address)?.[1];
+    return host && language && row.country ? [host, row.country, language].join("%2F") : undefined;
+  }
+  const found = detect(address);
+  return found?.system === id ? found.slug : row.slug;
+}
+
+for (const { id, followedOnly } of SYSTEMS) {
+  if (followedOnly) continue;
+  const dataset = DATASET[id] ?? id;
+  const file = await download(`${DATA}/${dataset}/jobs.parquet`, `${id}.parquet`);
   const buffer = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer;
   const rows = (await parquetReadObjects({ file: buffer, compressors, columns: ["company", "url", "country_iso", "is_remote", "location"] })) as Row[];
   // Some ads link to the employer's own website; the list of employers says whose they are.
-  const list = csv((await download(`${LISTS}/${id}.csv`, `${id}.csv`)).toString("utf8")).slice(1);
-  slices.push({ system: id, rows, slugs: new Map(list.map(([name, slug]) => [name!, slug!])) });
+  const [columns, ...lines] = csv((await download(`${LISTS}/${dataset}.csv`, `${id}.csv`)).toString("utf8"));
+  const slugs = new Map<string, string>();
+  // Found by the employer's name, or by the host of its own job site.
+  for (const line of lines) {
+    const row = Object.fromEntries(columns!.map((column, at) => [column, line[at] ?? ""]));
+    const slug = listedSlug(id, row);
+    if (!slug) continue;
+    slugs.set(row.name!, slug);
+    const host = /^https:\/\/([^/]+)/.exec(row.url ?? "")?.[1];
+    if (host && (id === "phenom" || id === "successfactors")) slugs.set(host, slug);
+  }
+  slices.push({ system: id, rows, slugs });
   console.log(`${id}: ${rows.length} ads`);
 }
 
@@ -104,7 +130,7 @@ const cities: Cities = new Map(
 for (const { system: id, rows, slugs } of slices) {
   for (const row of rows) {
     const found = detect(row.url);
-    const slug = found?.system === id ? found.slug : slugs.get(row.company ?? "");
+    const slug = found?.system === id ? found.slug : slugs.get(URL.parse(row.url)?.hostname ?? "") ?? slugs.get(row.company ?? "");
     if (!slug || !/^[\w.%-]+$/.test(slug) || isSampleBoard(id, slug)) continue;
     const job = jobFrom(
       { id: "", title: "", url: row.url, places: [row.location ?? ""], mode: row.is_remote ? "remote" : null },
@@ -156,7 +182,8 @@ function write(file: string, chosen: Employer[]): void {
   index.push(file);
 }
 
-for (const country of EVERY_COUNTRY) {
+// plyst ships no file for China.
+for (const country of CODES.filter((code) => code !== "CN")) {
   write(`countries/${country}`, sorted.filter((of) => of.ads.has(country)));
   write(`remote/${country}`, sorted.filter((of) => of.remote.has(country)));
 }

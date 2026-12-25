@@ -2,11 +2,13 @@
 import { app, type BrowserWindow, ipcMain, shell } from "electron";
 import { join } from "node:path";
 import { Worker } from "node:worker_threads";
+import { addJob } from "../applications-ipc.ts";
 import type { Store } from "../data/store.ts";
 import { en } from "../shared/i18n/en.ts";
 import { type Choice, missing, readChoice } from "../shared/search.ts";
 import { Cache } from "./cache.ts";
 import { CountryFiles, type Employer } from "./files.ts";
+import { adText, type Named, sameAd } from "./keep.ts";
 import { type Pasted, readLink, webAddress } from "./link.ts";
 import type { Listed } from "./list.ts";
 import type { ListAsk, ListReply } from "./list-worker.ts";
@@ -14,10 +16,10 @@ import { Lister } from "./lister.ts";
 import { Net } from "./net.ts";
 import { SERVICES } from "./public.ts";
 import { type Report, search } from "./search.ts";
-import { detect, system } from "./systems.ts";
+import { detect, guess, system } from "./systems.ts";
 
 export type Follow = { id: string; system: string; slug: string; name: string };
-export type Link = { id: string } & Pasted;
+export type Link = { id: string; kept?: boolean } & Pasted;
 export type SearchProblem = "notAnAddress" | "notEmployer" | "unread" | "already";
 
 export type SearchAnswer = {
@@ -114,6 +116,28 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
   const said = (caught: unknown) => (caught instanceof Error ? caught.message : String(caught));
   let problem: SearchAnswer["problem"] = null;
 
+  /** The person's applications, as far as telling an ad among them needs. */
+  const applied = (): Named[] => store(false).list("job", "ad").filter((one) => one.fields.binned !== true).map(({ fields }) => ({
+    company: String(fields.company ?? ""), title: String(fields.title ?? ""), place: String(fields.place ?? ""), link: String(fields.link ?? ""),
+  }));
+  const isKept = (job: Named, among: Named[]) => among.some((one) => sameAd(job, one));
+  const named = (ad: { company: string | null; title: string | null; place: string | null; url: string }): Named =>
+    ({ company: ad.company ?? "", title: ad.title ?? "", place: ad.place ?? "", link: ad.url });
+
+  /** Makes a found job or a pasted link an application, once; `value` is its address. */
+  async function keep(value: string): Promise<void> {
+    const link = records<Link>("link").find((one) => one.url === value);
+    const found = ads().at(value);
+    const job = found ? named({ ...found.job, url: found.job.url }) : link ? named(link) : null;
+    if (found) job!.place = found.job.place;
+    if (!job?.company || !job.title || isKept(job, applied())) return;
+    const data = store(true);
+    const ad = await adText(net.aside(), { url: value, origin: found?.origin, id: found?.job.id });
+    // A second press may have kept it while the ad was being read.
+    if (isKept(job, applied())) return;
+    addJob(data, { ...job, closes: "", sent: "", ad: ad.slice(0, 200_000) });
+  }
+
   const actions: Record<string, (value: string) => void | Promise<void>> = {
     view: () => {},
     choose: async (value) => {
@@ -132,19 +156,26 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     start,
     stop: halt,
     follow: async (value) => {
-      const found = detect(webAddress(value));
-      if (!found) return void (problem = "notEmployer");
-      if (records<Follow>("follow").some((one) => one.system === found.system && one.slug === found.slug)) return void (problem = "already");
+      const address = webAddress(value);
+      const known = detect(address);
+      const candidates = known ? [known] : guess(address);
+      if (!candidates.length) return void (problem = "notEmployer");
+      const follows = records<Follow>("follow");
+      if (candidates.some((found) => follows.some((one) => one.system === found.system && one.slug === found.slug))) return void (problem = "already");
       const data = store(true);
       // Read once, so that a mistyped address is told at once and the employer has its own name.
-      let name: string;
-      try {
-        const jobs = await system(found.system)!.read(net.aside(), found.slug);
-        name = jobs.find((job) => job.company)?.company?.trim() || found.slug;
-      } catch {
-        return void (problem = "unread");
+      for (const found of candidates) {
+        let name: string;
+        try {
+          const jobs = await system(found.system)!.read(net.aside(), found.slug);
+          // A host written into the slug is told apart from the rest of it.
+          name = jobs.find((job) => job.company)?.company?.trim() || decodeURIComponent(found.slug).split("/")[0]!;
+        } catch {
+          continue;
+        }
+        return void data.add("follow", { system: found.system, slug: found.slug, name });
       }
-      data.add("follow", { system: found.system, slug: found.slug, name });
+      problem = known ? "unread" : "notEmployer";
     },
     unfollow: (id) => {
       if (records("follow").some((one) => one.id === id)) store(true).remove(id);
@@ -160,6 +191,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     removeLink: (id) => {
       if (records("link").some((one) => one.id === id)) store(true).remove(id);
     },
+    keep,
     open: (value) => shell.openExternal(webAddress(value)),
   };
 
@@ -181,9 +213,12 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       const searching = running !== null;
       const found = missing(chosen).length ? { results: [], total: 0, listing: false }
         : await list.results(chosen, typeof most === "number" ? most : 100, searching);
+      const among = applied();
       return {
-        choice: chosen, follows: records<Follow>("follow"), links: records<Link>("link"), running: searching, report,
-        ...found, sources: SOURCES, problem: failed ?? problem ?? list.broken,
+        choice: chosen, follows: records<Follow>("follow"), running: searching, report,
+        links: records<Link>("link").map((one) => ({ ...one, kept: isKept(named(one), among) })),
+        ...found, results: found.results.map((job) => ({ ...job, kept: isKept(named(job), among) })),
+        sources: SOURCES, problem: failed ?? problem ?? list.broken,
       };
     } catch (caught) {
       return { choice: readChoice(undefined), follows: [], links: [], running: false, report: null, results: [], sources: SOURCES, total: 0, listing: false, problem: said(caught) };

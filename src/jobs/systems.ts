@@ -1,29 +1,12 @@
-// The employer systems that publish a feed of an employer's open jobs.
+// The employer systems whose jobs plyst reads: first those that publish a feed of an employer's open
+// jobs, then those in pages.ts.
+import { byPath, bySubdomain, FeedError, iso, json, list, modeNamed, parse, SLUG, type System, UNREADABLE, words } from "./feed.ts";
 import type { Raw } from "./job.ts";
-import type { Ask, Net, Reply } from "./net.ts";
-import type { Mode } from "./places.ts";
-import { all, first } from "./xml.ts";
+import type { Net } from "./net.ts";
+import { guesses, PAGE_SYSTEMS } from "./pages.ts";
+import { all, first, text as entities } from "./xml.ts";
 
-export class FeedError extends Error {
-  readonly status: number;
-  constructor(status: number, message = `answered ${status}`) {
-    super(message);
-    this.status = status;
-  }
-}
-
-const UNREADABLE = "sent an answer plyst cannot read";
-
-function parse<T>(reply: Reply): T {
-  if (reply.status !== 200) throw new FeedError(reply.status);
-  try {
-    return JSON.parse(reply.body) as T;
-  } catch {
-    throw new FeedError(reply.status, UNREADABLE);
-  }
-}
-
-export const json = async <T>(net: Net, url: string, ask?: Ask): Promise<T> => parse<T>(await net.get(url, ask));
+export { FeedError, json, list, type Listing, type System } from "./feed.ts";
 
 async function xml(net: Net, url: string, root: string): Promise<string> {
   const reply = await net.get(url);
@@ -33,48 +16,11 @@ async function xml(net: Net, url: string, root: string): Promise<string> {
   return reply.body;
 }
 
-export function list<T>(value: unknown): T[] {
-  if (!Array.isArray(value)) throw new FeedError(200, UNREADABLE);
-  return value as T[];
-}
-
-const words = (...parts: unknown[]) => parts.filter((part): part is string => typeof part === "string" && part !== "").join(", ");
-const MODES: Record<string, Mode> = { remote: "remote", fully: "remote", hybrid: "hybrid", temporary: "hybrid", onsite: "onsite", "on-site": "onsite", none: "onsite" };
-const modeNamed = (value: unknown) => (typeof value === "string" ? (MODES[value.toLowerCase()] ?? null) : null);
-const iso = (value: string | number | undefined) => {
-  const date = new Date(value ?? NaN);
-  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
-};
-
-export type System = {
-  id: string;
-  name: string;
-  /** The employer's own feed, which lists every open job; `unlisted` adds those it holds but does not list. */
-  read(net: Net, slug: string, unlisted?: boolean): Promise<Raw[]>;
-  /** The employer, and the job if the address is one job's, when the address belongs to this system. */
-  match(url: URL): { slug: string; job?: string } | null;
-};
-
-const SLUG = /^[\w.%-]+$/;
-/** Matches `host/slug[/path/job]`. */
-const byPath = (hosts: RegExp, jobAt: RegExp) => (url: URL) => {
-  if (!hosts.test(url.hostname)) return null;
-  const slug = url.pathname.split("/")[1];
-  if (!slug || !SLUG.test(slug)) return null;
-  return { slug, job: jobAt.exec(url.pathname)?.[1] };
-};
-/** Matches `slug.host[/path/job]`. */
-const bySubdomain = (domain: RegExp, jobAt: RegExp) => (url: URL) => {
-  const slug = domain.exec(url.hostname)?.[1];
-  if (!slug || ["www", "api", "apply", "jobs"].includes(slug)) return null;
-  return { slug, job: jobAt.exec(url.pathname)?.[1] };
-};
-
 const greenhouseByPath = byPath(/^(job-boards|boards)(\.eu)?\.greenhouse\.io$/, /\/jobs\/(\d+)/);
 const workableByPath = byPath(/^apply\.workable\.com$/, /\/j\/(\w+)/);
 const workableBySubdomain = bySubdomain(/^([\w-]+)\.workable\.com$/, /\/jobs\/(\w+)/);
 
-export const SYSTEMS: System[] = [
+const FEED_SYSTEMS: System[] = [
   {
     id: "greenhouse",
     name: "Greenhouse",
@@ -93,13 +39,21 @@ export const SYSTEMS: System[] = [
         places: [job.location?.name ?? ""], posted: iso(job.first_published),
       }));
     },
+    async ad(net, slug, job) {
+      const posting = await json<{ content?: string }>(net, `https://boards-api.greenhouse.io/v1/boards/${slug}/jobs/${encodeURIComponent(job.id)}`);
+      // The words arrive with their HTML written as entities.
+      return posting.content ? entities(posting.content) : null;
+    },
   },
   {
     id: "lever",
     name: "Lever",
     match: byPath(/^jobs(\.eu)?\.lever\.co$/, /^\/[^/]+\/([\w-]{36})/),
     async read(net, slug) {
-      type Posting = { id: string; text: string; hostedUrl: string; country?: string; workplaceType?: string; createdAt?: number; categories?: { location?: string; allLocations?: string[] } };
+      type Posting = {
+        id: string; text: string; hostedUrl: string; country?: string; workplaceType?: string; createdAt?: number; categories?: { location?: string; allLocations?: string[] };
+        description?: string; lists?: { text?: string; content?: string }[]; additional?: string;
+      };
       let reply = await net.get(`https://api.lever.co/v0/postings/${slug}?mode=json`);
       // Employers who keep their data in Europe answer on the European address.
       if (reply.status === 404) reply = await net.get(`https://api.eu.lever.co/v0/postings/${slug}?mode=json`);
@@ -109,6 +63,7 @@ export const SYSTEMS: System[] = [
           id: job.id, title: job.text, url: job.hostedUrl, places,
           countries: job.country && places.length < 2 ? [job.country] : undefined,
           mode: modeNamed(job.workplaceType), posted: iso(job.createdAt),
+          ad: [job.description, ...(job.lists ?? []).map((one) => `<p>${one.text ?? ""}</p><ul>${one.content ?? ""}</ul>`), job.additional].filter(Boolean).join(""),
         };
       });
     },
@@ -120,7 +75,7 @@ export const SYSTEMS: System[] = [
     async read(net, slug, unlisted) {
       type Address = { postalAddress?: { addressCountry?: string } };
       type Posting = {
-        id: string; title: string; jobUrl: string; location?: string; isListed?: boolean; isRemote?: boolean; workplaceType?: string; publishedAt?: string; address?: Address;
+        id: string; title: string; jobUrl: string; location?: string; isListed?: boolean; isRemote?: boolean; workplaceType?: string; publishedAt?: string; address?: Address; descriptionHtml?: string;
         secondaryLocations?: { location?: string; address?: Address }[];
       };
       const { jobs } = await json<{ jobs: unknown }>(net, `https://api.ashbyhq.com/posting-api/job-board/${slug}`);
@@ -130,7 +85,7 @@ export const SYSTEMS: System[] = [
         return {
           id: job.id, title: job.title, url: job.jobUrl, places: every.map((one) => one.location ?? "").filter(Boolean),
           countries: countries.length ? countries : undefined,
-          mode: modeNamed(job.workplaceType) ?? (job.isRemote ? "remote" : null), posted: iso(job.publishedAt),
+          mode: modeNamed(job.workplaceType) ?? (job.isRemote ? "remote" : null), posted: iso(job.publishedAt), ad: job.descriptionHtml,
         };
       });
     },
@@ -159,6 +114,10 @@ export const SYSTEMS: System[] = [
         };
       });
     },
+    async ad(net, slug, job) {
+      const { jobs } = await json<{ jobs: unknown }>(net, `https://apply.workable.com/api/v1/widget/accounts/${slug}?details=true`);
+      return list<{ shortcode: string; description?: string }>(jobs).find((one) => one.shortcode === job.id)?.description ?? null;
+    },
   },
   {
     id: "recruitee",
@@ -166,7 +125,7 @@ export const SYSTEMS: System[] = [
     match: bySubdomain(/^([\w-]+)\.recruitee\.com$/, /^\/o\/([\w-]+)/),
     async read(net, slug) {
       type Offer = {
-        id: number; title: string; careers_url: string; location?: string; remote?: boolean; hybrid?: boolean; published_at?: string; company_name?: string;
+        id: number; title: string; careers_url: string; location?: string; remote?: boolean; hybrid?: boolean; published_at?: string; company_name?: string; description?: string; requirements?: string;
         locations?: { city?: string; country?: string; country_code?: string }[];
       };
       const { offers } = await json<{ offers: unknown }>(net, `https://${slug}.recruitee.com/api/offers/`);
@@ -177,6 +136,7 @@ export const SYSTEMS: System[] = [
           places: job.locations?.length ? job.locations.map((place) => words(place.city, place.country)) : [job.location ?? ""],
           countries: countries.length ? countries : undefined,
           mode: job.hybrid ? "hybrid" : job.remote ? "remote" : null, posted: iso(job.published_at),
+          ad: [job.description, job.requirements].filter(Boolean).join(""),
         };
       });
     },
@@ -194,6 +154,7 @@ export const SYSTEMS: System[] = [
         return {
           id, title: first(job, "name"), url: `https://${slug}.jobs.personio.de/job/${id}`,
           places: all(job, "office").map((office) => office.trim()), posted: iso(first(job, "createdAt")),
+          ad: all(position, "jobDescription").map((part) => `<p>${first(part, "name")}</p>${first(part, "value")}`).join(""),
         };
       });
     },
@@ -209,7 +170,7 @@ export const SYSTEMS: System[] = [
         return {
           id: first(item, "guid") || url, title: first(item, "title"), url,
           places: all(item, "tt:location").map((place) => words(first(place, "tt:city") || first(place, "tt:name"), first(place, "tt:country"))),
-          mode: modeNamed(first(item, "remoteStatus")), posted: iso(first(item, "pubDate")),
+          mode: modeNamed(first(item, "remoteStatus")), posted: iso(first(item, "pubDate")), ad: first(item, "description"),
         };
       });
     },
@@ -219,14 +180,14 @@ export const SYSTEMS: System[] = [
     name: "Manatal",
     match: byPath(/^(www\.)?careers-page\.com$/, /\/job\/(\w+)/),
     async read(net, slug) {
-      type Posting = { hash: string; position_name: string; city?: string; state?: string; country?: string; location_display?: string; is_remote?: boolean | null };
+      type Posting = { hash: string; position_name: string; city?: string; state?: string; country?: string; location_display?: string; is_remote?: boolean | null; description?: string };
       const found: Raw[] = [];
       for (let page = 1; page <= 40; page++) {
         const answer = await json<{ results: unknown; next: unknown }>(net, `https://api.manatal.com/open/v3/career-page/${slug}/jobs/?page=${page}`);
         found.push(...list<Posting>(answer.results).map((job) => ({
           id: job.hash, title: job.position_name, url: `https://www.careers-page.com/${slug}/job/${job.hash}`,
           places: [job.location_display || words(job.city, job.state, job.country)],
-          countries: job.country ? [job.country] : undefined, mode: job.is_remote ? ("remote" as const) : null,
+          countries: job.country ? [job.country] : undefined, mode: job.is_remote ? ("remote" as const) : null, ad: job.description,
         })));
         if (!answer.next) return found;
       }
@@ -235,6 +196,8 @@ export const SYSTEMS: System[] = [
     },
   },
 ];
+
+export const SYSTEMS: System[] = [...FEED_SYSTEMS, ...PAGE_SYSTEMS];
 
 export const system = (id: string) => SYSTEMS.find((one) => one.id === id);
 
@@ -251,4 +214,16 @@ export function detect(address: string): { system: string; slug: string; job?: s
     if (found) return { system: one.id, ...found };
   }
   return null;
+}
+
+/**
+ * What an address may be when nothing in it says so: the systems that serve job pages from the
+ * employer's own host, to be told apart by asking.
+ */
+export function guess(address: string): { system: string; slug: string }[] {
+  try {
+    return guesses(new URL(address));
+  } catch {
+    return [];
+  }
 }
