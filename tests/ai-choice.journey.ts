@@ -3,7 +3,8 @@
 // an AI' is always there", "plyst asks before a second company gets the CV", "A person's own paid key
 // works for Claude, ChatGPT and Grok", "ask people to opt out of human review before the first CV",
 // "limit, signed out, offline and refused each show their own message and lose no typed word", and
-// OpenAI's required words and button. Run `npm run build` first.
+// OpenAI's required words and button; and for the sun, "when one is connected, it wakes and sends out
+// its planets" with "Search, Writer and Checker are always out". Run `npm run build` first.
 // PLYST_SHOTS names a folder to keep pictures of what each test saw.
 import assert from "node:assert/strict";
 import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -29,7 +30,7 @@ const say = (key: keyof typeof en, values: Record<string, string> = {}) =>
  * An app that opens no browser and whose user has none of the companies' programs, except a stand-in
  * for Grok Build when asked for: Node under its name, which answers `--version` as a program does.
  */
-async function open(profile: string, grok = false): Promise<{ app: ElectronApplication; page: Page }> {
+async function open(profile: string, grok = false, flags: string[] = []): Promise<{ app: ElectronApplication; page: Page }> {
   const nobody = folder();
   if (grok) {
     mkdirSync(join(nobody, ".grok", "bin"), { recursive: true });
@@ -38,7 +39,7 @@ async function open(profile: string, grok = false): Promise<{ app: ElectronAppli
   const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => name.toUpperCase() !== "PATH")) as Record<string, string>;
   const app = await _electron.launch({
     executablePath: electron as unknown as string,
-    args: [".", `--user-data-dir=${profile}`],
+    args: [".", `--user-data-dir=${profile}`, ...flags],
     env: { ...env, PATH: "", HOME: nobody, USERPROFILE: nobody, LOCALAPPDATA: nobody },
   });
   await app.evaluate(({ shell }) => {
@@ -97,7 +98,8 @@ test("a first start offers the four AIs and a way on without one", { timeout: 90
 test("a paid key connects an AI, stays encrypted, and a second company is asked about", { timeout: 90_000 }, async () => {
   const profile = folder();
   const keys = { Claude: "not-a-real-claude-key-1111", ChatGPT: "not-a-real-openai-key-3333", Grok: "not-a-real-grok-key-2222" };
-  const { app, page } = await open(profile, true);
+  // Planets are named only where the scene draws, which a computer without a graphics chip does in software.
+  const { app, page } = await open(profile, true, ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]);
   const enter = async (name: keyof typeof keys, company: string) => {
     await press(card(page, name), say("setup.key"));
     const box = card(page, name).getByLabel(say("setup.keyLabel", { company }));
@@ -118,6 +120,9 @@ test("a paid key connects an AI, stays encrypted, and a second company is asked 
     // The AI view opens first once an AI is connected.
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
     assert.deepEqual([choice(profile).main, choice(profile).agreed], ["chatgpt", ["chatgpt"]]);
+    const planets = page.locator("#solar-labels .name");
+    await planets.first().waitFor({ state: "attached" });
+    assert.deepEqual((await planets.allTextContents()).sort(), ["Checker", "Search", "Writer"]);
 
     await press(page, say("top.settings"));
     await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));

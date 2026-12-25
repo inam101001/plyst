@@ -62,4 +62,8 @@ export type Model = {
   night?: { read: number; kept: number };
 };
 
-export const EMPTY: Model = { ai: null, jobs: [], cards: [], activity: [], helpers: [] };
+// The helpers are plyst's own and none has work yet: an AI connected in plyst hands over none of its own.
+export const EMPTY: Model = {
+  ai: null, jobs: [], cards: [], activity: [],
+  helpers: (["search", "writer", "checker", "builder"] as const).map((id) => ({ id, live: false })),
+};
