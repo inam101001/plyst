@@ -3,7 +3,8 @@
 // an AI' is always there", "plyst asks before a second company gets the CV", "A person's own paid key
 // works for Claude, ChatGPT and Grok", "ask people to opt out of human review before the first CV",
 // "limit, signed out, offline and refused each show their own message and lose no typed word", and
-// OpenAI's required words and button. Run `npm run build` first.
+// OpenAI's required words and button; and for the sun's helpers, "Search, Writer and Checker are always
+// out" once an AI is connected. Run `npm run build` first.
 // PLYST_SHOTS names a folder to keep pictures of what each test saw.
 import assert from "node:assert/strict";
 import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -118,6 +119,8 @@ test("a paid key connects an AI, stays encrypted, and a second company is asked 
     // The AI view opens first once an AI is connected.
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
     assert.deepEqual([choice(profile).main, choice(profile).agreed], ["chatgpt", ["chatgpt"]]);
+    // The planets are drawn from this list, which is there on a computer that cannot draw them.
+    assert.deepEqual(await page.locator(".said-only li").allTextContents(), ["Search: free", "Writer: free", "Checker: free", "Builder: free"]);
 
     await press(page, say("top.settings"));
     await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));

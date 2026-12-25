@@ -7,6 +7,8 @@ export type Settings = {
   /** A ready theme's id, or `own:` and a kept theme's place in `own`. */
   theme: string;
   own: Theme[];
+  /** Off until someone turns it on. */
+  music: boolean;
 };
 
 /** Settings from whatever the file holds: each part that cannot be read falls back on its own. */
@@ -20,6 +22,7 @@ export function readSettings(value: unknown): Settings {
     side: o.side === "light" || o.side === "dark" ? o.side : "system",
     theme: Object.hasOwn(READY, theme) || (kept && Number(kept[1]) < own.length) ? theme : "deepSpace",
     own,
+    music: o.music === true,
   };
 }
 
@@ -47,5 +50,6 @@ export function withChanges(before: Settings, mine: Settings, theirs: Settings):
     side: mine.side === before.side ? theirs.side : mine.side,
     theme: place >= 0 ? `own:${place}` : Object.hasOwn(READY, worn) ? worn : "deepSpace",
     own,
+    music: mine.music === before.music ? theirs.music : mine.music,
   };
 }

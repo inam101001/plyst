@@ -2,9 +2,8 @@
 // Activity and Jobs in the two lower corners.
 import { daysFrom } from "../shared/format.ts";
 import { colour, layout, track } from "./dashboard.ts";
-import { figure } from "./figure.ts";
 import { button, esc, icon, named, own, type Draw } from "./html.ts";
-import type { Card, Job } from "./model.ts";
+import type { Card, Helper, Job } from "./model.ts";
 
 export type AiState = {
   /** The job in front, in both views; empty until one is chosen. */
@@ -64,10 +63,18 @@ function pager(d: Draw, state: AiState): string {
   return `<div class="pager">${button("cards:down", icon("pile"), "round", named(d.t("ai.cardsDown")))}${button("page:-1", icon("prev"), "round", named(d.t("ai.cardBefore")))}<span dir="ltr">${esc(d.f.number(at + 1))} / ${esc(d.f.number(n))}</span>${button("page:1", icon("next"), "round", named(d.t("ai.cardNext")))}</div>`;
 }
 
-/** No card open: the figure, with the helpers round it. */
+export function helperName(d: Draw, helper: Helper): string {
+  const name = d.t(`helper.${helper.id}`);
+  return name.charAt(0).toLocaleUpperCase(document.documentElement.lang) + name.slice(1);
+}
+
+export const helperState = (d: Draw, helper: Helper): string =>
+  d.t(helper.waiting ? "helper.waiting" : helper.live ? "helper.working" : "helper.free");
+
+/** No card open: the room the sun stands in, and its planets said in words. */
 const home = (d: Draw) =>
-  `<div class="home"><div class="orbit">${figure(true)}<ul aria-label="${esc(d.t("ai.helpers"))}">${d.model.helpers
-    .map((h) => `<li class="helper${h.live ? " live" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 4 15l5 6 11-1zM13 3 9 21M4 15l16 5"/></svg><span>${esc(d.t(`helper.${h.id}`))}</span></li>`)
+  `<div class="home"><div class="orbit"><ul class="said-only" aria-label="${esc(d.t("ai.helpers"))}">${d.model.helpers
+    .map((h) => `<li>${esc(helperName(d, h))}: ${esc(helperState(d, h))}</li>`)
     .join("")}</ul></div></div>`;
 
 function panel(id: "activity" | "jobs", title: string, summary: string, open: boolean, body: string): string {
@@ -92,7 +99,7 @@ function jobsList(d: Draw, current: string): string {
 export function aiView(d: Draw, state: AiState): string {
   const { model, width, t } = d;
   if (!model.ai) {
-    return `<div class="ai gate"><div class="gate-in" data-scroll="gate">${figure(false)}<h1>${esc(t("ai.needsTitle"))}</h1><ul class="fits one"><li>${icon("ok")}<span>${esc(t("ai.without"))}</span></li><li>${icon("no")}<span>${esc(t("ai.needs"))}</span></li></ul><p class="actions">${button("ai:open", esc(t("ai.choose")), "fill")}${button("view:dash", esc(t("ai.back")), "outline")}</p></div><div class="box off"><input disabled aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.messageOff"))}"></div></div>`;
+    return `<div class="ai gate"><div class="gate-in" data-scroll="gate"><div class="solar-spot"></div><div class="plate"><h1>${esc(t("ai.needsTitle"))}</h1><ul class="fits one"><li>${icon("ok")}<span>${esc(t("ai.without"))}</span></li><li>${icon("no")}<span>${esc(t("ai.needs"))}</span></li></ul><p class="actions">${button("ai:open", esc(t("ai.choose")), "fill")}${button("view:dash", esc(t("ai.back")), "outline")}</p></div></div><div class="box off"><input disabled aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.messageOff"))}"></div></div>`;
   }
   const folded = width < WIDE || state.bigger;
   const rail = folded ? 0 : Math.min(Math.max(300, Math.round(width * 0.2)), Math.floor((width - 560) / 2));

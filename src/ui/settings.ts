@@ -34,6 +34,7 @@ function lookPage(d: Draw, settings: Settings, look: Look, dark: 0 | 1, canWish:
   const dials = (Object.keys(RANGES) as Dial[]).map((dial) =>
     `<label><span>${esc(t(`dial.${dial}`))}</span><input type="range" data-act="dial:${dial}" min="0" max="${RANGES[dial]}" step="${RANGES[dial] / 100}" value="${now[dial]}"></label>`).join("");
   return `<div class="row"><h1>${esc(t("settings.look"))}</h1><span class="seg" role="group" aria-label="${esc(t("look.side"))}">${sides}</span></div><p>${esc(t("look.both"))}</p>
+<section><div class="row"><h2>${esc(t("look.music"))}</h2>${button("music", "<i></i>", "switch", `role="switch" aria-checked="${settings.music}" aria-label="${esc(t("look.music"))}"`)}</div><p class="hint">${esc(t("look.musicHint"))}</p></section>
 <section class="wish"><h2>${esc(t("look.wish"))}</h2><div class="field"><input data-act="wish" maxlength="200" aria-label="${esc(t("look.wish"))}" placeholder="${esc(t("look.wishHint"))}" value="${esc(look.words)}" ${off}>${button("make", esc(t("look.wishMake")), "fill", off)}</div><p class="chips">${WISHES.map((key) => button(`example:${key}`, esc(t(key)), "outline", off)).join("")}</p><p class="answer" role="status">${esc(answer)}</p></section>
 ${own ? `<section><h2>${esc(t("look.yours"))}</h2><div class="tiles">${own}</div></section>` : ""}
 <section><h2>${esc(t("look.ready"))}</h2><div class="tiles">${(Object.keys(READY) as ReadyId[]).map((id) => themeTile(id, id, t(`theme.${id}`))).join("")}</div></section>

@@ -6,7 +6,8 @@ import { after } from "node:test";
 import electron from "electron";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
 import { Store } from "../src/data/store.ts";
-import { SAMPLE_NOW } from "./sample-jobs.ts";
+import type { Model } from "../src/ui/model.ts";
+import { sample, SAMPLE_NOW } from "./sample-jobs.ts";
 
 /** Removed when the journey file is done. */
 export const folders: string[] = [];
@@ -41,17 +42,36 @@ export function shared(folder: string): string {
 
 export async function open(folder = profile(), args: string[] = [], at?: string | null): Promise<{ app: ElectronApplication; page: Page }> {
   const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`, ...args] });
-  const page = await app.firstWindow();
+  // A plyst left open by a failed start would keep the test run from ever ending.
+  const page = await started(app, () => app.firstWindow());
   // A time given runs on from there; without one the clock stands still on the drawings' morning.
   // Null leaves the computer's own clock, which the main process reads too.
   if (at) await app.context().clock.install({ time: new Date(at) });
   else if (at === undefined) await app.context().clock.setFixedTime(new Date(SAMPLE_NOW));
   // Playwright answers "light" for the colour scheme unless told otherwise.
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.reload();
-  await page.locator(".toggle").waitFor();
+  await started(app, async () => {
+    await page.reload();
+    await page.locator(".toggle").waitFor();
+  });
   return { app, page };
 }
+
+/** Runs a step of opening plyst, and closes it where the step fails. */
+export async function started<T>(app: ElectronApplication, step: () => Promise<T>): Promise<T> {
+  try {
+    return await step();
+  } catch (error) {
+    await app.close();
+    throw error;
+  }
+}
+
+export const fill = (page: Page, model: Model = sample, wish = "") =>
+  page.evaluate(([m, reply]) => window.plyst.show(m, async () => reply), [model, wish] as const);
+
+export const view = (page: Page) => page.locator("main").getAttribute("class");
+export const press = (page: Page, act: string) => page.locator(`[data-act="${act}"]`).first().click();
 
 // The window draws itself again a frame after it changes size, and an installed clock runs those
 // frames apart from the screen's. A frame asked for on the same event, after the window's, says that
@@ -93,7 +113,8 @@ export const faults = (page: Page) =>
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const element = node.parentElement!;
       const words = node.textContent!.trim();
-      if (!words || element.closest("svg")) continue;
+      // A planet's name that is not showing, and the list of helpers kept for screen readers.
+      if (!words || element.closest("svg, .said-only") || getComputedStyle(element).visibility === "hidden") continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const box of range.getClientRects()) {
