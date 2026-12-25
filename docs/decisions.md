@@ -32,7 +32,7 @@ Claude, ChatGPT, Google and Grok, all four from version 1.0. "Start without an A
 
 | AI | How plyst reaches it | What limits a night search |
 |---|---|---|
-| Claude | Starts the person's own, unchanged Claude Code | The person's plan limits, see below |
+| Claude | Anthropic's Agent SDK starts the person's installed Claude Code in an account-specific profile | The person's plan limits, see below |
 | ChatGPT | OpenAI's sign-in for open-source apps | A weekly share the person sets in ChatGPT; 40% is suggested |
 | Google | Starts Google's own Antigravity program | 6% of the week for one night. Judging starts after the person opens plyst, until it is clear that Google allows planned runs |
 | Grok | Starts Grok Build | At most 10 ads a night, and it stops at the first limit message |
@@ -40,11 +40,11 @@ Claude, ChatGPT, Google and Grok, all four from version 1.0. "Start without an A
 - People sign in on the company's own page. plyst never sees a password.
 - Before the first use, plyst names the company that will receive the CV. For Google it says that staff may read what people send, and how to switch that off.
 - One AI is the main one. plyst asks before a second company gets the CV; a setting can change that.
-- Signing out in plyst only stops plyst using that AI. Claude Code, Antigravity and Grok Build stay signed in, because people use them outside plyst. The ChatGPT sign-in belongs to plyst alone, so it is removed.
+- Disconnecting Claude runs Claude Code's sign-out in its dedicated `~/.claude-plyst-<account>` folder and removes only that folder; the terminal's own sign-in stays untouched. Antigravity and Grok Build keep their own sign-ins. The ChatGPT sign-in belongs to plyst alone, so it is removed.
 - On a Mac, the key that locks plyst's own sign-in and paid keys is kept in the Keychain through Apple's `security` program, which does not ask for the Mac password after each update. Other programs of the same person can read that key without asking.
 - Screens say "your AI" wherever any of the four can be meant, and a document says which AI wrote it.
 - plyst never shows a limit it cannot read.
-- Not used inside plyst: the Claude Agent SDK (not open source) and OpenAI's Sign in with ChatGPT DevKit (noncommercial licence). The build refuses both.
+- The Claude Agent SDK is used at the fixed version 0.3.234 under the narrow AGPL section 7 permission in `NOTICE`; its optional bundled Claude Code executables are pruned on install. OpenAI's Sign in with ChatGPT DevKit (noncommercial licence) stays refused.
 - These companies can change their rules without notice. An AI that stops being allowed is removed; the person's data and everything that needs no AI keep working.
 
 Without an AI the job lists, the timeline, reminders, contacts, a hand-written CV with its PDF, and backups still work.
@@ -52,9 +52,9 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 ## Accounts, terms and Anthropic's rules
 
 - Each person is responsible for their own AI account and for following its provider's terms. An AI can make mistakes, so every fact it writes has to be checked before anyone relies on it. The app shows no notice about this; the download website's terms are to say both.
-- plyst starts the Claude Code each person installed, unchanged, and signs in only with Claude Code's own sign-in on Anthropic's page. It never sees a password or a token, and it pays for and resells nothing.
+- Anthropic's Agent SDK starts the unmodified Claude Code each person installed, with `pathToClaudeCodeExecutable` set to that program. Claude signs in on Anthropic's page inside plyst's account-specific profile; the terminal profile is never read, used or changed. plyst pays for and resells nothing.
 - Claude Code signed in to a pay-per-use account works like a paid key. Anthropic bills each request. There is no plan limit, so no limit is read or shown.
-- plyst starts Claude Code without the person's own settings and environment variables, so that no hook, tool or forgotten key comes along. Access that exists only there, such as a cloud provider or a key helper, is therefore not used, and plyst says so.
+- Claude Code starts with no settings sources, no user tools or MCP servers, and no ambient Claude or Anthropic credential variables. Access configured only in the terminal profile or its environment is not used.
 - When Anthropic refuses an account, plyst pauses Claude: it sends nothing more until the person asks it to try again. Messages are kept, and plyst never changes to another AI by itself.
 
 What Anthropic's pages said on 25 December 2026:

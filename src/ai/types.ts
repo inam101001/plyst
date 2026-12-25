@@ -66,8 +66,8 @@ export interface Connector {
   run(job: Job, signal: AbortSignal): Promise<Reply>;
   left(): Promise<Left>;
   /**
-   * Only where the sign-in is plyst's own. A company program's sign-in is the person's: they use it
-   * outside plyst too, so signing out in plyst leaves it alone.
+   * Disconnect only this connector's account store. A program's external profile stays untouched;
+   * Claude's dedicated account profile is the exception.
    */
   signOut?(): Promise<void>;
 }

@@ -1,11 +1,10 @@
-// Intent: the ask for plyst's four AIs ("Claude, Google and Grok run as the company's own unmodified
-// program"; "the AI gets only plyst's own tools: no shell, files or web"; "limit, signed out, offline and
-// refused each show their own message") and the rules of the two test nights. What the programs print here
-// is what they printed on those nights, or what their own documentation says they print.
+// Intent: APPL-114's approved Claude isolation, Agent SDK and error-handling requirements, plus the
+// existing Google and Grok process-boundary behavior. Fake executables and SDK messages use invented data.
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { Options, Query } from "@anthropic-ai/claude-agent-sdk";
 import { after, test } from "node:test";
 import { Claude } from "../src/ai/claude.ts";
 import { Google } from "../src/ai/google.ts";
@@ -29,13 +28,29 @@ function standIn(script: object[], env: NodeJS.ProcessEnv = {}) {
   const folder = mkdtempSync(join(tmpdir(), "plyst-stand-in-"));
   made.push(folder);
   writeFileSync(join(folder, "script.json"), JSON.stringify(script));
+  const home = join(folder, "home");
+  const terminalProfile = join(folder, "terminal-profile");
   return {
     options: {
       command: () => ({ file: process.execPath, args: [join(import.meta.dirname, "stand-in.ts"), folder] }),
-      env: { ...process.env, ...env },
+      env: { ...process.env, HOME: home, USERPROFILE: home, CLAUDE_CONFIG_DIR: terminalProfile, ...env },
       work: join(folder, "work"),
     },
     calls: () => readFileSync(join(folder, "calls.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line) as { args: string[]; stdin: string; env: Record<string, string> }),
+  };
+}
+
+function claudeQuery(events: object[], calls: { prompt: string; options: Options }[] = [], error?: Error) {
+  return (input: { prompt: string; options: Options }) => {
+    calls.push(input);
+    let closed = false;
+    return {
+      async *[Symbol.asyncIterator]() {
+        if (error) throw error;
+        if (!closed) for (const event of events) yield event;
+      },
+      close() { closed = true; },
+    } as unknown as Query;
   };
 }
 
@@ -46,50 +61,72 @@ const limitEvent = (five: number, week: number, status = "allowed") => ({
   rate_limit_info: { status, resetsAt: 1798092668, unifiedWindows: { five_hour: { utilization: five, resetsAt: 1798092668 }, seven_day: { utilization: week, resetsAt: 1798392668 } } },
 });
 const version = { when: "--version", stdout: "2.1.356 (Claude Code)\n" };
-const claudeAnswer = (stdout: string, code = 0) => [version, { when: "--system-prompt", stdout, code }];
 const flagValue = (args: string[], flag: string) => {
   assert.ok(args.includes(flag), `${flag} is missing`);
   return args[args.indexOf(flag) + 1];
 };
 
-test("Claude gets the facts on standard input, no tools, no personal settings, never --bare", async () => {
-  const program = standIn(claudeAnswer(lines(init(["StructuredOutput"]), limitEvent(0.09, 0.15), { type: "result", is_error: false, structured_output: { fit: "weak" } })),
-    { ANTHROPIC_API_KEY: "not-the-persons-choice", CLAUDECODE: "1" });
-  const reply = await new Claude(program.options, accepted("2.1.356")).run(job, new AbortController().signal);
+test("Claude's Agent SDK starts the installed client with an isolated account and strict answer schema", async () => {
+  const program = standIn([version], { ANTHROPIC_API_KEY: "fabricated-terminal-key", CLAUDECODE: "1" });
+  const calls: { prompt: string; options: Options }[] = [];
+  const events = [init(["StructuredOutput"]), limitEvent(0.09, 0.15), { type: "result", is_error: false, structured_output: { fit: "weak" } }];
+  const reply = await new Claude(program.options, accepted("2.1.356"), "account-1", claudeQuery(events, calls)).run(job, new AbortController().signal);
 
   assert.deepEqual(reply.ok && reply.data, { fit: "weak" });
-  // The limits come with the answer.
   assert.deepEqual(reply.left?.map((window) => [window.name, window.usedPercent]), [["five-hours", 9], ["week", 15]]);
-  const run = program.calls().at(-1)!;
-  assert.equal(run.stdin, job.input);
-  assert.ok(!run.args.some((arg) => arg.includes("daily SQL")), "a fact about the person is on the command line");
-  assert.equal(flagValue(run.args, "--tools"), "");
-  assert.equal(flagValue(run.args, "--setting-sources"), "");
-  for (const flag of ["--strict-mcp-config", "--no-session-persistence"]) assert.ok(run.args.includes(flag), flag);
-  assert.ok(!run.args.includes("--bare"));
-  assert.equal(run.env.CLAUDE_CODE_MAX_RETRIES, "2");
-  assert.equal(run.env.DISABLE_PROMPT_CACHING, "1");
-  assert.equal(run.env.ANTHROPIC_API_KEY, undefined);
-  assert.equal(run.env.CLAUDECODE, undefined);
+  assert.equal(calls.length, 1);
+  const run = calls[0]!;
+  assert.equal(run.prompt, job.input);
+  assert.equal(run.options.cwd, join(program.options.work, "empty"));
+  assert.equal(run.options.systemPrompt, job.system);
+  assert.deepEqual(run.options.outputFormat, { type: "json_schema", schema: job.schema });
+  assert.equal(run.options.model, "claude-opus-5-6");
+  assert.equal(run.options.effort, "medium");
+  assert.deepEqual(run.options.tools, []);
+  assert.deepEqual(run.options.settingSources, []);
+  assert.equal(run.options.strictMcpConfig, true);
+  assert.equal(run.options.persistSession, false);
+  assert.equal(run.options.pathToClaudeCodeExecutable, program.options.command()!.file);
+  assert.equal(run.options.env?.CLAUDE_CONFIG_DIR, join(program.options.env.USERPROFILE!, ".claude-plyst-account-1"));
+  assert.equal(run.options.env?.CLAUDE_CODE_MAX_RETRIES, "2");
+  assert.equal(run.options.env?.DISABLE_AUTOUPDATER, "1");
+  assert.equal(run.options.env?.DISABLE_PROMPT_CACHING, "1");
+  assert.equal(run.options.env?.ANTHROPIC_API_KEY, undefined);
+  assert.equal(run.options.env?.CLAUDECODE, undefined);
+  assert.equal(run.options.env?.CLAUDE_CODE_ENTRYPOINT, "plyst");
+  assert.equal(run.options.env?.CLAUDE_CODE_DISABLE_AUTO_MEMORY, "1");
+  assert.equal(run.options.env?.CLAUDE_CODE_DISABLE_TERMINAL_TITLE, "1");
+  assert.ok(!program.calls().some((call) => call.env.CLAUDE_CONFIG_DIR === program.options.env.CLAUDE_CONFIG_DIR));
 });
 
 test("an AI that starts with tools of its own is not trusted with an answer", async () => {
-  const claude = standIn(claudeAnswer(lines(init(["Bash", "StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "strong" } })));
+  const claude = standIn([version]);
   const grok = standIn([{ when: "--version", stdout: "grok 1.0.116" }, { when: "--json-schema", stdout: lines(init(["run_terminal_cmd"]), { type: "result", is_error: false, structured_output: { fit: "strong" } }) }]);
-  for (const reply of [
-    await new Claude(claude.options, accepted("2.1.356")).run(job, new AbortController().signal),
-    await new Grok(grok.options).run(job, new AbortController().signal),
-  ]) assert.equal(reply.ok === false && reply.trouble, "needs-update");
+  const unsafeClaude = await new Claude(claude.options, accepted("2.1.356"), "default", claudeQuery([
+    init(["Bash", "StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "strong" } },
+  ])).run(job, new AbortController().signal);
+  const unsafeGrok = await new Grok(grok.options).run(job, new AbortController().signal);
+  for (const reply of [unsafeClaude, unsafeGrok]) assert.equal(reply.ok === false && reply.trouble, "needs-update");
 });
 
 test("an answer counts only after its program listed the tools it started with", async () => {
   const answer = { type: "result", is_error: false, structured_output: { fit: "strong" } };
-  for (const stdout of [lines(answer), lines({ type: "system", subtype: "init" }, answer)]) {
-    for (const reply of [
-      await new Claude(standIn(claudeAnswer(stdout)).options, accepted("2.1.356")).run(job, new AbortController().signal),
-      await new Grok(standIn([{ when: "--json-schema", stdout }]).options).run(job, new AbortController().signal),
-    ]) assert.equal(reply.ok === false && reply.trouble, "needs-update");
+  for (const events of [[answer], [{ type: "system", subtype: "init" }, answer]]) {
+    const stdout = lines(...events);
+    const claude = new Claude(standIn([version]).options, accepted("2.1.356"), "default", claudeQuery(events));
+    const grok = new Grok(standIn([{ when: "--json-schema", stdout }]).options);
+    for (const [provider, reply] of [
+      ["Claude", await claude.run(job, new AbortController().signal)],
+      ["Grok", await grok.run(job, new AbortController().signal)],
+    ] as const) assert.equal(reply.ok === false && reply.trouble, "needs-update", provider);
   }
+  const claudeWithEmptyTools = await new Claude(
+    standIn([version]).options,
+    accepted("2.1.356"),
+    "default",
+    claudeQuery([init([]), answer]),
+  ).run(job, new AbortController().signal);
+  assert.equal(claudeWithEmptyTools.ok === false && claudeWithEmptyTools.trouble, "needs-update", "Claude");
 });
 
 test("a Claude Code that plyst has not seen is checked for free before it gets a job", async () => {
@@ -114,7 +151,7 @@ test("Claude's refusals each get their own name", async () => {
     ["busy", failed("server_error", 529, "API Error: 529 Overloaded.")],
   ];
   for (const [trouble, events] of readings) {
-    const reply = await new Claude(standIn(claudeAnswer(lines(...events), 1)).options, accepted("2.1.356")).run(job, new AbortController().signal);
+    const reply = await new Claude(standIn([version]).options, accepted("2.1.356"), "default", claudeQuery(events)).run(job, new AbortController().signal);
     assert.equal(reply.ok === false && reply.trouble, trouble);
     if (trouble === "limit") assert.equal(reply.ok === false && reply.resetsAt, new Date(1798092668000).toISOString());
   }
@@ -228,34 +265,104 @@ test("a Claude Code signed in to a pay-per-use account says so and gets the job"
     { when: "--version", stdout: "2.1.999 (Claude Code)\n" },
     { when: "/usage", stdout: lines(init([]), noLimits) },
     { when: "auth status", stdout: signedInAs("api_key") },
-    { when: "--system-prompt", stdout: lines(init(["StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "weak" } }) },
   ]);
-  const claude = new Claude(program.options, accepted(null));
+  const claude = new Claude(program.options, accepted(null), "default", claudeQuery([
+    init(["StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "weak" } },
+  ]));
   assert.equal((await claude.state()).perUse, true);
   const reply = await claude.run(job, go());
   assert.deepEqual(reply.ok && reply.data, { fit: "weak" });
   assert.equal(reply.left, null);
 });
 
-test("access that plyst leaves out is told apart from being signed out", async () => {
-  const out = JSON.stringify({ loggedIn: false, authMethod: "none" });
-  // As plyst runs it, without the person's settings, it has no access. With them it has.
-  const settings = [
-    { when: "--version", stdout: "2.1.356 (Claude Code)\n" },
-    { when: "--setting-sources  auth status", stdout: out },
-    { when: "auth status", stdout: signedInAs("third_party") },
-  ];
-  const variable = [version, { when: "auth status", stdout: out }];
-  for (const [script, env, unusable] of [[settings, {}, true], [variable, { CLAUDE_CODE_USE_BEDROCK: "1" }, true], [variable, {}, false]] as const) {
-    const state = await new Claude(standIn([...script], env).options, accepted(null)).state();
-    assert.deepEqual([state.signedIn, state.unusable], [false, unusable]);
+test("Claude never reads or changes a terminal profile", async () => {
+  const program = standIn([version, { when: "auth status", stdout: signedInAs("claude.ai") }]);
+  const terminalProfile = program.options.env.CLAUDE_CONFIG_DIR!;
+  mkdirSync(terminalProfile, { recursive: true });
+  const marker = join(terminalProfile, "account-marker.txt");
+  writeFileSync(marker, "fabricated terminal profile");
+  const calls: { prompt: string; options: Options }[] = [];
+  const claude = new Claude(program.options, accepted("2.1.356"), "account-1", claudeQuery([
+    init(["StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "weak" } },
+  ], calls));
+
+  assert.equal((await claude.state()).signedIn, true);
+  assert.equal((await claude.run(job, new AbortController().signal)).ok, true);
+  const ownProfile = join(program.options.env.USERPROFILE!, ".claude-plyst-account-1");
+  assert.ok(program.calls().every((call) => call.env.CLAUDE_CONFIG_DIR === ownProfile));
+  assert.equal(calls[0]?.options.env?.CLAUDE_CONFIG_DIR, ownProfile);
+  assert.equal(program.options.env.CLAUDE_CONFIG_DIR, terminalProfile);
+  assert.equal(readFileSync(marker, "utf8"), "fabricated terminal profile");
+});
+
+test("Claude ignores a terminal key and gateway setting when checking its account", async () => {
+  const program = standIn([version, { when: "auth status", stdout: signedInAs("claude.ai") }], {
+    ANTHROPIC_API_KEY: "fabricated-terminal-key",
+    CLAUDE_CODE_USE_BEDROCK: "1",
+  });
+  const state = await new Claude(program.options, accepted("2.1.356"), "account-3").state();
+  const ownProfile = join(program.options.env.USERPROFILE!, ".claude-plyst-account-3");
+  assert.equal(state.signedIn, true);
+  assert.ok(program.calls().every((call) => call.env.CLAUDE_CONFIG_DIR === ownProfile));
+  assert.ok(program.calls().every((call) => call.env.ANTHROPIC_API_KEY === undefined));
+  assert.ok(program.calls().every((call) => call.env.CLAUDE_CODE_USE_BEDROCK === undefined));
+});
+
+test("Claude sign-in opens the provider page and feeds a fabricated code only to its own profile", async () => {
+  const program = standIn([
+    { when: "auth login", stdout: "Open https://claude.ai/oauth/authorize now\n" },
+    version,
+    { when: "auth status", stdout: signedInAs("claude.ai") },
+  ]);
+  const ownProfile = join(program.options.env.USERPROFILE!, ".claude-plyst-account-2");
+  let opened = "";
+  const claude = new Claude(program.options, accepted("2.1.356"), "account-2", claudeQuery([]));
+  const signal = new AbortController();
+  const deadline = setTimeout(() => signal.abort(), 5_000);
+  let reply;
+  try {
+    reply = await claude.signIn({
+      open: (address) => { opened = address; },
+      show: () => {},
+      paste: async () => "invented-code",
+      signal: signal.signal,
+    });
+  } finally {
+    clearTimeout(deadline);
   }
+
+  assert.deepEqual(reply, { ok: true });
+  assert.equal(opened, "https://claude.ai/oauth/authorize");
+  const calls = program.calls();
+  const login = calls.find((call) => call.args.includes("login"));
+  assert.equal(login?.stdin, "invented-code\n");
+  assert.equal(login?.env.CLAUDE_CONFIG_DIR, ownProfile);
+  assert.equal(login?.env.BROWSER, "plyst-opens-the-page");
+  assert.ok(calls.every((call) => call.env.CLAUDE_CONFIG_DIR === ownProfile));
+});
+
+test("Claude cancellation stops its fabricated sign-in", async () => {
+  const program = standIn([
+    { when: "auth login", stdout: "Open https://claude.ai/oauth/authorize now\n" },
+    version,
+    { when: "auth status", stdout: signedInAs("claude.ai") },
+  ]);
+  const signal = new AbortController();
+  signal.abort();
+  const claude = new Claude(program.options, accepted("2.1.356"), "account-4", claudeQuery([]));
+  const reply = await claude.signIn({
+    open: () => {},
+    show: () => {},
+    paste: async () => "invented-code",
+    signal: signal.signal,
+  });
+  assert.equal(reply.ok === false && reply.trouble, "stopped");
 });
 
 test("a number Claude leaves out stays unknown and breaks nothing", async () => {
   const event = { type: "rate_limit_event", rate_limit_info: { status: "rejected", unifiedWindows: { five_hour: {}, seven_day: {} } } };
   const failed = [{ type: "assistant", error: "rate_limit" }, { type: "result", is_error: true, api_error_status: 429, result: "You've hit your limit" }];
-  const reply = await new Claude(standIn(claudeAnswer(lines(event, ...failed), 1)).options, accepted("2.1.356")).run(job, go());
+  const reply = await new Claude(standIn([version]).options, accepted("2.1.356"), "default", claudeQuery([event, ...failed])).run(job, go());
   assert.equal(reply.ok === false && reply.trouble, "limit");
   assert.equal(reply.ok === false && reply.resetsAt, undefined);
   assert.equal(reply.left, null);
@@ -268,8 +375,10 @@ test("Claude's figures are asked for again once they are old or their window has
   const event = { type: "rate_limit_event", rate_limit_info: { status: "allowed", unifiedWindows: { five_hour: window(0.09, 120), seven_day: window(0.15, 86_400) } } };
   const report = { usage_report: { rate_limits: { limits: [{ kind: "session", percent: 1 }, { kind: "weekly_all", percent: 16 }] } } };
   const answer = { type: "result", is_error: false, structured_output: { fit: "weak" } };
-  const program = standIn([version, { when: "/usage", stdout: lines(report) }, { when: "--system-prompt", stdout: lines(init(["StructuredOutput"]), event, answer) }]);
-  const claude = new Claude(program.options, accepted("2.1.356"));
+  const program = standIn([version, { when: "/usage", stdout: lines(report) }]);
+  const claude = new Claude(program.options, accepted("2.1.356"), "default", claudeQuery([
+    init(["StructuredOutput"]), event, answer,
+  ]));
   const five = async () => (await claude.left())?.[0]?.usedPercent;
 
   await claude.run(job, go());
@@ -354,24 +463,38 @@ test("a new Claude Code without a network is reported as offline", async () => {
   assert.equal(reply.ok === false && reply.trouble, "offline");
 });
 
-// Intent: the answer to the review's sign-out question: "the company's program stays signed in".
-test("signing out in plyst runs no company program's sign-out, and lasts until a new sign-in", async () => {
-  const answer = lines(init(["StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "weak" } });
-  const program = standIn([...claudeAnswer(answer), { when: "auth status", stdout: JSON.stringify({ loggedIn: true }) }]);
+test("Claude disconnect signs out and removes only its isolated profile", async () => {
+  const program = standIn([
+    version,
+    { when: "auth logout", stdout: "Signed out\n" },
+    { when: "auth status", stdout: JSON.stringify({ loggedIn: true, authMethod: "claude.ai" }) },
+  ]);
+  const ownProfile = join(program.options.env.USERPROFILE!, ".claude-plyst-default");
+  const terminalProfile = program.options.env.CLAUDE_CONFIG_DIR!;
+  mkdirSync(ownProfile, { recursive: true });
+  mkdirSync(terminalProfile, { recursive: true });
+  writeFileSync(join(ownProfile, "made-up-credentials.json"), "fabricated account data");
+  const marker = join(terminalProfile, "account-marker.txt");
+  writeFileSync(marker, "fabricated terminal profile");
   const folder = mkdtempSync(join(tmpdir(), "plyst-host-"));
   made.push(folder);
   const cipher = { available: () => false, encrypt: () => Buffer.alloc(0), decrypt: () => "" };
-  const claude = new Claude(program.options, accepted("2.1.356"));
+  const claude = new Claude(program.options, accepted("2.1.356"), "default", claudeQuery([
+    init(["StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "weak" } },
+  ]));
   const google = new Google(program.options);
   const grok = new Grok(program.options);
   const host = new AiHost({ folder, env: {}, cipher, open: () => {}, online: () => true, records: null }, { claude, chatgpt: claude, google, grok });
 
-  for (const ai of ["claude", "google", "grok"] as const) await host.signOut(ai);
-  assert.throws(() => program.calls(), { code: "ENOENT" }, "a program was started");
+  await host.signOut("claude");
+  await host.signOut("google");
+  await host.signOut("grok");
+  assert.ok(!existsSync(ownProfile));
+  assert.equal(readFileSync(marker, "utf8"), "fabricated terminal profile");
+  assert.ok(program.calls().some((call) => call.args.includes("logout") && call.env.CLAUDE_CONFIG_DIR === ownProfile));
   const status = await host.status("claude");
   assert.deepEqual([status.signedIn, status.off], [true, true]);
 
-  // The company's own sign-in page is not there to finish in a test.
   claude.signIn = async () => ({ ok: true });
   assert.deepEqual(await host.signIn("claude", () => {}), { ok: true });
   assert.equal((await host.status("claude")).off, false);

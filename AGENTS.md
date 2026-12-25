@@ -42,7 +42,7 @@ CI also scans the whole history for secrets with [gitleaks](https://github.com/g
 
 ## Rules
 
-- **Dependencies.** Every dependency needs an open licence that fits AGPL 3.0. `scripts/check-licences.ts` holds the allowed list; add a licence only after reading it. The Claude Agent SDK and OpenAI's Sign in with ChatGPT DevKit are never added.
+- **Dependencies.** Every dependency needs an open licence that fits AGPL 3.0, except the fixed `@anthropic-ai/claude-agent-sdk` 0.3.234 covered by the narrow Section 7 permission in `NOTICE`. Read a licence before adding it. The SDK's optional bundled Claude Code binaries are removed on install and are never shipped; the person's installed Claude Code is the only client. OpenAI's Sign in with ChatGPT DevKit is never added.
 - **Copied code, fonts and icons.** Keep the copyright line in each copied file and add its terms to `NOTICE`. Names and logos of other projects are not copied.
 - **Nothing private.** This repository is public. No keys, tokens, personal data or real job applications, in files or in history.
 - **Version.** `package.json` holds it. Which version adds what is in the decisions page.

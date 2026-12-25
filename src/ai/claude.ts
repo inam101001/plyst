@@ -1,16 +1,22 @@
-// Claude: the person's own, unchanged Claude Code, with the sign-in it already has.
-// Never --bare: it drops the plan sign-in.
+// The Agent SDK starts the installed Claude Code with a separate profile for each account.
+import { rmSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { query as sdkQuery, type Options, type Query } from "@anthropic-ai/claude-agent-sdk";
 import { companyAddress, failure, listsTools, missing, OFFLINE, Program, type ProgramOptions } from "./connector.ts";
-import { jsonLines, run, type Run } from "./program.ts";
+import { jsonLines, type Run } from "./program.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State, Window } from "./types.ts";
 
 const MODEL = "claude-opus-5-6";
 // No tools, none of the person's own settings, hooks or servers, nothing saved, no question to anyone.
 const LEAN = ["--tools", "", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence", "--permission-prompts", "none"];
-const BASE = { DISABLE_AUTOUPDATER: "1", CLAUDE_CODE_MAX_RETRIES: "2" };
-// Access that a person's environment can give Claude Code, and that plyst strips before it starts it.
-const OUTSIDE = /^(ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN|CLAUDE_CODE_OAUTH_TOKEN|CLAUDE_CODE_USE_(BEDROCK|VERTEX|FOUNDRY))$/i;
-
+const BASE = {
+  DISABLE_AUTOUPDATER: "1",
+  CLAUDE_CODE_MAX_RETRIES: "2",
+  CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1",
+  CLAUDE_CODE_DISABLE_TERMINAL_TITLE: "1",
+  CLAUDE_CODE_ENTRYPOINT: "plyst",
+};
 type SignIn = { loggedIn: boolean; authMethod?: string };
 // The one tool a run may start with: it only hands the answer back in the asked shape.
 const ALLOWED_TOOL = "StructuredOutput";
@@ -78,18 +84,32 @@ export function claudeFailure(result: Run, events: Record<string, any>[]): Failu
   return failure("unknown", said ?? (result.stderr.trim() || undefined));
 }
 
+type QueryFactory = (input: { prompt: string; options: Options }) => Query;
+
 export class Claude implements Connector {
   readonly id = "claude";
   #program: Program;
+  #configDir: string;
+  #query: QueryFactory;
   /** The newest version of Claude Code that passed plyst's check. */
   #accepted: { read(): string | null; write(version: string): void };
   #left: Left = null;
   #leftAt = 0;
   timeoutMs = 240_000;
 
-  constructor(options: ProgramOptions, accepted: { read(): string | null; write(version: string): void }) {
+  constructor(
+    options: ProgramOptions,
+    accepted: { read(): string | null; write(version: string): void },
+    account = "default",
+    query: QueryFactory = sdkQuery as QueryFactory,
+  ) {
     this.#program = new Program(options);
     this.#accepted = accepted;
+    this.#query = query;
+    const home = (process.platform === "win32" ? options.env.USERPROFILE : options.env.HOME)?.trim() || homedir();
+    const safeAccount = account.trim();
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(safeAccount)) throw new Error("Claude account id is invalid.");
+    this.#configDir = join(home, `.claude-plyst-${safeAccount}`);
   }
 
   #key(): string | null {
@@ -98,25 +118,36 @@ export class Claude implements Connector {
 
   #env(extra: Record<string, string> = {}): Record<string, string> {
     const key = this.#key();
-    return { ...BASE, ...(key ? { ANTHROPIC_API_KEY: key } : {}), ...extra };
+    return {
+      ...BASE,
+      ...(key ? { ANTHROPIC_API_KEY: key } : {}),
+      ...extra,
+      CLAUDE_CONFIG_DIR: this.#configDir,
+    };
+  }
+
+  async #version(signal?: AbortSignal): Promise<string | undefined> {
+    const answer = await this.#program.ask(["--version"], 45_000, this.#env(), signal);
+    return /\d+\.\d+\.\d+/.exec(answer?.stdout ?? "")?.[0];
   }
 
   async state(): Promise<State> {
-    const version = await this.#program.version();
+    const version = await this.#version();
     if (!version) return { installed: this.#program.options.command() !== null, signedIn: null };
     if (this.#key()) return { installed: true, signedIn: true, version };
     const signIn = await this.#signedIn();
     if (!signIn) return { installed: true, signedIn: null, version };
-    if (signIn.loggedIn) return { installed: true, signedIn: true, version, perUse: signIn.authMethod === "api_key" };
-    // With the person's settings read, as in their own terminal, it may have access after all.
-    const unusable = Object.keys(this.#program.options.env).some((name) => OUTSIDE.test(name))
-      || (await this.#signedIn([]))?.loggedIn === true;
-    return { installed: true, signedIn: false, version, unusable };
+    return {
+      installed: true,
+      signedIn: signIn.loggedIn,
+      version,
+      ...(signIn.loggedIn && signIn.authMethod === "api_key" ? { perUse: true } : {}),
+    };
   }
 
   /** Who is signed in for a run of plyst's, which reads none of the person's settings. `null`: it did not say. */
-  async #signedIn(settings = ["--setting-sources", ""], signal?: AbortSignal): Promise<SignIn | null> {
-    const status = await this.#program.ask([...settings, "auth", "status", "--json"], 45_000, this.#env(), signal);
+  async #signedIn(signal?: AbortSignal): Promise<SignIn | null> {
+    const status = await this.#program.ask(["auth", "status", "--json"], 45_000, this.#env(), signal);
     try {
       const said = JSON.parse(status!.stdout);
       return { loggedIn: said.loggedIn === true, authMethod: said.authMethod };
@@ -139,6 +170,7 @@ export class Claude implements Connector {
       void steps.paste().then((code) => send(code.trim()), () => {});
       // BROWSER names nothing that exists, so the program opens no page of its own beside plyst's.
     }, { ...this.#env(), BROWSER: "plyst-opens-the-page" });
+    if (steps.signal.aborted) return failure("stopped");
     if (!done) return missing;
     const state = await this.state();
     return state.signedIn ? { ok: true } : failure(OFFLINE.test(done.printed) ? "offline" : "signed-out");
@@ -152,7 +184,7 @@ export class Claude implements Connector {
 
   /** A version of Claude Code that plyst has not seen must pass before it gets a job. */
   async #accept(signal: AbortSignal): Promise<Failure | null> {
-    const version = await this.#program.version(signal);
+    const version = await this.#version(signal);
     if (signal.aborted) return failure("stopped");
     if (!version) return missing;
     if (version === this.#accepted.read()) return null;
@@ -165,7 +197,7 @@ export class Claude implements Connector {
     // Limits show that the plan sign-in still works. A paid key and a pay-per-use sign-in have none.
     if (!sound || (!limits && !this.#key())) {
       // Signed out, `/usage` only says that it is not available, so the program is asked who is signed in.
-      const signIn = this.#key() ? null : await this.#signedIn(undefined, signal);
+      const signIn = this.#key() ? null : await this.#signedIn(signal);
       if (signal.aborted) return failure("stopped");
       if (signIn?.loggedIn === false) return failure("signed-out");
       if (!sound || signIn?.authMethod !== "api_key") {
@@ -184,32 +216,85 @@ export class Claude implements Connector {
     if (!command) return { ...missing, left: null };
     const refused = await this.#accept(signal);
     if (refused) return { ...refused, left: this.#current() };
-    let tooMuch = false;
-    const result = await run(
-      command,
-      ["-p", "--output-format", "stream-json", "--verbose", "--model", MODEL, "--effort", "medium", ...LEAN,
-        "--disable-slash-commands", "--system-prompt", job.system, "--json-schema", JSON.stringify(job.schema)],
-      {
-        cwd: this.#program.folder,
-        // A single judgement never reads a cache back, so writing one would only cost.
-        env: this.#program.env(this.#env(job.kind === "judge" ? { DISABLE_PROMPT_CACHING: "1" } : {})),
-        input: job.input,
-        timeoutMs: this.timeoutMs,
-        signal,
-        onLine: (line) => (tooMuch = tooMuch || jsonLines(line).some(unsafe)),
-      },
-    );
-    const events = jsonLines(result.stdout);
+    if (signal.aborted) return { ...failure("stopped"), left: this.#current() };
+
+    let timedOut = false;
+    let query: Query;
+    try {
+      query = this.#query({
+        prompt: job.input,
+        options: {
+          cwd: this.#program.folder,
+          env: this.#program.env(this.#env(job.kind === "judge" ? { DISABLE_PROMPT_CACHING: "1" } : {})),
+          settingSources: [],
+          strictMcpConfig: true,
+          systemPrompt: job.system,
+          tools: [],
+          model: MODEL,
+          effort: "medium",
+          outputFormat: { type: "json_schema", schema: job.schema },
+          maxTurns: 1,
+          persistSession: false,
+          pathToClaudeCodeExecutable: command.file,
+          stderr: () => {},
+        },
+      });
+    } catch {
+      return { ...failure("unknown"), left: this.#current() };
+    }
+    const stop = () => query.close();
+    const timer = setTimeout(() => {
+      timedOut = true;
+      stop();
+    }, this.timeoutMs);
+    signal.addEventListener("abort", stop);
+    if (signal.aborted) stop();
+    const events: Record<string, any>[] = [];
+    try {
+      for await (const event of query) events.push(event as Record<string, any>);
+    } catch (caught) {
+      if (!signal.aborted && !timedOut && OFFLINE.test(String(caught))) {
+        return { ...failure("offline"), left: this.#current() };
+      }
+      if (signal.aborted) return { ...failure("stopped"), left: this.#current() };
+      if (timedOut) return { ...failure("no-answer"), left: this.#current() };
+      return { ...failure("unknown"), left: this.#current() };
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", stop);
+      query.close();
+    }
+    if (signal.aborted) return { ...failure("stopped"), left: this.#current() };
+    if (timedOut) return { ...failure("no-answer"), left: this.#current() };
     const answered = this.#key() ? null : limitsInAnswer(events);
     if (answered) this.#remember(answered);
     const left = answered ?? this.#current();
-    if (tooMuch || events.some(unsafe)) return { ...failure("needs-update", "It started with tools of its own."), left };
+    if (events.some(unsafe)) return { ...failure("needs-update", "It started with tools of its own."), left };
     const answer = events.findLast((event) => event.type === "result");
     if (answer && !answer.is_error && answer.structured_output) {
-      if (!listsTools(events)) return { ...failure("needs-update", "It did not say which tools it started with."), left };
+      const started = events.find((event) => event.type === "system" && event.subtype === "init");
+      if (!listsTools(events) || started?.tools?.length !== 1 || started.tools[0] !== ALLOWED_TOOL) {
+        return { ...failure("needs-update", "It did not start only the expected answer tool."), left };
+      }
       return { ok: true, data: answer.structured_output, left };
     }
+    const result: Run = {
+      code: 0,
+      stdout: events.map((event) => JSON.stringify(event)).join("\n"),
+      stderr: "",
+      missing: false,
+      timedOut,
+      stopped: signal.aborted,
+    };
     return { ...claudeFailure(result, events), left };
+  }
+
+  async signOut(): Promise<void> {
+    const command = this.#program.options.command();
+    if (command) await this.#program.ask(["auth", "logout"], 45_000, this.#env());
+    this.#left = null;
+    this.#leftAt = 0;
+    rmSync(this.#configDir, { recursive: true, force: true });
   }
 
   #remember(left: Left): void {

@@ -1,9 +1,23 @@
 NOTICE
 
 plyst is licensed under the GNU Affero General Public License, version 3 (see
-LICENSE). The material below comes from others and stays under their terms.
-Whoever copies such a file into plyst keeps its copyright line in the file.
-These texts ship inside every installer.
+LICENSE). The notices below identify third-party material and its terms. The
+additional permission below is granted by plyst's copyright holder. These
+texts ship inside every installer.
+
+==============================================================================
+Additional permission for Anthropic's Agent SDK (AGPL v3, section 7)
+==============================================================================
+
+As an additional permission under section 7 of the GNU AGPL version 3, the
+copyright holder of plyst permits you to combine plyst with the unmodified
+@anthropic-ai/claude-agent-sdk version 0.3.234 and convey the resulting work,
+with the SDK remaining subject to its own terms. This permission covers no
+other SDK version or Anthropic package and no Claude Code executable bundled
+by the SDK. The SDK's published licence says: "© Anthropic PBC. All rights
+reserved. Use is subject to the Legal Agreements outlined here:
+https://code.claude.com/docs/en/legal-and-compliance." This exception does not
+alter those terms.
 
 ==============================================================================
 Infinitary (files copied or adapted from it, MIT License)
