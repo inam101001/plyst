@@ -261,8 +261,6 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
   } else if (ready) {
     said = line(status.usesKey ? t("setup.usesKey") : t("setup.ready"))
       + (status.paused ? line(t("setup.paused", { company: COMPANY[ai], name })) : "")
-      // Said before the person chooses it, because every request then costs money.
-      + (status.perUse ? line(t("setup.perUse", { program, company: COMPANY[ai] })) : "")
       + (inUse ? line(t("setup.inUse"), "muted") + usage(d, setup, ai) : "")
       + (status.usesKey || ai === "chatgpt" ? "" : line(t("setup.stays", { program }), "muted"));
     actions = (status.paused ? act("resume", t("setup.tryAgain"), "fill") : "")
@@ -279,6 +277,8 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
       + (status.unusable ? line(t("setup.unusable", { program })) : "");
     actions = (status.off && status.signedIn ? act("use", t("setup.use", { name }), "fill") : signIn) + act("again", t("setup.again"));
   }
+
+  if (ai === "claude" && status && !ready && !signingHere) said += line(t("setup.claudeAccount"), "muted");
 
   const failed = s.failed?.ai === ai
     ? `<p class="failed" role="alert">${esc(troubleText(t, ai, s.failed.trouble, ai === "chatgpt" && !status?.usesKey))}</p>`
@@ -307,7 +307,7 @@ function usage(d: Draw, setup: AiSetup, ai: AiId): string {
 export function aiChoices(d: Draw, setup: AiSetup): string {
   const { t } = d;
   const ai = setup.state.confirm;
-  if (!ai) return `<div class="ai-cards">${AIS.map((each) => card(d, setup, each)).join("")}</div><p class="terms">${esc(t("setup.terms"))}</p>`;
+  if (!ai) return `<div class="ai-cards">${AIS.map((each) => card(d, setup, each)).join("")}</div>`;
   const company = COMPANY[ai];
   const google = ai === "google"
     ? `<p>${esc(t("setup.confirmGoogle"))}</p><p>${button("ai:terms", esc(t("setup.googleTerms")), "outline")}</p>`

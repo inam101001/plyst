@@ -51,9 +51,9 @@ Without an AI the job lists, the timeline, reminders, contacts, a hand-written C
 
 ## Accounts, terms and Anthropic's rules
 
-- Each person is responsible for their own AI account and for following its provider's terms. An AI can make mistakes, so every fact it writes has to be checked before anyone relies on it. plyst says both where the AI is chosen, and the download page will say them too.
+- Each person is responsible for their own AI account and for following its provider's terms. An AI can make mistakes, so every fact it writes has to be checked before anyone relies on it. The app shows no notice about this; the download website's terms are to say both.
 - plyst starts the Claude Code each person installed, unchanged, and signs in only with Claude Code's own sign-in on Anthropic's page. It never sees a password or a token, and it pays for and resells nothing.
-- Claude Code signed in to a pay-per-use account works like a paid key. plyst says that Anthropic bills each request. There is no plan limit, so no limit is read or shown.
+- Claude Code signed in to a pay-per-use account works like a paid key. Anthropic bills each request. There is no plan limit, so no limit is read or shown.
 - plyst starts Claude Code without the person's own settings and environment variables, so that no hook, tool or forgotten key comes along. Access that exists only there, such as a cloud provider or a key helper, is therefore not used, and plyst says so.
 - When Anthropic refuses an account, plyst pauses Claude: it sends nothing more until the person asks it to try again. Messages are kept, and plyst never changes to another AI by itself.
 
