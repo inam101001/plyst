@@ -1,4 +1,6 @@
 // What the person sees: the found ads that their choice asks for, each once.
+import { rulesFor } from "../shared/chat.ts";
+import type { Entry } from "../shared/applications.ts";
 import type { Choice } from "../shared/search.ts";
 import type { Found } from "./cache.ts";
 import { filedSystem } from "./jobfile.ts";
@@ -38,15 +40,20 @@ function creditFor(job: Found): Credit {
 /** `hidden`: how many jobs each reason hid; `jobs` holds those only for the reasons in `show`, first. */
 export type List = { jobs: Listed[]; hidden: Partial<Record<Hidden, number>> };
 
-export const listed = (found: Found[], choice: Choice, person: Person = { languages: [] }, show: Hidden[] = []): List =>
-  pick(rowsOf(found, choice, person), show);
+export const listed = (found: Found[], choice: Choice, person: Person = { languages: [] }, show: Hidden[] = [], rules: Entry[] = []): List =>
+  pick(rowsOf(found, choice, person, rules), show);
 
-/** Every row, the hidden ones among them, judged and in order. */
-export function rowsOf(found: Found[], choice: Choice, person: Person): Listed[] {
+/**
+ * Every row, the hidden ones among them, judged and in order. `rules`: the person's records of kind
+ * "rule". An employer they never want is left out, and not counted as hidden.
+ */
+export function rowsOf(found: Found[], choice: Choice, person: Person, rules: Entry[] = []): Listed[] {
+  const { shutsOut } = rulesFor(rules);
   // Ads of different sources with the same employer, title and place are one job. Two ads of the
   // same source stay two, since that employer posted two.
   const groups = new Map<string, Found[][]>();
   for (const job of found) {
+    if (shutsOut(job.company)) continue;
     const group = groups.get(sameKey(job)) ?? [];
     const open = group.find((ads) => !ads.some((ad) => ad.source === job.source));
     if (open) open.push(job);

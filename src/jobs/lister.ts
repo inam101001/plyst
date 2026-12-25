@@ -1,4 +1,5 @@
 // When the list of found ads is made again, and how long the thread that makes it is kept.
+import type { Entry } from "../shared/applications.ts";
 import type { Choice } from "../shared/search.ts";
 import type { Person } from "./judge.ts";
 import type { Hidden } from "./reasons.ts";
@@ -45,12 +46,13 @@ export class Lister {
     this.#stale = true;
   }
 
-  async results(choice: Choice, most: number, running: boolean, follows: string[] = [], person: Person = { languages: [] }, show: Hidden[] = []): Promise<Results> {
+  async results(choice: Choice, most: number, running: boolean, follows: string[] = [], person: Person = { languages: [] }, show: Hidden[] = [], rules: Entry[] = []): Promise<Results> {
     this.#rest();
     // Made again as after a save, so that the rows shown stay until the new ones are there.
     if (this.#follows !== follows.join()) this.#stale = true;
     this.#follows = follows.join();
-    const of = JSON.stringify([choice, person]);
+    // A list made before a rule was added or forgotten is not this list.
+    const of = JSON.stringify([choice, person, rules.map((rule) => rule.id)]);
     const showing = show.join();
     const current = () => (this.#made?.of === of ? this.#made : null);
     const known = current();
@@ -61,7 +63,7 @@ export class Lister {
       const again = !known || old || this.#empty;
       if (again) this.#stale = false;
       const at = again ? Date.now() : known!.at;
-      this.#making = this.#ask({ choice, person, show, follows, most, again })
+      this.#making = this.#ask({ choice, person, show, follows, rules, most, again })
         .then((reply) => {
           this.#empty = false;
           this.#made = { ...reply, of, show: showing, most, at, took: again ? Date.now() - at : known!.took };

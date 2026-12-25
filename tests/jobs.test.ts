@@ -95,6 +95,23 @@ test("a person who had chosen the whole world is asked to choose countries", asy
   assert.equal(readChoice({ onSite: true, countries: ["DE"] }).hadWorld, undefined);
 });
 
+// The public decisions page: a rule such as "never this company" holds in the next search, also under the
+// company's legal name.
+test("an employer the person never wants is not listed, from any source", async () => {
+  const { net } = recorded();
+  const [posting] = await system("personio")!.read(net, "personio");
+  const cities = readCities(fixtureData("places.txt"));
+  const own = jobFrom(posting!, "personio", "Personio", "DE", cities);
+  const other = jobFrom({ id: "eures-1", title: posting!.title, url: "https://europa.eu/eures/portal/jv-se/jv-details/eures-1", company: "Personio SE & Co. KG", places: ["DE"], countries: ["DE"] }, "eures", "", null, cities);
+  const found = [{ ...own, closed: false }, { ...other, closed: false }];
+  const never = (text: string) => [{ id: "r1", kind: "rule", fields: { type: "company", text } }];
+  const germany = choose({ onSite: true, countries: ["DE"] });
+
+  const kept = (rules: ReturnType<typeof never>) => judged(found, germany, undefined, [], rules);
+  assert.equal(kept(never("Halden Rail")).jobs.length, 1);
+  assert.deepEqual(kept(never("personio")), { jobs: [], hidden: {} });
+});
+
 test("with one country chosen, only the sources of that country are asked", async () => {
   const { net, asked } = recorded();
   const kenya = readEmployers(fixtureData("countries/KE.txt"));

@@ -13,6 +13,8 @@ export type Place = {
   dark: boolean;
   name: (helper: Helper) => string;
   state: (helper: Helper) => string;
+  /** A press on a helper's planet or its name. */
+  pick: (helper: Helper["id"]) => void;
 };
 
 /** A helper's planet: a small rock, an ice planet, a living planet and the ringed giant. */
@@ -206,6 +208,8 @@ async function load(): Promise<void> {
     loaded.labels.setAttribute("aria-hidden", "true");
     loaded.canvas.setAttribute("aria-hidden", "true");
     loaded.words(() => document.querySelector<HTMLInputElement>(".box input"), () => document.querySelector<HTMLElement>(".box"));
+    // A planet is called after its helper, with a count of how often it flew out.
+    loaded.onPick((planet) => wanted!.pick(planet.split("-")[0] as Helper["id"]));
     scene = loaded;
     void loaded.named.finally(() => (dirty = true));
     show(wanted!);

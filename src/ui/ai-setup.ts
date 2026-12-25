@@ -235,10 +235,16 @@ export function limitText(t: Words, left: Left | undefined): string | undefined 
 }
 
 /** What the views draw for the chosen AI. */
-export function chosenAi(t: Words, setup: AiSetup): Model["ai"] {
+export function chosenAi(t: Words, moment: (at: number) => string, setup: AiSetup): Model["ai"] {
   const ai = setup.main();
   if (!ai) return null;
-  return { name: NAME[ai], limit: limitText(t, setup.state.left[ai]) };
+  const left = setup.state.left[ai]?.map((window) => ({
+    text: t(window.name === "week" ? "usage.leftWeek" : "usage.leftFive", { n: Math.max(0, Math.round(100 - window.usedPercent)) }),
+    again: window.resetsAt ? t("usage.resets", { time: moment(Date.parse(window.resetsAt)) }) : undefined,
+  }));
+  // Only these two companies have a page that shows the plan's limit.
+  const manage = ai === "claude" || ai === "chatgpt" ? ai : undefined;
+  return { name: NAME[ai], limit: left?.map((window) => window.text).join(" · "), windows: left, manage };
 }
 
 export const troubleText = (t: Words, ai: AiId, trouble: Trouble): string =>

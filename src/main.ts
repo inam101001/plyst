@@ -10,6 +10,7 @@ import { localDataHome } from "./folders.ts";
 import { readSettings } from "./shared/settings.ts";
 import { openTray } from "./tray.ts";
 import { openWriting } from "./writing-ipc.ts";
+import { openWork } from "./work-ipc.ts";
 
 const about = JSON.parse(readFileSync(join(app.getAppPath(), "package.json"), "utf8")) as { plystRelease?: boolean };
 const [major, minor] = app.getVersion().split(".");
@@ -101,10 +102,13 @@ if (app.requestSingleInstanceLock()) {
     openWriting({ store: opened.store, settings: opened.settings, windows, ai, profile });
     openSearch(windows, opened.store);
     const jobs = openApplications({ store: opened.store, settings: opened.settings, windows, show: showWindow, sent: opened.backUp });
+    const work = openWork({ store: opened.store, settings: opened.settings, windows, ai });
     openWindow();
     tray = openTray(() => said(opened.settings()).t, showWindow);
     opened.tidy();
     jobs.start();
+    // After tidy, so that a message waiting from before is answered from the data as it now stands.
+    work.start();
     app.on("activate", showWindow);
   });
   // plyst stays by the clock and goes on reminding until it is quit from there.

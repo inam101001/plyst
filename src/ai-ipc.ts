@@ -94,6 +94,7 @@ export function openAi(windows: () => BrowserWindow[], store: () => Store | unde
       const found = which(ai);
       if (found !== "chatgpt") host().openInstallPage(found);
     },
+    usage: (ai) => host().openUsage(ai === "claude" ? "claude" : "chatgpt"),
     googleTerms: () => shell.openExternal(GOOGLE_TERMS),
     googleFaq: () => shell.openExternal(GOOGLE_FAQ),
     askSecond: (_ai, value) => host().prefer({ askSecond: value === true }),

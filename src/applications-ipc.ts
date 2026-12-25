@@ -5,6 +5,7 @@ import { basename, extname, join } from "node:path";
 import type { Store, Value } from "./data/store.ts";
 import { applications, type Entry, isDay, isTime, type Mark, marked, undone, writeDay } from "./shared/applications.ts";
 import { localTimeZone, isTimeZone, wallAt } from "./shared/calendar.ts";
+import type { Activity } from "./shared/chat.ts";
 import { formats } from "./shared/format.ts";
 import { LANGUAGES, words } from "./shared/i18n/index.ts";
 import { resolveLanguage } from "./shared/languages.ts";
@@ -22,7 +23,8 @@ export const today = () => writeDay(wallAt(Date.now(), localTimeZone()));
 
 /** A new application, saved today. */
 export function addJob(store: Store, fields: Record<"company" | "title" | "place" | "link" | "closes" | "sent" | "ad", string>): void {
-  store.add("job", { ...fields, added: today(), colour: store.list("job", "ad").length % 8 });
+  const id = store.add("job", { ...fields, added: today(), colour: store.list("job", "ad").length % 8 });
+  store.add("activity", { what: "added", job: id, name: fields.company, at: new Date().toISOString() });
 }
 
 // Drafts and the photo are the writing page's own: sent along, every key typed there would change this list.
@@ -75,6 +77,9 @@ export function openApplications(options: {
     return job;
   };
 
+  const note = (store: Store, what: Activity["what"], job: { id: string; company: string }) =>
+    store.add("activity", { what, job: job.id, name: job.company, at: new Date().toISOString() });
+
   const actions: Record<string, (store: Store, o: Record<string, unknown>) => void | boolean | Promise<void | boolean>> = {
     view: () => {},
     saveJob: (store, o) => {
@@ -101,17 +106,22 @@ export function openApplications(options: {
       if (!MARKS.has(o.what as Mark)) return;
       const job = jobOf(store, o.id);
       store.set(job.id, marked(job, o.what as Mark, today()) as Record<string, Value>);
+      note(store, o.what as Activity["what"], job);
       if (o.what === "sent") options.sent();
     },
     undo: (store, o) => {
       const job = jobOf(store, o.id);
-      if (job.done) store.set(job.id, undone(job) as Record<string, Value>);
+      if (!job.done) return;
+      store.set(job.id, undone(job) as Record<string, Value>);
+      note(store, "undone", job);
     },
     reopen: (store, o) => store.set(jobOf(store, o.id).id, { ended: "", done: null }),
     aside: (store, o) => {
       const day = dayOrNone(o.day);
       if (day <= today()) throw new Error(said(options.settings()).t("error.later"));
-      store.set(jobOf(store, o.id).id, { aside: day });
+      const job = jobOf(store, o.id);
+      store.set(job.id, { aside: day });
+      note(store, "aside", job);
     },
     back: (store, o) => store.set(jobOf(store, o.id).id, { aside: "" }),
     addContact: (store, o) => {

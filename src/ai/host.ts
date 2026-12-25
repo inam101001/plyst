@@ -231,8 +231,13 @@ export class AiHost {
     this.#parts.open(INSTALL_PAGE[ai]);
   }
 
-  async run(job: Job, ai?: AiId): Promise<Answered> {
-    return this.#after(await this.#engine.run(job, ai));
+  /** The company's page that shows the plan's limit; OpenAI asks apps to send people there. */
+  openUsage(ai: "claude" | "chatgpt"): void {
+    this.#parts.open(ai === "claude" ? "https://claude.ai/settings/usage" : "https://chatgpt.com/settings/usage");
+  }
+
+  async run(job: Job, ai?: AiId, signal?: AbortSignal): Promise<Answered> {
+    return this.#after(await this.#engine.run(job, ai, signal));
   }
 
   async ask(text: string, job: Job, ai?: AiId): Promise<Answered> {

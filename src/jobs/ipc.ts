@@ -246,7 +246,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       const follows = records<Follow>("follow");
       const person = judgedBy(chosen);
       const found = missing(chosen).length ? { results: [], total: 0, hidden: {}, listing: false }
-        : await list.results(chosen, typeof most === "number" ? most : 100, searching, follows.map(keyOf), person, [...show]);
+        : await list.results(chosen, typeof most === "number" ? most : 100, searching, follows.map(keyOf), person, [...show], store(false).list("rule"));
       const among = applied();
       return {
         choice: chosen, follows, running: searching, report,

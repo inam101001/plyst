@@ -36,7 +36,10 @@ export function programEnv(base: NodeJS.ProcessEnv, extra: Record<string, string
 export function kill(child: ChildProcess): void {
   if (child.exitCode !== null || child.pid === undefined) return;
   if (process.platform === "win32") {
-    spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { windowsHide: true });
+    // By its full path: the search path need not hold it, and a program of that name in the working folder
+    // would be started first. Without it nothing is stopped and nothing says so.
+    const taskkill = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
+    spawnSync(taskkill, ["/PID", String(child.pid), "/T", "/F"], { windowsHide: true });
     return;
   }
   try {
