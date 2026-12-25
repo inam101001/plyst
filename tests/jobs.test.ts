@@ -85,11 +85,28 @@ test("with one country chosen, only the sources of that country are asked", asyn
     if (!url.endsWith("/robots.txt")) assert.ok(kenya.some((employer) => asksFor(url, employer)), `${url} is not an employer of Kenya's file`);
   }
   // No public service covers Kenya, so none of another country is asked either.
-  assert.deepEqual(hosts(asked).filter((host) => /europa|himalayas|teaching|taiwan/.test(host)), []);
+  assert.deepEqual(hosts(asked).filter((host) => /europa\.eu|himalayas\.app|teaching-vacancies|taiwanjobs/.test(host)), []);
 });
 
-// A slug holds the parts of a job page's address, such as its host and site, joined by "%2F".
-const asksFor = (url: string, employer: { slug: string }) => decodeURIComponent(employer.slug).split("/").every((part) => url.includes(part));
+// The systems that give each employer a host under their own domain.
+const OWN_HOST: Record<string, string> = {
+  bamboohr: "bamboohr.com", breezy: "breezy.hr", gupy: "gupy.io", jazzhr: "applytojob.com", keka: "keka.com",
+  personio: "jobs.personio.de", pinpoint: "pinpointhq.com", recruitee: "recruitee.com", teamtailor: "teamtailor.com",
+};
+
+/**
+ * Whether a request is for this employer. A slug holds a host, or a name in the address; several
+ * parts, such as a host and a site, are joined by "%2F".
+ */
+function asksFor(url: string, employer: { system: string; slug: string }): boolean {
+  const { hostname, pathname } = new URL(url);
+  const parts = decodeURIComponent(employer.slug).split("/");
+  if (OWN_HOST[employer.system]) return hostname === `${employer.slug}.${OWN_HOST[employer.system]}`.toLowerCase();
+  const hosted = parts[0]!.includes(".") && hostname === parts[0]!.toLowerCase();
+  if (parts[0]!.includes(".") && !hosted) return false;
+  const path = pathname.toLowerCase().split("/");
+  return parts.slice(hosted ? 1 : 0).every((part) => path.includes(part.toLowerCase()));
+}
 
 function fixtureData(file: string): string {
   return fixture(join("..", "..", "data", file));
@@ -210,8 +227,12 @@ test("a search that runs out of time goes on where it stopped", async () => {
   const second = await night();
   assert.equal(second.report.total, first.report.total);
   // A system the first night did not get through goes on; one it got through starts again.
-  const kenya = readEmployers(fixtureData("countries/KE.txt")).sort((one, other) => other.slug.length - one.slug.length);
-  const employerOf = (url: string) => kenya.find((employer) => asksFor(url, employer))!;
+  const kenya = readEmployers(fixtureData("countries/KE.txt"));
+  // Those told by their host first, the ones naming a site on it before the rest: a name such as
+  // "careers" is also a word of another employer's address.
+  const hosted = (one: { system: string; slug: string }) => (OWN_HOST[one.system] || one.slug.includes(".") ? 1 + one.slug.split("%2F").length : 0);
+  const byHost = [...kenya].sort((one, other) => hosted(other) - hosted(one));
+  const employerOf = (url: string) => byHost.find((employer) => asksFor(url, employer))!;
   const reached = new Set(first.asked.filter((one) => !one.url.endsWith("/robots.txt")).map((one) => employerOf(one.url)));
   const unfinished = new Set(kenya.filter((employer) => !reached.has(employer)).map((employer) => employer.system));
   const again = second.asked.filter((one) => !one.url.endsWith("/robots.txt") && reached.has(employerOf(one.url)) && unfinished.has(employerOf(one.url).system) && !one.url.includes("page="));
