@@ -24,8 +24,10 @@ export const today = () => writeDay(wallAt(Date.now(), localTimeZone()));
 export function addJob(store: Store, fields: Record<"company" | "title" | "place" | "link" | "closes" | "sent" | "ad", string>): void {
   store.add("job", { ...fields, added: today(), colour: store.list("job", "ad").length % 8 });
 }
+
 // Drafts and the photo are the writing page's own: sent along, every key typed there would change this list.
 const read = (store: Store): Entry[] => store.list(undefined, "data").filter((entry) => entry.kind !== "draft" && entry.kind !== "photo");
+
 /** Deleted by the person, or a part of an application that was. */
 const gone = (entries: Entry[]) => {
   const jobs = new Set(entries.filter((entry) => entry.kind === "job" && entry.fields.binned !== true).map((entry) => entry.id));
