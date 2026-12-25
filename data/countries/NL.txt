@@ -109,7 +109,7 @@ bamboohr	icmp	VN	icmp
 bamboohr	idt	NL	ID&T
 bamboohr	infoplaza	NL	infoplaza
 bamboohr	issgh	-	ISS Group Holdings Limited
-bamboohr	iwconnect	MK	IWConnect
+bamboohr	iwconnect	-	IWConnect
 bamboohr	ja21	NL	JA21
 bamboohr	jkgroup	-	JK Group
 bamboohr	kolodc	-	Kolo
@@ -571,6 +571,7 @@ manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
 manatal	elevationtravelpartners	-	Genovaire Travel Group
 manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
 manatal	fh-collective	-	FH Collective Academy
+manatal	find-medic	GB	Find Medic
 manatal	founders-consulting-services	-	Founder Consulting
 manatal	freelancer-career	IN	ADV TECHMINDS
 manatal	genconnect	NL	GenConnect

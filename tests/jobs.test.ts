@@ -81,11 +81,15 @@ test("with one country chosen, only the sources of that country are asked", asyn
   const feeds = asked.filter((one) => !one.url.includes("githubusercontent"));
   assert.ok(feeds.length > 0);
   for (const { url } of feeds) {
-    assert.ok(kenya.some((employer) => url.includes(employer.slug)), `${url} is not an employer of Kenya's file`);
+    // A job page's host is asked for its robots file first, which names no employer.
+    if (!url.endsWith("/robots.txt")) assert.ok(kenya.some((employer) => asksFor(url, employer)), `${url} is not an employer of Kenya's file`);
   }
   // No public service covers Kenya, so none of another country is asked either.
   assert.deepEqual(hosts(asked).filter((host) => /europa|himalayas|teaching|taiwan/.test(host)), []);
 });
+
+// A slug holds the parts of a job page's address, such as its host and site, joined by "%2F".
+const asksFor = (url: string, employer: { slug: string }) => decodeURIComponent(employer.slug).split("/").every((part) => url.includes(part));
 
 function fixtureData(file: string): string {
   return fixture(join("..", "..", "data", file));
@@ -207,10 +211,10 @@ test("a search that runs out of time goes on where it stopped", async () => {
   assert.equal(second.report.total, first.report.total);
   // A system the first night did not get through goes on; one it got through starts again.
   const kenya = readEmployers(fixtureData("countries/KE.txt")).sort((one, other) => other.slug.length - one.slug.length);
-  const employerOf = (url: string) => kenya.find((employer) => url.includes(employer.slug))!;
-  const reached = new Set(first.asked.map((one) => employerOf(one.url)));
+  const employerOf = (url: string) => kenya.find((employer) => asksFor(url, employer))!;
+  const reached = new Set(first.asked.filter((one) => !one.url.endsWith("/robots.txt")).map((one) => employerOf(one.url)));
   const unfinished = new Set(kenya.filter((employer) => !reached.has(employer)).map((employer) => employer.system));
-  const again = second.asked.filter((one) => reached.has(employerOf(one.url)) && unfinished.has(employerOf(one.url).system) && !one.url.includes("page="));
+  const again = second.asked.filter((one) => !one.url.endsWith("/robots.txt") && reached.has(employerOf(one.url)) && unfinished.has(employerOf(one.url).system) && !one.url.includes("page="));
   assert.ok(unfinished.size > 0);
   assert.deepEqual(again, []);
 });

@@ -920,6 +920,7 @@ ashby	Juicebox	US	Juicebox
 ashby	julius	US	Julius AI
 ashby	junior	US	Junior AI
 ashby	junipersquare	US	Juniper Square
+ashby	kairos-project	US	Kairos
 ashby	kale	US	Kale
 ashby	kalshi	US	Kalshi
 ashby	kamino	US	Kamino
@@ -2647,7 +2648,6 @@ bamboohr	baldwinfamilyhealthcare	US	Family Health Care
 bamboohr	baldwinshell	US	Baldwin & Shell
 bamboohr	balfour	US	Balfour & Company
 bamboohr	ballandbuck	US	Ball and Buck
-bamboohr	ballardsllp	GB	Ballards LLP
 bamboohr	ballerinafarm	US	Ballerina Farm
 bamboohr	ballinger	US	ballinger
 bamboohr	bambi	US	bambi
@@ -4049,7 +4049,6 @@ bamboohr	elocpa	US	ELO CPA's & Advisors
 bamboohr	elutions	-	Elutions
 bamboohr	elyoninternational	US	Elyon International
 bamboohr	elystech	US	Elysian Technology
-bamboohr	embed	-	embed
 bamboohr	embeeusa	US	Embee Powered By Taber, LLC
 bamboohr	embracepathways	US	Embrace Pathways LLC
 bamboohr	emcllc	US	Energy Management Collaborative
@@ -5003,7 +5002,6 @@ bamboohr	iaula	US	IAU
 bamboohr	ibabel	US	IB Abel Inc
 bamboohr	ibex	US	IBEX Inc.
 bamboohr	ibis	US	Ibis Reproductive Health
-bamboohr	ibisgroup	RS	Ibis Group
 bamboohr	ibselectronicsgroup	-	IBS Electronics
 bamboohr	ibsi	US	Integral Building Systems, Inc
 bamboohr	ican	US	ICAN Children’s Therapy
@@ -5177,7 +5175,6 @@ bamboohr	itphr	US	ITPartners+
 bamboohr	ivueit	US	ivueit
 bamboohr	ivyacademychattanooga	US	Ivy Academy
 bamboohr	ivyexec	RS	Ivy Exec
-bamboohr	iwconnect	MK	IWConnect
 bamboohr	iworq	US	iWorQ Systems
 bamboohr	ixsystems	PH	ixsystems
 bamboohr	j2consultants	US	J2 Building Consultants
@@ -11253,7 +11250,6 @@ greenhouse	boulevardanimal	US	Boulevard Animal Hospital
 greenhouse	boundlesslearning	US	Boundless Learning
 greenhouse	bowa	US	BOWA
 greenhouse	boxinc	US	Box
-greenhouse	boxxe	GB	Boxxe Group
 greenhouse	bozzuto	US	Bozzuto
 greenhouse	bpcs	US	Blueprint Technologies
 greenhouse	bpd	US	BPD
@@ -11817,6 +11813,8 @@ greenhouse	dallasanimalclinicpc	US	Dallas Animal Clinic
 greenhouse	dandridgeanimal	US	Dandridge Animal Hospital
 greenhouse	danieloconnellssons	US	DOC
 greenhouse	danielshealth	US	Daniels Health
+greenhouse	darkhorseemergency	CA	Darkhorse Emergency
+greenhouse	darkhorseviz	-	Darkhorse Visualization
 greenhouse	darkwolfsolutions	US	Dark Wolf Solutions
 greenhouse	dashlane	-	Dashlane
 greenhouse	databricks	US	Databricks
@@ -12091,6 +12089,7 @@ greenhouse	encantopetclinic	US	Encanto Pet Clinic
 greenhouse	enchantedforest	US	Enchanted Forest Academy
 greenhouse	enco	US	Energize Colleges
 greenhouse	encora10	-	Encora
+greenhouse	encore	US	Encore
 greenhouse	encoura	US	Encoura
 greenhouse	endgamesystemsllc	US	Endgame Systems, LLC
 greenhouse	endless	US	Endless Foundation
@@ -12204,7 +12203,6 @@ greenhouse	expedition	US	Expedition Medicines
 greenhouse	expel	US	Expel
 greenhouse	experient	US	Experient
 greenhouse	experigreen	US	ExperiGreen
-greenhouse	exponentiale	GB	Exponential-e
 greenhouse	expressflooring	US	Express Flooring
 greenhouse	extend	US	Extend
 greenhouse	extrahopnetworks	US	ExtraHop
@@ -12346,7 +12344,6 @@ greenhouse	focusfinancialpartners	US	Focus Financial Partners
 greenhouse	foleyhoag	US	Foley Hoag LLP
 greenhouse	foliahealth	US	Folia Health
 greenhouse	follettsoftware	US	Follett Software, LLC
-greenhouse	footanstey	GB	Foot Anstey LLP
 greenhouse	foothillfarmsvh	US	Foothill Farms Veterinary Hospital
 greenhouse	forafinancial	US	Fora Financial
 greenhouse	forbes	US	Forbes
@@ -12527,6 +12524,7 @@ greenhouse	gma-architects	US	GMA Architects
 greenhouse	gmp	US	GMP
 greenhouse	goatgroup	US	GOAT Group
 greenhouse	godaddy	US	GoDaddy
+greenhouse	gofibre	US	GoFibre
 greenhouse	gofundme	US	GoFundMe
 greenhouse	goguardian	US	GoGuardian
 greenhouse	gojo	US	Gojo
@@ -12683,6 +12681,7 @@ greenhouse	heatwise	US	Heatwise
 greenhouse	hebrewpublic	US	Hebrew Public
 greenhouse	heliosservicepartners25	US	Helios HVACR Services
 greenhouse	heliosx	-	HeliosX
+greenhouse	helixinternationalgroup	GB	Helix International Group
 greenhouse	hellobackpack	US	Backpack Healthcare
 greenhouse	hellofresh	-	HelloFresh
 greenhouse	hellofreshprivate	US	Private Job Board
@@ -14264,7 +14263,7 @@ greenhouse	questdefensesystemssolutionsinc	US	Quest Defense Systems & Solutions,
 greenhouse	quick-release	US	Quick Release
 greenhouse	quickmeddiagnostic	US	Quickmed Diagnostic
 greenhouse	quidient	US	Quidient
-greenhouse	quilt	US	Quilt
+greenhouse	quilt	-	Quilt
 greenhouse	quince	US	Quince
 greenhouse	quinnevansarchitects	US	Quinn Evans
 greenhouse	quinstreet	US	QuinStreet
@@ -14330,6 +14329,7 @@ greenhouse	redwoodsoftware	-	Redwood Software
 greenhouse	referralsuseonly	-	Referral Board
 greenhouse	refeyn	GB	Refeyn Ltd
 greenhouse	reformation	US	Reformation
+greenhouse	reformuk	GB	Reform UK
 greenhouse	regent	US	Regent
 greenhouse	regentbank	US	Regent Bank
 greenhouse	regionalcenteroftheeastbay	US	Regional Center of the East Bay
@@ -22865,7 +22865,6 @@ manatal	dream-capital-financial	US	Dream Capital Financial
 manatal	dynamic-dental-staffing-solutions	US	Dynamic Dental Staffing Solutions
 manatal	ea-financial-2	US	EA Financial
 manatal	eagle-staffing-company	US	Eagle Staffing Company
-manatal	eagroup	MK	EA Group
 manatal	east-coast-aircraft	US	East Coast Aircraft
 manatal	ecp	ZA	Careers
 manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
@@ -23470,7 +23469,6 @@ manatal	zytek-medsearch	US	Zytek Medsearch
 personio	1nce	-	1NCE
 personio	360t	DE	360 Treasury Systems AG
 personio	accure	US	ACCURE
-personio	ads	DE	ads.jobs.personio.com
 personio	adsquare	DE	adsquare GmbH
 personio	ailylabs	ES	AilyLabs
 personio	arethia	-	Arethia
@@ -23478,7 +23476,6 @@ personio	attikon-finanz-ag	DE	Attikon AsseCon Assekuranzmakler GmbH
 personio	attocube-systems-ag	DE	attocube systems GmbH
 personio	avantpark	DE	Avantpark
 personio	aviloo-gmbh	AT	AVILOO GmbH
-personio	bodensteiner-gruppe	DE	Bodensteiner Gruppe
 personio	caely	NL	Caely
 personio	charlotte	DE	charlotte.jobs.personio.com
 personio	checkmk-gmbh	DE	Checkmk GmbH
@@ -23507,7 +23504,6 @@ personio	exolaunch	DE	EXOLAUNCH
 personio	felfel	CH	felfel.jobs.personio.com
 personio	fintus-gmbh	-	fintus GmbH
 personio	framos	HR	FRAMOS Technologies d.o.o
-personio	harmless-cic	GB	Harmless Cic
 personio	hatched-analytics	US	Hatched Analytics
 personio	heinloth	DE	HEINLOTH - the logistic experts
 personio	hemro	DE	Hemro Group
@@ -23518,16 +23514,13 @@ personio	innerspace	-	Innerspace
 personio	inspace	-	InSpace
 personio	invensity-group	-	INVENSITY Stellenportal
 personio	jdo-global	-	Jdo Global
-personio	katkin	GB	KatKin
 personio	kern-microtechnik	DE	Kern Microtechnik
 personio	knime	DE	KNIME GmbH
-personio	laerz-weiss	DE	Lärz & Weiß
-personio	laerz-weiss-pflege	DE	Lärz & Weiß Pflege GmbH
 personio	lantek	ES	Lantek
 personio	laserhub-gmbh	-	laserhub-gmbh.jobs.personio.com
 personio	linnworks	US	Linnworks, Inc
-personio	lw-therapie	DE	Lärz & Weiß Therapie
 personio	mamahealth	DE	Mamahealth
+personio	medmark	IE	Medmark
 personio	meiragtx	GB	MeiraGTx
 personio	metycle	-	Metycle
 personio	mirai	MX	Mirai
@@ -23546,6 +23539,7 @@ personio	output-sports	-	Output Sports
 personio	pagestreet-legal-solutions-gmbh	-	Pagestreet Legal Solutions
 personio	parking-solutions-deutschland-gmbh	DE	Parking Solutions Deutschland
 personio	proglove	DE	ProGlove
+personio	project-soar	US	Project Soar
 personio	proteros-biostructures-gmbh	DE	Proteros Biostructures GmbH
 personio	pulsegroup	-	Pulse Advertising
 personio	quantilope-gmbh	US	quantilope
@@ -23576,7 +23570,6 @@ personio	tupl	US	Tupl
 personio	turbalabs	DE	Turba Labs
 personio	umotif	US	umotif.jobs.personio.com
 personio	usaeddyson	US	eddyson US inc.
-personio	vereinigte-kapselfabriken	US	Vereinigte Kapselfabriken
 personio	visiolab	US	VisioLab GmbH
 personio	vmray-gmbh	US	VMRay GmbH
 personio	wefix	US	WeFix Appliance
@@ -23950,7 +23943,6 @@ pinpoint	chestelmrehab	US	Chestelm Health & Rehabilitation Center
 pinpoint	ci-designinc	US	Ci Design, Inc.
 pinpoint	clareps	US	Chuck Latham Associates
 pinpoint	clearview	US	Clearview AI
-pinpoint	cms2	US	CMS2
 pinpoint	cnps	US	California Native Plant Society
 pinpoint	company	GB	Company
 pinpoint	compasshealthnetwork	US	Compass Health Network
@@ -23960,6 +23952,7 @@ pinpoint	confluence	CA	Confluence Technologies
 pinpoint	contegosearch	-	Contego
 pinpoint	continentalserves	US	Continental Services
 pinpoint	convexin	GB	Convex Insurance
+pinpoint	cooplands-bakery	GB	Cooplands Bakery
 pinpoint	corston	-	Corston Architectural Detail
 pinpoint	cottonholdings	US	Cotton Holdings
 pinpoint	crisissupport	US	Crisis Support Services of Alameda County
@@ -23971,6 +23964,7 @@ pinpoint	dains	GB	Dains
 pinpoint	daniella	GB	Daniella Mogilner
 pinpoint	davies	GB	Davies
 pinpoint	dazn	-	DAZN
+pinpoint	deister	-	deister UK
 pinpoint	dermavant	-	Dermavant Sciences
 pinpoint	designline	US	Design Line Construction
 pinpoint	digitalscience	GB	Digital Science
@@ -24031,6 +24025,7 @@ pinpoint	hankookn	US	Hankook
 pinpoint	harnham	US	Harnham
 pinpoint	hcbrands	US	HC Brands
 pinpoint	headkount	US	Headkount
+pinpoint	headlandarchaeology	US	Headland Archaeology
 pinpoint	heapy	US	HEAPY
 pinpoint	heffernan	US	Heffernan Insurance Brokers
 pinpoint	helpinghands	GB	Helping Hands Homecare
@@ -24139,9 +24134,7 @@ pinpoint	performanceautomotive	US	Performance Automotive Network
 pinpoint	pflugerarchitects	US	Pfluger Architects
 pinpoint	phoenixchamber	US	Greater Phoenix Chamber
 pinpoint	pinnbank	US	Pinnacle Bank/Bank of Colorado
-pinpoint	plessey	US	Plessey Semiconductors
 pinpoint	pmaconsultants	US	PMA Consultants
-pinpoint	portakabin	GB	Portakabin
 pinpoint	portnox	US	Portnox
 pinpoint	premier-roofing	US	Premier Roofing Company
 pinpoint	premiumlinguisticservices	GB	Premium Linguistic Services
@@ -24173,6 +24166,7 @@ pinpoint	ruttermills	US	Rutter Mills, LLP
 pinpoint	rwdi	-	RWDI
 pinpoint	rxsight	US	RxSight Inc.
 pinpoint	safeguardlaw	US	Safeguard Law Group, PLLC.
+pinpoint	safestore	GB	Safestore
 pinpoint	sagentia	GB	Sagentia
 pinpoint	saintbernard	US	Saint Bernard
 pinpoint	samsara	US	Samsara
@@ -24738,6 +24732,7 @@ successfactors	leggettplatt	US	Leggett & Platt Incorporated
 successfactors	lidlstiftuP2	-	Lidl
 successfactors	lightsourc	-	Lightsource Holdings 2 Limited
 successfactors	LiMySLive	-	Liebherr-International S.A.
+successfactors	london-government	-	Transport for London
 successfactors	losangel01	US	Los Angeles Unified School District
 successfactors	Lotus	BE	LOTUS BAKERIES CORPORATE NV
 successfactors	mahleinter	-	MAHLE International GmbH
@@ -27330,7 +27325,6 @@ zoho	martenlaw.zohorecruit.com	US	Marten Law
 zoho	mascmedical.zohorecruit.com	US	MASC Medical
 zoho	masstechllc.zohorecruit.com	US	Mass Tech LLC
 zoho	matrixhomecare.zohorecruit.com	US	Matrix Home Care, LLC
-zoho	maxbet.zohorecruit.eu	BA	Max Bet
 zoho	maxhirerecruiting.zohorecruit.com	US	AutoMax Recruiting
 zoho	mbctg.zohorecruit.com	US	MBC TECHNOLOGY GROUP INC
 zoho	mbridgesolutions.zohorecruit.com	US	mBridge Solutions

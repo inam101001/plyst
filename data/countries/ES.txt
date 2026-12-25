@@ -875,7 +875,6 @@ pinpoint	dazn	-	DAZN
 pinpoint	ebiquity	-	Ebiquity
 pinpoint	esss	BR	ESSS
 pinpoint	forterro	-	Forterro
-pinpoint	frasers-group	US	Frasers Group
 pinpoint	gig	-	Gaming Innovation Group
 pinpoint	gloryglobal	-	GLORY
 pinpoint	infor	-	Infor
@@ -1073,7 +1072,7 @@ successfactors	LBI	US	Lyondell Basell North America
 successfactors	lidlstiftuP2	-	Lidl
 successfactors	lightsourc	-	Lightsource Holdings 2 Limited
 successfactors	LiMySLive	-	Liebherr-International S.A.
-successfactors	london-government	ES	Transport for London
+successfactors	london-government	-	Transport for London
 successfactors	lopesan	ES	INTERHOTELERA ESPAÑOLA SA
 successfactors	Lotus	BE	LOTUS BAKERIES CORPORATE NV
 successfactors	mahleinter	-	MAHLE International GmbH

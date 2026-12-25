@@ -106,24 +106,34 @@ for (const { id, followedOnly } of SYSTEMS) {
 // Words ads put where a city belongs.
 const NOT_A_CITY = /^(branch|campus|cent(er|re)|corporate|field ?based|office|site|store|team|warehouse|plant)$/;
 
-// City names, learnt from the ads that name both a city and a country.
-const seen = new Map<string, Map<string, number>>();
-for (const { rows } of slices) {
-  for (const row of rows) {
-    if (!isCode(row.country_iso) || !row.location) continue;
-    const city = bareName(segments(row.location)[0] ?? "");
-    // A name that is itself a country or region is never a city.
-    if (city.length < 3 || /\d/.test(city) || NOT_A_CITY.test(city) || whereIs(city).countries.length || whereIs(city).anywhere) continue;
-    const countries = seen.get(city) ?? new Map<string, number>();
-    countries.set(row.country_iso, (countries.get(row.country_iso) ?? 0) + 1);
-    seen.set(city, countries);
+// City names, learnt from the ads that name both a city and a country. The systems with feeds decide
+// every name they know well: the job pages' many ads from a few countries would otherwise make
+// Manchester or Derby too doubtful to read. The job pages only add names.
+type Seen = Map<string, Map<string, number>>;
+function learn(from: typeof slices): Seen {
+  const seen: Seen = new Map();
+  for (const { rows } of from) {
+    for (const row of rows) {
+      if (!isCode(row.country_iso) || !row.location) continue;
+      const city = bareName(segments(row.location)[0] ?? "");
+      // A name that is itself a country or region is never a city.
+      if (city.length < 3 || /\d/.test(city) || NOT_A_CITY.test(city) || whereIs(city).countries.length || whereIs(city).anywhere) continue;
+      const countries = seen.get(city) ?? new Map<string, number>();
+      countries.set(row.country_iso, (countries.get(row.country_iso) ?? 0) + 1);
+      seen.set(city, countries);
+    }
   }
+  return seen;
 }
+const FEEDS = new Set(["greenhouse", "lever", "ashby", "workable", "recruitee", "personio", "teamtailor", "manatal"]);
+const total = (countries: Map<string, number>) => [...countries.values()].reduce((sum, n) => sum + n, 0);
+const feeds = learn(slices.filter((slice) => FEEDS.has(slice.system)));
+const seen = learn(slices);
+for (const [city, countries] of feeds) if (total(countries) >= 5) seen.set(city, countries);
 const cities: Cities = new Map(
   [...seen].flatMap(([city, countries]): [string, string][] => {
-    const total = [...countries.values()].reduce((sum, n) => sum + n, 0);
     const [country, most] = [...countries].sort((a, b) => b[1] - a[1])[0]!;
-    return total >= 5 && most / total >= 0.8 ? [[city, country]] : [];
+    return total(countries) >= 5 && most / total(countries) >= 0.8 ? [[city, country]] : [];
   }),
 );
 
@@ -131,7 +141,7 @@ for (const { system: id, rows, slugs } of slices) {
   for (const row of rows) {
     const found = detect(row.url);
     const slug = found?.system === id ? found.slug : slugs.get(URL.parse(row.url)?.hostname ?? "") ?? slugs.get(row.company ?? "");
-    if (!slug || !/^[\w.%-]+$/.test(slug) || isSampleBoard(id, slug)) continue;
+    if (!slug || !/^[\w.%-]+$/.test(slug) || slug === "embed" || isSampleBoard(id, slug)) continue;
     const job = jobFrom(
       { id: "", title: "", url: row.url, places: [row.location ?? ""], mode: row.is_remote ? "remote" : null },
       id, "", null, cities,

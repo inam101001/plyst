@@ -100,7 +100,7 @@ ashby	join9am	US	9amHealth
 ashby	julius	US	Julius AI
 ashby	Junction	US	Junction
 ashby	justplay-gmbh	DE	JustPlay GmbH
-ashby	kairos-project	-	Kairos
+ashby	kairos-project	US	Kairos
 ashby	kamino	US	Kamino
 ashby	Kastle	US	Kastle
 ashby	keenable	US	Keenable.ai
@@ -1527,7 +1527,7 @@ bamboohr	issgh	-	ISS Group Holdings Limited
 bamboohr	isth	-	isth
 bamboohr	itadltd	GB	Itad Ltd
 bamboohr	itx	-	ITX Corp
-bamboohr	iwconnect	MK	IWConnect
+bamboohr	iwconnect	-	IWConnect
 bamboohr	iwpr	-	iwpr
 bamboohr	ixsystems	PH	ixsystems
 bamboohr	jackrabbit	-	Jackrabbit Technologies
@@ -3054,7 +3054,6 @@ greenhouse	acilearning	US	ACI Learning
 greenhouse	acsjobs	-	Acrisure Cyber Services
 greenhouse	act1federal	US	ACT1 Federal
 greenhouse	actblue	-	ActBlue
-greenhouse	adaptivebiotechnologies	US	Adaptive Biotechnologies
 greenhouse	advohealth	GB	Advo Health
 greenhouse	aegissortation	US	Aegis Sortation
 greenhouse	aegisventures	US	Aegis Ventures
@@ -3149,7 +3148,6 @@ greenhouse	aweber	US	AWeber
 greenhouse	axios	US	Axios
 greenhouse	axisteletherapy	US	AXIS Teletherapy
 greenhouse	axle	US	Axle
-greenhouse	axogen	US	Axogen
 greenhouse	aypapower	US	Aypa Power
 greenhouse	b12	-	B12
 greenhouse	banza	US	Banza
@@ -3647,7 +3645,6 @@ greenhouse	mesh	US	Mesh
 greenhouse	metalab	-	Metalab
 greenhouse	methodcommunications	US	Method Communications
 greenhouse	metrostarsystems	US	MetroStar
-greenhouse	metroveincenters	US	Metro Vein Centers
 greenhouse	midihealth	US	Midi Health
 greenhouse	mindsquareag	DE	mindsquare AG
 greenhouse	minio	-	MinIO
@@ -3893,7 +3890,6 @@ greenhouse	rootstocklabsltd	-	RootstockLabs Ltd.
 greenhouse	rubrik	-	Rubrik Job Board
 greenhouse	rzero	-	R-Zero
 greenhouse	saasgroup	-	saas.group
-greenhouse	sagecorps	-	Sage Corps Program Applications
 greenhouse	saildroneinc	US	Saildrone
 greenhouse	salesmsg	-	Salesmsg
 greenhouse	samsara	US	Samsara
@@ -5709,7 +5705,7 @@ personio	pleil-gmbh	DE	Pleil GmbH
 personio	poop	GB	poop.jobs.personio.com
 personio	primaveralife	-	PRIMAVERA
 personio	probis-software-gmbh	-	PROBIS
-personio	project-soar	-	Project Soar
+personio	project-soar	US	Project Soar
 personio	ptg	DE	Prof. Thome Gruppe
 personio	ptg-consulting	-	PTG Consulting AG
 personio	pulpo-wms	DE	Pulpo Wms
@@ -5878,7 +5874,6 @@ pinpoint	onlineriver	US	Online River
 pinpoint	oxfordeconomics	-	Oxford Economics
 pinpoint	paretohealth	-	ParetoHealth
 pinpoint	pexcard	-	PEX
-pinpoint	pod-point	GB	Pod
 pinpoint	polishedtalentgroup	US	Polished Talent Group
 pinpoint	portnox	US	Portnox
 pinpoint	priorygroup	US	Priory
