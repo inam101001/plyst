@@ -170,3 +170,24 @@ test("a source that asks for wider spacing in its robots file is given it", asyn
   await system("breezy")!.read(net, "two");
   assert.ok(waits.some((ms) => ms > 8_000), String(waits));
 });
+
+const served = (body: string) => recorded((url) => (url.endsWith("robots.txt") ? undefined : { status: 200, body }));
+const quoted = (value: unknown) => JSON.stringify(value).replaceAll('"', "\\x22");
+
+test("where a list holds no words, the ad is read from the job's own page", async () => {
+  const pages: [string, string, string, string][] = [
+    ["gupy", "shopper", "https://shopper.gupy.io/jobs/7", `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { job: { description: "<p>Guard the desk.</p>" } } } })}</script>`],
+    ["zoho", "acme.zohorecruit.com", "https://acme.zohorecruit.com/jobs/Careers/7", `<script>var jobs = JSON.parse('${quoted([{ id: "7", Job_Description: "<p>Guard the desk.</p>" }]).replaceAll("/", "\\/")}');</script>`],
+    ["breezy", "acme", "https://acme.breezy.hr/p/7", `<div class="description"><div><p>Guard the desk.</p></div></div><div class="apply">Apply now</div>`],
+    ["jazzhr", "acme", "https://acme.applytojob.com/apply/jobs/details/7", `<div class="job_description"><p>Guard the desk.</p></div><div id="how_to_apply">Apply now</div>`],
+  ];
+  for (const [id, slug, url, body] of pages) {
+    assert.equal(await adText(served(body).net, { url, origin: `${id}/${slug}`, id: "7" }), "Guard the desk.", id);
+  }
+});
+
+test("an ad's address on another host is not read as the employer's", async () => {
+  const { net, asked } = served("<div class=\"description\">Elsewhere</div>");
+  assert.equal(await system("breezy")!.ad!(net, "acme", { id: "7", url: "https://example.com/p/7" }), null);
+  assert.deepEqual(asked, []);
+});

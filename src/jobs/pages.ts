@@ -41,6 +41,24 @@ export function assigned<T>(source: string, marker: RegExp): T {
   throw unreadable();
 }
 
+/** The inside of the element of this class, up to its own closing tag. */
+function inside(html: string, name: string): string | null {
+  const open = new RegExp(`<div class="${name}"[^>]*>`).exec(html);
+  if (!open) return null;
+  const start = open.index + open[0].length;
+  let depth = 1;
+  for (const tag of html.slice(start).matchAll(/<div\b|<\/div>/g)) {
+    depth += tag[0] === "</div>" ? -1 : 1;
+    if (!depth) return html.slice(start, start + tag.index);
+  }
+  return null;
+}
+
+/** A job's own page, only where it lies on the employer's host: the address came from outside. */
+const own = async (net: Net, host: string, url: string) => (url.startsWith(`https://${host}/`) ? page(net, url) : null);
+
+const nextData = <T>(body: string) => assigned<{ props?: { pageProps?: T } }>(body, /<script id="__NEXT_DATA__"[^>]*>/).props?.pageProps;
+
 // A long list is read this many pages deep; the rest stays unread and nothing is called gone.
 const MOST_PAGES = 30;
 
@@ -121,7 +139,7 @@ const gupy: System = {
     type Posting = { id: number; title: string; workplace?: { workplaceType?: string; address?: { city?: string; state?: string; country?: string } } };
     const [name] = parts(slug, PART) as [string];
     const body = await page(net, `https://${name}.gupy.io/`);
-    const props = assigned<{ props?: { pageProps?: { jobs?: unknown; careerPage?: { name?: string } } } }>(body, /<script id="__NEXT_DATA__"[^>]*>/).props?.pageProps;
+    const props = nextData<{ jobs?: unknown; careerPage?: { name?: string } }>(body);
     return list<Posting>(props?.jobs).map((job) => {
       const at = job.workplace?.address;
       return {
@@ -131,7 +149,21 @@ const gupy: System = {
       };
     });
   },
+  async ad(net, slug, job) {
+    const [name] = parts(slug, PART) as [string];
+    const body = await own(net, `${name}.gupy.io`, job.url);
+    if (!body) return null;
+    const posting = nextData<{ job?: Record<string, unknown> }>(body)?.job;
+    const said = ["description", "responsibilities", "prerequisites", "relevantExperiences"].map((field) => posting?.[field]);
+    return said.filter((part) => typeof part === "string").join("<br>") || null;
+  },
 };
+
+const ESCAPES: Record<string, string> = { b: "\b", f: "\f", n: "\n", r: "\r", t: "\t" };
+/** The value of a script's quoted string. */
+const unescaped = (quoted: string) =>
+  quoted.replace(/\\(?:x([0-9a-f]{2})|u([0-9a-f]{4})|([\s\S]))/gi, (_, byte: string, unit: string, char: string) =>
+    char === undefined ? String.fromCharCode(parseInt(byte ?? unit, 16)) : (ESCAPES[char] ?? char));
 
 const ZOHO = /^[\w-]+\.zohorecruit\.(com|eu|in|jp|sa|ca|com\.au)$/i;
 const zoho: System = {
@@ -155,6 +187,15 @@ const zoho: System = {
       id: String(job.id), title: job.Posting_Title || job.Job_Opening_Name || "", url: `https://${host}/jobs/${site}/${job.id}`,
       places: [words(job.City, job.State, job.Country)], mode: job.Remote_Job ? ("remote" as const) : null, ad: job.Job_Description,
     }));
+  },
+  // A job's own page assigns it as an escaped string, and says more than the list does.
+  async ad(net, slug, job) {
+    const [host] = parts(slug.includes("%2F") ? slug : joined(slug, "Careers"), ZOHO, PART) as [string, string];
+    const body = await own(net, host, job.url);
+    const script = body && /var jobs = JSON\.parse\('((?:\\.|[^'\\])*)'\)/.exec(body);
+    if (!script) return null;
+    const found = list<{ id?: string; Job_Description?: string }>(assigned(unescaped(script[1]!), /^/));
+    return (found.find((one) => String(one.id) === job.id) ?? found[0])?.Job_Description ?? null;
   },
 };
 
@@ -206,6 +247,11 @@ const breezy: System = {
       };
     });
   },
+  async ad(net, slug, job) {
+    const [name] = parts(slug, PART) as [string];
+    const body = await own(net, `${name}.breezy.hr`, job.url);
+    return body && inside(body, "description");
+  },
 };
 
 const jazzhr: System = {
@@ -223,6 +269,11 @@ const jazzhr: System = {
       const place = all(row, "td")[1] ?? "";
       return [{ id: link[1]!, title: text(link[2]!), url: `https://${name}.applytojob.com/apply/jobs/details/${link[1]}`, places: [text(place.replace(/<[^>]*>/g, " "))] }];
     });
+  },
+  async ad(net, slug, job) {
+    const [name] = parts(slug, PART) as [string];
+    const body = await own(net, `${name}.applytojob.com`, job.url);
+    return body && inside(body, "job_description");
   },
 };
 

@@ -29,6 +29,7 @@ const SPACING: Record<string, number> = {
   "service.gov.uk": 500,
   "manatal.com": 500,
   "githubusercontent.com": 50,
+  "myworkdayjobs.com": 1_000,
   "gc.ca": 5_000, // Job Bank's robots file asks for this
   // About 800 requests at five a second were refused; over a thousand at one a second were not.
   "personio.de": 1_000,
@@ -48,6 +49,9 @@ const MOST_UNPACKED = 200_000_000;
 // The longest a request made outside a search, such as for a pasted link, waits out a refusal.
 const LONGEST_WAIT_OUTSIDE = 60_000;
 
+// Job Bank resets a connection that names no protocol, and node names none of its own accord.
+const HTTP1 = { ALPNProtocols: ["http/1.1"] };
+
 /** `send` is node's https.request, or in a test one that reaches a local server. */
 export const transport = (send: typeof request = request, most = MOST_UNPACKED): Transport => (url, ask) =>
   new Promise((resolve, reject) => {
@@ -55,6 +59,7 @@ export const transport = (send: typeof request = request, most = MOST_UNPACKED):
       if (isBlocked(address)) return reject(new BlockedError(address));
       const call = send(address, {
         method: ask.method ?? "GET",
+        ...HTTP1,
         headers: { "user-agent": "plyst/0.1 (desktop job search)", "accept-encoding": "gzip, deflate, br", ...ask.headers },
         signal: AbortSignal.timeout(ask.timeoutMs ?? 30_000),
       }, (answer) => {
