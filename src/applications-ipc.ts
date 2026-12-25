@@ -42,7 +42,8 @@ export function said(settings: Settings) {
 /** Takes out of the data file what was deleted and no longer has an Undo to press. */
 export function purge(store: Store): void {
   if (store.lookingOnly) return;
-  for (const entry of gone(read(store))) store.remove(entry.id);
+  // The writing page's drafts go with their application, so they are listed here as well.
+  for (const entry of gone(store.list(undefined, "data"))) store.remove(entry.id);
 }
 
 export function openApplications(options: {

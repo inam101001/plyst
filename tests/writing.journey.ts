@@ -183,6 +183,31 @@ test("by hand, without an AI: the person's own words need no proof, the country'
   }
 });
 
+// An application the person deletes takes what was written for it along.
+test("a deleted application leaves no CV or letter behind", { timeout: 60_000 }, async () => {
+  const made = prepare(latin);
+  let { app, page } = await write(made);
+  const drafts = () => {
+    const store = Store.open(join(made.folder, "data", "plyst.db"), "journey");
+    const found = store.list("draft").length;
+    store.close();
+    return found;
+  };
+  try {
+    await box(page, "w:pages").selectOption("1");
+    await app.close();
+    assert.equal(drafts(), 1);
+    ({ app, page } = await open(made.folder));
+    await page.evaluate((id) => window.plystHost.applications("bin", { id }), made.job);
+    await app.close();
+    // Taken out at the start after the deletion, once there is no Undo left to press.
+    ({ app, page } = await open(made.folder));
+  } finally {
+    await app.close();
+  }
+  assert.equal(drafts(), 0);
+});
+
 test("a job whose country is not clear is asked about, and then the date of birth that country expects", { timeout: 60_000 }, async () => {
   const made = prepare(latin, "Remote", false);
   const { app, page } = await write(made);

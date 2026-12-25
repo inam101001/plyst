@@ -161,8 +161,10 @@ export class Profile {
     this.#drop(new Set([String(id)]));
   }
 
-  /** A fact the person typed. False when nothing that names it is filled in. */
-  /** `apart` marks a sentence of a letter saved as a fact, which a CV lists only when ticked. */
+  /**
+   * A fact the person typed. False when nothing that names it is filled in. `apart` marks a sentence of
+   * a letter saved as a fact, which a CV lists only when ticked.
+   */
   add(type: unknown, given: Partial<Record<Part, unknown>>, apart = false): boolean {
     const own = isFactType(type) ? values(type, given) : null;
     if (!own) return false;
