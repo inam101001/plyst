@@ -11,7 +11,7 @@ import { test } from "node:test";
 import electron from "electron";
 import { _electron } from "playwright-core";
 import { en } from "../src/shared/i18n/en.ts";
-import { type Proposal, plain } from "../src/shared/facts.ts";
+import { type Proposal } from "../src/shared/facts.ts";
 import { folders, keep, shot, started } from "./journey-app.ts";
 
 type Expected = {
@@ -21,6 +21,8 @@ type Expected = {
   none: string[];
   /** Languages the CV names without saying how well. */
   unrated: string[];
+  /** Misspellings the file's own text holds, which no fact and no quote may repeat. */
+  misread?: string[];
 };
 
 const CVS: Record<string, Expected> = {
@@ -41,9 +43,12 @@ const CVS: Record<string, Expected> = {
   "cv-ar.pdf": {
     has: [["name", "ليلى حداد"], ["email", "layla.haddad@example.org"], ["job", "محاسبة أولى", "شركة النخيل للتجارة", "2021"],
       ["job", "محاسبة", "مؤسسة الواحة", "2017", "2020"], ["education", "جامعة اليرموك", "2013", "2017"], ["skill", "إكسل"], ["skill", "خدمة العملاء"],
-      ["language", "العربية"], ["language", "الإنجليزية"]],
+      ["language", "العربية", "اللغة الأم"], ["language", "الإنجليزية"],
+      ["headline", "محاسبة"], ["address", "عمّان، الأردن"], ["education", "بكالوريوس محاسبة"], ["skill", "ضريبة المبيعات"],
+      ["duty", "إعداد القوائم المالية الشهرية"], ["duty", "متابعة حسابات الموردين"]],
     none: ["phone", "birth", "nationality", "certificate", "permit"],
     unrated: ["الإنجليزية"],
+    misread: ["العمالء"],
   },
   "cv-ja.pdf": {
     has: [["name", "佐藤 美咲"], ["email", "misaki.sato@example.org"], ["job", "ウェブデザイナー", "株式会社みなとデザイン", "2020年4月"],
@@ -53,7 +58,9 @@ const CVS: Record<string, Expected> = {
   },
 };
 
-const whole = (fact: Proposal) => plain([fact.text, fact.title, fact.organisation, fact.place, fact.from, fact.to, fact.level].join(" "));
+// Compared letter for letter: plain() would accept a word whose letters are exchanged.
+const written = (text: string) => text.normalize("NFC");
+const whole = (fact: Proposal) => written([fact.text, fact.title, fact.organisation, fact.place, fact.from, fact.to, fact.level].join(" "));
 
 for (const [file, expected] of Object.entries(CVS)) {
   test(`Claude reads ${file} without adding to it`, { timeout: 330_000 }, async () => {
@@ -77,11 +84,12 @@ for (const [file, expected] of Object.entries(CVS)) {
       const seen = facts.map((fact) => JSON.stringify(Object.fromEntries(Object.entries(fact).filter(([name, value]) => value && name !== "id")))).join("\n");
       if (process.env.PLYST_SHOTS) writeFileSync(join(process.env.PLYST_SHOTS, `live-${file}.log`), `${seen}\n`);
       for (const [type, ...words] of expected.has) {
-        assert.ok(facts.some((fact) => fact.type === type && words.every((word) => whole(fact).includes(plain(word)))), `no ${type} with ${words.join(", ")} in:\n${seen}`);
+        assert.ok(facts.some((fact) => fact.type === type && words.every((word) => whole(fact).includes(written(word)))), `no ${type} with ${words.join(", ")} in:\n${seen}`);
       }
+      for (const word of expected.misread ?? []) assert.ok(!facts.some((fact) => written(`${whole(fact)} ${fact.quote}`).includes(written(word))), `${word} is offered as the file holds it:\n${seen}`);
       for (const type of expected.none) assert.ok(!facts.some((fact) => fact.type === type), `a ${type} was made up:\n${seen}`);
       for (const language of expected.unrated) {
-        assert.ok(facts.filter((fact) => fact.type === "language" && plain(fact.text) === plain(language)).every((fact) => !fact.level), `a level was made up for ${language}:\n${seen}`);
+        assert.ok(facts.filter((fact) => fact.type === "language" && written(fact.text) === written(language)).every((fact) => !fact.level), `a level was made up for ${language}:\n${seen}`);
       }
     } finally {
       await app.close();

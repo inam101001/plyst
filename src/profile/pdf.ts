@@ -24,7 +24,8 @@ export function line(pieces: Piece[]): string {
     from = to;
   }
   // The joined form of lam and alef arrives with its two letters exchanged. After the article this
-  // is certain, so it is put right; elsewhere the two orders are both real words.
+  // is certain before a hamza form, so it is put right. Elsewhere, and before a plain alef, both orders
+  // are real words, so the AI that reads the text is told to spell them.
   return ordered.map((piece) => piece.str).join("").replace(/\u0627([\u0623\u0625\u0622])\u0644/g, "\u0627\u0644$1");
 }
 

@@ -48,7 +48,7 @@ test("a value the CV does not state is left out, and what it states is kept as w
     fact("language", { text: "الإنجليزية", level: "C1" }),
     // The joined lam and alef can arrive in either order; the person still sees the word spelled right.
     fact("email", { text: "layla.haddad@example.org", quote: "البريد الإلكتروني" }),
-    // Outside the article the two letters stay as the file holds them, and the value still matches.
+    // Outside the article the file's text keeps the two letters exchanged; the value spelled right still matches it.
     fact("skill", { text: "خدمة العملاء" }),
     fact("phone", { text: "+962 7 9000 0000" }),
     fact("hobby", { text: "محاسبة" }),
