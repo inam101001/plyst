@@ -1,0 +1,103 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	3E	GB	3E
+ashby	acentecom	-	Acentecom
+ashby	anyone-ai	-	Anyone AI
+ashby	Cambly	-	Cambly
+ashby	camunda	-	Camunda
+ashby	codeway	ES	Codeway
+ashby	dash0	US	Dash0
+ashby	docplanner	ES	Docplanner
+ashby	drivewealth	US	DriveWealth
+ashby	everai	-	EverAI
+ashby	fal-ai	US	fal
+ashby	hercules	-	Hercules
+ashby	kimarutalent	US	KIMARU Talent
+ashby	lilt-production	-	LILT (Production)
+ashby	livekit	US	LiveKit
+ashby	notabene	US	Notabene
+ashby	oakslab	CZ	OAK'S LAB
+ashby	pencil	-	Pencil
+ashby	percona	-	Percona
+ashby	pointr	US	Pointr
+ashby	polygon-labs	US	Polygon Labs
+ashby	pragmatike	-	Pragmatike
+ashby	sensor-tower	-	Sensor Tower
+ashby	socialscout	-	Social Scout
+ashby	supabase	US	Supabase
+ashby	vClusterLabs	US	vCluster Labs
+ashby	wetravel	-	WeTravel
+ashby	xds	-	XDS
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	akuity	US	Akuity
+greenhouse	alpaca	-	Alpaca
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	axios	US	Axios
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	-	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	edb	-	EDB
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	gostudent	-	GoStudent
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	kayzen	-	Kayzen
+greenhouse	minio	-	MinIO
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
+greenhouse	sezzle	-	Sezzle
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
+greenhouse	tripledotstudios	-	Tripledot Studios
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	-	Zenrows
+lever	blue	US	BlueCloud Services, Inc.
+lever	commencis	TR	Commencis
+lever	dataroid	TR	Dataroid
+lever	getmidas	TR	Midas
+lever	insiderone	-	Insider One
+lever	jetsupport	US	Jet Support Services, Inc.
+lever	lionbridge	-	Lionbridge
+lever	manaycpa.com	TR	Manay CPA
+lever	picus	US	Picus
+lever	swapcard	-	Swapcard
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+personio	gambit	DE	Gambit Consulting GmbH
+recruitee	aegirmarine	-	AEGIR-Marine
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	kodland	-	Kodland
+recruitee	obilet	TR	Obilet
+recruitee	saga	NL	Saga
+recruitee	tbibank	BG	tbi bank
+recruitee	tgs	-	TransPerfect
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	ogretmenbulun	TR	ÖğretmenBulun
+teamtailor	ssiamrecruitment-1737448169	-	Ssiam Recruitment
+teamtailor	stratosasia-1740739088	-	Stratos Asia
+teamtailor	teamblue	-	team.blue Global
+teamtailor	tribebuilders	-	Tribe Wellness
+workable	avomind	-	Avomind
+workable	azeus-convene	-	Azeus Convene
+workable	biomapas	-	Biomapas
+workable	chaingpt	-	ChainGPT
+workable	commercial-lending	US	World Business Lenders, LLC
+workable	crossbordertalents	-	Cross Border Talents
+workable	crystalia-glass	-	Crystalia Glass
+workable	cxg	-	CXG
+workable	fairmoney	-	FairMoney
+workable	homa-games	FR	Homa
+workable	intellecthq	-	Intellect
+workable	laba	-	Laba Group
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	pulsegames	TR	Pulse Games
+workable	ratehawk	-	RateHawk
+workable	toloka-ai	US	Mindrift
+workable	valutico-2	-	Valutico
+workable	volga-partners	-	Volga Partners

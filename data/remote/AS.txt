@@ -1,0 +1,4 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+lever	lyrahealth	US	Lyra Health
+workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com

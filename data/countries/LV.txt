@@ -1,0 +1,213 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	burga	LT	BURGA
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	everfield	-	Everfield
+ashby	Levelpath	US	Levelpath
+ashby	microagi	DE	microagi
+ashby	Ouster	US	Ouster
+ashby	parasail	US	Parasail
+ashby	percona	-	Percona
+ashby	phrase	-	Phrase
+ashby	prefect	US	Prefect
+ashby	rain	US	Rain
+ashby	rescale	US	Rescale
+ashby	toogeza	UA	Toogeza
+ashby	velocity	-	Velocity
+ashby	verda	FI	Verda
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	aidocmedical	IL	Aidoc
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alpaca	-	Alpaca
+greenhouse	altamiratechnologies	UA	Altamira.ai
+greenhouse	amperon	-	Amperon
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	atariinc	-	Atari, Inc.
+greenhouse	benjamin	-	Benjamin
+greenhouse	bidease	-	Bidease
+greenhouse	boomilp	-	Boomi
+greenhouse	bvnk	-	BVNK
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	castaigroupinc	-	Cast AI
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	clariness	-	Clariness
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	cognite	-	Cognite - AI for Industry
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	constructorknowledg	-	Constructor Knowledge
+greenhouse	coreweaveu	-	CoreWeave Europe
+greenhouse	e2openllc	-	e2open
+greenhouse	easyship	-	Easyship
+greenhouse	ebury	-	Ebury
+greenhouse	edb	-	EDB
+greenhouse	edgewisetherapeutics	US	Edgewise Therapeutics
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	eqtpartners	-	EQT Group
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	fgsglobal	-	FGS Global
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	globalaccelerator	-	Global Accelerator
+greenhouse	gocardless	-	GoCardless
+greenhouse	goodman	-	Goodman
+greenhouse	gradle	-	Gradle Technologies
+greenhouse	greynoiseintelligence	US	GreyNoise Intelligence
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	highradius	IN	HighRadius
+greenhouse	imc	-	IMC
+greenhouse	incadigitalinc	US	Inca Digital, Inc.
+greenhouse	indiecampers	-	Indie Campers
+greenhouse	indiecampers-linkedin	-	Indie Campers | LinkedIn
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	justmarkets_tech	-	JustMarkets Tech
+greenhouse	jwp	-	JWX
+greenhouse	kimchi	-	Kimchi
+greenhouse	microblink	US	Microblink
+greenhouse	netcracker	-	Netcracker
+greenhouse	nix	UA	N-iX
+greenhouse	nlighten	-	nLighten
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawnee	-	Dunder Mifflin
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	pleased	-	Pleased Technologies
+greenhouse	polyai	US	PolyAI
+greenhouse	protonai	US	Proton.ai
+greenhouse	radianarc	-	Radian Arc
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	skdse	DE	STARK (STARK Defence)
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	toloka	US	Toloka
+greenhouse	ubiquiti	-	Ubiquiti
+greenhouse	vetto	-	Vetto
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wolt	-	Wolt - English
+greenhouse	wpp	-	WPP
+lever	aleph	-	Aleph
+lever	global-cxm	-	Global Commissioning
+lever	ircagroup	-	Irca Group
+lever	quantco-	US	QuantCo
+lever	seb	-	SEB
+lever	tsmg	-	TSMG
+lever	volta-medical	FR	Volta Medical
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	aida-projektai-mb	-	AIDA Recruitment
+manatal	art2hire-openings	-	ART2HIRE
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	cbt-12	-	CBT
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	cbtalents-78	-	AVEC Human Resources Services
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-25	-	Cross Border Talents
+manatal	cross-border-talents-54	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	cross-border-talents-86	-	Cross Border Talents
+manatal	cross-border-talents-88	-	Cross Border Talents
+manatal	csm-baltija-sia	LV	CSM Baltija, Sia
+manatal	devop1	-	Devop.One
+manatal	fh-collective	-	FH Collective Academy
+manatal	harbor-global-services	GB	Harbor Global Services
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	itproposal	-	Itproposal
+manatal	m365connect	-	M365Connect
+manatal	milele-motors-fze-2	-	MILELE MOTORS FZE
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	nordsabroad	-	Nordsbroad
+manatal	orca-communications	-	Orca Communications
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	scale-jet	-	ScaleJet
+manatal	skillreveal1	UA	skillreveal
+manatal	uplift-people-consulting	-	Uplift People Consulting
+manatal	wsmjobs	-	WILHELMSEN SHIP MANAGEMENT
+personio	amberalerteurope	-	AMBER Alert Europe
+personio	asb-berlin	DE	ASB Berlin
+personio	asb-berlin-lv	LV	ASB Landesverband Berlin e.V.
+personio	benda	-	Benda Motor Europe
+personio	hellermanntyton-gmbh	-	Hellermanntyton
+personio	ibec	-	Ibec
+personio	kb1	DE	Konstruktionsgruppe Bauen AG
+personio	netpresenter	-	Netpresenter
+personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	smarttel-plus-sia	-	SmartTel Plus OU sp z o.o. Oddział w Polsce
+personio	soccagroup	HR	SOCCA GROUP
+personio	sungrow-emea	-	Sungrow Europe
+recruitee	cvonlinelatvia	LV	CV-Online Recruitment
+recruitee	paynexpay	LT	UAB Nexpay
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	adven	-	Adven Group
+teamtailor	aico	SE	Pacera
+teamtailor	delfingroup	LV	DelfinGroup
+teamtailor	eiropersonals	LV	Eiro Personāls
+teamtailor	eitrawmaterialsgmbh	DE	EIT RawMaterials
+teamtailor	enlabs-1605180082	LV	Entain NCE
+teamtailor	ergobaltics	LT	ERGO
+teamtailor	frankenburg1-1734600107	LV	Frankenburg Technologies Group
+teamtailor	hackmotion	LV	HackMotion
+teamtailor	huaweidusseldorf-1719303222	-	Huawei Europe
+teamtailor	humansource	LV	Human Source
+teamtailor	ikealatvia	LV	IKEA Latvija
+teamtailor	ipfdigital	-	IPF Digital
+teamtailor	keskosenukaidigital	LT	Kesko Senukai Digital
+teamtailor	keskosenukailatvia	LV	Kesko Senukai Latvia
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	lmt	LV	LMT
+teamtailor	luminorbank	-	Luminor Group
+teamtailor	maximalv	LV	MAXIMA
+teamtailor	mintos	LV	Mintos
+teamtailor	mollerauto	LV	Moller Mobility Group
+teamtailor	mustigroupnordicoy-pet-city-latvia	LV	Musti Group
+teamtailor	newgravityteam	LV	Gravity Team
+teamtailor	newsecbaltics	-	Newsec in Baltics
+teamtailor	newsecgroup	-	Newsec
+teamtailor	pearlgroup-1648036920	-	Pearl Group
+teamtailor	picanova	-	The Customization Group
+teamtailor	polipaksgroup	LV	POLIPAKS GROUP
+teamtailor	primekssnew	LV	Primekss
+teamtailor	printfulinc	-	FYUL
+teamtailor	rimibaltic	-	RIMI BALTIC GROUP
+teamtailor	scoro-1669049295	GB	Scoro
+teamtailor	siaidtmedia	LV	Magebit
+teamtailor	silverspin	-	Silverspin
+teamtailor	tfbank	-	Avarda Group
+teamtailor	vismacc	LV	Visma
+teamtailor	worksterjobs	-	Workster Jobs
+workable	aerones	LV	Aerones
+workable	alex-staff-agency-careers	-	Alex Staff Agency
+workable	clearjunction	-	Clear Junction
+workable	crossbordertalents	-	Cross Border Talents
+workable	cxg	-	CXG
+workable	epicfrog	LV	Epic Frog
+workable	goodtime	GR	Goodtime International Entertainment
+workable	kineticsbeauty	LV	Kinetics Nail Systems
+workable	next-job-abroad	-	Next Job Abroad
+workable	norit	NL	NORIT Activated Carbon

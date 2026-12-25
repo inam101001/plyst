@@ -1,0 +1,695 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	adaptyv	CH	Adaptyv
+ashby	alohi	CH	Alohi SA
+ashby	blockstream	CH	Blockstream
+ashby	blp-digital	-	BLP Digital AG
+ashby	burga	LT	BURGA
+ashby	Clera	US	Clera
+ashby	clickhouse	-	ClickHouse
+ashby	coprod	CH	coprod
+ashby	cuspai	-	CuspAI
+ashby	cynlr	IN	CynLr
+ashby	deepgram	US	Deepgram
+ashby	Deepgram	US	Deepgram
+ashby	deepjudge	CH	DeepJudge
+ashby	eh-energy	CH	EH Energy
+ashby	enactintelligence	CH	Enact Intelligence
+ashby	exa	US	Exa
+ashby	flink	CH	Flink Robotics
+ashby	harmattan-ai	-	Harmattan AI
+ashby	kandou-ai	-	Kandou AI
+ashby	kong	US	Kong
+ashby	laelaps	CH	Laelaps AI
+ashby	loki	CH	Loki Robotics
+ashby	lyceum	DE	Lyceum
+ashby	microagi	DE	microagi
+ashby	mistral.ai	FR	Mistral
+ashby	neura-robotics-gmbh	DE	Neura Robotics
+ashby	odysseyml	US	Odyssey
+ashby	Ouster	US	Ouster
+ashby	oviva	CH	Oviva
+ashby	parasail	US	Parasail
+ashby	percona	-	Percona
+ashby	phrase	-	Phrase
+ashby	prefect	US	Prefect
+ashby	proxima-fusion	DE	Proxima Fusion
+ashby	rain	US	Rain
+ashby	rescale	US	Rescale
+ashby	rivia	CH	Rivia
+ashby	salonkee	DE	Salonkee
+ashby	scalera	CH	Scalera
+ashby	sereact	DE	Sereact
+ashby	skydio	US	Skydio
+ashby	snowflake	US	Snowflake
+ashby	Snyk	-	Snyk
+ashby	toogeza	UA	Toogeza
+ashby	vinci	US	Vinci
+ashby	wonderful	-	Wonderful
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	abinbev	BR	AB InBev  | Growth Group
+greenhouse	agency	-	Invisible Agency
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alixpartners	-	AlixPartners
+greenhouse	alpaca	-	Alpaca
+greenhouse	alphafmcrolesearlycareers	-	Alpha Financial Markets Consulting - Early Careers
+greenhouse	altamiratechnologies	UA	Altamira.ai
+greenhouse	amperon	-	Amperon
+greenhouse	anaplan	-	Anaplan
+greenhouse	anthropic	US	Anthropic
+greenhouse	aperture	US	Aperture Labs
+greenhouse	artefact	-	Artefact
+greenhouse	artefactjobs	FR	Welcome to the Jungle
+greenhouse	artefactlinkedin	-	LinkedIn Job Wrapping
+greenhouse	atariinc	-	Atari, Inc.
+greenhouse	auterion	-	Auterion
+greenhouse	bakerhicks	GB	BakerHicks
+greenhouse	benjamin	-	Benjamin
+greenhouse	bidease	-	Bidease
+greenhouse	boomilp	-	Boomi
+greenhouse	bridgebio	US	BridgeBio Pharma
+greenhouse	bvnk	-	BVNK
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	capco	-	Capco
+greenhouse	cargoo	-	Cargoo
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	celonis	-	Celonis
+greenhouse	charlesriverassociates	US	Charles River Associates
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coalition	US	Coalition, Inc.
+greenhouse	cofraholding	-	COFRA Holding
+greenhouse	cognite	-	Cognite - AI for Industry
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	colabsoftware	US	CoLab Software
+greenhouse	commoditysupplies	-	Commodity Supplies
+greenhouse	constructorknowledg	-	Constructor Knowledge
+greenhouse	copperco	-	Copper.co
+greenhouse	coreweaveu	-	CoreWeave Europe
+greenhouse	databricks	US	Databricks
+greenhouse	daylightsecurity	US	Daylight Security
+greenhouse	dept	-	DEPT®
+greenhouse	dialecticch	CH	Dialectic
+greenhouse	digitalassetcorp	US	Digital Asset
+greenhouse	directapplication	-	Prophet Application
+greenhouse	divea	CH	Divea
+greenhouse	e2openllc	-	e2open
+greenhouse	easyship	-	Easyship
+greenhouse	ebury	-	Ebury
+greenhouse	edb	-	EDB
+greenhouse	elastic	-	Elastic
+greenhouse	electraaero	US	Electra
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	eqtpartners	-	EQT Group
+greenhouse	exeinspa	US	Exein
+greenhouse	extrahopnetworks	US	ExtraHop
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	-	FeverUp
+greenhouse	fgsglobal	-	FGS Global
+greenhouse	fireblocks	-	Fireblocks
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	gardacp	US	Garda Capital Partners
+greenhouse	genioo	DE	Genioo
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	goodman	-	Goodman
+greenhouse	gradle	-	Gradle Technologies
+greenhouse	greynoiseintelligence	US	GreyNoise Intelligence
+greenhouse	headquarter	CH	WePractice (Head Quarter)
+greenhouse	highradius	IN	HighRadius
+greenhouse	hsogroupbv	-	HSO Group B.V.
+greenhouse	icapitalnetwork	US	iCapital
+greenhouse	imc	-	IMC
+greenhouse	incadigitalinc	US	Inca Digital, Inc.
+greenhouse	inceptive	US	Inceptive
+greenhouse	indiecampers	-	Indie Campers
+greenhouse	indiecampers-linkedin	-	Indie Campers | LinkedIn
+greenhouse	indiesemiconductor	-	indie
+greenhouse	infront	-	Infront
+greenhouse	infuse	-	INFUSE
+greenhouse	intellishoredk	CH	Intellishore
+greenhouse	intrinsicrobotics	US	Intrinsic
+greenhouse	ionq	US	IonQ
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	justmarkets_tech	-	JustMarkets Tech
+greenhouse	jwp	-	JWX
+greenhouse	keyfactorinc	-	Keyfactor, Inc.
+greenhouse	keystone	US	Keystone
+greenhouse	kiniksapharmaceuticals	US	Kiniksa Pharmaceuticals
+greenhouse	leit	CH	WePractice (Psychotherapeutische Leitungsfunktionen)
+greenhouse	lucanetgroup	-	Lucanet Group
+greenhouse	mangroup	-	Man Group
+greenhouse	microblink	US	Microblink
+greenhouse	microsoftcorporation	US	Microsoft AI
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	mirumpharmaceuticals	US	Mirum Pharmaceuticals
+greenhouse	mongodb	-	MongoDB
+greenhouse	nebius	-	Nebius
+greenhouse	netcracker	-	Netcracker
+greenhouse	netskope	-	Netskope
+greenhouse	nexxiot	CH	Nexxiot
+greenhouse	nix	UA	N-iX
+greenhouse	nlighten	-	nLighten
+greenhouse	nozominetworks	US	Nozomi Networks
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	numus	CH	Numeus
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	oneacrefundglobal	-	One Acre Fund
+greenhouse	onestream	US	OneStream
+greenhouse	onrunning	CN	On
+greenhouse	openspace	-	OpenSpace
+greenhouse	opswat	-	OPSWAT
+greenhouse	orycteropetransalpin	CH	Oryctérope Transalpin
+greenhouse	pallet	US	Pallet
+greenhouse	parsebiosciences	US	Parse Biosciences
+greenhouse	phenogyag	CH	PHENOGY AG
+greenhouse	phoenixtechnologiesag	CH	Phoeniqs Technologies
+greenhouse	pia	CH	WePractice
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	pinterest	US	Pinterest
+greenhouse	pleased	-	Pleased Technologies
+greenhouse	polyai	US	PolyAI
+greenhouse	proalphagroup	DE	Proalpha Group
+greenhouse	prophet	US	Prophet
+greenhouse	proton	-	Proton
+greenhouse	protonai	US	Proton.ai
+greenhouse	pt	CH	WePractice
+greenhouse	quberesearchandtechnologies	-	Qube Research & Technologies
+greenhouse	queracomputinginc	US	QuEra Computing, Inc.
+greenhouse	radianarc	-	Radian Arc
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	revloncorporate	-	Revlon Corporate
+greenhouse	revolutionmedicines	US	Revolution Medicines
+greenhouse	ripple	US	Ripple
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubyhotels	DE	Ruby Hotels
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	scandit	-	Scandit
+greenhouse	schonfeld	-	Schonfeld
+greenhouse	scopely	-	Scopely
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	sesamm	-	SESAMm
+greenhouse	singlestore	US	SingleStore
+greenhouse	sitsgroup	DE	SITS Group
+greenhouse	skdse	DE	STARK (STARK Defence)
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	sothebys	US	Sotheby's
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	squarepointcapital	-	Squarepoint Capital
+greenhouse	stepstone	US	StepStone Group
+greenhouse	suitsupply	US	Suitsupply
+greenhouse	swissitsecuritygroup	DE	Swiss IT Security Group AG
+greenhouse	swissphysiopartner	CH	Swiss Physio Partner
+greenhouse	switzerland	CH	capSpire
+greenhouse	tenstorrent	-	Tenstorrent
+greenhouse	toradex	-	Toradex
+greenhouse	triplelift	US	TripleLift
+greenhouse	vaxcyte	US	Vaxcyte
+greenhouse	verisign	US	Verisign
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wepractice3	CH	WePractice
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wpp	-	WPP
+greenhouse	wppmedia	-	WPP Media
+greenhouse	xebiadach	CH	Xebia DACH
+greenhouse	xntltd	-	EXANTE
+lever	algorized	US	Algorized
+lever	anybotics	CH	ANYbotics
+lever	arcteryx.com	-	ARC'TERYX
+lever	celerion	US	Celerion
+lever	EnergyVault	US	Energy Vault
+lever	engelvoelkers	DE	Engel & Völkers
+lever	flux-mobility	CH	Flux Mobility
+lever	global-cxm	-	Global Commissioning
+lever	grape-health	CH	grape insurance AG
+lever	gravisrobotics	-	Gravis Robotics
+lever	ircagroup	-	Irca Group
+lever	karllagerfeld	-	Karl Lagerfeld
+lever	kpler	-	Kpler
+lever	lovehoneygroup	-	Lovehoney Group
+lever	lyrahealth	US	Lyra Health
+lever	netlight	-	Netlight
+lever	Nomagic	PL	Nomagic
+lever	optotune	-	Optotune
+lever	pigment	-	Pigment
+lever	quantco-	US	QuantCo
+lever	scholarrock	US	Scholar Rock
+lever	sonarsource	US	Sonar
+lever	swissblock	CH	Swissblock
+lever	swissborg	CH	SwissBorg
+lever	transmutex	CH	Transmutex SA
+lever	tsmg	-	TSMG
+lever	volta-medical	FR	Volta Medical
+lever	walkme	-	WalkMe
+lever	westernacher	-	Westernacher Consulting
+lever	wingtra-2	CH	Wingtra AG
+lever	zartis	IE	Zartis
+lever	zurichinstruments	-	Zurich Instruments
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	cbt-7	-	Cross Border Talents
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-12	-	Nexusbal
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	cbtalents-78	-	AVEC Human Resources Services
+manatal	claritycx-solutions	-	ClarityCX Solutions
+manatal	cmcsearch	CH	CMCSEARCH
+manatal	consult-group	-	Consult Group
+manatal	convit-gmbh	CH	Convit Central GmbH
+manatal	convit-holding-gmbh	CH	Convit Holding GmbH
+manatal	crew-manning	CH	Crew Manning
+manatal	cross-border-talents-12	-	Cross Border Talents
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-29	PT	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-54	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	cross-border-talents-86	-	Cross Border Talents
+manatal	cross-border-talents-88	-	Cross Border Talents
+manatal	cynkra	CH	cynkra
+manatal	devop1	-	Devop.One
+manatal	dfbooking-recruitement-services	US	Dfbooking Recruitment Services
+manatal	eco-plus-solutions-ab-2	-	Eco Plus Solutions AB
+manatal	eumedica-recruitment-group-llc	CH	Eumedica Recruitment Group LLC
+manatal	eurobusiness-products-resourcing	GB	EuroBusiness Products Resourcing
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	fellowship-recruitment	CH	Fellowship Recruitment
+manatal	fenner-recruiting-solutions	CH	Fenner Recruiting Solutions
+manatal	ffi-advisory	CH	FFI Advisory
+manatal	fh-collective	-	FH Collective Academy
+manatal	guniaconsulting	CH	Gunia Consulting
+manatal	hikma-solutions	FR	HIKMA-SOLUTIONS
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
+manatal	itproposal	-	Itproposal
+manatal	kinseitalent	-	Growtoday AB
+manatal	koality	CH	Koality
+manatal	manatal-tech-team-account-prod	-	Manatal Tech Team Account (Production)
+manatal	naxcon-gmbh-2	DE	NAXCON GmbH
+manatal	normanalexjobs	-	Norman Alex
+manatal	recruitplus-gmbh	CH	RecruitPlus GmbH
+manatal	recrutis	CH	Recrutis
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	scale-jet	-	ScaleJet
+manatal	sibios	FR	SIBIOS
+manatal	sofresh-colonia	CH	SoFresh Colonia
+manatal	spanish-engineers	ES	Spanish Engineers
+manatal	talentcloud-recruitment-group-jobs	CH	TalentCloud Group
+manatal	tech-staq-careers	-	Tech StaQ
+manatal	ventimiguis	PT	VENTIMIGUIS
+manatal	visilabgroup	CH	VisilabGroup
+manatal	yeah-global	-	Yeah! Global
+personio	7education	-	Sdui GmbH
+personio	a-b-s-global-factoring-ag	DE	A.B.S. Global Factoring AG
+personio	abendfrieden-2	CH	Abendfrieden, Wohnen & Pflege
+personio	adagents	DE	adagents.jobs.personio.com
+personio	adragos-pharma	FR	Adragos Pharma
+personio	afinum-management-gmbh	DE	Afinum
+personio	agencetrio	CH	Agencetrio
+personio	aichinger-gmbh	CH	AICHINGER GmbH
+personio	ait-schweiz	CH	ait Schweiz
+personio	albrings-mueller-ag	DE	albrings + müller ag
+personio	amberalerteurope	-	AMBER Alert Europe
+personio	amina	-	Amina
+personio	arethia	-	Arethia
+personio	aristo	DE	Aristo Group
+personio	arlewo-ausbildung	CH	Arlewo AG
+personio	astrafy	ES	Astrafy
+personio	athebio	CH	Athebio
+personio	atipik-sa	CH	Atipik Sa
+personio	audif1	CH	Audi Revolut F1 Team
+personio	avantec-ag	CH	AVANTEC AG
+personio	avantgarde	DE	Avantgarde Gesellschaft für Kommunikation mbH
+personio	badener-kurbetriebe	CH	Badener Kurbetriebe
+personio	basilea	CH	Basilea Pharmaceutica Ltd, Allschwil
+personio	baus-baut	CH	BAUS baut AG
+personio	benda	-	Benda Motor Europe
+personio	bergwerk	CH	Bergwerk
+personio	boost-group	CH	Boost
+personio	boost-inc	CH	Boost Inc
+personio	bring-labs	CH	Bring Labs
+personio	c4a8	-	glueckkanja AG
+personio	cascination-ag	CH	Cascination
+personio	cdq-ag	-	CDQ AG
+personio	cfgigermany	DE	CFGI Germany GmbH
+personio	clark	DE	clark.jobs.personio.com
+personio	codex-partners	CH	Codex Partners
+personio	collana	DE	MAC IT-Solutions GmbH
+personio	collanahealth	CH	collanahealth.jobs.personio.com
+personio	collanasolutions	CH	collana solutions AG
+personio	comparis-ch	CH	comparis-ch.jobs.personio.com
+personio	consileon	DE	Consileon Business Consultancy GmbH
+personio	consimo	CH	consimo Ausgleichskasse SBV
+personio	corealis	CH	Corealis Consulting AG
+personio	dataunit	CH	Dataunit
+personio	ddag	CH	DATA DYNAMIC
+personio	dekom-ag	DE	DEKOM GmbH
+personio	delta-zofingen-ag	CH	DELTA Zofingen AG
+personio	demont	CH	Demont
+personio	depoly	IL	Depoly
+personio	dermalogica-gmbh	DE	Dermalogica
+personio	desotec	BE	desotec.jobs.personio.com
+personio	diva-e	DE	diva-e.jobs.personio.com
+personio	dplan-ag	CH	dplan AG
+personio	edge-strategy	CH	EDGE Strategy
+personio	elaboratum	CH	elaboratum GmbH
+personio	elevatic	CH	Elevatic Software GmbH
+personio	emeram-capital-partners-gmbh	DE	EMERAM
+personio	empira	DE	Empira Group
+personio	energy-infrastructure-partners-ag	CH	Energy Infrastructure Partners
+personio	enovetic	CH	Enovetic
+personio	enz	CH	Enz
+personio	esurance	-	Esurance
+personio	eurotrek	CH	Eurotrek AG
+personio	evulpo	CH	Evulpo
+personio	ewimed-gmbh-ch	CH	ewimed
+personio	falstaff	AT	Falstaff
+personio	felfel	CH	felfel.jobs.personio.com
+personio	filewave-europe-gmbh	CH	X-Development d.o.o
+personio	finnofleet	DE	FINNOFLEET GmbH
+personio	flybotix	CH	Flybotix
+personio	gambit	DE	Gambit Consulting GmbH
+personio	garla	DE	Garla
+personio	gcs	DE	GCS Global Clearance Solutions
+personio	ginesta-immobilien	CH	Ginesta Immobilien AG
+personio	gptw-ag	CH	GPTW AG
+personio	gus	DE	Gus
+personio	gwp-group	CH	Gwp
+personio	haus-tabea	CH	Alterszentrum Haus Tabea
+personio	helvetic-trust	CH	Helvetic Trust AG
+personio	hemro	-	Hemro Group
+personio	hssh	CH	hssh.jobs.personio.com
+personio	ibec	-	Ibec
+personio	imp	DE	imp.jobs.personio.com
+personio	impactacoustic	-	ImpactAcoustic
+personio	informaticssolutions	CH	informatics solutions ag
+personio	innobit-ag	CH	innobit-ag.jobs.personio.com
+personio	insglueck	DE	insglueck Gesellschaft für Markeninszenierung mbH
+personio	intelligentfood-schweiz-ag	CH	intelligentfood Schweiz AG
+personio	invision-ag	DE	Invision
+personio	ironforge	CH	ironforge.jobs.personio.com
+personio	isolutions	CH	isolutions AG
+personio	jordi-ag	CH	Jordi AG
+personio	kellerhals-carrard	CH	Kellerhals Carrard
+personio	kolmargroup	CH	Kolmar Group AG
+personio	ksg-schweiz	DE	der KSG
+personio	lakestar	CH	lakestar.jobs.personio.com
+personio	lalive-law	CH	Lalive Law
+personio	learningculture	CH	Learningculture
+personio	legartis	DE	Legartis Technology AG
+personio	leitwerk-ag	DE	LeitWerk AG
+personio	liom	CH	Liom
+personio	lippuner	CH	Lippuner EMT
+personio	lobeco-gmbh	DE	LOBECO GmbH
+personio	lyceum-technology	-	Lyceum Technology Germany GmbH
+personio	magpie	DE	Magpie
+personio	martin-et-karczinski-gmbh	DE	Martin et Karczinski Gmbh
+personio	mbs-logistics	DE	MBS
+personio	medermis-clinics-gmbh	DE	medermis clinics
+personio	membrain	DE	Membrain GmbH
+personio	memox-deutschland-gmbh	DE	memox
+personio	menhir-photonics	CH	Menhir Photonics
+personio	merantix	DE	Merantix
+personio	merantix-capital	DE	Merantix Capital
+personio	metycle	-	Metycle
+personio	migx	GE	Migx
+personio	mky	CH	Mky
+personio	moekah	CH	der Mökah Gruppe
+personio	mpirix-ag	CH	Mpirix AG
+personio	myneva-group	-	myneva
+personio	myty	CH	myty.jobs.personio.com
+personio	naip-deutschland-gmbh	DE	n:aip Deutschland GmbH
+personio	neeyo	DE	neeyo Group
+personio	netplans	DE	NetPlans GmbH
+personio	netpresenter	-	Netpresenter
+personio	newflag	DE	New Flag GmbH
+personio	nishcom	CH	Nishcom AG
+personio	nokera-ag	DE	Nokera AG
+personio	nonplusultra	-	nonplusultra Sales GmbH
+personio	northc	-	NorthC Deutschland GmbH
+personio	nussli	DE	NUSSLI Group
+personio	oppenheim-architecture	-	Oppenheim Architecture
+personio	outdooractive	DE	Outdooractive
+personio	oxygen-at-work-ag	CH	Oxygen at Work AG
+personio	papilio	CH	papilio ag
+personio	pmone	-	pmone.jobs.personio.com
+personio	postnova	DE	postnova.jobs.personio.com
+personio	prime-time-fitness	DE	PRIME TIME fitness GmbH
+personio	product-dna-sa	CH	Product Dna Sa
+personio	pxl-vision	-	PXL Vision
+personio	qplix	DE	Qplix
+personio	quattron	DE	quattron.jobs.personio.com
+personio	redalpine	-	Redalpine
+personio	refine-projects-ag	-	refine Projects AG
+personio	repac	DE	Repac Montagetechnik GmbH & Co. KG
+personio	restor	CH	restor.jobs.personio.com
+personio	ridgelinediscovery	CH	Ridgeline Discovery
+personio	robnicolas	CH	ROB NICOLAS
+personio	ruba	CH	Ruba
+personio	rubigroup	CH	RUBI Group
+personio	saeki	DE	saeki.jobs.personio.com
+personio	sanoptis	-	Sanoptis
+personio	sawoo-gmbh	-	SAWOO GmbH
+personio	scewo-ag	CH	Scewo AG
+personio	schaeppi-grundstuecke	CH	Schaeppi Grundstücke AG
+personio	schulen-kvbl	CH	Schulen kvBL
+personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	senovia	-	Senovia
+personio	session-gmbh-co-kg	DE	session GmbH & Co. KG
+personio	siloy-dach	DE	Siloy DACH
+personio	smp-ag-strategy-consulting	CH	Eve by Eraneos
+personio	soccagroup	HR	SOCCA GROUP
+personio	sonio-ag	CH	Sonio AG
+personio	spielmix	CH	spielmix.jobs.personio.com
+personio	st-gallen-symposium	CH	St. Gallen Symposium
+personio	sungrow-emea	-	Sungrow Europe
+personio	supertext	CH	Supertext
+personio	svatg	CH	SVZ Thurgau
+personio	swenex	CH	Swenex
+personio	swissbit	DE	swissbit.jobs.personio.com
+personio	swisslinx	CH	Swisslinx
+personio	swisspolymers	CH	Swiss Polymers AG
+personio	swisspost	CH	SwissPost
+personio	switzerland2029	CH	World Winter Games 2029
+personio	ten23-health	CH	Ten23 Health
+personio	tenz	CH	tenz.jobs.personio.com
+personio	timetoact-group	DE	WCA Walldorf Consulting GmbH
+personio	topikpartner	CH	Topikpartner
+personio	udo-baer-gmbh	DE	UDO BÄR GmbH
+personio	vet-concept	-	Vet-Concept GmbH & Co. KG
+personio	vicafe	CH	Vicafe
+personio	vicollective	CH	ViCOLLECTIVE
+personio	villiger	CH	Villiger Arnosti Gartenbau AG
+personio	viu-ch	CH	VIU Ventures AG
+personio	viu-ventures	DE	VIU Eyewear
+personio	westhouse	DE	Westhouse Group
+personio	yarowa	CH	Yarowa
+personio	zentrum-fuer-bilddiagnostik-ag	CH	Zentrum für Bilddiagnostik
+personio	zollsoft	DE	zollsoft GmbH
+personio	zvoove	-	zvoove Switzerland AG
+personio	zvoovech	CH	zvoove Switzerland AG
+recruitee	60secondstonapoli	DE	60 seconds to napoli Holding GmbH
+recruitee	artifactsa	CH	Artifact
+recruitee	asspro	CH	ASSpro
+recruitee	autexisag	CH	Autexis AG
+recruitee	aveniq	CH	Aveniq AG
+recruitee	bellevueresidenzag	CH	Bellevue Residenz AG
+recruitee	boggimilano1	-	Boggi Milano
+recruitee	brackalltronag	CH	Brack.Alltron AG
+recruitee	bsisoftware	CH	BSI Software
+recruitee	bucherinvestgmbh	CH	BucherInvest GmbH
+recruitee	caa	CH	Climate Action Accelerator
+recruitee	callista	CH	Callista Group AG
+recruitee	cbsconsulting	DE	cbs Corporate Business Solutions GmbH
+recruitee	chmedia	CH	CH Media
+recruitee	circetschweizag	CH	Circet (Schweiz) AG
+recruitee	climeworks	CH	Climeworks
+recruitee	consulteer1	-	Consulteer
+recruitee	cornerbancasa	CH	Cornèr Banca SA
+recruitee	crossing	CH	cross-ING AG
+recruitee	crowdhouse	CH	Crowdhouse AG
+recruitee	customssupport	-	Customs Support Group
+recruitee	deintraumjobwartet	DE	ANGEHEUERT GmbH
+recruitee	egeria	-	Egeria
+recruitee	elektrosupersaxoag	CH	Elektro Supersaxo AG
+recruitee	elevatedev	CH	Elevate Development AG
+recruitee	epicfusion	CH	Epic Fusion AG
+recruitee	exeon	CH	Exeon Analytics
+recruitee	exp1consulting	FR	EXP1CONSULTING
+recruitee	fachstellemobbingundbelastigung	CH	Fachstelle Mobbing und Belästigung
+recruitee	fastned	-	Fastned
+recruitee	globaljetluxembourg	LU	Global Jet Luxembourg
+recruitee	gpv	CH	GPV Group A/S
+recruitee	gpvswitzerland	CH	GPV Switzerland SA
+recruitee	hessovalaiswallis	CH	HES-SO Valais-Wallis
+recruitee	hylinegroup	DE	HY-LINE Holding GmbH
+recruitee	informationfactory	CH	Information Factory
+recruitee	inforsht	-	INFORS-HT Switzerland
+recruitee	intusworkforcesolutions	NL	Intus Workforce Solutions B.V.
+recruitee	jobster	CH	Jobster
+recruitee	kcap	CH	KCAP B.V.
+recruitee	kiddydome	CH	Kiddy Dome Swiss AG
+recruitee	kiesertrainingag	DE	Kieser
+recruitee	kinly	-	Kinly
+recruitee	klinghoffer	CH	Klinghoffer Consulting
+recruitee	kybunjoyaretail	-	kybun Joya Retail
+recruitee	marcusevanscareers	-	Marcus Evans
+recruitee	mathrix	-	Mathrix
+recruitee	medecinssansfrontieressuisse	CH	Médecins Sans Frontières Suisse
+recruitee	mesoneerag	CH	mesoneer AG
+recruitee	mgiconsultants	FR	MGI Consultants
+recruitee	miebachconsulting	DE	Miebach Consulting GmbH
+recruitee	mimatigmbh	CH	MiMaTi GmbH
+recruitee	msf	-	MSF International
+recruitee	nachburag	CH	Nachbur AG
+recruitee	nestsammelstiftung	CH	Nest Sammelstiftung
+recruitee	netkum	CH	Netkum AG
+recruitee	nikin	CH	NIKIN AG
+recruitee	oepfelbaum	CH	Oepfelbaum IT Management AG
+recruitee	omeris	FR	SAS OMERIS
+recruitee	ontarget	-	OnTarget Communications
+recruitee	orellfuessli	CH	Orell Füssli AG
+recruitee	otovo	US	Otovo
+recruitee	panoramaresortspa	CH	Panorama Resort & Spa
+recruitee	physiostationag	CH	Physio-Station AG
+recruitee	pitecag	CH	Pitec AG
+recruitee	primion	DE	Primion Technology GmbH
+recruitee	propertyone	CH	Property One
+recruitee	puregymswiss	CH	PureGym AG
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	sautermetallbau	CH	Charles Sauter AG
+recruitee	signode	-	Signode
+recruitee	skycellag	-	SkyCell AG
+recruitee	smartrecruiting	CH	SMART Recruiting GmbH
+recruitee	swisschange	CH	Swisschange Financial Services AG
+recruitee	swisselect	CH	swisselect ag
+recruitee	swisslos1	CH	Swisslos Interkantonale Landeslotterie Genossenschaft
+recruitee	swordservices	CH	Sword Services
+recruitee	swordtech	CH	Sword Technologies SA
+recruitee	tgs	-	TransPerfect
+recruitee	unwatch	CH	United Nations Watch
+recruitee	urbaplan	CH	Urbaplan
+recruitee	vdkgroep	NL	VDK Groep B.V.
+recruitee	veratronag	CH	Veratron AG
+recruitee	webrepublic	CH	Webrepublic AG
+recruitee	xalholdinggmbh	AT	XAL
+teamtailor	anicuraglobal	-	AniCura Group
+teamtailor	apcotechnologies	CH	Apco Technologies
+teamtailor	ascom	-	Ascom
+teamtailor	avenirgroup	CH	Avenir Group
+teamtailor	avosano	CH	Avosano
+teamtailor	axposystemsag	CH	Axpo Group
+teamtailor	azqoresa	-	Azqore SA
+teamtailor	bearingpointag	CH	BearingPoint AG
+teamtailor	birnpartners	-	Birn+Partners
+teamtailor	ckw	CH	Axpo Group
+teamtailor	darestinformaticsa	CH	Darest Consulting Services
+teamtailor	dunigroup	DE	Duni Group
+teamtailor	ebujobs	CH	EBU
+teamtailor	ecomtradinggroup	-	ECOM Trading
+teamtailor	eficode	-	Eficode
+teamtailor	ekium-1706706638	FR	Ekium
+teamtailor	embodiedai	CH	Embodied AI SA
+teamtailor	epionaholdinggmbh-1745582936	CH	Epiona Gruppe
+teamtailor	etam	-	Etam
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	focacceria	CH	focacceria AG
+teamtailor	geoquipmarine	CH	Geoquip Marine
+teamtailor	goldstandard	-	Gold Standard
+teamtailor	groupeetam	FR	Groupe ETAM
+teamtailor	groupegrisoni	CH	Groupe Grisoni
+teamtailor	healthcareholdingch	CH	Healthcare Holding Schweiz AG
+teamtailor	helvetiera	CH	Helvetiera
+teamtailor	hetsl-ch	CH	HETSL
+teamtailor	huaweidusseldorf-1719303222	-	Huawei Europe
+teamtailor	hunteed	FR	Hunteed
+teamtailor	impactinitiatives	-	IMPACT Initiatives
+teamtailor	infotreeglobalsolutions	PL	Infotree Global Solutions
+teamtailor	interxpertsa	CH	Actual Switzerland SA
+teamtailor	itracing-1749199701	FR	I-TRACING
+teamtailor	itrepublic-1720794859	CH	IT Republic
+teamtailor	ittenbrechbuhl	CH	Itten+Brechbühl AG
+teamtailor	ivcevidensia	DE	IVC Evidensia
+teamtailor	jedevents	CH	JED Events
+teamtailor	keepit	-	Keepit
+teamtailor	keplercheuvreux	-	Kepler Cheuvreux
+teamtailor	kernkraftwerkleibstadtag	CH	Axpo Group
+teamtailor	legroupesnef	FR	Groupe Snef
+teamtailor	ligentec	CH	LIGENTEC
+teamtailor	lovisacareers	US	Lovisa
+teamtailor	magellan-carrieres	CH	Magellan
+teamtailor	maison123	FR	Maison 123
+teamtailor	metanet	CH	groupone
+teamtailor	milletmountaingroup-1692607582	FR	Millet Mountain Group
+teamtailor	mks	-	MKS PAMP
+teamtailor	phoenixpharmaswitzerlandag	CH	Pharmacies BENU SA
+teamtailor	pilotcentralservicesgmbh-1732700099	DE	pilot Agenturgruppe
+teamtailor	plantedfoodsag	DE	Planted Foods AG
+teamtailor	silverspin	-	Silverspin
+teamtailor	smartmediaagency	CH	Smart Media Agency
+teamtailor	spotted	CH	Spotted
+teamtailor	swissas	CH	Swiss AviationSoftware
+teamtailor	threemagmbh	CH	Threema AG
+teamtailor	tsgitalia	IT	TSG GROUP
+teamtailor	uebrigegesellschaften	CH	Übrige Gesellschaften
+teamtailor	undiz	-	Undiz
+teamtailor	vitamin	-	Vitamin Well Group
+teamtailor	weareerniswjobs	CH	ERNI Schweiz
+teamtailor	wspcentraleurope	-	WSP Central Europe
+workable	apm-monaco	-	APM Monaco
+workable	archimed	FR	ARCHIMED
+workable	batgroup	-	Batgroup
+workable	bbgc	-	BBGC
+workable	betterhomes	-	Betterhomes
+workable	bhaasha	CH	Bhaasha
+workable	capacity-ch	CH	Capacity
+workable	createq-space	CH	CREATEQ
+workable	crypto-finance	CH	Crypto Finance AG
+workable	cxg	-	CXG
+workable	d-one	-	D ONE
+workable	d-ploy	-	D-ploy
+workable	debiopharm	CH	Debiopharm
+workable	destinusgroup	-	Destinus
+workable	distalmotion	US	Distalmotion SA
+workable	fe-fundinfo	-	FE fundinfo
+workable	fifty-five	FR	Fifty-Five
+workable	fioneer	-	SAP Fioneer
+workable	flexion-robotics	CH	Flexion Robotics
+workable	flyability	CH	Flyability
+workable	full-stack-supply-co	-	Full Stack Supply Co
+workable	g-20-advisors-ag	CH	G-20 Group
+workable	gardp	-	Global Antibiotic R&D Partnership (GARDP)
+workable	good-people	CH	Good-People
+workable	goodtime	GR	Goodtime International Entertainment
+workable	guess-europe-sagl	-	Guess Europe Sagl
+workable	huzzle	-	Huzzle
+workable	imtf	MA	IMTF
+workable	inautalent	AU	INAUTALENT
+workable	interpath-advisory	-	Interpath Advisory
+workable	itecor	MK	Itecor
+workable	justone-gr	GR	JUST ONE | Recruitment & Executive Search agency
+workable	latticeflow	CH	LatticeFlow AI
+workable	netcetera	MK	G+D Netcetera
+workable	owt-swiss	CH	OWT
+workable	realadvisor	-	RealAdvisor S.A.
+workable	retinai	-	RetinAI Medical
+workable	secheron-s-dot-a	-	Sécheron Hasler Group
+workable	sentec	US	Sentec
+workable	solidarmed-1	TZ	SolidarMed
+workable	syntiant	US	Syntiant
+workable	ten-group	-	Ten Group
+workable	unblu	-	Unblu Inc.
+workable	unit8	-	Unit8 SA
+workable	visium	ES	Visium SA

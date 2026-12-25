@@ -1,0 +1,95 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	42dot	KR	42dot
+ashby	actcareers	-	Act
+ashby	adjoe	DE	adjoe
+ashby	aghanim	PT	Aghanim
+ashby	almedia	DE	Almedia
+ashby	alpha-design-ai-inc	US	ChipAgents
+ashby	arrive	-	Arrive
+ashby	bjakcareer	-	Bjak
+ashby	clickhouse	-	ClickHouse
+ashby	coderabbit	US	CodeRabbit
+ashby	cohere	-	Cohere
+ashby	deepgram	US	Deepgram
+ashby	doit	-	Doit
+ashby	drivewealth	US	DriveWealth
+ashby	elevenlabs	-	ElevenLabs
+ashby	ElevenLabs	-	ElevenLabs
+ashby	fieldguide	US	Fieldguide
+ashby	finch	-	Finch Care
+ashby	greenlight-workforce-solutions	-	GreenLight Workforce Solutions Inc
+ashby	harvey	US	Harvey
+ashby	higgsfieldai	KZ	Higgsfield
+ashby	hightouch-inc	-	Hightouch
+ashby	hopae	KR	Hopae
+ashby	iceye	-	ICEYE
+ashby	Kirin	CN	Kirin
+ashby	lilt-production	-	LILT (Production)
+ashby	Neon	-	Neon
+ashby	neuralconcept	-	Neural Concept
+ashby	notion	US	Notion
+ashby	openai	US	OpenAI
+ashby	Plaud	US	Plaud
+ashby	reacher	US	Reacher
+ashby	Sahara	KR	Sahara
+ashby	speak	US	Speak
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	twelve-labs	KR	TwelveLabs
+ashby	vessl-ai	KR	VESSL AI
+ashby	vinci	US	Vinci
+ashby	voodoo	FR	Voodoo
+greenhouse	adjustjobs	-	Adjust
+greenhouse	akuity	US	Akuity
+greenhouse	bybit	-	Bybit
+greenhouse	duolingo	US	Duolingo
+greenhouse	gitlab	-	GitLab
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	minio	-	MinIO
+greenhouse	okx	-	OKX
+greenhouse	pfm	-	Precision for Medicine
+greenhouse	pingcap	-	TiDB
+greenhouse	planetlabs	US	Planet
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	remotepeople	-	Remote People
+greenhouse	sitimecorporation	-	SiTime
+greenhouse	suvoda	US	Suvoda
+greenhouse	tenableinc	US	Tenable, Inc.
+greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	wizinc	-	Wiz, Inc.
+lever	field-ai	US	FieldAI
+lever	lionbridge	-	Lionbridge
+lever	mistplay	-	Mistplay
+lever	pattern	US	Pattern
+lever	rws	-	RWS TrainAI
+lever	telesat	CA	Telesat
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+lever	xsolla	-	Xsolla
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	innovamarketinsights	-	Innova Market Insights
+recruitee	nearfieldinstruments1	NL	Nearfield Instruments
+recruitee	skycellag	-	SkyCell AG
+recruitee	testerwork	-	Tester Work
+recruitee	tgs	-	TransPerfect
+teamtailor	busuu	-	Busuu
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	hadronlabs	-	Hadron Labs
+teamtailor	iqm	-	IQM Quantum Computers
+teamtailor	remotepeople	-	Remote People
+workable	apm-monaco	-	APM Monaco
+workable	cxg	-	CXG
+workable	euromonitor	-	Euromonitor
+workable	flexcompute	US	Flexcompute Inc.
+workable	fpmarkets	-	FP Markets
+workable	genetec-inc	CA	Genetec
+workable	intellecthq	-	Intellect
+workable	keywords-intl1	-	Keywords Studios
+workable	navarino	GR	Navarino
+workable	oocahq	-	OOCA
+workable	pavago	-	Pavago
+workable	pulse-labs	-	Pulse Labs AI, Inc.
+workable	sideinc	-	Side
+workable	volga-partners	-	Volga Partners
+workable	weekday-1	US	Weekday AI

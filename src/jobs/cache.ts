@@ -1,0 +1,80 @@
+// The ads found so far and how far the search got. They can be read again from their sources, so
+// they live in a file of their own, outside the person's data and its backups.
+import { DatabaseSync } from "node:sqlite";
+import type { Job } from "./job.ts";
+
+/** `stale`: no source has listed the ad for so long that it cannot be called open. */
+export type Found = Job & { closed: boolean; stale?: boolean };
+
+const STALE_MS = 30 * 24 * 60 * 60_000;
+
+export class Cache {
+  #db: DatabaseSync;
+
+  #now: () => number;
+
+  constructor(path: string, now: () => number = Date.now) {
+    this.#now = now;
+    this.#db = new DatabaseSync(path);
+    this.#db.exec(`
+      PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;
+      CREATE TABLE IF NOT EXISTS jobs (source TEXT NOT NULL, id TEXT NOT NULL, origin TEXT NOT NULL, data TEXT NOT NULL,
+        closed INTEGER NOT NULL DEFAULT 0, seen INTEGER NOT NULL, PRIMARY KEY (source, id)) STRICT;
+      CREATE INDEX IF NOT EXISTS jobs_origin ON jobs (origin);
+      CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT`);
+  }
+
+  close(): void {
+    this.#db.close();
+  }
+
+  /**
+   * `origin` is the feed, or the question to a service, the ads came from. An ad that is not wanted
+   * is not added, but one already saved takes its new title and place, so that it is judged on them.
+   */
+  save(origin: string, jobs: Job[], wanted: (job: Job) => boolean = () => true): void {
+    if (!jobs.length) return;
+    const put = this.#db.prepare(
+      "INSERT INTO jobs (source, id, origin, data, seen) VALUES (?, ?, ?, ?, ?) ON CONFLICT (source, id) DO UPDATE SET origin = excluded.origin, data = excluded.data, seen = excluded.seen, closed = 0",
+    );
+    const update = this.#db.prepare("UPDATE jobs SET origin = ?, data = ?, seen = ?, closed = 0 WHERE source = ? AND id = ?");
+    const at = this.#now();
+    this.#db.exec("BEGIN");
+    try {
+      for (const job of jobs) {
+        if (wanted(job)) put.run(job.source, job.id, origin, JSON.stringify(job), at);
+        else update.run(origin, JSON.stringify(job), at, job.source, job.id);
+      }
+      this.#db.exec("COMMIT");
+    } catch (error) {
+      this.#db.exec("ROLLBACK");
+      throw error;
+    }
+  }
+
+  /**
+   * Marks closed the ads of this origin that a complete answer no longer holds. `within` limits this
+   * to the ads that answer could have held.
+   */
+  closeMissing(origin: string, seen: Set<string>, within: (job: Job) => boolean = () => true): void {
+    const close = this.#db.prepare("UPDATE jobs SET closed = 1 WHERE source = ? AND id = ?");
+    for (const row of this.#db.prepare("SELECT source, id, data FROM jobs WHERE origin = ? AND closed = 0").all(origin)) {
+      if (!seen.has(row.id as string) && within(JSON.parse(row.data as string) as Job)) close.run(row.source as string, row.id as string);
+    }
+  }
+
+  all(): Found[] {
+    const old = this.#now() - STALE_MS;
+    return this.#db.prepare("SELECT data, closed, seen FROM jobs").all()
+      .map((row) => ({ ...(JSON.parse(row.data as string) as Job), closed: row.closed === 1, stale: (row.seen as number) < old }));
+  }
+
+  get<T>(key: string): T | undefined {
+    const row = this.#db.prepare("SELECT value FROM state WHERE key = ?").get(key);
+    return row ? (JSON.parse(row.value as string) as T) : undefined;
+  }
+
+  set(key: string, value: unknown): void {
+    this.#db.prepare("INSERT INTO state (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value").run(key, JSON.stringify(value));
+  }
+}

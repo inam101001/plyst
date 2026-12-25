@@ -1,0 +1,15 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+greenhouse	agency	-	Invisible Agency
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	cakum-global	PG	Cakum Global
+manatal	elevatecallsinc	PH	Elevate Calls Inc
+manatal	rudybtravel	US	Rudybtravel
+manatal	thehivecareers	-	thehivecareers.co
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	groupeadf-1729182026	FR	GROUPE ADF
+teamtailor	plissonneau	FR	Plissonneau
+workable	enermech	-	EnerMech
+workable	rentokil-initial	-	Rentokil Initial

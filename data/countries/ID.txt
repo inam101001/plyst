@@ -1,0 +1,257 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	airwallex	-	Airwallex
+ashby	breakmark	-	Breakmark
+ashby	Cape	US	Cape
+ashby	ideals	-	Ideals
+ashby	kong	US	Kong
+ashby	plotlineso	IN	Plotline
+ashby	wonderful	-	Wonderful
+ashby	XDOF	US	XDOF
+greenhouse	acommerce	TH	aCommerce
+greenhouse	adasiaholdings	-	AnyMind Group
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agency	-	Invisible Agency
+greenhouse	agoda	TH	Agoda
+greenhouse	airbnb	-	Airbnb
+greenhouse	atoms	US	Atoms
+greenhouse	braze	US	Braze
+greenhouse	bursonglobalcareers	-	Burson
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	castrol	-	Castrol
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	datadog	US	Datadog
+greenhouse	dkatalislabs	ID	DKatalis
+greenhouse	edb	-	EDB
+greenhouse	elastic	-	Elastic
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	firmus	AU	Firmus Technologies
+greenhouse	flexport	-	Flexport
+greenhouse	formlabs	US	Formlabs
+greenhouse	guildgaragegroup	US	Guild Garage Group
+greenhouse	infuse	-	INFUSE
+greenhouse	jobsatpurpose	ID	Purpose PBC
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	luno	ZA	Luno
+greenhouse	mitsogoinc	IN	Mitsogo Inc
+greenhouse	monks	-	Monks
+greenhouse	ninjaone	US	NinjaOne
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	ogilvy	-	Ogilvy
+greenhouse	oliverseapac	-	OLIVER Agency - APAC
+greenhouse	opswat	-	OPSWAT
+greenhouse	ptksi	ID	PT KOMODITAS SERVIS INTERNASIONAL
+greenhouse	reolink	SG	Reolink
+greenhouse	scbitdefendersrl	RO	Bitdefender
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
+greenhouse	spacexglobal	-	SpaceX_Global
+greenhouse	straitsx	-	StraitsX
+greenhouse	systemiq	-	Systemiq
+greenhouse	tripledotstudios	-	Tripledot Studios
+greenhouse	ubiquiti	-	Ubiquiti
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	winrock	-	Winrock International
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wundermanthompson	-	VML
+greenhouse	xendit	-	Xendit
+lever	ajax	UA	Ajax Systems
+lever	amarbank	ID	Amar Bank
+lever	ampd-energy	-	Ampd Energy
+lever	ashoka	-	Ashoka
+lever	atibusinessgroup	ID	ATI Business Group
+lever	BTSE	TW	BTSE
+lever	creatio	-	Creatio
+lever	GoToGroup	ID	GoTo Group
+lever	insiderone	-	Insider One
+lever	ircagroup	-	Irca Group
+lever	lalamove	-	Lalamove
+lever	lyrahealth	US	Lyra Health
+lever	ninjavan	MY	Ninja Van
+lever	nium	-	Nium
+lever	payjoy	-	PayJoy
+lever	paytm	IN	Paytm
+lever	pslove-pte	-	Blood
+lever	shopback-2	-	ShopBack
+lever	tsmg	-	TSMG
+lever	xtb	-	XTB
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	adi-recruitment	TH	ADI Group
+manatal	air-talent	ZA	AiR
+manatal	alphaiotabpo	-	Alpha Iota BPO Sdn Bhd
+manatal	aristotle-teachers-2	-	Aristotle Teachers
+manatal	arvionservices	MY	Arvion Services
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	axonect	LK	Axonect
+manatal	azeus-systems-limited	-	Azeus Systems Limited
+manatal	balijobsrecruitment	ID	Bali Jobs Recruitment
+manatal	bluebirdgroup	ID	Bluebird Group
+manatal	caliberly	AE	Caliberly
+manatal	career-focal	SG	Focal Search Pte Ltd
+manatal	career-land-center-2	-	Career Land Center
+manatal	catalyst	SG	Catalyst Talent Strategy Consulting
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cloudeats	PH	CloudEats
+manatal	cobdenandcarter	PH	Cobden & Carter International
+manatal	connect-energy-2	-	Connect Energy
+manatal	consult-group	-	Consult Group
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cultivar	SG	Cultivar Asia Pte Ltd (EA License 19C9782)
+manatal	dikshatek-3	VN	Dikshatek
+manatal	dotyeti-design	-	DotYeti Design
+manatal	eduka-group	ID	Eduka Group
+manatal	elitez	MY	Elitez Group of Companies
+manatal	elsa-corp	VN	ELSA, Corp
+manatal	eshaparamatechnology-careers	ID	Esha Parama Technology
+manatal	feazer	-	Feazer
+manatal	finaccel	ID	FinAccel
+manatal	freeportindonesia	ID	Support Team
+manatal	gear-inc-2	-	Gear Inc
+manatal	generate-co-id	ID	Generate.co.id
+manatal	gmp-group-2	SG	The GMP Group
+manatal	hiretidal	-	Tidal
+manatal	horego	ID	Horego
+manatal	humana	ID	Humana International Group
+manatal	igloo-careers	-	Axinan Pte Ltd
+manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
+manatal	itproposal	-	Itproposal
+manatal	j-recruit	MY	J-Recruit Recruitment Agency
+manatal	jb-hired	-	JBHired
+manatal	jtcargo-id	ID	J&T Cargo
+manatal	kate-worthington	TH	Kate Worthington
+manatal	krisvconsulting-services-pte-ltd	SG	Krisvconsulting Services Pte Ltd
+manatal	languagebear	-	Languagebear
+manatal	leadgunungsewu	ID	PT Gunung Sewu Kencana
+manatal	leading-edge	-	Leading Edge
+manatal	luminare-consulting	ID	Luminare Consulting
+manatal	mekdamtechnicalservices	QA	Mekdam Technical Services
+manatal	meratus	ID	Meratus Group
+manatal	merdekacoppergold	ID	PT Merdeka Copper Gold
+manatal	mindplus-pvt-ltd	LK	MindPlus (Pvt) Ltd
+manatal	mission-consultancy-services-2	MY	Mission Consultancy Services
+manatal	mitra-andalan-suksesindo	ID	Mitra Andalan Suksesindo
+manatal	mitra-solusi-infokom	ID	Mitra Solusi Infokom
+manatal	mitrpholcareers	TH	Mitr Phol Careers
+manatal	mubadalaenergy	ID	Mubadala Energy
+manatal	myrobinid	ID	MyRobin.ID
+manatal	noice-id	ID	PT Mahaka Radio Digital
+manatal	noraaco	ID	Noraa & Co.
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	onda-indonesia	ID	PT Onda Mega Integra
+manatal	opacbarata	ID	OPAC Barata
+manatal	ottodigital-group	ID	OttoDigital Group
+manatal	parlourgroupinc	PH	Parlour Group, Inc.
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	people-profilers-vietnam	VN	People Profilers Vietnam
+manatal	perennial-hr	SG	Perennial HR
+manatal	pinhome-3	ID	Pinhome
+manatal	praktis	ID	Praktis
+manatal	pro-coffee-gear	-	Pro Coffee Gear
+manatal	prohire-indonesia	ID	Prohire Indonesia
+manatal	pt-apex-nusantara-indo	ID	PT Apex Nusantara Indo
+manatal	pt-bangunan-jaya-cemerlang	ID	PT Bangunan Jaya Cemerlang
+manatal	pt-diksha-teknologi-indonesia	ID	Team Online
+manatal	pt-dima-indonesia	ID	PT Dima Indonesia
+manatal	pt-profescipta-wahanatehnik	ID	Job Application Form
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	satoshi-solutions	-	Satoshi Solutions
+manatal	scale-jet	-	ScaleJet
+manatal	scorpa-pranedya	ID	Scorpa Pranedya
+manatal	second-talent-4	-	Second Talent
+manatal	sekolah-pelita-harapan	ID	Sekolah Pelita Harapan
+manatal	shanghai-bsf-human-resources-co-ltd	-	Shanghai BSF Human Resources Co., Ltd
+manatal	smartfren	ID	XLSMART
+manatal	somethinc-beautyhaul	ID	Somethinc - BeautyHaul
+manatal	ssjktalenthub	ID	SSJK Talent Hub
+manatal	star-services-llc-2	AE	Star Services LLC
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+manatal	talent-insider-7	ID	Talent Insider
+manatal	talent-search	ID	Talent Search Recruitment
+manatal	talent-titans-pte-ltd	SG	Talent Titans Pte Ltd
+manatal	talentport	ID	Talentport
+manatal	talentrecruit	MY	Talent Recruit
+manatal	telus-international	-	Telus International
+manatal	thakral-one-4	-	Thakral One
+manatal	thamrin-group	ID	Thamrin Group
+manatal	thothai	ID	AI Thoth
+manatal	ttukoffer	-	TTUKoffer
+manatal	vurke-inc	-	Vurke Inc
+manatal	weshine-2	ID	Weshine
+manatal	wgt-ehr-pte-ltd	SG	WGT EHR Pte Ltd
+personio	arethia	-	Arethia
+personio	grupoenhol	ES	Grupoenhol
+personio	hemro	-	Hemro Group
+personio	hfmi	ID	Hertz Flavors Makmur Indonesia
+recruitee	cbsapac	-	cbs APAC
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	kcoverseaseducation	IN	KC Overseas Education
+recruitee	kuonitumlare	-	Kuoni Tumlare
+recruitee	preciouscomms	-	PRecious Communications Pte. Ltd.
+recruitee	pur	-	PUR
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	accesspartnership	-	Access Partnership
+teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
+teamtailor	autolivgroup	-	Autoliv Group
+teamtailor	bobobox	ID	Bobobox
+teamtailor	bsm	-	Bernhard Schulte Shipmanagement
+teamtailor	cartrackasiacareerpage	-	Cartrack
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	hirschbednerassociates	-	Hirsch Bedner Associates
+teamtailor	inspirebrandsasia	MY	Inspire Brands Asia
+teamtailor	livit	ID	Livit
+teamtailor	mcsaatchiltd	-	M+C Saatchi Group
+teamtailor	naffco	AE	NAFFCO
+teamtailor	recruitgo	PH	RecruitGo
+teamtailor	remotepeople	-	Remote People
+teamtailor	savayagroup	ID	Savaya Group
+teamtailor	sperton	-	Sperton Global AS
+teamtailor	teamliquid	-	Team Liquid
+teamtailor	thesoftwarepracticepteltd	SG	The Software Practice Pte Ltd
+teamtailor	tlcworldwide	-	TLC Worldwide
+teamtailor	writeedge	-	Write Edge
+teamtailor	wsa3	-	WSA APAC
+workable	accelerasia	-	AccelerAsia
+workable	ajaib	-	Ajaib
+workable	amartha	CN	Amartha
+workable	amoda	-	AMODA
+workable	apm-monaco	-	APM Monaco
+workable	avomind	-	Avomind
+workable	ayana	-	AYANA Hospitality
+workable	azeus-convene	-	Azeus Convene
+workable	biota-smart-home	-	BIOTA Smart Home
+workable	cxg	-	CXG
+workable	dvi-solution	-	DVI Solution
+workable	epos	MY	EPOS
+workable	eramtalent-1	SA	Eram Talent
+workable	euronet	-	Euronet Worldwide, Inc.
+workable	exely	-	Exely
+workable	first-circle	PH	First Circle
+workable	fuku	-	Fuku
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
+workable	globaldevgroup	PL	Globaldev Group
+workable	ibmcid	ID	IBMC
+workable	iglooinsure	VN	Igloo
+workable	indico	-	PT Telkomsel Ekosistem Digital
+workable	intellecthq	-	Intellect
+workable	lovebonito	-	Love, Bonito
+workable	lrn-corporation	IN	LRN Corporation
+workable	luxasia	-	LUXASIA
+workable	max-accelerate	-	MaxAccelerate
+workable	midplaza	-	Midplaza Holding
+workable	optasia	GR	Optasia
+workable	pt-link-net-tbk-1	-	PT Link Net Tbk
+workable	rentokil-initial	-	Rentokil Initial
+workable	resiliv	US	RESILIV
+workable	royal-ocean-marine	SG	Royal Ocean Marine
+workable	talent-trader-group	SG	Talent Trader Group
+workable	teleport-careers	MY	Teleport
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	waterorg	-	Water.org
+workable	xtremax-pte-ltd	SG	Xtremax Pte. Ltd.
+workable	youtapcareers	-	Youtap Limited

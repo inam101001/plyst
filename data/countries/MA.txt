@@ -1,0 +1,144 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	harmattan-ai	-	Harmattan AI
+ashby	idinsight	-	IDinsight
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	TaptapSend	-	Taptap Send
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alnylampharmaceuticals	US	Alnylam Pharmaceuticals
+greenhouse	alxafrica	-	ALX Africa
+greenhouse	artefact	-	Artefact
+greenhouse	artefactlinkedin	-	LinkedIn Job Wrapping
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	constantcontact	US	Constant Contact
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	dexisconsultinggroup	US	Dexis
+greenhouse	e2openllc	-	e2open
+greenhouse	eclinicalsolutions	IN	eClinical Solutions
+greenhouse	edb	-	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	-	FeverUp
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	johnmcorcorancompany	US	John M. Corcoran & Company
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kensingtontours	CA	Kensington
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawapay	-	PawaPay
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	plscareers	US	PLS
+greenhouse	polyai	US	PolyAI
+greenhouse	range	CA	Range
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	tonixpharmaceuticals	US	Tonix Pharmaceuticals
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wundermanthompson	-	VML
+lever	ircagroup	-	Irca Group
+lever	theodo	FR	Theodo
+lever	Yassir	DZ	Yassir
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	baker-tilly-majer	MA	Baker Tilly
+manatal	caliberly	AE	Caliberly
+manatal	career-land-center-2	-	Career Land Center
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	companium-hospitality	-	CØMPΛNIUM Hospitality
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-25	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	epiltech	MA	Epiltech
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	growth-agency	-	Growth Agency
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	ithouse	PT	Egor
+manatal	itproposal	-	Itproposal
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	journi-limited	-	Journi Limited
+manatal	linked4hr-human-resources-consultancies-llc	-	Linked4HR Human Resources Consultancies LLC
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	scale-jet	-	ScaleJet
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+manatal	teccodd	AE	TECCODD
+manatal	telus-international	-	Telus International
+personio	engineering-system-and-technologies-sarl	MA	ES-Tec Morocco
+personio	inyad	MA	Inyad
+personio	schryver	DE	H. J. Schryver & Co. (GmbH & Co. KG)
+personio	solclef	MA	Trabajos en
+personio	telc-ggmbh	DE	telc gGmbH
+personio	tinsa-maroc	MA	Tinsa Maroc
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	marcusevanscareers	-	Marcus Evans
+recruitee	msfmenaamman	-	MSF MENA AMMAN
+recruitee	onemobility	-	One Mobility
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tgs	-	TransPerfect
+recruitee	veocareers	-	Veo Worldwide Services
+teamtailor	ahmgestion	MA	EXPERIENCIAH
+teamtailor	amelkissolutions	-	Amelkis Solutions
+teamtailor	doga	-	DOGA
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	groupeadf-1729182026	FR	GROUPE ADF
+teamtailor	groupebbl	FR	Groupe BBL
+teamtailor	keyrusgroup	-	Keyrus Group
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	lagardere	FR	Lagardère
+teamtailor	leytonglobal-morocco	MA	Leyton
+teamtailor	nipro-1745398526	BE	Nipro
+teamtailor	recruit4work	-	Recruit4Work SL
+teamtailor	salafin-1730198328	MA	Salafin
+teamtailor	spartes	FR	Groupe Spartes
+teamtailor	tersea	MA	Tersea
+teamtailor	thais	MA	Thaïs
+teamtailor	upskilldigital	GB	Upskill Universe
+teamtailor	ystrategie	MA	Y Strategie
+workable	a2mac1	-	A2MAC1
+workable	apt-resources	AE	Apt Resources
+workable	auto24	MA	AUTO24
+workable	crossbordertalents	-	Cross Border Talents
+workable	cxg	-	CXG
+workable	icarda	LB	ICARDA
+workable	imtf	MA	IMTF
+workable	infomineo	MA	Infomineo
+workable	mod-careers	-	MyOutDesk
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	platinum-list	-	Platinumlist
+workable	shiftmove	DE	Shiftmove
+workable	sogeclair	-	SOGECLAIR
+workable	tehora	CA	TEHORA

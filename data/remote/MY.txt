@@ -1,0 +1,93 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	actcareers	-	Act
+ashby	billups	-	billups
+ashby	bjakcareer	-	Bjak
+ashby	ClassPass	-	ClassPass
+ashby	deepgram	US	Deepgram
+ashby	doit	-	Doit
+ashby	finch	-	Finch Care
+ashby	gen-digital	-	Gen Digital Inc.
+ashby	grvt	-	GRVT TECHNOLOGIES
+ashby	hawk	-	Hawk
+ashby	hightouch-inc	-	Hightouch
+ashby	kraken.com	US	Kraken
+ashby	lilt-production	-	LILT (Production)
+ashby	partsbase	US	PartsBase Inc.
+ashby	PaveBank	-	Pave Bank
+ashby	percona	-	Percona
+ashby	ria-money-transfer	-	Ria Money Transfer
+ashby	sitecore	-	Sitecore
+ashby	snowflake	US	Snowflake
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	uipath	-	UiPath
+ashby	uptimeai	-	UptimeAI
+greenhouse	akuity	US	Akuity
+greenhouse	bybit	-	Bybit
+greenhouse	globalizationpartners	-	G-P
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	okx	-	OKX
+greenhouse	purestorage	US	Everpure
+greenhouse	remotepeople	-	Remote People
+greenhouse	tenableinc	US	Tenable, Inc.
+greenhouse	vaynermedia	-	VaynerMedia LLC
+lever	ajax	UA	Ajax Systems
+lever	BTSE	TW	BTSE
+lever	coingecko	MY	CoinGecko
+lever	getwingapp	-	Wing Assistant
+lever	parallelwireless	-	Parallel Wireless
+lever	quadcode	-	Quadcode
+lever	rws	-	RWS TrainAI
+lever	tsmg	-	TSMG
+lever	viseven	-	Viseven
+lever	watchguard	-	WatchGuard Technologies, Inc.
+lever	weloglobal	-	Welo Global
+lever	westernacher	-	Westernacher Consulting
+lever	xsolla	-	Xsolla
+personio	holocene-gmbh	-	Holocene
+recruitee	career.dbfinancial.ae	-	DB Financial
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	happytails	NL	Happy Tails
+recruitee	marcusevanscareers	-	Marcus Evans
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tgs	-	TransPerfect
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	remotepeople	-	Remote People
+teamtailor	softswiss	PL	SOFTSWISS
+teamtailor	upgrowthhr	MY	UpGrowth HR Sdn. Bhd.
+teamtailor	writeedge	-	Write Edge
+workable	avomind	-	Avomind
+workable	bid-operations	MY	BID Operations
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	careers-at-sleek	-	Sleek
+workable	chemin	MY	Chemin
+workable	conjointly	MY	Conjointly
+workable	covergo	-	CoverGo
+workable	crewbloom	PH	CrewBloom
+workable	ebcfinancialgroup	-	EBC Group
+workable	euromonitor	-	Euromonitor
+workable	fuku	-	Fuku
+workable	goglobal	-	GoGlobal
+workable	hack-the-box-ltd	-	Hack The Box
+workable	huzzle	-	Huzzle
+workable	ibmcid	ID	IBMC
+workable	intellecthq	-	Intellect
+workable	keywords-intl1	-	Keywords Studios
+workable	ksisters	SG	Ksisters
+workable	lifely	-	Lifely
+workable	maker-lab	-	Maker Lab
+workable	pavago	-	Pavago
+workable	peoplecert	GR	PEOPLECERT
+workable	prismplus	MY	PRISM+
+workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
+workable	rolling-arrays-consulting	-	Rolling Arrays - Consulting
+workable	seosherpa	-	SEO Sherpa
+workable	shadow-light-studios	-	Shadow Light Studios
+workable	supportyourapp	-	SupportYourApp
+workable	three-trader	CN	ThreeTrader
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	volga-partners	-	Volga Partners
+workable	workmotion	-	WorkMotion
+workable	xcellink	SG	Xcellink Pte Ltd

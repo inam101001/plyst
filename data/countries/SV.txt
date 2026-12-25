@@ -1,0 +1,100 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aghanim	PT	Aghanim
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
+ashby	devsavant	-	DevSavant Inc.
+ashby	empirical	-	Empirical
+ashby	every-io	US	Every.io
+ashby	oden-technologies	US	Oden Technologies
+ashby	telus-digital	-	TELUS Digital
+greenhouse	admios	-	Admios Jobs
+greenhouse	akidolabs	US	Akido
+greenhouse	appdirect	CA	AppDirect
+greenhouse	arionkoder	-	Arionkoder
+greenhouse	aspenviewtech	AR	Aspenview Technology Partners
+greenhouse	assuresoften	BO	AssureSoft
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	cleartelligence	US	Cleartelligence
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
+greenhouse	dataiku	US	Dataiku
+greenhouse	edb	-	EDB
+greenhouse	encora10	-	Encora
+greenhouse	energyexemplarllc	IN	Energy Exemplar
+greenhouse	factored	-	Factored
+greenhouse	futurhealth	US	Futurhealth
+greenhouse	homeward	US	Homeward
+greenhouse	invgate	-	InvGate
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
+greenhouse	liveloveadele	GB	Live, Love, Adele
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
+greenhouse	nix	UA	N-iX
+greenhouse	nortal	US	Nortal
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	ordergroove	US	Ordergroove
+greenhouse	perform-careers	-	Total Performance Consulting
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	plative	CA	Plative
+greenhouse	privateidentity	US	Private Identity
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sezzle	-	Sezzle
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	stripe	-	Stripe
+greenhouse	telnyx54	-	Telnyx
+greenhouse	thoropass	US	Thoropass
+greenhouse	toloka	US	Toloka
+greenhouse	unispace	-	Unispace
+greenhouse	veriff	US	Veriff
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
+greenhouse	wppmedia	-	WPP Media
+greenhouse	xebialatam	-	LATAM
+greenhouse	yalochatinc	MX	Yalo Inc.
+lever	ircagroup	-	Irca Group
+lever	ltjgroup	SV	Latin Top Jobs Group
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	affinity-travels	US	Affinity Travels
+manatal	assetara-limited	-	Assetara Limited
+manatal	assistcard	-	Assist Card
+manatal	ataraxismgmt	-	Ataraxis
+manatal	destinytravel	-	Destinytravel
+manatal	eadic	CO	EADIC - Escuela de ingeniería y arquitectura
+manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
+manatal	elevationtravelpartners	-	Genovaire Travel Group
+manatal	flexicruit	GB	Flexicruit Limited
+manatal	getaway-travel-agency	US	Getaway Travel Agency
+manatal	hiretidal	-	Tidal
+manatal	hjbtravels	US	Hjbtravels
+manatal	kim-luxe-travel	-	Kim Luxe Travel
+manatal	kopp-travels	US	Kopp Travels
+manatal	live-the-dash-travel	-	Live the Dash Travel
+manatal	manatal-264	-	Prestige Travel Agency by Mich
+manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
+manatal	operationsarmy-careers	-	OperationsArmy
+manatal	people-working-corp	HN	People Working Corp
+manatal	peopleworkingcorp	GT	People Working Corp.
+manatal	rudybtravel	US	Rudybtravel
+manatal	slctrade	GT	SLC TRADE
+manatal	sweet-carolina-travels	-	Sweet Carolina Travels
+manatal	telus-international	-	Telus International
+manatal	tmapp-jobs	CO	T-mapp Jobs
+manatal	true-adventure-travel	US	True Adventure Travel
+personio	plan-international	-	Fundación Plan International España
+personio	suitepad	-	SuitePad GmbH
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	airtificial	SV	AIRTIFICIAL
+teamtailor	eworgmbh	-	EWOR GmbH
+workable	epay	-	epay, a Euronet Worldwide Company
+workable	intellecthq	-	Intellect
+workable	marathon-talent	CO	Marathon Talent

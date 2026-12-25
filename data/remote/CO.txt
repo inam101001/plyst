@@ -1,0 +1,256 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
+ashby	addi	CO	Addi
+ashby	Agent	MX	Agent
+ashby	agility.io	-	Agility IO
+ashby	andotechnologies	-	Ando Technologies, Inc
+ashby	anyone-ai	-	Anyone AI
+ashby	anyvan	ZA	AnyVan
+ashby	ARQ	-	ARQ
+ashby	asymmetric.re	-	asymmetric.re
+ashby	atomic-invest	US	Atomic Invest
+ashby	breakmark	-	Breakmark
+ashby	canals	US	Canals
+ashby	clickhouse	-	ClickHouse
+ashby	constructor	DE	Constructor
+ashby	cuesta-partners	-	Cuesta Partners
+ashby	devsavant	-	DevSavant Inc.
+ashby	dtact	NL	DTACT
+ashby	easysoft	PL	EasySoftGroup
+ashby	elevenlabs	-	ElevenLabs
+ashby	ElevenLabs	-	ElevenLabs
+ashby	empirical	-	Empirical
+ashby	fullstory	US	Fullstory
+ashby	happyrobot.ai	US	Happyrobot Inc.
+ashby	hirehangar	US	Hire Hangar
+ashby	hopper	-	Hopper
+ashby	instructure	US	Instructure, Inc.
+ashby	katapult-Labs	-	Katapult Labs
+ashby	latamcent	-	LatamCent
+ashby	lemlist	FR	lemlist
+ashby	lilt-production	-	LILT (Production)
+ashby	masabi	-	Masabi
+ashby	mobilefirst	-	The Mobile-First Company
+ashby	moovx	CO	Moovx
+ashby	newform	US	Newform
+ashby	nexus.xyz	-	Nexus
+ashby	noto	US	Noto
+ashby	nubank	-	Nubank
+ashby	oneleet	US	Oneleet
+ashby	onhires	-	OnHires
+ashby	Outsmart	US	Outsmart
+ashby	owner	-	Owner.com
+ashby	oyster	-	Oyster
+ashby	palo-it	-	PALO IT
+ashby	pariveda	US	Pariveda
+ashby	partsbase	US	PartsBase Inc.
+ashby	pebl	-	Pebl
+ashby	pencil	-	Pencil
+ashby	Pocket%20Worlds	US	Pocket Worlds
+ashby	polygon-labs	US	Polygon Labs
+ashby	pragmatike	-	Pragmatike
+ashby	qdrant.tech	US	Qdrant
+ashby	rehire	AR	Rehire
+ashby	river	US	River
+ashby	Scale%20Army%20Careers	AR	Scale Army Careers
+ashby	sellfire	-	Sellfire
+ashby	simetrik	-	Simetrik
+ashby	Skydropx	BR	Skydropx - Frenet
+ashby	skyflow	US	Jobs
+ashby	snowflake	US	Snowflake
+ashby	sophos	-	Sophos
+ashby	specright	-	Specright
+ashby	squads	-	Squads
+ashby	stemwave	US	StemWave
+ashby	sugarai	-	SugarAI
+ashby	supabase	US	Supabase
+ashby	testgorilla	-	TestGorilla
+ashby	the-global-talent-co	-	The Global Talent Co.
+ashby	tradeify	US	Tradeify
+ashby	truelogic	-	Truelogic
+ashby	veho-tech-inc	US	Veho
+ashby	wagmo	US	Wagmo
+ashby	wetravel	-	WeTravel
+ashby	whippy	IE	Whippy
+ashby	wonderful	-	Wonderful
+ashby	worldly	US	Worldly
+ashby	yourhandoff	CO	Handoff
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	acklenavenue	-	Acklen Avenue
+greenhouse	admios	-	Admios Jobs
+greenhouse	affinipay1	-	8am
+greenhouse	agency	-	Invisible Agency
+greenhouse	alpaca	-	Alpaca
+greenhouse	alphalion	CO	Alphalion
+greenhouse	altisales	-	AltiSales
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	backblaze	US	Backblaze External Website
+greenhouse	bybit	-	Bybit
+greenhouse	converted	US	Converted Board Dana
+greenhouse	cookunity	US	CookUnity
+greenhouse	cresteo	-	Cresteo
+greenhouse	customerio	-	Customer.io
+greenhouse	datadog	US	Datadog
+greenhouse	doitintl	-	DoiT
+greenhouse	engine	US	Engine
+greenhouse	enumerate	US	Enumerate
+greenhouse	five9	-	Five9
+greenhouse	freshprints	PH	Fresh Prints
+greenhouse	globalizationpartners	-	G-P
+greenhouse	goodsservices	US	Goods & Services
+greenhouse	homeward	US	Homeward
+greenhouse	kayzen	-	Kayzen
+greenhouse	launchpotato	US	Launch Potato
+greenhouse	lifted	-	Lifted
+greenhouse	livefront	US	Livefront
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	metroveincenters	US	Metro Vein Centers
+greenhouse	minitab	US	Minitab
+greenhouse	neuraflash	-	NeuraFlash, Part of Accenture
+greenhouse	nimblegravity	US	Nimble Gravity
+greenhouse	nortal	US	Nortal
+greenhouse	offerup	US	OfferUp
+greenhouse	okx	-	OKX
+greenhouse	ondofinance	US	Ondo Finance
+greenhouse	opswat	-	OPSWAT
+greenhouse	ora	US	Ora
+greenhouse	particle41llc	IN	Particle41
+greenhouse	phdata	US	phData
+greenhouse	placerlabs	-	Placer.ai
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	powerdigitalmarketing	-	Power Digital
+greenhouse	protonai	US	Proton.ai
+greenhouse	qventus	US	Qventus
+greenhouse	realtimeboardglobal	JP	Miro
+greenhouse	robotsandpencils	US	Robots and Pencils
+greenhouse	sezzle	-	Sezzle
+greenhouse	sezzleinternships	CO	Sezzle Internships
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
+greenhouse	timeleft	-	Timeleft
+greenhouse	twilio	-	Twilio
+greenhouse	twindo	-	Twindo
+greenhouse	valtech	-	Valtech
+greenhouse	zinier	-	Zinier
+lever	airslate	PL	airSlate
+lever	assist-world	ZA	Assist World
+lever	atmosera	US	Atmosera
+lever	biaenergy	CO	Bia Energy
+lever	blue	US	BlueCloud Services, Inc.
+lever	bluelightconsulting	-	Bluelight Consulting
+lever	caseware	CA	Caseware
+lever	chipping-concrete	US	TurFresh
+lever	ciandt	BR	CI&T
+lever	coderio	AR	Coderio
+lever	coupa	-	Coupa Software, Inc.
+lever	deuna	-	DEUNA
+lever	distro	US	Distro
+lever	Flex	US	Flex
+lever	getwingapp	-	Wing Assistant
+lever	immiland-canada-inc	CA	Immiland Canada Inc.
+lever	jobandtalent	ES	Job&Talent
+lever	okendo	-	Okendo
+lever	proper	-	Proper
+lever	provectus	US	Provectus
+lever	quadcode	-	Quadcode
+lever	sonatype	-	Sonatype
+lever	superside	CA	Superside
+lever	TalentusGlobal	US	Talentus Global
+lever	traildsoftware	PH	Traildsoftware
+lever	tryjeeves	-	Jeeves
+lever	unlimit	-	Unlimit
+lever	weloglobal	-	Welo Global
+lever	yuno	CO	Yuno
+recruitee	aidigital	-	AI Digital
+recruitee	bitfinex	-	Bitfinex
+recruitee	boldteam	CO	Bold
+recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	goodrec	CO	GoodRec
+recruitee	kodland	-	Kodland
+recruitee	novakidschool	GE	Novakid School
+recruitee	primeworks	CO	PrimeWorks
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tether	-	Tether Operations Limited
+recruitee	theacareer	-	The A Career
+teamtailor	dolead	US	Dolead
+teamtailor	eerpoland	PL	EER Poland
+teamtailor	growthaccelerationpartners	CO	Growth Acceleration Partners
+teamtailor	inhaus	-	INHAUS
+teamtailor	jadeer2	EG	Jadeer
+teamtailor	keyruscolombia	CO	Keyrus Colombia
+teamtailor	keyrusgroup	-	Keyrus Group
+teamtailor	perceptio	CO	PERCEPTIO S.A.S
+teamtailor	tribebuilders	-	Tribe Wellness
+workable	arpu-telecommunication-services	EG	Arpu Telecommunication Services
+workable	assistant-launch	CO	Assistant Launch
+workable	azumo	AR	Azumo
+workable	blue-stout	-	Blue Stout
+workable	bushand-bush-law-group	US	Bush & Bush Law Group
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	clients-blackbox-inc	US	Clients Blackbox, Inc.
+workable	commercial-lending	US	World Business Lenders, LLC
+workable	community-sports-partners	CA	Community Sports Partners
+workable	covergo	-	CoverGo
+workable	crewbloom	PH	CrewBloom
+workable	cuso-international	-	Cuso International
+workable	dacodes-mx	MX	DaCodes
+workable	devpro	-	Dev.Pro
+workable	devsu	EC	Devsu
+workable	eandd	PH	Elevate and Delegate
+workable	elvtrcom	-	ELVTR
+workable	freedup	-	FreedUp
+workable	freelance-latin-america	VE	Freelance Latin America
+workable	genesisortho	US	Genesis Orthopedics & Sports Medicine
+workable	goglobal	-	GoGlobal
+workable	hire-overseas	PH	Hire Overseas
+workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
+workable	hirehawk	-	HireHawk
+workable	hunt-st	PH	Hunt St
+workable	huzzle	-	Huzzle
+workable	impact-clients	-	Impact Clients
+workable	intellecthq	-	Intellect
+workable	itg	GB	Inspired Thinking Group (ITG)
+workable	jove	-	JoVE
+workable	keen	ZA	Keen
+workable	kennyhabetzlaw	US	Kenny Habetz Injury Law
+workable	lago-1	PH	Lago
+workable	lawnstarter	-	LawnStarter
+workable	lawofficesofsabrinali	-	Law Offices of Sabrina Li
+workable	libertexgroup	-	Libertex Group
+workable	lmg-staffing-solutions	US	LMG Staffing Solutions
+workable	mangonelawfirm	US	Mangone Law Firm
+workable	marathon-talent	CO	Marathon Talent
+workable	mydbsync	-	DBSync Inc
+workable	neowork	-	NeoWork
+workable	nuvei	-	Nuvei
+workable	omilia-natural-language-solutions-ua-ltd	-	Omilia
+workable	osa	-	Outsourcing Advantage
+workable	outwork-staffing	CO	Outwork Staffing
+workable	pairedrecruiting	-	Paired
+workable	pavago	-	Pavago
+workable	pearltalent	US	Pearl
+workable	puulse-marketing	CA	Puulse Marketing
+workable	quickteam	-	QuickTeam
+workable	remote-talent-latam	-	Remote Talent LATAM
+workable	righthookdigital	-	Right Hook Digital
+workable	scale-virtually	PH	Scale Virtually
+workable	scalesource-1	-	Scalesource
+workable	shadow-light-studios	-	Shadow Light Studios
+workable	sideinc	-	Side
+workable	staffing-for-doctors	-	Staffing for Doctors
+workable	stafi	-	Voxidea-Stafi
+workable	super-speciosa	US	Super Speciosa
+workable	superior-contracting	US	Superior Contracting & Maintenance
+workable	supportyourapp	-	SupportYourApp
+workable	sweat-pants-agency	-	Sweat Pants Agency
+workable	toloka-ai	US	Mindrift
+workable	tutor-me-education-1	US	Tutor Me Education
+workable	tyk-technologies	-	Tyk Technologies
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	valatam	-	Valatam
+workable	wisevu	-	Wisevu
+workable	workana-premium	-	Workana
+workable	workstate	CO	Workstate
+workable	zipdev	MX	Zipdev

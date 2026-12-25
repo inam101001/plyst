@@ -1,0 +1,16 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+greenhouse	deepfinresearch	-	DeepFin Research
+greenhouse	pulse	GB	Pulse Healthcare
+greenhouse	squarepointcapital	-	Squarepoint Capital
+lever	Legend	-	Legend
+manatal	atticus-legal-recruitment-2	-	Atticus Legal Recruitment
+manatal	catalyst-labs	US	Catalyst Labs
+manatal	hr-solutions-offshore-limited	JE	HR Solutions Offshore Limited
+manatal	microsourcing-3	PH	MicroSourcing
+manatal	wilcon-depot-inc	PH	Wilcon Depot, Inc,
+personio	avega	LU	AVEGA
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	trustflight	GB	TrustFlight
+teamtailor	directmedics	GB	Direct Medics
+teamtailor	equiomgroup	-	Equiom Group

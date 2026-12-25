@@ -1,0 +1,12 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	column	US	Column
+lever	rws	-	RWS TrainAI
+lever	weloglobal	-	Welo Global
+lever	xm	CY	XM
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	globaljetluxembourg	LU	Global Jet Luxembourg
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+workable	intetics-2	-	Intetics
+workable	libertexgroup	-	Libertex Group
+workable	progressoft	-	ProgressSoft

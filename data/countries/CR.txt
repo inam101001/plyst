@@ -1,0 +1,168 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aghanim	PT	Aghanim
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
+ashby	devsavant	-	DevSavant Inc.
+ashby	empirical	-	Empirical
+ashby	every-io	US	Every.io
+ashby	oden-technologies	US	Oden Technologies
+greenhouse	admios	-	Admios Jobs
+greenhouse	agency	-	Invisible Agency
+greenhouse	ajtutoring	US	AJ Tutoring
+greenhouse	arionkoder	-	Arionkoder
+greenhouse	aspenviewtech	AR	Aspenview Technology Partners
+greenhouse	assuresoften	BO	AssureSoft
+greenhouse	bluelinkwireless	US	Blue Link Wireless an Authorized Retailer of AT&T
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	clara	-	Clara
+greenhouse	cleartelligence	US	Cleartelligence
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
+greenhouse	criticalmass	CR	Critical Mass
+greenhouse	databricks	US	Databricks
+greenhouse	datacor	US	Datacor
+greenhouse	dataiku	US	Dataiku
+greenhouse	ebanx	-	EBANX
+greenhouse	edb	-	EDB
+greenhouse	elastic	-	Elastic
+greenhouse	encora10	-	Encora
+greenhouse	energyexemplarllc	IN	Energy Exemplar
+greenhouse	eso	US	ESO
+greenhouse	factored	-	Factored
+greenhouse	futurhealth	US	Futurhealth
+greenhouse	greenlightconsulting	CA	Greenlight Consulting
+greenhouse	hark	CR	Hark
+greenhouse	homeward	US	Homeward
+greenhouse	honehealthmedicalroles	US	Hone Health Medical Roles
+greenhouse	housebuyersofamerica	US	House Buyers of America
+greenhouse	infuse	-	INFUSE
+greenhouse	invgate	-	InvGate
+greenhouse	itd	US	itD Tech
+greenhouse	keplergroup	US	Kepler Group
+greenhouse	kidango	US	Kidango
+greenhouse	komodohealth	US	Komodo Health
+greenhouse	konradgroup	-	Konrad
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
+greenhouse	lightforceorthodontics	US	LightForce Orthodontics
+greenhouse	liveloveadele	GB	Live, Love, Adele
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	map	-	VML MAP
+greenhouse	mejuri	US	Mejuri
+greenhouse	micasnetworks	CR	Micas Networks
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
+greenhouse	netskope	-	Netskope
+greenhouse	nix	UA	N-iX
+greenhouse	nortal	US	Nortal
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	ordergroove	US	Ordergroove
+greenhouse	perform-careers	-	Total Performance Consulting
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	plative	CA	Plative
+greenhouse	podean	-	Podean
+greenhouse	privateidentity	US	Private Identity
+greenhouse	reformation	US	Reformation
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	sezzle	-	Sezzle
+greenhouse	skhynixamerica	US	SK hynix America
+greenhouse	skhynixmemorysolutionsamericainc	CR	SK hynix memory solutions America Inc.
+greenhouse	smartsheet	-	Smartsheet
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	sterlingtonpllc	-	Sterlington, PLLC
+greenhouse	stripe	-	Stripe
+greenhouse	sumologic	-	Sumo Logic
+greenhouse	tebra	US	Tebra
+greenhouse	telnyx54	-	Telnyx
+greenhouse	thetradedesk	US	The Trade Desk
+greenhouse	thinkacademyus	US	Think Academy US
+greenhouse	thoropass	US	Thoropass
+greenhouse	toloka	US	Toloka
+greenhouse	trackonomysystems	-	Trackonomy
+greenhouse	unispace	-	Unispace
+greenhouse	unitedfirm	US	The United Firm
+greenhouse	utt	-	Indeed
+greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	veriff	US	Veriff
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
+greenhouse	westmonroe4	US	West Monroe
+greenhouse	wundermanthompson	-	VML
+greenhouse	xebialatam	-	LATAM
+greenhouse	yalochatinc	MX	Yalo Inc.
+greenhouse	zenoti	IN	Zenoti
+greenhouse	zscaler	-	Zscaler
+greenhouse	zuora	US	Zuora
+lever	activecampaign	-	ActiveCampaign
+lever	aleph	-	Aleph
+lever	freebalance.com	-	FreeBalance
+lever	idt	US	IDT
+lever	ircagroup	-	Irca Group
+lever	ltjgroup	SV	Latin Top Jobs Group
+lever	penumbrainc	US	Penumbra
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	affinity-travels	US	Affinity Travels
+manatal	alcor-8	-	Alcor
+manatal	assetara-limited	-	Assetara Limited
+manatal	ataraxismgmt	-	Ataraxis
+manatal	bakertilly	CR	Bakertilly
+manatal	blackfluoai	-	Blackfluo.ai
+manatal	bluehilldevs	-	Bluehill Devs
+manatal	destinytravel	-	Destinytravel
+manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
+manatal	elevationtravelpartners	-	Genovaire Travel Group
+manatal	essence-journey	US	Essence Journey
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	find-job-latam	CO	Find Job Latam
+manatal	getaway-travel-agency	US	Getaway Travel Agency
+manatal	hbtravels	US	HB Travels
+manatal	hiretidal	-	Tidal
+manatal	hjbtravels	US	Hjbtravels
+manatal	inspired-2	US	Inspired
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	kim-luxe-travel	-	Kim Luxe Travel
+manatal	kopp-travels	US	Kopp Travels
+manatal	live-the-dash-travel	-	Live the Dash Travel
+manatal	lumieresystems	-	Lumiere Systems
+manatal	manatal-264	-	Prestige Travel Agency by Mich
+manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
+manatal	move-your-biz-2	-	MOVE Your Biz
+manatal	nearshore-business-solutions	CO	Nearshore Business Solutions
+manatal	nowdigitaltalent	CR	Now Digital Talent
+manatal	operationsarmy-careers	-	OperationsArmy
+manatal	people-working-corp	HN	People Working Corp
+manatal	phrsrecruitment	AE	PHRS Recruitment
+manatal	pro-coffee-gear	-	Pro Coffee Gear
+manatal	rudybtravel	US	Rudybtravel
+manatal	scale-jet	-	ScaleJet
+manatal	scott-merrick-llp	-	Scott Merrick LLP
+manatal	sostrabajo	PR	SOS Trabajo
+manatal	staffvirtualph	PH	STAFFVIRTUAL
+manatal	stayd-collective	-	Stayd Collective
+manatal	sweet-carolina-travels	-	Sweet Carolina Travels
+manatal	travelingmedic	US	Travelingmedic
+manatal	true-adventure-travel	US	True Adventure Travel
+manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+personio	atlantica-agrcola-s-a	-	Atlantica AGrcola S A
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	hiring	-	Recruitment
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tgs	-	TransPerfect
+teamtailor	videndumproductionsolutions	US	Videndum
+workable	answerhero	US	AnswerHero
+workable	cxg	-	CXG
+workable	doris-petersand-associates	CR	Doris Peters & Associates
+workable	marathon-talent	CO	Marathon Talent
+workable	nextern	CR	Nextern
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	utopia-life-worth-living	-	Utopia

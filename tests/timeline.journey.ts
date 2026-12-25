@@ -10,13 +10,18 @@ import { test } from "node:test";
 import type { ElectronApplication, Page } from "playwright-core";
 import { Session } from "../src/data/session.ts";
 import { Store, type Value } from "../src/data/store.ts";
+import { Cache } from "../src/jobs/cache.ts";
+import { jobFrom } from "../src/jobs/job.ts";
+import { system } from "../src/jobs/systems.ts";
 import { writeDay, type Entry } from "../src/shared/applications.ts";
 import { localTimeZone, wallAt } from "../src/shared/calendar.ts";
 import { addDays, formats } from "../src/shared/format.ts";
 import { en } from "../src/shared/i18n/en.ts";
 import { words } from "../src/shared/i18n/index.ts";
 import { dueReminders } from "../src/shared/reminders.ts";
+import { NO_CHOICE } from "../src/shared/search.ts";
 import { faults, folders, keep, open, profile, resize, shared, shot } from "./journey-app.ts";
+import { recorded } from "./recorded.ts";
 
 // The days are counted from the real today, which the main process reads for reminders and marks.
 const TODAY = writeDay(wallAt(Date.now(), localTimeZone()));
@@ -462,6 +467,20 @@ test("closing the window keeps plyst by the clock, which opens it again and quit
   }
 });
 
+/** Gives the Find jobs page a choice, what a search of one recorded feed saved, a follow and a pasted link. */
+async function searched(folder: string): Promise<string> {
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  store.add("choice", { json: JSON.stringify({ ...NO_CHOICE, onSite: true, hybrid: true, countries: "world", anyTitle: true }) });
+  store.add("follow", { system: "lever", slug: "palantir", name: "Palantir Technologies" });
+  store.add("link", { url: "https://www.linkedin.com/jobs/view/4012345678", title: null, company: null, place: null, closed: false, unread: true });
+  store.close();
+  const raws = await system("lever")!.read(recorded().net, "palantir");
+  const cache = new Cache(join(folder, "ads.db"));
+  cache.save("lever/palantir", raws.map((raw) => jobFrom(raw, "lever", "Palantir Technologies", "US", new Map())));
+  cache.close();
+  return folder;
+}
+
 /** Each of the dashboard's pages in turn, from the timeline. */
 const PAGES: [string, (page: Page) => Promise<void>][] = [
   ["today", async () => {}],
@@ -469,18 +488,21 @@ const PAGES: [string, (page: Page) => Promise<void>][] = [
   ["edit", async (page) => { await page.locator('[data-act^="edit:"]').click(); }],
   ["search", async (page) => { await press(page, "search"); await page.locator('[data-act="query"]').fill("a"); }],
   ["add", async (page) => { await press(page, "add"); }],
+  // With nothing saved the button waits for a choice; with the seeds there is a list to wait for.
+  ["find", async (page) => { await press(page, "find-jobs"); await page.locator('.find .results li, .find [data-key="start"]:disabled').first().waitFor(); }],
 ];
 
 // Check 5: "keyboard, screen reader and right to left".
 test("Tab reaches every control of each page, and a screen reader is told its name", async () => {
-  const { app, page } = await opened(holding(applicationsOf()));
+  const { app, page } = await opened(await searched(holding(applicationsOf())));
   try {
     const session = await app.context().newCDPSession(page);
     for (const [name, go] of PAGES) {
       await go(page);
       const wanted = await page.locator("main").evaluate(() => {
         const all = [...document.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), textarea, select, [tabindex='0']")]
-          .filter((e) => e.getClientRects().length);
+          // Tab goes to one button of a set of radios; the arrow keys move within it.
+          .filter((e) => e.getClientRects().length && !(e instanceof HTMLInputElement && e.type === "radio" && !e.checked));
         all.forEach((e, i) => { e.dataset.seen = String(i); });
         return all.length;
       });
@@ -508,6 +530,7 @@ test("no word is cut or covered on any page at 1440, 1012, 600 or 480 pixels, li
   for (const [language, schemes] of [["en", ["light", "dark"]], ["ar", ["dark"]], ["de", ["light"]]] as const) {
     for (const seeds of [applicationsOf(), []]) {
       const folder = holding(seeds);
+      if (seeds.length) await searched(folder);
       keep(folder, { language });
       const { app, page } = await opened(folder);
       try {

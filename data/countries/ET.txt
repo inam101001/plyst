@@ -1,0 +1,72 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	delfina	US	Delfina
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	goal	IE	GOAL
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	knowledgecity	PK	KnowledgeCity
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	oneacrefundethiopia	ET	One Acre Fund - Ethiopia
+greenhouse	oneacrefundglobal	-	One Acre Fund
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawapay	-	PawaPay
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+lever	ircagroup	-	Irca Group
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	angelcint	ZA	AngelCare
+manatal	assetara-limited	-	Assetara Limited
+manatal	ataraxismgmt	-	Ataraxis
+manatal	m365connect	-	M365Connect
+manatal	the-team-builders	AE	The Team Builders
+personio	zoologisch	-	Zoologische Gesellschaft Frankfurt von 1858 e.V.
+recruitee	hudsonmanpower	-	Hudson Manpower
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	impactinitiatives	-	IMPACT Initiatives
+teamtailor	toppansecurity	-	TOPPAN Security
+workable	ciff	KE	The Children's Investment Fund Foundation
+workable	cuso-international	-	Cuso International
+workable	quickteam	-	QuickTeam

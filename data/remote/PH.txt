@@ -1,0 +1,326 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	Abode%20Money	US	Abode Money
+ashby	allarahealth	US	Allara
+ashby	alpacahealth	US	Alpaca Health
+ashby	annaautismcare	US	Anna Autism Care
+ashby	apollo	US	Apollo
+ashby	aptura	GB	Aptura
+ashby	atlys	IN	Atlys
+ashby	b2spin	MT	B2spin
+ashby	bjakcareer	-	Bjak
+ashby	cas	-	Cloud Accountant Staffing
+ashby	CasperStudios	PH	Casper Studios
+ashby	cge	PH	Content Growth Engine
+ashby	circulareconomysystems	PH	Circular Economy Systems
+ashby	ClassPass	-	ClassPass
+ashby	clickup	US	ClickUp
+ashby	clipboard	US	Clipboard
+ashby	clouted	US	Clouted
+ashby	codes-health	US	Codes Health
+ashby	collective	US	Collective
+ashby	creatoriq	US	CreatorIQ
+ashby	CUBE	-	CUBE
+ashby	cubic3	IE	Cubic³
+ashby	decimal	US	Decimal
+ashby	dedale-intelligence	-	Dedale Intelligence
+ashby	deepgram	US	Deepgram
+ashby	delinea	-	Delinea
+ashby	delplayagroup	PH	Del Playa Group
+ashby	doit	-	Doit
+ashby	eneba	LT	Eneba
+ashby	envision-horizons	US	Envision Horizons LLC
+ashby	EYT	PH	Extend Your Team
+ashby	finch	-	Finch Care
+ashby	finni-health	US	Finni Health
+ashby	fmjobs	-	FirstMate
+ashby	foundry-for-good	PH	Foundry for Good
+ashby	getground	GB	GetGround
+ashby	hightouch-inc	-	Hightouch
+ashby	hiredigital	PH	Hire Digital
+ashby	hirehangar	US	Hire Hangar
+ashby	hivehealth	PH	Hive Health
+ashby	idinsight	-	IDinsight
+ashby	instructure	US	Instructure, Inc.
+ashby	irestore	US	iRESTORE
+ashby	jiga	US	Jiga
+ashby	Junction	US	Junction
+ashby	Kirin	CN	Kirin
+ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
+ashby	lilt-production	-	LILT (Production)
+ashby	maneuver-marketing	SG	Maneuver Marketing
+ashby	mitti	-	Mitti
+ashby	multiplymii	PH	MultiplyMii
+ashby	newform	US	Newform
+ashby	Panoptyc	US	Panoptyc
+ashby	partly.com	-	Partly
+ashby	Payscale	US	Payscale
+ashby	readyon.ai	US	ReadyOn
+ashby	ReklameHealth	US	Reklame Health
+ashby	rundoo	US	Rundoo
+ashby	sailorhealth	US	Sailor Health
+ashby	salmon-group	PH	Salmon Group
+ashby	scalemath	PH	ScaleMath
+ashby	ShortStory	US	Short Story
+ashby	SiteMinder	-	SiteMinder
+ashby	snowflake	US	Snowflake
+ashby	sophos	-	Sophos
+ashby	specright	-	Specright
+ashby	stealth-healthtech-startup	PH	Stealth HealthTech Startup
+ashby	stemwave	US	StemWave
+ashby	TalentPop	US	TalentPop
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	theflex	GB	The Flex
+ashby	thumbtack	-	Thumbtack
+ashby	uipath	-	UiPath
+ashby	upguard	-	UpGuard Inc.
+ashby	VectorSolutions	US	Vector Solutions
+ashby	versemedical	US	Verse Medical
+ashby	Winona	US	Winona
+greenhouse	3cloud	US	3Cloud
+greenhouse	acklenavenue	-	Acklen Avenue
+greenhouse	akuity	US	Akuity
+greenhouse	belltowerfundgroup	PH	Belltower Fund Group
+greenhouse	connectwise	-	‎ConnectWise
+greenhouse	cteph	PH	Career Team Enterprises
+greenhouse	echodynecorp	US	Echodyne Corp
+greenhouse	entrupy	IN	Entrupy
+greenhouse	fivetran	US	Fivetran
+greenhouse	freshprints	PH	Fresh Prints
+greenhouse	geotab	-	Geotab
+greenhouse	globalizationpartners	-	G-P
+greenhouse	hspgroup	-	HSP Group
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	karbon	-	Karbon
+greenhouse	kasa	US	Kasa
+greenhouse	levanta	-	Levanta
+greenhouse	memoryblue	US	memoryBlue
+greenhouse	newsela	US	Newsela
+greenhouse	okta	-	Okta
+greenhouse	okx	-	OKX
+greenhouse	opentable	-	OpenTable
+greenhouse	pacvue	US	Pacvue
+greenhouse	palmettocleantech	US	Palmetto Clean Technology
+greenhouse	pantheon	US	Pantheon Systems, Inc
+greenhouse	peakdesign	-	Peak Design
+greenhouse	place	US	PLACE
+greenhouse	placerealestate	-	PLACE Real Estate
+greenhouse	podean	-	Podean
+greenhouse	powerdigitalmarketing	-	Power Digital
+greenhouse	remotepeople	-	Remote People
+greenhouse	sproutsocial	US	Sprout Social
+greenhouse	studycareers	US	Study.com
+greenhouse	studycontractors	-	Study.com C
+greenhouse	technologyadvice	-	TechnologyAdvice
+greenhouse	tenableinc	US	Tenable, Inc.
+greenhouse	ubiquiti	-	Ubiquiti
+greenhouse	ujet	-	UJET
+greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	whogivesacrap	-	Who Gives A Crap
+lever	aevi	CZ	Aevi
+lever	airslate	PL	airSlate
+lever	Aprio	US	Aprio
+lever	assist-world	ZA	Assist World
+lever	audinate	-	Audinate
+lever	blinq	AU	Blinq
+lever	certik	US	CertiK
+lever	coingecko	MY	CoinGecko
+lever	coins	PH	Coins.ph
+lever	crosscountry-consulting	US	CrossCountry Consulting
+lever	distro	US	Distro
+lever	doola	US	doola
+lever	edpuzzle	-	Edpuzzle
+lever	evernest	-	Evernest
+lever	fireworkhq	-	Firework
+lever	getwingapp	-	Wing Assistant
+lever	gofluent	-	goFluent
+lever	gomaterials	CA	GoMaterials
+lever	gridline	PH	Gridline
+lever	gushwork	IN	Gushwork
+lever	laminarprojects	-	Laminar Projects
+lever	levelup	PH	LevelUp
+lever	lingarogroup	-	Lingaro
+lever	loadsmart	US	Loadsmart
+lever	lwolf	-	Lone Wolf Technologies
+lever	lyrahealth	US	Lyra Health
+lever	outsourcedstaff	PH	Outsourced Staff
+lever	parallelwireless	-	Parallel Wireless
+lever	qualdoc	US	Qualdoc
+lever	rainfocus	US	RainFocus
+lever	rfa-2	-	Richard Fleischman & Associates, Inc.
+lever	rise	PH	RISE
+lever	spreetail	US	Spreetail
+lever	traildsoftware	PH	Traildsoftware
+lever	tsmg	-	TSMG
+lever	ttecdigital	IN	TTEC Digital
+lever	weloglobal	-	Welo Global
+personio	noventive	DE	noventive - IP securely protected
+recruitee	cctalent	PH	CC.Talent
+recruitee	denova	PH	Denova Consulting
+recruitee	distribusiontechnologies	DE	Distribusion Technologies
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	hostaway	PH	Hostaway
+recruitee	jobs.yellowstonelocal.com	US	Yellowstone Local
+recruitee	liveaboard	PH	LiveAboard.com BV
+recruitee	lvhglobal	RS	LVH Global Inc
+recruitee	photoguru	PH	Photo Guru Ltd
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	resourcefultalentgroup	US	Resourceful Talent Group
+recruitee	samy1	-	SAMY
+recruitee	tgs	-	TransPerfect
+recruitee	wingmangroup	PH	Wingman Group PTY LTD
+teamtailor	adaptiveteams	-	Adaptive Teams
+teamtailor	adventus	-	Adventus
+teamtailor	atticusadvisorysolutions	PH	Atticus Advisory Solutions
+teamtailor	brightlocal	PH	BrightLocal
+teamtailor	bsm	-	Bernhard Schulte Shipmanagement
+teamtailor	busuu	-	Busuu
+teamtailor	cpastaffingpartners	PH	CPA Staffing Partners
+teamtailor	cyberone-security	PH	CyberOne
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	directio	PH	Directio Sp. z o.o.
+teamtailor	ernicareersph	PH	ERNI Philippines
+teamtailor	fullpotentialsolutionslive-1746534510	PH	Full Potential Solutions
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	isentia-1732508121	PH	Isentia
+teamtailor	j4rviscareers	AU	J4RVIS
+teamtailor	ludicrumtech	PH	Ludicrum Tech
+teamtailor	niryu	MX	Nir Yu
+teamtailor	orrogroup	PH	Orro Pty Ltd
+teamtailor	pubitygroupltd	-	Pubity Group Ltd
+teamtailor	recruitgo	PH	RecruitGo
+teamtailor	remotepeople	-	Remote People
+teamtailor	runremote-1694559579	PH	RunRemote
+teamtailor	satelliteoffice-1742766257	PH	Satellite Office
+teamtailor	sinchgroup	-	Sinch
+teamtailor	smartrecruitment	PH	SmartRecruitment.com
+teamtailor	sproutsolutions	PH	Sprout Solutions
+teamtailor	tribebuilders	-	Tribe Wellness
+teamtailor	weconnecttechnology	PH	WeConnect Technology (formerly known as Elabram Systems Inc)
+workable	ai-acquisition	-	AI Acquisition
+workable	aidey	PH	Aidey
+workable	ajaia	US	AJAIA
+workable	ajaib	-	Ajaib
+workable	anavah-talent	PH	Anavah Talent
+workable	anypear	PH	Anypear
+workable	apply-superstaffjobs	PH	SuperStaff
+workable	aux	PH	Aux
+workable	bit-by-bit-inc	-	Bit by Bit Inc
+workable	boldr-1	-	Boldr
+workable	bravos-research	US	Bravos Research
+workable	c9staff	PH	C9 Staff
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	careers-at-sleek	-	Sleek
+workable	cequens	EG	CEQUENS
+workable	chemin	MY	Chemin
+workable	client-accelerators	US	Client Accelerators
+workable	clipt	PH	Clipt
+workable	coconutva	PH	Coconut
+workable	collectiveresidential	US	Collective Residential
+workable	cooperidge-consulting-firm	US	Cooperidge Consulting Firm
+workable	core-va-solutions	PH	Core-VA Solutions
+workable	covergo	-	CoverGo
+workable	creativechaos	PK	Creative Chaos
+workable	crewbloom	PH	CrewBloom
+workable	cube-asia	TH	Cube
+workable	cxg	-	CXG
+workable	d2b-1	PH	D2B
+workable	design-shopp	PH	Design Shopp
+workable	devpro	-	Dev.Pro
+workable	donna	PH	Donna
+workable	eandd	PH	Elevate and Delegate
+workable	eatclub	AU	EatClub
+workable	elvtrcom	-	ELVTR
+workable	euromonitor	-	Euromonitor
+workable	exely	-	Exely
+workable	exus	-	EXUS
+workable	fiscal-ai	-	Fiscal.ai
+workable	fpmarkets	-	FP Markets
+workable	freedup	-	FreedUp
+workable	gavin-zickerman-quinton-samuels-operations	US	G.Z.Q.S.O.
+workable	gmva	PH	Global Medical Virtual Assistants
+workable	goglobal	-	GoGlobal
+workable	gxa-it	-	GXA
+workable	hack-the-box-ltd	-	Hack The Box
+workable	hadley-designs	US	Hadley Designs
+workable	helperheroes	PH	Helper Heroes
+workable	hextrust	-	Hex Trust
+workable	hicx-solutions	PH	HICX
+workable	hire-overseas	PH	Hire Overseas
+workable	hireframe	PH	Hireframe
+workable	hirehawk	-	HireHawk
+workable	houst	ZA	Houst
+workable	hunt-st	PH	Hunt St
+workable	huzzle	-	Huzzle
+workable	imachines	-	Intuition Machines, Inc.
+workable	intetics-2	-	Intetics
+workable	ista-2	PH	ISTA Personnel Solutions
+workable	jobsxillium	PH	Xillium Professional Services
+workable	joinremotely	PH	Remotely
+workable	kaizenams	AE	Kaizen Asset Management Services
+workable	kasama	PH	Kasama
+workable	keywords-intl1	-	Keywords Studios
+workable	lago-1	PH	Lago
+workable	lauth-investigations-international-inc-1	US	Lauth Investigations International Inc
+workable	lawnstarter	-	LawnStarter
+workable	lifely	-	Lifely
+workable	lrn-corporation	IN	LRN Corporation
+workable	manilarecruitment	PH	Manila Recruitment
+workable	matific	-	Matific
+workable	max-accelerate	-	MaxAccelerate
+workable	michaelandassociates	US	Michael & Associates, Attorneys at Law
+workable	mod-careers	-	MyOutDesk
+workable	mydbsync	-	DBSync Inc
+workable	nacrecapital	-	Nacre Capital
+workable	neowork	-	NeoWork
+workable	octal-philippines-inc-4	PH	Octal Philippines Inc.
+workable	omilia-natural-language-solutions-ua-ltd	-	Omilia
+workable	osa	-	Outsourcing Advantage
+workable	outwork-staffing	CO	Outwork Staffing
+workable	pairedrecruiting	-	Paired
+workable	pavago	-	Pavago
+workable	pearltalent	US	Pearl
+workable	peoplecert	GR	PEOPLECERT
+workable	prime-system	PK	Prime System Solutions
+workable	profitcoach	US	ProfitCoach
+workable	questronix-corporation-2	PH	Questronix Corporation
+workable	quickteam	-	QuickTeam
+workable	ratehawk	-	RateHawk
+workable	reallygreatteachers	-	The Really Great Teacher Company
+workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
+workable	remote-raven	PH	Remote Raven
+workable	remotepro-dot-p-h	PH	RemotePro.Ph
+workable	reworkssolutions	ZA	ReWorks Solutions
+workable	righthookdigital	-	Right Hook Digital
+workable	rocketams	-	RocketAMS
+workable	rockstar-3	US	Rockstar
+workable	rolling-arrays-consulting	-	Rolling Arrays - Consulting
+workable	scale-virtually	PH	Scale Virtually
+workable	scalesource-1	-	Scalesource
+workable	shadow-light-studios	-	Shadow Light Studios
+workable	sideinc	-	Side
+workable	slasify	TW	Slasify
+workable	smart-apartment-data	PH	Smart Apartment Data
+workable	staffing-for-doctors	-	Staffing for Doctors
+workable	stakefish	-	stakefish
+workable	tasq-work	PH	Tasq Staffing Solutions, Inc.
+workable	techfirefly	-	Tech Firefly
+workable	thepeoplegroup	PH	The People Group
+workable	thisisgain	GB	This is Gain Ltd
+workable	town-web	-	Town Web
+workable	treantly	PH	Treantly
+workable	tutor-me-education-1	US	Tutor Me Education
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	twoconnect-careers	PH	Twoconnect
+workable	unisongroup	-	Unison Group
+workable	universally-speaking	-	Universally Speaking
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	verneek	US	Verneek
+workable	virtual-assist	PH	Virtual Assist
+workable	virtual-staff-365	PH	Virtual Staff 365
+workable	virtuestaff	-	VirtueStaff
+workable	volga-partners	-	Volga Partners
+workable	voltex	PH	Voltex Electrical
+workable	winning-assistants	PH	Winning Assistants
+workable	wisevu	-	Wisevu
+workable	workforceoptimizer	-	Workforce Optimizer Pte Ltd

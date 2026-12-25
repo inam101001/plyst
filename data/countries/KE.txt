@@ -1,0 +1,120 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	farel	-	Farel
+ashby	idinsight	-	IDinsight
+ashby	M-KOPA	-	M-KOPA
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	talentsafari	-	Talent Safari
+ashby	vinci	US	Vinci
+ashby	wonderful	-	Wonderful
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	binance	-	Binance
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	florafoodgroup	-	Flora Food Group
+greenhouse	fxpro	CY	FxPro
+greenhouse	humanrightswatch	US	Human Rights Watch
+greenhouse	infuse	-	INFUSE
+greenhouse	internalassociates	KE	Sama
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	karya	IN	Karya
+greenhouse	kensingtontours	CA	Kensington
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	oafkenya	KE	One Acre Fund - Kenya
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	oneacrefundglobal	-	One Acre Fund
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawapay	-	PawaPay
+greenhouse	pharomanagement	-	Pharo Management
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	range	CA	Range
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
+greenhouse	scangroup	KE	Scangroup
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	spacexglobal	-	SpaceX_Global
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	systemiq	-	Systemiq
+greenhouse	thunes	-	Thunes
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+lever	BusaraCenter	KE	Busara Center for Behavioral Economics
+lever	distro	US	Distro
+lever	ircagroup	-	Irca Group
+lever	unlimit	-	Unlimit
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	abacus-consulting-3	PK	Abacus Consulting
+manatal	alinefacilitymanagement-co	KE	Alinefacility Management
+manatal	assetara-limited	-	Assetara Limited
+manatal	ataraxismgmt	-	Ataraxis
+manatal	boardroom-appointments	ZA	Boardroom Appointments
+manatal	career-buddy	NG	CareerBuddy
+manatal	crew-life-at-sea	ZA	Crew Life at Sea
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	gender-resources-inc	KE	Gender Resources, Inc.
+manatal	ilara-health	KE	Ilara Health
+manatal	initiate-2	ZA	Initiate International
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	level-up-2	ZA	Level-Up
+manatal	m365connect	-	M365Connect
+manatal	operationsarmy-careers	-	OperationsArmy
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	ramco-group	KE	Ramco Group
+manatal	scale-jet	-	ScaleJet
+manatal	seamlessassist	US	Seamlessassist
+manatal	shortlist	KE	Shortlist
+manatal	volt-management-services-limited	KE	Volt Management Services Limited
+manatal	westerwelle-foundation	KE	Westerwelle Foundation
+manatal	wsmjobs	-	WILHELMSEN SHIP MANAGEMENT
+personio	help-logistics	-	HELP Logistics
+personio	ippf	-	Ippf
+personio	maliasili	KE	Maliasili
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	impactinitiatives	-	IMPACT Initiatives
+workable	agility	-	Agility
+workable	ciff	KE	The Children's Investment Fund Foundation
+workable	cimmyt-1	MX	CIMMYT
+workable	cloudfactory	-	CloudFactory
+workable	crossbordertalents	-	Cross Border Talents
+workable	deloitte-eastafrica	KE	Deloitte East Africa
+workable	eramtalent-1	SA	Eram Talent
+workable	evidence-action	-	Evidence Action
+workable	greenearth	KE	Green.Earth
+workable	laterite	NL	Laterite
+workable	nalamoney	-	NALA
+workable	rentokil-initial	-	Rentokil Initial
+workable	tatucity	KE	Tatu City
+workable	trocaire	-	Trócaire

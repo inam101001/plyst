@@ -1,0 +1,50 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	alan	FR	Alan
+ashby	easysoft	PL	EasySoftGroup
+ashby	GR8-TECH	-	GR8_TECH
+ashby	npv	-	npv labs
+ashby	passage	CA	Passage
+ashby	ServiceTitan	US	ServiceTitan
+ashby	teza-technologies	US	Teza Technologies
+greenhouse	cargoo	-	Cargoo
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	fxpro	CY	FxPro
+greenhouse	globalaccelerator	-	Global Accelerator
+greenhouse	infuse	-	INFUSE
+greenhouse	lineate	AM	Lineate
+greenhouse	think-cell	-	think-cell
+greenhouse	worldquant	-	WorldQuant
+greenhouse	xntltd	-	EXANTE
+lever	freebalance.com	-	FreeBalance
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	devop1	-	Devop.One
+manatal	emerald-zebra-jobs	CY	Emerald Zebra
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	exante-eu	-	EXANTE
+manatal	founders-consulting-services	-	Founder Consulting
+manatal	itproposal	-	Itproposal
+manatal	munich-ventures-2	AM	Munich Ventures
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	one-world-global-services	-	One World Global Services
+manatal	pixelchain	-	PixelChain
+manatal	scale-jet	-	ScaleJet
+manatal	telus-international	-	Telus International
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+manatal	valuable-recruitment	-	Valuable Recruitment
+manatal	wavesreach	-	WavesReach
+manatal	yozmatech-2	IL	YozmaTech
+personio	buymiearmenia	AM	Buymiearmenia
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	everymatrix	RO	EveryMatrix
+teamtailor	webbfontainegroup	-	Webb Fontaine Group
+workable	avomind	-	Avomind
+workable	european-dynamics	GR	EUROPEAN DYNAMICS
+workable	sperasoft	-	Sperasoft

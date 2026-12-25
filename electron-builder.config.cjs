@@ -13,7 +13,7 @@ module.exports = {
   productName: "plyst",
   copyright: "Copyright (C) 2026 Inam Ul Haq",
   directories: { output: "release" },
-  files: ["dist/**", "package.json"],
+  files: ["dist/**", "data/**", "package.json"],
   extraMetadata: { plystRelease: release },
   extraResources: ["LICENSE", "NOTICE"],
   win: {

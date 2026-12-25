@@ -1,0 +1,64 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	Cape	US	Cape
+ashby	qlub	-	qlub
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	formlabs	US	Formlabs
+greenhouse	infuse	-	INFUSE
+greenhouse	jdsportspt	PT	JD Portugal
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	nuitee	-	Nuitée
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	wppmedia	-	WPP Media
+lever	dijital-team-pty-ltd	LK	Dijital Team
+lever	freebalance.com	-	FreeBalance
+lever	ircagroup	-	Irca Group
+lever	petdesk	-	PetDesk
+manatal	3axislabs-2	LK	3axislabs
+manatal	99x-3	LK	99x
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	axonect	LK	Axonect
+manatal	cal	LK	CAL
+manatal	catalyst-labs	US	Catalyst Labs
+manatal	cb-talents	-	CB Talents SP
+manatal	ck-funded	-	CK Funded
+manatal	creately	LK	Creately
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	fits-hr	LK	FITS Talent Aquisition Team
+manatal	george-bernard-consulting	LK	George Bernard Consulting
+manatal	ilabs	LK	iLabs
+manatal	intalentasia	PK	InTalent Asia
+manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
+manatal	ithr-360-consulting-fze	IN	ITHR Technologies Consulting LLC
+manatal	jb-hired	-	JBHired
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	konnectbpo	LK	Konnect BPO Technologies
+manatal	mindplus-pvt-ltd	LK	MindPlus (Pvt) Ltd
+manatal	mitesp	LK	Millennium IT ESP
+manatal	mosiac-hr-private-limited	LK	MOSIAC HR Private Limited
+manatal	roarglobal	LK	Roar Global
+manatal	skaleart	LK	Skaleart
+manatal	thakral-one-4	-	Thakral One
+manatal	tutopiya-pte-ltd	LK	Tutopiya Pte Ltd
+personio	surf-spirit	PT	Surf Spirit
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	gpvlanka	LK	GPV Lanka (Private), Ltd.
+recruitee	infoconsultinggroup	-	InfoConsulting Group
+recruitee	nextventures	MY	NEXT Ventures
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	hartmannrecruitment	PT	Hartmann Recruitment
+teamtailor	nxtgentechnologyllc-1738565931-next-gen-technology	MY	ADMIN
+teamtailor	sunshinestories	LK	Sunshinestories
+teamtailor	superloop-1733718881	LK	Superloop
+workable	apt-resources	AE	Apt Resources
+workable	inivos	LK	Inivos
+workable	intellecthq	-	Intellect
+workable	international-water-management-institute	LK	International Water Management Institute
+workable	matific	-	Matific
+workable	oceansxyz	LK	Oceans
+workable	orfium	LK	Orfium
+workable	rentokil-initial	-	Rentokil Initial
+workable	sbprivate	LK	S&B Private
+workable	two95-international-inc-3	MY	Two95 International Inc.

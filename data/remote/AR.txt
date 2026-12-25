@@ -1,0 +1,268 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	3y-health	-	3Y Health
+ashby	abacum	-	Abacum
+ashby	acentecom	-	Acentecom
+ashby	Agent	MX	Agent
+ashby	agility.io	-	Agility IO
+ashby	andotechnologies	-	Ando Technologies, Inc
+ashby	anyone-ai	-	Anyone AI
+ashby	ARQ	-	ARQ
+ashby	asymmetric.re	-	asymmetric.re
+ashby	atomic-invest	US	Atomic Invest
+ashby	blackbox-strategies	AR	BlackBox Strategies
+ashby	Blacksmith%20Agency	US	Blacksmith Agency
+ashby	breakmark	-	Breakmark
+ashby	bullpen-talent	AR	Bullpen Talent
+ashby	canals	US	Canals
+ashby	capchase	US	Capchase
+ashby	Clera	US	Clera
+ashby	clickhouse	-	ClickHouse
+ashby	clipboard	US	Clipboard
+ashby	constructor	DE	Constructor
+ashby	curvionblue	US	Curvion Blue
+ashby	darkroom	US	Darkroom
+ashby	deaa6ad2-d184-436b-b69e-17f761da1d94	US	Spring Health
+ashby	devsavant	-	DevSavant Inc.
+ashby	double	US	Double
+ashby	dtact	NL	DTACT
+ashby	Easygenerator	AE	Easygenerator
+ashby	easysoft	PL	EasySoftGroup
+ashby	ekumenlabs	-	Ekumen
+ashby	empirical	-	Empirical
+ashby	fs-studio	US	FS Studio
+ashby	getsquire	US	SQUIRE
+ashby	goodstack	GB	Goodstack
+ashby	gorgias	-	Gorgias
+ashby	halter	-	Halter
+ashby	hauler-hero	US	Hauler Hero Inc.
+ashby	hirehangar	US	Hire Hangar
+ashby	homera-health	CA	Homera Health
+ashby	homevision	US	HomeVision
+ashby	hopper	-	Hopper
+ashby	inbeat-agency	NL	inBeat Agency
+ashby	irestore	US	iRESTORE
+ashby	Kirin	CN	Kirin
+ashby	latamcent	-	LatamCent
+ashby	lemlist	FR	lemlist
+ashby	lilt-production	-	LILT (Production)
+ashby	makai-labs	US	Makai Labs
+ashby	mobilefirst	-	The Mobile-First Company
+ashby	moovx	CO	Moovx
+ashby	mural	US	Mural
+ashby	newform	US	Newform
+ashby	nexus.xyz	-	Nexus
+ashby	nubank	-	Nubank
+ashby	oneleet	US	Oneleet
+ashby	onhires	-	OnHires
+ashby	OurRitual	-	OurRitual
+ashby	Outsmart	US	Outsmart
+ashby	owner	-	Owner.com
+ashby	partsbase	US	PartsBase Inc.
+ashby	pasito	US	Pasito
+ashby	pencil	-	Pencil
+ashby	Pocket%20Worlds	US	Pocket Worlds
+ashby	polygon-labs	US	Polygon Labs
+ashby	pragmatike	-	Pragmatike
+ashby	Pyyne	BR	Pyyne
+ashby	reap	-	Reap
+ashby	Red%20Tree%20Engineering	-	Red Tree Engineering
+ashby	rehire	AR	Rehire
+ashby	river	US	River
+ashby	Scale%20Army%20Careers	AR	Scale Army Careers
+ashby	sellfire	-	Sellfire
+ashby	sensor-tower	-	Sensor Tower
+ashby	siena	-	Siena AI
+ashby	Silver	AR	Silver.dev
+ashby	simetrik	-	Simetrik
+ashby	singular	-	Singular
+ashby	Skydropx	BR	Skydropx - Frenet
+ashby	skyflow	US	Jobs
+ashby	snowflake	US	Snowflake
+ashby	Solvd	-	Solvd
+ashby	soshallwe	AR	So Shall We
+ashby	specright	-	Specright
+ashby	squads	-	Squads
+ashby	supabase	US	Supabase
+ashby	testgorilla	-	TestGorilla
+ashby	tradeify	US	Tradeify
+ashby	wagmo	US	Wagmo
+ashby	wallbit	AR	Wallbit
+ashby	webflow	-	Webflow
+ashby	wetravel	-	WeTravel
+ashby	whippy	IE	Whippy
+ashby	wonderful	-	Wonderful
+ashby	xds	-	XDS
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	acklenavenue	-	Acklen Avenue
+greenhouse	admios	-	Admios Jobs
+greenhouse	agency	-	Invisible Agency
+greenhouse	alpaca	-	Alpaca
+greenhouse	alphalion	CO	Alphalion
+greenhouse	altisales	-	AltiSales
+greenhouse	amperity	US	Amperity
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	bybit	-	Bybit
+greenhouse	coinbase	US	Coinbase
+greenhouse	cookunity	US	CookUnity
+greenhouse	cresteo	-	Cresteo
+greenhouse	customerio	-	Customer.io
+greenhouse	doitintl	-	DoiT
+greenhouse	ebanx	-	EBANX
+greenhouse	engine	US	Engine
+greenhouse	enumerate	US	Enumerate
+greenhouse	freshprints	PH	Fresh Prints
+greenhouse	geniussports	-	Genius Sports
+greenhouse	homeward	US	Homeward
+greenhouse	interviewengineering	-	Interview Engineering
+greenhouse	kayzen	-	Kayzen
+greenhouse	launchpotato	US	Launch Potato
+greenhouse	lifted	-	Lifted
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	metroveincenters	US	Metro Vein Centers
+greenhouse	minitab	US	Minitab
+greenhouse	newsweek	-	Newsweek
+greenhouse	nimblegravity	US	Nimble Gravity
+greenhouse	nortal	US	Nortal
+greenhouse	okx	-	OKX
+greenhouse	ondofinance	US	Ondo Finance
+greenhouse	opswat	-	OPSWAT
+greenhouse	ora	US	Ora
+greenhouse	particle41llc	IN	Particle41
+greenhouse	pfm	-	Precision for Medicine
+greenhouse	phdata	US	phData
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	powerdigitalmarketing	-	Power Digital
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	protonai	US	Proton.ai
+greenhouse	qventus	US	Qventus
+greenhouse	realtimeboardglobal	JP	Miro
+greenhouse	revx	-	RevX
+greenhouse	rga	-	R/GA
+greenhouse	robotsandpencils	US	Robots and Pencils
+greenhouse	sezzle	-	Sezzle
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
+greenhouse	thanx	-	Thanx
+greenhouse	twindo	-	Twindo
+greenhouse	udacity	-	Udacity
+greenhouse	valtech	-	Valtech
+greenhouse	webstacks	US	Webstacks
+greenhouse	zinier	-	Zinier
+lever	airtm	-	Airtm
+lever	Allata	-	Allata
+lever	asapp-2	US	ASAPP
+lever	assist-world	ZA	Assist World
+lever	bluelightconsulting	-	Bluelight Consulting
+lever	britecore	-	BriteCore
+lever	chipping-concrete	US	TurFresh
+lever	coderio	AR	Coderio
+lever	cxtsoftware	CA	CXT Software
+lever	emilabs	AR	Emi Labs
+lever	getwingapp	-	Wing Assistant
+lever	hkr	-	HKR.TEAM
+lever	lionbridge	-	Lionbridge
+lever	muttdata	AR	Muttdata
+lever	nphub	US	NPHub
+lever	placemakr	US	Placemakr
+lever	quadcode	-	Quadcode
+lever	rws	-	RWS TrainAI
+lever	RyzLabs	AR	RYZ Labs
+lever	source.ai	LT	Source
+lever	superside	CA	Superside
+lever	tryjeeves	-	Jeeves
+lever	tsmg	-	TSMG
+lever	Wayground	IN	Wayground (formerly Quizizz)
+lever	weloglobal	-	Welo Global
+lever	zencore	US	Zencore
+personio	la-finteca	-	La Finteca
+personio	victo-postanova-sl	-	Victo Postanova Sl
+recruitee	aerolab	AR	Aerolab
+recruitee	bitfinex	-	Bitfinex
+recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	hypergenllc	-	Hypergen LLC
+recruitee	natuvion	DE	Natuvion GmbH
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tether	-	Tether Operations Limited
+recruitee	trafilea	AR	Trafilea
+teamtailor	adaptiveteams	-	Adaptive Teams
+teamtailor	dolead	US	Dolead
+teamtailor	elavate	GB	Elavate
+teamtailor	fyghr	AR	FYG | For Your Growth
+teamtailor	gigancicodinggiants-1732891096	PL	Coding Giants
+teamtailor	impetus	-	Keyrus EPM
+teamtailor	keyrusgroup	-	Keyrus Group
+teamtailor	sophiesociety-1744788360	-	Sophiesociety
+teamtailor	suessa	AR	Suessa
+teamtailor	tribebuilders	-	Tribe Wellness
+workable	acclaro	-	Acclaro
+workable	alabama-solutions	UY	Alabama Solutions
+workable	azumo	AR	Azumo
+workable	beon	AR	BEON.tech
+workable	blue-altair	IN	Blue Altair
+workable	blue-stout	-	Blue Stout
+workable	bluetuskr	-	BlueTuskr
+workable	c-serv	-	C-Serv
+workable	cache	US	Cache Ventures
+workable	chaingpt	-	ChainGPT
+workable	chemin	MY	Chemin
+workable	clients-blackbox-inc	US	Clients Blackbox, Inc.
+workable	commercial-lending	US	World Business Lenders, LLC
+workable	community-sports-partners	CA	Community Sports Partners
+workable	covergo	-	CoverGo
+workable	crossbordertalents	-	Cross Border Talents
+workable	dacodes-mx	MX	DaCodes
+workable	eandd	PH	Elevate and Delegate
+workable	first-principles	-	First Principles
+workable	flosum	-	Flosum
+workable	followoz	-	OZ Digital LLC
+workable	fpm-global	AR	FPM Global
+workable	fpmarkets	-	FP Markets
+workable	freelance-latin-america	VE	Freelance Latin America
+workable	fromdayone	-	From Day One, Inc.
+workable	fuku	-	Fuku
+workable	fusionhitjobs	PE	FusionHit
+workable	gramian	-	Gramian Consulting Group
+workable	hire-overseas	PH	Hire Overseas
+workable	huzzle	-	Huzzle
+workable	imachines	-	Intuition Machines, Inc.
+workable	interlaced	US	Interlaced
+workable	jove	-	JoVE
+workable	keywords-intl1	-	Keywords Studios
+workable	lago-1	PH	Lago
+workable	lawofficesofsabrinali	-	Law Offices of Sabrina Li
+workable	libertexgroup	-	Libertex Group
+workable	marathon-talent	CO	Marathon Talent
+workable	measured	AR	Measured
+workable	neowork	-	NeoWork
+workable	nexum-consulting	UY	Nexum Consulting
+workable	oktopayments	AR	OKTO PAYMENTS
+workable	pairedrecruiting	-	Paired
+workable	pavago	-	Pavago
+workable	ratehawk	-	RateHawk
+workable	realadvisor	-	RealAdvisor S.A.
+workable	regexseocareers	-	REGEX SEO
+workable	remote-talent-latam	-	Remote Talent LATAM
+workable	rockstar-3	US	Rockstar
+workable	scalesource-1	-	Scalesource
+workable	shadow-light-studios	-	Shadow Light Studios
+workable	stackbuilders	EC	Stack Builders
+workable	stafi	-	Voxidea-Stafi
+workable	super-speciosa	US	Super Speciosa
+workable	supportyourapp	-	SupportYourApp
+workable	surglobal	-	Sur
+workable	sweat-pants-agency	-	Sweat Pants Agency
+workable	toloka-ai	US	Mindrift
+workable	trinetix	AR	Trinetix
+workable	trivium	-	Trivium
+workable	uncommonagency	-	UN/COMMON
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	valatam	-	Valatam
+workable	valsoft-corp	-	Valsoft Corporation
+workable	wallstreetquants	AR	WallStreetQuants
+workable	wati-dot-i-o	-	WATI.io
+workable	weekday-1	US	Weekday AI
+workable	wifi-tribe	GB	WiFi Tribe
+workable	workana-premium	-	Workana
+workable	wpt-global	-	WPT Global

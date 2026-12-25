@@ -14,6 +14,8 @@ import { aiBar, aiView, cardPlace, helperName, helperState, type AiState } from 
 import { dashboard, dashboardBar } from "./dashboard.ts";
 import { backupsScreen } from "./backups.ts";
 import { formFields, formPage, jobPage, type Pages, results, searchPage } from "./pages.ts";
+import { findScreen } from "./find.ts";
+import type { SearchAnswer } from "../jobs/ipc.ts";
 import { button, esc, icon, named, type Draw } from "./html.ts";
 import { asTheme, chosen, makeWish, newLook, remember, worn, type AskAi } from "./look.ts";
 import { EMPTY, type Model } from "./model.ts";
@@ -31,6 +33,7 @@ declare global {
       backups(action: string, value?: string, more?: string): Promise<Answer>;
       applications(action: string, value?: Record<string, string>): Promise<Reply>;
       onShowJob(show: (job: string) => void): void;
+      find(action: string, value?: string, most?: number): Promise<SearchAnswer>;
     };
     /** Where the parts that keep jobs and connect an AI hand the window what to draw. */
     plyst: { show(model: Model, askAi?: AskAi): void };
@@ -253,6 +256,7 @@ function render(): void {
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const key = focused?.dataset.act;
   const inBackups = focused !== null && backups.node.contains(focused);
+  const inFinding = focused !== null && finding.node.contains(focused);
   const writes = (e: Element | null | undefined): e is HTMLInputElement | HTMLTextAreaElement =>
     (e instanceof HTMLInputElement && e.type !== "range") || e instanceof HTMLTextAreaElement;
   const caret = writes(focused) ? focused.selectionStart : null;
@@ -275,6 +279,7 @@ function render(): void {
         : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!)
           : pages.sheet === "search" ? searchPage(d, pages, jobs)
             : pages.sheet === "add" ? formPage(d, pages, undefined)
+              : pages.sheet === "find" ? `<div class="scroll" data-scroll="find"><div data-find></div></div>`
               : dashboard(d, ai.job, pages.fields["start-link"]);
   const failed = problem && (view === "dash" || page)
     ? `<div class="trying" role="alert"><span>${esc(problem)}</span>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
@@ -313,6 +318,12 @@ function render(): void {
     slot.replaceWith(backups.node);
     drawBackups();
   }
+  const found = document.querySelector("[data-find]");
+  if (found) {
+    found.replaceWith(finding.node);
+    drawFind();
+  }
+  finding.shown(onFind());
 
   document.querySelectorAll<HTMLElement>("[data-scroll]").forEach((e) => { e.scrollTop = scrolled.get(e.dataset.scroll) ?? 0; });
   if (reading) document.querySelector<HTMLElement>(`[data-scroll="${CSS.escape(reading)}"]`)?.focus({ preventScroll: true });
@@ -327,6 +338,7 @@ function render(): void {
     same?.focus({ preventScroll: true });
     if (writes(same) && caret !== null) same.setSelectionRange(caret, caret);
   }
+  if (inFinding && focused!.isConnected) focused!.focus({ preventScroll: true });
   if (inBackups && slot) {
     if (focused!.isConnected) focused!.focus({ preventScroll: true });
     else backups.focus(focused!.dataset.key);
@@ -340,6 +352,17 @@ function render(): void {
     state: (helper) => helperState(d, helper),
   });
   sun.setMusic(settings.music);
+}
+
+const finding = findScreen(window.plystHost.find, () => {
+  if (composing || pressed) held = true;
+  else drawFind();
+});
+const onFind = () => !page && view === "dash" && !pages.open && pages.sheet === "find";
+function drawFind(): void {
+  const tag = language();
+  const f = formats(tag, host.locale);
+  finding.draw({ t: words(tag, f.number), ...f }, tag);
 }
 
 /** A new theme fades in; with reduced motion it cuts. */
@@ -400,6 +423,7 @@ const ACTIONS: Record<string, (argument: string) => void> = {
   line: (id) => { ai.job = id; turnTo({}); document.querySelector(".ln.on")?.scrollIntoView({ block: "nearest" }); },
   today: () => { turnTo({}); focusOn(".ln.on .nm"); },
   search: () => { turnTo({ sheet: "search" }); focusOn('[data-act="query"]'); },
+  "find-jobs": () => turnTo({ sheet: "find" }),
   add: () => { turnTo({ sheet: "add" }); focusOn('[data-act="f:company"]'); },
   "form-cancel": () => { if (pages.editing) turnTo({ open: pages.open }); else turnTo({}); },
   job: (id) => { ai.job = id; turnTo({ open: id }); focusOn('.jhead [data-act="today"]'); },
@@ -591,7 +615,7 @@ document.addEventListener("compositionend", () => {
 });
 
 const pressable = (target: EventTarget | null) =>
-  target instanceof Element && target.closest("button, input, label, [data-act]") !== null;
+  target instanceof Element && target.closest("button, input, label, summary, [data-act]") !== null;
 // A click follows its release in the same turn, so what waited is drawn in a later one.
 const release = () => setTimeout(() => {
   pressed = false;

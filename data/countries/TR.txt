@@ -1,0 +1,205 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	agavegames	TR	Agave Games
+ashby	biggergames	TR	Bigger Games
+ashby	boldgames	TR	Bold Games
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	microagi	DE	microagi
+ashby	outpostnow	GB	Outpost Technologies
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	vinci	US	Vinci
+ashby	voodoo	FR	Voodoo
+ashby	wonderful	-	Wonderful
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	binance	-	Binance
+greenhouse	boomilp	-	Boomi
+greenhouse	bybit	-	Bybit
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	caseinpointconsulting	OM	Case in Point Consulting
+greenhouse	castrol	-	Castrol
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	clariness	-	Clariness
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	constructorknowledg	-	Constructor Knowledge
+greenhouse	constructorknowledgelabs	-	Constructor Labs
+greenhouse	constructortech	-	Constructor TECH
+greenhouse	dreamgames	TR	Dream Games
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	-	FeverUp
+greenhouse	finom	-	Finom
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	florafoodgroup	-	Flora Food Group
+greenhouse	hasbro	US	Hasbro
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	medsien	US	Medsien
+greenhouse	menaconsultant	-	MENA Consultant
+greenhouse	monsterenergyapac	-	Monster Energy APAC
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	oliver	GB	OLIVER Agency
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	portwest	-	Portwest
+greenhouse	purestorage	US	Everpure
+greenhouse	quince	US	Quince
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	sezzle	-	Sezzle
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	sourceability	-	Sourceability
+greenhouse	spektrum	-	Spektrum
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	webbing	-	Webbing
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wpp	-	WPP
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wundermanthompson	-	VML
+greenhouse	xometryturkey	TR	Xometry Turkey
+greenhouse	zyngacareers	-	Zynga
+lever	ajax	UA	Ajax Systems
+lever	aleph	-	Aleph
+lever	appsamurai	-	AppSamurai
+lever	commencis	TR	Commencis
+lever	crytek	DE	Crytek
+lever	cypher-games	TR	Cypher Games
+lever	dreamgames	TR	Dream Games
+lever	fireflyon	TR	Firefly
+lever	getmidas	TR	Midas
+lever	grand	TR	Grand Games
+lever	insiderone	-	Insider One
+lever	ircagroup	-	Irca Group
+lever	iyzico	TR	iyzico
+lever	lalamove	-	Lalamove
+lever	loopgames	TR	Loop Games
+lever	mobile-action	TR	MobileAction
+lever	spyke-games	TR	Spyke Games
+lever	trendyol	TR	Trendyol
+lever	trendyol-go	TR	Uber Eats Trendyol Go
+lever	tsmg	-	TSMG
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	arise	-	Arise
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	aves-recruitment	-	AVES RECRUITMENT
+manatal	aviationrecruitment	-	SAF/Starlite Group
+manatal	azeus-systems-limited	-	Azeus Systems Limited
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	companium-hospitality	-	CØMPΛNIUM Hospitality
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-54	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	dcatgroup	TR	Teknocat LABS
+manatal	devop1	-	Devop.One
+manatal	domo-ventures-careers	-	Domo Ventures W.L.L.
+manatal	eg-partners	TR	E&G Partners
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	fh-collective	-	FH Collective Academy
+manatal	growth-agency	-	Growth Agency
+manatal	hiretidal	-	Tidal
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	itproposal	-	Itproposal
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	mfc-ith	LB	MINDFREE Consulting | Insurance Talent Hub
+manatal	narcade	TR	Narcade
+manatal	nomadify	-	Nomadify
+manatal	opontia-careers	TR	Opontia
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	pro-coffee-gear	-	Pro Coffee Gear
+manatal	scale-jet	-	ScaleJet
+manatal	sened	TR	SENED
+manatal	shanghai-bsf-human-resources-co-ltd	-	Shanghai BSF Human Resources Co., Ltd
+manatal	source-code	CA	Source Code
+manatal	telus-international	-	Telus International
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+manatal	toptalent-2	-	TOPTALENT
+manatal	udext	-	Udext
+manatal	uplift-people-consulting	-	Uplift People Consulting
+manatal	veterinary-staff	ES	Veterinary Staff
+manatal	vispera-5	TR	Vispera
+personio	epi-use	DE	EPI-USE
+personio	gambit	DE	Gambit Consulting GmbH
+personio	loesche-gmbh-1	DE	Loesche GmbH
+personio	nagase-europa-gmbh	-	NAGASE (EUROPA) GmbH
+personio	orientrade	-	Orien Trade
+personio	raynet-gmbh	DE	Raynet GmbH
+personio	schletter-solar-gmbh	-	Schletter Solar GmbH
+personio	sungrow-emea	-	Sungrow Europe
+recruitee	avedo	DE	Avedo - Eine Marke der Ströer X GmbH
+recruitee	bunq	-	bunq
+recruitee	cbsconsulting	DE	cbs Corporate Business Solutions GmbH
+recruitee	doss2	ES	Dirección Operativa de Soluciones S2
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	immoinvestankara	TR	Immoinvest Ankara
+recruitee	mikroyazilim	TR	Mikro Yazılım
+recruitee	obilet	TR	Obilet
+recruitee	ontarget	-	OnTarget Communications
+recruitee	parasut	TR	Paraşüt
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	routesin1	-	Routes In
+recruitee	tgs	-	TransPerfect
+recruitee	triomobil	TR	Trio Mobil
+recruitee	unifonic	SA	Unifonic
+recruitee	zirvebilgiteknolojilerisanayiticaretanonimsirketi	TR	ZİRVE BİLGİ TEKNOLOJİLERİ SANAYİ TİCARET ANONİM ŞİRKETİ
+teamtailor	adform	LT	Adform
+teamtailor	aebr	-	Interreg Volunteer Youth (IVY)
+teamtailor	dfdsturkey	TR	DFDS Türkiye
+teamtailor	groupebbl	FR	Groupe BBL
+teamtailor	gusglobaluniversitysystems-global-university-systems	-	Global University Systems (GUS)
+teamtailor	innovaliftab-aritco-lift-ab	-	Innovalift AB
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	orbia-orbia-building-infrastructure-wavin	-	Orbia
+teamtailor	qureosinc	-	Qureos Inc
+teamtailor	teamblue	-	team.blue Global
+teamtailor	teamblueticimax	TR	Ticimax
+teamtailor	wsa1	-	WSA EMEA
+workable	crossbordertalents	-	Cross Border Talents
+workable	cxg	-	CXG
+workable	d-ploy	-	D-ploy
+workable	datasurgery-yazilim-ve-danismanlik-1	TR	Datasurgery Yazılım ve Danışmanlık
+workable	eramtalent-1	SA	Eram Talent
+workable	guess-europe-sagl	-	Guess Europe Sagl
+workable	hudabeauty	AE	Huda Beauty
+workable	intertek	-	Intertek
+workable	lucida-ai	TR	Lucida AI
+workable	lucidya	SA	Lucidya
+workable	on-hire-1	EG	On-Hire
+workable	oredata	TR	Oredata Yazılım Anonim Şirketi
+workable	peoplecert	GR	PEOPLECERT
+workable	planet-sa-1	GR	PLANET S.A.
+workable	rapsodo	-	Rapsodo
+workable	wingieenuygun	TR	Wingie Enuygun Group

@@ -1,0 +1,181 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
+ashby	avida	-	Avida
+ashby	Blacksmith%20Agency	US	Blacksmith Agency
+ashby	camunda	-	Camunda
+ashby	clipboard	US	Clipboard
+ashby	dash0	US	Dash0
+ashby	delinea	-	Delinea
+ashby	dentology	-	Dentology
+ashby	drivewealth	US	DriveWealth
+ashby	everfield	-	Everfield
+ashby	hercules	-	Hercules
+ashby	hirehangar	US	Hire Hangar
+ashby	horizon3ai	US	Horizon3 AI
+ashby	inbeat-agency	NL	inBeat Agency
+ashby	jellyfishcareers	-	Jellyfish
+ashby	kimarutalent	US	KIMARU Talent
+ashby	krew	US	Krew
+ashby	lead-forensics	GB	Lead Forensics
+ashby	lilt-production	-	LILT (Production)
+ashby	livekit	US	LiveKit
+ashby	mach10usa	US	MACH10
+ashby	MarcoHire	-	Marco
+ashby	notabene	US	Notabene
+ashby	orchard	US	Orchard Robotics
+ashby	ozow	ZA	Ozow
+ashby	pebl	-	Pebl
+ashby	pencil	-	Pencil
+ashby	percona	-	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	prevail-fund	US	Prevail Fund
+ashby	primer.io	ZA	Primer.io
+ashby	ria-money-transfer	-	Ria Money Transfer
+ashby	snowflake	US	Snowflake
+ashby	supabase	US	Supabase
+ashby	Technimove	GB	Technimove
+ashby	the-global-talent-co	-	The Global Talent Co.
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	tillo	-	Tillo
+ashby	vClusterLabs	US	vCluster Labs
+ashby	verint	-	Verint
+ashby	wetravel	-	WeTravel
+ashby	xero	-	Xero
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	agency	-	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	alpaca	-	Alpaca
+greenhouse	alu	RW	ALU
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	-	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	donorbox	US	Donorbox
+greenhouse	doxim	ZA	Doxim
+greenhouse	edb	-	EDB
+greenhouse	entersekt	ZA	Entersekt
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	flyzipline	US	Zipline
+greenhouse	freshprints	PH	Fresh Prints
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	kayzen	-	Kayzen
+greenhouse	minio	-	MinIO
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	retailnext	ZA	RetailNext
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	-	Zenrows
+lever	alimentiv-2	-	Alimentiv
+lever	assist-world	ZA	Assist World
+lever	brafton	-	Brafton
+lever	crosscountry-consulting	US	CrossCountry Consulting
+lever	getwingapp	-	Wing Assistant
+lever	mamamoney	ZA	Mama Money
+lever	olx	PL	OLX
+lever	parallelwireless	-	Parallel Wireless
+lever	tsmg	-	TSMG
+lever	viseven	-	Viseven
+lever	weloglobal	-	Welo Global
+personio	smart-pa	GB	SmartPA
+recruitee	anywhere365	-	AnywhereNow
+recruitee	arealytics	ZA	Arealytics
+recruitee	customconnect	-	Custom Connect
+recruitee	dvtcareers	ZA	DVT
+recruitee	emplyfy	GB	Emplyfy
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	goodwall	-	Goodwall
+recruitee	hypergenllc	-	Hypergen LLC
+recruitee	kodland	-	Kodland
+recruitee	nawirigroup	ZA	NawiriGroup
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	talentsam	ZA	Talent Sam
+recruitee	team5pm	NL	Come work at team5pm: the data-driven social agency! | team5pm
+recruitee	tether	-	Tether Operations Limited
+recruitee	tgs	-	TransPerfect
+recruitee	thesalescentre	ZA	The Sales Centre co
+recruitee	xneelo	ZA	Xneelo
+teamtailor	clickstalentbv-1749060007	-	Clicks Talent
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	eskimi	-	Eskimi
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	ikue	ZA	IKUE
+teamtailor	runremote-1694559579	PH	RunRemote
+teamtailor	scissero	ZA	Scissero
+teamtailor	softswiss	PL	SOFTSWISS
+teamtailor	ssiamrecruitment-1737448169	-	Ssiam Recruitment
+teamtailor	stratosasia-1740739088	-	Stratos Asia
+teamtailor	tribebuilders	-	Tribe Wellness
+teamtailor	zanders	-	Zanders
+workable	3e	-	3E
+workable	african-safari-group	ZA	African Safari Group
+workable	ai-acquisition	-	AI Acquisition
+workable	arvo	ZA	ARVO
+workable	azeus-convene	-	Azeus Convene
+workable	boldr-1	-	Boldr
+workable	capitex	-	Capitex
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	covergo	-	CoverGo
+workable	crossbordertalents	-	Cross Border Talents
+workable	d-ploy	-	D-ploy
+workable	d2b-1	PH	D2B
+workable	division50	-	division50
+workable	dotactiv	ZA	DotActiv
+workable	elvtrcom	-	ELVTR
+workable	fairmoney	-	FairMoney
+workable	fioneer	-	SAP Fioneer
+workable	fuku	-	Fuku
+workable	fusiontek	US	FusionTek
+workable	fyxer-7	-	Pickle
+workable	genetec-inc	CA	Genetec
+workable	gridlines	-	Gridlines
+workable	hire-overseas	PH	Hire Overseas
+workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
+workable	hirehawk	-	HireHawk
+workable	huble	-	Huble
+workable	hustler-marketing	-	Hustler Marketing
+workable	huzzle	-	Huzzle
+workable	impact-clients	-	Impact Clients
+workable	intellecthq	-	Intellect
+workable	ista-2	PH	ISTA Personnel Solutions
+workable	jadeclass-education	CN	Jadeclass Education
+workable	jobrack	-	JobRack
+workable	keen	ZA	Keen
+workable	lbc-mortgage	US	LBC Mortgage
+workable	longdue-games	ZA	Longdue Games
+workable	max-accelerate	-	MaxAccelerate
+workable	mweb-6	ZA	Mweb
+workable	osa	-	Outsourcing Advantage
+workable	pairedrecruiting	-	Paired
+workable	pavago	-	Pavago
+workable	peopleworth	-	peopleworth
+workable	prime-system	PK	Prime System Solutions
+workable	quickteam	-	QuickTeam
+workable	reallygreatteachers	-	The Really Great Teacher Company
+workable	remote-raven	PH	Remote Raven
+workable	reworkssolutions	ZA	ReWorks Solutions
+workable	seosherpa	-	SEO Sherpa
+workable	shadow-light-studios	-	Shadow Light Studios
+workable	snipebridge	US	SNIPEBRIDGE
+workable	stethoscope-sa	ZA	Stethoscope SA
+workable	supportyourapp	-	SupportYourApp
+workable	sweat-pants-agency	-	Sweat Pants Agency
+workable	ten-group	-	Ten Group
+workable	the-optimal-group	GB	Optimal Group
+workable	toloka-ai	US	Mindrift
+workable	tydeco	-	TydeCo
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	utopia-life-worth-living	-	Utopia
+workable	valsoft-corp	-	Valsoft Corporation
+workable	virtuestaff	-	VirtueStaff
+workable	virtuhire	ZA	VirtuHire
+workable	weconnectu-2	ZA	WeconnectU

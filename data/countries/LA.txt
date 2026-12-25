@@ -1,0 +1,30 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	Cape	US	Cape
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	flip	US	Flip
+greenhouse	formlabs	US	Formlabs
+greenhouse	infuse	-	INFUSE
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kyowakirinusa90	US	Kyowa Kirin North America
+greenhouse	nuitee	-	Nuitée
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	zerostudios	US	Zero Studios
+lever	ircagroup	-	Irca Group
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	aplus-consulting-2	KH	Aplus
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	gear-inc-2	-	Gear Inc
+manatal	itproposal	-	Itproposal
+manatal	jb-hired	-	JBHired
+manatal	kate-worthington	TH	Kate Worthington
+manatal	one-world-global-services	-	One World Global Services
+manatal	ppl	LA	People Partners Laos
+manatal	rma-group-company-limited	KH	RMA Group Company Limited
+manatal	savanresorts	LA	Savan Resorts
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+personio	lao	LA	LAO Ingenieurgesellschaft mbH
+recruitee	rebootmonkey	-	RM Staffing B.V.
+workable	dfdl	-	DFDL

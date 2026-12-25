@@ -1,0 +1,74 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	actcareers	-	Act
+ashby	bjakcareer	-	Bjak
+ashby	deepgram	US	Deepgram
+ashby	doit	-	Doit
+ashby	finch	-	Finch Care
+ashby	hightouch-inc	-	Hightouch
+ashby	hostinger	LT	Hostinger
+ashby	idinsight	-	IDinsight
+ashby	lilt-production	-	LILT (Production)
+ashby	mobbin.com	SG	Mobbin
+ashby	sensor-tower	-	Sensor Tower
+ashby	sophos	-	Sophos
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	uipath	-	UiPath
+greenhouse	akuity	US	Akuity
+greenhouse	doitintl	-	DoiT
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	rzr	-	RZR Global Inc.
+greenhouse	ubiquiti	-	Ubiquiti
+greenhouse	zscaler	-	Zscaler
+lever	ajax	UA	Ajax Systems
+lever	amarbank	ID	Amar Bank
+lever	ampd-energy	-	Ampd Energy
+lever	BTSE	TW	BTSE
+lever	csmcy	-	Columbia Shipmanagement
+lever	getwingapp	-	Wing Assistant
+lever	pocketfm	-	Pocket Entertainment Corp
+lever	rws	-	RWS TrainAI
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+personio	sfc	-	SFC
+recruitee	consultdss	-	dss+
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	lomography	-	Lomography
+recruitee	marcusevanscareers	-	Marcus Evans
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tether	-	Tether Operations Limited
+recruitee	tgs	-	TransPerfect
+teamtailor	cartrackasiacareerpage	-	Cartrack
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	remotepeople	-	Remote People
+teamtailor	revalue	-	Revalue
+teamtailor	smartrecruitment	PH	SmartRecruitment.com
+teamtailor	sperton	-	Sperton Global AS
+teamtailor	writeedge	-	Write Edge
+workable	ajaib	-	Ajaib
+workable	amartha	CN	Amartha
+workable	avomind	-	Avomind
+workable	azeus-convene	-	Azeus Convene
+workable	bit-by-bit-inc	-	Bit by Bit Inc
+workable	botsync-1	-	Botsync
+workable	caddi	-	CADDi
+workable	chemin	MY	Chemin
+workable	climateworks-foundation-1	-	ClimateWorks Foundation
+workable	covergo	-	CoverGo
+workable	elvtrcom	-	ELVTR
+workable	euromonitor	-	Euromonitor
+workable	gramian	-	Gramian Consulting Group
+workable	ibmcid	ID	IBMC
+workable	influencemap	-	InfluenceMap
+workable	intellecthq	-	Intellect
+workable	keywords-intl1	-	Keywords Studios
+workable	maker-lab	-	Maker Lab
+workable	pairedrecruiting	-	Paired
+workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
+workable	toloka-ai	US	Mindrift
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	valutico-2	-	Valutico
+workable	volga-partners	-	Volga Partners

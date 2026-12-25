@@ -1,0 +1,86 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	M-KOPA	-	M-KOPA
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alxafrica	-	ALX Africa
+greenhouse	beaconpowerservices	GH	Beacon Power Services
+greenhouse	boomilp	-	Boomi
+greenhouse	bradken	-	Bradken
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	jumia	-	Jumia
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	ls3p	US	LS3P
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	outsetmedical	US	Outset Medical
+greenhouse	pawapay	-	PawaPay
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	pulse	GB	Pulse Healthcare
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
+greenhouse	scangroup	KE	Scangroup
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+lever	ircagroup	-	Irca Group
+lever	Terraformation	US	Terraformation
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	angelcint	ZA	AngelCare
+manatal	assetara-limited	-	Assetara Limited
+manatal	azeus-systems-limited	-	Azeus Systems Limited
+manatal	boardroom-appointments	ZA	Boardroom Appointments
+manatal	career-buddy	NG	CareerBuddy
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	formica-agency	-	FORMICA Agency
+manatal	isengageddhr	AE	isengagedd HR Services
+manatal	itproposal	-	Itproposal
+manatal	leaders-global-company-ltd	GH	Leaders Global Company Ltd
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	scale-jet	-	ScaleJet
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	ecomtradinggroup	-	ECOM Trading
+teamtailor	solevo-1695109387	-	SOLEVO
+workable	access-bank	-	Access Bank PLC
+workable	apex-network-1	GH	Apex Network
+workable	rising-academies	-	Rising Academies
+workable	tatucity	KE	Tatu City
+workable	torqcommodities	IN	TORQCOMMODITIES

@@ -1,0 +1,81 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	alan	FR	Alan
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	qed-ai	-	QED.ai
+ashby	rescale	US	Rescale
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	flyzipline	US	Zipline
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	jumia	-	Jumia
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawapay	-	PawaPay
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	thunes	-	Thunes
+greenhouse	wavemm1	-	Wave
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+lever	heetch	CI	Heetch
+lever	ircagroup	-	Irca Group
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	agiloya-afrique	CI	AGILOYA AFRIQUE
+manatal	assetara-limited	-	Assetara Limited
+manatal	boardroom-appointments	ZA	Boardroom Appointments
+manatal	ithouse	PT	Egor
+manatal	itproposal	-	Itproposal
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+recruitee	medecinssansfrontiereswaca	CI	Medecins Sans Frontières-WaCA
+recruitee	msf	-	MSF International
+recruitee	mstudio	CI	M-studio
+recruitee	preciamolen	FR	PRECIA MOLEN
+recruitee	pur	-	PUR
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	brutfrance	FR	Brut. France
+teamtailor	lagardere	FR	Lagardère
+teamtailor	solevo-1695109387	-	SOLEVO
+teamtailor	thais	MA	Thaïs
+workable	afreximbank	EG	Afreximbank
+workable	evidence-action	-	Evidence Action
+workable	optasia	GR	Optasia

@@ -1,0 +1,5 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+greenhouse	demandcom	US	Demand.com
+greenhouse	infuse	-	INFUSE
+manatal	career-land-center-2	-	Career Land Center

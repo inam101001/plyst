@@ -1,0 +1,104 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	caseinpointconsulting	OM	Case in Point Consulting
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	cssmerge	US	ATOMS Careers page
+greenhouse	deliveroo	GB	Deliveroo
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kitchenpark	-	KitchenPark
+greenhouse	menaconsultant	-	MENA Consultant
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	scaleai	US	Scale AI
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	webbing	-	Webbing
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wundermanthompson	-	VML
+lever	ircagroup	-	Irca Group
+lever	pingwind	US	PingWind
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	abacus-consulting-3	PK	Abacus Consulting
+manatal	arbete-careers	SA	Arbete Careers
+manatal	assetara-limited	-	Assetara Limited
+manatal	bd-select	AE	Easy and fast to upload your CV
+manatal	caliberly	AE	Caliberly
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	dautom	AE	Dautom
+manatal	domo-ventures-careers	-	Domo Ventures W.L.L.
+manatal	dynamic-personnel	-	Dynamic Personnel
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	hirehub-7	SA	Hirehub
+manatal	itproposal	-	Itproposal
+manatal	jobmaze-fz-llc	AE	Jobmaze FZ LLC
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	kiwi-dab-pvt-ltd	-	Kiwi Dab (Pvt) Ltd
+manatal	leading-edge	-	Leading Edge
+manatal	linked4hr-human-resources-consultancies-llc	-	Linked4HR Human Resources Consultancies LLC
+manatal	mfc-ith	LB	MINDFREE Consulting | Insurance Talent Hub
+manatal	nokhc	EG	Nok Human Capital
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	peopleseleccion	ES	EXPANSION PEOPLE
+manatal	recruitme-plus	-	RecruitMe Plus
+manatal	search-select-hire-talent	KW	Select
+manatal	soshr	KW	SOS HR Solutions
+manatal	sylvcare	-	Sylvcare
+manatal	talent-bridge-dubai	AE	Talent Bridge HR Consultancy Dubai
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+recruitee	hudsonmanpower	-	Hudson Manpower
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	chalhoubgroup	-	Chalhoub Group
+teamtailor	fitstaff	-	Fit Staff Recruitment Agency
+teamtailor	millenniumhotelsandresorts	AE	Millennium Hotels and Resorts MEA
+teamtailor	qureosltd	AE	Elevon Core
+workable	apt-resources	AE	Apt Resources
+workable	arabicai	-	Arabic.AI
+workable	capitex	-	Capitex
+workable	cxg	-	CXG
+workable	eramtalent-1	SA	Eram Talent
+workable	high-street-resources	AE	High Street Resources
+workable	nasoft-eg	EG	Nasoft.eg
+workable	progressoft	-	ProgressSoft
+workable	zaintech	-	ZainTECH

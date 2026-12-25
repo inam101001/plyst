@@ -1,0 +1,167 @@
+// Makes data/: which employers to ask for which country, and which city names mean which country.
+//
+// node scripts/make-country-files.ts [folder to keep downloads in]
+//
+// The employers and their ads' countries come from the open data of ats-scrapers (CC0) and the
+// employer list of career-ops (MIT, see NOTICE). Only addresses and facts are written, no ads.
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { parquetReadObjects } from "hyparquet";
+import { compressors } from "hyparquet-compressors";
+import { isCode } from "../src/shared/countries.ts";
+import { isSampleBoard } from "../src/jobs/files.ts";
+import { EVERY_COUNTRY } from "../src/jobs/public.ts";
+import { jobFrom } from "../src/jobs/job.ts";
+import { Net } from "../src/jobs/net.ts";
+import { bareName, type Cities, segments, whereIs } from "../src/jobs/places.ts";
+import { detect, system, SYSTEMS } from "../src/jobs/systems.ts";
+
+const DATA = "https://storage.stapply.ai/jobs/v1";
+const LISTS = "https://raw.githubusercontent.com/kalil0321/ats-scrapers/main/ats-companies";
+const CAREER_OPS = "https://raw.githubusercontent.com/career-ops-hq/career-ops/main/templates/portals.example.yml";
+
+const downloads = process.argv[2] ?? join(tmpdir(), "plyst-country-files");
+mkdirSync(downloads, { recursive: true });
+
+async function download(url: string, name: string): Promise<Buffer> {
+  const path = join(downloads, name);
+  if (!existsSync(path)) {
+    const reply = await fetch(url);
+    if (!reply.ok) throw new Error(`${url} answered ${reply.status}`);
+    writeFileSync(path, Buffer.from(await reply.arrayBuffer()));
+  }
+  return readFileSync(path);
+}
+
+function csv(text: string): string[][] {
+  return text.split(/\r?\n/).filter(Boolean).map((line) => {
+    const cells = line.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g) ?? [];
+    return cells.map((cell) => cell.replace(/,$/, "").replace(/^"([\s\S]*)"$/, "$1").replaceAll('""', '"'));
+  });
+}
+
+type Row = { company: string | null; url: string; country_iso: string | null; is_remote: boolean | null; location: string | null };
+// `ads` and `remote` are the files the employer belongs in; `single` counts its ads in one country each.
+type Employer = { system: string; slug: string; name: string; ads: Set<string>; remote: Set<string>; single: Map<string, number> };
+
+const employers = new Map<string, Employer>();
+// Some employers typed an email address where their name belongs.
+const clean = (name: string) => (name.includes("@") && /\S@\S+\.\w/.test(name) ? "" : name.replace(/[\t\r\n]+/g, " ").trim());
+
+function employer(systemId: string, slug: string, name: string): Employer {
+  const key = `${systemId}/${slug}`;
+  let known = employers.get(key);
+  if (!known) employers.set(key, (known = { system: systemId, slug, name: clean(name) || slug, ads: new Set(), remote: new Set(), single: new Map() }));
+  return known;
+}
+
+/** Counts one ad towards the files its employer belongs in, and towards where it mostly hires. */
+function count(of: Employer, countries: string[], remote: boolean, place: string): void {
+  const read = whereIs(place);
+  // An ad for a region or for anywhere says nothing about one country, whatever the data guessed.
+  const region = read.countries.length > 1 || (read.anywhere && !read.countries.length);
+  if (countries.length === 1 && !region) of.single.set(countries[0]!, (of.single.get(countries[0]!) ?? 0) + 1);
+  if (!remote) for (const country of countries) of.ads.add(country);
+  else for (const country of countries.length ? countries : ["anywhere"]) of.remote.add(country);
+}
+
+const slices: { system: string; rows: Row[]; slugs: Map<string, string> }[] = [];
+for (const { id } of SYSTEMS) {
+  const file = await download(`${DATA}/${id}/jobs.parquet`, `${id}.parquet`);
+  const buffer = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer;
+  const rows = (await parquetReadObjects({ file: buffer, compressors, columns: ["company", "url", "country_iso", "is_remote", "location"] })) as Row[];
+  // Some ads link to the employer's own website; the list of employers says whose they are.
+  const list = csv((await download(`${LISTS}/${id}.csv`, `${id}.csv`)).toString("utf8")).slice(1);
+  slices.push({ system: id, rows, slugs: new Map(list.map(([name, slug]) => [name!, slug!])) });
+  console.log(`${id}: ${rows.length} ads`);
+}
+
+// Words ads put where a city belongs.
+const NOT_A_CITY = /^(branch|campus|cent(er|re)|corporate|field ?based|office|site|store|team|warehouse|plant)$/;
+
+// City names, learnt from the ads that name both a city and a country.
+const seen = new Map<string, Map<string, number>>();
+for (const { rows } of slices) {
+  for (const row of rows) {
+    if (!isCode(row.country_iso) || !row.location) continue;
+    const city = bareName(segments(row.location)[0] ?? "");
+    // A name that is itself a country or region is never a city.
+    if (city.length < 3 || /\d/.test(city) || NOT_A_CITY.test(city) || whereIs(city).countries.length || whereIs(city).anywhere) continue;
+    const countries = seen.get(city) ?? new Map<string, number>();
+    countries.set(row.country_iso, (countries.get(row.country_iso) ?? 0) + 1);
+    seen.set(city, countries);
+  }
+}
+const cities: Cities = new Map(
+  [...seen].flatMap(([city, countries]): [string, string][] => {
+    const total = [...countries.values()].reduce((sum, n) => sum + n, 0);
+    const [country, most] = [...countries].sort((a, b) => b[1] - a[1])[0]!;
+    return total >= 5 && most / total >= 0.8 ? [[city, country]] : [];
+  }),
+);
+
+for (const { system: id, rows, slugs } of slices) {
+  for (const row of rows) {
+    const found = detect(row.url);
+    const slug = found?.system === id ? found.slug : slugs.get(row.company ?? "");
+    if (!slug || !/^[\w.%-]+$/.test(slug) || isSampleBoard(id, slug)) continue;
+    const job = jobFrom(
+      { id: "", title: "", url: row.url, places: [row.location ?? ""], mode: row.is_remote ? "remote" : null },
+      id, "", null, cities,
+    );
+    const countries = isCode(row.country_iso) ? [row.country_iso] : job.countries;
+    count(employer(id, slug, row.company ?? slug), countries, job.mode === "remote", job.place);
+  }
+}
+
+// career-ops names employers the data may not hold; their own feed says where they are hiring.
+const net = new Net();
+const careerOps = (await download(CAREER_OPS, "career-ops.yml")).toString("utf8");
+const named = careerOps.slice(careerOps.indexOf("\ntracked_companies:")).split(/\n {2}- name: /).slice(1);
+let added = 0;
+for (const block of named) {
+  const name = block.split("\n")[0]!.replace(/^["']|["']$/g, "");
+  const address = /^\s+careers_url:\s*["']?([^\s"']+)/m.exec(block)?.[1] ?? "";
+  const found = detect(address);
+  if (!found || employers.has(`${found.system}/${found.slug}`) || isSampleBoard(found.system, found.slug)) continue;
+  try {
+    for (const raw of await system(found.system)!.read(net, found.slug)) {
+      const job = jobFrom(raw, found.system, name, null, cities);
+      count(employer(found.system, found.slug, name), job.countries, job.mode === "remote", job.place);
+    }
+    added++;
+  } catch (error) {
+    console.log(`career-ops ${found.system}/${found.slug}: ${error instanceof Error ? error.message : error}`);
+  }
+}
+console.log(`career-ops: ${named.length} employers, ${added} not in the data`);
+
+const out = "data";
+rmSync(out, { recursive: true, force: true });
+mkdirSync(join(out, "countries"), { recursive: true });
+mkdirSync(join(out, "remote"), { recursive: true });
+const index: string[] = [];
+const header = "# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).\n# system\tslug\tcountry it mostly hires in\temployer\n";
+// Written only when more than half of the ads that name one country name this one.
+function home(of: Employer): string {
+  const total = [...of.single.values()].reduce((sum, n) => sum + n, 0);
+  return [...of.single].find(([, n]) => n * 2 > total)?.[0] ?? "-";
+}
+const sorted = [...employers.values()].sort((a, b) => a.system.localeCompare(b.system) || a.slug.localeCompare(b.slug));
+
+function write(file: string, chosen: Employer[]): void {
+  if (!chosen.length) return;
+  writeFileSync(join(out, `${file}.txt`), header + chosen.map((of) => `${of.system}\t${of.slug}\t${home(of)}\t${of.name}\n`).join(""));
+  index.push(file);
+}
+
+for (const country of EVERY_COUNTRY) {
+  write(`countries/${country}`, sorted.filter((of) => of.ads.has(country)));
+  write(`remote/${country}`, sorted.filter((of) => of.remote.has(country)));
+}
+write("remote/anywhere", sorted.filter((of) => of.remote.has("anywhere")));
+writeFileSync(join(out, "index.txt"), `${index.join("\n")}\n`);
+writeFileSync(join(out, "places.txt"), `# City names and the one country each means, learnt from the ads of ats-scrapers (CC0).\n${[...cities].sort().map(([city, country]) => `${city}\t${country}\n`).join("")}`);
+console.log(`${employers.size} employers, ${index.length} files, ${cities.size} cities`);
+console.log(`US: ${sorted.filter((of) => of.ads.has("US")).length}, DE: ${sorted.filter((of) => of.ads.has("DE")).length}`);

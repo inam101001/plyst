@@ -1,0 +1,321 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	10xteam	-	10x Team
+ashby	acentecom	-	Acentecom
+ashby	actcareers	-	Act
+ashby	adthena	GB	Adthena
+ashby	aghanim	PT	Aghanim
+ashby	Alchemi	US	Alchemi
+ashby	anyone-ai	-	Anyone AI
+ashby	Ashby	-	Ashby
+ashby	asymmetric.re	-	asymmetric.re
+ashby	attio	GB	Attio
+ashby	bidgely-inc	US	Bidgely, Inc
+ashby	bjakcareer	-	Bjak
+ashby	blackbox-strategies	AR	BlackBox Strategies
+ashby	block-labs	-	Block Labs
+ashby	Bounce	PT	Bounce
+ashby	bunch	DE	bunch
+ashby	camunda	-	Camunda
+ashby	carwow	GB	Carwow
+ashby	clickhouse	-	ClickHouse
+ashby	Clipbook	-	Clipbook
+ashby	cohere	-	Cohere
+ashby	condukt	-	condukt
+ashby	conetic-group	PT	Conetic Group
+ashby	connectly	US	Connectly Inc
+ashby	crackenagi	US	Cracken
+ashby	Cyberhaven	US	Cyberhaven
+ashby	darkroom	US	Darkroom
+ashby	dash0	US	Dash0
+ashby	datafold	-	Datafold
+ashby	deepgram	US	Deepgram
+ashby	doit	-	Doit
+ashby	dourolabs.xyz	-	Douro Labs
+ashby	drivewealth	US	DriveWealth
+ashby	dtact	NL	DTACT
+ashby	e2b	US	E2B
+ashby	easysoft	PL	EasySoftGroup
+ashby	elevenlabs	-	ElevenLabs
+ashby	euphoric	GB	Euphoric Global
+ashby	everai	-	EverAI
+ashby	fieldmaterials	US	Field Materials Inc.
+ashby	finagra	IN	FinAgra
+ashby	founders-factory	-	Founders Factory
+ashby	fundamental	US	Fundamental
+ashby	glia	-	Glia
+ashby	glinttglobal	ES	Glintt Global
+ashby	GR8-TECH	-	GR8_TECH
+ashby	hercules	-	Hercules
+ashby	hightouch-inc	-	Hightouch
+ashby	hirehire	GB	hirehire
+ashby	Holidu	-	Holidu
+ashby	hopper	-	Hopper
+ashby	HRS	-	HRS
+ashby	iceye	-	ICEYE
+ashby	igaminghunt	CY	IGAMINGHUNT
+ashby	iterable	US	Iterable
+ashby	jua	CH	Jua
+ashby	jupus	DE	JUPUS
+ashby	kimarutalent	US	KIMARU Talent
+ashby	Kota	IE	Kota
+ashby	lemlist	FR	lemlist
+ashby	lilt-production	-	LILT (Production)
+ashby	lime	US	Lime
+ashby	linear	-	Linear
+ashby	livekit	US	LiveKit
+ashby	lumaai	-	Luma
+ashby	magiceden	AU	Magic Eden
+ashby	mesh	US	Mesh
+ashby	meshy	US	Meshy LLC
+ashby	mollie	NL	Mollie
+ashby	nebuly	IT	Nebuly
+ashby	nevis	US	Nevis Wealth
+ashby	northflank.com	GB	Northflank
+ashby	notabene	US	Notabene
+ashby	onhires	-	OnHires
+ashby	opsmill	-	OpsMill
+ashby	oyster	-	Oyster
+ashby	parker	US	Parker Group Inc
+ashby	patreon	US	Patreon
+ashby	paymentology	-	Paymentology
+ashby	pebl	-	Pebl
+ashby	pencil	-	Pencil
+ashby	percona	-	Percona
+ashby	pixelmatters	PT	Pixelmatters
+ashby	playson	-	Playson
+ashby	pleo	ES	Pleo
+ashby	pocket	US	Pocket (YC W26)
+ashby	polygon-labs	US	Polygon Labs
+ashby	pragmatike	-	Pragmatike
+ashby	primer.io	ZA	Primer.io
+ashby	protegrity	-	Protegrity
+ashby	reachai	PT	Reach AI Labs Inc.
+ashby	Reaktor	FI	Reaktor
+ashby	redlygames	-	Redly Games
+ashby	reteam	-	Reteam
+ashby	rewind	CA	Rewind
+ashby	river	US	River
+ashby	roompricegenie	-	RoomPriceGenie
+ashby	ruby-labs	CY	Ruby Labs
+ashby	saltz	-	Saltz Marketplace
+ashby	scoreplay	FR	ScorePlay
+ashby	sensor-tower	-	Sensor Tower
+ashby	signal-ai	GB	Signal AI
+ashby	SigNoz	IN	SigNoz
+ashby	simplestudy	PT	SimpleStudy
+ashby	simspace-corporation	US	SimSpace Corporation
+ashby	Snyk	-	Snyk
+ashby	solidgate	UA	Solidgate
+ashby	sosafe	-	SoSafe
+ashby	squads	-	Squads
+ashby	starknetfoundation	-	Starknet Foundation
+ashby	supabase	US	Supabase
+ashby	Superhuman%20Platform%20Inc	US	Superhuman
+ashby	supermodular.ai	-	supermodular.ai
+ashby	testgorilla	-	TestGorilla
+ashby	textyess	IT	TextYess
+ashby	teya	-	Teya
+ashby	thought-machine	PT	Thought Machine
+ashby	Tillster	US	Tillster
+ashby	trading212	-	Trading212
+ashby	Tremendous	US	Tremendous
+ashby	trener-robotics	-	Trener
+ashby	tribe-ai	US	Tribe AI
+ashby	trustly	US	Trustly
+ashby	uforce	GB	UFORCE
+ashby	vClusterLabs	US	vCluster Labs
+ashby	verda	FI	Verda
+ashby	volta	-	Volta
+ashby	wand-ai	-	Wand Synthesis AI Inc
+ashby	wayflyer	-	Wayflyer
+ashby	wetravel	-	WeTravel
+ashby	wincent	-	Wincent
+ashby	yepoda	DE	Yepoda
+ashby	zego	GB	Zego
+greenhouse	541	GB	Form3 (via Otta)
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	affle	-	Affle
+greenhouse	airup	-	air up
+greenhouse	akuity	US	Akuity
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alloy	US	Alloy
+greenhouse	alpaca	-	Alpaca
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	bayasystems	-	Baya Systems
+greenhouse	bitmovin	US	Bitmovin
+greenhouse	boosta	UA	Boosta
+greenhouse	bybit	-	Bybit
+greenhouse	calif	US	Calif
+greenhouse	catawiki	-	Catawiki
+greenhouse	chainguard	US	Chainguard
+greenhouse	colabsoftware	US	CoLab Software
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	-	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	dremio	PT	Dremio
+greenhouse	easyship	-	Easyship
+greenhouse	eclinicalsolutions	IN	eClinical Solutions
+greenhouse	edb	-	EDB
+greenhouse	eh2	US	Electric Hydrogen
+greenhouse	ethernovia	-	Ethernovia, Inc.
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	finom	-	Finom
+greenhouse	focalsystems	GB	Focal Systems
+greenhouse	form3	GB	Form3 - External
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	gympass	-	Wellhub
+greenhouse	halcyon	US	Halcyon
+greenhouse	highmetric	US	NewRocket
+greenhouse	hops	US	Hops
+greenhouse	hsogroupbv	-	HSO Group B.V.
+greenhouse	humansignal	-	HumanSignal
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	ipfabric	CZ	IP Fabric
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kayzen	-	Kayzen
+greenhouse	li-thermal-works	US	Thermal Works
+greenhouse	lively43	US	Lively
+greenhouse	mesh	US	Mesh
+greenhouse	minio	-	MinIO
+greenhouse	moniepoint	NG	Moniepoint
+greenhouse	moovvhealthbv	-	Moovv Health BV
+greenhouse	nearai	-	Near AI
+greenhouse	nebius	-	Nebius
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	ora	US	Ora
+greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	peakdesign	-	Peak Design
+greenhouse	picarroinc	US	Picarro, Inc
+greenhouse	protonai	US	Proton.ai
+greenhouse	rapidsos	US	RapidSOS
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
+greenhouse	salsify	-	Salsify
+greenhouse	seranking	-	SE Ranking
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	spotme	US	SpotMe
+greenhouse	swordhealth	-	Sword
+greenhouse	syndigo	-	Syndigo
+greenhouse	testlio	-	Testlio
+greenhouse	timeleft	-	Timeleft
+greenhouse	tripactions	US	Navan
+greenhouse	tripledotstudios	-	Tripledot Studios
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	twindo	-	Twindo
+greenhouse	valtech	-	Valtech
+greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	wrike	-	Wrike
+greenhouse	zencoder	-	Zencoder
+greenhouse	zenrows	-	Zenrows
+lever	aifi	PT	AiFi
+lever	creatio	-	Creatio
+lever	eleks	UA	Eleks
+lever	emma-sleep	-	Emma – The Sleep Company
+lever	farfetch	PT	Farfetch
+lever	fuellabs	-	Fuel Labs
+lever	gopuff	US	Gopuff
+lever	moonpay	US	MoonPay
+lever	olx	PL	OLX
+lever	rws	-	RWS TrainAI
+lever	smithmicro	-	Smith Micro Software, Inc.
+lever	truv	US	Truv
+lever	tsmg	-	TSMG
+lever	viseven	-	Viseven
+lever	weloglobal	-	Welo Global
+personio	alqemgmbh	DE	alqem GmbH
+personio	beilmann-marketing-gmbh	DE	Beilmann Marketing GmbH
+personio	codegaia	-	codegaia.jobs.personio.com
+personio	codegaiagmbh	-	Codegaiagmbh
+personio	cycloid	GB	Cycloid
+personio	deck13	-	DECK 13 Interactive GmbH
+personio	digital-growth-studio	PT	Digital Growth Studio
+personio	gnosis	PT	Gnosis
+personio	myneva-group	-	myneva
+personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
+personio	peakpeak	-	Peak & Peak GmbH
+personio	teamative	DE	teamative Germany GmbH
+recruitee	aceofperformance	PT	ACE OF PERFORMANCE
+recruitee	heyharper	PT	Hey Harper
+recruitee	jumpseller	PT	Jumpseller
+recruitee	namecheap	-	Namecheap Inc
+recruitee	pandadrum	-	Panda Drum
+recruitee	tether	-	Tether Operations Limited
+recruitee	tgs	-	TransPerfect
+teamtailor	abroader-1746694588	-	Abroader
+teamtailor	axiansenterprise	PT	Axians Portugal Group
+teamtailor	clickstalentbv-1749060007	-	Clicks Talent
+teamtailor	coverflex	PT	Coverflex
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	ebujobs	CH	EBU
+teamtailor	eerpoland	PL	EER Poland
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	fullfabricspoonsixlimited	PT	Full Fabric
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	hartmannrecruitment	PT	Hartmann Recruitment
+teamtailor	hiire	PT	Hiire
+teamtailor	hyphen	PT	Hyphen
+teamtailor	imaginarycloud	PT	Imaginary Cloud
+teamtailor	infotreeglobalsolutions	PL	Infotree Global Solutions
+teamtailor	paysend	GB	Paysend
+teamtailor	printfulinc	-	FYUL
+teamtailor	recruit4work	-	Recruit4Work SL
+teamtailor	sdggroupcareers	ES	SDG Group
+teamtailor	skillonnet-1744715103	-	SkillOnNet
+teamtailor	sweatcoin	PT	Sweatcoin
+teamtailor	teamblue	-	team.blue Global
+teamtailor	ucademy	ES	Ucademy
+teamtailor	vfxfinancial	PT	VFX Financial
+teamtailor	visorai-1692009473	PT	Visor.ai
+teamtailor	worksterjobs	-	Workster Jobs
+workable	action1	-	Action1
+workable	ajaia	US	AJAIA
+workable	alex-staff-agency-careers	-	Alex Staff Agency
+workable	alongside-team	PT	Alongside
+workable	atleanworld	PT	Atlean World
+workable	avomind	-	Avomind
+workable	bask-health-1	US	Bask Health
+workable	boardofinnovation	-	BOI
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	chaingpt	-	ChainGPT
+workable	covergo	-	CoverGo
+workable	crossbordertalents	-	Cross Border Talents
+workable	crystalia-glass	-	Crystalia Glass
+workable	deblock	-	Deblock
+workable	digitalgenius	-	DigitalGenius
+workable	equus-software	GB	Equus Software
+workable	flexcompute	US	Flexcompute Inc.
+workable	flosum	-	Flosum
+workable	fuku	-	Fuku
+workable	hilobyaktiia	DE	Hilo By Aktiia
+workable	hustler-marketing	-	Hustler Marketing
+workable	huzzle	-	Huzzle
+workable	intellecthq	-	Intellect
+workable	knok	PT	knok
+workable	max-accelerate	-	MaxAccelerate
+workable	mercier-consultancy-group	GR	Mercier Consultancy Group
+workable	minderacraft	-	Mindera
+workable	nacrecapital	-	Nacre Capital
+workable	pairedrecruiting	-	Paired
+workable	pavago	-	Pavago
+workable	payabl	-	payabl.
+workable	sideinc	-	Side
+workable	speakitjobs	GR	speakit
+workable	surglobal	-	Sur
+workable	sweat-pants-agency	-	Sweat Pants Agency
+workable	toloka-ai	US	Mindrift
+workable	trivium	-	Trivium
+workable	tyk-technologies	-	Tyk Technologies
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	utopia-life-worth-living	-	Utopia
+workable	volga-partners	-	Volga Partners
+workable	workana-premium	-	Workana
+workable	workmotion	-	WorkMotion
+workable	zyte	-	Zyte

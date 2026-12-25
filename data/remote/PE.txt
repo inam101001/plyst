@@ -1,0 +1,125 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
+ashby	Agent	MX	Agent
+ashby	agility.io	-	Agility IO
+ashby	andotechnologies	-	Ando Technologies, Inc
+ashby	anyone-ai	-	Anyone AI
+ashby	asymmetric.re	-	asymmetric.re
+ashby	atomic-invest	US	Atomic Invest
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	constructor	DE	Constructor
+ashby	devsavant	-	DevSavant Inc.
+ashby	dtact	NL	DTACT
+ashby	easysoft	PL	EasySoftGroup
+ashby	empirical	-	Empirical
+ashby	haystacknews	US	Haystack News
+ashby	hirehangar	US	Hire Hangar
+ashby	lemlist	FR	lemlist
+ashby	mobilefirst	-	The Mobile-First Company
+ashby	nexus.xyz	-	Nexus
+ashby	oneleet	US	Oneleet
+ashby	onhires	-	OnHires
+ashby	orchard	US	Orchard Robotics
+ashby	Outsmart	US	Outsmart
+ashby	partsbase	US	PartsBase Inc.
+ashby	playson	-	Playson
+ashby	Pocket%20Worlds	US	Pocket Worlds
+ashby	polygon-labs	US	Polygon Labs
+ashby	rehire	AR	Rehire
+ashby	river	US	River
+ashby	simetrik	-	Simetrik
+ashby	skyflow	US	Jobs
+ashby	squads	-	Squads
+ashby	supabase	US	Supabase
+ashby	testgorilla	-	TestGorilla
+ashby	thoughtworks	SG	Thoughtworks
+ashby	tradeify	US	Tradeify
+ashby	truelogic	-	Truelogic
+ashby	wagmo	US	Wagmo
+ashby	wetravel	-	WeTravel
+ashby	whippy	IE	Whippy
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	acklenavenue	-	Acklen Avenue
+greenhouse	admios	-	Admios Jobs
+greenhouse	agency	-	Invisible Agency
+greenhouse	alpaca	-	Alpaca
+greenhouse	alphalion	CO	Alphalion
+greenhouse	altisales	-	AltiSales
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	bybit	-	Bybit
+greenhouse	cookunity	US	CookUnity
+greenhouse	counterpart	US	Counterpart
+greenhouse	cresteo	-	Cresteo
+greenhouse	customerio	-	Customer.io
+greenhouse	doitintl	-	DoiT
+greenhouse	engine	US	Engine
+greenhouse	enumerate	US	Enumerate
+greenhouse	freshprints	PH	Fresh Prints
+greenhouse	homeward	US	Homeward
+greenhouse	interviewengineering	-	Interview Engineering
+greenhouse	kayzen	-	Kayzen
+greenhouse	launchpotato	US	Launch Potato
+greenhouse	lifted	-	Lifted
+greenhouse	livefront	US	Livefront
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	metroveincenters	US	Metro Vein Centers
+greenhouse	minitab	US	Minitab
+greenhouse	nimblegravity	US	Nimble Gravity
+greenhouse	nortal	US	Nortal
+greenhouse	okx	-	OKX
+greenhouse	ondofinance	US	Ondo Finance
+greenhouse	opswat	-	OPSWAT
+greenhouse	ora	US	Ora
+greenhouse	particle41llc	IN	Particle41
+greenhouse	phdata	US	phData
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	powerdigitalmarketing	-	Power Digital
+greenhouse	protonai	US	Proton.ai
+greenhouse	qventus	US	Qventus
+greenhouse	realtimeboardglobal	JP	Miro
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
+greenhouse	twindo	-	Twindo
+greenhouse	zinier	-	Zinier
+lever	bluelightconsulting	-	Bluelight Consulting
+lever	chipping-concrete	US	TurFresh
+lever	distro	US	Distro
+lever	getwingapp	-	Wing Assistant
+lever	minesense	-	MineSense
+lever	proper	-	Proper
+lever	tsmg	-	TSMG
+lever	unlimit	-	Unlimit
+lever	weloglobal	-	Welo Global
+recruitee	boldteam	CO	Bold
+recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	pum	NL	PUM
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	testerwork	-	Tester Work
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	dolead	US	Dolead
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	grupoclave	-	Grupo Clave
+teamtailor	utec	PE	Universidad de Ingeniería y Tecnología - UTEC
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	community-sports-partners	CA	Community Sports Partners
+workable	covergo	-	CoverGo
+workable	cuso-international	-	Cuso International
+workable	fpmarkets	-	FP Markets
+workable	fusionhitjobs	PE	FusionHit
+workable	geeks-on-site	US	Geeks on Site
+workable	gramian	-	Gramian Consulting Group
+workable	hire-overseas	PH	Hire Overseas
+workable	huzzle	-	Huzzle
+workable	intellecthq	-	Intellect
+workable	lawnstarter	-	LawnStarter
+workable	neo-gg	-	Neo Group
+workable	pairedrecruiting	-	Paired
+workable	pavago	-	Pavago
+workable	supportyourapp	-	SupportYourApp
+workable	toloka-ai	US	Mindrift
+workable	uptalent-dot-i-o	-	Uptalent.io
+workable	valatam	-	Valatam
+workable	workana-premium	-	Workana

@@ -1,0 +1,110 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
+ashby	anyone-ai	-	Anyone AI
+ashby	camunda	-	Camunda
+ashby	chatbase	CA	Chatbase
+ashby	darkroom	US	Darkroom
+ashby	dash0	US	Dash0
+ashby	drivewealth	US	DriveWealth
+ashby	Easygenerator	AE	Easygenerator
+ashby	emergence	US	Emergence Software
+ashby	goodie-ai	US	Goodie AI
+ashby	hercules	-	Hercules
+ashby	kimarutalent	US	KIMARU Talent
+ashby	lilt-production	-	LILT (Production)
+ashby	livekit	US	LiveKit
+ashby	notabene	US	Notabene
+ashby	payrails	EG	Payrails GmbH
+ashby	pencil	-	Pencil
+ashby	percona	-	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	prevail-fund	US	Prevail Fund
+ashby	reteam	-	Reteam
+ashby	Scale%20Army%20Careers	AR	Scale Army Careers
+ashby	specright	-	Specright
+ashby	supabase	US	Supabase
+ashby	techyrecruiter	-	Techy Recruiter
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	thndr	-	Thndr
+ashby	vClusterLabs	US	vCluster Labs
+ashby	wetravel	-	WeTravel
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	agency	-	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	alpaca	-	Alpaca
+greenhouse	alu	RW	ALU
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	axios	US	Axios
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	-	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	edb	-	EDB
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	kayzen	-	Kayzen
+greenhouse	minio	-	MinIO
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	-	Zenrows
+lever	ajax	UA	Ajax Systems
+lever	beyondmenu	EG	Beyond Menu
+lever	Bosta	EG	Bosta
+lever	lionbridge	-	Lionbridge
+lever	mindy	-	Mindy Support
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+lever	xm	CY	XM
+lever	Yassir	DZ	Yassir
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	heliumdoc	-	HeliumDoc
+recruitee	kodland	-	Kodland
+recruitee	parent	-	Parent ApS
+recruitee	trimetis	EG	Trimetis Services
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+workable	99brightminds	JO	99brightminds
+workable	azeus-convene	-	Azeus Convene
+workable	blackstone-eit-2	AE	BlackStone eIT
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	company	EG	Company
+workable	covergo	-	CoverGo
+workable	crossbordertalents	-	Cross Border Talents
+workable	division50	-	division50
+workable	elvtrcom	-	ELVTR
+workable	gathern	SA	Gathern
+workable	hire-overseas	PH	Hire Overseas
+workable	huzzle	-	Huzzle
+workable	impact-clients	-	Impact Clients
+workable	infomineo	MA	Infomineo
+workable	innovationteam	SA	InnovationTeam
+workable	intellecthq	-	Intellect
+workable	intetics-2	-	Intetics
+workable	lamdax	EG	Lamdax
+workable	lucidya	SA	Lucidya
+workable	madarplatform	SA	Madar
+workable	masterworksco	SA	Master-Works
+workable	mrsool-3	IN	Mrsool
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	nasoft-eg	EG	Nasoft.eg
+workable	pavago	-	Pavago
+workable	petroapp	EG	PetroApp
+workable	platinum-list	-	Platinumlist
+workable	squadio23	SA	Squadio
+workable	ssc-hr	EG	SSC HR Solutions
+workable	tawantech	SA	TAWANTECH
+workable	uxbert-labs-1	SA	Uxbert Labs
+workable	volga-partners	-	Volga Partners
+workable	wati-dot-i-o	-	WATI.io
+workable	webook	-	webook.com
+workable	workmotion	-	WorkMotion
+workable	yalent-dot-com	EG	Yalent

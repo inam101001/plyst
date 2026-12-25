@@ -1,0 +1,21 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	salmon-group	PH	Salmon Group
+ashby	sensor-tower	-	Sensor Tower
+lever	creatio	-	Creatio
+lever	weloglobal	-	Welo Global
+lever	xsolla	-	Xsolla
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	finbyte	KZ	finbyte GmbH
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+workable	crystalia-glass	-	Crystalia Glass
+workable	cxmdirect	-	CXM Direct LLC
+workable	emerging-travel-group	-	Emerging Travel Group
+workable	gomining	-	GoMining
+workable	intellecthq	-	Intellect
+workable	neo-gg	-	Neo Group
+workable	pixelogicmedia	-	Pixelogic Media Partners, LLC
+workable	progressoft	-	ProgressSoft
+workable	supportyourapp	-	SupportYourApp
+workable	toloka-ai	US	Mindrift
+workable	volga-partners	-	Volga Partners

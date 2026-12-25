@@ -1,0 +1,204 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	burga	LT	BURGA
+ashby	checkout.com	-	Checkout.com
+ashby	clickhouse	-	ClickHouse
+ashby	creem	EE	Armitage Labs
+ashby	cuspai	-	CuspAI
+ashby	cybcube	US	CyberCube
+ashby	glia	-	Glia
+ashby	kontakt	US	Kontakt.io
+ashby	lightspark	EE	Lightspark
+ashby	microagi	DE	microagi
+ashby	moss	DE	Moss
+ashby	Ouster	US	Ouster
+ashby	parasail	US	Parasail
+ashby	percona	-	Percona
+ashby	phrase	-	Phrase
+ashby	prefect	US	Prefect
+ashby	rain	US	Rain
+ashby	raintree-systems	US	Raintree Systems, Inc.
+ashby	rescale	US	Rescale
+ashby	restream	EE	Restream
+ashby	toogeza	UA	Toogeza
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	aidocmedical	IL	Aidoc
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alpaca	-	Alpaca
+greenhouse	altamiratechnologies	UA	Altamira.ai
+greenhouse	amperon	-	Amperon
+greenhouse	atariinc	-	Atari, Inc.
+greenhouse	benjamin	-	Benjamin
+greenhouse	betsson	-	Betsson Group
+greenhouse	bidease	-	Bidease
+greenhouse	boomilp	-	Boomi
+greenhouse	bvnk	-	BVNK
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	cargoo	-	Cargoo
+greenhouse	castaigroupinc	-	Cast AI
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	cognite	-	Cognite - AI for Industry
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	constructorknowledg	-	Constructor Knowledge
+greenhouse	coreweaveu	-	CoreWeave Europe
+greenhouse	e2openllc	-	e2open
+greenhouse	easyship	-	Easyship
+greenhouse	edb	-	EDB
+greenhouse	edgewisetherapeutics	US	Edgewise Therapeutics
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	eqtpartners	-	EQT Group
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	fgsglobal	-	FGS Global
+greenhouse	finom	-	Finom
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	geniussports	-	Genius Sports
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	goodman	-	Goodman
+greenhouse	gradle	-	Gradle Technologies
+greenhouse	greynoiseintelligence	US	GreyNoise Intelligence
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	highradius	IN	HighRadius
+greenhouse	imc	-	IMC
+greenhouse	inbank	LT	Inbank
+greenhouse	incadigitalinc	US	Inca Digital, Inc.
+greenhouse	indiecampers	-	Indie Campers
+greenhouse	indiecampers-linkedin	-	Indie Campers | LinkedIn
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	justmarkets_tech	-	JustMarkets Tech
+greenhouse	jwp	-	JWX
+greenhouse	kimchi	-	Kimchi
+greenhouse	lhvbank	EE	LHV Bank EE
+greenhouse	lhvuk	GB	LHV Bank
+greenhouse	microblink	US	Microblink
+greenhouse	netcracker	-	Netcracker
+greenhouse	nix	UA	N-iX
+greenhouse	nlighten	-	nLighten
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawnee	-	Dunder Mifflin
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	pleased	-	Pleased Technologies
+greenhouse	polyai	US	PolyAI
+greenhouse	protonai	US	Proton.ai
+greenhouse	radianarc	-	Radian Arc
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	skdse	DE	STARK (STARK Defence)
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	toloka	US	Toloka
+greenhouse	vetto	-	Vetto
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	whalarinc	GB	Whalar Group
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wolt	-	Wolt - English
+greenhouse	wpp	-	WPP
+lever	Civitta	-	Civitta
+lever	global-cxm	-	Global Commissioning
+lever	ircagroup	-	Irca Group
+lever	quantco-	US	QuantCo
+lever	seb	-	SEB
+lever	tsmg	-	TSMG
+lever	volta-medical	FR	Volta Medical
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	aida-projektai-mb	-	AIDA Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	cbt-12	-	CBT
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-12	-	Nexusbal
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	cbtalents-78	-	AVEC Human Resources Services
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-25	-	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-54	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	cross-border-talents-86	-	Cross Border Talents
+manatal	cross-border-talents-88	-	Cross Border Talents
+manatal	devop1	-	Devop.One
+manatal	fh-collective	-	FH Collective Academy
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	itproposal	-	Itproposal
+manatal	nomadify	-	Nomadify
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	scale-jet	-	ScaleJet
+manatal	telus-international	-	Telus International
+manatal	the-ivf-guide	GB	The IVF Guide
+personio	amberalerteurope	-	AMBER Alert Europe
+personio	benda	-	Benda Motor Europe
+personio	elcogen	FI	Elcogen
+personio	hellermanntyton-gmbh	-	Hellermanntyton
+personio	ibec	-	Ibec
+personio	infrakit	-	Infrakit
+personio	netpresenter	-	Netpresenter
+personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	soccagroup	HR	SOCCA GROUP
+recruitee	gpvestonia	EE	GPV Estonia
+recruitee	kuonitumlare	-	Kuoni Tumlare
+recruitee	quantumsystemsgmbh	DE	Quantum-Systems GmbH
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	adven	-	Adven Group
+teamtailor	assessio-1664363992	-	Assessio Group
+teamtailor	autolivgroup	-	Autoliv Group
+teamtailor	birnpartners	-	Birn+Partners
+teamtailor	biteestonia	EE	TV3 Grupp Eesti
+teamtailor	brightway	EE	Brightway
+teamtailor	datelreal	EE	Datel
+teamtailor	eckeroline	-	Eckerö Line
+teamtailor	estonew	EE	ESTO
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	finestabaltics	-	Finesta
+teamtailor	finnplay	FI	Finnplay
+teamtailor	foxway	-	Foxway
+teamtailor	frankenburg1-1734600107	LV	Frankenburg Technologies Group
+teamtailor	huaweidusseldorf-1719303222	-	Huawei Europe
+teamtailor	ikeaestonia	EE	IKEA Eesti
+teamtailor	ipfdigital	-	IPF Digital
+teamtailor	keskosenukaiestonia	EE	AS Kesko Senukai Estonia
+teamtailor	lendurai	EE	Lendurai
+teamtailor	lightyear	GB	Lightyear
+teamtailor	luminorbank	-	Luminor Group
+teamtailor	mollerauto	LV	Moller Mobility Group
+teamtailor	monese	GB	Monese
+teamtailor	newsecbaltics	-	Newsec in Baltics
+teamtailor	newsecgroup	-	Newsec
+teamtailor	printfulinc	-	FYUL
+teamtailor	relaxgaming-1745825300	-	Relax Gaming
+teamtailor	rimibaltic	-	RIMI BALTIC GROUP
+teamtailor	silverspin	-	Silverspin
+teamtailor	sisugroup	EE	Sisu Group
+teamtailor	starship	-	Starship Technologies
+teamtailor	tfbank	-	Avarda Group
+workable	creditstar	EE	Creditstar
+workable	crossbordertalents	-	Cross Border Talents
+workable	cxg	-	CXG
+workable	marabu	-	Marabu Airlines
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	skeletontech	DE	Skeleton Technologies
+workable	talent-voyager	-	Talent Voyager

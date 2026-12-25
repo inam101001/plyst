@@ -1,0 +1,154 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	atob	US	AtoB
+ashby	brightwheel	US	brightwheel
+ashby	Cape	US	Cape
+ashby	hamstergarage	US	Hamster Garage
+ashby	imagineart	PK	ImagineArt
+ashby	kodifly	-	Kodifly
+ashby	metal.so	PK	Metal
+ashby	qlub	-	qlub
+greenhouse	acumen	-	Acumen
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agency	-	Invisible Agency
+greenhouse	banyancanopygroup	PK	Banyan Canopy Group
+greenhouse	bgbx	-	BGBx
+greenhouse	binance	-	Binance
+greenhouse	brkz	SA	BRKZ
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	careem	-	Careem
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	digitalocean98	US	DigitalOcean
+greenhouse	flipdish	-	Flipdish
+greenhouse	florafoodgroup	-	Flora Food Group
+greenhouse	formlabs	US	Formlabs
+greenhouse	globalli	NG	Globalli
+greenhouse	gomotive	-	Motive
+greenhouse	infuse	-	INFUSE
+greenhouse	joblogic	GB	Joblogic
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	knowledgecity	PK	KnowledgeCity
+greenhouse	nuitee	-	Nuitée
+greenhouse	nysonian	-	Nysonian
+greenhouse	octus	US	Octus
+greenhouse	payoneer	-	Payoneer
+greenhouse	podium81	US	Podium
+greenhouse	quince	US	Quince
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	utt	-	Indeed
+greenhouse	vectara	US	Vectara
+greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	wppmedia	-	WPP Media
+lever	binance	-	Binance
+lever	circadiahealth	US	Circadia Health
+lever	glow.co	PK	Glow
+lever	ircagroup	-	Irca Group
+lever	packagex	PK	PackageX
+lever	USMobile	-	US Mobile
+manatal	abacus-consulting-3	PK	Abacus Consulting
+manatal	abacus-outsourcing	PK	Abacus  Outsourcing
+manatal	adrem-technologies	PK	Adrem Technologies
+manatal	aida-projektai-mb	-	AIDA Recruitment
+manatal	aiotac	PK	AIOTAC
+manatal	alphaiotabpo	-	Alpha Iota BPO Sdn Bhd
+manatal	arvionservices	MY	Arvion Services
+manatal	assetara-limited	-	Assetara Limited
+manatal	autoscale-ventures	-	AutoScale Ventures
+manatal	bazaar-technologies	PK	Bazaar Technologies
+manatal	cadrespace-llc	PK	CadreSpace LLC
+manatal	ck-funded	-	CK Funded
+manatal	clustox	PK	Clustox
+manatal	cordatus-resource-group	PK	Cordatus Resource Group
+manatal	cowlar-design-studio	PK	Cowlar Design Studio
+manatal	darren-caddle-3	US	Darren Caddle
+manatal	darson	PK	Darson Industries Pvt Ltd
+manatal	devdimensions	PK	DevDimensions
+manatal	devop1	-	Devop.One
+manatal	digihyre	-	DigiHyre
+manatal	elgrocercom	-	elGrocer - Online Grocery Delivery
+manatal	emerald-labs	PK	Emerald Labs
+manatal	evolvedash	PK	EvolveDash
+manatal	fastn	-	Fastn
+manatal	fox-point-recruitment-llc	US	Fox Point Recruitment LLC
+manatal	full-circle-agency	-	Full Circle Agency
+manatal	genz-talent	PK	GenZ Talent
+manatal	gigalabs-private-ltd	PK	Gigalabs (Pvt) Ltd.
+manatal	go-lean-health	PH	Go Lean Health
+manatal	greenmindsinsights	PK	Green Minds
+manatal	haraik	PK	Har Aik Global Associates LLP
+manatal	hashmaker-solutions	PK	Hashmaker Solutions
+manatal	hexaclicks	PK	HexaClicks
+manatal	horizon-tech	PK	Horizon Tech
+manatal	hr-pod-hiring-talent-globally	PK	HR POD - Hiring Talent Globally
+manatal	hr-ways-3	PK	HR Ways
+manatal	hrsi	PK	HRSI
+manatal	hulhub	PK	Hul Hub
+manatal	idenfo-2	-	Idenfo
+manatal	ikonicsolution	PK	Ikonicsolution
+manatal	industryprofessionals	CA	Industry Professionals
+manatal	info-resume-edge	US	Info Resume Edge
+manatal	intalentasia	PK	InTalent Asia
+manatal	integriti-group-inc	-	Integriti
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	jibe-enterprise	IN	JiBe Enterprise
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	kamayi	PK	Kamayi
+manatal	leading-edge	-	Leading Edge
+manatal	m365connect	-	M365Connect
+manatal	midas-safety	PK	Midas Safety Pakistan
+manatal	milele-motors-fze-2	-	MILELE MOTORS FZE
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	premiernx	PK	Premier NX
+manatal	pro-coffee-gear	-	Pro Coffee Gear
+manatal	professionalemployers	PK	People Perfect
+manatal	proto	-	Proto
+manatal	qbs-co-pvt-ltd-2	PK	QBS CO Pvt Ltd
+manatal	red-buffer	PK	Red Buffer
+manatal	revinfinity-2	-	Revinfinity
+manatal	right-recruit-2	PK	Right Recruit
+manatal	scale-jet	-	ScaleJet
+manatal	sellerprism	PK	SellerPrism
+manatal	shipin-systems	IL	ShipIn Systems
+manatal	spursol	PK	Spursol
+manatal	taraki-search	PK	Taraki
+manatal	techsurge-private-limited	PK	Techsurge Private Limited
+manatal	tekhqs-2	PK	Tekhqs
+manatal	thehivecareers	-	thehivecareers.co
+manatal	vurke-inc	-	Vurke Inc
+manatal	werplay	PK	WRP
+manatal	xad-technologies	AE	XAD Technologies
+manatal	xeon-agency	PK	Xeon Agency
+manatal	yeah-global	-	Yeah! Global
+personio	apollo-private-wealth	GB	Apollo Private Wealth
+recruitee	adamsmithinternational1	-	Adam Smith International
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	gustileder	DE	Gusti Leder GmbH
+recruitee	marcusevanscareers	-	Marcus Evans
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	abdulrauf1-1741255834	-	Burjline Builders
+teamtailor	fortrayglobalservices	PK	Fortray Global Services Ltd
+teamtailor	mous-1743693443	GB	Mous Products Ltd
+teamtailor	qureosinc	-	Qureos Inc
+teamtailor	sperton	-	Sperton Global AS
+teamtailor	telenortsspakistan-1750856773	PK	TSS Pakistan
+teamtailor	toppansecurity	-	TOPPAN Security
+workable	albi	US	Albi
+workable	burq	-	Burq, Inc.
+workable	codeninjapk	SA	CodeNinja
+workable	creativechaos	PK	Creative Chaos
+workable	devsinc-17	PK	Devsinc
+workable	eramtalent-1	SA	Eram Talent
+workable	flatgigs	PK	Flatgigs
+workable	hugobank	PK	HugoBank
+workable	igate-technologies	PK	iGATE Technology
+workable	inbox-business-technologies	PK	Inbox Business Technologies
+workable	intellecthq	-	Intellect
+workable	interwood-mobel	PK	Interwood Mobel
+workable	jeeny	-	Jeeny
+workable	joinbeam	-	Beam AI
+workable	pakistan-mobile-communication-limited-pmcl	PK	JazzWorld
+workable	pakistan-single-window	PK	Pakistan Single Window
+workable	prime-system	PK	Prime System Solutions
+workable	tcp-software-1	-	TCP Software
+workable	volga-partners	-	Volga Partners
+workable	x-up-brands	PK	X UP Brands

@@ -1,0 +1,140 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	M-KOPA	-	M-KOPA
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	qed-ai	-	QED.ai
+ashby	rescale	US	Rescale
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alnylampharmaceuticals	US	Alnylam Pharmaceuticals
+greenhouse	alxafrica	-	ALX Africa
+greenhouse	beaconpowerservices	GH	Beacon Power Services
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	flyzipline	US	Zipline
+greenhouse	globalli	NG	Globalli
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	jumia	-	Jumia
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	karya	IN	Karya
+greenhouse	livescore9	-	LiveScore Group
+greenhouse	moniepoint	NG	Moniepoint
+greenhouse	newglobesandbox	NG	NewGlobe
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	oneacrefundglobal	-	One Acre Fund
+greenhouse	oneacrefundnigeria	NG	One Acre Fund - Nigeria
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawapay	-	PawaPay
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	quilt	-	Quilt
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+lever	aleph	-	Aleph
+lever	ircagroup	-	Irca Group
+lever	wahed.com	-	Wahed
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	amorservllc	-	AmorServ
+manatal	assetara-limited	-	Assetara Limited
+manatal	aureole-consulting-limited	NG	Aureole Consulting Limited
+manatal	ba-gladiators-limited	NG	BA Gladiators limited
+manatal	boardroom-appointments	ZA	Boardroom Appointments
+manatal	caliberly	AE	Caliberly
+manatal	career-buddy	NG	CareerBuddy
+manatal	cc-staffing-international	-	CC Staffing International
+manatal	dotyeti-design	-	DotYeti Design
+manatal	estradaintl-3	NG	Estradaintl
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	global-one	-	Global One
+manatal	heckerbella	NG	Rising Tides Africa
+manatal	heunets	US	Heunets
+manatal	hpa-corporate-resourcing	NG	HPA Corporate Resourcing
+manatal	infinion-technologies-limited	NG	INFINION TECHNOLOGIES LIMITED
+manatal	initiate-2	ZA	Initiate International
+manatal	insolation-technology-ltd	US	Insolation Technology LTD
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	itproposal	-	Itproposal
+manatal	libraexpresssolution	NG	Libraexpresssolution
+manatal	lorgarithm-2	NG	Lorgarithm
+manatal	m365connect	-	M365Connect
+manatal	macdillions-global-energy	US	MACDILLIONS GLOBAL ENERGY
+manatal	nanosoft-consulting	US	NANOSOFT CONSULTING TALENT PAGE
+manatal	nebulon-dynamics-limited-2	US	Nebulon Dynamics Limited
+manatal	peergrowth	AE	Peergrowth Consultancy Co.
+manatal	peo-consulting-limited-2	PH	PEO Consulting Limited
+manatal	pjy-group	NG	PJY GROUP
+manatal	recruitme-plus	-	RecruitMe Plus
+manatal	scale-jet	-	ScaleJet
+manatal	sigma-consulting-group	NG	Sigma Consulting Group
+manatal	sweve-tech-ltd	US	Sweve Tech LTD
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+manatal	ultimum-limited	NG	Ultimum Limited
+manatal	uplift-people-consulting	-	Uplift People Consulting
+manatal	worknigeria-2	NG	WorkNigeria
+personio	eidu	NG	EIDU
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	juliusbergerinternationalgmbh	DE	Julius Berger International GmbH
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	bamboo	NG	Bamboo
+teamtailor	ecomtradinggroup	-	ECOM Trading
+teamtailor	impactinitiatives	-	IMPACT Initiatives
+teamtailor	naffco	AE	NAFFCO
+teamtailor	solevo-1695109387	-	SOLEVO
+workable	access-bank	-	Access Bank PLC
+workable	alaro-city	-	Alaro City
+workable	apex-network-1	GH	Apex Network
+workable	capitalpartnersme	LB	Capital Partners
+workable	catilas-resources-limited	NG	Catilas Resources Limited
+workable	daystar-power-group	-	Daystar Power
+workable	eramtalent-1	SA	Eram Talent
+workable	evidence-action	-	Evidence Action
+workable	fairmoney	-	FairMoney
+workable	firstepdcng	-	FIRST Exploration & Petroleum Development Company
+workable	helium-health	NG	Helium Health
+workable	iita	ZM	International Institute of Tropical Agriculture(IITA)
+workable	kingmakers	-	KingMakers
+workable	kuda	-	Kuda Technologies Ltd
+workable	multigate	-	Multigate
+workable	nutritionintl	-	Nutrition International
+workable	petroapp	EG	PetroApp
+workable	phillips-consulting	NG	Phillips Consulting
+workable	renmoney	RU	Renmoney
+workable	rentokil-initial	-	Rentokil Initial
+workable	streetchildcareers	-	Street Child
+workable	union-maritime	-	Union Maritime

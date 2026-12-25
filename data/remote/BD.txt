@@ -1,0 +1,22 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	deepgram	US	Deepgram
+ashby	finch	-	Finch Care
+ashby	genmd	US	GenMD
+ashby	hightouch-inc	-	Hightouch
+ashby	lilt-production	-	LILT (Production)
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+greenhouse	akuity	US	Akuity
+greenhouse	applytopopulate	-	Populate
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+lever	rws	-	RWS TrainAI
+recruitee	career.dbfinancial.ae	-	DB Financial
+recruitee	eworgmbh	-	EWOR GmbH
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+workable	arpu-telecommunication-services	EG	Arpu Telecommunication Services
+workable	intellecthq	-	Intellect
+workable	talentgratorjobs	-	Talentgrator
+workable	toloka-ai	US	Mindrift
+workable	weekday-1	US	Weekday AI

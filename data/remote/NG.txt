@@ -1,0 +1,72 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	acentecom	-	Acentecom
+ashby	camunda	-	Camunda
+ashby	clipboard	US	Clipboard
+ashby	dash0	US	Dash0
+ashby	drivewealth	US	DriveWealth
+ashby	farel	-	Farel
+ashby	hercules	-	Hercules
+ashby	kimarutalent	US	KIMARU Talent
+ashby	livekit	US	LiveKit
+ashby	M-KOPA	-	M-KOPA
+ashby	notabene	US	Notabene
+ashby	pencil	-	Pencil
+ashby	percona	-	Percona
+ashby	polygon-labs	US	Polygon Labs
+ashby	prevail-fund	US	Prevail Fund
+ashby	supabase	US	Supabase
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	vClusterLabs	US	vCluster Labs
+ashby	wetravel	-	WeTravel
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	agency	-	Invisible Agency
+greenhouse	akuity	US	Akuity
+greenhouse	alpaca	-	Alpaca
+greenhouse	alu	RW	ALU
+greenhouse	amplemarket	US	Amplemarket
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	consensys	US	Consensys
+greenhouse	customerio	-	Customer.io
+greenhouse	databento	US	Databento
+greenhouse	edb	-	EDB
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	interviewengineering	-	Interview Engineering
+greenhouse	kayzen	-	Kayzen
+greenhouse	minio	-	MinIO
+greenhouse	moniepoint	NG	Moniepoint
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	saasgroup	-	saas.group
+greenhouse	sharegate	CA	ShareGate
+greenhouse	sharegateen	CA	ShareGate- en
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	testlio	-	Testlio
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	workleap	CA	Workleap - en
+greenhouse	workleapfr	CA	Workleap - fr
+greenhouse	zenrows	-	Zenrows
+lever	weloglobal	-	Welo Global
+lever	xm	CY	XM
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	tether	-	Tether Operations Limited
+teamtailor	ssiamrecruitment-1737448169	-	Ssiam Recruitment
+teamtailor	stratosasia-1740739088	-	Stratos Asia
+workable	avomind	-	Avomind
+workable	catilas-resources-limited	NG	Catilas Resources Limited
+workable	chaingpt	-	ChainGPT
+workable	crossbordertalents	-	Cross Border Talents
+workable	gramian	-	Gramian Consulting Group
+workable	hire-overseas	PH	Hire Overseas
+workable	iita	ZM	International Institute of Tropical Agriculture(IITA)
+workable	intellecthq	-	Intellect
+workable	matific	-	Matific
+workable	pavago	-	Pavago
+workable	phillips-consulting	NG	Phillips Consulting
+workable	progressoft	-	ProgressSoft
+workable	ratehawk	-	RateHawk
+workable	renmoney	RU	Renmoney
+workable	toloka-ai	US	Mindrift
+workable	town-web	-	Town Web

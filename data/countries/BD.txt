@@ -1,0 +1,37 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	Cape	US	Cape
+ashby	Commure	US	Commure
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agency	-	Invisible Agency
+greenhouse	applytopopulate	-	Populate
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	formlabs	US	Formlabs
+greenhouse	infuse	-	INFUSE
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	nuitee	-	Nuitée
+greenhouse	privategdcareers	BD	GiveDirectly [Private]
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	winrock	-	Winrock International
+lever	aleph	-	Aleph
+lever	clovirtualfashion	-	CLO Virtual Fashion
+lever	fieldnation	BD	Field Nation
+lever	ircagroup	-	Irca Group
+lever	lalamove	-	Lalamove
+manatal	alphaiotabpo	-	Alpha Iota BPO Sdn Bhd
+manatal	assetara-limited	-	Assetara Limited
+manatal	devop1	-	Devop.One
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	itproposal	-	Itproposal
+manatal	leading-edge	-	Leading Edge
+manatal	m365connect	-	M365Connect
+manatal	quantigoai-2	BD	QuantigoAI
+manatal	riseup-labs	-	Riseup Labs
+manatal	talvette	BD	Talvette
+manatal	thehivecareers	-	thehivecareers.co
+manatal	yeah-global	-	Yeah! Global
+recruitee	nextventures	MY	NEXT Ventures
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	eskimi	-	Eskimi
+workable	cimmyt-1	MX	CIMMYT

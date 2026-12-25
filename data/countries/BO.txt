@@ -1,0 +1,88 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aghanim	PT	Aghanim
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
+ashby	devsavant	-	DevSavant Inc.
+ashby	empirical	-	Empirical
+ashby	every-io	US	Every.io
+ashby	oden-technologies	US	Oden Technologies
+greenhouse	admios	-	Admios Jobs
+greenhouse	apiphani	US	apiphani
+greenhouse	arionkoder	-	Arionkoder
+greenhouse	aspenviewtech	AR	Aspenview Technology Partners
+greenhouse	assuresoften	BO	AssureSoft
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	cleartelligence	US	Cleartelligence
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
+greenhouse	dataiku	US	Dataiku
+greenhouse	duckworksmillworksolutions	BO	DuckWorks Millwork Solutions
+greenhouse	edb	-	EDB
+greenhouse	encora10	-	Encora
+greenhouse	energyexemplarllc	IN	Energy Exemplar
+greenhouse	factored	-	Factored
+greenhouse	futurhealth	US	Futurhealth
+greenhouse	goalhonduras	VE	GOAL Honduras
+greenhouse	homeward	US	Homeward
+greenhouse	housebuyersofamerica	US	House Buyers of America
+greenhouse	invgate	-	InvGate
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
+greenhouse	liveloveadele	GB	Live, Love, Adele
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
+greenhouse	nix	UA	N-iX
+greenhouse	nortal	US	Nortal
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	ordergroove	US	Ordergroove
+greenhouse	perform-careers	-	Total Performance Consulting
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	plative	CA	Plative
+greenhouse	privateidentity	US	Private Identity
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sezzle	-	Sezzle
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	stripe	-	Stripe
+greenhouse	telnyx54	-	Telnyx
+greenhouse	thoropass	US	Thoropass
+greenhouse	toloka	US	Toloka
+greenhouse	unispace	-	Unispace
+greenhouse	veriff	US	Veriff
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
+greenhouse	xebialatam	-	LATAM
+greenhouse	yalochatinc	MX	Yalo Inc.
+lever	ircagroup	-	Irca Group
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	acierta-headhunter	CO	ACIERTA HEADHUNTER
+manatal	affinity-travels	US	Affinity Travels
+manatal	assetara-limited	-	Assetara Limited
+manatal	ataraxismgmt	-	Ataraxis
+manatal	bigtoone-2	-	Bigtoone
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	destinytravel	-	Destinytravel
+manatal	eadic	CO	EADIC - Escuela de ingeniería y arquitectura
+manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
+manatal	elevationtravelpartners	-	Genovaire Travel Group
+manatal	getaway-travel-agency	US	Getaway Travel Agency
+manatal	hbtravels	US	HB Travels
+manatal	hiretidal	-	Tidal
+manatal	hjbtravels	US	Hjbtravels
+manatal	keppri	-	Keppri
+manatal	kim-luxe-travel	-	Kim Luxe Travel
+manatal	kopp-travels	US	Kopp Travels
+manatal	live-the-dash-travel	-	Live the Dash Travel
+manatal	manatal-264	-	Prestige Travel Agency by Mich
+manatal	rudybtravel	US	Rudybtravel
+manatal	seamlessassist	US	Seamlessassist
+recruitee	rebootmonkey	-	RM Staffing B.V.
+workable	intellecthq	-	Intellect

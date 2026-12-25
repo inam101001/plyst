@@ -1,0 +1,130 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cognition	-	Cognition
+ashby	cuspai	-	CuspAI
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	qlub	-	qlub
+ashby	rescale	US	Rescale
+ashby	the-studio	QA	The Utopia Venture Platform
+ashby	vinci	US	Vinci
+ashby	whoop	US	Whoop
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	acutechgroupinc	-	AcuTech Group, Inc.
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	capco	-	Capco
+greenhouse	caseinpointconsulting	OM	Case in Point Consulting
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	cssmerge	US	ATOMS Careers page
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	-	FeverUp
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	jensenhughes	-	Jensen Hughes
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kitchenpark	-	KitchenPark
+greenhouse	menaconsultant	-	MENA Consultant
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	ogilvymena	-	Ogilvy MENA
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	scaleai	US	Scale AI
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	webbing	-	Webbing
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wppmedia	-	WPP Media
+lever	aleph	-	Aleph
+lever	ircagroup	-	Irca Group
+lever	strategicgears	EG	Strategic Gears
+lever	tsmg	-	TSMG
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	agc-mining-recruitment-pty-ltd	ZA	AGC Mining Recruitment Pty Ltd
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	caliberly	AE	Caliberly
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	cnk-consulting-vietnam	VN	CNK Consulting Vietnam Co., Ltd
+manatal	companium-hospitality	-	CØMPΛNIUM Hospitality
+manatal	crew-life-at-sea	ZA	Crew Life at Sea
+manatal	domo-ventures-careers	-	Domo Ventures W.L.L.
+manatal	duncan-ross-management-consultancies	-	Duncan & Ross
+manatal	dynamic-personnel	-	Dynamic Personnel
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	ithr-360-consulting-fze	IN	ITHR Technologies Consulting LLC
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	leading-edge	-	Leading Edge
+manatal	lifelinks-international-resources-2	QA	Lifelinks International Resources
+manatal	mekdamtechnicalservices	QA	Mekdam Technical Services
+manatal	mfc-ith	LB	MINDFREE Consulting | Insurance Talent Hub
+manatal	olioli	AE	OliOli® Children's Museum
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	people-one	QA	People One
+manatal	philore-manpower-corporation	-	Philore Manpower Corporation
+manatal	ppl-dynamics	QA	PPL Dynamics
+manatal	pradeepit	IN	PradeepIT Consulting Services Pvt Ltd
+manatal	pro-globalsearch	KZ	PRO-Global Search GmbH
+manatal	snk-hr-vacancies	AE	S&K HR Consulting
+manatal	sylvcare	-	Sylvcare
+manatal	talent-search	ID	Talent Search Recruitment
+manatal	teccodd	AE	TECCODD
+manatal	the-talent-hunter-hireme	-	The Talent Hunter
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+manatal	yeah-global	-	Yeah! Global
+manatal	ziptalents	-	ZipTalents
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	hightechgenesiscareers	CA	High Tech Genesis
+recruitee	hudsonmanpower	-	Hudson Manpower
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	abdulrauf1-1741255834	-	Burjline Builders
+teamtailor	chalhoubgroup	-	Chalhoub Group
+teamtailor	grandmillenniumalseefbasranew	QA	Millennium Hotel Doha
+teamtailor	issinternational	IT	ISS International SpA
+teamtailor	loverecruitmentuk	GB	Love Recruitment
+teamtailor	millenniumhotelsandresorts	AE	Millennium Hotels and Resorts MEA
+teamtailor	qureosinc	-	Qureos Inc
+teamtailor	supersub	-	Supersub
+workable	apt-resources	AE	Apt Resources
+workable	arabicai	-	Arabic.AI
+workable	cxg	-	CXG
+workable	enermech	-	EnerMech
+workable	eramtalent-1	SA	Eram Talent
+workable	experts-plus	AE	Experts Plus Recruitment Services
+workable	hayat-universal-school-hubs	QA	Hayat Universal School (HUBS)
+workable	hirefellows	-	Hire Fellows
+workable	jodayn-1	SA	JODAYN
+workable	petrotec	QA	Petrotec Group
+workable	progressoft	-	ProgressSoft
+workable	searchplus-hr-4	AE	SearchPlus HR
+workable	tgp-international-3	-	TGP International
+workable	two95-international-inc-3	MY	Two95 International Inc.

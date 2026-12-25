@@ -1,0 +1,69 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	bjakcareer	-	Bjak
+ashby	deepgram	US	Deepgram
+ashby	delinea	-	Delinea
+ashby	delos-data	US	Delos Data Inc
+ashby	doit	-	Doit
+ashby	drivewealth	US	DriveWealth
+ashby	finch	-	Finch Care
+ashby	forma	US	Forma
+ashby	fractile	GB	Fractile
+ashby	grvt	-	GRVT TECHNOLOGIES
+ashby	hightouch-inc	-	Hightouch
+ashby	kandou-ai	-	Kandou AI
+ashby	lilt-production	-	LILT (Production)
+ashby	menlosecurity	-	Menlo Security
+ashby	netgear	IN	NETGEAR
+ashby	noda-ai	US	NODA AI
+ashby	opusclip	US	OpusClip
+ashby	overview	-	Overview Corporation
+ashby	polaroid	-	Polaroid
+ashby	raccoonai	TW	Raccoon AI (JTCG)
+ashby	shield	US	Shield
+ashby	skydio	US	Skydio
+ashby	speak	US	Speak
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	truelogic	-	Truelogic
+ashby	uipath	-	UiPath
+ashby	vinci	US	Vinci
+greenhouse	aift	TW	AIFT
+greenhouse	akuity	US	Akuity
+greenhouse	cresta	-	Cresta
+greenhouse	echodynecorp	US	Echodyne Corp
+greenhouse	globalizationpartners	-	G-P
+greenhouse	gomotive	-	Motive
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	memoryblue	US	memoryBlue
+greenhouse	okx	-	OKX
+greenhouse	pfm	-	Precision for Medicine
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	remotepeople	-	Remote People
+greenhouse	rockbund	CN	Rock Bund Capital
+greenhouse	sitimecorporation	-	SiTime
+lever	alimentiv-2	-	Alimentiv
+lever	cambiumnetworks	IN	Cambium Networks
+lever	getwingapp	-	Wing Assistant
+lever	houzz	-	Houzz
+lever	nahc	-	nahc.io
+lever	rapidai	US	RapidAI
+lever	rws	-	RWS TrainAI
+lever	tsmg	-	TSMG
+lever	upscale-ai	US	Upscale, Inc.
+lever	weloglobal	-	Welo Global
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	lomography	-	Lomography
+recruitee	taroko	US	Taroko Software
+recruitee	testerwork	-	Tester Work
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	remotepeople	-	Remote People
+teamtailor	smartrecruitment	PH	SmartRecruitment.com
+workable	intellecthq	-	Intellect
+workable	keywords-intl1	-	Keywords Studios
+workable	lawofficesofsabrinali	-	Law Offices of Sabrina Li
+workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
+workable	slasify	TW	Slasify
+workable	stellar-cyber	US	Stellar Cyber
+workable	three-trader	CN	ThreeTrader
+workable	volga-partners	-	Volga Partners

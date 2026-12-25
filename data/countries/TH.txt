@@ -1,0 +1,251 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	actcareers	-	Act
+ashby	airwallex	-	Airwallex
+ashby	bjakcareer	-	Bjak
+ashby	breakmark	-	Breakmark
+ashby	Cape	US	Cape
+ashby	ClassPass	-	ClassPass
+ashby	founders-factory	-	Founders Factory
+ashby	halter	-	Halter
+ashby	kong	US	Kong
+ashby	lumilens	SG	Lumilens
+ashby	Nivoda	-	Nivoda
+ashby	Ouster	US	Ouster
+ashby	vistar	-	Vistar Media
+ashby	wonderful	-	Wonderful
+greenhouse	acommerce	TH	aCommerce
+greenhouse	adasiaholdings	-	AnyMind Group
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agency	-	Invisible Agency
+greenhouse	agoda	TH	Agoda
+greenhouse	airbnb	-	Airbnb
+greenhouse	appsflyer	-	AppsFlyer
+greenhouse	authenticbrandsgroup	-	Authentic Brands Group
+greenhouse	binance	-	Binance
+greenhouse	boku	-	Boku
+greenhouse	bursonglobalcareers	-	Burson
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	capco	-	Capco
+greenhouse	castrol	-	Castrol
+greenhouse	catapultsports	-	Catapult Sports
+greenhouse	chargepoint	US	ChargePoint
+greenhouse	clariness	-	Clariness
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	cobblestoneenergy1	AE	Cobblestone Energy,  Dubai - UAE.
+greenhouse	edb	-	EDB
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	fanaticscommerce	US	Fanatics Commerce
+greenhouse	feverup	-	FeverUp
+greenhouse	finnapp	-	FINN
+greenhouse	flexport	-	Flexport
+greenhouse	formlabs	US	Formlabs
+greenhouse	geotab	-	Geotab
+greenhouse	horizontradingsolutions	FR	Horizon Trading Solutions
+greenhouse	humansignal	-	HumanSignal
+greenhouse	infuse	-	INFUSE
+greenhouse	intersystems	US	InterSystems
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	lighthouse	-	Lighthouse
+greenhouse	map	-	VML MAP
+greenhouse	mediaartslab	-	Media Arts Lab
+greenhouse	monks	-	Monks
+greenhouse	monsterenergyapac	-	Monster Energy APAC
+greenhouse	nuitee	-	Nuitée
+greenhouse	oliverseapac	-	OLIVER Agency - APAC
+greenhouse	opentable	-	OpenTable
+greenhouse	recruitis	TH	Recruitis
+greenhouse	relex	-	RELEX Solutions
+greenhouse	rocketmiles	US	Rocket Travel, Inc.
+greenhouse	rtbhouse	-	RTB House
+greenhouse	scbitdefendersrl	RO	Bitdefender
+greenhouse	sertis	TH	Sertis
+greenhouse	simplifynext	SG	SimplifyNext
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
+greenhouse	straitsx	-	StraitsX
+greenhouse	ubiquiti	-	Ubiquiti
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	winrock	-	Winrock International
+greenhouse	wppmedia	-	WPP Media
+greenhouse	xendit	-	Xendit
+lever	aeva	US	Aeva, Inc.
+lever	cargo-partner	-	cargo-partner
+lever	Coda	-	Coda
+lever	Gogolook	TW	Gogolook
+lever	insiderone	-	Insider One
+lever	ircagroup	-	Irca Group
+lever	keyloop	-	Keyloop
+lever	lalamove	-	Lalamove
+lever	ninjavan	MY	Ninja Van
+lever	ppwi	TH	Planned Parenthood of Wisconsin, Inc.
+lever	pslove-pte	-	Blood
+lever	repurposeglobal	US	rePurpose Global
+lever	snaplogic	US	SnapLogic
+lever	tsmg	-	TSMG
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	360-quality-management-coltd-3	TH	360 Quality Management Co.,Ltd.
+manatal	5-star-recruitment	US	5 Star Recruitment
+manatal	adi-recruitment	TH	ADI Group
+manatal	aman-thailand	-	AMAN THAILAND
+manatal	artemis-sea	TH	Artemis SEA
+manatal	arvionservices	MY	Arvion Services
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	azeus-systems-limited	-	Azeus Systems Limited
+manatal	bangkok-silicon	TH	Bangkok Silicon
+manatal	buildexecutive	TH	Build Executive
+manatal	caliberly	AE	Caliberly
+manatal	career-focal	SG	Focal Search Pte Ltd
+manatal	career-land-center-2	-	Career Land Center
+manatal	catalyst	SG	Catalyst Talent Strategy Consulting
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	chaingpt	-	ChainGPT
+manatal	cobdenandcarter	PH	Cobden & Carter International
+manatal	conicle-2	TH	Conicle
+manatal	connect-energy-2	-	Connect Energy
+manatal	consult-group	-	Consult Group
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	cross-border-talents-88	-	Cross Border Talents
+manatal	cultivate-jobs	SG	cultivate
+manatal	cyfle	US	Cyfle
+manatal	deftdevtech	TH	DeftDev Tech
+manatal	dhasiamwalla	TH	DHA Siamwalla
+manatal	dikshatek-3	VN	Dikshatek
+manatal	dmg-3	TH	DMG
+manatal	elitez	MY	Elitez Group of Companies
+manatal	elsa-corp	VN	ELSA, Corp
+manatal	elsa-talent-solutions-sdn-bhd	MY	Elsa Talent Solutions Sdn. Bhd.
+manatal	feazer	-	Feazer
+manatal	fpt-asia-pacific-pte-ltd	SG	FPT Asia Pacific Pte Ltd
+manatal	gear-inc-2	-	Gear Inc
+manatal	getpeopled	NL	PEOPLED.
+manatal	global-one	-	Global One
+manatal	globibo	-	Globibo
+manatal	hk-executive-search	HK	Begin your journey
+manatal	humana	ID	Humana International Group
+manatal	igloo-careers	-	Axinan Pte Ltd
+manatal	j-recruit	MY	J-Recruit Recruitment Agency
+manatal	jaspal-company-limited	TH	Jaspal Public Company Limited
+manatal	jb-hired	-	JBHired
+manatal	jbhired	-	Hired FS
+manatal	kate-worthington	TH	Kate Worthington
+manatal	keystone-recruitment-job	TH	Keystone Talent Solutions Recruitment Co., Ltd.
+manatal	lagunaphuket	TH	Laguna Phuket
+manatal	languagebear	-	Languagebear
+manatal	ligman	TH	Ligman Lighting Co.,Ltd.
+manatal	logman-group	TH	Logman Group
+manatal	manatal	TH	Manatal Co LTD
+manatal	manatal-tech-team-account-prod	-	Manatal Tech Team Account (Production)
+manatal	millennium-technology-services	-	Millennium Technology Services
+manatal	mitrpholcareers	TH	Mitr Phol Careers
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	olympia-recruitment-2	TH	OLYMPIA Recruitment
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	people-profilers-thailand	TH	People Profilers Thailand
+manatal	people-profilers-vietnam	VN	People Profilers Vietnam
+manatal	pixelchain	-	PixelChain
+manatal	platformnco	SG	Platform&Co Pte Ltd
+manatal	pt-apex-nusantara-indo	ID	PT Apex Nusantara Indo
+manatal	qashier	-	Qashier
+manatal	quintus-search	MY	Quintus Search
+manatal	recruitment-cosourcing	TH	Recruitment CoSourcing
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	righthireplus	MY	RighthirePlus
+manatal	rlc-outsourcing	TH	RLC Outsourcing
+manatal	rma-group-company-limited	KH	RMA Group Company Limited
+manatal	rsmrecruitment	TH	RSM Recruitment (Thailand) Limited
+manatal	savills-thailand	TH	Savills Thailand
+manatal	sawasdee-shop	TH	DeeMoney
+manatal	scg-2	TH	SCG
+manatal	second-talent-4	-	Second Talent
+manatal	shanghai-bsf-human-resources-co-ltd	-	Shanghai BSF Human Resources Co., Ltd
+manatal	spwg	TH	Siam Piwat
+manatal	startupbreed	TH	StartupBreed Recruitment
+manatal	stelligence-co-ltd	TH	STelligence Co., Ltd.
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+manatal	supply-chain-resources-group	CN	Supply Chain Resources Group
+manatal	talent-search	ID	Talent Search Recruitment
+manatal	tesco-lotus-4	TH	Lotus's
+manatal	the-able-by-king-power-official	TH	The Able By King Power
+manatal	tms-talent	TH	TMS Talent
+manatal	toptalent-2	-	TOPTALENT
+manatal	ttukoffer	-	TTUKoffer
+manatal	uplift-people-consulting	-	Uplift People Consulting
+manatal	uptech-careers	IN	Uptech Solution PTE Ltd
+manatal	valeuraenergy	TH	Valeura Energy Inc.
+manatal	vertis-digital	SG	Vertis Digital
+manatal	vinarco	TH	Vinarco
+manatal	wgt-ehr-pte-ltd	SG	WGT EHR Pte Ltd
+manatal	whiteline-group	TH	Whiteline Group
+manatal	wisesight	TH	Wisesight
+personio	agoratraining	TH	agoratraining.jobs.personio.com
+personio	baan-dek	TH	Baan Dek
+personio	bglobaltech	-	Bglobaltech
+personio	hemro	-	Hemro Group
+personio	oivan-group-oy	-	Oivan Group Oy
+recruitee	castolin	-	Castolin Eutectic
+recruitee	cloud1	-	Norrin Oy
+recruitee	insigniagroup	-	Insignia Group
+recruitee	kuonitumlare	-	Kuoni Tumlare
+recruitee	lenskartcareers	IN	Lenskart
+recruitee	mgid	-	MGID
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	werkenbijbrandnewday	NL	Brand New Day
+teamtailor	accesspartnership	-	Access Partnership
+teamtailor	adventus	-	Adventus
+teamtailor	autolivgroup	-	Autoliv Group
+teamtailor	cartrackasiacareerpage	-	Cartrack
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	hashpays	TH	Hashpays
+teamtailor	hirschbednerassociates	-	Hirsch Bedner Associates
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	mcsaatchiltd	-	M+C Saatchi Group
+teamtailor	mdpithailand	TH	MDPI Thailand
+teamtailor	preferredbynature-1671527207	-	Preferred by Nature
+teamtailor	recruitgo	PH	RecruitGo
+teamtailor	remotepeople	-	Remote People
+teamtailor	sproutsolutions	PH	Sprout Solutions
+teamtailor	swedfund	SE	Swedfund
+teamtailor	tecalliancegmbh	BR	TecAlliance
+teamtailor	telenorlinx-1750856670	-	Telenor Linx AS
+teamtailor	tmvcapital	LT	TMV Capital įmonių grupė
+teamtailor	toppansecurity	-	TOPPAN Security
+teamtailor	worksterjobs	-	Workster Jobs
+workable	2c2p	-	2C2P
+workable	apt-resources	AE	Apt Resources
+workable	azeus-convene	-	Azeus Convene
+workable	caddi	-	CADDi
+workable	cesna-group-2	US	Cesna Recruitment
+workable	cube-asia	TH	Cube
+workable	cxg	-	CXG
+workable	cxmdirect	-	CXM Direct LLC
+workable	datawow	TH	Data Wow Co., Ltd.
+workable	ebcfinancialgroup	-	EBC Group
+workable	elevate-47	CN	Elevate
+workable	fuku	-	Fuku
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
+workable	giant-pumpkin	TH	Giant Pumpkin
+workable	intellecthq	-	Intellect
+workable	luxasia	-	LUXASIA
+workable	maker-lab	-	Maker Lab
+workable	moomoo	-	moomoo
+workable	oocahq	-	OOCA
+workable	petroapp	EG	PetroApp
+workable	rentokil-initial	-	Rentokil Initial
+workable	resiliv	US	RESILIV
+workable	talent-trader-group	SG	Talent Trader Group
+workable	teleport-careers	MY	Teleport
+workable	tmgm	AU	TMGM
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	we-soundtrack	TH	We Soundtrack
+workable	xtremax-pte-ltd	SG	Xtremax Pte. Ltd.
+workable	youtrip	SG	YouTrip
+workable	zilo-1	GB	ZILO

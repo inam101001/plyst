@@ -1,0 +1,65 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	0g	SG	0g Labs
+ashby	actcareers	-	Act
+ashby	artsy	US	Artsy
+ashby	bjakcareer	-	Bjak
+ashby	chainlink-labs	US	Chainlink Labs
+ashby	codex	-	Codex
+ashby	deepgram	US	Deepgram
+ashby	doit	-	Doit
+ashby	finch	-	Finch Care
+ashby	grvt	-	GRVT TECHNOLOGIES
+ashby	hightouch-inc	-	Hightouch
+ashby	kayak	US	KAYAK
+ashby	lilt-production	-	LILT (Production)
+ashby	n1	US	N1
+ashby	onhires	-	OnHires
+ashby	Payward	US	Payward
+ashby	polaroid	-	Polaroid
+ashby	reap	-	Reap
+ashby	sensor-tower	-	Sensor Tower
+ashby	solidgate	UA	Solidgate
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	voyfai	DE	Voyfai
+greenhouse	akuity	US	Akuity
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	okx	-	OKX
+greenhouse	pfm	-	Precision for Medicine
+greenhouse	pingcap	-	TiDB
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	remotepeople	-	Remote People
+greenhouse	teachforall	-	Teach For All
+greenhouse	token2049	SG	TOKEN2049
+greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	zscaler	-	Zscaler
+lever	90seconds	-	90 Seconds
+lever	animocabrands	HK	Animoca Brands Limited
+lever	binance	-	Binance
+lever	BTSE	TW	BTSE
+lever	certik	US	CertiK
+lever	coins	PH	Coins.ph
+lever	getwingapp	-	Wing Assistant
+lever	nahc	-	nahc.io
+lever	pioneer-services	-	Powered by Pioneer
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+personio	metycle	-	Metycle
+recruitee	testerwork	-	Tester Work
+recruitee	tgs	-	TransPerfect
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	sweep	-	SWEEP
+teamtailor	writeedge	-	Write Edge
+workable	1-stopasia	IN	1-StopAsia
+workable	abi-hiring	-	Abi Global Health
+workable	ascendis-pharma	-	Ascendis Pharma
+workable	chemin	MY	Chemin
+workable	covergo	-	CoverGo
+workable	cxg	-	CXG
+workable	intellecthq	-	Intellect
+workable	lovebonito	-	Love, Bonito
+workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
+workable	rentokil-initial	-	Rentokil Initial
+workable	sasmar	MT	SASMAR
+workable	suri-3	GB	SURI
+workable	volga-partners	-	Volga Partners

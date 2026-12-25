@@ -23,6 +23,10 @@ export async function openAndCheck(executablePath: string): Promise<void> {
     const shown = await app.evaluate(({ BrowserWindow }) =>
       BrowserWindow.getAllWindows().map((window) => ({ title: window.getTitle(), visible: window.isVisible() })));
     assert.deepEqual(shown, [{ title: [`plyst ${major}.${minor}`, mark].filter(Boolean).join(" "), visible: true }]);
+    // The employer lists ship with the app, so that a search does not depend on the repository answering.
+    const lists = await app.evaluate(({ app }) =>
+      process.getBuiltinModule("node:fs").existsSync(process.getBuiltinModule("node:path").join(app.getAppPath(), "data", "index.txt")));
+    assert.ok(lists, "the packaged app holds its employer lists");
     if (process.env.PLYST_SHOT) await page.screenshot({ path: process.env.PLYST_SHOT });
   } finally {
     await app.close();

@@ -1,0 +1,163 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	burga	LT	BURGA
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	microagi	DE	microagi
+ashby	Ouster	US	Ouster
+ashby	parasail	US	Parasail
+ashby	percona	-	Percona
+ashby	phrase	-	Phrase
+ashby	prefect	US	Prefect
+ashby	rain	US	Rain
+ashby	rescale	US	Rescale
+ashby	toogeza	UA	Toogeza
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	aidocmedical	IL	Aidoc
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alpaca	-	Alpaca
+greenhouse	altamiratechnologies	UA	Altamira.ai
+greenhouse	amperon	-	Amperon
+greenhouse	atariinc	-	Atari, Inc.
+greenhouse	benjamin	-	Benjamin
+greenhouse	bidease	-	Bidease
+greenhouse	boomilp	-	Boomi
+greenhouse	bvnk	-	BVNK
+greenhouse	canonical	-	Canonical
+greenhouse	castaigroupinc	-	Cast AI
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	cognite	-	Cognite - AI for Industry
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	constructorknowledg	-	Constructor Knowledge
+greenhouse	coreweaveu	-	CoreWeave Europe
+greenhouse	e2openllc	-	e2open
+greenhouse	easyship	-	Easyship
+greenhouse	edb	-	EDB
+greenhouse	edgewisetherapeutics	US	Edgewise Therapeutics
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	eqtpartners	-	EQT Group
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	fgsglobal	-	FGS Global
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	goodman	-	Goodman
+greenhouse	gradle	-	Gradle Technologies
+greenhouse	greynoiseintelligence	US	GreyNoise Intelligence
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	highradius	IN	HighRadius
+greenhouse	imc	-	IMC
+greenhouse	incadigitalinc	US	Inca Digital, Inc.
+greenhouse	indiecampers	-	Indie Campers
+greenhouse	indiecampers-linkedin	-	Indie Campers | LinkedIn
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	justmarkets_tech	-	JustMarkets Tech
+greenhouse	jwp	-	JWX
+greenhouse	kimchi	-	Kimchi
+greenhouse	microblink	US	Microblink
+greenhouse	netcracker	-	Netcracker
+greenhouse	nix	UA	N-iX
+greenhouse	nlighten	-	nLighten
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	outfit7	SI	Outfit7
+greenhouse	pawnee	-	Dunder Mifflin
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	planetlabs	US	Planet
+greenhouse	pleased	-	Pleased Technologies
+greenhouse	plume	-	Plume
+greenhouse	polyai	US	PolyAI
+greenhouse	protonai	US	Proton.ai
+greenhouse	radianarc	-	Radian Arc
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	robinhood	US	Robinhood
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	skdse	DE	STARK (STARK Defence)
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	teads1	-	Teads
+greenhouse	toloka	US	Toloka
+greenhouse	vetto	-	Vetto
+greenhouse	viaduct	SI	Viaduct
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wolt	-	Wolt - English
+greenhouse	wpp	-	WPP
+lever	aleph	-	Aleph
+lever	cargo-partner	-	cargo-partner
+lever	Civitta	-	Civitta
+lever	global-cxm	-	Global Commissioning
+lever	ircagroup	-	Irca Group
+lever	quantco-	US	QuantCo
+lever	tsmg	-	TSMG
+lever	volta-medical	FR	Volta Medical
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	cbtalents-8	-	CBTalents
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-25	-	Cross Border Talents
+manatal	cross-border-talents-29	PT	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	cross-border-talents-88	-	Cross Border Talents
+manatal	devop1	-	Devop.One
+manatal	full-circle-agency	-	Full Circle Agency
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	proghres-doo	SI	Proghres d.o.o.
+manatal	setcce-careers	SI	SETCCE
+manatal	telus-international	-	Telus International
+manatal	the-headhunter	-	The Headhunter
+manatal	uplift-people-consulting	-	Uplift People Consulting
+personio	amberalerteurope	-	AMBER Alert Europe
+personio	benda	-	Benda Motor Europe
+personio	hellermanntyton-gmbh	-	Hellermanntyton
+personio	ibec	-	Ibec
+personio	k2-systems-gmbh	DE	K2 Systems GmbH
+personio	netpresenter	-	Netpresenter
+personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	soccagroup	HR	SOCCA GROUP
+recruitee	infomedijidoo	GE	INFOMEDIJI d.o.o.
+recruitee	merkurzavarovalnica	SI	Merkur zavarovalnica d.d.
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	spletnik	SI	SPLETNIK d.o.o
+recruitee	yourcompany	DE	Your Company
+teamtailor	davidantonijevic	-	Friendly HR
+teamtailor	eitrawmaterialsgmbh	DE	EIT RawMaterials
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	huaweidusseldorf-1719303222	-	Huawei Europe
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	knaufinsulationsystemsdivision	HR	Knauf Insulation Systems Division
+teamtailor	knaufinsulationwesterneurope	FR	Knauf Insulation Western Europe
+teamtailor	silverspin	-	Silverspin
+workable	cxg	-	CXG
+workable	d-ploy	-	D-ploy
+workable	goodtime	GR	Goodtime International Entertainment
+workable	iropartners	AT	Iro&Partners
+workable	laundryheap-2	GB	Laundryheap
+workable	povio	SI	Povio
+workable	viva	-	Viva.com

@@ -1,0 +1,21 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	goal	IE	GOAL
+manatal	assetara-limited	-	Assetara Limited
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	exequt	-	Exequt
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	linked4hr-human-resources-consultancies-llc	-	Linked4HR Human Resources Consultancies LLC
+manatal	platform-human-capital-development	SY	Platform Human Capital Development
+manatal	virtucruit	SA	Virtucruit
+personio	war-child-alliance	-	War Child Alliance
+recruitee	globalsurvivorsfund1	SY	Global Survivors Fund
+teamtailor	impactinitiatives	-	IMPACT Initiatives
+workable	careers-imdad	-	Imdad
+workable	company	EG	Company
+workable	hi-jobs	-	Handicap International
+workable	khibraty	-	Khibraty
+workable	mag-international	-	MAG (Mines Advisory Group)

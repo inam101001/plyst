@@ -1,0 +1,176 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	actcareers	-	Act
+ashby	adjoe	DE	adjoe
+ashby	aghanim	PT	Aghanim
+ashby	aiand	JP	ai&
+ashby	akur8	-	Akur8
+ashby	almedia	DE	Almedia
+ashby	anyone-ai	-	Anyone AI
+ashby	backmarket	FR	Back Market
+ashby	bjakcareer	-	Bjak
+ashby	Cambly	-	Cambly
+ashby	chainalysis-careers	-	Chainalysis
+ashby	chainlink-labs	US	Chainlink Labs
+ashby	chalk	US	Chalk
+ashby	checkout.com	-	Checkout.com
+ashby	citadel-ai	JP	Citadel AI
+ashby	ClassPass	-	ClassPass
+ashby	clickhouse	-	ClickHouse
+ashby	coderabbit	US	CodeRabbit
+ashby	cohere	-	Cohere
+ashby	deepgram	US	Deepgram
+ashby	DeepL	GB	DeepL
+ashby	didero	-	Didero
+ashby	doit	-	Doit
+ashby	elevenlabs	-	ElevenLabs
+ashby	ElevenLabs	-	ElevenLabs
+ashby	embedding-vc	US	Embedding VC
+ashby	feathery	CA	Feathery
+ashby	filigran	-	Filigran
+ashby	finch	-	Finch Care
+ashby	genspark	JP	Genspark Inc
+ashby	GetYourGuide	DE	GetYourGuide
+ashby	goodmaven	JP	Good Maven
+ashby	harvey	US	Harvey
+ashby	heidihealth.com.au	-	Heidi
+ashby	higgsfieldai	KZ	Higgsfield
+ashby	hightouch-inc	-	Hightouch
+ashby	hiya	-	Hiya
+ashby	iceye	-	ICEYE
+ashby	ideals	-	Ideals
+ashby	illumio	US	Illumio
+ashby	instructure	US	Instructure, Inc.
+ashby	kaluza	GB	Kaluza
+ashby	krakentech	-	Kraken
+ashby	lilt-production	-	LILT (Production)
+ashby	liquid-ai	US	Liquid AI
+ashby	litmus	-	Litmus
+ashby	Mapbox	-	Mapbox
+ashby	monday.com	-	monday.com
+ashby	nano-qt	JP	Nanofiber Quantum Technologies, Inc.
+ashby	neara	-	Neara
+ashby	neuralconcept	-	Neural Concept
+ashby	nord-security	LT	Nord Security
+ashby	notion	US	Notion
+ashby	openai	US	OpenAI
+ashby	openart	US	OpenArt AI
+ashby	oplabs	US	OP Labs
+ashby	optro	-	Optro
+ashby	padlet	-	Padlet
+ashby	pebl	-	Pebl
+ashby	pragmatike	-	Pragmatike
+ashby	quantexa	-	Quantexa
+ashby	Reaktor	FI	Reaktor
+ashby	replit	US	Replit
+ashby	revenuecat	-	RevenueCat
+ashby	sardine	-	Sardine
+ashby	sensor-tower	-	Sensor Tower
+ashby	sitecore	-	Sitecore
+ashby	skydio	US	Skydio
+ashby	snowflake	US	Snowflake
+ashby	Snyk	-	Snyk
+ashby	sophos	-	Sophos
+ashby	statsports-careers	-	STATSports
+ashby	storyco	VN	StoryCo
+ashby	supabase	US	Supabase
+ashby	tailor	JP	Tailor
+ashby	thatgamecompany	CN	thatgamecompany
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	tinkermode	JP	MODE, Inc.
+ashby	toogoodtogo	-	Too Good To Go
+ashby	upguard	-	UpGuard Inc.
+ashby	vanta	-	Vanta
+ashby	wayve	-	Wayve
+ashby	whatnot	US	Whatnot
+greenhouse	acquia	US	Acquia
+greenhouse	akuity	US	Akuity
+greenhouse	alpaca	-	Alpaca
+greenhouse	circleci	US	CircleCI
+greenhouse	concertai	US	ConcertAI
+greenhouse	cresta	-	Cresta
+greenhouse	databricks	US	Databricks
+greenhouse	doitintl	-	DoiT
+greenhouse	dotmatics	-	Dotmatics
+greenhouse	entrupy	IN	Entrupy
+greenhouse	gitlab	-	GitLab
+greenhouse	gitlabcrm	JP	GitLab Prospects
+greenhouse	gleanwork	US	Glean
+greenhouse	grafanalabs	-	Grafana Labs
+greenhouse	indiesemiconductor	-	indie
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	jla	-	Justice League of America
+greenhouse	memoryblue	US	memoryBlue
+greenhouse	mozilla	-	Mozilla
+greenhouse	okx	-	OKX
+greenhouse	pdi	JP	Polyphony Digital
+greenhouse	pfm	-	Precision for Medicine
+greenhouse	planetlabs	US	Planet
+greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	remotepeople	-	Remote People
+greenhouse	securityscorecard	US	SecurityScorecard
+greenhouse	sonatus	-	Sonatus
+greenhouse	tulip	US	Tulip Interfaces
+greenhouse	twilio	-	Twilio
+greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	vercel	US	Vercel
+greenhouse	wekatest	US	WEKA
+greenhouse	wizinc	-	Wiz, Inc.
+greenhouse	zscaler	-	Zscaler
+lever	aeva	US	Aeva, Inc.
+lever	apryse	-	Apryse
+lever	coupa	-	Coupa Software, Inc.
+lever	EnergyVault	US	Energy Vault
+lever	magnetforensics	-	Magnet Forensics
+lever	mujininc	JP	Mujin
+lever	pocketfm	-	Pocket Entertainment Corp
+lever	rapidmicrobio	US	Rapid Micro Biosystems
+lever	rws	-	RWS TrainAI
+lever	sysdig	US	Sysdig
+lever	tsmg	-	TSMG
+lever	weloglobal	-	Welo Global
+lever	xsolla	-	Xsolla
+lever	Zadara	-	Zadara
+lever	zimperium	-	Zimperium
+personio	ng-voice	DE	ng-voice GmbH
+recruitee	aikidosecurity	-	Aikido Security
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	infomedijidoo	GE	INFOMEDIJI d.o.o.
+recruitee	nearfieldinstruments1	NL	Nearfield Instruments
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	synspective	JP	Synspective
+recruitee	tether	-	Tether Operations Limited
+recruitee	tgs	-	TransPerfect
+recruitee	wasabit	JP	WASABIT株式会社
+teamtailor	biotage-1708019070	-	Biotage
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	mooveafrica	US	Moove
+teamtailor	remotepeople	-	Remote People
+workable	12go	JP	12Go Asia
+workable	1kosmos	US	1Kosmos
+workable	airs-medical-inc	US	AIRS Medical Inc
+workable	avomind	-	Avomind
+workable	azeus-convene	-	Azeus Convene
+workable	boostdraft	JP	BoostDraft
+workable	cloudlinux-1	JP	Cloudlinux
+workable	covergo	-	CoverGo
+workable	cxg	-	CXG
+workable	cxmdirect	-	CXM Direct LLC
+workable	euromonitor	-	Euromonitor
+workable	intellecthq	-	Intellect
+workable	jove	-	JoVE
+workable	keywords-intl1	-	Keywords Studios
+workable	mercari	JP	Mercari, inc.
+workable	oocahq	-	OOCA
+workable	peoplecert	GR	PEOPLECERT
+workable	pixelogicmedia	-	Pixelogic Media Partners, LLC
+workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
+workable	rocketams	-	RocketAMS
+workable	sideinc	-	Side
+workable	smartnews	JP	SmartNews
+workable	supplycore-1	US	SupplyCore
+workable	ten-group	-	Ten Group
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	volga-partners	-	Volga Partners
+workable	weekday-1	US	Weekday AI

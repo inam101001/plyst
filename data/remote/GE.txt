@@ -1,0 +1,43 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	asteriAI	US	Asteri AI, Inc.
+ashby	everai	-	EverAI
+ashby	futureworks	-	Future Works
+ashby	GR8-TECH	-	GR8_TECH
+ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
+ashby	patrianna	-	Patrianna
+ashby	PaveBank	-	Pave Bank
+ashby	progress-partners	CA	Progress Partners
+ashby	salmon-group	PH	Salmon Group
+ashby	sensor-tower	-	Sensor Tower
+ashby	xds	-	XDS
+lever	belkins	-	Belkins
+lever	csmcy	-	Columbia Shipmanagement
+lever	quadcode	-	Quadcode
+lever	weloglobal	-	Welo Global
+lever	xm	CY	XM
+recruitee	aidigital	-	AI Digital
+recruitee	didglobal	-	DID Global
+recruitee	infomedijidoo	GE	INFOMEDIJI d.o.o.
+recruitee	novakidschool	GE	Novakid School
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tether	-	Tether Operations Limited
+teamtailor	tribebuilders	-	Tribe Wellness
+workable	alex-staff-agency-careers	-	Alex Staff Agency
+workable	alumil	GR	ALUMIL
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	crossbordertalents	-	Cross Border Talents
+workable	crystalia-glass	-	Crystalia Glass
+workable	elvtrcom	-	ELVTR
+workable	emerging-travel-group	-	Emerging Travel Group
+workable	gomining	-	GoMining
+workable	hustler-marketing	-	Hustler Marketing
+workable	huzzle	-	Huzzle
+workable	intellecthq	-	Intellect
+workable	jobrack	-	JobRack
+workable	lbc-mortgage	US	LBC Mortgage
+workable	libertexgroup	-	Libertex Group
+workable	neo-gg	-	Neo Group
+workable	supportyourapp	-	SupportYourApp
+workable	toloka-ai	US	Mindrift
+workable	uptalent-dot-i-o	-	Uptalent.io

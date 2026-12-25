@@ -1,0 +1,232 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	burga	LT	BURGA
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	junipersquare	US	Juniper Square
+ashby	microagi	DE	microagi
+ashby	mistral.ai	FR	Mistral
+ashby	Ouster	US	Ouster
+ashby	parasail	US	Parasail
+ashby	percona	-	Percona
+ashby	phrase	-	Phrase
+ashby	prefect	US	Prefect
+ashby	rain	US	Rain
+ashby	rescale	US	Rescale
+ashby	the-exploration-company	DE	The Exploration Company
+ashby	toogeza	UA	Toogeza
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	aidocmedical	IL	Aidoc
+greenhouse	airbnb	-	Airbnb
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alpaca	-	Alpaca
+greenhouse	alphafmcroles	-	Alpha Financial Markets Consulting
+greenhouse	alphafmcrolesearlycareers	-	Alpha Financial Markets Consulting - Early Careers
+greenhouse	altamiratechnologies	UA	Altamira.ai
+greenhouse	amperon	-	Amperon
+greenhouse	atariinc	-	Atari, Inc.
+greenhouse	benjamin	-	Benjamin
+greenhouse	bidease	-	Bidease
+greenhouse	boomilp	-	Boomi
+greenhouse	bvnk	-	BVNK
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	castaigroupinc	-	Cast AI
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	cognite	-	Cognite - AI for Industry
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	coinbase	US	Coinbase
+greenhouse	constructorknowledg	-	Constructor Knowledge
+greenhouse	constructorknowledgelabs	-	Constructor Labs
+greenhouse	convera	-	Convera
+greenhouse	coreweaveu	-	CoreWeave Europe
+greenhouse	e2openllc	-	e2open
+greenhouse	easyship	-	Easyship
+greenhouse	ebury	-	Ebury
+greenhouse	edb	-	EDB
+greenhouse	edgewisetherapeutics	US	Edgewise Therapeutics
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	eqtpartners	-	EQT Group
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	fgsglobal	-	FGS Global
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	goodman	-	Goodman
+greenhouse	gradle	-	Gradle Technologies
+greenhouse	greynoiseintelligence	US	GreyNoise Intelligence
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	highradius	IN	HighRadius
+greenhouse	imc	-	IMC
+greenhouse	incadigitalinc	US	Inca Digital, Inc.
+greenhouse	indiecampers	-	Indie Campers
+greenhouse	indiecampers-linkedin	-	Indie Campers | LinkedIn
+greenhouse	infront	-	Infront
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	justmarkets_tech	-	JustMarkets Tech
+greenhouse	jwp	-	JWX
+greenhouse	kimchi	-	Kimchi
+greenhouse	littlepay	GB	Littlepay
+greenhouse	microblink	US	Microblink
+greenhouse	moonfare	DE	Moonfare
+greenhouse	netcracker	-	Netcracker
+greenhouse	nix	UA	N-iX
+greenhouse	nlighten	-	nLighten
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawnee	-	Dunder Mifflin
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	pleased	-	Pleased Technologies
+greenhouse	polyai	US	PolyAI
+greenhouse	protonai	US	Proton.ai
+greenhouse	radianarc	-	Radian Arc
+greenhouse	redwirespaceeurope	BE	Redwire Space
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	robinhood	US	Robinhood
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	skdse	DE	STARK (STARK Defence)
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	stepstone	US	StepStone Group
+greenhouse	stripe	-	Stripe
+greenhouse	sumup	-	SumUp
+greenhouse	toloka	US	Toloka
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	vetto	-	Vetto
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wpp	-	WPP
+greenhouse	wundermanthompson	-	VML
+lever	byborgenterprises	HU	Byborg Enterprises
+lever	engelvoelkers	DE	Engel & Völkers
+lever	factor	-	Factor
+lever	global-cxm	-	Global Commissioning
+lever	harrisonst	US	Harrison Street
+lever	infinit	-	INFINIT
+lever	ircagroup	-	Irca Group
+lever	ispace-inc	JP	ispace-inc
+lever	paytm	IN	Paytm
+lever	quantco-	US	QuantCo
+lever	seb	-	SEB
+lever	sfeir	FR	SFEIR
+lever	tsmg	-	TSMG
+lever	unisoninfra	-	Unison Infrastructure
+lever	volta-medical	FR	Volta Medical
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	cbt-7	-	Cross Border Talents
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	claritycx-solutions	-	ClarityCX Solutions
+manatal	cross-border-talents-12	-	Cross Border Talents
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-29	PT	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-54	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	eco-plus-solutions-ab-2	-	Eco Plus Solutions AB
+manatal	engiflex	BE	EngiFlex
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	fh-collective	-	FH Collective Academy
+manatal	hbfiduciaire	LU	HB Fiduciaire
+manatal	le-recrutheure	FR	Le Recrut'Heure
+manatal	vistah	BE	VistaH
+manatal	wire-it	PT	WIRE IT
+personio	airmo	LU	AIRMO
+personio	amberalerteurope	-	AMBER Alert Europe
+personio	avega	LU	AVEGA
+personio	benda	-	Benda Motor Europe
+personio	cafico-international	IE	Cafico International
+personio	como-global	LU	COMO DL
+personio	dm-financial	-	Dm Financial
+personio	empira	DE	Empira Group
+personio	examion-gmbh-center-benelux	-	EXAMION GMBH CENTER BENELUX
+personio	hq-capital-deutschland-gmbh	LU	HQ Capital
+personio	hwp	DE	HWP Handwerkspartner GmbH
+personio	ibec	-	Ibec
+personio	kindernothilfe	-	Kindernothilfe e.V.
+personio	lnds	LU	Lnds
+personio	maxim-gruppe	LU	International CAN S.A.
+personio	netpresenter	-	Netpresenter
+personio	orbitsiq	-	Orbitsiq
+personio	primecapital-ag	LU	Prime Capital AG
+personio	r3robotics	LU	R3 Robotics
+personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	soccagroup	HR	SOCCA GROUP
+personio	tcm	LU	tcm.jobs.personio.com
+personio	tdagroup	-	TDA Group B.V.
+personio	trg	DE	The Relevance Group
+personio	ufenau-capital-partners	NL	Ufenau Capital Partners
+personio	ufundservices	LU	U Fund Services S.à r.l.
+recruitee	almavivadebelgique	BE	AlmavivA de Belgique
+recruitee	aramark	BE	Aramark
+recruitee	asdadvancedstreetdefencesarl	LU	ASD Advanced Street Defence S.àr.l.
+recruitee	aubay	LU	AUBAY S.A.
+recruitee	boggimilano1	-	Boggi Milano
+recruitee	doctenasa	-	Doctena S.A.
+recruitee	econsultingrh	FR	E-Consullting RH
+recruitee	exp1consulting	FR	EXP1CONSULTING
+recruitee	fondasol	FR	Groupe Fondasol
+recruitee	globaljetluxembourg	LU	Global Jet Luxembourg
+recruitee	hydrosat	-	Hydrosat
+recruitee	jost	BE	Jost
+recruitee	pmpg	DE	PMPG
+recruitee	rcube	LU	Rcube Professional Services S.A
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	roucoucou	BE	Roucoucou
+recruitee	signode	-	Signode
+recruitee	swordtechnologies	LU	Sword Technologies N.V./S.A.
+recruitee	threon	BE	threon NV
+teamtailor	adveez	LU	Adveez for talents
+teamtailor	atdomco-1739192595	LU	Atdomco
+teamtailor	camca	FR	CAMCA
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	greenpeacefrance	LU	Greenpeace France
+teamtailor	hunteed	FR	Hunteed
+teamtailor	kidsandus	ES	Kids&Us
+teamtailor	lovisacareers	US	Lovisa
+teamtailor	mangopay	-	Mangopay
+teamtailor	noelse-1750926685	FR	Noelse France
+teamtailor	recruit4work	-	Recruit4Work SL
+teamtailor	sdworxgroup	-	SD Worx Group
+teamtailor	sdworxnv	-	SD Worx
+teamtailor	silverspin	-	Silverspin
+teamtailor	sourceup-1683018558	LU	Source Up
+workable	control-risks-6	-	Control Risks
+workable	cxg	-	CXG
+workable	eurobank	-	Eurobank Private Bank Luxembourg SA
+workable	european-dynamics	GR	EUROPEAN DYNAMICS
+workable	fe-fundinfo	-	FE fundinfo
+workable	goodtime	GR	Goodtime International Entertainment
+workable	gramian	-	Gramian Consulting Group
+workable	gumption	BE	Gumption
+workable	helical	-	Helical
+workable	hi-jobs	-	Handicap International
+workable	intellecthq	-	Intellect
+workable	suade	-	Suade
+workable	uni-systems	GR	Uni Systems
+workable	zodia-custody	LU	Zodia Custody

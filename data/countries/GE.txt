@@ -1,0 +1,41 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+greenhouse	artisanpartners	US	Artisan Partners
+greenhouse	billiontoone	US	BillionToOne
+greenhouse	dmcengineering	US	DMC Engineering
+greenhouse	globalaccelerator	-	Global Accelerator
+greenhouse	tripledotstudios	-	Tripledot Studios
+greenhouse	w-high-volume	-	Wolt High Volume
+greenhouse	wolt	-	Wolt - English
+greenhouse	yqn	US	YQN
+lever	adjarabet	GE	Adjarabet.com
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	domo-ventures-careers	-	Domo Ventures W.L.L.
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	exante-eu	-	EXANTE
+manatal	founders-consulting-services	-	Founder Consulting
+manatal	inhubber	-	INHUBBER
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	jsc-credo-bank	GE	JSC Credo Bank
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	pixelchain	-	PixelChain
+manatal	scale-jet	-	ScaleJet
+manatal	seamlessassist	US	Seamlessassist
+manatal	telus-international	-	Telus International
+manatal	the-ivf-guide	GB	The IVF Guide
+manatal	the-talent-hunter-hireme	-	The Talent Hunter
+personio	data-hub-tbilisi	GE	Data and Operational excellence Hub Tbilisi
+personio	migx	GE	Migx
+recruitee	academyofdigitalindustries	GE	Academy of Digital Industries
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	everymatrix	RO	EveryMatrix
+teamtailor	tradingview	-	TradingView
+workable	neo-gg	-	Neo Group

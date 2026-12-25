@@ -1,0 +1,109 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aghanim	PT	Aghanim
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
+ashby	devsavant	-	DevSavant Inc.
+ashby	empirical	-	Empirical
+ashby	every-io	US	Every.io
+ashby	oden-technologies	US	Oden Technologies
+ashby	rehire	AR	Rehire
+ashby	telus-digital	-	TELUS Digital
+greenhouse	admios	-	Admios Jobs
+greenhouse	arionkoder	-	Arionkoder
+greenhouse	aspenviewtech	AR	Aspenview Technology Partners
+greenhouse	assuresoften	BO	AssureSoft
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	clara	-	Clara
+greenhouse	cleartelligence	US	Cleartelligence
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
+greenhouse	dataiku	US	Dataiku
+greenhouse	edb	-	EDB
+greenhouse	encora10	-	Encora
+greenhouse	energyexemplarllc	IN	Energy Exemplar
+greenhouse	factored	-	Factored
+greenhouse	futurhealth	US	Futurhealth
+greenhouse	homeward	US	Homeward
+greenhouse	housebuyersofamerica	US	House Buyers of America
+greenhouse	invgate	-	InvGate
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
+greenhouse	liveloveadele	GB	Live, Love, Adele
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
+greenhouse	nix	UA	N-iX
+greenhouse	nortal	US	Nortal
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	ordergroove	US	Ordergroove
+greenhouse	perform-careers	-	Total Performance Consulting
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	plative	CA	Plative
+greenhouse	podium81	US	Podium
+greenhouse	privateidentity	US	Private Identity
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sezzle	-	Sezzle
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	stripe	-	Stripe
+greenhouse	telnyx54	-	Telnyx
+greenhouse	thoropass	US	Thoropass
+greenhouse	toloka	US	Toloka
+greenhouse	unispace	-	Unispace
+greenhouse	veriff	US	Veriff
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
+greenhouse	xebialatam	-	LATAM
+greenhouse	yalochatinc	MX	Yalo Inc.
+lever	aleph	-	Aleph
+lever	getfivestar	GT	Five Star Solutions
+lever	idt	US	IDT
+lever	ircagroup	-	Irca Group
+lever	ltjgroup	SV	Latin Top Jobs Group
+lever	vana	GT	Vana
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	affinity-travels	US	Affinity Travels
+manatal	asociacion-de-gerentes-de-guatemala	GT	Asociación de Gerentes de Guatemala
+manatal	assetara-limited	-	Assetara Limited
+manatal	assistcard	-	Assist Card
+manatal	ataraxismgmt	-	Ataraxis
+manatal	coderlandjob	-	Coderland
+manatal	destinytravel	-	Destinytravel
+manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
+manatal	elevationtravelpartners	-	Genovaire Travel Group
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	getaway-travel-agency	US	Getaway Travel Agency
+manatal	go-lean-health	PH	Go Lean Health
+manatal	hiretidal	-	Tidal
+manatal	hjbtravels	US	Hjbtravels
+manatal	initiate-2	ZA	Initiate International
+manatal	kim-luxe-travel	-	Kim Luxe Travel
+manatal	live-the-dash-travel	-	Live the Dash Travel
+manatal	manatal-264	-	Prestige Travel Agency by Mich
+manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
+manatal	one-world-global-services	-	One World Global Services
+manatal	operationsarmy-careers	-	OperationsArmy
+manatal	peopleworkingcorp	GT	People Working Corp.
+manatal	pro-coffee-gear	-	Pro Coffee Gear
+manatal	rudybtravel	US	Rudybtravel
+manatal	seamlessassist	US	Seamlessassist
+manatal	slctrade	GT	SLC TRADE
+manatal	sweet-carolina-travels	-	Sweet Carolina Travels
+manatal	talenthubgt	GT	Talent Hub GT
+manatal	tmapp-jobs	CO	T-mapp Jobs
+manatal	true-adventure-travel	US	True Adventure Travel
+manatal	uplift-people-consulting	-	Uplift People Consulting
+manatal	vana	GT	Vana
+recruitee	alliedglobal	-	Allied Global
+recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	orbia-orbia-building-infrastructure-wavin	-	Orbia
+teamtailor	qualacompany	-	Quala Internacional
+workable	marathon-talent	CO	Marathon Talent

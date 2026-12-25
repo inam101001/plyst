@@ -1,0 +1,305 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	apify	CZ	Apify Technologies s.r.o.
+ashby	arrive	-	Arrive
+ashby	breakmark	-	Breakmark
+ashby	burga	LT	BURGA
+ashby	clickhouse	-	ClickHouse
+ashby	cohere	-	Cohere
+ashby	cuspai	-	CuspAI
+ashby	e2b	US	E2B
+ashby	ftmo	CZ	ftmo
+ashby	gen-digital	-	Gen Digital Inc.
+ashby	gooddata	CZ	GoodData
+ashby	microagi	DE	microagi
+ashby	myriad-ai	CZ	Myriad AI
+ashby	Ouster	US	Ouster
+ashby	parasail	US	Parasail
+ashby	percona	-	Percona
+ashby	phrase	-	Phrase
+ashby	prefect	US	Prefect
+ashby	rain	US	Rain
+ashby	rescale	US	Rescale
+ashby	revelrobotics	CZ	Revel Robotics
+ashby	rohlik	CZ	Rohlik
+ashby	satoshilabs	CZ	SatoshiLabs
+ashby	teya	-	Teya
+ashby	toogeza	UA	Toogeza
+ashby	vertice	-	Vertice
+ashby	vinci	US	Vinci
+ashby	wincent	-	Wincent
+ashby	wonderful	-	Wonderful
+greenhouse	2k	US	2K
+greenhouse	2kczech	CZ	2K Czech
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	adyen	-	Adyen
+greenhouse	agency	-	Invisible Agency
+greenhouse	aidocmedical	IL	Aidoc
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alpaca	-	Alpaca
+greenhouse	altamiratechnologies	UA	Altamira.ai
+greenhouse	amperon	-	Amperon
+greenhouse	atariinc	-	Atari, Inc.
+greenhouse	benjamin	-	Benjamin
+greenhouse	bidease	-	Bidease
+greenhouse	bloomreach	-	Bloomreach
+greenhouse	boomilp	-	Boomi
+greenhouse	bvnk	-	BVNK
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	capco	-	Capco
+greenhouse	castaigroupinc	-	Cast AI
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	clariness	-	Clariness
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	cognite	-	Cognite - AI for Industry
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	collibra	US	Collibra
+greenhouse	constructorknowledg	-	Constructor Knowledge
+greenhouse	coreweaveu	-	CoreWeave Europe
+greenhouse	e2openllc	-	e2open
+greenhouse	easyship	-	Easyship
+greenhouse	edb	-	EDB
+greenhouse	edgewisetherapeutics	US	Edgewise Therapeutics
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	emplifi	-	Emplifi
+greenhouse	emplifimonster	CZ	Emplifi (external posting)
+greenhouse	eqtpartners	-	EQT Group
+greenhouse	escapevelocityentertainmentinc	-	Escape Velocity Entertainment Inc
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	-	FeverUp
+greenhouse	fgsglobal	-	FGS Global
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	flix	-	Flix
+greenhouse	formlabs	US	Formlabs
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	goodman	-	Goodman
+greenhouse	gradle	-	Gradle Technologies
+greenhouse	greynoiseintelligence	US	GreyNoise Intelligence
+greenhouse	groupon	-	Groupon
+greenhouse	hangar13	GB	Hangar 13
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	highradius	IN	HighRadius
+greenhouse	imc	-	IMC
+greenhouse	incadigitalinc	US	Inca Digital, Inc.
+greenhouse	indiecampers	-	Indie Campers
+greenhouse	indiecampers-linkedin	-	Indie Campers | LinkedIn
+greenhouse	infuse	-	INFUSE
+greenhouse	intersystems	US	InterSystems
+greenhouse	ipfabric	CZ	IP Fabric
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	jamf	-	Jamf
+greenhouse	jetbrains	-	JetBrains
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	justmarkets_tech	-	JustMarkets Tech
+greenhouse	jwp	-	JWX
+greenhouse	kimchi	-	Kimchi
+greenhouse	make	ES	Make
+greenhouse	mewssystems	-	Mews
+greenhouse	microblink	US	Microblink
+greenhouse	nebius	-	Nebius
+greenhouse	neo4j	-	Neo4j
+greenhouse	netcracker	-	Netcracker
+greenhouse	nix	UA	N-iX
+greenhouse	nlighten	-	nLighten
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	numa	-	Numa
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawnee	-	Dunder Mifflin
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	pleased	-	Pleased Technologies
+greenhouse	polyai	US	PolyAI
+greenhouse	portwest	-	Portwest
+greenhouse	protonai	US	Proton.ai
+greenhouse	psibufet	PL	PsiBufet
+greenhouse	purestorage	US	Everpure
+greenhouse	radianarc	-	Radian Arc
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rtbhouse	-	RTB House
+greenhouse	rubix	GB	Rubix
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	secondfoundation	CZ	Second Foundation Tech a.s.
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	sentinelonecz	CZ	SentinelOne - Czech Republic
+greenhouse	sfweb	CZ	Second Foundation (web)
+greenhouse	shipmonk	US	ShipMonk
+greenhouse	similarweb	-	Similarweb
+greenhouse	singlestore	US	SingleStore
+greenhouse	skdse	DE	STARK (STARK Defence)
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	solarwinds	US	SolarWinds
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	think-cell	-	think-cell
+greenhouse	toloka	US	Toloka
+greenhouse	ubiquiti	-	Ubiquiti
+greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	vetto	-	Vetto
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wolt	-	Wolt - English
+greenhouse	wpp	-	WPP
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wrike	-	Wrike
+greenhouse	wundermanthompson	-	VML
+greenhouse	ysoftcorporation	CZ	Y Soft
+greenhouse	zetaglobal	US	Zeta Global
+greenhouse	zonecompanysoftwareconsultingllc	-	Zone & Co
+lever	aevi	CZ	Aevi
+lever	aleph	-	Aleph
+lever	ataccama	-	Ataccama
+lever	Civitta	-	Civitta
+lever	cmgx	US	Capital Markets Gateway
+lever	coupa	-	Coupa Software, Inc.
+lever	filevine	US	Filevine
+lever	global-cxm	-	Global Commissioning
+lever	integrators.cz	CZ	Integrators services a.s.
+lever	ircagroup	-	Irca Group
+lever	keboola	CZ	Keboola
+lever	keyloop	-	Keyloop
+lever	oddin	CZ	Oddin
+lever	quantco-	US	QuantCo
+lever	quantlane	CZ	Quantlane
+lever	tsmg	-	TSMG
+lever	unisoninfra	-	Unison Infrastructure
+lever	vendavo	-	Vendavo
+lever	volta-medical	FR	Volta Medical
+lever	xtb	-	XTB
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	air-team	CZ	AIR TEAM
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	cbt-12	-	CBT
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	cbtalents-78	-	AVEC Human Resources Services
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-25	-	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-54	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	cross-border-talents-86	-	Cross Border Talents
+manatal	cross-border-talents-88	-	Cross Border Talents
+manatal	devop1	-	Devop.One
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	fh-collective	-	FH Collective Academy
+manatal	grow2fit	SK	Grow2FIT
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	itproposal	-	Itproposal
+manatal	kulturetalent	PT	KultureTalent - Global Talent
+manatal	milele-motors-fze-2	-	MILELE MOTORS FZE
+manatal	nomadify	-	Nomadify
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	orca-communications	-	Orca Communications
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	pluggedhr	GR	Plugged.hr
+manatal	pro-coffee-gear	-	Pro Coffee Gear
+manatal	reasunta	CZ	Reasunta
+manatal	scale-jet	-	ScaleJet
+manatal	swiss-connect-solutions	AE	Swiss Connect Solutions
+manatal	toptalent-2	-	TOPTALENT
+manatal	uplift-people-consulting	-	Uplift People Consulting
+manatal	whirrcrew	CZ	Whirr Crew
+personio	amberalerteurope	-	AMBER Alert Europe
+personio	amnis-europe-ag	LI	amnis
+personio	benda	-	Benda Motor Europe
+personio	epi-use	DE	EPI-USE
+personio	gwzo	CZ	Leibniz-Institut für Geschichte und Kultur des östlichen Europa e.V. (GWZO)
+personio	hellermanntyton-gmbh	-	Hellermanntyton
+personio	ibec	-	Ibec
+personio	ikn-gmbh	-	IKN GmbH
+personio	livendo	CZ	UlovDomov.cz
+personio	manova	CZ	Manova Partners
+personio	micronova	CZ	MicroNova AG
+personio	nc-group	DE	NC GROUP GmbH
+personio	netpresenter	-	Netpresenter
+personio	oh-so	DE	Oh So
+personio	schwer-fittings-gmbh	-	Schwer Fittings GmbH
+personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	soccagroup	HR	SOCCA GROUP
+personio	sungrow-emea	-	Sungrow Europe
+personio	wattstor	CZ	Wattstor
+recruitee	compelson	CZ	Compelson
+recruitee	confirmo	CZ	Confirmo
+recruitee	deintraumjobwartet	DE	ANGEHEUERT GmbH
+recruitee	icewarp	CZ	IceWarp Services, s.r.o.
+recruitee	kuonitumlare	-	Kuoni Tumlare
+recruitee	livesport	CZ	Livesport s.r.o.
+recruitee	logex	-	LOGEX
+recruitee	neways1	NL	Neways Electronics International NV
+recruitee	nts	NL	NTS
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	rocketsourcers	NL	RocketSourcers B.V.
+recruitee	schambeckgroup	DE	schambeck group
+recruitee	sirclecollection	-	Sircle Collection
+recruitee	speedlinehub	CZ	SpeedlineHub
+recruitee	tgs	-	TransPerfect
+recruitee	victronenergybv	CZ	Victron Energy B.V
+recruitee	vilgain	CZ	Vilgain s.r.o.
+recruitee	xalution	-	xalution
+teamtailor	aebr	-	Interreg Volunteer Youth (IVY)
+teamtailor	bearingpointczechrepublic	CZ	BearingPoint Czech Republic
+teamtailor	cursosroblahobyty	CZ	Blahobyty
+teamtailor	diepeveen	HU	Diepeveen and partners
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	geelyeurope	-	Geely Europe
+teamtailor	giacom-1706609492	GB	Giacom
+teamtailor	gusglobaluniversitysystems-futurelearn	GB	Global University Systems (GUS)
+teamtailor	huaweiaustria	AT	Huawei
+teamtailor	huaweidusseldorf-1719303222	-	Huawei Europe
+teamtailor	infotreeglobalsolutions	PL	Infotree Global Solutions
+teamtailor	ingeteam	ES	Ingeteam
+teamtailor	itm8cz-1736947316	CZ	itm8 CZ
+teamtailor	kidsandus	ES	Kids&Us
+teamtailor	kompan	GB	KOMPAN
+teamtailor	onhiresnew	-	OnHires
+teamtailor	orbia-orbia-building-infrastructure-wavin	-	Orbia
+teamtailor	pfx	-	PFX
+teamtailor	providentcz	CZ	Provident Financial
+teamtailor	shoptet	CZ	Shoptet
+teamtailor	silverspin	-	Silverspin
+teamtailor	teamblue	-	team.blue Global
+teamtailor	tpvisioneuropebv	NL	TP Vision Europe BV
+teamtailor	trafficlabel-1714739652	CZ	Traffic Label
+teamtailor	viskoteepakczechrepublic	CZ	ViskoTeepak Brno
+teamtailor	waterdrop-1732181682	DE	waterdrop®
+teamtailor	webglobe	RS	groupone
+teamtailor	winid	ES	Actual Talent
+workable	callminer	-	CallMiner
+workable	channel-factory	-	Channel Factory
+workable	cloudtalk	-	Cloudtalk
+workable	cxg	-	CXG
+workable	d-ploy	-	D-ploy
+workable	dentons-europe	-	Dentons
+workable	emw	BE	EMW, Inc.
+workable	goodtime	GR	Goodtime International Entertainment
+workable	goodvision	CZ	GoodVision s.r.o.
+workable	gunnebo-entrance-control	-	Gunnebo Entrance Control
+workable	hedepy	CZ	Hedepy
+workable	intellecthq	-	Intellect
+workable	intertek	-	Intertek
+workable	laba	-	Laba Group
+workable	logifuture	-	Logifuture
+workable	netcetera	MK	G+D Netcetera
+workable	next-job-abroad	-	Next Job Abroad
+workable	rockawayx	CZ	RockawayX
+workable	secheron-s-dot-a	-	Sécheron Hasler Group
+workable	snuggs	CZ	Snuggs
+workable	talentgratorjobs	-	Talentgrator

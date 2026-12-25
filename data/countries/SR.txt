@@ -1,0 +1,23 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+greenhouse	agency	-	Invisible Agency
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+lever	tsmg	-	TSMG
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	abracadabra-3	SR	Abracadabra
+manatal	assetara-limited	-	Assetara Limited
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	iperform-suriname-nv	SR	iPerform Suriname NV
+manatal	telus-international	-	Telus International
+manatal	thehivecareers	-	thehivecareers.co
+recruitee	change	NL	Change
+recruitee	customconnect	-	Custom Connect
+recruitee	globalsupportcompanybv	SR	Global Support Company
+recruitee	happycapitalhrm	NL	Happy Capital HRM
+recruitee	leanupgroup	NL	Lean Up Group
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	rosebelgoldmines	SR	Rosebel Gold Mines N.V.
+recruitee	teleperformance	SR	Teleperformance Benelux & Surinam
+recruitee	werkeninsuriname	SR	Werken in Suriname
+teamtailor	veog-1741097303	-	VINCI Energies Oil & Gas
+workable	enermech	-	EnerMech

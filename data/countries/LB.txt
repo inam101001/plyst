@@ -1,0 +1,101 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	artefact	-	Artefact
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	caseinpointconsulting	OM	Case in Point Consulting
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	datavant2	US	Datavant
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	fxpro	CY	FxPro
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	knowledgecity	PK	KnowledgeCity
+greenhouse	menaconsultant	-	MENA Consultant
+greenhouse	monsterenergy	US	Monster Energy
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	ogilvymena	-	Ogilvy MENA
+greenhouse	okx	-	OKX
+greenhouse	omglebanon	LB	Omnicom Media Group Lebanon - Core
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	strategyandmiddleeast	-	Strategy& Middle East
+greenhouse	webbing	-	Webbing
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wundermanthompson	-	VML
+lever	ircagroup	-	Irca Group
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	800-storage-dubai	LB	800 Storage Dubai
+manatal	aralects	LB	Aralects
+manatal	assetara-limited	-	Assetara Limited
+manatal	career-land-center-2	-	Career Land Center
+manatal	cc-staffing-international	-	CC Staffing International
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	humancapitalmanagement	LB	Human Capital Management
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	leading-edge	-	Leading Edge
+manatal	lighthouse-medical-staffing-3	US	Lighthouse Medical Staffing
+manatal	linked4hr-human-resources-consultancies-llc	-	Linked4HR Human Resources Consultancies LLC
+manatal	madi-international	AE	Madi International
+manatal	mfc-ith	LB	MINDFREE Consulting | Insurance Talent Hub
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	recruitme-plus	-	RecruitMe Plus
+manatal	shareq	LB	shareQ
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+manatal	the-talent-hunter-hireme	-	The Talent Hunter
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+manatal	upvantage	LB	Upvantage Digital Marketing
+manatal	virtucruit	SA	Virtucruit
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	onejar1	CY	OneJar
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	itpmediagroup	AE	ITP Media Group
+teamtailor	proximie-1709630474	-	Proximie
+teamtailor	qureosinc	-	Qureos Inc
+workable	capitalpartnersme	LB	Capital Partners
+workable	chain-reaction-1	-	Chain Reaction
+workable	icarda	LB	ICARDA
+workable	infoquest	LB	Infoquest
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	rentokil-initial	-	Rentokil Initial
+workable	sihamco	SA	SIHAMCO
+workable	trocaire	-	Trócaire
+workable	valsoft-corp	-	Valsoft Corporation

@@ -1,0 +1,356 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	anyvan	ZA	AnyVan
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	idinsight	-	IDinsight
+ashby	M-KOPA	-	M-KOPA
+ashby	microagi	DE	microagi
+ashby	midnite	-	Midnite
+ashby	ozow	ZA	Ozow
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	primer.io	ZA	Primer.io
+ashby	rescale	US	Rescale
+ashby	socialscout	-	Social Scout
+ashby	vinci	US	Vinci
+ashby	wonderful	-	Wonderful
+greenhouse	2u	-	2U
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	akqa	-	AKQA
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	amity	-	Amity
+greenhouse	atlasxhm	-	Atlas HXM
+greenhouse	bakerhicks	GB	BakerHicks
+greenhouse	bashdotcom	ZA	Bash.com
+greenhouse	binance	-	Binance
+greenhouse	boomilp	-	Boomi
+greenhouse	brandtechplus	-	Brandtech+
+greenhouse	brunswickgroup	US	Brunswick Group
+greenhouse	bursonglobalcareers	-	Burson
+greenhouse	bvnk	-	BVNK
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	clariness	-	Clariness
+greenhouse	clearscoretechnologylimited	GB	ClearScore Technology Limited
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	digicert	-	DigiCert
+greenhouse	dmgevents	AE	dmg events
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elastic	-	Elastic
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	envoyglobalinc	-	Envoy Global, Inc.
+greenhouse	equalexperts	ZA	Equal Experts
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	exeinspa	US	Exein
+greenhouse	exnessinternship	ZA	Exness Internship
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	-	FeverUp
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	fxpro	CY	FxPro
+greenhouse	globalli	NG	Globalli
+greenhouse	hometreemarketplacelimited	GB	Hometree Marketplace Limited
+greenhouse	icgmedical	IN	ICG Medical
+greenhouse	impact	-	Impact.com
+greenhouse	infuse	-	INFUSE
+greenhouse	iniziomedical	PH	Inizio Medical
+greenhouse	inmobi	IN	InMobi
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	jonssonworkwear	ZA	Jonsson Workwear
+greenhouse	journey	GB	Journey
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kirbygroupengineering	-	Kirby Group Engineering
+greenhouse	knowbe4	-	KnowBe4
+greenhouse	liquidpersonnel	GB	Liquid Personnel
+greenhouse	livescore9	-	LiveScore Group
+greenhouse	luno	ZA	Luno
+greenhouse	mintel	-	Mintel
+greenhouse	ncinoinc	US	nCino, Inc.
+greenhouse	nextgenventures	MX	NextGen Ventures
+greenhouse	nintex	US	Nintex
+greenhouse	nmi	US	NMI
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	offerzen	ZA	OfferZen
+greenhouse	ogilvy	-	Ogilvy
+greenhouse	okx	-	OKX
+greenhouse	oliver	GB	OLIVER Agency
+greenhouse	onapsis	-	Onapsis
+greenhouse	oneacrefundglobal	-	One Acre Fund
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawapay	-	PawaPay
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	policyexpert	GB	Policy Expert
+greenhouse	polyai	US	PolyAI
+greenhouse	pulse	GB	Pulse Healthcare
+greenhouse	quantium	-	Quantium
+greenhouse	redbadger	GB	Red Badger
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	revloncorporate	-	Revlon Corporate
+greenhouse	roller	-	ROLLER
+greenhouse	rtbhouse	-	RTB House
+greenhouse	rubix	GB	Rubix
+greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
+greenhouse	sapro	ZA	SAPRO
+greenhouse	sedna	-	Sedna
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	sociallabsa	ZA	Ogilvy Social.Lab South Africa
+greenhouse	soficonv	-	Sofico
+greenhouse	sonataone	ZA	Sonata One
+greenhouse	sourceability	-	Sourceability
+greenhouse	spinnakersupport	-	Spinnaker Support
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	srm	-	S-RM
+greenhouse	standishmanagement	US	Standish Management
+greenhouse	sterlingtonpllc	-	Sterlington, PLLC
+greenhouse	takealotcom	ZA	takealot.com
+greenhouse	takealotgroup	ZA	Takealot Group
+greenhouse	truecaller	-	Truecaller
+greenhouse	utt	-	Indeed
+greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	virginbetsa	ZA	Virgin Bet South Africa
+greenhouse	vmlenterprisesolutions	-	VML Enterprise Solutions
+greenhouse	voy	-	Voy
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	woolpert	US	Woolpert
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wundermanthompson	-	VML
+lever	aleph	-	Aleph
+lever	capital	-	capital.com
+lever	crypto-banter	ZA	Crypto Banter
+lever	engelvoelkers	DE	Engel & Völkers
+lever	freebalance.com	-	FreeBalance
+lever	ircagroup	-	Irca Group
+lever	lyrahealth	US	Lyra Health
+lever	mamamoney	ZA	Mama Money
+lever	moo	GB	MOO
+lever	olx	PL	OLX
+lever	theodo	FR	Theodo
+lever	tsmg	-	TSMG
+lever	xm	CY	XM
+lever	Yassir	DZ	Yassir
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	affinityinternational	ZA	Affinity International
+manatal	agc-mining-recruitment-pty-ltd	ZA	AGC Mining Recruitment Pty Ltd
+manatal	aggroup	ZA	AG Group
+manatal	agiloya-afrique	CI	AGILOYA AFRIQUE
+manatal	air-talent	ZA	AiR
+manatal	alphaiotabpo	-	Alpha Iota BPO Sdn Bhd
+manatal	angelcint	ZA	AngelCare
+manatal	arbete-careers	SA	Arbete Careers
+manatal	assetara-limited	-	Assetara Limited
+manatal	ataraxismgmt	-	Ataraxis
+manatal	axonect	LK	Axonect
+manatal	azeus-systems-limited	-	Azeus Systems Limited
+manatal	bigtalent	ZA	BigTalent
+manatal	biovac	ZA	Biovac
+manatal	boardroom-appointments	ZA	Boardroom Appointments
+manatal	boxfusion-2	ZA	Boxfusion
+manatal	brendmo-recruitment	ZA	Brendmo Recruitment
+manatal	career-land-center-2	-	Career Land Center
+manatal	cashbuild-careers	ZA	Cashbuild Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	cbtalents-78	-	AVEC Human Resources Services
+manatal	cfo-hq-uk	GB	THE CFO HQ UK
+manatal	chateaugateaux	ZA	Château Gâteaux
+manatal	crew-life-at-sea	ZA	Crew Life at Sea
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-25	-	Cross Border Talents
+manatal	cross-border-talents-35	PT	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-54	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	cv-desk	ZA	CV Desk (Pty) Ltd
+manatal	darren-caddle-3	US	Darren Caddle
+manatal	dearx	ZA	DeARX
+manatal	decision-inc-3	ZA	Decision Inc
+manatal	digihyre	-	DigiHyre
+manatal	driving-sense	ZA	Driving Sense (PTY) Ltd
+manatal	ecp	ZA	Careers
+manatal	edge-recruit	ZA	Edge HR
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	exclusivelyremote	ZA	Exclusively Remote
+manatal	f-g	EG	Future Group
+manatal	founders-consulting-services	-	Founder Consulting
+manatal	gco	ZA	GCO Partners
+manatal	global-one	-	Global One
+manatal	global-village-worker-ltd	GB	Global Village Worker Ltd
+manatal	hiretidal	-	Tidal
+manatal	imedrecruit	ZA	iMedrecruit
+manatal	inhubber	-	INHUBBER
+manatal	initiate-2	ZA	Initiate International
+manatal	interdot-solutions	ZA	Interdot Solutions
+manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
+manatal	ithr-360-consulting-fze	IN	ITHR Technologies Consulting LLC
+manatal	itproposal	-	Itproposal
+manatal	jam-clothing-2	ZA	Jam Clothing
+manatal	jb-hired	-	JBHired
+manatal	job-listings	ZA	AGC Recruitment Pty Ltd
+manatal	jobs2day	ZA	Jobs2day
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	joint-medical-holdings	ZA	Joint Medical Holdings
+manatal	jowicom	GB	Jowicom
+manatal	k5business	ZA	K5 Business
+manatal	kulturetalent	PT	KultureTalent - Global Talent
+manatal	level-up-2	ZA	Level-Up
+manatal	liquid-thought	ZA	Liquid Thought
+manatal	logistics-executive-group	SA	LOGISTICS EXECUTIVE GROUP
+manatal	macrotec	ZA	Macrotec
+manatal	medi-response	ZA	Medi Response
+manatal	mlg-3	US	MLG
+manatal	monocle-solutions	ZA	Monocle Solutions
+manatal	mpower	ZA	MPOWER
+manatal	mycareercraft	ZA	MyCareerCraft
+manatal	netsurit	ZA	Netsurit
+manatal	numata-business-it	ZA	Numata
+manatal	ogilvy-south-africa	ZA	Ogilvy South Africa
+manatal	operationsarmy-careers	-	OperationsArmy
+manatal	optimal-growth-technologies	ZA	Optimal Growth Technologies
+manatal	orca-communications	-	Orca Communications
+manatal	outsource-x	ZA	Outsource X
+manatal	ovationsgroup	ZA	Ovations Technologies
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	pixelchain	-	PixelChain
+manatal	pl	ZA	P&L
+manatal	principal-class-placements	ZA	Principal Class Placements
+manatal	pro-coffee-gear	-	Pro Coffee Gear
+manatal	proactive-recruitment	ZA	Proactive Recruitment
+manatal	progressive-edge	ZA	Progressive Edge
+manatal	quality-connect-staffing	ZA	Quality Connect Staffing
+manatal	remotejobs4u	ZA	Recruits4U
+manatal	right-recruit-2	PK	Right Recruit
+manatal	savageone	ZA	SavageOne Pty Ltd
+manatal	scale-jet	-	ScaleJet
+manatal	scale-virtually	PH	Scale Virtually
+manatal	seamlessassist	US	Seamlessassist
+manatal	skg	ZA	SKG Properties
+manatal	skill-smiths	-	skill-smiths
+manatal	social-imprint	-	Social Imprint Agency
+manatal	source-a-rep-pty-ltd	-	Source A Rep Pty Ltd
+manatal	stelogroup	ZA	STELO
+manatal	suiderland-plase	ZA	Suiderland Plase
+manatal	surgo-pty-ltd	ZA	Surgo PTY Ltd
+manatal	surtech	ZA	Careers
+manatal	swift-momentum	US	Swift Momentum
+manatal	talent-bridge-dubai	AE	Talent Bridge HR Consultancy Dubai
+manatal	telus-international	-	Telus International
+manatal	the-globevest-group-2	ZA	The Globevest Group
+manatal	top-recruitment-pty-ltd	ZA	Top Recruitment (Pty) Ltd
+manatal	united	US	United Staff Source
+manatal	uplift-people-consulting	-	Uplift People Consulting
+manatal	vitosolutions	ZA	Vito Solutions
+manatal	waitred-recruitment	ZA	Waitre d' Recruitment
+manatal	whistle	ZA	Whistle
+manatal	whitecollars-2	-	Whitecollars
+personio	dieza	ZA	ZA
+personio	fraser-gmbh	DE	FRASER
+personio	orchard-care-group	IE	Orchard Care
+personio	positec-germany-gmbh	-	POSITEC Germany GmbH
+personio	suitepad	-	SuitePad GmbH
+personio	transmare-chemie	BE	Transmare Chemie
+personio	trina-solar-1	-	Trina Solar
+personio	valaston	-	Valaston
+personio	vetsak	ZA	Vetsak
+recruitee	anywhere365	-	AnywhereNow
+recruitee	cmcom	NL	CM.com
+recruitee	cticc	ZA	CTICC
+recruitee	customconnect	-	Custom Connect
+recruitee	dvtcareers	ZA	DVT
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	goodwall	-	Goodwall
+recruitee	hudsonmanpower	-	Hudson Manpower
+recruitee	marcusevanscareers	-	Marcus Evans
+recruitee	myrunway	ZA	MyRunway
+recruitee	nawirigroup	ZA	NawiriGroup
+recruitee	openboxsoftware	ZA	Open Box Software
+recruitee	palazzohospitality	SZ	PALAZZO HOSPITALITY
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	samy1	-	SAMY
+recruitee	talentsam	ZA	Talent Sam
+recruitee	team5pm	NL	Come work at team5pm: the data-driven social agency! | team5pm
+recruitee	tgs	-	TransPerfect
+recruitee	thesalescentre	ZA	The Sales Centre co
+teamtailor	chapmanfreeborn	-	Chapman Freeborn
+teamtailor	cosmocentral	ZA	Cosmo Central Group
+teamtailor	inlumi-1711556508	-	inlumi
+teamtailor	intermarketing	GB	IMA
+teamtailor	leroymerlinsouthafrica	ZA	Leroy Merlin South Africa
+teamtailor	lovisacareers	US	Lovisa
+teamtailor	mooveafrica	US	Moove
+teamtailor	orbia-orbia-building-infrastructure-wavin	-	Orbia
+teamtailor	reclamationgroup	ZA	The Reclamation Group
+teamtailor	root	ZA	Root Platform
+teamtailor	securitas	-	Securitas
+teamtailor	solevo-1695109387	-	SOLEVO
+teamtailor	theunlimited	ZA	The Unlimited
+teamtailor	timeshighereducation-1705932948	GB	Times Higher Education
+teamtailor	tlcworldwide	-	TLC Worldwide
+teamtailor	wowcher-1676895404	-	Wowcher
+workable	3e	-	3E
+workable	apt-resources	AE	Apt Resources
+workable	arvo	ZA	ARVO
+workable	auto24	MA	AUTO24
+workable	belmond-uk-ltd	IT	Belmond
+workable	betterhomes	-	Betterhomes
+workable	boldr-1	-	Boldr
+workable	crossbordertalents	-	Cross Border Talents
+workable	cv-library-2	GB	CV Library
+workable	cxg	-	CXG
+workable	delta-v	ZA	Delta-v
+workable	deployteq	NL	Deployteq
+workable	dotactiv	ZA	DotActiv
+workable	energydrive	ZA	Apogee Sustainability Limited
+workable	engagetechuk	-	EngageTech
+workable	eramtalent-1	SA	Eram Talent
+workable	euromonitor	-	Euromonitor
+workable	fioneer	-	SAP Fioneer
+workable	fuku	-	Fuku
+workable	gridlines	-	Gridlines
+workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
+workable	houst	ZA	Houst
+workable	hyperiondev	ZA	HyperionDev
+workable	intellecthq	-	Intellect
+workable	interpath-advisory	-	Interpath Advisory
+workable	intx-insurance-software	ZA	INTX Insurance Software
+workable	invisionhr	ZA	Invision HR
+workable	itg	GB	Inspired Thinking Group (ITG)
+workable	keen	ZA	Keen
+workable	keller-executive-search	US	Keller Executive Search
+workable	lekkeslaap	ZA	LekkeSlaap
+workable	linein	ZA	LineIn
+workable	lumax-energy	ZA	Lumax energy
+workable	max-accelerate	-	MaxAccelerate
+workable	nile-fresh-pty-ltd	ZA	Nile Fresh (Pty) Ltd
+workable	optasia	GR	Optasia
+workable	pangea-professional-services-1	ZA	Pangea Professional Services
+workable	pinewoodaicareers	GB	Pinewood.AI
+workable	pixelogicmedia	-	Pixelogic Media Partners, LLC
+workable	rentokil-initial	-	Rentokil Initial
+workable	rewardsco-3	ZA	Rewardsco
+workable	sihamco	SA	SIHAMCO
+workable	stethoscope-sa	ZA	Stethoscope SA
+workable	storyteq	ZA	Storyteq
+workable	talent-engine	ZA	Talent Engine
+workable	ten-group	-	Ten Group
+workable	upstream	GR	Upstream
+workable	utopia-life-worth-living	-	Utopia
+workable	virtuhire	ZA	VirtuHire
+workable	vivo-energy	-	Vivo Energy
+workable	weconnectu-2	ZA	WeconnectU
+workable	welcometomorrow	ZA	Welcome Tomorrow

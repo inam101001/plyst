@@ -1,0 +1,286 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	act-security	IL	Act Security
+ashby	airwallex	-	Airwallex
+ashby	camunda	-	Camunda
+ashby	chainalysis-careers	-	Chainalysis
+ashby	chamelio	IL	Chamelio
+ashby	clickhouse	-	ClickHouse
+ashby	cognition	-	Cognition
+ashby	como	IL	Como
+ashby	cribl	US	Cribl
+ashby	Crusoe	US	Crusoe
+ashby	cuspai	-	CuspAI
+ashby	echo.ai	IL	Echo
+ashby	empathy	IL	Empathy
+ashby	enclave	US	Enclave
+ashby	fundwell	US	Fundwell
+ashby	glow	US	Glow
+ashby	harmony	US	Harmony
+ashby	huskeys	IL	Huskeys
+ashby	imper	IL	imper.ai
+ashby	Irregular	IL	Irregular
+ashby	Lemonade	-	lemonade
+ashby	menlosecurity	-	Menlo Security
+ashby	microagi	DE	microagi
+ashby	monday.com	-	monday.com
+ashby	nexxen	US	Nexxen
+ashby	oak	US	Oak
+ashby	percona	-	Percona
+ashby	pi-security	US	Pi Security
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	snowflake	US	Snowflake
+ashby	vinci	US	Vinci
+ashby	wonderful	-	Wonderful
+ashby	zafran-security	US	Zafran Security
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	accessibe	-	accessiBe
+greenhouse	agency	-	Invisible Agency
+greenhouse	aidocmedical	IL	Aidoc
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	aligned	IL	Aligned
+greenhouse	apiiro	IL	Apiiro
+greenhouse	appsflyer	-	AppsFlyer
+greenhouse	ashleydigital	IL	Ashley Digital
+greenhouse	asm	-	ASM
+greenhouse	asteralabs	-	Astera Labs
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	augury	US	Augury
+greenhouse	autods	IL	AutoDS
+greenhouse	axon	US	Axon
+greenhouse	axonius	-	Axonius
+greenhouse	bbyo	US	BBYO
+greenhouse	bigid	US	BigID
+greenhouse	blackduck	-	Black Duck Software, Inc.
+greenhouse	bloxstaking	IL	SSV Labs
+greenhouse	bluevineisrael	IL	Bluevine - Israel
+greenhouse	boomilp	-	Boomi
+greenhouse	brainpop	US	BrainPOP
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	caseinpointconsulting	OM	Case in Point Consulting
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	citadelcybersecurity	IL	Citadel Cyber Security
+greenhouse	clariness	-	Clariness
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	conifersaicareers	IL	Conifers.ai
+greenhouse	connecteam	US	Connecteam
+greenhouse	crossriverbank	US	Cross River
+greenhouse	cyluscybersecurity	IL	Cylus Cybersecurity
+greenhouse	cymulate	-	Cymulate
+greenhouse	databricks	US	Databricks
+greenhouse	datadog	US	Datadog
+greenhouse	dataflowsecurity	IL	Dataflow Security
+greenhouse	datarails	IL	Datarails
+greenhouse	daylightsecurity	US	Daylight Security
+greenhouse	descope	US	Descope
+greenhouse	doitintl	-	DoiT
+greenhouse	drweng	-	DRW
+greenhouse	duda	IL	Duda
+greenhouse	e2openllc	-	e2open
+greenhouse	ebury	-	Ebury
+greenhouse	edb	-	EDB
+greenhouse	elastic	-	Elastic
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	eleoshealth	-	Eleos Health
+greenhouse	eonio	US	Eon
+greenhouse	etoroltd	CY	etoro Ltd
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	-	FeverUp
+greenhouse	figma	US	Figma
+greenhouse	fireblocks	-	Fireblocks
+greenhouse	firstconnectinsurance	IL	First Connect Insurance
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	forter	-	Forter
+greenhouse	gongio	US	Gong.io
+greenhouse	guardz	-	Guardz
+greenhouse	guidde	US	Guidde
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	helloheart	US	Hello Heart
+greenhouse	honeycombinsurance	US	Honeycomb Insurance
+greenhouse	infuse	-	INFUSE
+greenhouse	ingenio	IL	Ingenio, LLC
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	island	US	Island
+greenhouse	jamf	-	Jamf
+greenhouse	jfrog	-	JFrog
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	lightrun	IL	Lightrun
+greenhouse	mediaforceltd	IL	MediaForce Ltd.
+greenhouse	menaconsultant	-	MENA Consultant
+greenhouse	metropolis	US	Metropolis
+greenhouse	metropublicadjustment	US	Metro Public Adjustment
+greenhouse	mettel	US	MetTel
+greenhouse	mixtiles	IL	Mixtiles
+greenhouse	mongodb	-	MongoDB
+greenhouse	myheritage	IL	MyHeritage
+greenhouse	nanit	US	Nanit
+greenhouse	nascompany	IL	Nas Company
+greenhouse	nebius	-	Nebius
+greenhouse	nextinsurance66	US	Next Insurance
+greenhouse	nice	-	NICE
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okta	-	Okta
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	optimove	-	Optimove
+greenhouse	orcasecurity	-	Orca Security
+greenhouse	orioncscybersecurityltd	IL	ORION Security
+greenhouse	pagayais	IL	Pagaya Israel
+greenhouse	partnerize	US	Partnerize
+greenhouse	payoneer	-	Payoneer
+greenhouse	pendo	US	Pendo
+greenhouse	perionnetworkltd	-	Perion Network Ltd
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	pingidentity	US	Ping Identity
+greenhouse	placerlabs	-	Placer.ai
+greenhouse	plscareers	US	PLS
+greenhouse	polyai	US	PolyAI
+greenhouse	purplestrategies	IL	Purple Strategies
+greenhouse	quanthealth	IL	QuantHealth
+greenhouse	questrade	CA	Questrade
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	riskified	-	Riskified
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	saltsecurity	US	Salt Security
+greenhouse	sayari	-	Sayari
+greenhouse	scaleops	IL	ScaleOps
+greenhouse	scopely	-	Scopely
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	similarweb	-	Similarweb
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	surfai	IL	Surf AI
+greenhouse	sweetsecurity	US	Sweet Security
+greenhouse	taboola	-	Taboola
+greenhouse	tavily	US	Tavily
+greenhouse	teads1	-	Teads
+greenhouse	telnyx54	-	Telnyx
+greenhouse	tenableinc	US	Tenable, Inc.
+greenhouse	tipaltisolutions	-	Tipalti
+greenhouse	tokensecurity	IL	Token Security
+greenhouse	torq	US	Torq
+greenhouse	transmitsecurity	IL	Transmit Security
+greenhouse	tripactions	US	Navan
+greenhouse	tripledotstudios	-	Tripledot Studios
+greenhouse	triplewhale	US	Triple Whale
+greenhouse	unconventionalinc	US	Unconventional, Inc.
+greenhouse	unframe	US	Unframe
+greenhouse	venncity	-	Venn
+greenhouse	veracyte	US	Veracyte
+greenhouse	verifone	-	Verifone
+greenhouse	via	US	Via
+greenhouse	webbing	-	Webbing
+greenhouse	wekatest	US	WEKA
+greenhouse	wellthy	US	Wellthy
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wizinc	-	Wiz, Inc.
+greenhouse	wolt	-	Wolt - English
+greenhouse	woltisrael	IL	Wolt - Hebrew
+greenhouse	worldquant	-	WorldQuant
+greenhouse	yotpo	-	Yotpo
+greenhouse	zscaler	-	Zscaler
+lever	biocatch	-	BioCatch
+lever	cloudinary	-	Cloudinary
+lever	controlup	US	ControlUp
+lever	CYE	IL	Cye
+lever	d-fendsolutions	IL	D-Fend Solutions
+lever	houzz	-	Houzz
+lever	idt	US	IDT
+lever	ircagroup	-	Irca Group
+lever	Legend	-	Legend
+lever	lendbuzz	US	Lendbuzz
+lever	logz	-	Logz.io
+lever	metaview	IL	Metaview
+lever	mobileye	IL	Mobileye
+lever	mythic-ai.com	US	Mythic
+lever	oktopost	US	Oktopost
+lever	parallelwireless	-	Parallel Wireless
+lever	terrific-innovation	MX	Terrific
+lever	tonkean	IL	Tonkean
+lever	walkme	-	WalkMe
+lever	Zadara	-	Zadara
+lever	zartis	IE	Zartis
+lever	zoox	US	Zoox
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	affinity-travels	US	Affinity Travels
+manatal	aligned	IL	Aligned
+manatal	arad-tech-sourcing	IL	Arad Tech
+manatal	assetara-limited	-	Assetara Limited
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-12	-	Nexusbal
+manatal	cbtalents-78	-	AVEC Human Resources Services
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-35	PT	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cruitie	IL	Cruitie
+manatal	destinytravel	-	Destinytravel
+manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
+manatal	elevationtravelpartners	-	Genovaire Travel Group
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	insert	IL	Insert Technologhy
+manatal	inspired-2	US	Inspired
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	itproposal	-	Itproposal
+manatal	kim-luxe-travel	-	Kim Luxe Travel
+manatal	lexense	IL	Lexense
+manatal	manatal-264	-	Prestige Travel Agency by Mich
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	rakiagroup	AE	RAKIA GROUP
+manatal	rudybtravel	US	Rudybtravel
+manatal	satoshi-solutions	-	Satoshi Solutions
+manatal	scale-jet	-	ScaleJet
+manatal	shipin-systems	IL	ShipIn Systems
+manatal	sweet-carolina-travels	-	Sweet Carolina Travels
+manatal	tectu	IL	Tectu
+manatal	telus-international	-	Telus International
+manatal	the-talent-hunter-hireme	-	The Talent Hunter
+manatal	toptalent-2	-	TOPTALENT
+manatal	vorkis	US	VORKIS knows what employer wants
+manatal	yozmatech-2	IL	YozmaTech
+personio	depoly	IL	Depoly
+personio	package-ai	IL	Package.AI
+personio	sungrow-emea	-	Sungrow Europe
+recruitee	aikidosecurity	-	Aikido Security
+recruitee	applitools	IL	Applitools
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	ib1	-	Ibex Medical Analytics
+recruitee	ontarget	-	OnTarget Communications
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	techbizglobal	-	TechBiz Global GmbH
+recruitee	tgs	-	TransPerfect
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	hrplus-1669824102	IL	AGILINA
+teamtailor	infotreeglobalsolutions	PL	Infotree Global Solutions
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	nexar-1702298813	JP	Empiric Earth
+teamtailor	orbia-orbia-building-infrastructure-wavin	-	Orbia
+teamtailor	sinclair	-	Sinclair
+teamtailor	techsee	IL	TechSee
+workable	allucent	-	Allucent
+workable	autofleet	IL	Autofleet
+workable	cloudshare	US	CloudShare
+workable	cxg	-	CXG
+workable	d-ploy	-	D-ploy
+workable	myteam	IL	my team
+workable	nuvei	-	Nuvei
+workable	premium-merchant-funding-3	US	Premium Merchant Funding
+workable	rayzone-group	IL	Rayzone Group
+workable	real-dev-inc	IL	REAL DEV INC
+workable	regatta-3	IL	Regatta
+workable	tat-technologies-ltd	US	TAT Technologies Ltd
+workable	tomax	IL	Tomax Think Academy

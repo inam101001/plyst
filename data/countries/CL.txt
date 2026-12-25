@@ -1,0 +1,180 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aghanim	PT	Aghanim
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
+ashby	crossjoin-solutions	PT	Crossjoin Solutions
+ashby	devsavant	-	DevSavant Inc.
+ashby	elevenlabs	-	ElevenLabs
+ashby	ElevenLabs	-	ElevenLabs
+ashby	empirical	-	Empirical
+ashby	every-io	US	Every.io
+ashby	oden-technologies	US	Oden Technologies
+ashby	sieve	US	Sieve
+greenhouse	admios	-	Admios Jobs
+greenhouse	agency	-	Invisible Agency
+greenhouse	apiphani	US	apiphani
+greenhouse	arionkoder	-	Arionkoder
+greenhouse	artefactlinkedin	-	LinkedIn Job Wrapping
+greenhouse	aspenviewtech	AR	Aspenview Technology Partners
+greenhouse	assuresoften	BO	AssureSoft
+greenhouse	authenticbrandsgroup	-	Authentic Brands Group
+greenhouse	btgpactualchile	CL	BTG Pactual Chile
+greenhouse	bursonglobalcareers	-	Burson
+greenhouse	cabify	-	Cabify
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	chile	CL	Checkr - Chile
+greenhouse	clara	-	Clara
+greenhouse	cleartelligence	US	Cleartelligence
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
+greenhouse	dataiku	US	Dataiku
+greenhouse	ebury	-	Ebury
+greenhouse	edb	-	EDB
+greenhouse	encora10	-	Encora
+greenhouse	energyexemplarllc	IN	Energy Exemplar
+greenhouse	factored	-	Factored
+greenhouse	feverup	-	FeverUp
+greenhouse	flix	-	Flix
+greenhouse	futurhealth	US	Futurhealth
+greenhouse	homeward	US	Homeward
+greenhouse	housebuyersofamerica	US	House Buyers of America
+greenhouse	infuse	-	INFUSE
+greenhouse	intersystems	US	InterSystems
+greenhouse	invgate	-	InvGate
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
+greenhouse	liveloveadele	GB	Live, Love, Adele
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
+greenhouse	monsterenergylatam	-	Monster Energy LATAM
+greenhouse	nasdaq	-	Nasdaq
+greenhouse	netskope	-	Netskope
+greenhouse	nix	UA	N-iX
+greenhouse	nortal	US	Nortal
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	ordergroove	US	Ordergroove
+greenhouse	pagerduty	US	PagerDuty
+greenhouse	perform-careers	-	Total Performance Consulting
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	plative	CA	Plative
+greenhouse	privateidentity	US	Private Identity
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sezzle	-	Sezzle
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	sterlingtonpllc	-	Sterlington, PLLC
+greenhouse	stripe	-	Stripe
+greenhouse	sumup	-	SumUp
+greenhouse	telnyx54	-	Telnyx
+greenhouse	thoropass	US	Thoropass
+greenhouse	toloka	US	Toloka
+greenhouse	topsort	-	Topsort
+greenhouse	unispace	-	Unispace
+greenhouse	veriff	US	Veriff
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
+greenhouse	wundermanthompson	-	VML
+greenhouse	xebialatam	-	LATAM
+greenhouse	yalochatinc	MX	Yalo Inc.
+lever	aleph	-	Aleph
+lever	coderio	AR	Coderio
+lever	despegar	-	Despegar
+lever	fintual	CL	Fintual
+lever	insiderone	-	Insider One
+lever	ircagroup	-	Irca Group
+lever	minders	-	Minders
+lever	minesense	-	MineSense
+lever	redbee	AR	redbee
+lever	servicerocket	-	ServiceRocket
+lever	tsmg	-	TSMG
+lever	xepelin	CL	Xepelin
+lever	xtb	-	XTB
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	affinity-travels	US	Affinity Travels
+manatal	alcor-8	-	Alcor
+manatal	arvionservices	MY	Arvion Services
+manatal	assetara-limited	-	Assetara Limited
+manatal	ataraxismgmt	-	Ataraxis
+manatal	az-4	CL	AZ
+manatal	bridge-3	-	Bridge Education Group
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	destinytravel	-	Destinytravel
+manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
+manatal	elevationtravelpartners	-	Genovaire Travel Group
+manatal	fh-collective	-	FH Collective Academy
+manatal	getaway-travel-agency	US	Getaway Travel Agency
+manatal	hiretidal	-	Tidal
+manatal	hjbtravels	US	Hjbtravels
+manatal	humancapitalwork	CL	HumanCapital.work
+manatal	ingeniosi	MX	Ingeniosi
+manatal	inspired-2	US	Inspired
+manatal	insside	AR	Insside Ciberseguridad
+manatal	keppri	-	Keppri
+manatal	kim-luxe-travel	-	Kim Luxe Travel
+manatal	kopp-travels	US	Kopp Travels
+manatal	live-the-dash-travel	-	Live the Dash Travel
+manatal	manatal-264	-	Prestige Travel Agency by Mich
+manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
+manatal	mexo	MX	Mexo
+manatal	minsait	-	Minsait Business Consulting
+manatal	motum	-	Motum
+manatal	nearshore-business-solutions	CO	Nearshore Business Solutions
+manatal	netpartners-international	-	NetPartners International
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	operationsarmy-careers	-	OperationsArmy
+manatal	option	CL	OPTION
+manatal	peopleworkingcorp	GT	People Working Corp.
+manatal	pro-coffee-gear	-	Pro Coffee Gear
+manatal	rudybtravel	US	Rudybtravel
+manatal	scale-jet	-	ScaleJet
+manatal	seamlessassist	US	Seamlessassist
+manatal	shanghai-bsf-human-resources-co-ltd	-	Shanghai BSF Human Resources Co., Ltd
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+manatal	telus-international	-	Telus International
+manatal	tmapp-jobs	CO	T-mapp Jobs
+manatal	uplift-people-consulting	-	Uplift People Consulting
+manatal	we-are-tims	-	We are Tims
+manatal	wolf-recruiter	MX	Wolf Recruiter Company
+manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+manatal	yo-selecciono	CL	Yo Selecciono
+personio	flabelus	-	flabelus.jobs.personio.com
+personio	meteocontrol	DE	meteocontrol GmbH
+personio	netquest	ES	Netquest
+personio	trina-solar-1	-	Trina Solar
+personio	widergy	AR	Trabajos en Widergy
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	joinready	-	Join ready
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	applusgroup	-	Applus+ Renewable Energy Unit
+teamtailor	barrosyerrazuriz	CL	Barros & Errázuriz
+teamtailor	conseagroup	US	Consea America
+teamtailor	global66	CL	Global66
+teamtailor	grupoclave	-	Grupo Clave
+teamtailor	gxologisticsinc	MX	GXO Opportunity
+teamtailor	lifull	CL	LIFULL Connect
+teamtailor	mindwork	CL	Mindwork
+teamtailor	nubox	CL	Nubox
+teamtailor	sacyr	-	SACYR
+teamtailor	seneringenieria	-	Sener
+teamtailor	solarig	-	Solarig
+teamtailor	tenpo	CL	Tenpo
+teamtailor	tinet	CL	TINET
+teamtailor	tritecintervento	CL	TRITEC
+teamtailor	vdh	-	VON DER HEIDE
+workable	cxg	-	CXG
+workable	euromonitor	-	Euromonitor
+workable	fibraconsulting	CL	Fibra
+workable	innovatrics	SK	Innovatrics
+workable	jobicompany	CL	JOBI
+workable	life-academy	-	Life Academy
+workable	pepperstone	-	Pepperstone
+workable	rentokil-initial	-	Rentokil Initial
+workable	validate-talent	CL	Validate Talent

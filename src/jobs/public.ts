@@ -1,0 +1,197 @@
+// Public job services whose rules let a program read them. Each is named as it asks.
+import { CODES, EURES_COUNTRIES } from "../shared/countries.ts";
+import type { Choice, Places } from "../shared/search.ts";
+import type { Raw } from "./job.ts";
+import type { Net } from "./net.ts";
+import { FeedError, json, list } from "./systems.ts";
+import { all, first } from "./xml.ts";
+
+export type Service = {
+  id: string;
+  name: string;
+  /** The words this source is credited with, and the address they link to. */
+  credit: string;
+  link: string;
+  /** Whether it can hold anything the person chose. A service of another country is never asked. */
+  serves(choice: Choice): boolean;
+  /** Page by page, so that what was read is kept when a later request fails or the time is up. */
+  /** `after` is the scope of the question to begin after, when an earlier search ran out of time. */
+  read(net: Net, choice: Choice, after?: string): AsyncGenerator<Page, void>;
+};
+
+export type Page = {
+  /** The question these ads answer, such as one title in one country. */
+  scope: string;
+  jobs: Raw[];
+  /**
+   * Set on the last page of a question: "all" when every ad it matches was read, "newest" when only
+   * the newest were, sorted so that an ad newer than the oldest of them would be among them, and
+   * "some" when nothing can be said about the others.
+   */
+  end?: "all" | "newest" | "some";
+};
+
+const chosen = (places: Places, among: string[]) => (places === "world" ? among : among.filter((code) => places.includes(code)));
+/** The questions in turn, beginning after the one named. */
+function from<T>(questions: T[], after: string | undefined, scope: (question: T) => string): T[] {
+  const at = questions.findIndex((question) => scope(question) === after) + 1;
+  return [...questions.slice(at), ...questions.slice(0, at)];
+}
+const day = (ms: number) => (Number.isFinite(ms) ? new Date(ms).toISOString() : undefined);
+/** No title to search by means one search for everything. */
+const queries = (choice: Choice) => (choice.anyTitle || !choice.titles.length ? [""] : choice.titles);
+
+// EURES names Greece the way the European institutions do.
+const euresCode = (code: string) => (code === "GR" ? "el" : code.toLowerCase());
+const countryCode = (eures: string) => (eures === "EL" ? "GR" : eures);
+
+const EURES_PAGES = 20;
+
+const eures: Service = {
+  id: "eures",
+  name: "EURES",
+  credit: "Source: EURES, the European Employment Services portal.",
+  link: "https://europa.eu/eures",
+  serves: (choice) => choice.onSite && chosen(choice.countries, EURES_COUNTRIES).length > 0,
+  async *read(net, choice, after) {
+    type Vacancy = { id: string; title: string; creationDate?: number; employer?: { name?: string }; locationMap?: Record<string, unknown> };
+    const locationCodes = chosen(choice.countries, EURES_COUNTRIES).map(euresCode);
+    const scopeOf = (keyword: string) => `eures|${locationCodes}|${keyword}`;
+    for (const keyword of from(queries(choice), after, scopeOf)) {
+      const scope = scopeOf(keyword);
+      for (let page = 1; ; page++) {
+        const answer = await json<{ numberRecords: number; jvs: unknown }>(net, "https://europa.eu/eures/api/jv-searchengine/public/jv-search/search", {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify({
+            resultsPerPage: 50, page, sortSearch: "MOST_RECENT", locationCodes, requestLanguage: "en", sessionId: "plyst",
+            keywords: keyword ? [{ keyword, specificSearchCode: "EVERYWHERE" }] : [],
+            publicationPeriod: null, occupationUris: [], skillUris: [], requiredExperienceCodes: [], positionScheduleCodes: [], sectorCodes: [],
+            educationAndQualificationLevelCodes: [], positionOfferingCodes: [], euresFlagCodes: [], otherBenefitsCodes: [], requiredLanguages: [], minNumberPost: null,
+          }),
+        });
+        const vacancies = list<Vacancy>(answer.jvs);
+        const jobs = vacancies.map((vacancy): Raw => {
+          const countries = Object.keys(vacancy.locationMap ?? {}).map(countryCode);
+          return {
+            id: vacancy.id, title: vacancy.title, company: vacancy.employer?.name,
+            url: `https://europa.eu/eures/portal/jv-se/jv-details/${encodeURIComponent(vacancy.id)}?lang=en`,
+            places: countries, countries, mode: "onsite", posted: day(vacancy.creationDate ?? NaN),
+          };
+        });
+        const last = vacancies.length < 50 || page * 50 >= answer.numberRecords;
+        const end = last ? "all" : page === EURES_PAGES ? "newest" : undefined;
+        yield { scope, jobs, end };
+        if (end) break;
+      }
+    }
+  },
+};
+
+const HIMALAYAS_PAGES = 5;
+
+const himalayas: Service = {
+  id: "himalayas",
+  name: "Himalayas",
+  credit: "Remote jobs from Himalayas.",
+  link: "https://himalayas.app",
+  serves: (choice) => choice.remote,
+  async *read(net, choice, after) {
+    type Posting = { guid: string; title: string; companyName: string; applicationLink: string; pubDate?: number; locationRestrictions?: string[] };
+    const countries = choice.remoteFrom === "world" ? [""] : choice.remoteFrom;
+    const questions = countries.flatMap((country) => queries(choice).map((title) => ({ country, title, scope: `himalayas|${country}|${title}` })));
+    for (const { country, title, scope } of from(questions, after, (question) => question.scope)) {
+      for (let page = 1; ; page++) {
+        const ask = new URL("https://himalayas.app/jobs/api/search");
+        if (country) ask.searchParams.set("country", country);
+        if (title) ask.searchParams.set("q", title);
+        ask.searchParams.set("sort", "recent");
+        ask.searchParams.set("page", String(page));
+        const answer = await json<{ jobs: unknown; totalCount: number }>(net, ask.href);
+        const postings = list<Posting>(answer.jobs);
+        const jobs = postings.map((job): Raw => {
+          const limits = job.locationRestrictions ?? [];
+          return {
+            id: job.guid, title: job.title, company: job.companyName, url: job.applicationLink,
+            places: limits.length ? limits : ["Worldwide"], mode: "remote", accepts: limits.length ? limits : ["Worldwide"],
+            posted: day((job.pubDate ?? NaN) * 1000),
+          };
+        });
+        const last = postings.length < 20 || page * 20 >= answer.totalCount;
+        const end = last ? "all" : page === HIMALAYAS_PAGES ? "newest" : undefined;
+        yield { scope, jobs, end };
+        if (end) break;
+      }
+    }
+  },
+};
+
+const teachingVacancies: Service = {
+  id: "teaching-vacancies",
+  name: "Teaching Vacancies",
+  credit: "Contains public sector information licensed under the Open Government Licence v3.0, from Teaching Vacancies, Department for Education (England).",
+  link: "https://teaching-vacancies.service.gov.uk",
+  serves: (choice) => choice.onSite && chosen(choice.countries, ["GB"]).length > 0,
+  async *read(net) {
+    type Posting = {
+      title: string; url: string; datePosted?: string; hiringOrganization?: { name?: string };
+      jobLocation?: { address?: { addressLocality?: string; addressRegion?: string } };
+    };
+    let next: string | null = "https://teaching-vacancies.service.gov.uk/api/v1/jobs.json?page=1";
+    for (let page = 1; next && page <= 200; page++) {
+      const answer: { data: unknown; links?: { next?: string | null } } = await json(net, next);
+      const jobs = list<Posting>(answer.data).map((job): Raw => ({
+        id: job.url, title: job.title, url: job.url, company: job.hiringOrganization?.name,
+        places: [job.jobLocation?.address?.addressLocality ?? ""], countries: ["GB"], mode: "onsite", posted: job.datePosted,
+      }));
+      next = answer.links?.next ?? null;
+      yield { scope: "teaching-vacancies", jobs, end: next ? undefined : "all" };
+    }
+  },
+};
+
+// The service's own codes for Taiwan's cities and counties. One answer holds at most 1,000 ads.
+const TAIWAN_CITIES = "01 02 11 12 13 14 15 23 24 31 32 33 34 35 37 38 39 40 43 44 45 46".split(" ");
+
+const taiwanJobs: Service = {
+  id: "taiwanjobs",
+  name: "TaiwanJobs",
+  credit: "Workforce Development Agency, Ministry of Labor (Taiwan), 台灣就業通網站職缺清單, under the Open Government Data License, version 1.0.",
+  link: "https://data.gov.tw/dataset/44062",
+  serves: (choice) => choice.onSite && chosen(choice.countries, ["TW"]).length > 0,
+  async *read(net, _choice, after) {
+    let failure: unknown;
+    let inARow = 0;
+    for (const city of from(TAIWAN_CITIES, after, (one) => `taiwanjobs|${one}`)) {
+      // One city that fails does not cost the others; several in a row mean the service is down.
+      if (inARow === 3) break;
+      let jobs: Raw[];
+      let full = false;
+      try {
+        const reply = await net.get(`https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?city=${city}&count=1000`, { timeoutMs: 90_000 });
+        if (reply.status !== 200 || !reply.body.includes("<")) throw new FeedError(reply.status);
+        // Tags carry their label in full-width brackets, which no XML name allows.
+        const rows = all(reply.body.replace(/(<\/?[A-Z][A-Z0-9_]*)（[^）]*）>/g, "$1>"), "Data");
+        full = rows.length >= 1000;
+        jobs = rows.flatMap((row): Raw[] => {
+          const url = first(row, "URL_QUERY");
+          return url ? [{ id: url, title: first(row, "OCCU_DESC"), url, company: first(row, "COMPNAME"), places: [first(row, "CITYNAME")], countries: ["TW"], mode: "onsite" }] : [];
+        });
+        inARow = 0;
+      } catch (error) {
+        failure = error;
+        inARow++;
+        continue;
+      }
+      yield { scope: `taiwanjobs|${city}`, jobs, end: full ? "some" : "all" };
+    }
+    if (failure) throw failure;
+  },
+};
+
+export const SERVICES: Service[] = [eures, himalayas, teachingVacancies, taiwanJobs];
+
+export const serving = (choice: Choice) => SERVICES.filter((service) => service.serves(choice));
+
+/** Every country a search of the whole world covers. */
+export const EVERY_COUNTRY = CODES.filter((code) => code !== "CN");

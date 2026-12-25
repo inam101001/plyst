@@ -1,0 +1,71 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	actcareers	-	Act
+ashby	aghanim	PT	Aghanim
+ashby	airtasker	AU	Airtasker
+ashby	almedia	DE	Almedia
+ashby	anyone-ai	-	Anyone AI
+ashby	beyondsoft	-	Beyondsoft
+ashby	bjakcareer	-	Bjak
+ashby	dedale-intelligence	-	Dedale Intelligence
+ashby	deepgram	US	Deepgram
+ashby	doit	-	Doit
+ashby	finch	-	Finch Care
+ashby	grvt	-	GRVT TECHNOLOGIES
+ashby	hightouch-inc	-	Hightouch
+ashby	HRS	-	HRS
+ashby	Infinite%20Lambda	GB	Infinite Lambda
+ashby	lilt-production	-	LILT (Production)
+ashby	paymentology	-	Paymentology
+ashby	singular	-	Singular
+ashby	skymavis	VN	Sky Mavis
+ashby	thatgamecompany	CN	thatgamecompany
+ashby	The%20Agency%20Fund	IN	The Agency Fund
+ashby	thoughtworks	SG	Thoughtworks
+ashby	voodoo	FR	Voodoo
+ashby	what3words	VN	what3words
+greenhouse	akuity	US	Akuity
+greenhouse	interpetrolsa	CH	Interpetrol Group
+greenhouse	okx	-	OKX
+greenhouse	remotepeople	-	Remote People
+greenhouse	rzr	-	RZR Global Inc.
+lever	amanotes	VN	Amanotes
+lever	arcteryx.com	-	ARC'TERYX
+lever	certik	US	CertiK
+lever	clovirtualfashion	-	CLO Virtual Fashion
+lever	lionbridge	-	Lionbridge
+lever	picus	US	Picus
+lever	rws	-	RWS TrainAI
+lever	tsmg	-	TSMG
+lever	viseven	-	Viseven
+lever	weloglobal	-	Welo Global
+recruitee	distribusiontechnologies	DE	Distribusion Technologies
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	novakidschool	GE	Novakid School
+recruitee	pum	NL	PUM
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	tgs	-	TransPerfect
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	elsa	-	ELSA
+teamtailor	gofluentjobs-1737148459	-	goFLUENT
+teamtailor	indigoresearch	US	Indigo Research
+teamtailor	remotepeople	-	Remote People
+workable	avomind	-	Avomind
+workable	chaingpt	-	ChainGPT
+workable	covergo	-	CoverGo
+workable	cxg	-	CXG
+workable	euromonitor	-	Euromonitor
+workable	fpmarkets	-	FP Markets
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
+workable	gotymex	VN	GoTymeX
+workable	iglooinsure	VN	Igloo
+workable	intellecthq	-	Intellect
+workable	mercier-consultancy-group	GR	Mercier Consultancy Group
+workable	pavago	-	Pavago
+workable	qodeworld	VN	Qode
+workable	realadvisor	-	RealAdvisor S.A.
+workable	rentokil-initial	-	Rentokil Initial
+workable	shadow-light-studios	-	Shadow Light Studios
+workable	two95-international-inc-3	MY	Two95 International Inc.
+workable	umbra-1	US	Umbra
+workable	volga-partners	-	Volga Partners

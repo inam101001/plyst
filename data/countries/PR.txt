@@ -1,0 +1,109 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aghanim	PT	Aghanim
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
+ashby	deaa6ad2-d184-436b-b69e-17f761da1d94	US	Spring Health
+ashby	devsavant	-	DevSavant Inc.
+ashby	empirical	-	Empirical
+ashby	every-io	US	Every.io
+ashby	oden-technologies	US	Oden Technologies
+greenhouse	admios	-	Admios Jobs
+greenhouse	airspace	US	Airspace
+greenhouse	apartmentlife	US	Apartment Life
+greenhouse	arcoeducacao	BR	Arco Educação
+greenhouse	arionkoder	-	Arionkoder
+greenhouse	aspenviewtech	AR	Aspenview Technology Partners
+greenhouse	assuresoften	BO	AssureSoft
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	cleartelligence	US	Cleartelligence
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
+greenhouse	dataiku	US	Dataiku
+greenhouse	edb	-	EDB
+greenhouse	encora10	-	Encora
+greenhouse	energyexemplarllc	IN	Energy Exemplar
+greenhouse	factored	-	Factored
+greenhouse	futurhealth	US	Futurhealth
+greenhouse	gotropical	PR	Grupo Oricteropo Tropical
+greenhouse	headlandsresearch	US	Headlands Research
+greenhouse	homeward	US	Homeward
+greenhouse	invgate	-	InvGate
+greenhouse	iterrasolutions	PR	iTerra Solutions
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
+greenhouse	livecareer	IN	BOLD
+greenhouse	liveloveadele	GB	Live, Love, Adele
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	mettel	US	MetTel
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
+greenhouse	monsterenergy	US	Monster Energy
+greenhouse	nix	UA	N-iX
+greenhouse	nortal	US	Nortal
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	ordergroove	US	Ordergroove
+greenhouse	perform-careers	-	Total Performance Consulting
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	plative	CA	Plative
+greenhouse	privateidentity	US	Private Identity
+greenhouse	relocity	US	Relocity
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sezzle	-	Sezzle
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	stripe	-	Stripe
+greenhouse	telnyx54	-	Telnyx
+greenhouse	thoropass	US	Thoropass
+greenhouse	toloka	US	Toloka
+greenhouse	unispace	-	Unispace
+greenhouse	unitedfirm	US	The United Firm
+greenhouse	veriff	US	Veriff
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
+greenhouse	wppmedia	-	WPP Media
+greenhouse	wundermanthompson	-	VML
+greenhouse	xebialatam	-	LATAM
+greenhouse	xtillion	PR	Xtillion
+greenhouse	yalochatinc	MX	Yalo Inc.
+lever	aleph	-	Aleph
+lever	boxlunch	US	BoxLunch & Hot Topic
+lever	ircagroup	-	Irca Group
+lever	quenchwater	US	Culligan Quench
+lever	sqaservices	US	SQA Services
+lever	zartis	IE	Zartis
+manatal	affinity-travels	US	Affinity Travels
+manatal	assetara-limited	-	Assetara Limited
+manatal	azeus-systems-limited	-	Azeus Systems Limited
+manatal	big-marketing-solutions-llc	PR	Big Marketing & Solutions, LLC
+manatal	cb-talents	-	CB Talents SP
+manatal	cyfle	US	Cyfle
+manatal	elcomebackpr	PR	El Comeback
+manatal	fh-collective	-	FH Collective Academy
+manatal	full-circle-agency	-	Full Circle Agency
+manatal	jnr	PR	JNR Receuitment
+manatal	manatal-264	-	Prestige Travel Agency by Mich
+manatal	nearshore-business-solutions	CO	Nearshore Business Solutions
+manatal	rapinno-tech-inc	US	Rapinno Tech Inc
+manatal	ser-leader-llc	PR	Ser Leader LLC
+manatal	solvenow-inc	US	Solvenow Inc.
+manatal	sostrabajo	PR	SOS Trabajo
+manatal	thehivecareers	-	thehivecareers.co
+manatal	upturn-co	PR	Upturn Co.
+personio	taav	PR	Taav
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	lovisacareers	US	Lovisa
+teamtailor	wsa2	US	WSA Americas
+workable	barharborhampton	US	Hampton Bar Harbor
+workable	biopharma-consulting-jad-group	PR	BioPharma Consulting JAD Group
+workable	brainhi	PR	BrainHi
+workable	cxg	-	CXG
+workable	greenberg-larraby-inc-gli	US	Greenberg-Larraby, Inc. (GLI)
+workable	job-bridge-global-1	-	Job Bridge Global
+workable	pan-american-grain	PR	Pan American Grain
+workable	rentokil-initial	-	Rentokil Initial

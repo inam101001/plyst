@@ -1,0 +1,24 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	Cape	US	Cape
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	aloyoga	US	ALO
+greenhouse	formlabs	US	Formlabs
+greenhouse	infuse	-	INFUSE
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	metropublicadjustment	US	Metro Public Adjustment
+greenhouse	nuitee	-	Nuitée
+greenhouse	onrunning	CN	On
+greenhouse	unchainedlabs	US	Unchained Labs
+lever	ircagroup	-	Irca Group
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	cb-talents	-	CB Talents SP
+manatal	nexussearch	HK	NexusSearch International Limited
+manatal	partner-j-solutions-limited	HK	Partner J. Solutions Limited
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	talentrecruit	MY	Talent Recruit
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	unu	-	United Nations University
+workable	apm-monaco	-	APM Monaco

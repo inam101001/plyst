@@ -1,0 +1,96 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	enpal	DE	Enpal
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	binance	-	Binance
+greenhouse	boomilp	-	Boomi
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	cascadeloans	TN	Cascade Financial Services
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	deliveryassociates	-	Delivery Associates
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	educate	UG	Educate!
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	ewor	-	EWOR GmbH
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	harbingermotors	US	Harbinger Motors Inc.
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawapay	-	PawaPay
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	resultspt	US	Results Physiotherapy
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	synapsehealth	US	Synapse Health
+greenhouse	urpt	US	Upstream Rehabilitation
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+lever	ircagroup	-	Irca Group
+lever	maquettevirtuelle	-	Maquette Virtuelle
+lever	Yassir	DZ	Yassir
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	assetara-limited	-	Assetara Limited
+manatal	bd-select	AE	Easy and fast to upload your CV
+manatal	career-land-center-2	-	Career Land Center
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	ithouse	PT	Egor
+manatal	itproposal	-	Itproposal
+manatal	neoshore	-	Neoshore
+manatal	pixelchain	-	PixelChain
+manatal	scale-jet	-	ScaleJet
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+manatal	the-talent-hunter-hireme	-	The Talent Hunter
+manatal	vneuron-group	TN	Vneuron
+personio	elco-solutions	-	Elco Solutions
+personio	l-mobile	-	L-mobile
+recruitee	armatisfrance	-	Armatis
+recruitee	msfmenaamman	-	MSF MENA AMMAN
+recruitee	mycashcollector	TN	FINOPTI
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	veocareers	-	Veo Worldwide Services
+teamtailor	autolivgroup	-	Autoliv Group
+teamtailor	borgautomotive	TN	BORG Automotive
+teamtailor	keyrusgroup	-	Keyrus Group
+teamtailor	medius-1661844806	-	Medius
+workable	crossbordertalents	-	Cross Border Talents
+workable	cxg	-	CXG
+workable	dentons-europe	-	Dentons
+workable	flat6labs	EG	Flat6Labs
+workable	itrs	GB	ITRS
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	sogeclair	-	SOGECLAIR
+workable	tehora	CA	TEHORA

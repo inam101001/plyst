@@ -1,0 +1,489 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	burga	LT	BURGA
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	iceye	-	ICEYE
+ashby	kiefer	GR	Kiefer
+ashby	microagi	DE	microagi
+ashby	Ouster	US	Ouster
+ashby	parasail	US	Parasail
+ashby	percona	-	Percona
+ashby	phrase	-	Phrase
+ashby	prefect	US	Prefect
+ashby	rain	US	Rain
+ashby	rescale	US	Rescale
+ashby	shield	US	Shield
+ashby	toogeza	UA	Toogeza
+ashby	twinprime	-	Twin Prime
+ashby	vinci	US	Vinci
+ashby	wonderful	-	Wonderful
+greenhouse	84674th44metrea9999	US	Metrea
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	agency	-	Invisible Agency
+greenhouse	aidocmedical	IL	Aidoc
+greenhouse	airbnb	-	Airbnb
+greenhouse	aksia	-	Aksia
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alpaca	-	Alpaca
+greenhouse	altamiratechnologies	UA	Altamira.ai
+greenhouse	amperon	-	Amperon
+greenhouse	atariinc	-	Atari, Inc.
+greenhouse	aylo	CA	Aylo Careers
+greenhouse	benjamin	-	Benjamin
+greenhouse	betsson	-	Betsson Group
+greenhouse	bidease	-	Bidease
+greenhouse	boomilp	-	Boomi
+greenhouse	bvnk	-	BVNK
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	capvision	PH	True North Insights
+greenhouse	castaigroupinc	-	Cast AI
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	clariness	-	Clariness
+greenhouse	clinchoice	-	ClinChoice
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	cognite	-	Cognite - AI for Industry
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	constructorknowledg	-	Constructor Knowledge
+greenhouse	coreweaveu	-	CoreWeave Europe
+greenhouse	e2openllc	-	e2open
+greenhouse	easyship	-	Easyship
+greenhouse	ebury	-	Ebury
+greenhouse	edb	-	EDB
+greenhouse	edgewisetherapeutics	US	Edgewise Therapeutics
+greenhouse	elastic	-	Elastic
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	eqtpartners	-	EQT Group
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	feverup	-	FeverUp
+greenhouse	fgsglobal	-	FGS Global
+greenhouse	finom	-	Finom
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	genscript	US	GenScript/ProBio
+greenhouse	globalwebindex	-	GWI
+greenhouse	goodman	-	Goodman
+greenhouse	gradle	-	Gradle Technologies
+greenhouse	greynoiseintelligence	US	GreyNoise Intelligence
+greenhouse	guidepoint	-	Guidepoint
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	highradius	IN	HighRadius
+greenhouse	imc	-	IMC
+greenhouse	incadigitalinc	US	Inca Digital, Inc.
+greenhouse	indiecampers	-	Indie Campers
+greenhouse	indiecampers-linkedin	-	Indie Campers | LinkedIn
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	justmarkets_tech	-	JustMarkets Tech
+greenhouse	jwp	-	JWX
+greenhouse	kasa	US	Kasa
+greenhouse	kimchi	-	Kimchi
+greenhouse	lyft	US	Lyft
+greenhouse	microblink	US	Microblink
+greenhouse	mthree	GB	Mthree
+greenhouse	netcracker	-	Netcracker
+greenhouse	nix	UA	N-iX
+greenhouse	nlighten	-	nLighten
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	ocadogroup	-	Ocado Group
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pawnee	-	Dunder Mifflin
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	pleased	-	Pleased Technologies
+greenhouse	polyai	US	PolyAI
+greenhouse	portwest	-	Portwest
+greenhouse	pricefox	GR	Pricefox
+greenhouse	protonai	US	Proton.ai
+greenhouse	radianarc	-	Radian Arc
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	safebreach	IL	SafeBreach
+greenhouse	sedna	-	Sedna
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	skdse	DE	STARK (STARK Defence)
+greenhouse	soficonv	-	Sofico
+greenhouse	sohohouseco	-	Soho House & Co.
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	stoiximan	GR	Stoiximan
+greenhouse	toloka	US	Toloka
+greenhouse	vetto	-	Vetto
+greenhouse	w-high-volume	-	Wolt High Volume
+greenhouse	webbing	-	Webbing
+greenhouse	welearn	-	WeLearn
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wolt	-	Wolt - English
+greenhouse	woltglobal2	GR	Wolt
+greenhouse	wpp	-	WPP
+greenhouse	wundermanthompson	-	VML
+lever	aleph	-	Aleph
+lever	cargo-partner	-	cargo-partner
+lever	engelvoelkers	DE	Engel & Völkers
+lever	global-cxm	-	Global Commissioning
+lever	ircagroup	-	Irca Group
+lever	kpler	-	Kpler
+lever	quantco-	US	QuantCo
+lever	trendyol	TR	Trendyol
+lever	tsmg	-	TSMG
+lever	unisoninfra	-	Unison Infrastructure
+lever	verygoodsecurity	US	VGS
+lever	volta-medical	FR	Volta Medical
+lever	westernacher	-	Westernacher Consulting
+lever	xm	CY	XM
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	aida-projektai-mb	-	AIDA Recruitment
+manatal	anatoliamericanuniversity	GR	Anatolia American University
+manatal	assetara-limited	-	Assetara Limited
+manatal	avg	-	AVG
+manatal	aviationrecruitment	-	SAF/Starlite Group
+manatal	cb-talents	-	CB Talents SP
+manatal	cbt-12	-	CBT
+manatal	cbt-13	PT	CBT
+manatal	cbt-7	-	Cross Border Talents
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cbtalents-12	-	Nexusbal
+manatal	cbtalents-68	-	Cbtalents
+manatal	cbtalents-71	-	Cross Border Talents
+manatal	cbtalents-78	-	AVEC Human Resources Services
+manatal	cherryconsulting	US	Cherry Consulting
+manatal	cleanattika	GR	Clean Attika
+manatal	cross-border-talents-22	-	Cross Border Talents
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-25	-	Cross Border Talents
+manatal	cross-border-talents-29	PT	Cross Border Talents
+manatal	cross-border-talents-35	PT	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-54	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	cross-border-talents-88	-	Cross Border Talents
+manatal	cy-recruitment	CY	CY RECRUITMENT
+manatal	dekra-arbeit-greece	GR	Dekra Arbeit Greece
+manatal	devop1	-	Devop.One
+manatal	eco-plus-solutions-ab-2	-	Eco Plus Solutions AB
+manatal	eugenia-talent	PT	Eugenia Talent
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	fh-collective	-	FH Collective Academy
+manatal	full-circle-agency	-	Full Circle Agency
+manatal	global-one	-	Global One
+manatal	human-value	GR	Human Value
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	jibe-enterprise	IN	JiBe Enterprise
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	keyvoto-ike	GR	Keyvoto Ike
+manatal	kivon-2	GR	Kivon
+manatal	kulturetalent	PT	KultureTalent - Global Talent
+manatal	nomadify	-	Nomadify
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	nordsabroad	-	Nordsbroad
+manatal	orca-communications	-	Orca Communications
+manatal	patrique-mercier-recruitment	GR	Patrique Mercier Recruitment
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	philore-manpower-corporation	-	Philore Manpower Corporation
+manatal	pinewood	GR	Pinewood
+manatal	pluggedhr	GR	Plugged.hr
+manatal	scale-jet	-	ScaleJet
+manatal	socialab	GR	Socialab
+manatal	squaredev	GR	SquareDev 🐿️
+manatal	telus-international	-	Telus International
+manatal	the-headhunter	-	The Headhunter
+manatal	the-talent-hunter-hireme	-	The Talent Hunter
+manatal	toptalent-2	-	TOPTALENT
+manatal	triskelconsulting	-	Triskel Consulting
+manatal	urban-connect	RO	Urban Connect
+manatal	veterinary-staff	ES	Veterinary Staff
+manatal	vipa	GR	VIPA Group
+manatal	ziptalents	-	ZipTalents
+personio	adragos-pharma	FR	Adragos Pharma
+personio	amberalerteurope	-	AMBER Alert Europe
+personio	benda	-	Benda Motor Europe
+personio	dental21	-	Dental21.de
+personio	ibec	-	Ibec
+personio	netpresenter	-	Netpresenter
+personio	peakpeak	-	Peak & Peak GmbH
+personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	soccagroup	HR	SOCCA GROUP
+personio	sungrow-emea	-	Sungrow Europe
+personio	vivid	-	Vivid
+recruitee	affideagreece	GR	Affidea Greece
+recruitee	angelicoussisgroup	GR	Angelicoussis Group
+recruitee	avedo	DE	Avedo - Eine Marke der Ströer X GmbH
+recruitee	ballysintralotsa	-	BALLY’S INTRALOT SA
+recruitee	consultdss	-	dss+
+recruitee	debitosgmbh	-	Debitos GmbH
+recruitee	digitalminds1	GR	Digital Minds
+recruitee	ferryscanner	GR	Ferryscanner
+recruitee	greeceg4s	GR	G4S Greece
+recruitee	hydrosat	-	Hydrosat
+recruitee	indevsoftware	GR	INDEV Software
+recruitee	krikri	GR	Kri Kri
+recruitee	maco	GR	MACO
+recruitee	modulussa	GR	modulus SA
+recruitee	mrmarinegroup	-	Mr. Marine
+recruitee	onejar1	CY	OneJar
+recruitee	petcitygroup	GR	Pet City Group AEBE
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	relevancedigitalagency	GR	Relevance Digital S.A.
+recruitee	safesize	GR	SafeSize
+recruitee	sirclecollection	-	Sircle Collection
+recruitee	tbibankgr	GR	tbi bank GR
+recruitee	technomar	GR	Technomar Shipping Inc.
+recruitee	tgs	-	TransPerfect
+teamtailor	aebr	-	Interreg Volunteer Youth (IVY)
+teamtailor	autohellasgroup	GR	Autohellas Group
+teamtailor	bsm	-	Bernhard Schulte Shipmanagement
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	drapenihavet	GR	Dråpen i Havet
+teamtailor	etraveligroup	-	Etraveli Group
+teamtailor	eworgmbh	-	EWOR GmbH
+teamtailor	fairlo	SE	Fairlo
+teamtailor	hartmannrecruitment	PT	Hartmann Recruitment
+teamtailor	hiratalent	PT	Hira Talent
+teamtailor	huaweidusseldorf-1719303222	-	Huawei Europe
+teamtailor	issinternational	IT	ISS International SpA
+teamtailor	jobsbynordics	-	Jobs By Nordics
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	knaufgypsumeastsouthwest	-	Knauf Gypsum Eastern Europe
+teamtailor	leroymerlingreece	GR	Leroy Merlin Greece
+teamtailor	maritimeandhealthcaregroup	GR	Maritime & Healthcare Group
+teamtailor	peligoni	GR	Peligoni
+teamtailor	resortshotelsgreece	GR	Resorts & Hotels Greece
+teamtailor	silverspin	-	Silverspin
+teamtailor	sixhuntersconsultants	ES	SIX
+teamtailor	skillonnet-1744715103	-	SkillOnNet
+teamtailor	teamviewer	-	TeamViewer Germany GmbH
+teamtailor	tmvcapital	LT	TMV Capital įmonių grupė
+teamtailor	worksterjobs	-	Workster Jobs
+teamtailor	wspcentraleurope	-	WSP Central Europe
+workable	a-hatzopoulos-sa	GR	A. Hatzopoulos SA
+workable	aambience-services	GR	Aambience Services
+workable	actionaid-hellas	GR	ActionAid Hellas
+workable	actionline-ltd	GR	Actionline Ltd.
+workable	adaptera	GR	ADAPTERA
+workable	adaptit	GR	ADAPTIT
+workable	addit-digital-agency	GR	ADDIT DIGITAL AGENCY
+workable	advengers	GR	ADVENGERS
+workable	aea-relate-s-dot-a	GR	AEA RELATE S.A.
+workable	aegeo-spas	GR	Aegeo Spas
+workable	agileactors	GR	Agile Actors
+workable	agt-group-1	GR	AGT Group
+workable	alumil	GR	ALUMIL
+workable	antenna	GR	Antenna Group
+workable	apivita	GR	APIVITA S.A
+workable	apt-resources	AE	Apt Resources
+workable	aquamanager	GR	aquaManager
+workable	as-hellas	GR	AS HELLAS
+workable	assogroup	GR	Asso.subsea
+workable	atcom	GR	Atcom S.A.
+workable	athenacloud	GR	Athena Cloud Limited
+workable	atleanworld	PT	Atlean World
+workable	avis-greece	GR	AVIS Greece
+workable	avomind	-	Avomind
+workable	base-com	PL	Base.com
+workable	battlenet	GR	Battlenet Gaming Stations
+workable	bfs-group-1	GR	BFS Group
+workable	bioiatriki	GR	Bioiatriki Healthcare Group
+workable	blendtech	GR	Blend Technologies S.A.
+workable	bluegr-hotelsand-resorts	GR	Bluegr Hotels & Resorts
+workable	blueground	-	Blueground
+workable	boussias	GR	BOUSSIAS
+workable	canaves-oia	GR	Canaves Collection
+workable	capula-investment-management-ltd	-	Capula
+workable	castor-ships-s-dot-a	GR	Castor Ships S.A.
+workable	celestino	GR	Celestino
+workable	cepal	GR	Cepal Hellas Financial Services S.A.
+workable	chm	GR	Cavo Tagoo Hotels
+workable	conradathens	GR	Conrad Athens The Ilisian
+workable	contactpigeon	GR	ContactPigeon
+workable	cosmos-sport-s-dot-a	GR	Cosmos Sport S.A.
+workable	costa-navarino	GR	Costa Navarino
+workable	cqs	GR	CQS SA
+workable	crossbordertalents	-	Cross Border Talents
+workable	cuberm	GR	Cube RM
+workable	curity	GR	CURITY PHARMA
+workable	cxg	-	CXG
+workable	d-one	-	D ONE
+workable	d-ploy	-	D-ploy
+workable	danaosshipping	GR	Danaos Shipping
+workable	deeplab	GR	DeepLab
+workable	delta-foods	GR	Delta Foods
+workable	diamed-hellas-sa	GR	Diamed Hellas SA
+workable	domes-resorts	GR	Domes Resorts & Reserves
+workable	dyania-health	GR	Dyania Health
+workable	eldoradogold	GR	Hellas Gold S.A.
+workable	ella-hotels-and-resorts	GR	Ella Hotels and Resorts
+workable	empiria-s-dot-a-hotelsand-resorts	GR	Empiria Group
+workable	enerwave	GR	Enerwave
+workable	eopae	GR	Εθνικός Οργανισμός Πρόληψης & Αντιμετώπισης των Εξαρτήσεων
+workable	epignosis	GR	Epignosis
+workable	eurobank	-	Eurobank Private Bank Luxembourg SA
+workable	european-dynamics	GR	EUROPEAN DYNAMICS
+workable	everypay-1	GR	EveryPay (Skroutz)
+workable	excelya	FR	Excelya
+workable	faradaynorton	GR	Faraday Norton
+workable	ferryhopper	GR	Ferryhopper
+workable	finartix	GR	FINARTIX Fintech Solutions S.A.
+workable	findasense	-	Findasense
+workable	flaixible	GR	FLAIXIBLE
+workable	flexcarcareers	GR	FlexCar
+workable	fodele-beach	GR	Fodele Beach Resort & The Syntopia Hotel
+workable	fraport-greece	GR	Fraport Greece
+workable	fysiko-aerio	GR	Φυσικό Αέριο-Ελληνική Εταιρεία Ενέργειας
+workable	gek-terna	GR	ΟΜΙΛΟΣ ΓΕΚ ΤΕΡΝΑ / GEK TERNA GROUP
+workable	gelasakis-group-of-companies	GR	Gelasakis Group of companies
+workable	genplusgroup	GR	GEN PLUS Group
+workable	gep-4	GR	GEP
+workable	goldair-handling-s-dot-a	GR	Goldair Handling
+workable	goodtime	GR	Goodtime International Entertainment
+workable	grecotel	GR	Grecotel
+workable	greenvolt	-	Greenvolt
+workable	gregorys-food-service-group	GR	Gregory's Food Service Group S.A.
+workable	grnet-sa	GR	GRNET S.A.
+workable	gruppo-orsero	IT	Gruppo Orsero
+workable	guess-europe-sagl	-	Guess Europe Sagl
+workable	hack-the-box-ltd	-	Hack The Box
+workable	hellenic-development-bank	GR	Hellenic Development Bank
+workable	helpsense	-	Helpsense GmbH
+workable	heraklion-international-airport	GR	Heraklion International Airport
+workable	human-intelligence	GR	HumanI
+workable	i-tekton-private-company	GR	I-TEKTON PRIVATE COMPANY
+workable	iason-hellenic-shipping	GR	Iason Hellenic Shipping Co. Ltd
+workable	icapes	GR	ICAP OUTSOURCING SOLUTIONS
+workable	ict-protect	GR	ICT PROTECT
+workable	iek-akmh	GR	IEK AKMH
+workable	iknowhealth	GR	iKnowHealth S.A.
+workable	incelligent	GR	Incelligent
+workable	indice	GR	Indice IT Consulting
+workable	instacar-sa	GR	instacar
+workable	intermed-s-dot-a	GR	InterMed S.A.
+workable	intertek	-	Intertek
+workable	interweave	GR	Interweave
+workable	intracom-defense	GR	INTRACOM DEFENSE
+workable	intracom-telecom-2	GR	Intracom Telecom
+workable	inttrust	GR	InTTrust
+workable	inventyou-ab	GR	InventYOU AB
+workable	jotis	GR	JOTIS SA
+workable	justone-gr	GR	JUST ONE | Recruitment & Executive Search agency
+workable	kafea-terra	GR	KAFEA TERRA FOOD AND DRINKS
+workable	karatza-partners	GR	Karatzas & Partners Law Firm
+workable	korres-sa-natural-products	GR	KORRES NATURAL PRODUCTS
+workable	ksm-hr	GR	KSM
+workable	lakiotis-s-dot-a	GR	Lakiotis S.A.
+workable	lavipharm	GR	Lavipharm
+workable	lekos-group	GR	Lekos Group
+workable	lmw	GR	LMW
+workable	lpp-greece	GR	LPP Greece
+workable	madel-food-ltd	GR	MADEL FOOD Ltd.
+workable	mandynamic	GR	MANDYNAMIC
+workable	manifest-services	GR	Manifest Services SA
+workable	marbella-collection	GR	MarBella Collection
+workable	mas-europe	GR	MAS Europe
+workable	mediacube	GR	MEDIACUBE
+workable	melissa-kikizas	GR	Melissa Kikizas S.A.
+workable	mellongroup	GR	Mellon Group of Companies
+workable	metro-aebe	GR	METRO AEBE
+workable	metropolitan-college	GR	Μητροπολιτικό Κολλέγιο
+workable	minerva-marine-official	GR	Minerva Marine Inc.
+workable	mitsis-group	GR	Mitsis Group
+workable	mskat-civil-works	GR	MSKAT Civil Works
+workable	msps	GR	MSPS
+workable	natech	GR	Natech ∙ Financial Software
+workable	navarino	GR	Navarino
+workable	next-job-abroad	-	Next Job Abroad
+workable	niki-mepe	GR	NIKI Digital Engineering
+workable	norbloc-se	-	norbloc AB
+workable	novibet	GR	Novibet
+workable	numo-hotelsand-resorts	GR	Numo Hotels & Resorts
+workable	nynn	GR	NYNN
+workable	ob-streem	GR	OB Streem
+workable	ogilvy-greece	GR	Ogilvy Greece
+workable	oikonomakis-law-firm	-	Oikonomakis Law Firm
+workable	ommalite	GR	Ommalite
+workable	optasia	GR	Optasia
+workable	optimal-hr	GR	Optimal HR
+workable	orfium	LK	Orfium
+workable	papoutsanis-1	GR	Papoutsanis SA
+workable	peoplecert	GR	PEOPLECERT
+workable	performance-technologies	GR	Performance Technologies
+workable	phaea	GR	PHĀEA
+workable	pharmathen	GR	Pharmathen
+workable	phoenix-global-freight-group-sa	GR	PHOENIX GLOBAL FREIGHT GROUP S.A.
+workable	plaisio-careers	GR	Plaisio Computers S.A.
+workable	planet-sa-1	GR	PLANET S.A.
+workable	pnoe-1	GR	PNOE
+workable	power-factors	-	Power Factors
+workable	pricewaterhousecoopers-business-solutions-s-dot-a	GR	PwC Greece
+workable	principia-energy	GR	Principia Energy
+workable	printec	-	Printec
+workable	priorityquality	GR	PRIORITY Quality Consultants
+workable	prodyna	GR	PRODYNA
+workable	profile-sw	GR	Profile Software
+workable	provil	GR	Provil SA
+workable	publicgroup	GR	Public Group
+workable	qquant-master-servicer-sa	GR	Quant Master Servicer S.A.
+workable	qualcogroup	GR	Qualco Group
+workable	rafarm	GR	RAFARM
+workable	rizos-resorts	GR	Rizos Resorts
+workable	santa-marina	GR	Santa Marina, a Luxury Collection Resort, Mykonos
+workable	satori-analytics-1	GR	Satori Analytics
+workable	semitron	GR	Semitron
+workable	sfakianakis	GR	Sfakianakis Group
+workable	sihamco	SA	SIHAMCO
+workable	silicon-1	GR	Silicon
+workable	sioufas-law	GR	Sioufas and Associates Law Firm
+workable	skroutz	GR	Skroutz S.A
+workable	sleed	GR	Sleed
+workable	snappibank	GR	Snappi
+workable	software-competitiveness-international	GR	Software Competitiveness International
+workable	sol-crowe	GR	ΣΟΛ Crowe
+workable	speakitjobs	GR	speakit
+workable	sphynx	GR	Sphynx
+workable	spotawheel	GR	Spotawheel
+workable	squareone	CY	Square One
+workable	stop-s-dot-a	GR	Stop S.A.
+workable	stradigi-consulting	GR	STRADIGI CONSULTING
+workable	sunlight	GR	Sunlight Group
+workable	swot-hospitality-management-company	GR	SWOT Hospitality Management Company
+workable	systemic	GR	SYSTEMIC
+workable	the-home-project	GR	The Home Project
+workable	the-modernist	GR	The Modernist
+workable	thesignalgroup	GB	Signal
+workable	threenitas	GR	Threenitas S.A.
+workable	toposophy	GR	TOPOSOPHY
+workable	uni-pharma-s-dot-a	GR	UNI-PHARMA S.A.
+workable	uni-systems	GR	Uni Systems
+workable	union-maritime	-	Union Maritime
+workable	up-hellas-1	GR	Up Hellas
+workable	upstream	GR	Upstream
+workable	vesselbot-2	GR	VesselBot
+workable	vicko	GR	VICKO
+workable	victus-networks	GR	VICTUS NETWORKS
+workable	vikos	GR	Ηπειρωτική Βιομηχανία Εμφιαλώσεων Α.Ε. (ΒΙΚΟΣ)
+workable	vinmar-international	-	Vinmar International
+workable	viva	-	Viva.com
+workable	volton	GR	Volton
+workable	voulgaris-hospitality-group	GR	Voulgaris Hospitality Group
+workable	wallbid	GR	Wallbid
+workable	welcomepickups	GR	Welcome Pickups
+workable	white-pearl-hospitality	GR	White Pearl Hospitality
+workable	withplum	GB	Plum Fintech
+workable	wurth-hellas	GR	Würth Hellas
+workable	xr	GR	Faliro House Productions
+workable	xtm	CA	XTM International
+workable	yodeck	GR	Yodeck
+workable	yourhero-douleutaras	GR	YourHero/Douleutaras
+workable	zeya	GR	Zeya
+workable	ziyut-al-adaa	-	Ziyut Al Adaa

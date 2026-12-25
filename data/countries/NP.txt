@@ -1,0 +1,29 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	Cape	US	Cape
+ashby	Niural	NP	Niural
+ashby	passage	CA	Passage
+greenhouse	abacusinsights	US	Abacus Insights
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agency	-	Invisible Agency
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	formlabs	US	Formlabs
+greenhouse	infuse	-	INFUSE
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	nuitee	-	Nuitée
+greenhouse	ultratendency	-	Ultra Tendency
+greenhouse	unchainedlabs	US	Unchained Labs
+lever	ircagroup	-	Irca Group
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	ithemba-recruitment	ZA	Ithemba Recruitment- Sourcing Top Talent
+manatal	itproposal	-	Itproposal
+manatal	talent-connects	NP	Talent Connects
+recruitee	hybrid	-	Hybrid News Limited
+recruitee	rebootmonkey	-	RM Staffing B.V.
+workable	blys	NP	Blys
+workable	cloudfactory	-	CloudFactory
+workable	clusus	NP	Clusus Information Solutions
+workable	cxg	-	CXG
+workable	ide-global	KH	iDE

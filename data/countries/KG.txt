@@ -1,0 +1,16 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+greenhouse	binance	-	Binance
+greenhouse	dexisconsultinggroup	US	Dexis
+greenhouse	infuse	-	INFUSE
+lever	Civitta	-	Civitta
+manatal	assetara-limited	-	Assetara Limited
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	fh-collective	-	FH Collective Academy
+manatal	one-world-global-services	-	One World Global Services
+manatal	scale-jet	-	ScaleJet
+manatal	telus-international	-	Telus International
+recruitee	rebootmonkey	-	RM Staffing B.V.

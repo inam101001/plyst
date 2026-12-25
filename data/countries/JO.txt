@@ -1,0 +1,130 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aaru	US	Aaru
+ashby	clickhouse	-	ClickHouse
+ashby	cuspai	-	CuspAI
+ashby	microagi	DE	microagi
+ashby	percona	-	Percona
+ashby	prefect	US	Prefect
+ashby	rescale	US	Rescale
+ashby	vinci	US	Vinci
+greenhouse	a3c41b8b71eff8c4	IN	Ivanti
+greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	barbaricum	US	Barbaricum
+greenhouse	boomilp	-	Boomi
+greenhouse	brkz	SA	BRKZ
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	careem	-	Careem
+greenhouse	caseinpointconsulting	OM	Case in Point Consulting
+greenhouse	catonetworks	-	Cato Networks
+greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	cssmerge	US	ATOMS Careers page
+greenhouse	e2openllc	-	e2open
+greenhouse	edb	-	EDB
+greenhouse	elementbiosciences	US	Element Biosciences
+greenhouse	eosfitness	US	EōS Fitness
+greenhouse	exeinspa	US	Exein
+greenhouse	failte	US	Failte GH - Main Company
+greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
+greenhouse	generalassembly	-	General Assembly
+greenhouse	hawkeye360	US	HawkEye 360
+greenhouse	infuse	-	INFUSE
+greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	kitchenpark	-	KitchenPark
+greenhouse	knowledgecity	PK	KnowledgeCity
+greenhouse	littlethinkingminds	JO	Little Thinking Minds
+greenhouse	menaconsultant	-	MENA Consultant
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nuitee	-	Nuitée
+greenhouse	okx	-	OKX
+greenhouse	onapsis	-	Onapsis
+greenhouse	onestream	US	OneStream
+greenhouse	opswat	-	OPSWAT
+greenhouse	pindropsecurity	US	Pindrop
+greenhouse	polyai	US	PolyAI
+greenhouse	referralsuseonly	-	Referral Board
+greenhouse	remotepeople	-	Remote People
+greenhouse	roller	-	ROLLER
+greenhouse	rubix	GB	Rubix
+greenhouse	sentinellabs	-	SentinelOne
+greenhouse	singlestore	US	SingleStore
+greenhouse	soficonv	-	Sofico
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	webbing	-	Webbing
+greenhouse	wirelesslogic	-	Wireless Logic
+greenhouse	wundermanthompson	-	VML
+greenhouse	yellowbrickroad	US	Yellow Brick Road
+lever	Civitta	-	Civitta
+lever	ircagroup	-	Irca Group
+lever	refugeerights	JO	International Refugee Assistance Project
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	1st-jobscom	AE	1st-jobs.com
+manatal	assetara-limited	-	Assetara Limited
+manatal	azar-human-resource-solutions	JO	Azar Human Resource Solutions
+manatal	azeus-systems-limited	-	Azeus Systems Limited
+manatal	caliberly	AE	Caliberly
+manatal	career-land-center-2	-	Career Land Center
+manatal	cc-staffing-international	-	CC Staffing International
+manatal	core-talent-finder	US	Core Talent Finder
+manatal	domo-ventures-careers	-	Domo Ventures W.L.L.
+manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
+manatal	f-g	EG	Future Group
+manatal	innovative-consulting-partners	EG	Innovative Consulting Partners
+manatal	ironbrij-2	PH	Ironbrij
+manatal	jobskeyconsultancy	-	Jobskey Consultancy
+manatal	jordan-open-source-association	JO	Jordan Open Source Association
+manatal	languagebear	-	Languagebear
+manatal	leading-edge	-	Leading Edge
+manatal	madi-international	AE	Madi International
+manatal	mfc-ith	LB	MINDFREE Consulting | Insurance Talent Hub
+manatal	pm-consulting-5	PH	PM Consulting
+manatal	ppl-dynamics	QA	PPL Dynamics
+manatal	recruitme-plus	-	RecruitMe Plus
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	sayegh-group	JO	Sayegh Group
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+manatal	virtucruit	SA	Virtucruit
+personio	war-child-alliance	-	War Child Alliance
+recruitee	azmtalent	SA	Saudi AZM
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	msfmenaamman	-	MSF MENA AMMAN
+recruitee	onejar1	CY	OneJar
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	techbizglobal	-	TechBiz Global GmbH
+recruitee	unifonic	SA	Unifonic
+teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
+teamtailor	chalhoubgroup	-	Chalhoub Group
+teamtailor	eondental	JO	Eon Dental
+teamtailor	hirschbednerassociates	-	Hirsch Bedner Associates
+teamtailor	impactinitiatives	-	IMPACT Initiatives
+teamtailor	kkpeople	JO	KK People
+workable	99brightminds	JO	99brightminds
+workable	arabicai	-	Arabic.AI
+workable	bank-al-etihad	IQ	Bank al Etihad
+workable	bank-of-jordan	IQ	Bank of Jordan
+workable	blackstone-eit-2	AE	BlackStone eIT
+workable	careers-imdad	-	Imdad
+workable	chain-reaction-1	-	Chain Reaction
+workable	cxg	-	CXG
+workable	foodics	SA	Foodics
+workable	hi-jobs	-	Handicap International
+workable	ifast-global-bank-ltd	GB	iFAST Global Bank Ltd
+workable	intellecthq	-	Intellect
+workable	jeeny	-	Jeeny
+workable	khibraty	-	Khibraty
+workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	nobox-hr-outsourcing-solutions	IE	Nobox Aviation Recruitment
+workable	optimiza-4	JO	Optimiza
+workable	progressoft	-	ProgressSoft
+workable	stsmiddleeast	JO	Specialized Technical Services – STS
+workable	tamatem	-	Tamatem
+workable	the-chefz-1	JO	The Chefz
+workable	vivo-energy	-	Vivo Energy
+workable	zaintech	-	ZainTECH

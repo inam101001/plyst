@@ -1,0 +1,217 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	42dot	KR	42dot
+ashby	airwallex	-	Airwallex
+ashby	beyondsoft	-	Beyondsoft
+ashby	breakmark	-	Breakmark
+ashby	Cape	US	Cape
+ashby	overview	-	Overview Corporation
+ashby	sieve	US	Sieve
+ashby	skymavis	VN	Sky Mavis
+ashby	storyco	VN	StoryCo
+greenhouse	adasiaholdings	-	AnyMind Group
+greenhouse	affiliateup	MY	AffiliateUp
+greenhouse	agency	-	Invisible Agency
+greenhouse	agoda	TH	Agoda
+greenhouse	aperiasolutions	-	Aperia
+greenhouse	appier	TW	Appier
+greenhouse	asteralabs	-	Astera Labs
+greenhouse	avepoint	-	AvePoint
+greenhouse	axon	US	Axon
+greenhouse	binance	-	Binance
+greenhouse	calif	US	Calif
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	castrol	-	Castrol
+greenhouse	colemanresearch	-	VISASQ/COLEMAN
+greenhouse	dmgevents	AE	dmg events
+greenhouse	flexport	-	Flexport
+greenhouse	flodesk	VN	Flodesk
+greenhouse	formlabs	US	Formlabs
+greenhouse	globalenergyallianceforpeopleandplanetgeappllc	-	Global Energy Alliance for People and Planet (Global Energy Alliance) LLC
+greenhouse	hasbro	US	Hasbro
+greenhouse	ibuglobal	-	International Business University (Outside Canada)
+greenhouse	infuse	-	INFUSE
+greenhouse	inmobi	IN	InMobi
+greenhouse	justmarkets	CY	JustMarkets
+greenhouse	lighthouse	-	Lighthouse
+greenhouse	navervietnam	VN	NAVER VIETNAM
+greenhouse	nuitee	-	Nuitée
+greenhouse	ogilvy	-	Ogilvy
+greenhouse	oliverseapac	-	OLIVER Agency - APAC
+greenhouse	opswat	-	OPSWAT
+greenhouse	orderly	VN	Orderly
+greenhouse	peakdesign	-	Peak Design
+greenhouse	portwest	-	Portwest
+greenhouse	purestorage	US	Everpure
+greenhouse	quince	US	Quince
+greenhouse	rightship	VN	RightShip
+greenhouse	rtbhouse	-	RTB House
+greenhouse	simplifynext	SG	SimplifyNext
+greenhouse	sourceability	-	Sourceability
+greenhouse	spacexglobal	-	SpaceX_Global
+greenhouse	stanley1913-us	US	Stanley 1913
+greenhouse	straitsx	-	StraitsX
+greenhouse	teads1	-	Teads
+greenhouse	temus	SG	Temus
+greenhouse	tripledotstudios	-	Tripledot Studios
+greenhouse	ubiquiti	-	Ubiquiti
+greenhouse	unchainedlabs	US	Unchained Labs
+greenhouse	workatbackbase	-	Backbase
+greenhouse	worldquant	-	WorldQuant
+greenhouse	wppmedia	-	WPP Media
+lever	ajax	UA	Ajax Systems
+lever	amanotes	VN	Amanotes
+lever	arcteryx.com	-	ARC'TERYX
+lever	ataccama	-	Ataccama
+lever	cargo-partner	-	cargo-partner
+lever	clovirtualfashion	-	CLO Virtual Fashion
+lever	geocomply-2	VN	GeoComply
+lever	gradion	-	GRADION
+lever	insiderone	-	Insider One
+lever	ircagroup	-	Irca Group
+lever	keyloop	-	Keyloop
+lever	lalamove	-	Lalamove
+lever	lovepop	VN	Lovepop
+lever	repurposeglobal	US	rePurpose Global
+lever	shopback-2	-	ShopBack
+lever	sunstudio	VN	SUN.STUDIO
+lever	tsmg	-	TSMG
+lever	uei	-	Universal Electronics Inc.
+lever	vestiairecollective	FR	Vestiaire Collective
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	adi-recruitment	TH	ADI Group
+manatal	alma-resort	VN	Alma Resort Cam Ranh
+manatal	aplus-consulting-2	KH	Aplus
+manatal	arvionservices	MY	Arvion Services
+manatal	asialocalize	-	Asialocalize
+manatal	assetara-limited	-	Assetara Limited
+manatal	azeus-systems-limited	-	Azeus Systems Limited
+manatal	care-vietnam	VN	CARE International in Vietnam
+manatal	career-focal	SG	Focal Search Pte Ltd
+manatal	career-land-center-2	-	Career Land Center
+manatal	cb-talents	-	CB Talents SP
+manatal	cbtalents-10	-	Velenosi&Meredith
+manatal	cnk-consulting-vietnam	VN	CNK Consulting Vietnam Co., Ltd
+manatal	coder-trove	VN	Coder Trove
+manatal	connect-energy-2	-	Connect Energy
+manatal	consult-group	-	Consult Group
+manatal	cross-border-talents-23	-	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
+manatal	cross-border-talents-7	-	Cross Border Talents
+manatal	dfbooking-recruitement-services	US	Dfbooking Recruitment Services
+manatal	dikshatek-3	VN	Dikshatek
+manatal	dikshavietnam	VN	Dikshatek
+manatal	eiv-education	VN	EIV Internatinal JSC
+manatal	elitez	MY	Elitez Group of Companies
+manatal	elsa-corp	VN	ELSA, Corp
+manatal	eraiasia	VN	ERAI Asia
+manatal	esr-healthcare	US	ESRhealthcare and EXEC STAFF RECRUITERS
+manatal	feazer	-	Feazer
+manatal	fpt-asia-pacific-pte-ltd	SG	FPT Asia Pacific Pte Ltd
+manatal	gear-inc-2	-	Gear Inc
+manatal	getpeopled	NL	PEOPLED.
+manatal	globibo	-	Globibo
+manatal	hiretidal	-	Tidal
+manatal	hk-executive-search	HK	Begin your journey
+manatal	humana	ID	Humana International Group
+manatal	igloo-careers	-	Axinan Pte Ltd
+manatal	inseevietnam	VN	Viet Nam
+manatal	itc-2	CN	ITC
+manatal	itc-worldwide-info	-	ITC WORLDWIDE
+manatal	j-recruit	MY	J-Recruit Recruitment Agency
+manatal	kate-worthington	TH	Kate Worthington
+manatal	kingdeux	HK	King Deux Search & Consulting
+manatal	link-compliance-pte-ltd	-	Link Compliance
+manatal	mekongcapital	VN	Mekong Capital
+manatal	newbridge-	-	Newbridge
+manatal	one-world-global-services	-	One World Global Services
+manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
+manatal	people-profilers-vietnam	VN	People Profilers Vietnam
+manatal	pepperl-fuchs	SG	Pepperl+Fuchs
+manatal	pixelchain	-	PixelChain
+manatal	platformnco	SG	Platform&Co Pte Ltd
+manatal	pragmatike	-	PRAGMATIKE
+manatal	premiernx	PK	Premier NX
+manatal	quintus-search	MY	Quintus Search
+manatal	rgh-global	GB	RGH-Global Limited
+manatal	scg-2	TH	SCG
+manatal	second-talent-4	-	Second Talent
+manatal	shanghai-bsf-human-resources-co-ltd	-	Shanghai BSF Human Resources Co., Ltd
+manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
+manatal	supply-chain-resources-group	CN	Supply Chain Resources Group
+manatal	talent-search	ID	Talent Search Recruitment
+manatal	telus-international	-	Telus International
+manatal	thakral-one-4	-	Thakral One
+manatal	topica	VN	Topica
+manatal	ttukoffer	-	TTUKoffer
+manatal	vtj-education-service-jsc	VN	Matching Program In Vietnam - VTJ EDU.JSC
+manatal	wizetalent	PH	WizeTalent
+personio	cisbox-gmbh	DE	cisbox
+personio	magnolia-international	-	Magnolia International
+personio	manidus	DE	MaNidus Ingenieure GmbH
+personio	oivan-group-oy	-	Oivan Group Oy
+personio	open-mind-technologies	DE	OPEN MIND Technologies
+personio	rrcpowersolutions	DE	RRC power solutions GmbH
+recruitee	alewijnse	NL	ALEWIJNSE
+recruitee	castolin	-	Castolin Eutectic
+recruitee	cloud1	-	Norrin Oy
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	insigniagroup	-	Insignia Group
+recruitee	itviec	VN	ITviec
+recruitee	kuonitumlare	-	Kuoni Tumlare
+recruitee	mesoneer	VN	mesoneer co. ltd.
+recruitee	mgid	-	MGID
+recruitee	onemobility	-	One Mobility
+recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	siouxvn	-	Sioux High Tech Software Ltd.
+recruitee	tgs	-	TransPerfect
+recruitee	wasabit	JP	WASABIT株式会社
+recruitee	yopeso	-	Yopeso Romania SRL
+teamtailor	accesspartnership	-	Access Partnership
+teamtailor	adventus	-	Adventus
+teamtailor	autolivgroup	-	Autoliv Group
+teamtailor	cartrackasiacareerpage	-	Cartrack
+teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
+teamtailor	ecomtradinggroup	-	ECOM Trading
+teamtailor	elsa	-	ELSA
+teamtailor	gbst	GB	GBST
+teamtailor	hirschbednerassociates	-	Hirsch Bedner Associates
+teamtailor	knaufgroup	-	Knauf Group
+teamtailor	picanova	-	The Customization Group
+teamtailor	remotepeople	-	Remote People
+teamtailor	sitecqualitygroup-1740063076	BE	SITEC Quality Group
+teamtailor	vietnamaustraliainternationalschool	VN	Vietnam Australia International School
+teamtailor	zotefoams-1734537268	VN	Zotefoams
+workable	2c2p	-	2C2P
+workable	acclaro	-	Acclaro
+workable	apm-monaco	-	APM Monaco
+workable	avomind	-	Avomind
+workable	caddi	-	CADDi
+workable	cesna-group-2	US	Cesna Recruitment
+workable	codelink	VN	CodeLink
+workable	covergo	-	CoverGo
+workable	cxg	-	CXG
+workable	cxmdirect	-	CXM Direct LLC
+workable	d2mservices	FR	D2M SERVICES
+workable	dfdl	-	DFDL
+workable	envalior	-	Envalior
+workable	epos	MY	EPOS
+workable	fuku	-	Fuku
+workable	fundingsocieties	MY	Funding Societies | Modalku Group
+workable	gotymex	VN	GoTymeX
+workable	hextrust	-	Hex Trust
+workable	iglooinsure	VN	Igloo
+workable	intellecthq	-	Intellect
+workable	luxasia	-	LUXASIA
+workable	mag-international	-	MAG (Mines Advisory Group)
+workable	maker-lab	-	Maker Lab
+workable	minderacraft	-	Mindera
+workable	momos	VN	Momos
+workable	nextern	CR	Nextern
+workable	optisigns-inc	VN	OptiSigns Inc.
+workable	qodeworld	VN	Qode
+workable	rentokil-initial	-	Rentokil Initial
+workable	sapigroup	VN	SAPI
+workable	seadev	VN	Seadev
+workable	torqcommodities	IN	TORQCOMMODITIES
+workable	two95-international-inc-3	MY	Two95 International Inc.

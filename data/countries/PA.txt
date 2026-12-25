@@ -1,0 +1,130 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+ashby	aghanim	PT	Aghanim
+ashby	breakmark	-	Breakmark
+ashby	clickhouse	-	ClickHouse
+ashby	codex	-	Codex
+ashby	devsavant	-	DevSavant Inc.
+ashby	empirical	-	Empirical
+ashby	every-io	US	Every.io
+ashby	oden-technologies	US	Oden Technologies
+greenhouse	admios	-	Admios Jobs
+greenhouse	alnylampharmaceuticals	US	Alnylam Pharmaceuticals
+greenhouse	arionkoder	-	Arionkoder
+greenhouse	aspenviewtech	AR	Aspenview Technology Partners
+greenhouse	assuresoften	BO	AssureSoft
+greenhouse	binance	-	Binance
+greenhouse	canonical	-	Canonical
+greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+greenhouse	clara	-	Clara
+greenhouse	cleartelligence	US	Cleartelligence
+greenhouse	cloudbeds	-	Cloudbeds
+greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
+greenhouse	coderoad	-	CodeRoad
+greenhouse	crescent	US	Crescent
+greenhouse	dataiku	US	Dataiku
+greenhouse	edb	-	EDB
+greenhouse	encora10	-	Encora
+greenhouse	energyexemplarllc	IN	Energy Exemplar
+greenhouse	eqtcorporation	US	EQT Corporation
+greenhouse	factored	-	Factored
+greenhouse	familypet	-	Family Pet Clinic (all locations)
+greenhouse	faropoint	US	Faropoint
+greenhouse	federalitconsultingfeditc	US	Federal IT Consulting (FEDITC)
+greenhouse	futurhealth	US	Futurhealth
+greenhouse	helpinghandsfamily	US	Helping Hands Family
+greenhouse	homeward	US	Homeward
+greenhouse	housebuyersofamerica	US	House Buyers of America
+greenhouse	infuse	-	INFUSE
+greenhouse	invgate	-	InvGate
+greenhouse	langanengineeringandenvironmentalservicesllc	US	Langan Engineering & Environmental Services
+greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
+greenhouse	liveloveadele	GB	Live, Love, Adele
+greenhouse	lumimeds	US	Lumimeds
+greenhouse	methodco	US	Method Co.
+greenhouse	metropublicadjustment	US	Metro Public Adjustment
+greenhouse	miqdigital	-	MiQ Digital
+greenhouse	monks	-	Monks
+greenhouse	monsterenergy	US	Monster Energy
+greenhouse	netskope	-	Netskope
+greenhouse	nix	UA	N-iX
+greenhouse	nortal	US	Nortal
+greenhouse	nscaleoperationsukltd	US	Nscale
+greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
+greenhouse	oliver	GB	OLIVER Agency
+greenhouse	ordergroove	US	Ordergroove
+greenhouse	perform-careers	-	Total Performance Consulting
+greenhouse	philliesbaseballoperations	-	Philadelphia Phillies - Baseball Operations
+greenhouse	planitroillc	US	PlanITROI LLC
+greenhouse	plative	CA	Plative
+greenhouse	privateidentity	US	Private Identity
+greenhouse	remotepeople	-	Remote People
+greenhouse	rubrik	-	Rubrik Job Board
+greenhouse	sezzle	-	Sezzle
+greenhouse	sourceability	-	Sourceability
+greenhouse	sportygroup	-	Sporty Group
+greenhouse	staged	-	KKR
+greenhouse	stripe	-	Stripe
+greenhouse	telnyx54	-	Telnyx
+greenhouse	thoropass	US	Thoropass
+greenhouse	toloka	US	Toloka
+greenhouse	transformationalhealthnetworkinc	US	Transformational Health Network, Inc.
+greenhouse	unispace	-	Unispace
+greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	veriff	US	Veriff
+greenhouse	warburgpincusllc	-	Warburg Pincus LLC
+greenhouse	welearn	-	WeLearn
+greenhouse	xebialatam	-	LATAM
+greenhouse	yalochatinc	MX	Yalo Inc.
+lever	aleph	-	Aleph
+lever	anotherco	MX	another
+lever	ircagroup	-	Irca Group
+lever	payjoy	-	PayJoy
+lever	redsox	US	Boston Red Sox
+lever	zartis	IE	Zartis
+manatal	-black-pen-recruitment	-	Black Pen Recruitment
+manatal	acierta-headhunter	CO	ACIERTA HEADHUNTER
+manatal	affinity-travels	US	Affinity Travels
+manatal	assetara-limited	-	Assetara Limited
+manatal	ataraxismgmt	-	Ataraxis
+manatal	cakum-global	PG	Cakum Global
+manatal	destinytravel	-	Destinytravel
+manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
+manatal	elevationtravelpartners	-	Genovaire Travel Group
+manatal	fh-collective	-	FH Collective Academy
+manatal	getaway-travel-agency	US	Getaway Travel Agency
+manatal	hiretidal	-	Tidal
+manatal	hjbtravels	US	Hjbtravels
+manatal	inspired-2	US	Inspired
+manatal	keppri	-	Keppri
+manatal	kim-luxe-travel	-	Kim Luxe Travel
+manatal	lighthouse-medical-staffing-3	US	Lighthouse Medical Staffing
+manatal	live-the-dash-travel	-	Live the Dash Travel
+manatal	manatal-264	-	Prestige Travel Agency by Mich
+manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
+manatal	nearshore-business-solutions	CO	Nearshore Business Solutions
+manatal	netpartners-international	-	NetPartners International
+manatal	nordicrecruiters	-	Nordicrecruiters
+manatal	people-working	PA	People Working
+manatal	pwc-panama-2	PA	People Working Panamá
+manatal	rudybtravel	US	Rudybtravel
+manatal	slctrade	GT	SLC TRADE
+manatal	sostrabajo	PR	SOS Trabajo
+manatal	sweet-carolina-travels	-	Sweet Carolina Travels
+manatal	tmapp-jobs	CO	T-mapp Jobs
+manatal	true-adventure-travel	US	True Adventure Travel
+manatal	we-are-tims	-	We are Tims
+manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
+recruitee	eworgmbh	-	EWOR GmbH
+recruitee	rebootmonkey	-	RM Staffing B.V.
+teamtailor	atrevia	-	ATREVIA
+teamtailor	global66	CL	Global66
+teamtailor	inhaus	-	INHAUS
+teamtailor	periferiait	CO	Periferia IT
+teamtailor	sperton	-	Sperton Global AS
+workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	control-risks-6	-	Control Risks
+workable	cxg	-	CXG
+workable	marathon-talent	CO	Marathon Talent
+workable	visit	-	Visit.org
