@@ -93,10 +93,10 @@ These pages can be read as not allowing what plyst does with a person's subscrip
 
 ## Writing and applying
 
-- Nothing is invented in a CV or a letter. Every sentence about the person rests on a fact they confirmed, and plain code checks that. No proof is asked of the person.
+- Nothing is invented in a CV or a letter. Every sentence an AI writes about the person rests on a fact they confirmed, and plain code checks that. No proof is asked of the person: what they type or edit is theirs, and plyst never flags it or blocks saving, printing or sending because of it.
 - plyst offers all four AIs for writing. A release waits until Claude invents nothing in the test letters (`scripts/test-letters.ts`). Google and Grok are tested as far as their free plans allow, so they may be offered untested. ChatGPT needs a paid plan or a key and is offered untested.
 - An application's CV and letter are written on its own page. Names, employers, job titles, dates and skills are copied from the facts by code; the AI writes the sentences and translates.
-- A sentence is unfinished, and blocks the PDF, while it links no fact, or an AI's sentence holds a number its facts do not state or something the ad asks for that no fact holds. plyst asks whether the person has that thing; only their yes adds it.
+- An AI's sentence the person has not edited is unfinished, and blocks the PDF, while it links no fact, or holds a number its facts do not state or something the ad asks for that no fact holds. plyst asks whether the person has that thing; only their yes adds it.
 - What plyst can check in plain code is those links, numbers and demanded words. The list of demanded things comes from the AI's own answer, and only numbers written in digits are caught, so "five years" passes. It cannot tell whether a sentence says more than its facts in other ways, so the person reads before sending. The test letters measure that remaining risk.
 - Photo, date of birth and length follow the job's country (`src/shared/customs.ts`) and each can be changed. Nationality, a letter sentence saved as a fact, and a work permit for another country are left out of a CV unless the person ticks them. The date of birth is never sent to an AI.
 - A CV's PDF is one column of real text in the computer's own Arabic and Devanagari fonts, because the bundled ones lose letters when the text is read out of the file. A few PDF readers, among them the one plyst reads CVs with, still lose marks in Devanagari text.

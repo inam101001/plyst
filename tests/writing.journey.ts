@@ -1,6 +1,6 @@
 // An application's CV and letter in the built window. Intent, from the ask for it: "Every sentence
-// links to the facts it uses; a sentence with none is not shown as finished", "The app asks when
-// something important is missing", "The person can edit every word, and a reply such as \"shorter,
+// links to the facts it uses; a sentence with none is not shown as finished" for what an AI writes, and
+// no proof of what the person writes themselves; "The app asks when something important is missing", "The person can edit every word, and a reply such as \"shorter,
 // please\" marks what changed", "PDFs come from the app's own print function"; and the checks "an ad
 // that demands a skill the person lacks never puts it into the CV", "a CV prints correctly in Latin,
 // Arabic, Hindi and Japanese script, one and two pages long, and its text can be selected and read by
@@ -112,7 +112,7 @@ const hasArabic = (text: string, words: string) => {
 };
 const box = (page: Page, act: string) => page.locator(`[data-act="${act}"]:is(input, select)`);
 
-test("by hand, without an AI: a sentence needs a fact, the country's custom can be changed, and leaving keeps it all", { timeout: 120_000 }, async () => {
+test("by hand, without an AI: the person's own words need no proof, the country's custom can be changed, and leaving keeps it all", { timeout: 120_000 }, async () => {
   const made = prepare(latin);
   let { app, page } = await write(made);
   const typed = "Ich leite seit 2021 das Lager bei Havelmann Logistik.";
@@ -130,12 +130,10 @@ test("by hand, without an AI: a sentence needs a fact, the country's custom can 
     const summary = page.locator(".sen").first();
     await summary.locator("textarea").fill(typed);
     await summary.locator("textarea").blur();
-    await summary.getByText(say("write.noFact")).waitFor();
-    assert.equal(await page.locator('[data-act="w:pdf:file"]').isDisabled(), true);
-    await shot(page, "writing-unfinished");
-    await summary.locator("select").selectOption(made.facts["job Lagerleiter"]!);
-    assert.equal(await summary.getByText(say("write.noFact")).count(), 0);
+    assert.equal(await page.locator(".sen.open").count(), 0);
     assert.equal(await page.locator('[data-act="w:pdf:file"]').isDisabled(), false);
+    await summary.locator("select").selectOption(made.facts["job Lagerleiter"]!);
+    await summary.locator(".linked li").filter({ hasText: "Havelmann" }).waitFor();
 
     const sideways = join(made.folder, "portrait.jpg");
     await sidewaysPhoto(app, sideways);
@@ -173,13 +171,7 @@ test("by hand, without an AI: a sentence needs a fact, the country's custom can 
     await press(page, "w:tab:letter");
     const reason = "Die Stelle bei Kranich Versand reizt mich.";
     assert.equal(await page.locator(".sen textarea").inputValue(), reason);
-    // The sentence becomes a fact of the person's own, which finishes the letter and stays off the CV.
-    await page.getByRole("button", { name: say("write.newFact"), exact: true }).click();
-    await page.locator(".linked li").filter({ hasText: "Die Stelle" }).waitFor();
     assert.ok(has((await print(app, page, made, "by-hand-letter")).text, reason));
-    await press(page, "w:tab:cv");
-    assert.equal(await page.locator(".used").filter({ has: page.locator(`[value="${reason}"]`) }).locator('input[type="checkbox"]').isChecked(), false);
-    assert.ok(!has((await print(app, page, made, "by-hand-after")).text, reason));
     const kinds = await page.evaluate(async () => (await window.plystHost.applications("view")).entries!.map((entry) => entry.kind));
     assert.deepEqual(kinds.filter((kind) => kind === "draft" || kind === "photo"), []);
     await press(page, "w:tab:letter");
@@ -229,12 +221,17 @@ test("a skill the ad demands and the person lacks is asked about and kept out, a
         return new Response(events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join(""));
       };
     });
+    const reason = "The job at Lumen Freight appeals to me.";
     const answer = (summary: string[]) => ({
       language: "en",
       // fact-5 is the first job.
       summary: summary.map((text) => ({ text, facts: ["fact-5"] })),
       duties: [],
-      letter: { subject: "Warehouse lead", greeting: "Dear hiring team,", paragraphs: [[{ text: "I am applying to lead your warehouse.", facts: ["fact-5"] }]], closing: "Kind regards" },
+      letter: {
+        subject: "Warehouse lead", greeting: "Dear hiring team,",
+        paragraphs: [[{ text: "I am applying to lead your warehouse.", facts: ["fact-5"] }, { text: reason, facts: [] }]],
+        closing: "Kind regards",
+      },
       wording: [],
       headings: { summary: "Profile", experience: "Experience", education: "Education", skills: "Skills", languages: "Languages", certificates: "Certificates", other: "Other", born: "Born" },
       asks: ["Six Sigma"],
@@ -278,10 +275,17 @@ test("a skill the ad demands and the person lacks is asked about and kept out, a
     assert.deepEqual(asked.not_in_facts, ["Six Sigma"]);
     assert.ok(!sent.at(-1)!.includes(latin.birth));
     await press(page, "w:tab:letter");
+    await page.getByText(say("write.noFact")).waitFor();
+    assert.equal(await page.locator('[data-act="w:pdf:file"]').isDisabled(), true);
+    await shot(page, "writing-unfinished");
+    // The sentence becomes a fact of the person's own, which finishes the letter and stays off the CV.
+    await page.getByRole("button", { name: say("write.newFact"), exact: true }).click();
+    await page.locator(".linked li").filter({ hasText: "appeals" }).waitFor();
     const letter = await print(app, page, made, "letter");
     assert.equal(letter.pages, 1);
     for (const words of [person.name, person.email, "Lumen Freight", "Warehouse lead", "Dear hiring team,", "I am applying to lead your warehouse.", "Kind regards"]) assert.ok(has(letter.text, words), words);
     await press(page, "w:tab:cv");
+    assert.equal(await page.locator(".used").filter({ has: page.locator(`[value="${reason}"]`) }).locator('input[type="checkbox"]').isChecked(), false);
     await press(page, "w:undo");
     assert.equal(await page.locator(".sen textarea").first().inputValue(), lead);
 

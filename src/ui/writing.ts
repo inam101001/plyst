@@ -1,5 +1,5 @@
 // One application's CV and letter. Every word can be typed over; each sentence shows the facts it
-// rests on, and one without them is marked unfinished.
+// rests on, and an AI's sentence without them is marked unfinished.
 import type { Writing, WritingReply } from "../writing-ipc.ts";
 import { AIS, type AiId } from "../ai/types.ts";
 import { CODES, countryName } from "../shared/countries.ts";
@@ -236,7 +236,7 @@ export function writingScreen(call: WritingCall, addFact: AddFact, redraw: () =>
   function sentenceRow(d: Draw, one: Sentence, data: Writing): string {
     const { t } = d;
     const { draft, facts } = data;
-    const wrong = one.text.trim() ? problem(draft, one, facts) : "noFact";
+    const wrong = one.text.trim() ? problem(draft, one, facts) : null;
     const marked = draft.change?.marked.includes(one.id);
     const chips = one.facts.flatMap((id) => facts.filter((fact) => fact.id === id)).map((fact) =>
       `<li><bdi>${esc(factLabel(fact))}</bdi>${button(`w:unlink:${one.id}:${fact.id}`, icon("no"), "round", named(t("write.unlink", { fact: factLabel(fact) })))}</li>`).join("");
@@ -246,7 +246,7 @@ export function writingScreen(call: WritingCall, addFact: AddFact, redraw: () =>
 <textarea data-act="w:s:${one.id}" rows="2" dir="auto" aria-label="${esc(t("write.sentence"))}" ${busy() ? "disabled" : ""}>${esc(one.text)}</textarea>
 <div class="under">${marked ? `<b class="mark-new">${esc(t("write.changed"))}</b>` : ""}${wrong ? `<span class="why">${esc(t(`write.${wrong}`))}</span>` : ""}<ul class="linked" aria-label="${esc(t("write.facts"))}">${chips}</ul>
 <select data-act="w:link:${one.id}" aria-label="${esc(t("write.link"))}"><option value="">${esc(t("write.link"))}</option>${others}</select>
-${wrong === "noFact" && one.text.trim() ? button(`w:newfact:${one.id}`, esc(t("write.newFact")), "outline") : ""}${button(`w:del:${one.id}`, esc(t("write.delete")), "text")}</div></li>`;
+${wrong === "noFact" ? button(`w:newfact:${one.id}`, esc(t("write.newFact")), "outline") : ""}${button(`w:del:${one.id}`, esc(t("write.delete")), "text")}</div></li>`;
   }
 
   const rows = (d: Draw, list: Sentence[], data: Writing, add: string) =>

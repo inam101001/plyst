@@ -1,7 +1,7 @@
-// A CV and a letter for one job, and the plain checks that keep invented words out of them. Names,
-// employers, dates and skills are copied from the person's confirmed facts by this code; only the
-// sentences are free words, and each has to name the facts it rests on. The window and the main
-// process both read this.
+// A CV and a letter for one job, and the plain checks that keep an AI's invented words out of them.
+// Names, employers, dates and skills are copied from the person's confirmed facts by this code; only the
+// sentences are free words, and each of an AI's has to name the facts it rests on. What the person types
+// is theirs: nothing here questions it. The window and the main process both read this.
 import { custom } from "./customs.ts";
 import { documentWords, SECTIONS, type Section } from "./document-words.ts";
 import { type Fact, type FactType, PARTS, plain, type Values } from "./facts.ts";
@@ -125,6 +125,7 @@ export const unheld = (draft: Draft, facts: Fact[]): string[] =>
 
 /** Why a sentence is not finished, or `null`. */
 export function problem(draft: Draft, one: Sentence, facts: Fact[]): Problem | null {
+  if (one.by === "person") return null;
   const linked = facts.filter((fact) => one.facts.includes(fact.id));
   if (!linked.length) return "noFact";
   if (one.by !== "ai") return null;

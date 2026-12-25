@@ -107,6 +107,16 @@ test("a subject, greeting, closing or heading with a number or a demanded skill 
   assert.equal(titled.letter.subject, "Bewerbung: Leitung Lager");
 });
 
+// From the ask: a person is never made to prove to plyst what they write about themselves.
+test("what the person typed is not questioned, whatever it claims and whether or not it names a fact", () => {
+  const typed = draft();
+  typed.missing = [{ term: "Six Sigma" }];
+  const claim = "Ich habe 12 Jahre Erfahrung mit Six Sigma.";
+  assert.equal(problem(typed, { id: "a", text: claim, facts: [], by: "person" }, facts), null);
+  assert.equal(problem(typed, { id: "b", text: claim, facts: ["j"], by: "person" }, facts), null);
+  assert.equal(problem(typed, { id: "c", text: claim, facts: ["j"], by: "ai" }, facts), "number");
+});
+
 test("the same duty under two jobs stays two sentences, each with its own fact", () => {
   const twice = draft();
   const text = "Die jährliche Inventur vorbereitet.";
