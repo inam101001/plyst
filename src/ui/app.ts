@@ -14,7 +14,7 @@ import { aiBar, aiView, cardPlace, helperName, helperState, type AiState } from 
 import { dashboard, dashboardBar } from "./dashboard.ts";
 import { backupsScreen } from "./backups.ts";
 import { formFields, formPage, jobPage, type Pages, results, searchPage } from "./pages.ts";
-import { searchScreen } from "./search.ts";
+import { findScreen } from "./find.ts";
 import type { SearchAnswer } from "../jobs/ipc.ts";
 import { button, esc, icon, named, type Draw } from "./html.ts";
 import { asTheme, chosen, makeWish, newLook, remember, worn, type AskAi } from "./look.ts";
@@ -33,7 +33,7 @@ declare global {
       backups(action: string, value?: string, more?: string): Promise<Answer>;
       applications(action: string, value?: Record<string, string>): Promise<Reply>;
       onShowJob(show: (job: string) => void): void;
-      search(action: string, value?: string, most?: number): Promise<SearchAnswer>;
+      find(action: string, value?: string, most?: number): Promise<SearchAnswer>;
     };
     /** Where the parts that keep jobs and connect an AI hand the window what to draw. */
     plyst: { show(model: Model, askAi?: AskAi): void };
@@ -256,7 +256,7 @@ function render(): void {
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const key = focused?.dataset.act;
   const inBackups = focused !== null && backups.node.contains(focused);
-  const inFinding = focused !== null && searching.node.contains(focused);
+  const inFinding = focused !== null && finding.node.contains(focused);
   const writes = (e: Element | null | undefined): e is HTMLInputElement | HTMLTextAreaElement =>
     (e instanceof HTMLInputElement && e.type !== "range") || e instanceof HTMLTextAreaElement;
   const caret = writes(focused) ? focused.selectionStart : null;
@@ -318,12 +318,12 @@ function render(): void {
     slot.replaceWith(backups.node);
     drawBackups();
   }
-  const finding = document.querySelector("[data-find]");
-  if (finding) {
-    finding.replaceWith(searching.node);
-    drawSearch();
+  const found = document.querySelector("[data-find]");
+  if (found) {
+    found.replaceWith(finding.node);
+    drawFind();
   }
-  searching.shown(onFind());
+  finding.shown(onFind());
 
   document.querySelectorAll<HTMLElement>("[data-scroll]").forEach((e) => { e.scrollTop = scrolled.get(e.dataset.scroll) ?? 0; });
   if (reading) document.querySelector<HTMLElement>(`[data-scroll="${CSS.escape(reading)}"]`)?.focus({ preventScroll: true });
@@ -354,15 +354,15 @@ function render(): void {
   sun.setMusic(settings.music);
 }
 
-const searching = searchScreen(window.plystHost.search, () => {
+const finding = findScreen(window.plystHost.find, () => {
   if (composing || pressed) held = true;
-  else drawSearch();
+  else drawFind();
 });
 const onFind = () => !page && view === "dash" && !pages.open && pages.sheet === "find";
-function drawSearch(): void {
+function drawFind(): void {
   const tag = language();
   const f = formats(tag, host.locale);
-  searching.draw({ t: words(tag, f.number), ...f }, tag);
+  finding.draw({ t: words(tag, f.number), ...f }, tag);
 }
 
 /** A new theme fades in; with reduced motion it cuts. */

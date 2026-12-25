@@ -193,7 +193,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     open: (value) => shell.openExternal(webAddress(value)),
   };
 
-  ipcMain.handle("search", async (event, name: unknown, value: unknown, most: unknown): Promise<SearchAnswer> => {
+  ipcMain.handle("find", async (event, name: unknown, value: unknown, most: unknown): Promise<SearchAnswer> => {
     // Only plyst's own page is ever loaded; nothing else may reach the data.
     if (!windows().some((window) => window.webContents === event.sender)) throw new Error("Not allowed");
     const action = typeof name === "string" && Object.hasOwn(actions, name) ? actions[name] : undefined;

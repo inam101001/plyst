@@ -1,4 +1,4 @@
-// Drives the built window's Search page as a person would. Intent, from the ask for job sources:
+// Drives the built window's Find jobs page as a person would. Intent, from the ask for job sources:
 // "plyst searches only where, and for what, the person chose", "plyst shows the employer's country", "nothing is chosen for them, and they
 // can change it any time", it "follows single employers; takes a pasted link", "each source is named
 // as it asks" and "a source that is down never stops the others". Run `npm run build` first.
@@ -61,14 +61,14 @@ async function open(folder = profile(), down: string[] = []): Promise<{ app: Ele
     load("node:module").syncBuiltinESMExports();
   }, [ANSWERS, down] as const);
   const page = await app.firstWindow();
-  await page.locator('[data-act="search"]').click();
+  await page.locator('[data-act="find"]').click();
   await key(page, "start").waitFor();
   return { app, page };
 }
 
 const key = (page: Page, name: string) => page.locator(`[data-key="${name}"]`);
 const asked = (app: ElectronApplication) => app.evaluate(() => (globalThis as unknown as { asked: string[] }).asked);
-const results = (page: Page) => page.locator(".search .results li");
+const results = (page: Page) => page.locator(".find .results li");
 
 async function shot(page: Page, name: string): Promise<void> {
   const folder = process.env.PLYST_SHOTS;
@@ -78,7 +78,7 @@ async function shot(page: Page, name: string): Promise<void> {
 }
 
 async function follow(page: Page, address: string): Promise<void> {
-  const form = page.locator(".search form").nth(2);
+  const form = page.locator(".find form").nth(2);
   await form.locator("input").fill(address);
   await form.locator("button").click();
 }
@@ -100,12 +100,12 @@ async function searchNow(page: Page): Promise<void> {
 test("nothing is ticked and nothing is asked until the person has chosen", async () => {
   const { app, page } = await open();
   try {
-    assert.equal(await page.locator(".search input:checked").count(), 0);
+    assert.equal(await page.locator(".find input:checked").count(), 0);
     assert.equal(await key(page, "start").isDisabled(), true);
     await key(page, "mode:onSite").check();
     await key(page, "anyTitle").check();
     // A kind of work and a title, but no country yet.
-    await page.getByText(en["search.need.countries"]).waitFor();
+    await page.getByText(en["find.need.countries"]).waitFor();
     assert.equal(await key(page, "start").isDisabled(), true);
     assert.deepEqual(await asked(app), []);
     await shot(page, "search-nothing-chosen");
@@ -123,8 +123,8 @@ test("a choice shows the jobs that fit it, names their source, and is still ther
     await page.locator('[data-key^="unfollow:"]').waitFor();
     await searchNow(page);
     const netherlands = () => results(page).filter({ hasText: "Account Executive, Netherlands Public Sector" });
-    await netherlands().getByText(en["search.notFromHome"].replace("{country}", "Portugal")).waitFor();
-    await netherlands().getByText(en["search.ownPage"].replace("{name}", "Greenhouse")).waitFor();
+    await netherlands().getByText(en["find.notFromHome"].replace("{country}", "Portugal")).waitFor();
+    await netherlands().getByText(en["find.ownPage"].replace("{name}", "Greenhouse")).waitFor();
     assert.equal(await results(page).filter({ hasText: "Remote, United Kingdom" }).count(), 0);
     await page.getByText("Remote jobs from Himalayas.").first().waitFor();
     await shot(page, "search-results");
@@ -155,7 +155,7 @@ test("an ad from a country's own employers says where the employer hires", async
     await key(page, "anyTitle").check();
     await searchNow(page);
     const york = results(page).filter({ hasText: "Backend Software Engineer - Application Development" });
-    await york.getByText(en["search.employerIn"].replace("{country}", "United States")).waitFor();
+    await york.getByText(en["find.employerIn"].replace("{country}", "United States")).waitFor();
     await shot(page, "search-employer-country");
   } finally {
     await app.close();
@@ -169,8 +169,8 @@ test("a source that is down is named and the others are still shown", async () =
     await follow(page, "https://job-boards.greenhouse.io/gitlab");
     await page.locator('[data-key^="unfollow:"]').waitFor();
     await searchNow(page);
-    await page.locator(".search details summary").click();
-    assert.match(await page.locator(".search details li").innerText(), /^Himalayas: /);
+    await page.locator(".find details summary").click();
+    assert.match(await page.locator(".find details li").innerText(), /^Himalayas: /);
     await results(page).filter({ hasText: "Account Executive, Netherlands Public Sector" }).waitFor();
     await shot(page, "search-source-down");
   } finally {
@@ -181,19 +181,16 @@ test("a source that is down is named and the others are still shown", async () =
 test("a pasted link is read from the employer's feed, and one to LinkedIn is kept without asking it", async () => {
   const { app, page } = await open();
   try {
-    // The bar's button leads to the box.
-    await page.locator('[data-act="today"]').click();
-    await page.locator('[data-act="add"]').click();
-    const box = key(page, "entry:" + en["search.link"]);
+    const box = key(page, "entry:" + en["find.link"]);
     await box.fill("https://job-boards.greenhouse.io/gitlab/jobs/8985068002");
     await page.keyboard.press("Enter");
     await page.getByRole("button", { name: "Account Executive, Netherlands Public Sector", exact: true }).waitFor();
     await box.fill("https://www.linkedin.com/jobs/view/4012345678");
     await page.keyboard.press("Enter");
-    await page.getByText(en["search.unreadLink"]).waitFor();
+    await page.getByText(en["find.unreadLink"]).waitFor();
     assert.deepEqual((await asked(app)).filter((url) => url.includes("linkedin")), []);
     await follow(page, "https://example.com/careers");
-    await page.getByRole("alert").getByText(en["search.problem.notEmployer"]).waitFor();
+    await page.getByRole("alert").getByText(en["find.problem.notEmployer"]).waitFor();
     await shot(page, "search-links");
   } finally {
     await app.close();

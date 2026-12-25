@@ -1,4 +1,4 @@
-// The Search page: what to look for, what was found, pasted links and followed employers. Like the
+// The Find jobs page: what to look for, what was found, pasted links and followed employers. Like the
 // Backups page its element outlives the window's redraws, so what is half typed stays typed.
 import type { SearchAnswer } from "../jobs/ipc.ts";
 import type { Formats } from "../shared/format.ts";
@@ -14,8 +14,8 @@ type Ask = (action: string, value?: string, most?: number) => Promise<SearchAnsw
 const PROBLEMS = ["notAnAddress", "notEmployer", "unread", "already"];
 const STEP = 100;
 
-export function searchScreen(ask: Ask, redraw: () => void) {
-  const node = classed(make("div"), "search pane");
+export function findScreen(ask: Ask, redraw: () => void) {
+  const node = classed(make("div"), "find pane");
   let answer: SearchAnswer | null = null;
   // Kept apart from the answer, so that a second tick does not undo one still on its way.
   let choice: Choice | null = null;
@@ -25,7 +25,6 @@ export function searchScreen(ask: Ask, redraw: () => void) {
   let most = STEP;
   let visible = false;
   let timer = 0;
-  let wantsLink = false;
   let built = "";
   let fill: (say: Say, tag: string) => void = () => {};
 
@@ -115,19 +114,19 @@ export function searchScreen(ask: Ask, redraw: () => void) {
     };
     const chip = (name: string, key: string, run: () => void) => {
       const element = press(`${name} ×`, key, run, "outline");
-      element.ariaLabel = element.title = t("search.remove", { name });
+      element.ariaLabel = element.title = t("find.remove", { name });
       return element;
     };
     const group = (title: string, ...children: Node[]) => classed(make("fieldset", "", make("legend", title), ...children), "group-of");
 
     const modes = (["onSite", "hybrid", "remote"] as const).map((mode) =>
-      [mode, tick("checkbox", t(`search.${mode}`), `mode:${mode}`, (on) => choose({ [mode]: on }))] as const);
+      [mode, tick("checkbox", t(`find.${mode}`), `mode:${mode}`, (on) => choose({ [mode]: on }))] as const);
 
     const places = (field: "countries" | "remoteFrom", title: string) => {
       const listed = (): string[] => (Array.isArray(choice![field]) ? (choice![field] as string[]) : []);
-      const world = tick("radio", t("search.world"), `${field}:world`, () => choose({ [field]: "world" }));
-      const some = tick("radio", t("search.some"), `${field}:some`, () => choose({ [field]: listed() }));
-      const select = countrySelect(t("search.addCountry"), `${field}:add`, t("search.addCountry"), (code) => {
+      const world = tick("radio", t("find.world"), `${field}:world`, () => choose({ [field]: "world" }));
+      const some = tick("radio", t("find.some"), `${field}:some`, () => choose({ [field]: listed() }));
+      const select = countrySelect(t("find.addCountry"), `${field}:add`, t("find.addCountry"), (code) => {
         if (code) choose({ [field]: [...listed(), code].sort() });
         select.value = "";
       });
@@ -149,17 +148,17 @@ export function searchScreen(ask: Ask, redraw: () => void) {
         },
       };
     };
-    const countries = places("countries", t("search.countries"));
-    const remoteFrom = places("remoteFrom", t("search.remoteFrom"));
-    const home = countrySelect(t("search.home"), "home", t("search.homeNone"), (code) => choose({ home: code || null }));
-    const homeGroup = group(t("search.home"), home);
+    const countries = places("countries", t("find.countries"));
+    const remoteFrom = places("remoteFrom", t("find.remoteFrom"));
+    const home = countrySelect(t("find.home"), "home", t("find.homeNone"), (code) => choose({ home: code || null }));
+    const homeGroup = group(t("find.home"), home);
 
-    const title = entry(t("search.titles"), t("search.titleHint"), t("search.add"), (value) => {
+    const title = entry(t("find.titles"), t("find.titleHint"), t("find.add"), (value) => {
       choose({ titles: [...new Set([...choice!.titles, value])] });
       return true;
     });
     const titles = part("chips");
-    const anyTitle = tick("checkbox", t("search.anyTitle"), "anyTitle", (on) => choose({ anyTitle: on }));
+    const anyTitle = tick("checkbox", t("find.anyTitle"), "anyTitle", (on) => choose({ anyTitle: on }));
 
     const run = part("go-row");
     const problem = classed(make("p"), "notice warning");
@@ -168,20 +167,20 @@ export function searchScreen(ask: Ask, redraw: () => void) {
     status.element.role = "status";
     const results = part("results");
 
-    const link = entry(t("search.link"), t("search.linkHint"), t("search.add"), async (value) => !(await act("addLink", value)).problem);
+    const link = entry(t("find.link"), t("find.linkHint"), t("find.add"), async (value) => !(await act("addLink", value)).problem);
     const links = part();
-    const follow = entry(t("search.follow"), t("search.followHint"), t("search.followButton"), async (value) => !(await act("follow", value)).problem);
+    const follow = entry(t("find.follow"), t("find.followHint"), t("find.followButton"), async (value) => !(await act("follow", value)).problem);
     const follows = part();
     const sources = part("sources");
 
     node.replaceChildren(
-      make("h1", t("search.title")),
-      group(t("search.kind"), classed(make("div", "", ...modes.map(([, one]) => one.label)), "ticks")),
+      make("h1", t("find.title")),
+      group(t("find.kind"), classed(make("div", "", ...modes.map(([, one]) => one.label)), "ticks")),
       countries.box, remoteFrom.box, homeGroup,
-      group(t("search.titles"), title.form, titles.element, anyTitle.label),
+      group(t("find.titles"), title.form, titles.element, anyTitle.label),
       problem, run.element, status.element, results.element,
-      make("h2", t("search.link")), link.form, links.element,
-      make("h2", t("search.follow")), follow.form, follows.element,
+      make("h2", t("find.link")), link.form, links.element,
+      make("h2", t("find.follow")), follow.form, follows.element,
       sources.element,
     );
 
@@ -204,70 +203,70 @@ export function searchScreen(ask: Ask, redraw: () => void) {
 
       const wrong = answer.problem;
       problem.hidden = !wrong;
-      problem.textContent = !wrong ? "" : PROBLEMS.includes(wrong) ? t(`search.problem.${wrong}` as Key) : said(t, wrong);
+      problem.textContent = !wrong ? "" : PROBLEMS.includes(wrong) ? t(`find.problem.${wrong}` as Key) : said(t, wrong);
 
       const needed = missing(choice);
       run.draw([running, needed], () => [
-        running ? press(t("search.stop"), "stop", () => void act("stop"))
-          : Object.assign(press(t("search.start"), "start", () => void act("start"), "fill"), { disabled: needed.length > 0 }),
-        ...needed.map((one) => classed(make("span", t(`search.need.${one}`)), "hint")),
+        running ? press(t("find.stop"), "stop", () => void act("stop"))
+          : Object.assign(press(t("find.start"), "start", () => void act("start"), "fill"), { disabled: needed.length > 0 }),
+        ...needed.map((one) => classed(make("span", t(`find.need.${one}`)), "hint")),
       ]);
 
       status.draw([running, report && [report.read, report.total, report.remaining, report.stopped, report.failures]], () => {
-        if (!report) return [running ? make("p", t("search.searching")) : null];
-        const counted = report.total ? t("search.read", { read: report.read, total: report.total }) : "";
-        const lines = running ? [t("search.searching"), counted]
-          : [counted, report.stopped === "time" ? t("search.stoppedTime") : report.stopped === "person" ? t("search.stoppedPerson") : "",
-              report.remaining ? t("search.left", { n: report.remaining }) : ""];
+        if (!report) return [running ? make("p", t("find.searching")) : null];
+        const counted = report.total ? t("find.read", { read: report.read, total: report.total }) : "";
+        const lines = running ? [t("find.searching"), counted]
+          : [counted, report.stopped === "time" ? t("find.stoppedTime") : report.stopped === "person" ? t("find.stoppedPerson") : "",
+              report.remaining ? t("find.left", { n: report.remaining }) : ""];
         const failures = report.failures.map((one) => make("li", "", own(`${one.source}: ${one.message} (${say.number(one.count)})`)));
         return [
           make("p", lines.filter(Boolean).join(" ")),
-          failures.length ? make("details", "", make("summary", t("search.failed")), make("ul", "", ...failures)) : null,
+          failures.length ? make("details", "", make("summary", t("find.failed")), make("ul", "", ...failures)) : null,
         ];
       });
 
       results.draw([needed, answer.total, answer.results, answer.listing], () => {
         if (needed.length) return [];
         // Nothing is known yet, which is not the same as nothing found.
-        if (answer!.listing && !answer!.total) return [make("p", t("search.listing"))];
+        if (answer!.listing && !answer!.total) return [make("p", t("find.listing"))];
         const rows = answer!.results.map((job) => {
           const credits = job.credits.map((credit) => make("span", "",
-            open(credit.own ? t("search.ownPage", { name: credit.name }) : credit.credit, credit.link, `credit:${job.url}:${credit.name}`)));
+            open(credit.own ? t("find.ownPage", { name: credit.name }) : credit.credit, credit.link, `credit:${job.url}:${credit.name}`)));
           const posted = /^(\d{4})-(\d\d)-(\d\d)/.exec(job.posted ?? "");
           return classed(make("li", "",
             open(job.title, job.url, `job:${job.url}`),
             classed(make("p", "", own(job.company), job.place ? own(job.place) : null,
-              job.hiresIn ? make("span", t("search.employerIn", { country: names.of(job.hiresIn) ?? job.hiresIn })) : null,
-              posted ? make("span", t("search.posted", { date: say.dayAndMonth({ year: Number(posted[1]), month: Number(posted[2]), day: Number(posted[3]) }) })) : null), "meta"),
+              job.hiresIn ? make("span", t("find.employerIn", { country: names.of(job.hiresIn) ?? job.hiresIn })) : null,
+              posted ? make("span", t("find.posted", { date: say.dayAndMonth({ year: Number(posted[1]), month: Number(posted[2]), day: Number(posted[3]) }) })) : null), "meta"),
             classed(make("p", "", ...tags(
-              job.closed && t("search.closed"),
-              job.placeUnclear && t("search.placeUnclear"),
-              job.countryUnclear && t("search.countryUnclear"),
-              job.notFromHome && t("search.notFromHome", { country: names.of(choice!.home!) ?? choice!.home! }),
+              job.closed && t("find.closed"),
+              job.placeUnclear && t("find.placeUnclear"),
+              job.countryUnclear && t("find.countryUnclear"),
+              job.notFromHome && t("find.notFromHome", { country: names.of(choice!.home!) ?? choice!.home! }),
             )), "tags"),
             classed(make("p", "", ...credits), "credits")), job.closed ? "closed" : "");
         });
         return [
-          make("p", answer!.total ? t("search.found", { n: answer!.total }) : t("search.none")),
+          make("p", answer!.total ? t("find.found", { n: answer!.total }) : t("find.none")),
           make("ul", "", ...rows),
-          answer!.total > rows.length ? press(t("search.more"), "more", () => { most += STEP; void act("view"); }) : null,
+          answer!.total > rows.length ? press(t("find.more"), "more", () => { most += STEP; void act("view"); }) : null,
         ];
       });
 
       links.draw(answer.links, () => [make("ul", "", ...answer!.links.map((one) => make("li", "",
         open(one.title ?? one.url, one.url, `link:${one.id}`),
         classed(make("p", "", ...[one.company, one.place].filter(Boolean).map((text) => own(text!))), "meta"),
-        classed(make("p", "", ...tags(one.closed && t("search.closed"), one.unread && t("search.unreadLink"))), "tags"),
+        classed(make("p", "", ...tags(one.closed && t("find.closed"), one.unread && t("find.unreadLink"))), "tags"),
         Object.assign(press("×", `unlink:${one.id}`, () => void act("removeLink", one.id), "round drop"), {
-          ariaLabel: t("search.remove", { name: one.title ?? one.url }), title: t("search.remove", { name: one.title ?? one.url }),
+          ariaLabel: t("find.remove", { name: one.title ?? one.url }), title: t("find.remove", { name: one.title ?? one.url }),
         }),
       )))]);
       follows.draw(answer.follows, () => [classed(make("div", "", ...answer!.follows.map((one) =>
         chip(one.name, `unfollow:${one.id}`, () => void act("unfollow", one.id)))), "chips")]);
       sources.draw(answer.sources, () => [
-        make("h2", t("search.sources")),
+        make("h2", t("find.sources")),
         ...answer!.sources.map((source) => make("p", "", open(source.credit, source.link, `source:${source.name}`))),
-        make("p", t("search.lists")),
+        make("p", t("find.lists")),
       ]);
     };
   }
@@ -280,14 +279,6 @@ export function searchScreen(ask: Ask, redraw: () => void) {
         fill = build(say, tag);
       }
       fill(say, tag);
-      if (wantsLink) {
-        const input = node.querySelector<HTMLInputElement>(`[data-key="entry:${CSS.escape(say.t("search.link"))}"]`);
-        if (input) {
-          wantsLink = false;
-          input.scrollIntoView({ block: "center" });
-          input.focus({ preventScroll: true });
-        }
-      }
     },
     /** Said after each of the window's redraws: the page is looked at again when it comes into view. */
     shown(now: boolean): void {
@@ -295,11 +286,6 @@ export function searchScreen(ask: Ask, redraw: () => void) {
       visible = now;
       if (now) void act("view");
       else clearTimeout(timer);
-    },
-    /** Puts the person in the box for a pasted link. */
-    addRole(): void {
-      wantsLink = true;
-      redraw();
     },
   };
 }
