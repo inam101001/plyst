@@ -415,6 +415,7 @@ export const fr: Catalogue = {
   "search.notFromHome": "Non ouvert à {country}",
   "search.closed": "Fermée",
   "search.posted": "Publiée le {date}",
+  "search.employerIn": "L’employeur recrute surtout dans ce pays : {country}",
   "search.ownPage": "Sur la page d’emploi de l’employeur ({name}).",
   "search.link": "Ajouter un poste par son lien",
   "search.linkHint": "Collez l’adresse d’une offre",

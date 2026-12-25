@@ -415,6 +415,7 @@ export const de: Catalogue = {
   "search.notFromHome": "Nicht offen für {country}",
   "search.closed": "Geschlossen",
   "search.posted": "Veröffentlicht am {date}",
+  "search.employerIn": "Arbeitgeber stellt vor allem in diesem Land ein: {country}",
   "search.ownPage": "Von der eigenen Stellenseite des Arbeitgebers ({name}).",
   "search.link": "Eine Stelle per Link hinzufügen",
   "search.linkHint": "Adresse einer Stellenanzeige einfügen",

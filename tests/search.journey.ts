@@ -1,5 +1,5 @@
 // Drives the built window's Search page as a person would. Intent, from the ask for job sources:
-// "plyst searches only where, and for what, the person chose", "nothing is chosen for them, and they
+// "plyst searches only where, and for what, the person chose", "plyst shows the employer's country", "nothing is chosen for them, and they
 // can change it any time", it "follows single employers; takes a pasted link", "each source is named
 // as it asks" and "a source that is down never stops the others". Run `npm run build` first.
 // PLYST_SHOTS names a folder to keep pictures of what each test saw.
@@ -27,10 +27,13 @@ function profile(): string {
   return folder;
 }
 
-// What the sources really answered once. The repository lists no employers, so that only the ones a
-// person follows and the public services are asked.
+// What the sources really answered once. The repository lists one employer, for on-site jobs in the
+// United States, by its line in data/countries/US.txt; remote searches ask only the followed ones and
+// the public services.
 const ANSWERS: [string, string][] = [
-  ["raw.githubusercontent.com/inam101001/plyst/main/data/index.txt", "\n"],
+  ["raw.githubusercontent.com/inam101001/plyst/main/data/index.txt", "countries/US\n"],
+  ["raw.githubusercontent.com/inam101001/plyst/main/data/countries/US.txt", "lever\tpalantir\tUS\tPalantir Technologies\n"],
+  ["api.lever.co/v0/postings/palantir", fixture("lever.json")],
   ["boards-api.greenhouse.io/v1/boards/gitlab/", fixture("greenhouse.json")],
   ["jobs.personio.de/xml", fixture("personio.xml")],
   ["himalayas.app", fixture("himalayas.json")],
@@ -138,6 +141,22 @@ test("a choice shows the jobs that fit it, names their source, and is still ther
     await searchNow(page);
     await results(page).filter({ hasText: "Remote, United Kingdom" }).first().waitFor();
     assert.equal(await netherlands().count(), 0);
+  } finally {
+    await app.close();
+  }
+});
+
+test("an ad from a country's own employers says where the employer hires", async () => {
+  const { app, page } = await open();
+  try {
+    await key(page, "mode:hybrid").check();
+    await key(page, "countries:some").check();
+    await key(page, "countries:add").selectOption("US");
+    await key(page, "anyTitle").check();
+    await searchNow(page);
+    const york = results(page).filter({ hasText: "Backend Software Engineer - Application Development" });
+    await york.getByText(en["search.employerIn"].replace("{country}", "United States")).waitFor();
+    await shot(page, "search-employer-country");
   } finally {
     await app.close();
   }

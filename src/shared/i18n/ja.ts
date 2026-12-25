@@ -415,6 +415,7 @@ export const ja: Catalogue = {
   "search.notFromHome": "{country}からは応募不可",
   "search.closed": "募集終了",
   "search.posted": "{date}掲載",
+  "search.employerIn": "雇用主の主な採用国: {country}",
   "search.ownPage": "雇用主の採用ページより（{name}）。",
   "search.link": "リンクで求人を追加",
   "search.linkHint": "求人広告のアドレスを貼り付け",

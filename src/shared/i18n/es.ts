@@ -415,6 +415,7 @@ export const es: Catalogue = {
   "search.notFromHome": "No abierto a {country}",
   "search.closed": "Cerrado",
   "search.posted": "Publicado el {date}",
+  "search.employerIn": "La empresa contrata sobre todo en: {country}",
   "search.ownPage": "De la propia página de empleo del empleador ({name}).",
   "search.link": "Añadir un puesto por su enlace",
   "search.linkHint": "Pega la dirección de una oferta",

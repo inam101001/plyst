@@ -418,6 +418,7 @@ export const en = {
   "search.notFromHome": "Not open to {country}",
   "search.closed": "Closed",
   "search.posted": "Posted {date}",
+  "search.employerIn": "Employer hires mostly in {country}",
   "search.ownPage": "From the employer’s own job page ({name}).",
   "search.link": "Add a role by its link",
   "search.linkHint": "Paste the address of a job ad",

@@ -415,6 +415,7 @@ export const id: Catalogue = {
   "search.notFromHome": "Tidak terbuka untuk {country}",
   "search.closed": "Ditutup",
   "search.posted": "Diposting {date}",
+  "search.employerIn": "Pemberi kerja paling banyak merekrut di {country}",
   "search.ownPage": "Dari halaman karier pemberi kerja ({name}).",
   "search.link": "Tambah lowongan lewat tautan",
   "search.linkHint": "Tempel alamat iklan lowongan",

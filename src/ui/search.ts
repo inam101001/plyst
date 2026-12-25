@@ -237,6 +237,7 @@ export function searchScreen(ask: Ask, redraw: () => void) {
           return classed(make("li", "",
             open(job.title, job.url, `job:${job.url}`),
             classed(make("p", "", own(job.company), job.place ? own(job.place) : null,
+              job.hiresIn ? make("span", t("search.employerIn", { country: names.of(job.hiresIn) ?? job.hiresIn })) : null,
               posted ? make("span", t("search.posted", { date: say.dayAndMonth({ year: Number(posted[1]), month: Number(posted[2]), day: Number(posted[3]) }) })) : null), "meta"),
             classed(make("p", "", ...tags(
               job.closed && t("search.closed"),

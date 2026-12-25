@@ -415,6 +415,7 @@ export const hi: Catalogue = {
   "search.notFromHome": "{country} के लिए खुली नहीं",
   "search.closed": "बंद",
   "search.posted": "{date} को प्रकाशित",
+  "search.employerIn": "नियोक्ता ज़्यादातर यहाँ भर्ती करता है: {country}",
   "search.ownPage": "नियोक्ता के अपने नौकरी पेज से ({name})।",
   "search.link": "लिंक से कोई पद जोड़ें",
   "search.linkHint": "नौकरी के विज्ञापन का पता चिपकाएँ",

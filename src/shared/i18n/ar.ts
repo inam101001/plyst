@@ -415,6 +415,7 @@ export const ar: Catalogue = {
   "search.notFromHome": "غير متاحة لـ {country}",
   "search.closed": "مغلقة",
   "search.posted": "نُشرت في {date}",
+  "search.employerIn": "يوظّف صاحب العمل غالبًا في: {country}",
   "search.ownPage": "من صفحة الوظائف الخاصة بصاحب العمل ({name}).",
   "search.link": "أضف وظيفة برابطها",
   "search.linkHint": "الصق عنوان إعلان وظيفة",
