@@ -41,7 +41,7 @@ for (const [name, lines] of Object.entries(WRITTEN)) {
 test("a joined lam and alef after the Arabic article is put right where the file is read", () => {
   // "Communications" and "social" as Word's PDF hands them over, with the two letters exchanged.
   const handed = (str: string) => line([{ str, dir: "rtl", x: 0, y: 0 }]);
-  assert.equal(handed("االتصالات"), "الاتصالات");
+  assert.equal(handed("االتصاالت"), "الاتصالات");
   assert.equal(handed("االجتماعية"), "الاجتماعية");
 });
 
