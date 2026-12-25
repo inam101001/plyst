@@ -284,3 +284,43 @@ test("an ad that names many places shows the first of them and the rest at a pre
     await app.close();
   }
 });
+
+test("a found job is kept on the Timeline in one press, with its ad, and only once", async () => {
+  const folder = profile();
+  let { app, page } = await open(folder);
+  const title = "Account Executive, Netherlands Public Sector";
+  const found = () => results(page).filter({ hasText: title });
+  try {
+    await chooseRemote(page);
+    await follow(page, "https://job-boards.greenhouse.io/gitlab");
+    await page.locator('[data-key^="unfollow:"]').waitFor();
+    await searchNow(page);
+    await found().getByRole("button", { name: en["find.keepNamed"].replace("{name}", title) }).click();
+    await found().getByText(en["find.kept"]).waitFor();
+    await shot(page, "keep-kept");
+    // A link to the same ad, pasted afterwards, is already there.
+    await key(page, "entry:" + en["find.link"]).fill("https://job-boards.greenhouse.io/gitlab/jobs/8985068002");
+    await page.keyboard.press("Enter");
+    await page.locator(".find .kept").nth(1).waitFor();
+    await page.locator('[data-act="today"]').first().click();
+    await page.locator(".scroll .nm", { hasText: "GitLab" }).waitFor();
+    await shot(page, "keep-timeline");
+
+    // A link that could not be read asks for the rest, with the address filled in.
+    await page.locator('[data-act="find-jobs"]').click();
+    await key(page, "entry:" + en["find.link"]).fill("https://www.linkedin.com/jobs/view/4012345678");
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: en["find.keep"], exact: true }).first().click();
+    await page.locator('[data-act="f:company"]').waitFor();
+    assert.equal(await page.locator('[data-act="f:link"]').inputValue(), "https://www.linkedin.com/jobs/view/4012345678");
+    await shot(page, "keep-pasted-link");
+  } finally {
+    await app.close();
+  }
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  const jobs = store.list("job", "ad").map((one) => one.fields);
+  store.close();
+  assert.equal(jobs.length, 1);
+  assert.deepEqual([jobs[0]!.company, jobs[0]!.title, jobs[0]!.link], ["GitLab", title, "https://job-boards.greenhouse.io/gitlab/jobs/8985068002"]);
+  assert.ok(String(jobs[0]!.ad).length > 20, "the words of the ad are kept");
+});
