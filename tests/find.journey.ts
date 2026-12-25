@@ -17,12 +17,12 @@ import { fixture } from "./recorded.ts";
 const folders: string[] = [];
 after(() => folders.forEach((folder) => rmSync(folder, { recursive: true, force: true, maxRetries: 5 })));
 
-function profile(): string {
+function profile(language: "en" | "de" = "en"): string {
   const folder = mkdtempSync(join(tmpdir(), "plyst-search-"));
   folders.push(folder);
   mkdirSync(join(folder, "data"), { recursive: true });
   const store = Store.open(join(folder, "data", "plyst.db"), "journey");
-  store.saveSettings({ language: "en" });
+  store.saveSettings({ language });
   store.close();
   return folder;
 }
@@ -39,10 +39,13 @@ const ANSWERS: [string, string][] = [
   ["himalayas.app", fixture("himalayas.json")],
 ];
 
-/** Opens plyst with every request answered from the recorded feeds; `down` answer 503 instead. */
-async function open(folder = profile(), down: string[] = []): Promise<{ app: ElectronApplication; page: Page }> {
+/** How sources answer: `down` with 503, `busy` asking to be left for ten minutes, `slow` after two seconds. */
+type Sources = { down?: string[]; busy?: string[]; slow?: string[] };
+
+/** Opens plyst with every request answered from the recorded feeds. */
+async function open(folder = profile(), sources: Sources = {}): Promise<{ app: ElectronApplication; page: Page }> {
   const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`] });
-  await app.evaluate((_electron, [answers, broken]) => {
+  await app.evaluate((_electron, { answers, down, busy, slow }) => {
     const load = process.getBuiltinModule;
     const { EventEmitter } = load("node:events");
     const { Readable } = load("node:stream");
@@ -51,18 +54,19 @@ async function open(folder = profile(), down: string[] = []): Promise<{ app: Ele
     Object.assign(load("node:https"), {
       request: (address: string, _options: unknown, answer: (reply: unknown) => void) => {
         asked.push(address);
-        const body = answers!.find(([part]) => address.includes(part!))?.[1];
-        const status = broken!.some((part) => address.includes(part)) ? 503 : body === undefined ? 404 : 200;
-        return Object.assign(new EventEmitter(), {
-          end: () => setImmediate(() => answer(Object.assign(Readable.from([Buffer.from((status === 200 && body) || "")]), { statusCode: status, headers: {} }))),
-        });
+        const body = answers.find(([part]) => address.includes(part))?.[1];
+        const is = (parts: string[]) => parts.some((part) => address.includes(part));
+        const status = is(down) ? 503 : is(busy) ? 429 : body === undefined ? 404 : 200;
+        const headers = status === 429 ? { "retry-after": "600" } : {};
+        const reply = () => answer(Object.assign(Readable.from([Buffer.from((status === 200 && body) || "")]), { statusCode: status, headers }));
+        return Object.assign(new EventEmitter(), { end: () => setTimeout(reply, is(slow) ? 2_000 : 0) });
       },
     });
     load("node:module").syncBuiltinESMExports();
-  }, [ANSWERS, down] as const);
+  }, { answers: ANSWERS, down: [], busy: [], slow: [], ...sources });
   const page = await app.firstWindow();
-  await page.locator('[data-act="find"]').click();
-  await key(page, "start").waitFor();
+  await page.locator('[data-act="find-jobs"]').click();
+  await page.locator('[data-key="start"], [data-key="stop"]').first().waitFor();
   return { app, page };
 }
 
@@ -109,6 +113,14 @@ test("nothing is ticked and nothing is asked until the person has chosen", async
     assert.equal(await key(page, "start").isDisabled(), true);
     assert.deepEqual(await asked(app), []);
     await shot(page, "search-nothing-chosen");
+    const cost = page.getByText(en["find.worldCost"]);
+    assert.equal(await cost.filter({ visible: true }).count(), 0);
+    await key(page, "countries:world").check();
+    await cost.filter({ visible: true }).waitFor();
+    await key(page, "mode:remote").check();
+    await key(page, "remoteFrom:world").check();
+    assert.equal(await cost.filter({ visible: true }).count(), 1);
+    await shot(page, "search-world-cost");
   } finally {
     await app.close();
   }
@@ -156,6 +168,8 @@ test("an ad from a country's own employers says where the employer hires", async
     await searchNow(page);
     const york = results(page).filter({ hasText: "Backend Software Engineer - Application Development" });
     await york.getByText(en["find.employerIn"].replace("{country}", "United States")).waitFor();
+    // Employers leave ads open for years: the recorded Lever answer holds this one from March 2024.
+    assert.match(await york.innerText(), /Posted [^\n]*2024/);
     await shot(page, "search-employer-country");
   } finally {
     await app.close();
@@ -163,14 +177,14 @@ test("an ad from a country's own employers says where the employer hires", async
 });
 
 test("a source that is down is named and the others are still shown", async () => {
-  const { app, page } = await open(profile(), ["himalayas.app"]);
+  const { app, page } = await open(profile("de"), { down: ["himalayas.app"] });
   try {
     await chooseRemote(page);
     await follow(page, "https://job-boards.greenhouse.io/gitlab");
     await page.locator('[data-key^="unfollow:"]').waitFor();
     await searchNow(page);
     await page.locator(".find details summary").click();
-    assert.match(await page.locator(".find details li").innerText(), /^Himalayas: /);
+    assert.match(await page.locator(".find details li").innerText(), /^Himalayas: antwortete mit 503 /);
     await results(page).filter({ hasText: "Account Executive, Netherlands Public Sector" }).waitFor();
     await shot(page, "search-source-down");
   } finally {
@@ -192,6 +206,50 @@ test("a pasted link is read from the employer's feed, and one to LinkedIn is kep
     await follow(page, "https://example.com/careers");
     await page.getByRole("alert").getByText(en["find.problem.notEmployer"]).waitFor();
     await shot(page, "search-links");
+  } finally {
+    await app.close();
+  }
+});
+
+test("Stop ends a search that is waiting on a source, and does not call that source down", async () => {
+  const { app, page } = await open(profile(), { busy: ["himalayas.app"] });
+  try {
+    await chooseRemote(page);
+    await key(page, "start").click();
+    await key(page, "stop").click();
+    // The source asked for ten minutes; waiting them out would end this test by its time limit.
+    await page.getByText(en["find.stoppedPerson"]).waitFor({ timeout: 10_000 });
+    assert.equal(await page.locator(".find details").count(), 0);
+  } finally {
+    await app.close();
+  }
+});
+
+test("a link that took long to read is shown although something else was ticked meanwhile", async () => {
+  const { app, page } = await open(profile(), { slow: ["boards-api.greenhouse.io"] });
+  try {
+    const box = key(page, "entry:" + en["find.link"]);
+    await box.fill("https://job-boards.greenhouse.io/gitlab/jobs/8985068002");
+    await page.keyboard.press("Enter");
+    await key(page, "mode:onSite").check();
+    await page.getByRole("button", { name: "Account Executive, Netherlands Public Sector", exact: true }).waitFor({ timeout: 10_000 });
+  } finally {
+    await app.close();
+  }
+});
+
+test("an ad that names many places shows the first of them and the rest at a press", async () => {
+  const { app, page } = await open();
+  try {
+    await chooseRemote(page);
+    await searchNow(page);
+    // Himalayas really names 34 countries on this one.
+    const ad = results(page).filter({ hasText: "Infrastructure Security Engineer" });
+    await ad.getByText("Austria; Belgium; Bulgaria; Canada", { exact: true }).waitFor();
+    assert.equal(await ad.getByText("United Kingdom").isVisible(), false);
+    await ad.getByText(en["find.morePlaces"].other.replace("{n}", "30")).click();
+    await ad.getByText("United Kingdom").waitFor();
+    await shot(page, "search-many-places");
   } finally {
     await app.close();
   }

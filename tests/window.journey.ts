@@ -788,3 +788,16 @@ test("Backups keeps a half-typed password, and another computer's newer backup b
     await app.close();
   }
 });
+
+// The card's own Find button shares its page with the dashboard's Find jobs tab.
+test("Find in this card stays with the card", async () => {
+  const { app, page } = await open();
+  try {
+    await fill(page);
+    await page.locator(`.card .tools button[aria-label="${en["ai.find"]}"]`).click();
+    assert.equal(await page.locator(".card").count(), 1);
+    assert.equal(await page.locator(".find").count(), 0);
+  } finally {
+    await app.close();
+  }
+});

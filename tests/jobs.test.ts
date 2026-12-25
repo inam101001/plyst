@@ -3,7 +3,7 @@
 // never reads LinkedIn, Indeed, StepStone or Xing; and a source that is down never stops the others.
 import assert from "node:assert/strict";
 import { createServer, request } from "node:http";
-import { copyFileSync, mkdtempSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -12,6 +12,7 @@ import { Cache } from "../src/jobs/cache.ts";
 import { CountryFiles, readEmployers, REPOSITORY } from "../src/jobs/files.ts";
 import { fits, jobFrom, titleFits } from "../src/jobs/job.ts";
 import { readLink } from "../src/jobs/link.ts";
+import { Lister } from "../src/jobs/lister.ts";
 import { listed } from "../src/jobs/list.ts";
 import { BlockedError, Net, transport } from "../src/jobs/net.ts";
 import { readCities, whereIs } from "../src/jobs/places.ts";
@@ -558,4 +559,119 @@ test("an ad its employer left off the list is not called closed", async () => {
 test("an embedded Greenhouse board names its employer, not 'embed'", () => {
   assert.deepEqual(detect("https://boards.greenhouse.io/embed/job_board?for=gemini"), { system: "greenhouse", slug: "gemini", job: undefined });
   assert.equal(detect("https://boards.greenhouse.io/embed/job_board"), null);
+});
+
+// A wait that only the person's stop ends: the first one presses it.
+const stoppingAtTheFirstWait = (bodies: Record<string, string>) => {
+  const stop = new AbortController();
+  const asked: string[] = [];
+  const net = new Net(async (url) => {
+    asked.push(url);
+    const body = Object.entries(bodies).find(([part]) => url.includes(part))?.[1] ?? "";
+    return { status: body ? 200 : 404, headers: {}, body, bytes: body.length };
+  }, () => {
+    stop.abort();
+    return new Promise(() => {});
+  });
+  return { net, asked, stop: stop.signal };
+};
+
+// From the page's Stop button: a stopped search ends now, and what it did not read is not a failure.
+test("Stop ends a search's wait for its turn, and the employer it did not reach is read the next time", async () => {
+  const folder = join(work, "two-employers");
+  mkdirSync(join(folder, "countries"), { recursive: true });
+  copyFileSync(join(data, "places.txt"), join(folder, "places.txt"));
+  writeFileSync(join(folder, "index.txt"), "countries/US\n");
+  const lines = fixtureData("countries/US.txt").split("\n").filter((line) => line.startsWith("lever\t")).slice(0, 2);
+  writeFileSync(join(folder, "countries", "US.txt"), `${lines.join("\n")}\n`);
+  const choice = choose({ onSite: true, countries: ["US"] });
+  const cache = newCache();
+  const files = new CountryFiles(folder);
+
+  const cut = stoppingAtTheFirstWait({ "api.lever.co": fixture("lever.json") });
+  const report = await search({ choice, follows: [], net: cut.net, files, cache, stop: cut.stop });
+  assert.deepEqual([report.stopped, report.read, report.remaining, report.failures], ["person", 1, 1, []]);
+  assert.equal(cut.asked.length, 1);
+
+  const later = recorded();
+  await search({ choice, follows: [], net: later.net, files, cache });
+  assert.deepEqual(later.asked.map((one) => one.url.split("?")[0]), [`https://api.lever.co/v0/postings/${readEmployers(lines.join("\n")).find((one) => !cut.asked[0]!.includes(`/${one.slug}?`))!.slug}`]);
+});
+
+test("Stop ends a public service's wait without naming it as down", async () => {
+  const cut = stoppingAtTheFirstWait({ "europa.eu": fixture("eures.json") });
+  const choice = choose({ onSite: true, countries: ["DE"], titles: ["Gesamtprojektleiter", "Gleisbau"], anyTitle: false });
+  const report = await search({ choice, follows: [], net: cut.net, files: noFiles, cache: newCache(), stop: cut.stop });
+  assert.deepEqual([report.stopped, report.failures, cut.asked.length], ["person", [], 1]);
+});
+
+test("a link pasted while a search waits out a refusal is not held for as long as the search has", async () => {
+  let sent = 0;
+  const pauses: number[] = [];
+  const net = new Net(async () => {
+    sent++;
+    return { status: 429, headers: { "retry-after": "600" }, body: "", bytes: 0 };
+  }, (ms) => {
+    pauses.push(ms);
+    return new Promise(() => {});
+  });
+  net.until = Date.now() + 30 * 60_000;
+  void net.get("https://api.ashbyhq.com/a");
+  await new Promise((done) => setImmediate(done));
+  assert.equal(pauses.length, 1);
+  assert.equal((await net.aside().get("https://api.ashbyhq.com/b")).status, 429);
+  assert.deepEqual([sent, pauses.length], [1, 1]);
+});
+
+const turn = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+test("a list that could not be made is told, and is made when asked again", async () => {
+  let fails = true;
+  const list = new Lister(async () => {
+    if (fails) throw new Error("database is locked");
+    return { jobs: [], total: 0 };
+  }, () => {});
+  assert.deepEqual([(await list.results(germany, 100, false)).listing, list.broken], [false, "database is locked"]);
+  fails = false;
+  assert.deepEqual([(await list.results(germany, 100, false)).listing, list.broken], [false, null]);
+  list.close();
+});
+
+test("while a search runs, a list that took long to make is made again less often", async (context) => {
+  context.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-11-01T00:00:00Z") });
+  let made = 0;
+  const list = new Lister(async () => {
+    made++;
+    // As long as a whole-world list takes.
+    context.mock.timers.tick(9_000);
+    return { jobs: [], total: 0 };
+  }, () => {});
+  await list.results(germany, 100, true);
+  list.saved();
+  context.mock.timers.tick(10_000);
+  await list.results(germany, 100, true);
+  assert.equal(made, 1);
+  context.mock.timers.tick(30_000);
+  await list.results(germany, 100, true);
+  assert.equal(made, 2);
+  list.close();
+});
+
+test("a list nobody asked for is let go of, but never while it is being made", async () => {
+  const asks: boolean[] = [];
+  let released = 0;
+  const list = new Lister(async (ask) => {
+    asks.push(ask.again);
+    await turn(120);
+    return { jobs: [], total: 0 };
+  }, () => released++, { wait: 1, idle: 40 });
+  await list.results(germany, 100, false);
+  await turn(80);
+  assert.equal(released, 0);
+  await turn(150);
+  assert.equal(released, 1);
+  await list.results(germany, 100, false);
+  assert.deepEqual(asks, [true, true]);
+  await turn(200);
+  list.close();
 });

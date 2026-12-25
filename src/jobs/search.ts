@@ -66,6 +66,7 @@ export async function search(run: Run): Promise<Report> {
     return await searching(run);
   } finally {
     run.net.until = null;
+    run.net.stop = null;
   }
 }
 
@@ -91,6 +92,7 @@ async function searching(run: Run): Promise<Report> {
     else report.failures.push({ source, message, count: 1 });
   };
   run.net.until = Date.now() + (deadline - now());
+  run.net.stop = run.stop ?? null;
   const cities = await run.files.cities();
 
   const services = serving(run.choice).map(async (service) => {
@@ -130,7 +132,10 @@ async function searching(run: Run): Promise<Report> {
         update();
       }
     } catch (error) {
-      failed(service.name, said(error));
+      if (run.stop?.aborted) {
+        report.stopped ??= "person";
+        run.cache.set(kept, reached ?? null);
+      } else failed(service.name, said(error));
     }
     update();
   });
@@ -148,6 +153,10 @@ async function searching(run: Run): Promise<Report> {
       try {
         await readEmployer(run, employer, cities);
       } catch (error) {
+        if (run.stop?.aborted) {
+          report.stopped ??= "person";
+          break;
+        }
         if (gone(error)) run.cache.closeMissing(keyOf(employer), new Set());
         failed(employer.name, said(error));
       }
@@ -191,6 +200,8 @@ async function searching(run: Run): Promise<Report> {
             failing.delete(key);
             report.read++;
           } catch (error) {
+            // Cut short by the person, so not tried: it keeps its place for the next search.
+            if (run.stop?.aborted) break;
             if (gone(error)) {
               inARow = 0;
               answered = true;

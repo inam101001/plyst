@@ -10,6 +10,7 @@ import { CountryFiles, type Employer } from "./files.ts";
 import { type Pasted, readLink, webAddress } from "./link.ts";
 import type { Listed } from "./list.ts";
 import type { ListAsk, ListReply } from "./list-worker.ts";
+import { Lister } from "./lister.ts";
 import { Net } from "./net.ts";
 import { SERVICES } from "./public.ts";
 import { type Report, search } from "./search.ts";
@@ -37,10 +38,6 @@ export type SearchAnswer = {
   problem: SearchProblem | (string & {}) | null;
 };
 
-// Making the list reads every saved ad, so while a search runs it is made again only this often.
-const LIST_EVERY = 10_000;
-// An answer waits this long for the list, so that a small one comes with the press that changed it.
-const LIST_WAIT = 300;
 const SOURCES = SERVICES.map(({ name, credit, link }) => ({ name, credit, link }));
 
 export function openSearch(windows: () => BrowserWindow[], opened: (writing: boolean) => Store | undefined) {
@@ -56,10 +53,6 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
   const ads = () => (cache ??= new Cache(join(app.getPath("userData"), "ads.db")));
   let running: { stop: AbortController; done: Promise<void> } | null = null;
   let report: Report | null = null;
-  // The list last made, whether ads were saved since, and the one being made now.
-  let made: (ListReply & { of: string; most: number; at: number }) | null = null;
-  let stale = false;
-  let making: Promise<void> | null = null;
   let lister: Worker | null = null;
 
   const records = <T>(kind: string): (T & { id: string })[] =>
@@ -69,7 +62,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     return readChoice(saved && JSON.parse(String(saved.fields.json)));
   };
 
-  function askLister(ask: ListAsk): Promise<ListReply> {
+  function askThread(ask: ListAsk): Promise<ListReply> {
     if (!lister) {
       // The file of ads and its tables exist before a second thread opens it.
       ads();
@@ -80,7 +73,6 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       const failed = (error: unknown) => {
         // A thread that threw is gone; the next list gets a new one.
         lister = null;
-        made = null;
         fail(error);
       };
       worker.once("error", failed);
@@ -91,32 +83,10 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       worker.postMessage(ask);
     });
   }
-
-  async function results(chosen: Choice, most: number): Promise<Pick<SearchAnswer, "results" | "total" | "listing">> {
-    if (missing(chosen).length) return { results: [], total: 0, listing: false };
-    const of = JSON.stringify(chosen);
-    const current = () => (made?.of === of ? made : null);
-    const known = current();
-    const more = known !== null && known.most < most && known.jobs.length < known.total;
-    const old = stale && known !== null && Date.now() - known.at >= (running ? LIST_EVERY : 0);
-    if (!making && (!known || more || old)) {
-      const again = !known || old;
-      if (again) stale = false;
-      const at = again ? Date.now() : known!.at;
-      making = askLister({ choice: chosen, most, again })
-        .then((reply) => void (made = { ...reply, of, most, at }), (error: unknown) => void (problem = said(error)))
-        .finally(() => (making = null));
-    }
-    if (making) await Promise.race([making, new Promise((done) => setTimeout(done, LIST_WAIT))]);
-    const now = current();
-    // While a search runs the window asks again anyway; once it has ended, ads saved since the list
-    // was made are still to be listed.
-    const listing = !problem && (running ? !now : making !== null || stale);
-    return { results: now?.jobs.slice(0, most) ?? [], total: now?.total ?? 0, listing };
-  }
-  const changed = () => {
-    stale = true;
-  };
+  const list = new Lister(askThread, () => {
+    void lister?.terminate();
+    lister = null;
+  });
 
   function start(): void {
     const chosen = choice();
@@ -127,11 +97,11 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       choice: chosen, follows, net, files, cache: ads(), stop: stop.signal,
       onProgress: (now) => {
         report = now;
-        changed();
+        list.saved();
       },
     }).then((last) => void (report = last), (error: unknown) => void (problem = said(error))).finally(() => {
       running = null;
-      changed();
+      list.saved();
     });
     report = null;
     running = { stop, done };
@@ -169,7 +139,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       // Read once, so that a mistyped address is told at once and the employer has its own name.
       let name: string;
       try {
-        const jobs = await system(found.system)!.read(net, found.slug);
+        const jobs = await system(found.system)!.read(net.aside(), found.slug);
         name = jobs.find((job) => job.company)?.company?.trim() || found.slug;
       } catch {
         return void (problem = "unread");
@@ -184,7 +154,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       if (records<Link>("link").some((one) => one.url === url)) return void (problem = "already");
       const data = store(true);
       // A page that cannot be reached now is still kept as the person pasted it.
-      const read = await readLink(net, url).catch((): Pasted => ({ url, title: null, company: null, place: null, closed: false, unread: true }));
+      const read = await readLink(net.aside(), url).catch((): Pasted => ({ url, title: null, company: null, place: null, closed: false, unread: true }));
       data.add("link", { ...read });
     },
     removeLink: (id) => {
@@ -198,7 +168,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     if (!windows().some((window) => window.webContents === event.sender)) throw new Error("Not allowed");
     const action = typeof name === "string" && Object.hasOwn(actions, name) ? actions[name] : undefined;
     let failed: SearchAnswer["problem"] = null;
-    if (action !== actions.view) problem = null;
+    if (action !== actions.view) problem = list.broken = null;
     try {
       await action?.(typeof value === "string" ? value : "");
     } catch (caught) {
@@ -206,10 +176,11 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     }
     try {
       const chosen = choice();
-      const found = await results(chosen, typeof most === "number" ? most : 100);
+      const found = missing(chosen).length ? { results: [], total: 0, listing: false }
+        : await list.results(chosen, typeof most === "number" ? most : 100, running !== null);
       return {
         choice: chosen, follows: records<Follow>("follow"), links: records<Link>("link"), running: running !== null, report,
-        ...found, sources: SOURCES, problem: failed ?? problem,
+        ...found, sources: SOURCES, problem: failed ?? problem ?? list.broken,
       };
     } catch (caught) {
       return { choice: readChoice(undefined), follows: [], links: [], running: false, report: null, results: [], sources: SOURCES, total: 0, listing: false, problem: said(caught) };
@@ -218,7 +189,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
 
   app.on("will-quit", () => {
     running?.stop.abort();
-    void lister?.terminate();
+    list.close();
     cache?.close();
   });
 }

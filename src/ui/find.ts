@@ -13,6 +13,15 @@ type Ask = (action: string, value?: string, most?: number) => Promise<SearchAnsw
 
 const PROBLEMS = ["notAnAddress", "notEmployer", "unread", "already"];
 const STEP = 100;
+// An ad can name thousands of places; the rest are one press away.
+const PLACES = 4;
+// What the search says about a source it could not read, and the words for it.
+const WHY: Record<string, Key> = {
+  "did not answer": "find.why.noAnswer",
+  "took too long": "find.why.slow",
+  "sent an answer plyst cannot read": "find.why.unreadable",
+  "has more jobs than plyst reads": "find.why.tooMany",
+};
 
 export function findScreen(ask: Ask, redraw: () => void) {
   const node = classed(make("div"), "find pane");
@@ -38,6 +47,9 @@ export function findScreen(ask: Ask, redraw: () => void) {
       answer = next;
       if (!choosing) choice = next.choice;
       redraw();
+    } else if (action !== "view") {
+      // A later press was answered first, so what this one did is asked for once more.
+      void act("view");
     }
     clearTimeout(timer);
     if (visible && (next.running || next.listing)) timer = window.setTimeout(() => void act("view"), 1000);
@@ -131,13 +143,15 @@ export function findScreen(ask: Ask, redraw: () => void) {
         select.value = "";
       });
       const chips = part("chips");
-      const box = group(title, classed(make("div", "", world.label, some.label), "ticks"), select, chips.element);
+      const cost = classed(make("p", t("find.worldCost")), "hint");
+      const box = group(title, classed(make("div", "", world.label, some.label), "ticks"), cost, select, chips.element);
       // "Chosen countries" with none added yet is the same value as nothing chosen, so it is remembered here.
       let asked = false;
       some.input.addEventListener("change", () => { asked = true; redraw(); });
       world.input.addEventListener("change", () => { asked = false; });
       return {
         box,
+        cost,
         draw(value: Places) {
           const chosen = value !== "world" && (value.length > 0 || asked);
           world.input.checked = value === "world";
@@ -186,6 +200,13 @@ export function findScreen(ask: Ask, redraw: () => void) {
 
     const open = (label: string, url: string, key: string) => press(label, key, () => void act("open", url), "open");
     const own = (text: string) => make("bdi", text);
+    const placed = (place: string) => {
+      const all = place.split("; ");
+      return all.length <= PLACES + 1 ? [own(place)] : [
+        own(all.slice(0, PLACES).join("; ")),
+        make("details", "", make("summary", t("find.morePlaces", { n: all.length - PLACES })), own(all.slice(PLACES).join("; "))),
+      ];
+    };
     const tags = (...words: (string | false)[]) => words.filter(Boolean).map((word) => classed(make("span", word as string), "tag"));
 
     return (say) => {
@@ -196,6 +217,10 @@ export function findScreen(ask: Ask, redraw: () => void) {
       remoteFrom.box.hidden = homeGroup.hidden = !choice.remote;
       countries.draw(choice.countries);
       remoteFrom.draw(choice.remoteFrom);
+      // Said once: beside the first list that takes in the whole world.
+      const everywhere = !countries.box.hidden && choice.countries === "world";
+      countries.cost.hidden = choice.countries !== "world";
+      remoteFrom.cost.hidden = choice.remoteFrom !== "world" || everywhere;
       home.value = choice.home ?? "";
       anyTitle.input.checked = choice.anyTitle;
       titles.draw(choice.titles, () => choice!.titles.map((name) =>
@@ -218,7 +243,11 @@ export function findScreen(ask: Ask, redraw: () => void) {
         const lines = running ? [t("find.searching"), counted]
           : [counted, report.stopped === "time" ? t("find.stoppedTime") : report.stopped === "person" ? t("find.stoppedPerson") : "",
               report.remaining ? t("find.left", { n: report.remaining }) : ""];
-        const failures = report.failures.map((one) => make("li", "", own(`${one.source}: ${one.message} (${say.number(one.count)})`)));
+        const why = (message: string) => {
+          const status = /^answered (\d+)$/.exec(message);
+          return status ? t("find.why.answered", { status: status[1]! }) : WHY[message] ? t(WHY[message]) : message;
+        };
+        const failures = report.failures.map((one) => make("li", "", own(`${one.source}: ${why(one.message)} (${say.number(one.count)})`)));
         return [
           make("p", lines.filter(Boolean).join(" ")),
           failures.length ? make("details", "", make("summary", t("find.failed")), make("ul", "", ...failures)) : null,
@@ -229,15 +258,18 @@ export function findScreen(ask: Ask, redraw: () => void) {
         if (needed.length) return [];
         // Nothing is known yet, which is not the same as nothing found.
         if (answer!.listing && !answer!.total) return [make("p", t("find.listing"))];
+        // An ad can stay open for years, so a day of another year says which.
+        const dated = (year: number, month: number, day: number) =>
+          (year === new Date().getFullYear() ? say.dayAndMonth : say.dayMonthAndYear)({ year, month, day });
         const rows = answer!.results.map((job) => {
           const credits = job.credits.map((credit) => make("span", "",
             open(credit.own ? t("find.ownPage", { name: credit.name }) : credit.credit, credit.link, `credit:${job.url}:${credit.name}`)));
           const posted = /^(\d{4})-(\d\d)-(\d\d)/.exec(job.posted ?? "");
           return classed(make("li", "",
             open(job.title, job.url, `job:${job.url}`),
-            classed(make("p", "", own(job.company), job.place ? own(job.place) : null,
+            classed(make("div", "", own(job.company), ...(job.place ? placed(job.place) : []),
               job.hiresIn ? make("span", t("find.employerIn", { country: names.of(job.hiresIn) ?? job.hiresIn })) : null,
-              posted ? make("span", t("find.posted", { date: say.dayAndMonth({ year: Number(posted[1]), month: Number(posted[2]), day: Number(posted[3]) }) })) : null), "meta"),
+              posted ? make("span", t("find.posted", { date: dated(Number(posted[1]), Number(posted[2]), Number(posted[3])) })) : null), "meta"),
             classed(make("p", "", ...tags(
               job.closed && t("find.closed"),
               job.placeUnclear && t("find.placeUnclear"),
@@ -255,7 +287,7 @@ export function findScreen(ask: Ask, redraw: () => void) {
 
       links.draw(answer.links, () => [make("ul", "", ...answer!.links.map((one) => make("li", "",
         open(one.title ?? one.url, one.url, `link:${one.id}`),
-        classed(make("p", "", ...[one.company, one.place].filter(Boolean).map((text) => own(text!))), "meta"),
+        classed(make("div", "", ...(one.company ? [own(one.company)] : []), ...(one.place ? placed(one.place) : [])), "meta"),
         classed(make("p", "", ...tags(one.closed && t("find.closed"), one.unread && t("find.unreadLink"))), "tags"),
         Object.assign(press("×", `unlink:${one.id}`, () => void act("removeLink", one.id), "round drop"), {
           ariaLabel: t("find.remove", { name: one.title ?? one.url }), title: t("find.remove", { name: one.title ?? one.url }),

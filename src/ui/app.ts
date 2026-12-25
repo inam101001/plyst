@@ -423,7 +423,7 @@ const ACTIONS: Record<string, (argument: string) => void> = {
   line: (id) => { ai.job = id; turnTo({}); document.querySelector(".ln.on")?.scrollIntoView({ block: "nearest" }); },
   today: () => { turnTo({}); focusOn(".ln.on .nm"); },
   search: () => { turnTo({ sheet: "search" }); focusOn('[data-act="query"]'); },
-  find: () => turnTo({ sheet: "find" }),
+  "find-jobs": () => turnTo({ sheet: "find" }),
   add: () => { turnTo({ sheet: "add" }); focusOn('[data-act="f:company"]'); },
   "form-cancel": () => { if (pages.editing) turnTo({ open: pages.open }); else turnTo({}); },
   job: (id) => { ai.job = id; turnTo({ open: id }); focusOn('.jhead [data-act="today"]'); },

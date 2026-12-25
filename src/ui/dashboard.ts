@@ -217,8 +217,8 @@ export function dashboard(d: Draw, selected: string, link = ""): string {
 }
 
 export function dashboardBar(d: Draw, on: "today" | "search" | "find" | "add" | "job"): string {
-  const tab = (id: "today" | "search" | "find", key: "top.today" | "top.search" | "top.find") =>
-    button(id, esc(d.t(key)), "pill", on === id ? 'aria-current="page"' : "");
+  const tab = (id: "today" | "search" | "find-jobs", key: "top.today" | "top.search" | "top.find") =>
+    button(id, esc(d.t(key)), "pill", on === (id === "find-jobs" ? "find" : id) ? 'aria-current="page"' : "");
   const add = button("add", `${icon("plus")}<span>${esc(d.t("top.addRole"))}</span>`, "add-role", `${named(d.t("top.addRole"))} ${on === "add" ? 'aria-current="page"' : ""}`);
-  return `<span class="tabs">${tab("today", "top.today")}${tab("search", "top.search")}${tab("find", "top.find")}</span><span class="end">${add}</span>`;
+  return `<span class="tabs">${tab("today", "top.today")}${tab("search", "top.search")}${tab("find-jobs", "top.find")}</span><span class="end">${add}</span>`;
 }

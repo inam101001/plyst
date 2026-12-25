@@ -98,6 +98,13 @@ export const transport = (send: typeof request = request, most = MOST_UNPACKED):
 // Node's request is looked up at each call, so that a test of the built app can stand in for the network.
 export const httpsTransport: Transport = (url, ask) => transport()(url, ask);
 
+/** The person stopped the search that asked: nothing is wrong with the source. */
+export class StoppedError extends Error {
+  constructor() {
+    super("plyst stopped asking.");
+  }
+}
+
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 export class Net {
@@ -109,6 +116,8 @@ export class Net {
   #held = new Map<string, number>();
   /** When the current search ends; a longer wait than that is left for the next one. */
   until: number | null = null;
+  /** Ends the current search's waits and keeps it from asking again. */
+  stop: AbortSignal | null = null;
   #pause: (ms: number) => Promise<unknown>;
 
   constructor(transport: Transport = httpsTransport, pause: (ms: number) => Promise<unknown> = wait) {
@@ -116,11 +125,23 @@ export class Net {
     this.#pause = pause;
   }
 
+  /**
+   * For what is asked beside a search, such as a pasted link: it shares each provider's spacing and
+   * refusals, but waits no longer than outside a search and goes on when the search is stopped.
+   */
+  aside(): Net {
+    const other = new Net(this.#transport, this.#pause);
+    other.#next = this.#next;
+    other.#held = this.#held;
+    return other;
+  }
+
   async get(url: string, ask: Ask = {}): Promise<Reply> {
     if (isBlocked(url)) throw new BlockedError(url);
     const who = provider(url);
     const refused = { status: 429, headers: {}, body: "", bytes: 0 };
     for (let attempt = 0; ; attempt++) {
+      if (this.stop?.aborted) throw new StoppedError();
       if (!(await this.#turn(who))) return refused;
       this.requests++;
       const reply = await this.#transport(url, ask);
@@ -142,12 +163,28 @@ export class Net {
       const refusal = this.#held.get(who) ?? 0;
       if (refusal > Date.now() && refusal > limit) return false;
       this.#next.set(who, at + spacing);
-      if (at > now) await this.#pause(at - now);
+      if (at > now) await this.#rest(at - now);
       // A refusal that arrived while this request waited holds it back too.
       const held = this.#held.get(who) ?? 0;
       if (held <= at) return true;
       now = at;
       at = Math.max(held, this.#next.get(who) ?? 0);
+    }
+  }
+
+  async #rest(ms: number): Promise<void> {
+    const signal = this.stop;
+    if (!signal) return void (await this.#pause(ms));
+    if (signal.aborted) throw new StoppedError();
+    let end = () => {};
+    const stopped = new Promise<never>((_done, fail) => {
+      end = () => fail(new StoppedError());
+      signal.addEventListener("abort", end, { once: true });
+    });
+    try {
+      await Promise.race([this.#pause(ms), stopped]);
+    } finally {
+      signal.removeEventListener("abort", end);
     }
   }
 }
