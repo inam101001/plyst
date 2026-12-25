@@ -4,6 +4,7 @@
 import type { Answered } from "./ai/engine.ts";
 import type { AiId, Job } from "./ai/types.ts";
 import type { Store } from "./data/store.ts";
+import { en } from "./shared/i18n/en.ts";
 import { applications, type Application, type Entry } from "./shared/applications.ts";
 import { type Activity, messages, pending, type Message, rulesFor } from "./shared/chat.ts";
 
@@ -15,6 +16,8 @@ export type WorkState = {
   ai: string;
   running: boolean;
   steps: Step[];
+  /** Messages whose outcome could not be written to the data file. They wait for the person's press. */
+  unsaved?: string[];
 } | null;
 
 export type WorkParts = {
@@ -80,18 +83,24 @@ const bare = (words: string) => words.toLocaleLowerCase().replace(/[^\p{L}\p{M}\
 /** The same words, whatever their capitals, spaces and marks of punctuation. */
 export const sameWords = (one: string, other: string) => bare(one) === bare(other);
 
+/** Whether the words are only "send it", in the person's language (`own`) or in English. */
+export const onlySends = (text: string, own: string) => sameWords(text, own) || sameWords(text, en["chat.sendWords"]);
+
 export class Workshop {
   #parts: WorkParts;
   #running: { id: string; stop: AbortController; why: "" | "stopped" | "replaced" } | null = null;
   #shown: WorkState = null;
   #closed = false;
+  // Kept in memory, since the data file is what failed: taken up again, such a message would spend
+  // the plan's limit or the key's money without end.
+  #unsaved = new Set<string>();
 
   constructor(parts: WorkParts) {
     this.#parts = parts;
   }
 
   get state(): WorkState {
-    return this.#shown;
+    return this.#shown && { ...this.#shown, unsaved: [...this.#unsaved] };
   }
 
   #stamp(): string {
@@ -129,7 +138,7 @@ export class Workshop {
     this.#end("stopped");
   }
 
-  /** Stops the answer being written and takes the person's correction as the next message. */
+  /** Stops the answer being written and saves the correction as a message of its own, worked on in its turn. */
   correct(text: string): void {
     const id = this.#running?.id ?? this.#shown?.message;
     const words = text.trim();
@@ -143,7 +152,12 @@ export class Workshop {
   retry(id: string): void {
     const store = this.#open();
     const message = messages(this.#entries(store)).find((one) => one.id === id);
-    if (message?.from !== "person" || (message.state !== "stopped" && message.state !== "failed")) return;
+    if (message?.from !== "person") return;
+    if (this.#unsaved.delete(id)) {
+      this.#parts.tell();
+      return this.kick();
+    }
+    if (message.state !== "stopped" && message.state !== "failed") return;
     store.set(id, { state: "", trouble: "" });
     this.#parts.tell();
     this.kick();
@@ -156,14 +170,25 @@ export class Workshop {
     // The program first: it ends also when the data file cannot be written.
     running.stop.abort();
     this.#step("stopped", false);
+    this.#unsaved.add(running.id);
     const store = this.#open();
     store.set(running.id, { state: why });
+    this.#unsaved.delete(running.id);
     if (why === "stopped") this.#note(store, "stopped", this.#shown?.ai ?? "", this.#shown?.job ?? "");
     this.#parts.tell();
   }
 
   #step(what: Step["what"], running: boolean): void {
     if (this.#shown) this.#shown = { ...this.#shown, running, steps: [...this.#shown.steps, { what, at: this.#stamp() }] };
+  }
+
+  /** `kick` for a call nobody waits on: what goes wrong is logged, and a later call tries again. */
+  wake(): void {
+    try {
+      this.kick();
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   /** Takes up the oldest message still waiting, when nothing is being worked on. */
@@ -173,7 +198,7 @@ export class Workshop {
     // A computer that only looks leaves the work to the one in use.
     if (!store || store.lookingOnly) return;
     const entries = this.#entries(store);
-    const next = pending(messages(entries))[0];
+    const next = pending(messages(entries)).find((message) => !this.#unsaved.has(message.id));
     if (!next) return;
     const ai = this.#parts.ai();
     if (!ai) {
@@ -205,13 +230,14 @@ export class Workshop {
       } catch (error) {
         // Such as a disk that is full, or a computer that now only looks. The message stays waiting.
         console.error(error);
+        this.#unsaved.add(running.id);
         this.#step("failed", false);
         this.#parts.tell();
         return;
       }
     }
     this.#parts.tell();
-    this.kick();
+    this.wake();
   }
 
   #keep(id: string, answered: Answered, ai: AiId): void {

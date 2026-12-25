@@ -95,7 +95,7 @@ test("a person who had chosen the whole world is asked to choose countries", asy
   assert.equal(readChoice({ onSite: true, countries: ["DE"] }).hadWorld, undefined);
 });
 
-// The public decisions page: a rule such as "never this company" holds in the next search, also under the
+// A rule such as "never this company" holds in the next search, also under the
 // company's legal name.
 test("an employer the person never wants is not listed, from any source", async () => {
   const { net } = recorded();

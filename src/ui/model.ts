@@ -79,6 +79,8 @@ export type Model = {
   helpers: Helper[];
   turn?: { you: string; reply: string; id?: string; working?: boolean; retry?: boolean };
   night?: { read: number; kept: number };
+  /** The job a helper is working on. */
+  working?: string;
 };
 
 // The helpers are plyst's own; an AI connected in plyst hands over none of its own.

@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld("plystHost", {
   profile: (action: string, value?: unknown) => ipcRenderer.invoke("profile", action, value),
   writing: (action: string, value?: unknown) => ipcRenderer.invoke("writing", action, value),
   work: (action: string, value?: Record<string, string>) => ipcRenderer.invoke("work", action, value),
+  onSearch: (listener: (state: unknown) => void) => ipcRenderer.on("search-event", (_event, state) => listener(state)),
   onWork: (listener: (state: unknown) => void) => ipcRenderer.on("work-event", (_event, state) => listener(state)),
   // A press on a reminder.
   onShowJob: (show: (job: string) => void) => ipcRenderer.on("plyst:show-job", (_event, job: string) => show(job)),

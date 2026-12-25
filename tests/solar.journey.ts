@@ -258,7 +258,7 @@ test("with reduced motion from the start the still picture is drawn again once t
 });
 
 // Check 6: "reduced motion is respected"; for the sun, "one still picture with eyes open, redrawn
-// only on a change". APPL-46: a typed message is sent whether or not the sun can act it out.
+// only on a change". A typed message is sent whether or not the sun can act it out.
 test("with reduced motion the sun is one still picture, words are still sent and a new theme cuts in", async () => {
   const { app, page } = await openDrawn();
   try {

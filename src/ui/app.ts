@@ -2,6 +2,8 @@
 import type { Reply } from "../applications-ipc.ts";
 import type { WorkReply } from "../work-ipc.ts";
 import type { WorkState } from "../work.ts";
+import type { SearchState } from "../jobs/ipc.ts";
+import { activity } from "../shared/chat.ts";
 import type { Answer } from "../backups-ipc.ts";
 import { plain } from "../shared/facts.ts";
 import { applications, type Application, type Entry, timeline, writeDay } from "../shared/applications.ts";
@@ -45,6 +47,7 @@ declare global {
       writing: WritingCall;
       work(action: string, value?: Record<string, string>): Promise<WorkReply>;
       onWork(listener: (state: WorkState) => void): void;
+      onSearch(listener: (state: SearchState) => void): void;
     };
     /** Where the parts that keep jobs and connect an AI hand the window what to draw. */
     plyst: { show(model: Model, askAi?: AskAi): void };
@@ -65,7 +68,7 @@ let askAi: AskAi | undefined;
 let view: "ai" | "dash" = "dash";
 let page: SettingsPage | null = null;
 let changed = false;
-const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {}, talk: null, helper: null, putting: "", finding: false, find: "", pointing: false, correct: "", answered: null, usage: false };
+const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {}, talk: null, helper: null, putting: "", asideDay: null, finding: false, find: "", pointing: false, correct: "", answered: null, seen: null, usage: false };
 const look = newLook();
 const pages: Pages = { sheet: "today", open: null, editing: false, writing: false, query: "", fields: {}, notes: new Map() };
 let entries: Entry[] = [];
@@ -78,7 +81,8 @@ let exported = false;
 // The model of the last drawing, with the person's own applications in it.
 let drawn: Model = EMPTY;
 let work: WorkState = null;
-let desk: Desk = { entries: [], applications: [], work: null, now: 0 };
+let search: SearchState = { running: false, started: null, report: null };
+let desk: Desk = { entries: [], applications: [], work: null, search, now: 0 };
 let ruleWords = "";
 // A redraw replaces the box an input method is writing into, so it waits for the word to be done.
 // It also replaces the button under a press, whose click then never comes, so it waits for that too.
@@ -108,16 +112,30 @@ let answer: Answer | null = null;
 let actionError: string | null = null;
 let needed: string | null = null;
 
+// One press answers one card: a second one while the first is being saved would mark it twice, and
+// Undo would then take back nothing.
+let marking = false;
+// Whether the applications have been read once, so that what was there before is not taken as new.
+let loaded = false;
+
 /** Sends one thing to the data and draws what came back. False when it could not be done. */
 async function ask(action: string, value?: Record<string, string>): Promise<boolean> {
-  const reply = await window.plystHost.applications(action, value);
+  const mark = action === "mark";
+  if (mark && marking) return false;
+  marking ||= mark;
+  const reply = await window.plystHost.applications(action, value).finally(() => { if (mark) marking = false; });
   if (action !== "view") problem = reply.error;
   if (reply.exported !== undefined) exported ||= reply.exported;
   // A look that finds nothing new leaves the page alone: drawing it again empties a half-typed date.
   const same = action === "view" && JSON.stringify(reply.entries ?? entries) === JSON.stringify(entries) && !reply.show;
   if (reply.entries) {
+    const before = JSON.stringify(jobs);
     entries = reply.entries;
     jobs = applications(entries);
+    // The dot on the Dashboard half: something changed there while the person was in the AI view.
+    if (loaded && view === "ai" && JSON.stringify(jobs) !== before) changed = true;
+    if (!loaded) ai.seen = activity(entries).length;
+    loaded = true;
   }
   if (!same) render();
   if (reply.show) ACTIONS.job!(reply.show);
@@ -252,9 +270,13 @@ function render(): void {
   const now = today();
   drawnDay = dayOf(now);
   const t = words(tag, f.number);
-  desk = { entries, applications: jobs, work, now: Date.now() };
+  desk = { entries, applications: jobs, work, search, now: Date.now() };
+  // Gone once what it says is no longer so: a later mark, an Undo elsewhere or another day. Its Undo
+  // would otherwise take back something else.
+  const done = ai.answered && jobs.find((one) => one.id === ai.answered!.job)?.done;
+  if (ai.answered && (done?.day !== writeDay(now) || JSON.stringify(done) !== ai.answered.mark)) ai.answered = null;
   // A model handed over with cards of its own is drawn as it is until there is data.
-  drawn = entries.some((entry) => entry.kind === "job" || entry.kind === "message" || entry.kind === "activity")
+  drawn = search.started || entries.some((entry) => entry.kind === "job" || entry.kind === "message" || entry.kind === "activity")
     ? atDesk({ ...model, jobs: timeline(jobs, t, f, writeDay(now), localTimeZone()) }, t, f, desk)
     : model;
   // The card in front makes its job the chosen one, so a card put before it cannot take its place.
@@ -303,7 +325,7 @@ function render(): void {
             : pages.sheet === "add" ? formPage(d, pages, undefined)
               : pages.sheet === "find" ? `<div class="scroll" data-scroll="find"><div data-find></div></div>`
               : dashboard(d, ai.job, pages.fields["start-link"]);
-  const failed = problem && (view === "dash" || page)
+  const failed = problem
     ? `<div class="trying" role="alert"><span>${esc(problem)}</span>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
   const last = deleted.at(-1);
@@ -394,6 +416,7 @@ function over(d: Draw): string {
 async function tell(action: string, value?: Record<string, string>): Promise<boolean> {
   const reply = await window.plystHost.work(action, value);
   work = reply.state;
+  search = reply.search;
   problem = reply.error;
   await ask("view");
   render();
@@ -476,7 +499,7 @@ function show(next: "ai" | "dash"): void {
 
 /** Closes what was opened over or on the card. */
 function closeOver(): void {
-  Object.assign(ai, { talk: null, helper: null, putting: "", finding: false, find: "", pointing: false });
+  Object.assign(ai, { talk: null, helper: null, putting: "", asideDay: null, finding: false, find: "", pointing: false });
 }
 
 function step(by: number): void {
@@ -499,10 +522,11 @@ async function choose(index: number): Promise<void> {
   const next = drawn.cards[index < 0 ? 0 : (drawn.cards.indexOf(card) + 1) % drawn.cards.length]!.job;
   if (!(await ask("mark", { id: card.job, what }))) return;
   closeOver();
-  ai.answered = { job: card.job, name, company: what === "notForMe", done: words(language(), String)(`done.${what}` as "done.sent") };
+  const left = JSON.stringify(jobs.find((job) => job.id === card.job)?.done);
+  ai.answered = { job: card.job, name, company: what === "notForMe", done: words(language(), String)(`done.${what}` as "done.sent"), mark: left };
   ai.job = next;
   render();
-  focusOn('[data-act="choose:0"]');
+  focusOn('[data-act="choose:0"], [data-act="message"]');
 }
 
 function keep(): void {
@@ -538,7 +562,9 @@ const ACTIONS: Record<string, (argument: string) => void> = {
   },
   settings: () => { page = "look"; ai.allJobs = false; exported = false; render(); },
   choose: (index) => void choose(Number(index)),
-  talk: (of) => {
+  // "Talk about it" on the dashboard: the application's card, or its conversation when it has none.
+  talk: (id) => ACTIONS[drawn.cards.some((card) => card.job === id) ? "open" : "chat"]!(id),
+  chat: (of) => {
     if (of === "close") {
       ai.talk = null;
       render();
@@ -573,8 +599,10 @@ const ACTIONS: Record<string, (argument: string) => void> = {
     render();
   }),
   forget: (id) => void tell("forgetRule", { id }),
+  "stop-search": () => void window.plystHost.find("stop"),
   putting: (id) => {
     ai.putting = ai.putting === id ? "" : id;
+    ai.asideDay = null;
     render();
     focusOn('[data-act="aside-day"]');
   },
@@ -631,12 +659,15 @@ const ACTIONS: Record<string, (argument: string) => void> = {
     focusOn('[data-act="f:company"]');
   },
   mark: (what) => void ask("mark", { id: pages.open!, what }),
-  "undo-mark": (id) => void ask("undo", { id }).then((done) => {
-    if (!done || ai.answered?.job !== id) return;
-    ai.answered = null;
-    ai.job = id;
-    render();
-  }),
+  "undo-mark": (id) => {
+    // Read before the answer, which already takes the line away.
+    const fromCard = ai.answered?.job === id;
+    void ask("undo", { id }).then((done) => {
+      if (!done || !fromCard) return;
+      ai.job = id;
+      render();
+    });
+  },
   back: (id) => void ask("back", { id }),
   reopen: (id) => void ask("reopen", { id }),
   bin: (id) => {
@@ -773,6 +804,7 @@ document.addEventListener("input", (event) => {
   else if (act.startsWith("p:")) profile.input(act.slice(2), input.value);
   else if (act === "add") ai.added[input.dataset.job!] = input.value;
   else if (act === "correct") ai.correct = input.value;
+  else if (act === "aside-day") ai.asideDay = input.value;
   else if (act === "rule") ruleWords = input.value;
   else if (act === "find-text") {
     ai.find = input.value;
@@ -870,6 +902,11 @@ document.addEventListener("keydown", (event) => {
   // Enter and Escape belong to the input method while it is writing a word.
   if (event.isComposing) return;
   const target = event.target as HTMLElement;
+  // A held key presses once: held on, it would answer card after card.
+  if (event.repeat && (event.key === "Enter" || (event.ctrlKey && (event.key === "1" || event.key === "2"))) && !(target instanceof HTMLTextAreaElement)) {
+    event.preventDefault();
+    return;
+  }
   if (event.key === "Enter" && (target.dataset.act === "aikey" || target.dataset.act === "aicode")) {
     event.preventDefault();
     setup.act(target.dataset.act === "aicode" ? "send" : `keysave:${target.closest<HTMLElement>("[data-ai]")!.dataset.ai}`);
@@ -1000,6 +1037,13 @@ window.plyst = {
     take();
   },
 };
+
+window.plystHost.onSearch((state) => {
+  search = state;
+  if (page || view !== "ai") return;
+  if (composing || pressed) held = true;
+  else render();
+});
 
 window.plystHost.onWork((state) => {
   const ended = work?.running && !state?.running;

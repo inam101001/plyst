@@ -9,7 +9,8 @@ import type { Answered } from "../src/ai/engine.ts";
 import type { Job } from "../src/ai/types.ts";
 import { Store } from "../src/data/store.ts";
 import { messages, rules, rulesFor } from "../src/shared/chat.ts";
-import { sameWords, Workshop } from "../src/work.ts";
+import { LANGUAGES, words } from "../src/shared/i18n/index.ts";
+import { onlySends, Workshop } from "../src/work.ts";
 
 const folder = mkdtempSync(join(tmpdir(), "plyst-work-"));
 const open: Store[] = [];
@@ -52,7 +53,7 @@ function plyst(store: Store) {
       signal.addEventListener("abort", () => resolve({ ok: false, trouble: "stopped", left: null, ai: "claude" }));
     }),
     language: () => "English",
-    onlySend: (text) => (sameWords(text, "send it") ? "Only your own press sends." : null),
+    onlySend: (text) => (onlySends(text, "send it") ? "Only your own press sends." : null),
     today: () => "2027-01-05",
     tell: () => {},
   });
@@ -62,7 +63,7 @@ function plyst(store: Store) {
 const settled = () => new Promise((done) => setImmediate(done));
 const said = (store: Store) => messages(store.list(undefined, "data")).map((m) => `${m.from}: ${m.text}${m.state ? ` (${m.state})` : ""}`);
 
-// APPL-46 check 2: closing the app during work loses no message, and the work goes on once.
+// Closing the app during work loses no message, and the work goes on once.
 test("a message being worked on when plyst closes is answered once after the next start", async () => {
   const first = data();
   const before = plyst(first.store);
@@ -85,7 +86,7 @@ test("a message being worked on when plyst closes is answered once after the nex
   assert.deepEqual(said(store), ["person: Which should I do first?", "ai: Halden Rail closes first."]);
 });
 
-// APPL-46 check 3 and the spec's "Stop ends at once, nothing half-written is kept".
+// The goal and the spec's "Stop ends at once, nothing half-written is kept".
 test("Stop ends the work at once, keeps no answer and does not take the message up again", async () => {
   const { store } = data();
   const { workshop, asked } = plyst(store);
@@ -128,7 +129,7 @@ test("an AI that fails keeps the message, and it is tried again only on the pers
   assert.equal(asked.length, 2);
 });
 
-// APPL-46 check 4: a rule holds in the next search and the next letter.
+// A rule holds in the next search and the next letter.
 test("the person's rules go with the next request, and a company one shuts that company out however it is written", () => {
   const { store } = data();
   store.add("rule", { type: "company", text: "Halden Rail GmbH", at: "2027-01-05T09:00:00.000Z" });
@@ -142,7 +143,7 @@ test("the person's rules go with the next request, and a company one shuts that 
   assert.equal(shutsOut("Halden Railway"), false);
 });
 
-// APPL-46 check 5: text from an ad can never press a button or add a rule.
+// Text from an ad can never press a button or add a rule.
 test("what an ad says and what the AI answers are only words: no rule is added and no job is marked", async () => {
   const { store, job } = data();
   const { workshop, asked } = plyst(store);
@@ -157,7 +158,16 @@ test("what an ad says and what the AI answers are only words: no rule is added a
   assert.deepEqual(store.get(job)!.fields, before);
 });
 
-// The spec: "send it" is answered with one line, and only the Send button sends.
+// The spec: "send it" is answered with one line, and only the Send button sends, in every language.
+test("'send it' in the person's language or in English is taken as only that", () => {
+  for (const tag of LANGUAGES) {
+    const own = words(tag, String)("chat.sendWords");
+    assert.ok(onlySends(`${own}!`, own), tag);
+    assert.ok(onlySends("Send it!", own), tag);
+    assert.ok(!onlySends(`${own} Halden Rail`, own), tag);
+  }
+});
+
 test("'Send it!' is answered by plyst itself and reaches no AI", () => {
   const { store } = data();
   const { workshop, asked } = plyst(store);
@@ -165,3 +175,34 @@ test("'Send it!' is answered by plyst itself and reaches no AI", () => {
   assert.equal(asked.length, 0);
   assert.deepEqual(said(store), ["person: Send it!", "app: Only your own press sends."]);
 });
+
+// docs/decisions.md: a failed answer is tried again only on a press. An answer that cannot be written
+// down is one, or the same message would be paid for again and again.
+test("an answer or a Stop that cannot be saved is not asked for again until the person presses Try again", async () => {
+  const { store } = data();
+  const { workshop, asked } = plyst(store);
+  const full = () => {
+    throw new Error("database or disk is full");
+  };
+  const { add, set } = store;
+  store.add = (kind, fields) => (fields.from === "ai" ? full() : add.call(store, kind, fields));
+  workshop.send("Which should I do first?");
+  const id = messages(store.list(undefined, "data"))[0]!.id;
+  asked[0]!.answer("Halden Rail closes first.");
+  await settled();
+  workshop.wake();
+  assert.equal(asked.length, 1);
+  assert.deepEqual(workshop.state!.unsaved, [id]);
+
+  store.add = add;
+  workshop.retry(id);
+  assert.equal(asked.length, 2);
+  store.set = full;
+  assert.throws(() => workshop.stop(), /disk is full/);
+  await settled();
+  workshop.wake();
+  assert.equal(asked.length, 2);
+  assert.deepEqual(workshop.state!.unsaved, [id]);
+  store.set = set;
+});
+

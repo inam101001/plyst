@@ -3,22 +3,24 @@ import { app, type BrowserWindow, ipcMain } from "electron";
 import type { AiHost } from "./ai/host.ts";
 import { said } from "./applications-ipc.ts";
 import type { Store } from "./data/store.ts";
+import type { SearchState } from "./jobs/ipc.ts";
 import { writeDay } from "./shared/applications.ts";
 import { localTimeZone, wallAt } from "./shared/calendar.ts";
 import { rules } from "./shared/chat.ts";
-import { en } from "./shared/i18n/en.ts";
 import { LANGUAGES } from "./shared/i18n/index.ts";
 import { resolveLanguage } from "./shared/languages.ts";
 import type { Settings } from "./shared/settings.ts";
-import { sameWords, Workshop, type WorkState } from "./work.ts";
+import { onlySends, sameWords, Workshop, type WorkState } from "./work.ts";
 
-export type WorkReply = { state: WorkState; error: string | null };
+export type WorkReply = { state: WorkState; search: SearchState; error: string | null };
 
 export function openWork(options: {
   store: () => Store | undefined;
   settings: () => Settings;
   windows: () => BrowserWindow[];
   ai: () => AiHost;
+  /** The job search, which the Search helper shows. */
+  search: () => SearchState;
 }) {
   const language = () => {
     const { language } = options.settings();
@@ -35,7 +37,7 @@ export function openWork(options: {
     language,
     onlySend: (text) => {
       const { t } = said(options.settings());
-      return sameWords(text, t("chat.sendWords")) || sameWords(text, en["chat.sendWords"]) ? t("chat.onlyButton") : null;
+      return onlySends(text, t("chat.sendWords")) ? t("chat.onlyButton") : null;
     },
     today: () => writeDay(wallAt(Date.now(), localTimeZone())),
     tell: () => options.windows().forEach((window) => window.webContents.send("work-event", workshop.state)),
@@ -81,20 +83,14 @@ export function openWork(options: {
     } catch (caught) {
       error = caught instanceof Error ? caught.message : String(caught);
     }
-    return { state: workshop.state, error };
+    return { state: workshop.state, search: options.search(), error };
   });
 
   return {
     start(): void {
-      workshop.kick();
+      workshop.wake();
       // A message can be left waiting by a computer that only looked, which may be the one in use now.
-      setInterval(() => {
-        try {
-          workshop.kick();
-        } catch (error) {
-          console.error(error);
-        }
-      }, 20_000);
+      setInterval(() => workshop.wake(), 20_000);
     },
   };
 }

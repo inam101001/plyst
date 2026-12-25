@@ -28,6 +28,8 @@ export type AiState = {
   helper: Helper["id"] | null;
   /** The job whose card is asking until when to set it aside. */
   putting: string;
+  /** The day typed there; null while the person has typed none. */
+  asideDay: string | null;
   finding: boolean;
   find: string;
   pointing: boolean;
@@ -35,8 +37,10 @@ export type AiState = {
   correct: string;
   /** Whether the AI's limit is opened in Jobs. */
   usage: boolean;
-  /** What the person last answered on a card, while it can be taken back. */
-  answered: { job: string; name: string; company: boolean; done: string } | null;
+  /** What the person last answered on a card, while it can be taken back; `mark` is what that press left. */
+  answered: { job: string; name: string; company: boolean; done: string; mark: string } | null;
+  /** How many Activity entries the person has had in front of them; null until the data is read. */
+  seen: number | null;
 };
 
 export function cardPlace(cards: Card[], state: AiState): number {
@@ -74,13 +78,13 @@ function card(d: Draw, state: AiState, item: Card, width: number): string {
     ? `<div class="add card-find">${icon("find")}<input data-act="find-text" aria-label="${esc(d.t("ai.find"))}" placeholder="${esc(d.t("ai.find"))}" value="${esc(state.find)}"></div>`
     : state.pointing ? `<p class="hint" role="status">${esc(d.t("card.pointHint"))}</p>` : "";
   const putting = state.putting === item.job
-    ? `<div class="put" role="group" aria-label="${esc(d.t("ai.putDown"))}"><label><span>${esc(d.t("act.asideUntil"))}</span><input data-act="aside-day" type="date" value="${esc(writeDay(addDays(d.today, 7)))}"></label>${button(`aside:${job.id}`, esc(d.t("act.aside")), "outline")}${button("cards:down", esc(d.t("card.justDown")), "ghost")}</div>`
+    ? `<div class="put" role="group" aria-label="${esc(d.t("ai.putDown"))}"><label><span>${esc(d.t("act.asideUntil"))}</span><input data-act="aside-day" type="date" value="${esc(state.asideDay ?? writeDay(addDays(d.today, 7)))}"></label>${button(`aside:${job.id}`, esc(d.t("act.aside")), "outline")}${button("cards:down", esc(d.t("card.justDown")), "ghost")}</div>`
     : "";
   const actions = item.actions
     .map((label, i) => button(`choose:${i}`, `${own(label)}${i < 2 ? `<kbd dir="ltr">Ctrl+${i + 1}</kbd>` : ""}`, i ? "outline" : "fill"))
     .reverse().join("");
   const by = item.by ? d.t(`helper.${item.by}`) : "plyst";
-  return `<article class="card${state.pointing ? " pointing" : ""}" aria-labelledby="card-title"><header><span class="badge">${esc(d.t("ai.decision"))}</span>${button(`line:${job.id}`, own(job.name), "job-link")}<span class="by">· ${esc(by)}</span><span class="tools">${tool("point", "point", d.t("ai.point"), state.pointing)}${tool("find", "find", d.t("ai.find"), state.finding)}${tool("bigger", state.bigger ? "less" : "more", d.t(state.bigger ? "ai.smaller" : "ai.bigger"))}${tool(item.lasting ? `putting:${job.id}` : "cards:down", "min", d.t("ai.putDown"))}</span></header><h1 id="card-title">${own(item.title)}</h1>${strip(d, job, width - 40)}${finding}<div class="body" data-scroll="card:${esc(job.id)}" tabindex="0" role="group" aria-labelledby="card-title"><p><bdi>${esc(job.title)}${job.place ? `, ${esc(job.place)}` : ""}${esc(pay)}</bdi></p>${why}${reasons}${question}${ad}${thread(d, item.thread ?? [])}</div>${putting}<div class="add">${icon("clip")}<input data-act="add" data-job="${esc(job.id)}" maxlength="4000" aria-label="${esc(d.t("ai.addLabel"))}" placeholder="${esc(d.t("ai.add"))}" value="${esc(state.added[item.job] ?? "")}"><kbd dir="ltr">Ctrl+Shift+L</kbd></div><footer><div class="facts"><span>${job.met ? esc(d.t("dash.needsMet", { n: job.met[0], of: job.met[1] })) : ""}</span>${button(`line:${job.id}`, esc(d.t("ai.showLine")), "text")}</div><div class="actions">${actions}${button(`talk:${job.id}`, icon("chat") + esc(d.t("ai.chat")), "ghost")}</div></footer></article>`;
+  return `<article class="card${state.pointing ? " pointing" : ""}" aria-labelledby="card-title"><header><span class="badge">${esc(d.t("ai.decision"))}</span>${button(`line:${job.id}`, own(job.name), "job-link")}<span class="by">· ${esc(by)}</span><span class="tools">${tool("point", "point", d.t("ai.point"), state.pointing)}${tool("find", "find", d.t("ai.find"), state.finding)}${tool("bigger", state.bigger ? "less" : "more", d.t(state.bigger ? "ai.smaller" : "ai.bigger"))}${tool(item.lasting ? `putting:${job.id}` : "cards:down", "min", d.t("ai.putDown"))}</span></header><h1 id="card-title">${own(item.title)}</h1>${strip(d, job, width - 40)}${finding}<div class="body" data-scroll="card:${esc(job.id)}" tabindex="0" role="group" aria-labelledby="card-title"><p><bdi>${esc(job.title)}${job.place ? `, ${esc(job.place)}` : ""}${esc(pay)}</bdi></p>${why}${reasons}${question}${ad}${thread(d, item.thread ?? [])}</div>${putting}<div class="add">${icon("clip")}<input data-act="add" data-job="${esc(job.id)}" maxlength="4000" aria-label="${esc(d.t("ai.addLabel"))}" placeholder="${esc(d.t("ai.add"))}" value="${esc(state.added[item.job] ?? "")}"><kbd dir="ltr">Ctrl+Shift+L</kbd></div><footer><div class="facts"><span>${job.met ? esc(d.t("dash.needsMet", { n: job.met[0], of: job.met[1] })) : ""}</span>${button(`line:${job.id}`, esc(d.t("ai.showLine")), "text")}</div><div class="actions">${actions}${button(`chat:${job.id}`, icon("chat") + esc(d.t("ai.chat")), "ghost")}</div></footer></article>`;
 }
 
 /** What the last press on a card did, with its Undo, above the card that came after it. */
@@ -153,9 +157,11 @@ export function aiView(d: Draw, state: AiState, over = ""): string {
   const activity = `<ol class="feed">${model.activity.slice(-7).map((a) => `<li><i aria-hidden="true"></i><span>${own(a.text)}</span><time>${own(a.age)}</time></li>`).join("")}</ol>`;
   // An open conversation already shows the last message.
   const turn = model.turn && !(over && state.talk !== null)
-    ? `<div class="turn">${button("talk:", own(model.turn.you), "you")}<div class="reply" role="status">${icon("gem")}<span>${own(model.turn.reply)}</span>${model.turn.working ? button("work:stop", esc(t("chat.stop")), "outline") : ""}${model.turn.retry ? button(`work:retry:${model.turn.id}`, esc(t("chat.again")), "outline") : ""}</div></div>`
+    ? `<div class="turn">${button("chat:", own(model.turn.you), "you")}<div class="reply" role="status">${icon("gem")}<span>${own(model.turn.reply)}</span>${model.turn.working ? button("work:stop", esc(t("chat.stop")), "outline") : ""}${model.turn.retry ? button(`work:retry:${model.turn.id}`, esc(t("chat.again")), "outline") : ""}</div></div>`
     : "";
-  return `<div class="ai${folded ? " folded" : ""}" style="--rail:${rail}px;--card:${cardWidth}px"><div class="stage">${over || (current ? card(d, state, current, cardWidth) : home(d))}${answered(d, state)}${over ? "" : pager(d, state)}</div>${turn}<div class="box">${current ? button(`add-doc:${current.job}`, icon("clip"), "round", named(t("card.attach"))) : ""}<input data-act="message" maxlength="4000" aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.message"))}" value="${esc(state.message)}"></div>${panel("activity", t("ai.activity"), t("ai.new", { n: model.activity.length }), open.activity, activity)}${panel("jobs", t("ai.jobs"), t("ai.count", { n: model.cards.length }), open.jobs, jobsList(d, current?.job ?? "", state.usage))}</div>`;
+  if (open.activity && state.seen !== null) state.seen = model.activity.length;
+  const fresh = Math.max(0, model.activity.length - (state.seen ?? 0));
+  return `<div class="ai${folded ? " folded" : ""}" style="--rail:${rail}px;--card:${cardWidth}px"><div class="stage">${over || (current ? card(d, state, current, cardWidth) : home(d))}${answered(d, state)}${over ? "" : pager(d, state)}</div>${turn}<div class="box">${current ? button(`add-doc:${current.job}`, icon("clip"), "round", named(t("card.attach"))) : ""}<input data-act="message" maxlength="4000" aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.message"))}" value="${esc(state.message)}"></div>${panel("activity", t("ai.activity"), t("ai.new", { n: fresh }), open.activity, activity)}${panel("jobs", t("ai.jobs"), t("ai.count", { n: model.cards.length }), open.jobs, jobsList(d, current?.job ?? "", state.usage))}</div>`;
 }
 
 export function aiBar(d: Draw, state: AiState): string {
@@ -165,7 +171,8 @@ export function aiBar(d: Draw, state: AiState): string {
   const menu = state.allJobs
     ? `<div class="menu" data-scroll="menu">${jobs.map((j) => {
       const waits = cards.some((c) => c.job === j.id);
-      return button(`${waits ? "open" : "line"}:${j.id}`, `<span>${own(j.name)}</span><i class="sig ${waits ? "ask" : "wait"}" aria-hidden="true"></i>`);
+      const sign = d.model.working === j.id ? "live" : waits ? "ask" : "wait";
+      return button(`${waits ? "open" : "line"}:${j.id}`, `<span>${own(j.name)}</span><i class="sig ${sign}" aria-hidden="true"></i>`);
     }).join("")}</div>`
     : "";
   return `<div class="all">${button("alljobs", `${esc(d.t("top.allJobs"))}${count}${icon("next")}`, "pill", `aria-expanded="${state.allJobs}"`)}${menu}</div>`;

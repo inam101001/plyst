@@ -111,7 +111,7 @@ async function say(page: Page, text: string): Promise<void> {
   await box.press("Enter");
 }
 
-// APPL-46 check 5: text from an ad can never press a button or add a rule. Also the goal: one card at
+// Text from an ad can never press a button or add a rule. Also the goal: one card at
 // a time with a reply under it, counted the same everywhere.
 test("a card shows the ad's words and the AI's reply as words only, and the counts agree", only, async () => {
   const folder = profile();
@@ -139,6 +139,11 @@ test("a card shows the ad's words and the AI's reply as words only, and the coun
     assert.deepEqual(records(folder, "rule"), []);
     assert.equal(records(folder, "job").filter((job) => job.sent).length, 2);
 
+    // The spec: "Talk about it" on the dashboard opens the application's card when it has one.
+    await press(page, "view:dash");
+    await page.locator('[data-act^="talk:"]').first().click();
+    await page.locator(".card h1", { hasText: "Halden Rail" }).waitFor();
+
     for (const width of [1440, 1012, 480]) {
       await resize(app, page, width);
       assert.deepEqual(await faults(page), [], `${width} wide`);
@@ -149,7 +154,7 @@ test("a card shows the ad's words and the AI's reply as words only, and the coun
   }
 });
 
-// APPL-46 check 2: closing the app during work loses no message, and the work goes on once.
+// Closing the app during work loses no message, and the work goes on once.
 test("plyst closed during work ends the program, and after the next start the message is answered once", only, async () => {
   const folder = profile(FOUR, "hang");
   const first = await start(folder);
@@ -180,7 +185,7 @@ test("plyst closed during work ends the program, and after the next start the me
   assert.deepEqual(records(folder, "message").map((m) => m.from).sort(), ["ai", "person"]);
 });
 
-// APPL-46 check 3: stop ends the program within two seconds.
+// Stop ends the program within two seconds.
 test("Stop on a helper's record ends its program and what it started within two seconds", only, async () => {
   const folder = profile(FOUR, "hang");
   const { app, page } = await start(folder);
@@ -204,7 +209,7 @@ test("Stop on a helper's record ends its program and what it started within two 
   }
 });
 
-// APPL-46 check 4 and the goal: rules are a list the person can change, and hold in what is asked next.
+// Rules are a list the person can change, and hold in what is asked next.
 test("a rule added in Settings goes with the next request, and a forgotten one does not", only, async () => {
   const folder = profile();
   const { app, page } = await start(folder);
@@ -235,19 +240,27 @@ test("a rule added in Settings goes with the next request, and a forgotten one d
   }
 });
 
-// APPL-46 check 6: ten waiting cards are handled by keyboard alone.
+// Ten waiting cards are handled by keyboard alone.
 test("ten waiting cards are answered by keyboard alone, each answer can be taken back", only, async () => {
   const ten = Array.from({ length: 10 }, (_, i): Job => [`Company ${i + 1}`, "Researcher", { closes: day(2 + i) }]);
   const folder = profile(ten);
   const { app, page } = await start(folder);
   try {
     // "Not for me" is the second button on a card without a link to the ad's page.
-    for (let left = 10; left > 0; left--) {
+    // Held down, the key repeats; one press answers one card.
+    await page.locator(".all .count", { hasText: "10" }).waitFor();
+    await page.keyboard.down("Control");
+    for (let held = 0; held < 4; held++) await page.keyboard.down("2");
+    await page.keyboard.up("2");
+    await page.keyboard.up("Control");
+    await page.locator(".all .count", { hasText: "9" }).waitFor();
+    for (let left = 9; left > 0; left--) {
       await page.locator(".all .count", { hasText: String(left) }).waitFor();
       await page.keyboard.press("Control+2");
     }
     await page.locator(".card").waitFor({ state: "detached" });
     assert.equal(records(folder, "job").filter((job) => job.ended === "notForMe").length, 10);
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-act")), "message");
     await shot(page, "ai-view-answered");
     const undo = page.locator(".answered [data-act^='undo-mark:']");
     await undo.focus();
@@ -265,7 +278,13 @@ test("a card set aside leaves until its day, and one only put down keeps waiting
   const { app, page } = await start(folder);
   try {
     await page.locator('.card [data-act^="putting:"]').click();
+    await page.locator('[data-act="aside-day"]').fill(day(-1));
+    await page.locator('.put [data-act^="aside:"]').click();
+    await page.locator('[role="alert"]', { hasText: en["error.later"] }).waitFor();
     await page.locator('[data-act="aside-day"]').fill(day(5));
+    // A change of the window's size draws the card again.
+    await resize(app, page, 1100);
+    assert.equal(await page.locator('[data-act="aside-day"]').inputValue(), day(5));
     await page.locator('.put [data-act^="aside:"]').click();
     await page.locator(".card h1", { hasText: "Lindqvist" }).or(page.locator(".card h1", { hasText: "Velder" })).waitFor();
     assert.equal(records(folder, "job").find((job) => job.company === "Halden Rail")!.aside, day(5));
@@ -279,3 +298,50 @@ test("a card set aside leaves until its day, and one only put down keeps waiting
     await app.close();
   }
 });
+
+// The goal: helpers the person can open, correct and stop.
+test("a correction typed on a working helper's record ends the answer and is answered in its place", only, async () => {
+  const folder = profile(FOUR, "hang");
+  const { app, page } = await start(folder);
+  try {
+    await say(page, "Write to Halden Rail");
+    await until(() => jobsAsked(folder).length === 1);
+    const { pids } = jobsAsked(folder)[0]!;
+    await press(page, "helper:writer");
+    writeFileSync(join(folder, "mode.txt"), "answer");
+    const correct = page.locator('.card.record input[data-act="correct"]');
+    await correct.fill("Write to Velder Bikes instead");
+    await correct.press("Enter");
+    await until(() => !pids.some(alive), 2000);
+    await page.locator(".turn .reply", { hasText: "Halden Rail closes first." }).waitFor();
+    assert.equal(jobsAsked(folder)[1]!.input.message, "Write to Velder Bikes instead");
+    assert.deepEqual(records(folder, "message").filter((m) => m.from === "person").map((m) => m.state ?? ""), ["replaced", ""]);
+    await shot(page, "ai-view-corrected");
+  } finally {
+    await app.close();
+  }
+});
+
+// docs/decisions.md: what was marked today can be undone. The line under a card says only what is
+// still so, and the Dashboard half shows that something changed there.
+test("a mark taken back on the dashboard takes the line under the card with it", only, async () => {
+  const folder = profile();
+  const { app, page } = await start(folder);
+  try {
+    await press(page, "panel:activity");
+    await page.locator(".card .actions button", { hasText: en["act.notForMe"] }).click();
+    await page.locator(".answered").waitFor();
+    assert.equal(await page.locator('.toggle [data-act="view:dash"] .sig.live').count(), 1);
+    assert.ok((await page.locator(".panel.activity .head").textContent())!.includes(en["ai.new"].one.replace("{n}", "1")));
+    await press(page, "view:dash");
+    await page.locator(".nm", { hasText: "Halden Rail" }).click();
+    await page.locator('[data-act^="undo-mark:"]').first().click();
+    await until(() => records(folder, "job").every((job) => !job.ended));
+    await press(page, "view:ai");
+    await page.locator(".card").waitFor();
+    assert.equal(await page.locator(".answered").count(), 0);
+  } finally {
+    await app.close();
+  }
+});
+

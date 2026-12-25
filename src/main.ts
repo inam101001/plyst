@@ -100,9 +100,9 @@ if (app.requestSingleInstanceLock()) {
     const ai = openAi(windows, opened.store);
     const profile = openProfile({ store: opened.store, settings: opened.settings, windows, ai });
     openWriting({ store: opened.store, settings: opened.settings, windows, ai, profile });
-    openSearch(windows, opened.store);
+    const search = openSearch(windows, opened.store);
     const jobs = openApplications({ store: opened.store, settings: opened.settings, windows, show: showWindow, sent: opened.backUp });
-    const work = openWork({ store: opened.store, settings: opened.settings, windows, ai });
+    const work = openWork({ store: opened.store, settings: opened.settings, windows, ai, search: search.state });
     openWindow();
     tray = openTray(() => said(opened.settings()).t, showWindow);
     opened.tidy();

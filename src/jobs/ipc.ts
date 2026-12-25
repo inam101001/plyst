@@ -27,6 +27,9 @@ export type Follow = { id: string; system: string; slug: string; name: string };
 export type Link = { id: string; kept?: boolean } & Pasted;
 export type SearchProblem = "notAnAddress" | "notEmployer" | "unread" | "already";
 
+/** The job search as the AI view's Search helper shows it: the one that runs now or ran last. */
+export type SearchState = { running: boolean; started: string | null; report: Report | null };
+
 export type SearchAnswer = {
   choice: Choice;
   follows: Follow[];
@@ -69,6 +72,14 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
   const ads = () => (cache ??= new Cache(join(app.getPath("userData"), "ads.db")));
   let running: { stop: AbortController; done: Promise<void> } | null = null;
   let report: Report | null = null;
+  let started: string | null = null;
+  const state = (): SearchState => ({ running: running !== null, started, report });
+  // A search reports after every employer, far more often than the window needs to draw.
+  let told = 0;
+  const tell = (now = Date.now()) => {
+    told = now;
+    windows().forEach((window) => !window.isDestroyed() && window.webContents.send("search-event", state()));
+  };
   let lister: Worker | null = null;
   // Opened again, plyst hides them again.
   const show = new Set<Hidden>();
@@ -126,13 +137,17 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       onProgress: (now) => {
         report = now;
         list.saved();
+        if (Date.now() - told >= 1000) tell();
       },
     }).then((last) => void (report = last), (error: unknown) => void (problem = said(error))).finally(() => {
       running = null;
       list.saved();
+      tell();
     });
     report = null;
+    started = new Date().toISOString();
     running = { stop, done };
+    tell();
   }
   async function halt(): Promise<void> {
     running?.stop.abort();
@@ -180,6 +195,8 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       // A search under way still looks for what was chosen before.
       await halt();
       report = null;
+      started = null;
+      tell();
     },
     start,
     stop: halt,
@@ -271,4 +288,5 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     list.close();
     cache?.close();
   });
+  return { state };
 }

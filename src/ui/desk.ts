@@ -6,6 +6,7 @@ import type { Application, Entry } from "../shared/applications.ts";
 import { activity, messages, type Message, type Rule, rules } from "../shared/chat.ts";
 import { apart } from "../shared/format.ts";
 import type { Words } from "../shared/i18n/index.ts";
+import type { SearchState } from "../jobs/ipc.ts";
 import type { WorkState } from "../work.ts";
 import { NAME, troubleText } from "./ai-setup.ts";
 import { button, esc, icon, named, own, type Draw } from "./html.ts";
@@ -15,6 +16,7 @@ export type Desk = {
   entries: Entry[];
   applications: Application[];
   work: WorkState;
+  search: SearchState;
   now: number;
 };
 
@@ -26,6 +28,7 @@ function lines(all: Message[], t: Words, desk: Desk): Line[] {
   return all.map((message) => {
     const line: Line = { id: message.id, from: message.from, text: message.text, at: message.at };
     if (message.from !== "person") return line;
+    if (desk.work?.unsaved?.includes(message.id) && !answered.has(message.id)) return { ...line, note: t("record.failed"), retry: true };
     if (message.state === "failed") {
       const why = message.trouble === "signed-out" && !message.ai
         ? t("ai.messageOff")
@@ -86,7 +89,7 @@ export function atDesk(model: Model, t: Words, f: Draw["f"], desk: Desk): Model 
   const last = said.findLast((line) => line.from === "person");
   const answer = last && said.find((_, i) => all[i]!.reply === last.id);
   const writing = desk.work?.running === true;
-  const helpers: Helper[] = EMPTY.helpers.map((helper) => ({ id: helper.id, live: writing && helper.id === "writer" }));
+  const helpers: Helper[] = EMPTY.helpers.map((helper) => ({ id: helper.id, live: helper.id === "writer" ? writing : helper.id === "search" && desk.search.running }));
   return {
     ...model,
     cards: model.ai ? cards(model, t, desk, of) : [],
@@ -95,6 +98,7 @@ export function atDesk(model: Model, t: Words, f: Draw["f"], desk: Desk): Model 
       text: t(`did.${one.what}`, { name: apart(one.what === "answered" || one.what === "stopped" ? aiName(one.name) : one.name) }),
     })),
     helpers,
+    working: writing ? desk.work!.job : "",
     turn: last && {
       you: last.text,
       reply: answer?.text ?? last.note ?? "",
@@ -117,7 +121,7 @@ export const thread = (d: Draw, list: Line[]) => (list.length ? `<ul class="thre
 const head = (d: Draw, badge: string, name: string, close: string) =>
   `<header><span class="badge">${esc(badge)}</span><b class="of">${own(name)}</b><span class="tools">${button(close, icon("no"), "round", named(d.t("chat.close")))}</span></header>`;
 
-/** The whole conversation, in the card's place; `job` is empty for what was written in the box. */
+/** A conversation, in the card's place: one application's, or with an empty `job` every message. */
 export function talkView(d: Draw, desk: Desk, job: string, typed: string): string {
   const all = messages(desk.entries);
   const said = lines(all, d.t, desk);
@@ -134,20 +138,36 @@ export function talkView(d: Draw, desk: Desk, job: string, typed: string): strin
   const reply = job
     ? `<div class="add"><input data-act="add" data-job="${esc(job)}" maxlength="4000" aria-label="${esc(d.t("chat.write"))}" placeholder="${esc(d.t("chat.write"))}" value="${esc(typed)}"></div>`
     : "";
-  return `<article class="card talk" aria-label="${esc(d.t("chat.title"))}">${head(d, d.t("chat.title"), name, "talk:close")}<div class="body" data-scroll="talk:${esc(job)}" tabindex="0" role="group" aria-label="${esc(d.t("chat.title"))}">${body}</div>${reply}</article>`;
+  return `<article class="card talk" aria-label="${esc(d.t("chat.title"))}">${head(d, d.t("chat.title"), name, "chat:close")}<div class="body" data-scroll="talk:${esc(job)}" tabindex="0" role="group" aria-label="${esc(d.t("chat.title"))}">${body}</div>${reply}</article>`;
 }
 
 /** A helper's record: what it did, what it may do, and the two ways to steer it. */
 export function recordView(d: Draw, desk: Desk, helper: Helper, name: string, state: string, typed: string): string {
   const work = helper.id === "writer" ? desk.work : null;
   const time = new Intl.DateTimeFormat(document.documentElement.lang, { timeStyle: "medium" });
-  const steps = work?.steps.length
-    ? `<ol class="steps-done">${work.steps.map((step) => `<li><time>${esc(time.format(Date.parse(step.at)))}</time><span>${esc(d.t(`record.${step.what}`, { name: apart(aiName(work.ai)) }))}</span></li>`).join("")}</ol>`
+  const done: [number, string][] = work
+    ? work.steps.map((step) => [Date.parse(step.at), d.t(`record.${step.what}`, { name: apart(aiName(work.ai)) })])
+    : helper.id === "search" ? searched(d, desk.search) : [];
+  const steps = done.length
+    ? `<ol class="steps-done">${done.map(([at, what]) => `<li><time>${esc(time.format(at))}</time><span>${esc(what)}</span></li>`).join("")}</ol>`
     : `<p class="muted">${esc(d.t("record.none"))}</p>`;
+  const stop = (act: string) => `<footer><div class="actions">${button(act, esc(d.t("chat.stop")), "fill")}</div></footer>`;
   const steer = work?.running
-    ? `<div class="add"><input data-act="correct" maxlength="4000" aria-label="${esc(d.t("record.correct"))}" placeholder="${esc(d.t("record.correct"))}" value="${esc(typed)}"></div><footer><div class="actions">${button("work:stop", esc(d.t("chat.stop")), "fill")}</div></footer>`
-    : "";
+    ? `<div class="add"><input data-act="correct" maxlength="4000" aria-label="${esc(d.t("record.correct"))}" placeholder="${esc(d.t("record.correct"))}" value="${esc(typed)}"></div>${stop("work:stop")}`
+    : helper.id === "search" && desk.search.running ? stop("stop-search:") : "";
   return `<article class="card record" aria-label="${esc(name)}">${head(d, d.t("record.title"), name, "helper:close")}<p class="state">${esc(state)}</p><div class="body" data-scroll="record:${helper.id}" tabindex="0" role="group" aria-label="${esc(name)}">${steps}<p>${esc(d.t("record.may", { what: d.t(`record.may.${helper.id}`) }))}</p><p>${esc(d.t("record.mayNot"))}</p></div>${steer}</article>`;
+}
+
+/** The job search's steps, each with its time: when it started, and how far it has come. */
+function searched(d: Draw, { started, report }: SearchState): [number, string][] {
+  if (!started) return [];
+  const start = Date.parse(started);
+  const steps: [number, string][] = [[start, d.t("record.search")]];
+  if (!report) return steps;
+  const at = start + report.ms;
+  steps.push([at, d.t("find.read", { read: report.read, total: report.total })]);
+  if (report.stopped) steps.push([at, d.t(report.stopped === "person" ? "find.stoppedPerson" : "find.stoppedTime")]);
+  return steps;
 }
 
 export const ruleText = (t: Words, rule: Rule) => (rule.type === "company" ? t("rules.company", { name: apart(rule.text) }) : rule.text);
