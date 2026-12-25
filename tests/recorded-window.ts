@@ -14,6 +14,7 @@ const ANSWERS: [string, string][] = [
   ["boards-api.greenhouse.io/v1/boards/gitlab/", fixture("greenhouse.json")],
   ["jobs.personio.de/xml", fixture("personio.xml")],
   ["himalayas.app", fixture("himalayas.json")],
+  ["chery.zhiye.com/api/Jobad/GetJobAdPageList", fixture("beisen.json")],
 ];
 
 /** How sources answer: `down` with 503, `busy` asking to be left for ten minutes, `slow` after two seconds. */

@@ -88,8 +88,8 @@ export function titleFits(title: string, wanted: string[]): boolean {
 
 const meets = (countries: string[], chosen: Places) => countries.some((country) => chosen.includes(country));
 
-/** The marks to show beside a job, or null when it is not one the person asked for. */
-export function fits(job: Job, choice: Choice): Marks | null {
+/** The marks to show beside a job, or null when it is not one the person asked for. `followed`: they follow its employer. */
+export function fits(job: Job, choice: Choice, followed = false): Marks | null {
   if (!choice.anyTitle && !titleFits(job.title, choice.titles)) return null;
   const marks: Marks = { placeUnclear: false, countryUnclear: false, notFromHome: false };
   if (job.mode === "remote") {
@@ -103,8 +103,8 @@ export function fits(job: Job, choice: Choice): Marks | null {
   }
   if (!(job.mode === "hybrid" ? choice.hybrid : choice.onSite)) return null;
   if (job.countries.length) return meets(job.countries, choice.countries) ? marks : null;
-  // An ad whose place cannot be read is kept only when its employer mostly hires in a chosen one.
-  if (!(job.hiresIn && choice.countries.includes(job.hiresIn))) return null;
+  // An ad whose place cannot be read is kept only for an employer the person follows, or one that mostly hires in a chosen country.
+  if (!followed && !(job.hiresIn && choice.countries.includes(job.hiresIn))) return null;
   marks.placeUnclear = true;
   return marks;
 }

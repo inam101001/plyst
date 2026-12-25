@@ -49,15 +49,16 @@ export type Run = {
 type Cursor = { of: string; done: string[]; failed: string[] };
 
 const gone = (error: unknown) => error instanceof FeedError && (error.status === 404 || error.status === 410);
-const keyOf = (employer: Employer) => `${employer.system}/${employer.slug}`;
+/** How the saved ads name the employer they came from. */
+export const keyOf = (employer: Pick<Employer, "system" | "slug">) => `${employer.system}/${employer.slug}`;
 const said = (error: unknown) =>
   error instanceof FeedError ? error.message : error instanceof Error && error.name === "TimeoutError" ? "took too long" : "did not answer";
 
-async function readEmployer(run: Run, employer: Employer, cities: Cities): Promise<void> {
+async function readEmployer(run: Run, employer: Employer, cities: Cities, followed = false): Promise<void> {
   const feed = system(employer.system)!;
   const raws = await feed.read(run.net, employer.slug);
   const jobs = raws.map((raw) => jobFrom(raw, feed.id, employer.name, employer.country, cities));
-  run.cache.save(keyOf(employer), jobs, (job) => fits(job, run.choice) !== null);
+  run.cache.save(keyOf(employer), jobs, (job) => fits(job, run.choice, followed) !== null);
   if (!raws.partial) run.cache.closeMissing(keyOf(employer), new Set(raws.map((raw) => raw.id)));
 }
 
@@ -151,7 +152,7 @@ async function searching(run: Run): Promise<Report> {
       }
       const employer = run.follows[following++]!;
       try {
-        await readEmployer(run, employer, cities);
+        await readEmployer(run, employer, cities, true);
       } catch (error) {
         if (run.stop?.aborted) {
           report.stopped ??= "person";

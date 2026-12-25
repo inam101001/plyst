@@ -23,6 +23,8 @@ export class Lister {
   // The rows last answered, and how long reading the saved ads for them took.
   #made: (ListReply & { of: string; most: number; at: number; took: number }) | null = null;
   #stale = false;
+  // The followed employers the list was last asked for with.
+  #follows = "";
   // Whether the thread holds no list, so that whatever is asked of it next reads the saved ads.
   #empty = true;
   #making: Promise<void> | null = null;
@@ -41,8 +43,11 @@ export class Lister {
     this.#stale = true;
   }
 
-  async results(choice: Choice, most: number, running: boolean): Promise<Results> {
+  async results(choice: Choice, most: number, running: boolean, follows: string[] = []): Promise<Results> {
     this.#rest();
+    // Made again as after a save, so that the rows shown stay until the new ones are there.
+    if (this.#follows !== follows.join()) this.#stale = true;
+    this.#follows = follows.join();
     const of = JSON.stringify(choice);
     const current = () => (this.#made?.of === of ? this.#made : null);
     const known = current();
@@ -53,7 +58,7 @@ export class Lister {
       const again = !known || old || this.#empty;
       if (again) this.#stale = false;
       const at = again ? Date.now() : known!.at;
-      this.#making = this.#ask({ choice, most, again })
+      this.#making = this.#ask({ choice, follows, most, again })
         .then((reply) => {
           this.#empty = false;
           this.#made = { ...reply, of, most, at, took: again ? Date.now() - at : known!.took };

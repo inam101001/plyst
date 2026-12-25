@@ -15,7 +15,7 @@ import type { ListAsk, ListReply } from "./list-worker.ts";
 import { Lister } from "./lister.ts";
 import { Net } from "./net.ts";
 import { SERVICES } from "./public.ts";
-import { type Report, search } from "./search.ts";
+import { keyOf, type Report, search } from "./search.ts";
 import { detect, guess, system } from "./systems.ts";
 
 export type Follow = { id: string; system: string; slug: string; name: string };
@@ -211,11 +211,12 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       // Read before the list is waited for: a search that ends meanwhile would be answered as over, with
       // the list from before its end, and the window would not ask again.
       const searching = running !== null;
+      const follows = records<Follow>("follow");
       const found = missing(chosen).length ? { results: [], total: 0, listing: false }
-        : await list.results(chosen, typeof most === "number" ? most : 100, searching);
+        : await list.results(chosen, typeof most === "number" ? most : 100, searching, follows.map(keyOf));
       const among = applied();
       return {
-        choice: chosen, follows: records<Follow>("follow"), running: searching, report,
+        choice: chosen, follows, running: searching, report,
         links: records<Link>("link").map((one) => ({ ...one, kept: isKept(named(one), among) })),
         ...found, results: found.results.map((job) => ({ ...job, kept: isKept(named(job), among) })),
         sources: SOURCES, problem: failed ?? problem ?? list.broken,
