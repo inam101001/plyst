@@ -23,7 +23,8 @@ const WHY: Record<string, Key> = {
   "has more jobs than plyst reads": "find.why.tooMany",
 };
 
-export function findScreen(ask: Ask, redraw: () => void) {
+/** `choiceOnly` is the first start's search step: the choice alone, naming countries and never the whole world. */
+export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
   const node = classed(make("div"), "find pane");
   let answer: SearchAnswer | null = null;
   // Kept apart from the answer, so that a second tick does not undo one still on its way.
@@ -156,7 +157,8 @@ export function findScreen(ask: Ask, redraw: () => void) {
       });
       const chips = part("chips");
       const cost = classed(make("p", t("find.worldCost")), "hint");
-      const box = group(title, classed(make("div", "", world.label, some.label), "ticks"), cost, select, chips.element);
+      const box = choiceOnly ? group(title, select, chips.element)
+        : group(title, classed(make("div", "", world.label, some.label), "ticks"), cost, select, chips.element);
       // "Chosen countries" with none added yet is the same value as nothing chosen, so it is remembered here.
       let asked = false;
       some.input.addEventListener("change", () => { asked = true; redraw(); });
@@ -168,7 +170,7 @@ export function findScreen(ask: Ask, redraw: () => void) {
           const chosen = value !== "world" && (value.length > 0 || asked);
           world.input.checked = value === "world";
           some.input.checked = chosen;
-          select.hidden = !chosen;
+          select.hidden = !chosen && !choiceOnly;
           chips.draw(value, () => (value === "world" ? [] : value.map((code) =>
             chip(names.of(code) ?? code, `${field}:${code}`, () => choose({ [field]: listed().filter((one) => one !== code) })))));
         },
@@ -199,16 +201,19 @@ export function findScreen(ask: Ask, redraw: () => void) {
     const follows = part();
     const sources = part("sources");
 
-    node.replaceChildren(
-      make("h1", t("find.title")),
+    const asked = [
       group(t("find.kind"), classed(make("div", "", ...modes.map(([, one]) => one.label)), "ticks")),
       countries.box, remoteFrom.box, homeGroup,
       group(t("find.titles"), title.form, titles.element, anyTitle.label),
+    ];
+    node.replaceChildren(...(choiceOnly ? [...asked, problem] : [
+      make("h1", t("find.title")),
+      ...asked,
       problem, run.element, status.element, results.element,
       make("h2", t("find.link")), link.form, links.element,
       make("h2", t("find.follow")), follow.form, follows.element,
       sources.element,
-    );
+    ]));
 
     const open = (label: string, url: string, key: string) => press(label, key, () => void act("open", url), "open");
     const own = (text: string) => make("bdi", text);
@@ -317,6 +322,9 @@ export function findScreen(ask: Ask, redraw: () => void) {
 
   return {
     node,
+    /** What stands ticked and listed now, or null before it was read. */
+    choice: () => choice,
+    start: () => void act("start"),
     draw(say: Say, tag: string): void {
       if (built !== tag) {
         built = tag;

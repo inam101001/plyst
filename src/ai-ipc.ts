@@ -28,7 +28,7 @@ const wishJob = (request: string): Job => ({
   },
 });
 
-export function openAi(windows: () => BrowserWindow[], store: () => Store | undefined): void {
+export function openAi(windows: () => BrowserWindow[], store: () => Store | undefined): () => AiHost {
   const send = (message: unknown) => windows().forEach((window) => window.webContents.send("ai-event", message));
   const open = () => {
     const found = store();
@@ -99,4 +99,5 @@ export function openAi(windows: () => BrowserWindow[], store: () => Store | unde
     const action = Object.hasOwn(actions, text(name)) ? actions[text(name)] : undefined;
     return action?.(ai, value);
   });
+  return host;
 }

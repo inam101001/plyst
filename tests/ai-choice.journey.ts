@@ -58,6 +58,11 @@ const shot = async (page: Page, name: string) => {
 const card = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
 const press = (scope: Page | ReturnType<typeof card>, name: string) => scope.getByRole("button", { name, exact: true }).click();
 const choice = (profile: string) => JSON.parse(readFileSync(join(profile, "ai", "ai.json"), "utf8")) as { main: string | null; agreed: string[] };
+/** The first start's steps after the AI, passed over: each of them can be. */
+async function pass(page: Page): Promise<void> {
+  await press(page, say("profile.skip"));
+  await press(page, say("profile.finish"));
+}
 const everyFile = (root: string): string[] =>
   readdirSync(root).flatMap((name) => (statSync(join(root, name)).isDirectory() ? everyFile(join(root, name)) : [join(root, name)]));
 
@@ -78,6 +83,7 @@ test("a first start offers the four AIs and a way on without one", { timeout: 90
     assert.deepEqual(await app.evaluate(() => (globalThis as unknown as { opened: string[] }).opened), ["https://code.claude.com/docs/en/setup"]);
 
     await press(page, say("setup.none"));
+    await pass(page);
     await page.locator('[data-act="view:dash"][aria-pressed="true"]').waitFor();
     await app.close();
     ({ app, page } = await open(profile));
@@ -116,6 +122,7 @@ test("a paid key connects an AI, stays encrypted, and a second company is asked 
 
     await enter("ChatGPT", "OpenAI");
     await press(card(page, "ChatGPT"), say("setup.use", { name: "ChatGPT" }));
+    await pass(page);
     // The AI view opens first once an AI is connected.
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
     assert.deepEqual([choice(profile).main, choice(profile).agreed], ["chatgpt", ["chatgpt"]]);
@@ -155,7 +162,7 @@ test("a paid key connects an AI, stays encrypted, and a second company is asked 
 });
 
 // The companies cannot be called from a test, so the app's side of the window is answered here.
-async function scripted(app: ElectronApplication, page: Page, state: Record<string, unknown>): Promise<void> {
+async function scripted(app: ElectronApplication, page: Page, profile: string, state: Record<string, unknown>): Promise<void> {
   await app.evaluate(({ ipcMain }, first) => {
     const held = { main: null as string | null, agreed: [] as string[], askSecond: true, welcomed: false };
     const now = first as { signedIn: string[]; signIn: unknown; wish?: unknown };
@@ -178,6 +185,8 @@ async function scripted(app: ElectronApplication, page: Page, state: Record<stri
       return undefined;
     });
   }, state);
+  // Each part of a test is a new person's first start.
+  rmSync(join(profile, "profile.json"), { force: true });
   await page.reload();
   await page.getByRole("heading", { name: say("setup.title") }).waitFor();
 }
@@ -186,7 +195,7 @@ test("a sign-in shows the code, a failure has its own words, and Google's note c
   const profile = folder();
   const { app, page } = await open(profile);
   try {
-    await scripted(app, page, { signedIn: [], signIn: { ok: false, trouble: "offline" } });
+    await scripted(app, page, profile, { signedIn: [], signIn: { ok: false, trouble: "offline" } });
     await press(card(page, "Grok"), say("setup.signIn", { name: "Grok" }));
     await card(page, "Grok").getByText(say("setup.code", { code: "WXYZ-1234" })).waitFor();
     await shot(page, "signing-in");
@@ -194,20 +203,22 @@ test("a sign-in shows the code, a failure has its own words, and Google's note c
     await shot(page, "sign-in-failed");
 
     // Nobody can read Grok's plan; a reading that failed for another says only that.
-    await scripted(app, page, { signedIn: [], signIn: { ok: true } });
+    await scripted(app, page, profile, { signedIn: [], signIn: { ok: true } });
     await press(card(page, "Grok"), say("setup.signIn", { name: "Grok" }));
+    await pass(page);
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
     await press(page, say("top.settings"));
     await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
     await card(page, "Grok").getByText(say("usage.unreadable")).waitFor();
     await press(page, say("settings.done"));
 
-    await scripted(app, page, { signedIn: [], signIn: { ok: true } });
+    await scripted(app, page, profile, { signedIn: [], signIn: { ok: true } });
     await press(card(page, "Google"), say("setup.signIn", { name: "Google" }));
     await page.getByRole("heading", { name: say("setup.confirmTitle", { company: "Google" }) }).waitFor();
     await page.getByText(say("setup.confirmGoogle")).waitFor();
     await shot(page, "google-note");
     await press(page, say("setup.use", { name: "Google" }));
+    await pass(page);
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
     await press(page, say("top.settings"));
     await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
@@ -222,13 +233,14 @@ test("ChatGPT shows OpenAI's words, and a reached limit keeps the typed words", 
   const profile = folder();
   const { app, page } = await open(profile);
   try {
-    await scripted(app, page, { signedIn: [], signIn: { ok: true }, wish: { ok: false, trouble: "limit" } });
+    await scripted(app, page, profile, { signedIn: [], signIn: { ok: true }, wish: { ok: false, trouble: "limit" } });
     await press(card(page, "ChatGPT"), say("chatgpt.continue"));
     const welcome = page.getByRole("dialog", { name: say("chatgpt.welcomeTitle") });
     await welcome.getByText(say("chatgpt.welcomeText")).waitFor();
     await shot(page, "chatgpt-welcome");
     await press(page, say("chatgpt.gotIt"));
     await welcome.waitFor({ state: "detached" });
+    await pass(page);
     await page.getByText(say("chatgpt.using")).waitFor();
     await page.getByRole("button", { name: say("chatgpt.manage"), exact: true }).waitFor();
     await shot(page, "chatgpt-view");
