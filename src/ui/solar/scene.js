@@ -423,7 +423,7 @@ function spawn({ id, tier }) {
   const body = {
     agent, look, u, group, planet, haloMesh, halo, ring, wake, label, world, from, dir, target0: target, swirl,
     launch: U.uTime.value + 0.42, lift: dir.y * SUN_R + rand(0.4, 1.1), leaving: 0, launched: false, emit: 0,
-    spin: rand(0.12, 0.3) * pick([-1, 1]), size: 1, mode: null, seat: vec(), slide: null,
+    spin: rand(0.12, 0.3) * pick([-1, 1]), size: 1,
     packet: null, nextPacket: U.uTime.value + rand(5, 9), tok: { at: -10, k: 0 }, phase: rand(TAU), screen: { x: 0, y: 0, r: 0, seen: false },
   };
   bodies.set(agent.id, body);
@@ -477,7 +477,6 @@ function trail(body, dt, rate, color, k, spread, life, size) {
 
 // ---- where everyone belongs
 
-const modeOf = (a) => `orbit:${a.orbit}:${a.seat}`;
 const q1 = vec(), q2 = vec();
 
 function stepBody(body, dt, now) {
@@ -485,23 +484,8 @@ function stepBody(body, dt, now) {
   if (now < body.launch) return;
   if (!body.launched) launch(body);
 
-  // A change of place glides from wherever it was.
-  const mode = modeOf(agent), target = tmp.set(0, 0, 0);
-  onOrbit(target, agent.orbit, seatAngle(agent));
-  if (mode !== body.mode) {
-    if (body.mode) body.slide = { off: body.seat.clone().sub(target), t: 0 };
-    body.mode = mode;
-    body.wake.geometry = wakeGeos[agent.orbit];
-  }
-  if (body.slide) {
-    body.slide.t += dt / 1.6;
-    if (body.slide.t >= 1) body.slide = null;
-    else target.addScaledVector(body.slide.off, 1 - smooth(0, 1, body.slide.t));
-  }
-  body.seat.copy(target);
-  const orbiting = !body.slide;
-  let size = 1, wake = orbiting ? 1 : 0, angle = seatAngle(agent), gone = false;
-  const pos = q1.copy(target);
+  let size = 1, wake = 1, angle = seatAngle(agent), gone = false;
+  const pos = onOrbit(q1, agent.orbit, angle);
 
   if (agent.phase === "arriving") {
     const t = clamp((now - body.launch) / TIMES.flight), k = 1 - (1 - t) ** 2.6;
@@ -520,17 +504,13 @@ function stepBody(body, dt, now) {
     u.uHeat.value = Math.max(0, u.uHeat.value - dt / 5.5);
   }
 
-  if (agent.phase === "orbiting" && orbiting) ride(body, pos, now);
+  if (agent.phase === "orbiting") ride(body, pos, now);
 
   if (agent.phase === "leaving") {
     body.leaving += dt;
     const t = body.leaving / TIMES.home, k = smooth(0.12, 1, t) ** 1.8;
     u.uDone.value = smooth(0, 0.16, t);
-    if (orbiting) onOrbit(pos, agent.orbit, (angle += 2.7 * k), lerp(ORBIT_R[agent.orbit], SUN_R * 0.72, k));
-    else {
-      pos.lerp(q2.copy(pos).normalize().multiplyScalar(SUN_R * 0.72), k);
-      pos.y += Math.sin(k * PI) * 1.2;
-    }
+    onOrbit(pos, agent.orbit, (angle += 2.7 * k), lerp(ORBIT_R[agent.orbit], SUN_R * 0.72, k));
     size = lerp(1, 0.3, smooth(0.55, 1, t));
     wake *= 1 - smooth(0.05, 0.4, t);
     body.world.copy(pos);
@@ -568,9 +548,8 @@ function stepBody(body, dt, now) {
   halo.uSel.value = lerp(halo.uSel.value, selected === agent.id ? 1 : 0, ease(12, dt || 0.016));
   const w = body.wake.material.uniforms, a = seatAngle(agent);
   w.uAng.value = (((agent.phase === "orbiting" ? a : angle) % TAU) + TAU) % TAU;
-  body.wakeFade = lerp(body.wakeFade ?? 0, wake, orbiting ? 1 : ease(5, dt));
-  w.uFade.value = body.wakeFade * (agent.status === "idle" ? 0.45 : 1) * (1 - F.flat);
-  body.wake.visible = body.wakeFade > 0.01;
+  w.uFade.value = wake * (agent.status === "idle" ? 0.45 : 1) * (1 - F.flat);
+  body.wake.visible = wake > 0.01;
   if (body.wake.visible) body.wake.scale.setScalar(ORBIT_R[agent.orbit]);
   stepPacket(body, dt, now);
   if (gone) dispose(body);
@@ -1079,7 +1058,6 @@ canvas.addEventListener("pointerup", (e) => {
 
 function stepLabels() {
   const w = box.w, h = box.h, perPx = h / 2 / Math.tan((camera.fov * PI) / 360);
-  const crowded = crew.count() > (w < 700 ? 5 : 11);
   tmp.set(0, 0, 0).project(camera);
   Object.assign(sunAt, { x: (tmp.x * 0.5 + 0.5) * w, y: (0.5 - tmp.y * 0.5) * h, r: (SUN_R * perPx) / camera.position.length() + 8 });
   hovered = pointer.onStage && !press ? nearest(pointer.px, pointer.py) : null;
@@ -1101,8 +1079,7 @@ function stepLabels() {
     // Nor does a name sit on the sun's face.
     const behind = d > camera.position.length() && Math.hypot(s.x - sunAt.x, s.y + drop + 11 - sunAt.y) < sunAt.r;
     const open = id === hovered || id === selected;
-    const wanted = open || !crowded || a.status === "waiting";
-    let show = s.seen && a.phase !== "arriving" && (!behind || open) && wanted && !(busyShow && !open);
+    let show = s.seen && a.phase !== "arriving" && (!behind || open) && !(busyShow && !open);
     // Two names never print over each other: the planet that came first keeps its own.
     const half = 14 + a.name.length * 4;
     if (show && !open) show = !taken.some((t) => Math.abs(t.x - s.x) < t.half + half && Math.abs(t.y - s.y - drop) < 19);
@@ -1127,6 +1104,8 @@ function refresh() {
 export const pace = { dpr: Math.min(devicePixelRatio, 2), frames: 0 };
 const homeView = vec(0, 9.2, 20.8);
 const place = { home: homeView.clone() };
+// A planet sent out before the first fit still leaves from the edge as you see it.
+camera.position.copy(homeView);
 let sized = "";
 /** Fits the scene to `box` and keeps the angle and zoom a person has turned it to. */
 export function resize() {
@@ -1148,8 +1127,7 @@ export function resize() {
   // The sun's size follows the free room, not the window's height: `ref` is the height at which it is as designed.
   const was = place.home.length();
   place.home = homeView.clone().multiplyScalar(h / box.ref);
-  if (camera.position.lengthSq()) camera.position.multiplyScalar(place.home.length() / was);
-  else camera.position.copy(place.home);
+  camera.position.multiplyScalar(place.home.length() / was);
   scene.background = box.clear ? null : sky;
   grade.uniforms.uClear.value = box.clear ? 1 : 0;
 }
@@ -1162,7 +1140,7 @@ let stirred = -9, rate = 1;
 for (const e of ["pointermove", "pointerdown", "wheel", "keydown"]) addEventListener(e, () => (stirred = real), { passive: true });
 /** Nothing quick on screen and nobody at the mouse. */
 export const quiet = () => !act && !swarms.some((x) => x.on) && !press && !meteors.length && real - stirred > 1.5
-  && ![...bodies.values()].some((b) => b.slide || b.agent.phase !== "orbiting");
+  && ![...bodies.values()].some((b) => b.agent.phase !== "orbiting");
 export function step(dt) {
   real += dt;
   rate = lerp(rate, hovered ? 0.12 : 1, ease(7, dt));

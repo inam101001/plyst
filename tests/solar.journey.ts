@@ -134,8 +134,8 @@ test("the sun wakes with an AI, moves while it can be seen, and draws nothing ou
   }
 });
 
-// The captain's page: "A machine that can't hold the frame rate gets a softer picture, not a slower
-// one."
+// A computer that cannot hold the frame rate gets a softer picture, not a slower one, and it is
+// never drawn below 0.8 of a pixel.
 test("a computer that cannot keep up gets a softer picture", async () => {
   const { app, page } = await openDrawn();
   try {
@@ -150,11 +150,13 @@ test("a computer that cannot keep up gets a softer picture", async () => {
     await fill(page, home);
     await drawn(page);
     const sharpness = () => page.locator("#solar").evaluate((c: HTMLCanvasElement) => c.width / c.clientWidth);
-    const full = await sharpness();
-    await page.waitForFunction((full) => {
+    await page.waitForFunction(() => {
       const c = document.querySelector<HTMLCanvasElement>("#solar")!;
-      return c.width / c.clientWidth < full * 0.85;
-    }, full, SLOW);
+      return c.width / c.clientWidth < 0.81;
+    }, null, SLOW);
+    // The computer stays slow through another round of 90 pictures, which must not lower it further.
+    const floor = await frames(page);
+    await page.waitForFunction((floor) => Number(document.querySelector<HTMLElement>("#solar")!.dataset.frames) > floor + 100, floor, SLOW);
     assert.ok((await sharpness()) >= 0.79);
   } finally {
     await app.close();
