@@ -195,8 +195,9 @@ function line(job: Application, t: Words, f: Formats, today: string, zone: strin
   // What is due today comes before a set-aside and before what was already done today.
   if (due) {
     const interview = due.what === "interview";
+    // Today's box cuts a long label at its end, and the time is what has to survive.
     return {
-      ...base, undo, group: "needs", step: { label: withTime(due), icon: interview ? "talk" : "flag", minutes: interview ? MINUTES.interview : MINUTES.date },
+      ...base, undo, group: "needs", step: { label: [due.time, called(due)].filter(Boolean).join(" "), icon: interview ? "talk" : "flag", minutes: interview ? MINUTES.interview : MINUTES.date },
       why: interview ? t("dash.whyInterview", { name: job.company }) : t("dash.whyDate", { name: job.company, what: withTime(due) }),
       rank: [0, due.time],
     };
