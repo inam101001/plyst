@@ -1,0 +1,33 @@
+/* The printed CV and letter: black on white, one column, the same for every theme of the window. */
+@page { margin: 18mm 18mm; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* Chromium writes a PDF whose Arabic and Devanagari text reads back whole only with the computer's
+   own fonts: the bundled Noto ones split letters from their dots and lose marks. Those stay as the
+   fallback. Each system name is given for Windows and for macOS. */
+body { font-family: Arial, "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Arabic Variable", "Noto Sans Devanagari Variable", "Noto Sans JP Variable", sans-serif; font-size: 10.5pt; line-height: 1.5; color: #111; background: #fff; overflow-wrap: break-word; }
+:lang(hi) body { font-family: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari Variable", Arial, "Noto Sans JP Variable", sans-serif; }
+:lang(ar) body, :lang(fa) body { font-family: "Segoe UI", "Geeza Pro", Arial, "Noto Sans Arabic Variable", sans-serif; }
+:lang(ja) body { font-family: "Noto Sans JP Variable", Arial, "Nirmala UI", "Kohinoor Devanagari", sans-serif; }
+header { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; gap: 8mm; margin-bottom: 6mm; }
+header > div { flex: 1; min-width: 0; }
+header img { width: 32mm; height: 41mm; object-fit: cover; }
+h1 { font-size: 20pt; line-height: 1.25; }
+h2 { font-size: 11.5pt; margin: 5mm 0 2mm; padding-bottom: 1mm; border-bottom: 0.3mm solid #999; break-after: avoid; }
+h3 { font-size: 10.5pt; break-after: avoid; }
+.headline { font-size: 12pt; margin-bottom: 1mm; }
+/* The gap stands for a separator, which a right to left line would put beside the wrong entry. */
+.reach { display: flex; flex-wrap: wrap; column-gap: 5mm; }
+article { margin-bottom: 3mm; }
+.meta { color: #444; break-after: avoid; }
+ul { padding-inline-start: 5mm; }
+li { break-inside: avoid; }
+p { orphans: 2; widows: 2; }
+.to, .date, .subject, body > p, .closing { margin-bottom: 4mm; }
+.subject { border: 0; margin-top: 0; padding: 0; }
+.closing p:first-child { margin-bottom: 8mm; }
+body.compact { font-size: 9.5pt; line-height: 1.35; }
+body.compact h1 { font-size: 17pt; }
+body.compact h2 { margin: 3mm 0 1mm; }
+body.compact header { margin-bottom: 3mm; }
+body.compact article { margin-bottom: 1.5mm; }
+body.compact header img { width: 26mm; height: 33mm; }

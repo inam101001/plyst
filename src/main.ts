@@ -9,6 +9,7 @@ import { openProfile } from "./profile-ipc.ts";
 import { localDataHome } from "./folders.ts";
 import { readSettings } from "./shared/settings.ts";
 import { openTray } from "./tray.ts";
+import { openWriting } from "./writing-ipc.ts";
 
 const about = JSON.parse(readFileSync(join(app.getAppPath(), "package.json"), "utf8")) as { plystRelease?: boolean };
 const [major, minor] = app.getVersion().split(".");
@@ -92,7 +93,8 @@ if (app.requestSingleInstanceLock()) {
     nativeTheme.themeSource = opened.settings().side;
     serve(opened);
     const ai = openAi(() => BrowserWindow.getAllWindows(), opened.store);
-    openProfile({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), ai });
+    const profile = openProfile({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), ai });
+    openWriting({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), ai, profile });
     openSearch(() => BrowserWindow.getAllWindows(), opened.store);
     const jobs = openApplications({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), show: showWindow, sent: opened.backUp });
     openWindow();

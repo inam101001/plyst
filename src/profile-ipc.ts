@@ -10,7 +10,7 @@ import type { Settings } from "./shared/settings.ts";
 
 export type ProfileReply = { profile: ProfileView | null; result?: ReadResult; error?: string };
 
-export function openProfile(options: { store: () => Store | undefined; settings: () => Settings; windows: () => BrowserWindow[]; ai: () => AiHost }): void {
+export function openProfile(options: { store: () => Store | undefined; settings: () => Settings; windows: () => BrowserWindow[]; ai: () => AiHost }): Profile {
   const t = () => said(options.settings()).t;
   const main = () => {
     const ai = options.ai();
@@ -69,4 +69,5 @@ export function openProfile(options: { store: () => Store | undefined; settings:
     }
     return reply;
   });
+  return profile;
 }

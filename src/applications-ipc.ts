@@ -35,7 +35,7 @@ const gone = (entries: Entry[]) => {
 export function said(settings: Settings) {
   const tag = LANGUAGES.includes(settings.language) ? settings.language : resolveLanguage(app.getPreferredSystemLanguages(), LANGUAGES);
   const f = formats(tag, app.getSystemLocale());
-  return { t: words(tag, f.number), f };
+  return { t: words(tag, f.number), f, tag };
 }
 
 /** Takes out of the data file what was deleted and no longer has an Undo to press. */

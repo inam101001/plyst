@@ -29,6 +29,15 @@ export function line(pieces: Piece[]): string {
   return ordered.map((piece) => piece.str).join("").replace(/\u0627([\u0627\u0623\u0625\u0622])\u0644/g, "\u0627\u0644$1");
 }
 
+export async function pdfPages(bytes: Uint8Array, cmaps: string): Promise<number> {
+  const task = pdfjs.getDocument({ data: new Uint8Array(bytes), cMapUrl: `${cmaps}/`, cMapPacked: true, verbosity: 0 });
+  try {
+    return (await task.promise).numPages;
+  } finally {
+    await task.destroy();
+  }
+}
+
 /**
  * `cmaps` is pdf.js's folder of character maps, which some Japanese, Chinese and
  * Korean files need.

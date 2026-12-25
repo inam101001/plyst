@@ -22,6 +22,7 @@ import { button, esc, icon, named, type Draw } from "./html.ts";
 import { asTheme, chosen, makeWish, newLook, remember, worn, type AskAi } from "./look.ts";
 import { EMPTY, type Model } from "./model.ts";
 import { settingsView, type SettingsPage } from "./settings.ts";
+import { writingScreen, type WritingCall } from "./writing.ts";
 import * as sun from "./solar.ts";
 
 declare global {
@@ -37,6 +38,7 @@ declare global {
       onShowJob(show: (job: string) => void): void;
       find(action: string, value?: string, most?: number): Promise<SearchAnswer>;
       profile: ProfileCall;
+      writing: WritingCall;
     };
     /** Where the parts that keep jobs and connect an AI hand the window what to draw. */
     plyst: { show(model: Model, askAi?: AskAi): void };
@@ -59,7 +61,7 @@ let page: SettingsPage | null = null;
 let changed = false;
 const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {} };
 const look = newLook();
-const pages: Pages = { sheet: "today", open: null, editing: false, query: "", fields: {}, notes: new Map() };
+const pages: Pages = { sheet: "today", open: null, editing: false, writing: false, query: "", fields: {}, notes: new Map() };
 let entries: Entry[] = [];
 let jobs: Application[] = [];
 let revision = "";
@@ -144,7 +146,7 @@ async function saveNotes(): Promise<void> {
 /** Leaves the page the dashboard shows for another. */
 function turnTo(next: Partial<Pages>): void {
   void saveNotes();
-  Object.assign(pages, { sheet: "today", open: null, editing: false, fields: {} }, next);
+  Object.assign(pages, { sheet: "today", open: null, editing: false, writing: false, fields: {} }, next);
   page = null;
   view = "dash";
   changed = false;
@@ -256,6 +258,7 @@ function render(): void {
   if (!job) {
     pages.open = null;
     pages.editing = false;
+    pages.writing = false;
   }
 
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -281,6 +284,7 @@ function render(): void {
     : choosing ? profile.firstRun(d, setup, tag, permitCountries(), searchReady())
     : view === "ai" ? aiView(d, ai)
       : job && pages.editing ? formPage(d, pages, job)
+        : job && pages.writing ? writing.page(d)
         : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!)
           : pages.sheet === "search" ? searchPage(d, pages, jobs)
             : pages.sheet === "add" ? formPage(d, pages, undefined)
@@ -403,6 +407,11 @@ function searchReady(): boolean {
 /** What the search step shows outside the choices themselves. */
 const searchShows = () => JSON.stringify([permitCountries(), searchReady()]);
 const profile = profileScreen(window.plystHost.profile, () => render());
+const writing = writingScreen(window.plystHost.writing, async (type, text) => {
+  const reply = await window.plystHost.profile("add", { type, text });
+  await profile.load();
+  return reply.profile?.facts.filter((fact) => fact.type === type && fact.text === text.trim()).at(-1);
+}, () => render());
 /** The last step is done: the search starts where the choice is complete. */
 async function finish(): Promise<void> {
   const ready = searchReady();
@@ -479,7 +488,11 @@ const ACTIONS: Record<string, (argument: string) => void> = {
     if (to === "profile") void profile.load();
     render();
   },
-  done: () => { page = null; render(); },
+  done: () => {
+    page = null;
+    render();
+    if (pages.writing) void writing.load(writing.job());
+  },
   select: (id) => { ai.job = id; render(); },
   line: (id) => { ai.job = id; turnTo({}); document.querySelector(".ln.on")?.scrollIntoView({ block: "nearest" }); },
   today: () => { turnTo({}); focusOn(".ln.on .nm"); },
@@ -488,6 +501,13 @@ const ACTIONS: Record<string, (argument: string) => void> = {
   add: () => { turnTo({ sheet: "add" }); focusOn('[data-act="f:company"]'); },
   "form-cancel": () => { if (pages.editing) turnTo({ open: pages.open }); else turnTo({}); },
   job: (id) => { ai.job = id; turnTo({ open: id }); focusOn('.jhead [data-act="today"]'); },
+  write: (id) => {
+    ai.job = id;
+    turnTo({ open: id, writing: true });
+    // The facts and the choice of AI may have changed since this page was last shown.
+    void writing.load(id);
+  },
+  w: (argument) => writing.act(argument),
   edit: (id) => {
     const job = jobs.find((one) => one.id === id)!;
     turnTo({ open: id, editing: true, fields: formFields(job) });
@@ -597,7 +617,10 @@ document.addEventListener("click", (event) => {
 document.addEventListener("input", (event) => {
   const input = event.target as HTMLInputElement;
   const act = input.dataset.act ?? "";
-  if (act.startsWith("f:")) pages.fields[act.slice(2)] = input.value;
+  if (act.startsWith("w:")) {
+    // A list or a tick is taken once, when it has changed.
+    if (!input.matches("select, input[type=checkbox]")) writing.input(act.slice(2), input.value);
+  } else if (act.startsWith("f:")) pages.fields[act.slice(2)] = input.value;
   else if (act === "query") {
     pages.query = input.value;
     // Only the results are drawn again, so that the box being typed into stays as it is.
@@ -630,6 +653,7 @@ document.addEventListener("change", (event) => {
   const input = event.target as HTMLInputElement;
   if (input.dataset.act?.startsWith("dial:")) render();
   const list = event.target;
+  if (input.dataset.act?.startsWith("w:")) writing.change(input.dataset.act.slice(2), input);
   if (list instanceof HTMLSelectElement && list.dataset.act?.startsWith("p:")) profile.change(list.dataset.act.slice(2), list);
   if (input.dataset.act?.startsWith("notes:")) void saveNotes();
 });
@@ -643,6 +667,7 @@ document.addEventListener("submit", (event) => {
     for (const name of Object.keys(pages.fields)) if (name.startsWith(start)) delete pages.fields[name];
   };
   if (form.dataset.form?.startsWith("p:")) return profile.submit(form.dataset.form.slice(2));
+  if (form.dataset.form === "w:reply") return writing.submit();
   switch (form.dataset.form) {
     case "start":
       turnTo({ sheet: "add", fields: { link: values["start-link"]! } });
@@ -731,6 +756,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (ai.allJobs) { ai.allJobs = false; render(); }
     else if (page) { page = null; render(); }
+    else if (view === "dash" && pages.writing) ACTIONS.job!(pages.open!);
     else if (view === "dash" && (pages.open || pages.sheet !== "today")) ACTIONS[pages.editing ? "form-cancel" : "today"]!("");
     return;
   }

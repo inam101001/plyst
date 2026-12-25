@@ -95,6 +95,11 @@ These pages can be read as not allowing what plyst does with a person's subscrip
 
 - Nothing is invented in a CV or a letter. Every sentence about the person rests on a fact they confirmed, and plain code checks that. No proof is asked of the person.
 - Each AI must pass the same test letters before plyst offers it for writing.
+- An application's CV and letter are written on its own page. Names, employers, job titles, dates and skills are copied from the facts by code; the AI writes the sentences and translates.
+- A sentence is unfinished, and blocks the PDF, while it links no fact, or an AI's sentence holds a number its facts do not state or something the ad asks for that no fact holds. plyst asks whether the person has that thing; only their yes adds it.
+- What plyst can check in plain code is those links, numbers and demanded words. It cannot tell whether a sentence says more than its facts in other ways, so the person reads before sending.
+- Photo, date of birth and length follow the job's country (`src/shared/customs.ts`) and each can be changed. Nationality is left out unless the person ticks it. The date of birth is never sent to an AI.
+- A CV's PDF is one column of real text in the computer's own Arabic and Devanagari fonts, because the bundled ones lose letters when the text is read out of the file. A few PDF readers, among them the one plyst reads CVs with, still lose marks in Devanagari text.
 - plyst opens the employer's page with the files and answers ready, and the person presses Send. plyst fills in and sends a form itself only where tests show that it works, and only after the person approves that application.
 - Typed or spoken words never send anything. Only a press on the Send button does.
 - A CV and a letter keep the language and writing direction of their job. They are printed from the app itself.
@@ -161,6 +166,7 @@ A release is published only after the project's owner approves it.
 ## Not proven yet
 
 - A night search on a real plan with any of the four AIs.
+- A CV and letter written by a real AI, and Devanagari, Arabic and Japanese CVs printed on a Mac.
 - How many employer forms plyst can fill in.
 - Starting, reminders, updates and the night search on a Mac installed without Apple's programme.
 - A real OneDrive, iCloud or Google Drive backup folder. The checks use a plain folder.
