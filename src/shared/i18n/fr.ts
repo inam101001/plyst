@@ -408,6 +408,7 @@ export const fr: Catalogue = {
   "search.stoppedPerson": "Vous avez arrêté cette recherche.",
   "search.failed": "Non lu cette fois",
   "search.none": "Aucune offre enregistrée ne correspond encore à ce choix.",
+  "search.listing": "Préparation de la liste…",
   "search.more": "Afficher plus",
   "search.placeUnclear": "Lieu incertain",
   "search.countryUnclear": "Pays incertain",

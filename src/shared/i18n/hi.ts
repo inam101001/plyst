@@ -408,6 +408,7 @@ export const hi: Catalogue = {
   "search.stoppedPerson": "आपने यह खोज रोक दी।",
   "search.failed": "इस बार नहीं पढ़ा गया",
   "search.none": "अभी कोई सहेजी गई नौकरी इस चुनाव से मेल नहीं खाती।",
+  "search.listing": "सूची बन रही है…",
   "search.more": "और दिखाएँ",
   "search.placeUnclear": "जगह साफ़ नहीं",
   "search.countryUnclear": "देश साफ़ नहीं",

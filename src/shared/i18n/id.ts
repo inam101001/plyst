@@ -408,6 +408,7 @@ export const id: Catalogue = {
   "search.stoppedPerson": "Anda menghentikan pencarian ini.",
   "search.failed": "Tidak terbaca kali ini",
   "search.none": "Belum ada lowongan tersimpan yang cocok dengan pilihan ini.",
+  "search.listing": "Menyusun daftar…",
   "search.more": "Tampilkan lebih banyak",
   "search.placeUnclear": "Tempat tidak jelas",
   "search.countryUnclear": "Negara tidak jelas",

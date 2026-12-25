@@ -408,6 +408,7 @@ export const pt: Catalogue = {
   "search.stoppedPerson": "Você parou esta busca.",
   "search.failed": "Não lido desta vez",
   "search.none": "Nenhuma vaga salva combina com esta escolha ainda.",
+  "search.listing": "Montando a lista…",
   "search.more": "Mostrar mais",
   "search.placeUnclear": "Local incerto",
   "search.countryUnclear": "País incerto",

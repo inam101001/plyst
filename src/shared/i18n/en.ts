@@ -411,6 +411,7 @@ export const en = {
   "search.failed": "Not read this time",
   "search.found": { one: "{n} job", other: "{n} jobs" },
   "search.none": "No saved job fits this choice yet.",
+  "search.listing": "Making the list…",
   "search.more": "Show more",
   "search.placeUnclear": "Place unclear",
   "search.countryUnclear": "Country unclear",

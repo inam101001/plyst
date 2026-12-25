@@ -41,7 +41,7 @@ export function searchScreen(ask: Ask, redraw: () => void) {
       redraw();
     }
     clearTimeout(timer);
-    if (visible && next.running) timer = window.setTimeout(() => void act("view"), 1000);
+    if (visible && (next.running || next.listing)) timer = window.setTimeout(() => void act("view"), 1000);
     return next;
   }
 
@@ -226,8 +226,10 @@ export function searchScreen(ask: Ask, redraw: () => void) {
         ];
       });
 
-      results.draw([needed, answer.total, answer.results], () => {
+      results.draw([needed, answer.total, answer.results, answer.listing], () => {
         if (needed.length) return [];
+        // Nothing is known yet, which is not the same as nothing found.
+        if (answer!.listing && !answer!.total) return [make("p", t("search.listing"))];
         const rows = answer!.results.map((job) => {
           const credits = job.credits.map((credit) => make("span", "",
             open(credit.own ? t("search.ownPage", { name: credit.name }) : credit.credit, credit.link, `credit:${job.url}:${credit.name}`)));

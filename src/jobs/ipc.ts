@@ -1,13 +1,15 @@
 // The window's way to the job search: it asks for one thing and always gets the new state back.
 import { app, type BrowserWindow, ipcMain, shell } from "electron";
 import { join } from "node:path";
+import { Worker } from "node:worker_threads";
 import type { Store } from "../data/store.ts";
 import { en } from "../shared/i18n/en.ts";
 import { type Choice, missing, readChoice } from "../shared/search.ts";
 import { Cache } from "./cache.ts";
 import { CountryFiles, type Employer } from "./files.ts";
 import { type Pasted, readLink, webAddress } from "./link.ts";
-import { type Listed, listed } from "./list.ts";
+import type { Listed } from "./list.ts";
+import type { ListAsk, ListReply } from "./list-worker.ts";
 import { Net } from "./net.ts";
 import { SERVICES } from "./public.ts";
 import { type Report, search } from "./search.ts";
@@ -29,12 +31,16 @@ export type SearchAnswer = {
   sources: { name: string; credit: string; link: string }[];
   /** How many there are; `results` holds the first of them. */
   total: number;
+  /** The list is still being made; ask again for it. */
+  listing: boolean;
   /** A code for what was pressed and could not be done, or a sentence from deeper down. */
   problem: SearchProblem | (string & {}) | null;
 };
 
 // Making the list reads every saved ad, so while a search runs it is made again only this often.
 const LIST_EVERY = 10_000;
+// An answer waits this long for the list, so that a small one comes with the press that changed it.
+const LIST_WAIT = 300;
 const SOURCES = SERVICES.map(({ name, credit, link }) => ({ name, credit, link }));
 
 export function openSearch(windows: () => BrowserWindow[], opened: (writing: boolean) => Store | undefined) {
@@ -50,7 +56,11 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
   const ads = () => (cache ??= new Cache(join(app.getPath("userData"), "ads.db")));
   let running: { stop: AbortController; done: Promise<void> } | null = null;
   let report: Report | null = null;
-  let list: { jobs: Listed[]; of: string; at: number; stale: boolean } | null = null;
+  // The list last made, whether ads were saved since, and the one being made now.
+  let made: (ListReply & { of: string; most: number; at: number }) | null = null;
+  let stale = false;
+  let making: Promise<void> | null = null;
+  let lister: Worker | null = null;
 
   const records = <T>(kind: string): (T & { id: string })[] =>
     store(false).list(kind).map((item) => ({ ...(item.fields as unknown as T), id: item.id }));
@@ -59,16 +69,53 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     return readChoice(saved && JSON.parse(String(saved.fields.json)));
   };
 
-  function results(chosen: Choice): Listed[] {
-    if (missing(chosen).length) return [];
-    const of = JSON.stringify(chosen);
-    if (!list || list.of !== of || (list.stale && Date.now() - list.at >= (running ? LIST_EVERY : 0))) {
-      list = { jobs: listed(ads().all(), chosen), of, at: Date.now(), stale: false };
+  function askLister(ask: ListAsk): Promise<ListReply> {
+    if (!lister) {
+      // The file of ads and its tables exist before a second thread opens it.
+      ads();
+      lister = new Worker(join(import.meta.dirname, "list-worker.js"), { workerData: join(app.getPath("userData"), "ads.db") });
     }
-    return list.jobs;
+    const worker = lister;
+    return new Promise((done, fail) => {
+      const failed = (error: unknown) => {
+        // A thread that threw is gone; the next list gets a new one.
+        lister = null;
+        made = null;
+        fail(error);
+      };
+      worker.once("error", failed);
+      worker.once("message", (reply: ListReply) => {
+        worker.off("error", failed);
+        done(reply);
+      });
+      worker.postMessage(ask);
+    });
+  }
+
+  async function results(chosen: Choice, most: number): Promise<Pick<SearchAnswer, "results" | "total" | "listing">> {
+    if (missing(chosen).length) return { results: [], total: 0, listing: false };
+    const of = JSON.stringify(chosen);
+    const current = () => (made?.of === of ? made : null);
+    const known = current();
+    const more = known !== null && known.most < most && known.jobs.length < known.total;
+    const old = stale && known !== null && Date.now() - known.at >= (running ? LIST_EVERY : 0);
+    if (!making && (!known || more || old)) {
+      const again = !known || old;
+      if (again) stale = false;
+      const at = again ? Date.now() : known!.at;
+      making = askLister({ choice: chosen, most, again })
+        .then((reply) => void (made = { ...reply, of, most, at }), (error: unknown) => void (problem = said(error)))
+        .finally(() => (making = null));
+    }
+    if (making) await Promise.race([making, new Promise((done) => setTimeout(done, LIST_WAIT))]);
+    const now = current();
+    // While a search runs the window asks again anyway; once it has ended, ads saved since the list
+    // was made are still to be listed.
+    const listing = !problem && (running ? !now : making !== null || stale);
+    return { results: now?.jobs.slice(0, most) ?? [], total: now?.total ?? 0, listing };
   }
   const changed = () => {
-    if (list) list.stale = true;
+    stale = true;
   };
 
   function start(): void {
@@ -159,18 +206,19 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     }
     try {
       const chosen = choice();
-      const jobs = results(chosen);
+      const found = await results(chosen, typeof most === "number" ? most : 100);
       return {
         choice: chosen, follows: records<Follow>("follow"), links: records<Link>("link"), running: running !== null, report,
-        results: jobs.slice(0, typeof most === "number" ? most : 100), sources: SOURCES, total: jobs.length, problem: failed ?? problem,
+        ...found, sources: SOURCES, problem: failed ?? problem,
       };
     } catch (caught) {
-      return { choice: readChoice(undefined), follows: [], links: [], running: false, report: null, results: [], sources: SOURCES, total: 0, problem: said(caught) };
+      return { choice: readChoice(undefined), follows: [], links: [], running: false, report: null, results: [], sources: SOURCES, total: 0, listing: false, problem: said(caught) };
     }
   });
 
   app.on("will-quit", () => {
     running?.stop.abort();
+    void lister?.terminate();
     cache?.close();
   });
 }

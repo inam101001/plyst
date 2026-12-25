@@ -408,6 +408,7 @@ export const ar: Catalogue = {
   "search.stoppedPerson": "أوقفتَ هذا البحث.",
   "search.failed": "لم يُقرأ هذه المرة",
   "search.none": "لا توجد وظيفة محفوظة تطابق هذا الاختيار بعد.",
+  "search.listing": "يجري إعداد القائمة…",
   "search.more": "عرض المزيد",
   "search.placeUnclear": "المكان غير واضح",
   "search.countryUnclear": "البلد غير واضح",

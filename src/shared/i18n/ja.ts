@@ -408,6 +408,7 @@ export const ja: Catalogue = {
   "search.stoppedPerson": "検索を停止しました。",
   "search.failed": "今回読めなかったもの",
   "search.none": "この条件に合う保存済みの求人はまだありません。",
+  "search.listing": "一覧を作成しています…",
   "search.more": "さらに表示",
   "search.placeUnclear": "勤務地不明",
   "search.countryUnclear": "対象国不明",

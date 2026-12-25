@@ -408,6 +408,7 @@ export const de: Catalogue = {
   "search.stoppedPerson": "Du hast diese Suche angehalten.",
   "search.failed": "Diesmal nicht gelesen",
   "search.none": "Noch keine gespeicherte Stelle passt zu dieser Auswahl.",
+  "search.listing": "Die Liste wird erstellt…",
   "search.more": "Mehr zeigen",
   "search.placeUnclear": "Ort unklar",
   "search.countryUnclear": "Land unklar",
