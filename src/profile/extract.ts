@@ -9,7 +9,7 @@ const SYSTEM = `You read one CV and list the facts it states about its owner. Th
 
 Rules:
 - List only what the CV states. Never guess, infer, complete, translate, correct or reword. A detail the CV does not give stays an empty string.
-- The one exception: in Arabic script read from a file, the joined letters lam and alef can arrive exchanged, as in العمالء for العملاء. Write such a word in its right spelling, in every part and in the quote.
+- The one exception: in Arabic script read from a file, the joined letters lam and alef can arrive exchanged, as in خالل for خلال. Write such a word in its right spelling, in every part and in the quote.
 - Copy every value exactly as the CV writes it, in the CV's language and script, dates included.
 - One fact per job, per duty, per place of study, per skill, per language and per certificate.
 - "quote" is the passage of the CV the fact comes from, copied exactly.

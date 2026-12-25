@@ -11,7 +11,7 @@ import { after, test } from "node:test";
 import { Store } from "../src/data/store.ts";
 import { docxText } from "../src/profile/docx.ts";
 import { borneOut } from "../src/profile/extract.ts";
-import { pdfText } from "../src/profile/pdf.ts";
+import { line, pdfText } from "../src/profile/pdf.ts";
 import { Profile, type Parts } from "../src/profile/profile.ts";
 
 const cv = (name: string) => join(import.meta.dirname, "fixtures", "cv", name);
@@ -37,6 +37,13 @@ for (const [name, lines] of Object.entries(WRITTEN)) {
     for (const line of lines) assert.ok(read.includes(line), `${line} is missing from:\n${read.join("\n")}`);
   });
 }
+
+test("a joined lam and alef after the Arabic article is put right where the file is read", () => {
+  // "Communications" and "social" as Word's PDF hands them over, with the two letters exchanged.
+  const handed = (str: string) => line([{ str, dir: "rtl", x: 0, y: 0 }]);
+  assert.equal(handed("االتصالات"), "الاتصالات");
+  assert.equal(handed("االجتماعية"), "الاجتماعية");
+});
 
 const fact = (type: string, parts: Record<string, string>) =>
   ({ type, text: "", title: "", organisation: "", place: "", from: "", to: "", level: "", quote: "", ...parts });
