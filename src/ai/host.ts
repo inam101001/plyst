@@ -128,11 +128,16 @@ export class AiHost {
     this.#engine.use(ai);
   }
 
+  resume(ai: AiId): void {
+    this.#engine.resume(ai);
+  }
+
   /** `off`: the person signed out of it in plyst, whatever its program still says. */
-  async status(ai: AiId): Promise<State & { usesKey: boolean; off: boolean }> {
+  async status(ai: AiId): Promise<State & { usesKey: boolean; off: boolean; paused: boolean }> {
     const usesKey = ai !== "google" && this.#secrets.get(`key-${ai}`) !== null;
     const off = this.#read().off?.includes(ai) ?? false;
-    return { ...(await this.#connectors[ai].state()), usesKey, off };
+    const state = await this.#connectors[ai].state();
+    return { ...state, usesKey, off, paused: this.#read().paused?.includes(ai) ?? false };
   }
 
   /** One sign-in at a time: a new one ends the one before. */
@@ -216,8 +221,8 @@ export class AiHost {
 
   /** Without a network, a company's program fails in ways that do not say so. */
   #offline<T extends Failure>(failed: T): T {
-    // A new Claude Code cannot be checked without a network, and then looks like one that needs an update.
-    const unexplained = ["no-answer", "unknown", "needs-update"].includes(failed.trouble);
+    // A new Claude Code cannot be checked without a network: it then seems out of date or shows no limits.
+    const unexplained = ["no-answer", "unknown", "needs-update", "no-limits"].includes(failed.trouble);
     return unexplained && !this.#parts.online() ? { ...failed, trouble: "offline" } : failed;
   }
 

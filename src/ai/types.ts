@@ -15,6 +15,7 @@ export type Trouble =
   | "bad-answer"
   | "needs-update"
   | "needs-agreement"
+  | "no-limits"
   | "stopped"
   | "unknown";
 
@@ -39,6 +40,10 @@ export type State = {
   /** `null` when the program could not say. */
   signedIn: boolean | null;
   version?: string;
+  /** The program's own sign-in bills each request, so there is no plan limit to read. */
+  perUse?: boolean;
+  /** The program has access that plyst does not use: from a setting or an environment variable. */
+  unusable?: boolean;
 };
 
 /** What a sign-in needs from the person's side. */

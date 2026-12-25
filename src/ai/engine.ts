@@ -10,6 +10,8 @@ export type Choice = {
   agreed: AiId[];
   /** AIs the person signed out of. plyst does not use one until they pick it or sign in again. */
   off?: AiId[];
+  /** AIs that refused the person's account. Nothing is sent to one until the person asks plyst to try again. */
+  paused?: AiId[];
   /** Whether plyst asks before a second company gets the CV. Asked until the person turns it off. */
   askSecond?: boolean;
   /** The person saw the note OpenAI asks for after the first sign-in with a ChatGPT plan. */
@@ -81,6 +83,7 @@ export class Engine {
     if (!picked) return { ...failure("signed-out"), left: null, ai: null };
     if (choice.off?.includes(picked)) return { ...failure("signed-out"), left: null, ai: picked };
     if (!choice.agreed.includes(picked)) return { ...failure("needs-agreement"), left: null, ai: picked };
+    if (choice.paused?.includes(picked)) return { ...failure("refused"), left: null, ai: picked };
     const blocked = this.#blocked.get(picked);
     if (blocked) {
       if (blocked.until > this.#now()) return { ...failure("limit", undefined, blocked.resetsAt), left: null, ai: picked };
@@ -97,6 +100,8 @@ export class Engine {
           const until = reply.resetsAt ? Date.parse(reply.resetsAt) : this.#now() + BLOCK_WITHOUT_RESET_MS;
           this.#blocked.set(picked, { until, resetsAt: reply.resetsAt });
         }
+        // Going on to ask after Anthropic refused the account risks a longer block.
+        if (reply.trouble === "refused" && picked === "claude") this.#pause(picked);
         return { ...reply, ai: picked };
       }
       // No company's promise about the shape is taken on trust.
@@ -136,9 +141,21 @@ export class Engine {
     for (const running of this.#running) running.abort();
   }
 
-  /** A new sign-in may be another account, with limits of its own. */
+  #pause(ai: AiId): void {
+    const choice = this.#choice.read();
+    if (!choice.paused?.includes(ai)) this.#choice.write({ ...choice, paused: [...(choice.paused ?? []), ai] });
+  }
+
+  /** The person asks plyst to try a paused AI again. */
+  resume(ai: AiId): void {
+    const choice = this.#choice.read();
+    if (choice.paused?.includes(ai)) this.#choice.write({ ...choice, paused: choice.paused.filter((other) => other !== ai) });
+  }
+
+  /** A new sign-in may be another account, with limits and a standing of its own. */
   unblock(ai: AiId): void {
     this.#blocked.delete(ai);
+    this.resume(ai);
   }
 
   async signOut(ai: AiId): Promise<void> {
