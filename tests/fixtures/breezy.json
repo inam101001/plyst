@@ -1,0 +1,76 @@
+[
+ {
+  "id": "1ec35e918016",
+  "name": "Atmospheric Data Scientist",
+  "url": "https://planetiq.breezy.hr/p/1ec35e918016-atmospheric-data-scientist",
+  "published_date": "2026-12-23T18:59:09.770Z",
+  "location": {
+   "city": "Golden",
+   "state": {
+    "id": "CO",
+    "name": "Colorado"
+   },
+   "country": {
+    "id": "US",
+    "name": "United States"
+   },
+   "is_remote": false,
+   "name": "Golden, CO"
+  },
+  "locations": [
+   {
+    "city": "Golden",
+    "state": {
+     "id": "CO",
+     "name": "Colorado"
+    },
+    "country": {
+     "id": "US",
+     "name": "United States"
+    },
+    "is_remote": false,
+    "name": "Golden, CO"
+   }
+  ],
+  "company": {
+   "name": "PlanetiQ"
+  }
+ },
+ {
+  "id": "b6db8f4ee7dd",
+  "name": "Entry-Level Embedded Software Engineer",
+  "url": "https://planetiq.breezy.hr/p/b6db8f4ee7dd-entry-level-embedded-software-engineer",
+  "published_date": "2026-12-23T19:00:24.651Z",
+  "location": {
+   "city": "Golden",
+   "state": {
+    "id": "CO",
+    "name": "Colorado"
+   },
+   "country": {
+    "id": "US",
+    "name": "United States"
+   },
+   "is_remote": false,
+   "name": "Golden, CO"
+  },
+  "locations": [
+   {
+    "city": "Golden",
+    "state": {
+     "id": "CO",
+     "name": "Colorado"
+    },
+    "country": {
+     "id": "US",
+     "name": "United States"
+    },
+    "is_remote": false,
+    "name": "Golden, CO"
+   }
+  ],
+  "company": {
+   "name": "PlanetiQ"
+  }
+ }
+]

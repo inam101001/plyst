@@ -17,7 +17,7 @@ import { listed } from "../src/jobs/list.ts";
 import { BlockedError, Net, transport } from "../src/jobs/net.ts";
 import { readCities, whereIs } from "../src/jobs/places.ts";
 import { search } from "../src/jobs/search.ts";
-import { detect, system, SYSTEMS } from "../src/jobs/systems.ts";
+import { detect, system } from "../src/jobs/systems.ts";
 import { CODES, countryName } from "../src/shared/countries.ts";
 import { type Choice, missing, NO_CHOICE, readChoice } from "../src/shared/search.ts";
 import { fixture, recorded } from "./recorded.ts";
@@ -226,7 +226,8 @@ test("every system's feed is read into ads with a title, an address and a place"
     teamtailor: ["a471d98a-0064-497e-ab2c-c9eae9e3166c", "https://jobb.1komma5.com/jobs/8786141"],
     manatal: ["L9Y69V66", "https://www.careers-page.com/x/job/L9Y69V66"],
   };
-  for (const { id } of SYSTEMS) {
+  // The job pages without a feed are read in pages.test.ts.
+  for (const id of Object.keys(expected)) {
     const [first] = await system(id)!.read(recorded().net, "x");
     assert.equal(first!.id, expected[id]![0], id);
     assert.ok(first!.url.startsWith(expected[id]![1]), `${id}: ${first!.url}`);

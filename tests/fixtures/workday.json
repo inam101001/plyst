@@ -1,0 +1,23 @@
+{
+ "total": 3,
+ "jobPostings": [
+  {
+   "title": "ESC Project Leader",
+   "externalPath": "/job/IN-BANGALORE/ESC-Project-Leader_R01165482-1",
+   "locationsText": "IN, BANGALORE",
+   "remoteType": "On-site"
+  },
+  {
+   "title": "Senior Specialist Application Engineer",
+   "externalPath": "/job/Remote---Oregon/Senior-Specialist-Application-Engineer_R01174867",
+   "locationsText": "3 Locations",
+   "remoteType": "Remote"
+  },
+  {
+   "title": "Global Connected Worker Product Manager*",
+   "externalPath": "/job/US-Minnesota-Maplewood/Global-Connected-Worker-Product-Manager-_R01175430",
+   "locationsText": "US, Minnesota, Maplewood",
+   "remoteType": "On-site"
+  }
+ ]
+}
