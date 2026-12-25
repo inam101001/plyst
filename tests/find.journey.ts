@@ -243,11 +243,18 @@ test("an ad that names many places shows the first of them and the rest at a pre
     const ad = results(page).filter({ hasText: "Infrastructure Security Engineer" });
     await ad.getByText("Austria; Belgium; Bulgaria; Canada", { exact: true }).waitFor();
     assert.equal(await ad.getByText("United Kingdom").isVisible(), false);
-    await ad.getByText(en["find.morePlaces"].other.replace("{n}", "30")).click();
-    await ad.getByText("United Kingdom").waitFor();
-    // Another home draws the list anew, with a mark on this ad.
+    // The app's promise for every press: an answer that comes while it is held is drawn after it.
+    await ad.getByText(en["find.morePlaces"].other.replace("{n}", "30")).hover();
+    await page.mouse.down();
     await key(page, "home").selectOption("BR");
+    // Answered after the change of home, so that change's answer has reached the page by then.
+    await page.evaluate(() => (window as unknown as { plystHost: { find: (action: string) => Promise<unknown> } }).plystHost.find("view"));
+    await page.mouse.up();
     await ad.getByText(en["find.notFromHome"].replace("{country}", "Brazil")).waitFor();
+    await ad.getByText("United Kingdom").waitFor();
+    // What was opened stays open when the list is drawn anew.
+    await key(page, "home").selectOption("");
+    await ad.getByText(en["find.notFromHome"].replace("{country}", "Brazil")).waitFor({ state: "detached" });
     assert.equal(await ad.getByText("United Kingdom").isVisible(), true);
     await shot(page, "search-many-places");
   } finally {

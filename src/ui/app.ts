@@ -615,7 +615,7 @@ document.addEventListener("compositionend", () => {
 });
 
 const pressable = (target: EventTarget | null) =>
-  target instanceof Element && target.closest("button, input, label, [data-act]") !== null;
+  target instanceof Element && target.closest("button, input, label, summary, [data-act]") !== null;
 // A click follows its release in the same turn, so what waited is drawn in a later one.
 const release = () => setTimeout(() => {
   pressed = false;
