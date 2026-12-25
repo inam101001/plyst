@@ -3,17 +3,14 @@
 ashby	9fin	GB	9fin
 ashby	aghanim	PT	Aghanim
 ashby	breakmark	-	Breakmark
-ashby	Clera	US	Clera
 ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	cognition	-	Cognition
 ashby	decagon	US	Decagon
 ashby	devsavant	-	DevSavant Inc.
-ashby	docplanner	ES	Docplanner
 ashby	doctoralia-brasil	BR	Doctoralia Brasil
 ashby	empirical	-	Empirical
 ashby	enter-ai	BR	Enter
-ashby	every-io	US	Every.io
 ashby	fonio	-	fonio
 ashby	halter	-	Halter
 ashby	happyrobot.ai	US	Happyrobot Inc.
@@ -28,6 +25,64 @@ ashby	tempo-io	US	Tempo
 ashby	tensec	US	Tensec
 ashby	trustly	US	Trustly
 ashby	wonderful	-	Wonderful
+bamboohr	adistec	-	Adistec
+bamboohr	ajcgroup	-	AJC International
+bamboohr	apollomce	US	Apollo Mission Critical Engineering
+bamboohr	arvore	BR	ARVORE Immersive Experiences
+bamboohr	bimeda	US	Bimeda
+bamboohr	bolt6	-	bolt6
+bamboohr	bpod	-	bpod
+bamboohr	cialdnb	-	CIAL D&B Services Inc
+bamboohr	climatepolicy	-	Climate Policy Initiative
+bamboohr	cpim	BR	CPIM Group
+bamboohr	edgeuno	-	edgeuno
+bamboohr	flyttr	GB	Flyttr
+bamboohr	gminingventures	GY	G Mining Ventures
+bamboohr	hedgepointglobal	BR	Hedgepoint Global Markets
+bamboohr	icct	-	icct
+bamboohr	innovad	BE	Innovad
+bamboohr	jemsystems	BR	JEM Systems
+bamboohr	mobiz	US	Mobiz
+bamboohr	mslogisticsltd	US	M&S Logistics
+bamboohr	mustad	-	mustad
+bamboohr	operative	BR	operative
+bamboohr	peridotgroup	-	Peridot Group
+bamboohr	remotepartneraccount	-	Remote - Marketplace Account
+bamboohr	sbxgroup	BR	Sandbox Group
+bamboohr	sesenergy	-	SES Energy
+bamboohr	sigmaworld	-	sigmaworld
+bamboohr	tarmac	-	Tarmac.io
+bamboohr	tranter	-	Tranter
+bamboohr	triconenergy	-	Tricon Energy
+bamboohr	xcaliburmp	ES	Xcalibur
+breezy	backchannel	BR	Backchannel
+breezy	brandlovrs	BR	BrandLovers
+breezy	cesar	BR	CESAR
+breezy	commonwealth-institute	BR	Commonwealth Institute
+breezy	ecostage	BR	EcoStage
+breezy	gp-socials	BR	GP Socials
+breezy	helpware-inc	-	Helpware
+breezy	inallmedia-llc	SR	In All Media Inc
+breezy	kastech-canada-inc	-	Kastech Software Solutions Group
+breezy	lastro	BR	Lastro
+breezy	marex	-	Marex
+breezy	onyx-insight	GB	ONYX Insight
+breezy	ourbond	-	Our Bond
+breezy	pathways	US	Reliant Mission
+breezy	pipo-saude	BR	Pipo Saúde
+breezy	plan-consultoria-e-pesquisa-em-ci-ncias-sociais-ltda	BR	Plan Eval
+breezy	rockcruit	AR	Rockcruit
+breezy	simple-organic-beauty	BR	Simple Organic Beauty
+breezy	solen-software-group	US	Solen Software Group
+breezy	telos-media	-	Telos Media
+breezy	testbox	BR	TestBox
+comeet	365scores%2FB3.006	IL	365scores
+comeet	artlist%2F85.003	-	Artlist
+comeet	cognyte%2FF2.009	-	Cognyte
+comeet	form%2F22.007	-	FORM
+comeet	nayax%2F13.009	-	Nayax
+comeet	upwind%2F49.004	-	Upwind Security
+comeet	zim%2F72.008	-	ZIM
 greenhouse	abinbev	BR	AB InBev  | Growth Group
 greenhouse	addepar1	-	Addepar
 greenhouse	admios	-	Admios Jobs
@@ -69,7 +124,6 @@ greenhouse	bw	-	BW
 greenhouse	bybit	-	Bybit
 greenhouse	c6bank	BR	C6 Bank
 greenhouse	candidaturasdirecionadasxpinc	BR	Candidaturas Direcionadas
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	capco	-	Capco
 greenhouse	caronsale	DE	CarOnSale
@@ -84,6 +138,7 @@ greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
 greenhouse	coderoad	-	CodeRoad
 greenhouse	comercialfranquias	BR	Stone | Comercial - Franquias
+greenhouse	constructorknowledg	-	Constructor Knowledge
 greenhouse	constructortech	-	Constructor TECH
 greenhouse	css	US	CloudKitchens
 greenhouse	cssmerge	US	ATOMS Careers page
@@ -175,14 +230,14 @@ greenhouse	ohalogenetics	US	Ohalo
 greenhouse	okx	-	OKX
 greenhouse	oliverbrazil	BR	OLIVER Agency - Brasil
 greenhouse	opswat	-	OPSWAT
-greenhouse	orcasecurity	-	Orca Security
+greenhouse	orcasecurity	US	Orca Security
 greenhouse	ordergroove	US	Ordergroove
 greenhouse	orderly	VN	Orderly
 greenhouse	payoneer	-	Payoneer
 greenhouse	perform-careers	-	Total Performance Consulting
 greenhouse	pinterest	US	Pinterest
 greenhouse	planitroillc	US	PlanITROI LLC
-greenhouse	platformscience	BR	Platform Science
+greenhouse	platformscience	-	Platform Science
 greenhouse	plative	CA	Plative
 greenhouse	podean	-	Podean
 greenhouse	portoro	BR	Portoro
@@ -192,7 +247,6 @@ greenhouse	pronto	US	Pronto
 greenhouse	quinstreet	US	QuinStreet
 greenhouse	quintoandar	BR	Grupo QuintoAndar
 greenhouse	rdsourcing	BR	RD Station - Sourcing
-greenhouse	rdstation	BR	RD Station
 greenhouse	remotepeople	-	Remote People
 greenhouse	revx	-	RevX
 greenhouse	rga	-	R/GA
@@ -211,7 +265,7 @@ greenhouse	shopfully	IT	Shopfully
 greenhouse	smartlyio	-	Smartly
 greenhouse	smebrazil	BR	Sony Music Entertainment Brazil
 greenhouse	sohohouseco	-	Soho House & Co.
-greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
 greenhouse	sourceability	-	Sourceability
 greenhouse	spacexglobal	-	SpaceX_Global
 greenhouse	sportygroup	-	Sporty Group
@@ -241,7 +295,6 @@ greenhouse	unispace	-	Unispace
 greenhouse	usergems	-	UserGems
 greenhouse	utt	-	Indeed
 greenhouse	valtech	-	Valtech
-greenhouse	vectranetworks	US	Vectra
 greenhouse	veeamsoftware	-	Veeam Software
 greenhouse	veriff	US	Veriff
 greenhouse	verifone	-	Verifone
@@ -259,12 +312,2741 @@ greenhouse	wppmedia	-	WPP Media
 greenhouse	wundermanthompson	-	VML
 greenhouse	xebialatam	-	LATAM
 greenhouse	xpb2b	BR	XP Inc.
-greenhouse	xpengmotors	US	XPENG
+greenhouse	xpengmotors	-	XPENG
 greenhouse	xpinc	BR	XP Inc.
 greenhouse	yalochatinc	MX	Yalo Inc.
 greenhouse	yqn	US	YQN
 greenhouse	yubico	-	Yubico Inc.
 greenhouse	zscaler	-	Zscaler
+gupy	3coracoes	BR	3corações
+gupy	3cservices	BR	3C Services S/A
+gupy	3tentos	BR	3tentos
+gupy	8bservicosfinanceiros	BR	8B Serviços Financeiros Instituição de Pagamentos
+gupy	a3consultoria	BR	A3 Consultoria
+gupy	aacd	BR	Vagas AACD
+gupy	abaco	BR	Colégio Ábaco
+gupy	abakids	BR	Abakids
+gupy	abcbrasil	BR	Quem somos
+gupy	aberttasaude	BR	aberttasaúde
+gupy	abra	BR	Abra Casa e Abra Cadabra Oficial
+gupy	abrhestagio	BR	ABRH Estágio
+gupy	abtatividades	BR	ABT Atividades
+gupy	academiaevolve	BR	Evolve
+gupy	academiawave	BR	Academia Wave
+gupy	acentra	BR	Acentra
+gupy	acertapromotora	BR	Viacerta Promotora
+gupy	acif	BR	ACIF - Associação Empresarial de Florianópolis
+gupy	acosbohleruddeholmdobrasil	BR	vHPM Brasil (voestalpine High Performance Metals Brasil)
+gupy	acotubo	BR	Grupo Açotubo
+gupy	acredicoop	BR	Acredicoop
+gupy	acreditajbs	BR	Acredita JBS
+gupy	acrisure	BR	Acrisure
+gupy	acspecialtyrental	BR	Atlas Copco Speciaty Rental
+gupy	ada	BR	ADAMÉTAL
+gupy	adama	BR	ADAMA
+gupy	adcard	BR	Adcard - Administradora de Cartões de Crédito da Besni
+gupy	adimax	BR	Adimax
+gupy	admpmenos	BR	Pague Menos | Vagas na Matriz Administrativa em Fortaleza - CE
+gupy	adpromotora	BR	AD Promotora
+gupy	adrianavilarinho	BR	Grupo Adriana Vilarinho
+gupy	adtail	BR	Adtail | Serviços em Marketing Digital
+gupy	advocacia	BR	Escritório de Advocacia
+gupy	aegea	BR	Aegea Saneamento
+gupy	aegeatalentos	BR	Bando de talentos Aegea
+gupy	aegro	BR	Aegro
+gupy	aeris	BR	Aeris Energy
+gupy	afabula	BR	Fábula
+gupy	afeet	BR	Gurpo Afeet
+gupy	afinz	BR	Afinz
+gupy	afpesp	BR	AFPESP
+gupy	afya	BR	Afya
+gupy	afyamedicina	BR	Carreira Médica na Afya
+gupy	agefibra	BR	Carreiras AGE Fibra
+gupy	agencianovacar	BR	Vagas Nova Car
+gupy	agendaassessoria	BR	Agenda Assessoria
+gupy	ageplan	BR	Ageplan
+gupy	ageradora	BR	Loxam - A Geradora
+gupy	agp	BR	AGP do Brasil
+gupy	agribrasil	BR	AGRIBRASIL
+gupy	agroadvance	BR	Agroadvance Escola de Négocios Agro
+gupy	agrocerrado	BR	Agrocerrado - Uma Empresa do Grupo Syngenta
+gupy	agrofel	BR	Agrofel
+gupy	agrojangada	BR	Agro Jangada - Uma Empresa do Grupo Syngenta
+gupy	agrojem	BR	MOTTA AGROPECUÁRIA
+gupy	agromacponta	BR	MacPonta Agro
+gupy	agrosys	BR	Aliare | Agrosys
+gupy	agrotis	BR	AGROTIS
+gupy	agt	BR	AGT
+gupy	aguasdeitapema	BR	Conasa Águas de Itapema
+gupy	aguasdosertao	BR	Águas do Sertão: nosso compromisso é transformar o futuro!
+gupy	ailoscorretora	BR	Ailos Corretora
+gupy	airasaude	BR	Aira _ Por uma vida sem dor e sem cirurgias
+gupy	aircompany	BR	AIR
+gupy	ajinomotoabr	BR	Ajinomoto do Brasil
+gupy	akiyama	BR	Akiyama Group
+gupy	akronglobalschool	BR	AKRON GLOBAL SCHOOL
+gupy	alaresinternet	BR	Alares Internet
+gupy	albierieassociados	BR	Albieri e Associados
+gupy	alcastdobrasil	BR	Alcast
+gupy	alea	BR	Construtora Alea
+gupy	alfarededeensino	BR	Alfa Rede de Ensino
+gupy	algar	BR	VEM SER #GENTEALGAR
+gupy	alianca	BR	Aliança Navegação e Logística Ltda
+gupy	aliare	BR	Aliare
+gupy	allcare	BR	Allcare Gestora de Saúde
+gupy	alliance	BR	Construtora Alliance
+gupy	allianzpartners	BR	Allianz Partners Brasil
+gupy	allink	BR	Allink
+gupy	allohafibra	BR	Giga+
+gupy	allonda	BR	Allonda
+gupy	allrede	BR	Allrede Telecom
+gupy	alltechcropscience	BR	Alltech Crop Science
+gupy	alltechdobrasil	BR	Alltech do Brasil
+gupy	almapbbdo	BR	Talentos AlmapBBDO
+gupy	almavivasolutions	BR	Almaviva Solutions
+gupy	almeidasantos	BR	Almeida Santos Advogados
+gupy	alpargatas	BR	Alpargatas
+gupy	alpercarreiras	BR	Alper Carreiras
+gupy	alperseguros	BR	Alper Seguros - não utilizar
+gupy	alplacarreiras	BR	ALPLA
+gupy	alslifesciences	BR	ALS LIFE SCIENCES
+gupy	altamogiana	BR	Usina Alta Mogiana
+gupy	alteraocyan	BR	Altera&Ocyan
+gupy	alterdata	BR	Alterdata Software
+gupy	altiosolutions	BR	Altio Tecnologia
+gupy	aluguefoco	BR	Foco Aluguel de Carros
+gupy	alupar	BR	Alupar
+gupy	alvoarlacteos	BR	Alvoar Lácteos
+gupy	amaranzero	BR	Amara NZero - Página de talentos
+gupy	ambaarlounge	BR	AMBAAR
+gupy	ambarenergia	BR	Âmbar Energia
+gupy	ambartech	BR	Ambar Tech
+gupy	ambev	BR	Ambev
+gupy	ambevtech	BR	Ambev Tech
+gupy	ambientaly	BR	Ambientaly
+gupy	amchamcarreiras	BR	Amcham Carreiras
+gupy	ame	BR	AME (Amigos Metroviários dos Excepcionais)
+gupy	ameidosooeste	BR	AME Idoso Oeste - SPDM Afiliadas
+gupy	ameidososudeste	BR	AME Idoso Sudeste - SPDM Afiliadas
+gupy	amemz	BR	AME Maria Zélia - SPDM Afiliadas
+gupy	amepq	BR	AME Psiquiatria Dra. Jandira Masur - SPDM Afiliadas
+gupy	americajeans	BR	América Jeans
+gupy	americannutrients	BR	AMERICAN NUTRIENTS
+gupy	americatecnologia	BR	América Tecnologia
+gupy	amets	BR	AME Taboão da Serra - SPDM Afiliadas
+gupy	amgbrasil	BR	AMG Brasil
+gupy	amo	BR	Amo
+gupy	ampfy	BR	Let's Ampfy?
+gupy	ancoragroup	BR	Âncora Group
+gupy	andradegutierrez	BR	Andrade Gutierrez
+gupy	angloalante	BR	Anglo Alante
+gupy	anhangueraferramentas	BR	Anhanguera Ferramentas
+gupy	animale	BR	ANIMALE
+gupy	apg-gov	BR	APG GOV
+gupy	aplicap	BR	ApliCap Capitalização
+gupy	apogeu	BR	Rede de Ensino APOGEU
+gupy	apoioadministrativo	BR	DaVita Tratamento Renal - Apoio Administrativo no Cuidado ao Paciente
+gupy	aprendiz3tentos	BR	Semeia 3tentos
+gupy	aprendizcomgas	BR	Comgás
+gupy	aprendizoxxobrasil	BR	OXXO Brasil - Jovem Aprendiz
+gupy	aprendizrededor	BR	Rede D'Or | Jovem Aprendiz
+gupy	aproximageracao	BR	Quero ser #APróximaGeração Machado Meyer
+gupy	aptsjc	BR	Associação Parque Tecnológico de São José dos Campos
+gupy	apusnutricosmeticos	BR	Apus Nutricosméticos
+gupy	araforros	BR	Araforros Indústria e Comércio de Perfilados LTDA
+gupy	araguaia	BR	Araguaia
+gupy	aramis	BR	Aramis Inc.
+gupy	araraseed	BR	Arara Seed
+gupy	arborevagas	BR	Árbore Vagas
+gupy	arcor	BR	Arcor do Brasil - Conectando Pessoas a Oportunidades
+gupy	areastecnicasvivo	BR	Vem Pra Vivo!
+gupy	arenavidros	BR	Arena Vidros Automotivos
+gupy	argenta	BR	Ecossistema ARGENTA
+gupy	argoslog	BR	Argos Log
+gupy	arizona	BR	Arizona
+gupy	arkloktecnologia	BR	Arklok Tecnologia
+gupy	armac	BR	Armac
+gupy	arterisadministrativo	BR	Arteris Administrativo
+gupy	arterisengenharia	BR	Arteris Engenharia
+gupy	arterisestagiarioseaprendizes	BR	Arteris Estagiários e Aprendizes
+gupy	arterisoperacional	BR	Arteris Operacional
+gupy	arteristecnologia	BR	Arteris Tecnologia e Inovação
+gupy	artvelchevrolet	BR	Artvel Chevrolet
+gupy	artwalk	BR	Artwalk
+gupy	arvore	BR	Árvore
+gupy	asaas	BR	Asaas
+gupy	asaploggrupocasasbahia	BR	Logística
+gupy	asiashipping	BR	Asia Shipping
+gupy	assai	BR	Assaí Atacadista - O atacadista com 50 anos de tradição! #VemserAssaí
+gupy	assertiva	BR	Assertiva - Transformando dados em Direção
+gupy	assessoriafinanceira	BR	Assessoria Financeira
+gupy	astra-sa-industria-comercio	BR	Astra
+gupy	atendimentoelojastim	BR	Lojas TIM
+gupy	atendimentovivo	BR	Vem Pra Vivo
+gupy	atento	BR	Atento Brasil
+gupy	atentoacredita	BR	Atento Acredita do Primeiro Passo
+gupy	atentocorporate	BR	Atento Brasil
+gupy	atentodigital	BR	Atento Digital  - Mídias Digitais
+gupy	atentoti	BR	Atento TI
+gupy	athletico	BR	Club Athletico Paranaense
+gupy	atk	BR	ATK Construções & Services
+gupy	atlantica	BR	Comercial Atlântica
+gupy	atlanticnickel	BR	Atlantic Nickel
+gupy	atlas-governance	BR	Atlas Governance
+gupy	atlascomvc	BR	ATLAS Contabilidade
+gupy	atrp	BR	ATRP Services
+gupy	auraspt	BR	Aura Sportellers
+gupy	aurenenergia	BR	Auren Energia
+gupy	auroracoop	BR	Aurora Coop
+gupy	austernutri	BR	Auster Nutrição Animal
+gupy	autbank	BR	Autbank
+gupy	authenticfeet	BR	Authentic Feet
+gupy	autoamerica	BR	Autoamerica Group
+gupy	autoavaliar	BR	Auto Avaliar
+gupy	autoforce	BR	AutoForce
+gupy	autoglassadministrativo	BR	Grupo Autoglass Administrativo
+gupy	autoglasscallcenter	BR	Grupo Autoglass Call Center
+gupy	autoglassestagio	BR	Grupo Autoglass Estágio
+gupy	autoglassjovemaprendiz	BR	Grupo Autoglass Jovem Aprendiz
+gupy	autoglasslimpezaeobras	BR	Grupo Autoglass Engenharia
+gupy	autoglasslojas	BR	Grupo Autoglass Lojas e Centros de Distribuição
+gupy	autoglasstech	BR	Grupo Autoglass Tech
+gupy	automob	BR	Automob
+gupy	auvpcapital	BR	AUVP
+gupy	auxiliadoracondominios	BR	Auxiliadora Predial | Condomínios
+gupy	auxiliadorapredial	BR	Auxiliadora Predial
+gupy	avanti	BR	PENSEAVANTI
+gupy	avantia	BR	https://www.linkedin.com/company/avantiatecnologiaeseguranca/mycompany/
+gupy	aviator	BR	Aviator, Asas para Voar.
+gupy	aviva	BR	AVIVA DESENVOLVIMENTO INFANTIL
+gupy	avivacarreiras	BR	Aviva
+gupy	avla	BR	Avla Brasil
+gupy	awbr	BR	A&W Sportwear
+gupy	axiaagro	BR	Axia Agro
+gupy	aykotech	BR	Ayko, juntos para transformar!
+gupy	azzasfashion	BR	AZZAS 2154 FASHION & LIFESTYLE
+gupy	azzasshoesbags	BR	Azzas 2154 | Shoes & Bags
+gupy	b4a	BR	B4A
+gupy	b55	BR	Instituto B55
+gupy	bagaggio	BR	BAGAGGIO
+gupy	bagaggioextranatal	BR	BAGAGGIO I EXTRA NATAL
+gupy	baiasulhospital	BR	Baía Sul Hospital
+gupy	baiasulmulher	BR	Baía Sul Mulher
+gupy	baldan	BR	Baldan Implementos Agrícolas S/A
+gupy	banco-talentos-unimed	BR	Banco de Talentos Unimed
+gupy	bancodetalentos-en	BR	Banco de Talentos
+gupy	bancodetalentospessoasnegrasvc	BR	Banco de Talentos Afirmativo para Pessoas Negras
+gupy	bancodetalentossolarcocacola	BR	Banco de Talentos Solar Coca-Cola
+gupy	bancofibra	BR	Trabalhe Conosco Fibra
+gupy	bancorbras	BR	Oportunidades
+gupy	bancosofisa	BR	Vagas Banco Sofisa
+gupy	bancotopazio	BR	Oportunidade para atuar no Banco Topázio
+gupy	bap	BR	BAP Condomínios e Imóveis
+gupy	baptistaleal	BR	Construtora Baptista Leal
+gupy	barcelos	BR	Barcelos
+gupy	barueltrabalheconosco	BR	Vagas Baruel
+gupy	baruoffshore	BR	Baru Offshore
+gupy	bat	BR	BAT Brasil
+gupy	bauducco	BR	Bauducco #vemparaBauducco
+gupy	bbl	BR	#VemSerBBL#
+gupy	beepsaude	BR	Beep Saúde
+gupy	befly	BR	BeFly
+gupy	belgo	BR	Belgo Arames
+gupy	belliz	BR	Belliz Company
+gupy	bellizcompanycarreira	BR	Belliz Company - Carreira
+gupy	bellube	BR	Bel Lube
+gupy	bemaqui	BR	Bem Aqui
+gupy	bemol	BR	Lojas Bemol
+gupy	bergerson	BR	Grupo Bergerson
+gupy	berlitzbrasil	BR	Berlitz Brasil
+gupy	berlitzenfermagem	BR	Berlitz Brasil
+gupy	bernoullidocentes	BR	Bernoulli Docentes
+gupy	bernoullieducacao	BR	Bernoulli Educação
+gupy	betas	BR	Apply Connect Betas
+gupy	betunel	BR	betunel-oficial
+gupy	bfaalimentos	BR	BFA ALIMENTOS
+gupy	bffc	BR	GRUPO BFFC
+gupy	bh-airport	BR	Vagas BH Airport
+gupy	bhs	BR	Somos BHS 💚
+gupy	bib	BR	BANCO INDUSTRIAL DO BRASIL
+gupy	bichara-advogados	BR	Bichara Advogados
+gupy	bidfood	BR	Biofoods Alimentacao LTDA
+gupy	bienceagriscience	BR	Bience Agriscience
+gupy	bild	BR	Bild Desenvolvimento Imobiliário
+gupy	biocaz	BR	BioCAZ Bioinsumos
+gupy	biometrix	BR	Biometrix
+gupy	bioosolucoes	BR	Bioo
+gupy	biosphera	BR	BIOSPHERA.NTWK
+gupy	biotropbr	BR	Biotrop
+gupy	biz	BR	Biz
+gupy	biza	BR	Biza
+gupy	blb-brasil-auditores-consultores	BR	BLB Auditores e Consultores
+gupy	bmatalentos	BR	BMA Advogados
+gupy	bmchyundai	BR	BMC Hyundai
+gupy	bmw	BR	BMW Group Brasil
+gupy	boavista	BR	BOAVISTA TECNOLOGIA
+gupy	bobs	BR	Bob's
+gupy	bollhoffbrasil	BR	Böllhoff Brasil
+gupy	bomjesusielusc	BR	Grupo BOM JESUS IELUSC
+gupy	bondy-comercial	BR	BONDY TECNOLOGIA EM RH LTDA
+gupy	bostonmetalbrasil	BR	https://www.linkedin.com/company/boston-metal-do-brasil/?viewAsMember=true
+gupy	boticafarmacias	BR	Botica Farmacia de Manipulação
+gupy	boxer	BR	Boxer Soldas
+gupy	boxware	BR	Boxware Distribuidora de Informática
+gupy	bpartners	BR	B&Partners
+gupy	bradologistica	BR	Brado | Carreiras
+gupy	brain	BR	Brain - Centro de Inovação
+gupy	brainbox	BR	Brainbox Branding & Design
+gupy	brainfarma	BR	Brainfarma
+gupy	brasal	BR	Brasal
+gupy	brasco	BR	Mercado Brasco
+gupy	brasifagro	BR	Brasif Agro
+gupy	brasifmaquinas	BR	BRASIF MÁQUINAS
+gupy	brasifmaquinasdiversidade	BR	Brasif Máquinas Diversidade
+gupy	brasilagro	BR	Brasilagro
+gupy	brasilgtw	BR	Brasil GTW
+gupy	brasilprev	BR	Brasilprev
+gupy	brasilseg	BR	Brasilseg
+gupy	brasol	BR	Brasol - Soluções Energéticas Inteligentes
+gupy	braspine	BR	BrasPine
+gupy	bravaenergia	BR	Brava Energia
+gupy	braveo	BR	Braveo
+gupy	brazcubas	BR	Centro Universitário Braz Cubas
+gupy	brbseguros	BR	BRB Seguros
+gupy	brg-integralmedica	BR	Integralmédica Suplementos Nutricionais
+gupy	bringit	BR	bringIT e-commerce
+gupy	brisanet	BR	Brisanet
+gupy	brmed	BR	BR MED
+gupy	brnpar	BR	BRN Construtora
+gupy	bruning	BR	Bruning Tecnometal
+gupy	brz	BR	BRZ Advogados
+gupy	bsmengenharia	BR	BSM Engenharia
+gupy	bts	BR	BTS / Witplan / Proxy
+gupy	builders-educacao	BR	Builders School
+gupy	buntech	BR	Bun/Buntech
+gupy	buscavagasconf	BR	Confidencial!
+gupy	buschle	BR	Buschle & Lepper
+gupy	bydbrasil	BR	BYD Brasil
+gupy	bynv	BR	NV
+gupy	c0nf	BR	Empresa confidencial
+gupy	c0nf-h0tels	BR	Empresa confidencial
+gupy	caal	BR	CAAL - Cooperativa Agroindustrial Alegrete Ltda
+gupy	caasp	BR	CAASP - CAIXA DE ASSISTÊNCIA DOS ADVOGADOS DE SÃO PAULO
+gupy	cabralmotor	BR	Cabral Motor - Concessionária Honda de Motos
+gupy	cacaushow	BR	Cacau Show
+gupy	cacaushow-digital	BR	Universo de Digital
+gupy	cacaushow-hoteis	BR	Hotéis
+gupy	cacaushow-industria	BR	Complexos Industriais - Fábricas
+gupy	cacaushow-intensidade	BR	Cacau Show - Intensidade
+gupy	cacaushow-logistica	BR	Logística
+gupy	cacaushow-lojas	BR	Varejo - Operação Lojas Próprias
+gupy	cacaushow-parques	BR	Parques
+gupy	cadastra	BR	Cadastra
+gupy	cadastros-vagas-confidenciais	BR	VAGA CONFIDENCIAL
+gupy	caedu	BR	Caedu
+gupy	caiquecastro	BR	Caique Castro, Sociedade de Advocacia
+gupy	caismvm	BR	Centro de Atenção à Saúde Mental - SPDM Afiliadas
+gupy	caixaresidencial	BR	Caixa Residencial
+gupy	caixavidaeprevidencia	BR	CAIXA Vida e Previdência
+gupy	cajuinasaogeraldo	BR	Cajuina São Geraldo
+gupy	caloi	BR	Caloi
+gupy	cambuhyagricola	BR	Cambuhy Agrícola
+gupy	camed	BR	Camed Saúde
+gupy	camedmicrocredito	BR	Camed Microcrédito
+gupy	camicadocarreiras	BR	Camicado
+gupy	camisadimona	BR	dimona
+gupy	canadianschoolofniteroi	BR	Canadian School of Niterói
+gupy	cantao	BR	Cantão
+gupy	cantustore	BR	Cantu Inc
+gupy	capemisa	BR	CAPEMISA Seguradora e CAPEMISA Capitalização
+gupy	captamed	BR	CAPTAMED CUIDADOS CONTINUADOS LTDA
+gupy	carajas	BR	Carajás Home Center
+gupy	carbonaroandrade	BR	Carbonaro Andrade Serviços Administrativos
+gupy	carburgo	BR	Grupo Carburgo
+gupy	cardapioweb	BR	Cardapio Web
+gupy	cardway	BR	CARDWAY
+gupy	care	BR	Care - Grupo Granado
+gupy	careers-beaconschool	BR	Beacon School
+gupy	cargolift	BR	Cargolift
+gupy	carpal	BR	Carpal | New Holland
+gupy	carreiraegente	BR	Confidencial
+gupy	carreirafaculdadesantacasabh	BR	Carreira Faculdade de Saúde Santa Casa BH
+gupy	carreiragrob	BR	B. GROB do Brasil S.A.
+gupy	carreiramapah	BR	Mapah
+gupy	carreiramarcopolo	BR	Marcopolo S.A
+gupy	carreiras	BR	EuroChem
+gupy	carreirasagroserra	BR	Vem ser Agro Serra
+gupy	carreirasallos	BR	ALLOS
+gupy	carreirascopaenergia	BR	Copa Energia
+gupy	carreirascsacademy	BR	CS Academy
+gupy	carreirasdecathlon	BR	Decathlon
+gupy	carreirasdufry	BR	Carreiras Dutyfree Avolta
+gupy	carreirashelloo	BR	helloo
+gupy	carreirasigcp	BR	Carreiras - igc partners
+gupy	carreiraslojasrennersa	-	Lojas Renner S.A.
+gupy	carreirasomie	BR	Omie
+gupy	carreiraspassarelli	BR	Passarelli
+gupy	carreirasquali	BR	Qualicorp
+gupy	carreirastradicao	BR	Tradição Imperial
+gupy	carreirasveo	BR	Veolia Brasil
+gupy	carreirasype	BR	Carreiras Ypê
+gupy	carrosselsupermercados	BR	#vemprocarrosselsupermercados
+gupy	cartrom	BR	CARTROM EMBALAGENS
+gupy	carvalima	BR	CARVALIMA TRANSPORTES
+gupy	casadiconti	BR	CASA DI CONTI
+gupy	casadocelular	BR	Casa do Celular
+gupy	casadoconstrutor	BR	Casa do Construtor
+gupy	casadoconstrutortriade17	BR	Casa do Construtor
+gupy	casadoconstrutortriade19	BR	Casa do Construtor
+gupy	casadofitness	BR	Casa do Fitness
+gupy	casadosventos	BR	Casa dos Ventos
+gupy	casaeterra	BR	Casa & Terra Empreendimentos
+gupy	casaevideo	BR	CASA & VIDEO
+gupy	casakm	BR	Casa K&M
+gupy	casale	BR	Casale Equipamentos Ltda
+gupy	casarcom	BR	Casar.com
+gupy	casatrade	BR	Casa Trade Marketing
+gupy	cascione	BR	Cascione e Boulos - Sociedade de Advogados
+gupy	casp	BR	Vagas CASP
+gupy	cassi	BR	Vem ser CASSI
+gupy	castrillon	BR	Castrillon Autopeças
+gupy	castrolanda	BR	Castrolanda Cooperativa Agroindustrial
+gupy	catagua	BR	Cataguá Soluções Imobiliárias
+gupy	catharinehill	BR	Catharine Hill
+gupy	catupiry	BR	Catupiry ®
+gupy	catussaba	-	Catussaba Hotéis & Resorts
+gupy	cavazani	BR	Cavazani Construtora
+gupy	cba	BR	CBA
+gupy	cbaempreendimentos	BR	CBA Corp
+gupy	cbamaisdiversa	BR	Bancos de Talentos Afirmativos | CBA Mais Diversa
+gupy	cbcmontenegro	-	CBC Montenegro
+gupy	cbn	BR	Cervecería Boliviana Nacional S.A
+gupy	cbv	BR	Colégio CBV
+gupy	ccbconstrutora	BR	CCB Construtora
+gupy	ccdq	BR	Complexo de Cuidados às Pessoas com Dependência Química - SPDM Afiliadas
+gupy	ccee	BR	CCEE
+gupy	ccl	BR	CCL Brasil
+gupy	cdh	BR	CDH | Centro de Desenvolvimento Humano
+gupy	cdpmenos	BR	Farmácias Pague Menos
+gupy	cea	BR	C&A Brasil
+gupy	ceapebrasil	BR	Ceape Brasil
+gupy	cebrace	BR	Cebrace
+gupy	cedisa	BR	Cedisa Central de Aço S/A
+gupy	cei	BR	Colégio CEI - Mirassol e Zona Sul
+gupy	ceis	BR	Centros de Educação Infantil - SPDM Afiliadas
+gupy	cel	BR	CEL Intercultural School
+gupy	celeo	BR	Celeo
+gupy	celeomatch	BR	Celeo
+gupy	celksistemas	BR	Celk Sistemas
+gupy	cellularcom	BR	Cellular.com
+gupy	cencosudbrasil	BR	Cencosud Brasil
+gupy	centauro50mais	BR	Centauro | Programa 50+
+gupy	centaurotalentos	BR	Centauro Talentos
+gupy	central-quimica	BR	Centralsul Car Care
+gupy	centralailos	BR	Central Ailos
+gupy	centralar	BR	CentralAr.com
+gupy	centralcase	BR	Central Máquinas Agrícolas - CASE IH
+gupy	centrodeensinoguroo	BR	Centro de Ensino Guroo
+gupy	centrooestelaticinios	BR	Centro Oeste Laticínios
+gupy	centrouniversitariofei	BR	Centro Universitário FEI
+gupy	cepel	BR	Oportunidades no CEPEL
+gupy	cepera	BR	Cepêra
+gupy	cerpacervejaria	BR	Cerpa Cervejaria Paraense
+gupy	certisign	BR	Certisign
+gupy	cetenco	BR	Cetenco Engenharia
+gupy	cetrel	BR	Cetrel
+gupy	cgmadvogados	BR	CGM Advogados
+gupy	cgn	BR	CGN Brasil
+gupy	cgnfusion	BR	CGN FUSION ENERGY
+gupy	checkuphospital	BR	Check Up Hospital
+gupy	chillibeans	BR	Chilli Beans
+gupy	chiptronic	BR	CHIPTRONIC ELETRONICA DO BRASIL LTDA
+gupy	ciadaconsulta	BR	Cia. da Consulta
+gupy	ciadpaschoal	BR	DPaschoal
+gupy	ciahering	BR	Cia. Hering
+gupy	cialne	BR	Cialne
+gupy	ciatc	BR	CIATC
+gupy	cibra	BR	Cibra
+gupy	cicvoportunidades	BR	CICV
+gupy	cidadecenternorte	BR	Cidade Center Norte
+gupy	ciee	BR	CIEE - Centro de Integração Empresa-Escola
+gupy	ciee-pr	BR	Dê um match com o CIEE/PR
+gupy	cieers	BR	CIEE-RS
+gupy	cieesc	BR	CIEE SC
+gupy	cimed	BR	Cimed
+gupy	cimedpcd	BR	Cimed - PcD
+gupy	cimentoapodi	BR	Cimento Apodi
+gupy	cimentonacional	BR	Cimento Nacional
+gupy	cinemark	BR	Cinemark Brasil
+gupy	cipalam	BR	Cipalam - Soluções em Aço
+gupy	circularautopecas	BR	Circular Autopeças
+gupy	ciser	BR	CISER
+gupy	civia	BR	Ailos - Cooperativa Civia
+gupy	cixcitizenexperience	BR	CiX
+gupy	cjbrasil	BR	CJ Brasil
+gupy	clamed	BR	CLAMED Administrativo
+gupy	clamedaprendiz	BR	CLAMED Aprendiz
+gupy	clamedestagio	BR	CLAMED Estagiários
+gupy	clamedfarma	BR	CLAMED Farmacêuticos
+gupy	clamedlojas	BR	CLAMED Lojas
+gupy	clamedoperacional	BR	CLAMED Logística
+gupy	claranet	BR	Claranet Technology S.A.
+gupy	claretiano	BR	Claretiano – Rede de Educação
+gupy	claretianocolegio	BR	Claretiano - Colégio
+gupy	claronohacktown2026	BR	Claro no Hacktown 2026
+gupy	class-solutions	BR	Class Solutions
+gupy	clickbus	BR	ClickBus
+gupy	clinicacrescer	BR	ViV I Crescer
+gupy	clinicafares	BR	Clínica Fares
+gupy	clinicaflorence	BR	Florence Hospital de Transição
+gupy	clinicaimagem	BR	Carreiras Clínica Imagem
+gupy	clinicaodontologica	BR	Clínica Odontológica
+gupy	clinicariodejaneiro	BR	Clínica Rio de Janeiro
+gupy	clinicorp	BR	Clinicorp Solutions
+gupy	cloroetil	BR	Cloroetil Solventes Acéticos S.A.
+gupy	close-up-international	BR	Close-up International
+gupy	cloudplusplus	BR	CPP Digital
+gupy	clubehebraica	BR	Clube A Hebraica de São Paulo
+gupy	clubemoms	BR	Seleção de Novos Talentos - Clube Moms
+gupy	cmdp	BR	Centro Médico Dom Pedro
+gupy	cmmm	BR	Faça parte do Time CMMM.
+gupy	cnaidiomas	BR	CNA Idiomas
+gupy	cnc	BR	CNC - Confederação Nacional do Comércio de Bens, Serviços e Turismo
+gupy	cnnbrasil	BR	sejacnn
+gupy	cnpem	BR	Centro Nacional de Pesquisa em Energia e Materiais (CNPEM)
+gupy	cnpseguradora	BR	CNP Seguradora
+gupy	cocal	BR	Cocal
+gupy	cocamar	BR	Cocamar Cooperativa Agroindustrial
+gupy	cocamarmaquinas	BR	Cocamar Máquinas - John Deere
+gupy	cocobambu	BR	Coco Bambu
+gupy	cocre	BR	SicoobCocre
+gupy	cofcointernational	BR	COFCO INTERNATIONAL BRASIL S.A.
+gupy	cogna	BR	Cogna Educação
+gupy	cogny	BR	Ecossistema Cogny
+gupy	colchoescastor	BR	Colchões Castor
+gupy	colchoespolar	BR	Colchões Polar
+gupy	colegio7desetembro	BR	Colégio 7 de Setembro
+gupy	colegioamadeus	BR	Colégio Amadeus
+gupy	colegioanchieta	BR	Great Schools - Colégio Jardim Anchieta
+gupy	colegioangloamericano	BR	Colégio Anglo-Americano
+gupy	colegioantares	BR	Colégio Antares
+gupy	colegiocatolicabrasilia	BR	Colégio Católica Brasília
+gupy	colegiocatolicacuritiba	BR	Colégio Católica Curitiba
+gupy	colegiocatolicamachadodeassis	BR	Colégio Católica Machado de Assis
+gupy	colegiocatolicapadredeman	BR	Colégio  Católica Padre de Man
+gupy	colegiocatolicatimoteo	BR	Colégio Católica Timóteo
+gupy	colegiocei	BR	Colégio Nosso CEI - Romualdo Galvão e Roberto Freire
+gupy	colegiodomhenrique	BR	Colégio Dom Henrique
+gupy	colegiodosalvador	BR	Colégio do Salvador
+gupy	colegioeverestcuritiba	BR	Colégio Everest Internacional Curitiba
+gupy	colegiofranco	BR	Colégio Franco
+gupy	colegiolatosensu	BR	Colégio Lato Sensu
+gupy	colegiomagnum	BR	Magnum
+gupy	colegiomarillac	BR	COLÉGIO MARILLAC
+gupy	colegiomotivo	BR	Colégio Motivo
+gupy	colegioobjetivoviladasmerces	BR	Colégio Objetivo Vila das Mercês
+gupy	colegioover	BR	Over Colégio e Curso
+gupy	colegioportoseguro	BR	Colégio Visconde de Porto Seguro
+gupy	colegiopositivo	BR	Colégio Positivo
+gupy	colegioprimeiromundo	BR	Colégio Primeiro Mundo
+gupy	colegioqi	BR	Colégio QI
+gupy	colegioranieri	BR	Colégio Ranieri
+gupy	colegioser	BR	Colégio Ser
+gupy	colegiosigma	BR	Colégio Sigma
+gupy	colegiosimbios	BR	Colégio Simbios
+gupy	colegiouirapuru	BR	Colégio Uirapuru
+gupy	colegiouniversitario	BR	Colégio Universitário
+gupy	coleguium	BR	Coleguium
+gupy	combioenergia	BR	ComBio
+gupy	comerc	BR	Comerc Energia
+gupy	comercialeurofarma	BR	Força de Vendas Eurofarma
+gupy	comerciallucar	BR	Comercial Lucar
+gupy	comveima	BR	Comveima
+gupy	conac	BR	Conac
+gupy	concessionarianovolitoral	BR	Concessionária Novo Litoral
+gupy	concrejato	BR	Concrejato Engenharia
+gupy	condor	BR	Condor
+gupy	conectarh	BR	CONECTA RH
+gupy	conectcar	BR	Vem ser Conecter!
+gupy	conexaotalento	BR	Conexão Talento
+gupy	conexasaude	BR	CONEXA
+gupy	confiancemedical	BR	Confiance Jobs
+gupy	confidenciais-vagas	BR	vaga confidencial
+gupy	confidencial21rh	BR	Confidencial
+gupy	confidencialcarreirasvida	BR	Confidencial Carreiras
+gupy	confidencialcomercial	BR	Empresa Varejista
+gupy	confidencialempresa123	BR	confidencialvagas
+gupy	confidencialx	BR	Página Confidencial
+gupy	consolare	BR	Consolare
+gupy	constructin	BR	Construct IN
+gupy	construmarket	BR	Construmarket
+gupy	construtoramega	BR	Construtora Mega
+gupy	consultordevendastahto	BR	consultor vendas externas
+gupy	consultoria-rh-recife	BR	Consultoria RH Recife
+gupy	contabexpress	BR	Contabexpress
+gupy	contabilidadedabolsa	-	Vem para a Contabilidade da Bolsa
+gupy	contact-tokio	BR	Tokio Marine - Central de Relacionamento
+gupy	contactus	BR	CONTACTUS RH
+gupy	contasimples	BR	Conta Simples
+gupy	conti	BR	Vem mobilizar sonhos com a gente!
+gupy	continentalbomdia	BR	Continental Bom Dia Distribuidora
+gupy	convemsupermercados	BR	Convém Supermercados
+gupy	converge	BR	Converge - Serviços e Otimização
+gupy	coopercitrus	BR	Coopercitrus
+gupy	cootravale	BR	Cootravale
+gupy	copabo	BR	Venha fazer parte do nosso time!
+gupy	copapel	BR	Copapel
+gupy	copastur	BR	COPASTUR VIAGENS E TURISMO
+gupy	copersucar	BR	Copersucar
+gupy	coplana	BR	Coplana - Cooperativa Agroindustrial
+gupy	coplancontabilidade	BR	Coplan Contabilidade
+gupy	coreeschool	BR	Coree International School
+gupy	corexcopperbrasil	BR	Corex Copper Brasil
+gupy	corporacaogpa	BR	GPA
+gupy	corporativo-espacolaser	BR	Espaçolaser
+gupy	corporativogrupocasasbahia	BR	Grupo Casas Bahia
+gupy	corporativomc	BR	Arcos Dorados
+gupy	corporativopanvel	BR	Grupo Panvel
+gupy	correaduarte	BR	Grupo Corrêa Duarte
+gupy	corredorabd	BR	Next Mobilidade - Corredor ABD
+gupy	cortelsaopaulo	BR	Cortel São Paulo
+gupy	cortex	BR	Cortex
+gupy	coruja-labs	BR	Coruja Labs
+gupy	costabrasil	BR	Costa Brasil
+gupy	costabrava	BR	Costa Brava Travel & Events
+gupy	costafoodsbrasil	BR	CostaFoods Brasil
+gupy	cotesa	BR	COTESA Engenharia
+gupy	cotesa-teste	BR	COTESA Engenharia
+gupy	covre	BR	Covre Transportes e Logística
+gupy	cpaps	BR	CPAPS
+gupy	cplmotoparts	BR	CPL Motoparts
+gupy	cqa	BR	CQA - Centro de Qualidade Analítica
+gupy	craft	BR	Craft Group
+gupy	crecheescolaglobaltree	BR	Creche e Escola Global Tree
+gupy	credcrea	BR	Credcrea | Cooperativa Ailos
+gupy	credelesc	BR	Credelesc
+gupy	crediceripa	BR	Sicoob Crediceripa
+gupy	credicomin	BR	Ailos - Cooperativa Credicomin
+gupy	credifoz	BR	Ailos - Cooperativa Credifoz
+gupy	creditas	BR	Creditas Soluções Financeiras
+gupy	cresolcarreiras	BR	Cresol Oficial
+gupy	crevisc	BR	Crevisc
+gupy	crisbarros	BR	CRIS BARROS
+gupy	cristalia	BR	Laboratório Cristália
+gupy	crlmsjc	BR	Centro de Reabilitação Lucy Montoro SJC - SPDM Afiliadas
+gupy	cross	BR	Central de Regulação de Ofertas de Serviços de Saúde - SPDM Afiliadas
+gupy	crownbrasil	BR	Crown Lift Trucks Brasil
+gupy	crownembalagens	BR	Crown Brasil
+gupy	cruzeirodosul	BR	Universidade Cruzeiro do Sul
+gupy	cruzeirodosuleducacional	BR	Cruzeiro do Sul Educacional S/A
+gupy	csbrasil	BR	CS Brasil
+gupy	csinfra	BR	CS INFRA
+gupy	csn	BR	CSN - Companhia Siderúrgica Nacional
+gupy	cte	BR	Venha trabalhar no CTE!
+gupy	cuattro	BR	Cuattro Live & Digital
+gupy	cuboglobalschool	BR	Cubo Global School
+gupy	culturabilingualschool	BR	Cultura Inglesa Bilingual School
+gupy	culturainglesa	BR	CULTURA INGLESA
+gupy	cuponomia	BR	Cuponomia
+gupy	cury	BR	Cury Construtora
+gupy	cvccorp	BR	CVC Corp
+gupy	cvdevidamc	BR	McDonald’s CV de Vida | Restaurantes
+gupy	cxpbrasil	BR	CXP Brasil
+gupy	cyrela	BR	Cyrela
+gupy	dag	BR	Grupo J.Sleiman
+gupy	daikinbrasil	BR	Daikin Brasil
+gupy	damasiomotopecas	BR	Damásio motopeças
+gupy	damasiorca	BR	Representante Comercial Damásio
+gupy	dana	BR	#Vem Ser Dana
+gupy	daniel-ip	BR	DANIEL
+gupy	dannemann	BR	Dannemann
+gupy	dapadvocacia	BR	Durão, Almeida e Pontes Advogados Associados
+gupy	darede	BR	Darede
+gupy	dasaassistencial	BR	Dasa
+gupy	dasaatendimento	BR	Dasa
+gupy	dasacorp	BR	Dasa
+gupy	dasaprogramasdeentrada	BR	Dasa
+gupy	dasatecnologia	BR	Dasa Tecnologia
+gupy	datacom	BR	Datacom
+gupy	dataengenharia	BR	Data Engenharia
+gupy	dataraincareers	BR	dataRain Consulting - Careers
+gupy	david	BR	DAVID
+gupy	davitacorporativo	BR	DaVita Tratamento Renal - Corporativo
+gupy	db	BR	DB
+gupy	dc	BR	DC-DinsmoreCompass
+gupy	dcarvalho	BR	D. Carvalho
+gupy	dcbmdatacenter	BR	DCBM Data Center Brasil
+gupy	dcgroup	BR	DC Group
+gupy	deciofreireadv	BR	Décio Freire Advogados
+gupy	dedalus	BR	Dedalus Prime
+gupy	deliciasdotrigo	BR	DELICIAS DO TRIGO
+gupy	delizfashiongroup	BR	Deliz Fashion Group
+gupy	dellavolpe	BR	Transportes Della Volpe
+gupy	deltabio	BR	Delta Biocombustíveis
+gupy	deltaenergia	BR	Grupo Delta Energia
+gupy	deltasul	BR	Deltasul Utilidades Ltda
+gupy	deluna	BR	DeLuna Soluções em Transportes e Logística
+gupy	demarest	BR	Demarest Advogados
+gupy	democrata	BR	Democrata Calçados e Artef. de Couro LTDA
+gupy	dengochocolates	BR	Dengo Chocolates
+gupy	denso-sa	BR	Denso-SA
+gupy	dentaluni	BR	Dental Uni
+gupy	dexco	BR	Dexco
+gupy	dexcoaprendiz	BR	Jovem Aprendiz - Dexco
+gupy	dexcogeracaod	BR	Geração D - Dexco
+gupy	diagmedcampinas	BR	Grupo Diagmed - Unidade: Campinas
+gupy	diagmedindaiatuba	BR	Grupo Diagmed - Unidade: Indaiatuba
+gupy	diagmedjundiai	BR	Grupo Diagmed - Unidade: Jundiaí
+gupy	diagmedsumare	BR	Grupo Diagmed - Unidade: Sumaré
+gupy	dialli	BR	Dialli Distribuidora de Alimentos Ltda
+gupy	dialogo	BR	Diálogo Engenharia
+gupy	diamantes	BR	Grupo Diamantes
+gupy	diase	BR	DIASE CONSTRUCOES LTDA
+gupy	diconcontabilidade	BR	DICON CONTABILIDADE
+gupy	difattocontabilidade	BR	Difatto Contabilidade
+gupy	diflex-vagas	BR	Diflex Distribuidora
+gupy	digio	BR	Digio
+gupy	digitalgpa	BR	GPA
+gupy	dipagro	BR	Dipagro - Uma empresa do Grupo Syngenta
+gupy	direction	BR	Direction Soluções Empresariais
+gupy	disferdistribuidora	BR	Disfer Distribuidora de Produtos Alimentícios
+gupy	distribuidorarodobras	BR	Distribuidora Rodobras
+gupy	diversidasa	BR	Dasa
+gupy	dmslog	BR	DMS Logistics
+gupy	dna	-	DNA Genética
+gupy	dnatabrasil	BR	dnata Brasil | Confira nossas vagas!
+gupy	docedoce	BR	Doce D'ocê
+gupy	docentespucpr	BR	PUCPR | Docentes
+gupy	docket	BR	Docket Brasil
+gupy	dolly	BR	Dolly Refrigerantes
+gupy	domaconstrutora	BR	DOMA
+gupy	dorbengroup	BR	Dorben Group
+gupy	doremus	BR	DOREMUS ALIMENTOS LTDA
+gupy	doterra	BR	dōTERRA Brasil
+gupy	dotz	BR	Dotz
+gupy	drconsultacms	BR	dr.consulta - CENTROS MÉDICOS
+gupy	dressto	BR	Dress to
+gupy	drogacenter	BR	Grupo D. Center
+gupy	drogaosuper	BR	Rede Drogão Super
+gupy	drogariaglobo	BR	Drogaria Globo
+gupy	druid	BR	DRUID CREATIVE
+gupy	dsbr	BR	Daiichi Sankyo Brasil Farmacêutica
+gupy	dunlop	BR	Sumitomo Rubber do Brasil | Dunlop Pneus
+gupy	durlileathers	BR	Durli Leathers
+gupy	e1	BR	E1 Energia
+gupy	earj	BR	Escola Americana do Rio de Janeiro (EARJ)
+gupy	ebeg	BR	Grupo EBEG
+gupy	ebm	BR	EBM Desenvolvimento Imobiliário
+gupy	ecad	BR	Ecad
+gupy	ecglobalcarreiras	BR	Ecglobal
+gupy	echo	BR	Echoenergia
+gupy	eco101	BR	#VemserEcoviasCapixaba🍃
+gupy	ecoadventuretour	BR	ECO ADVENTURE TOUR LTDA
+gupy	ecogenbrasil	BR	Ecogen Brasil
+gupy	ecolab	BR	Ecolab
+gupy	ecolabteste	BR	Faça parte da Ecolab!
+gupy	econet	BR	Econet Editora Empresarial
+gupy	econoroeste	BR	#VemserEcoviasNoroestePaulista🍃
+gupy	ecopatio	BR	#VemserEcopátio🍃
+gupy	ecopistas	BR	#VemserEcoviasLestePaulista🍃
+gupy	ecoporto	BR	#VemserEcoporto🍃
+gupy	ecoriominas	BR	#VemserEcoviasRioMinas🍃
+gupy	ecorodovias	BR	#VemserEcoRodovias🍃
+gupy	ecovias	BR	#VemSerEcoviasImigrantes🍃
+gupy	ecoviasdasgerais	BR	#VemserEcoviasdasGerais🍃
+gupy	ecoviasdoaraguaia	BR	#VemserEcoviasAraguaia🍃
+gupy	ecoviasdocerrado	BR	#VemserEcoviasCerrado🍃
+gupy	ecoviasraposocastello	BR	#VemserEcoviasRaposoCastello🍃
+gupy	edag	BR	EDAG Group
+gupy	edeconsil	BR	Edeconsil Construções e Locações
+gupy	edgeuol	BR	Edge.UOL
+gupy	editoradobrasil	BR	Editora do Brasil
+gupy	editorapaninibrasil	BR	Editora Panini
+gupy	educacao	BR	Candidate-se
+gupy	educacional	BR	Setor Educacional
+gupy	eletrobidu	BR	Eletrobidu Energia Solar
+gupy	eletromidia	BR	Eletromidia
+gupy	eletronet	BR	ELETRONET S.A
+gupy	eletropoll	BR	Grupo Eletropoll
+gupy	elettromec	BR	Grupo Elettromec
+gupy	elevemed	-	ELEVEMED PRODUTOS MÉDICOS LTDA.
+gupy	elite	BR	Elite
+gupy	elsons	BR	Elson's Produtos Alimentícios
+gupy	embaquim	BR	Embaquim Indústria e Comércio Ltda
+gupy	embarquejca	BR	Grupo JCA
+gupy	embraconadm	BR	EMBRACON ADMINISTRADORA DE CONSÓRCIO
+gupy	embraconcomercial	BR	EMBRACON ADMINISTRADORA DE CONSÓRCIO
+gupy	embraconlideranca	BR	EMBRACON ADMINISTRADORA DE CONSÓRCIO
+gupy	embracontecnico	BR	EMBRACON ADMINISTRADORA DE CONSÓRCIO
+gupy	embrasil	BR	Embrasil Segurança e Serviços
+gupy	emergentcoldlatam	BR	Emergent Cold LatAm
+gupy	emflora	BR	EMFLORA: Cultivando Talentos, Regando Paixões, e Colhendo o Brilho Único de Pessoas Inspiradoras!
+gupy	empregasaude	BR	EmpregaSaúde
+gupy	empresa-confidencialsaude	BR	Segmento da saúde
+gupy	empresaconfidencial-vagas	BR	Empresa Confidencial
+gupy	empresaconfidencial1	BR	Empresa Confidencial
+gupy	empresadaareadesaude	BR	Confidencial - Usar esta
+gupy	empresamultinacional	BR	Empresa Multinacional
+gupy	empresastodeschini	BR	Todeschini S.A.
+gupy	empresavagasconfidenciais	BR	Empresa Confidencial
+gupy	empresavarejo	BR	Empresa de Varejo
+gupy	en	BR	Expresso Nepomuceno
+gupy	enaexbrasil	BR	Enaex Brasil
+gupy	enaexindica	BR	Enaex Brasil Indicações Femininas
+gupy	encantech	BR	Encantech - Lojas Renner S.A.
+gupy	enepol	BR	Enepol Compounds
+gupy	energisatech	BR	Energisa TECH
+gupy	energybbdo	BR	Talentos EnergyBBDO
+gupy	enerwatt	BR	ENERWATT Engenharia e Comércio ltda
+gupy	engbras	BR	Engbras
+gupy	engeform	BR	Engeform
+gupy	engelux	BR	Vagas Engelux
+gupy	engemonit	BR	Engemon IT
+gupy	engepack	BR	Engepack Embalagens
+gupy	engetecnica	BR	Engetecnica Engenharia e Construção
+gupy	engetrens	BR	Engetrens | Grupo Comporte
+gupy	engiebrasilenergia	BR	ENGIE Brasil
+gupy	enjovemaprendiz	BR	Estágios e Jovem Aprendiz
+gupy	equatorialenergia	BR	Grupo Equatorial
+gupy	equatorialservicos	BR	Grupo Equatorial Energia
+gupy	es-michaelpagebr	BR	Michael Page | Enterprise Solutions
+gupy	escad	BR	Escad Rental
+gupy	escolabahiana	-	Escola Bahiana de Medicina e Saúde Pública
+gupy	escolacanadensebrasilia	BR	Escola Canadense de Brasília
+gupy	escolaconcept	BR	Escola Concept
+gupy	escoladofuturo	BR	Escola do Futuro
+gupy	escolamais	BR	Escola Mais
+gupy	escolasap	BR	Escola SAP
+gupy	escolasapereira	BR	Escola Sá Pereira
+gupy	escolasidaam	BR	Escolas Idaam
+gupy	escolavillare	BR	Escola Villare
+gupy	esd	BR	Escola São Domingos & Sundays
+gupy	espacolaser	BR	Espaçolaser
+gupy	especialistas-espacolaser	BR	Espaçolaser
+gupy	esporteclubepinheiros	BR	Esporte Clube Pinheiros
+gupy	essentiagroup	BR	ESSENTIA GROUP
+gupy	estadao	BR	Estadão
+gupy	estagiar	BR	Estagiar Jovens Carreiras
+gupy	estagiarioseaprendizesgpa	BR	GPA
+gupy	estagio-e-trainee-infnet	BR	Instituto Infnet - Venha ser estagiário ou trainee!
+gupy	estagio-mkt-infnet	BR	Programa de Estágio em Marketing do Instituto Infnet
+gupy	estagio-tech-infnet	BR	Estágio em Tecnologia do Instituto Infnet
+gupy	estagio3tentos	BR	Programa Cultiva 3tentos
+gupy	estagioanbima	BR	Programa de Estágio Anbima
+gupy	estagioandradegutierrez	BR	Andrade Gutierrez
+gupy	estagioaquacapital	BR	Aqua Capital
+gupy	estagiocepel	BR	Programa de Estágio do CEPEL
+gupy	estagioenergisa	BR	Energisa Estágio
+gupy	estagioeurochem	BR	Estágio EuroChem 2027
+gupy	estagiogenial	BR	Genial Summer Internship | São Paulo | Junho 2027
+gupy	estagiomercantil	BR	#QueroSerMercantil
+gupy	estagioojipapeis	BR	Oji Papéis Especiais
+gupy	estagiopucpr	BR	Programa de Estágio da PUCPR
+gupy	estagioquod	BR	Programa de Estágio Quod - 2026
+gupy	estagiorogga	BR	Programa de Estágio Rôgga
+gupy	estagiosauroracoop	BR	Estágio Aurora
+gupy	estagioteconsuape	BR	Programa de Estágio | Tecon Suape
+gupy	estagiotenda	BR	Programa de Estágio de Obras Tenda 2026
+gupy	estagioterral	BR	Programa de Estágio Terral
+gupy	estagiotf	BR	Programa de Estágio Track&Field
+gupy	estrelasinternet	BR	Estrelas Internet - Vagas ON!
+gupy	estruturametalica	BR	Estrutura Metálica
+gupy	eternizeplanos	BR	Eternize Planos
+gupy	eurobike	BR	Eurobike
+gupy	eurochemsalitre	BR	EuroChem Brasil
+gupy	eurocolchoes	BR	Euro Colchões
+gupy	eurofarma	BR	Eurofarma
+gupy	evangelicohospital	BR	Carreiras Evangélico Hospital
+gupy	evoltz	BR	Evoltz Participações S.A
+gupy	evolua	BR	Evolua
+gupy	evoluaetanol	BR	Evolua Etanol
+gupy	evoluservices	BR	Evoluservices Meios de Pagamentos
+gupy	exalla	BR	Exalla Cosméticos
+gupy	expansaoassaicapaoredondo	BR	#VemserAssai em Capão Redondo/SP - O atacadista com mais de 50 anos de tradição!
+gupy	expansaoassaiipatinga	BR	#VemserAssai em Ipatinga/MG - O atacadista com mais de 47 anos de tradição!
+gupy	expansaoassaiosascocentro	BR	#VemserAssai em Osasco Centro/SP - O atacadista com mais de 50 anos de tradição!
+gupy	experimento	BR	Experimento Intercâmbio​
+gupy	exportadoraguaxupe	BR	Exportadora de Café Guaxupé
+gupy	expressoguanabara	BR	EXPRESSO GUANABARA
+gupy	expressoriovermelho	BR	Expresso Rio Vermelho Transportes
+gupy	expressouniao	BR	Expresso União | Grupo Comporte
+gupy	extranatal	BR	Extra Natal Centauro
+gupy	eztec	BR	Eztec Carreiras
+gupy	f360	BR	F360
+gupy	fabercastell	BR	Vagas Faber-Castell Brasil
+gupy	fac	BR	Farmácias de Alto Custo - SPDM Afiliadas
+gupy	facapartegrendene	BR	Grendene
+gupy	facens	BR	UniFacens
+gupy	facilassist	BR	Fácil Assist
+gupy	faculdadebp	BR	Faculdade BP
+gupy	faculdadeunimed	BR	Faça parte da Fundação Unimed
+gupy	fadami	BR	Fadami - Software & Innovation
+gupy	fajuluti	BR	FAJULUTI TELECOM
+gupy	falcoesetalentos	BR	Gerando Falcões
+gupy	faoliva	BR	F A Oliva
+gupy	fariasbrito	BR	ORGANIZACAO EDUCACIONAL FARIAS BRITO LTDA
+gupy	farm	BR	FARM
+gupy	farmaciasaojoao	BR	Farmácias São João
+gupy	farmaciasapp	BR	Farmácias APP
+gupy	farmaciaspmenos	BR	Farmácias Pague Menos
+gupy	farmarin	BR	Farmarin Indústria e Comércio Ltda
+gupy	farmetc	BR	FARM Etc
+gupy	faroeponto	BR	faro
+gupy	fassina	BR	Fassina
+gupy	fastline	BR	Fastline Logística Automotiva
+gupy	fastshop	BR	Fast Shop S/A
+gupy	fattu	BR	Fattu
+gupy	fazendasaojose	BR	Fazenda São José
+gupy	fazendasbartira	BR	Fazendas Bartira
+gupy	fcamara	BR	VENHA SER #SANGUELARANJA 🧡🚀
+gupy	fcc	BR	FCC
+gupy	fcl	BR	Fundação Cásper Líbero
+gupy	fdc	BR	Fundação Dom Cabral
+gupy	fdvache	BR	Força de Vendas Aché
+gupy	featproducoes	BR	FEAT PRODUÇÕES
+gupy	febracis	BR	Febracis Coaching
+gupy	feelalive	BR	Feel Alive Co.
+gupy	felsbergadvogados	BR	Felsberg Advogados
+gupy	ferbasa	BR	Companhia de Ferro Ligas da Bahia – FERBASA
+gupy	ferguminas	BR	FERGUMINAS SIDERURGIA
+gupy	ferramentasgerais	BR	FERRAMENTAS GERAIS
+gupy	fgmdentalgroup	BR	FGM Dental Group
+gupy	fho	BR	FHO | Fundação Hermínio Ometto
+gupy	fhsfa	BR	Hospital São Francisco
+gupy	fiacaoitabaiana	BR	FIACAO ITABAIANA LTDA
+gupy	fiberhome	BR	Fiberhome Brasil
+gupy	ficr	BR	Faculdade Católica Imaculada Conceição do Recife
+gupy	fidi	BR	FIDI
+gupy	fiems	BR	Vagas no Sistema Fiems
+gupy	findes	BR	Findes
+gupy	fineasytech	BR	Oportunidade para atuar na Fineasy Tech
+gupy	finnet	BR	Finnet Tecnologia
+gupy	finsol	BR	Finsol Sociedade de Crédito ao Microempreendedor e Empresa de Pequeno Porte S/A
+gupy	finx	BR	Finx
+gupy	fips	BR	FIPS | Ferrovia Interna do Porto de Santos
+gupy	firstlab	BR	FirstLab
+gupy	fiscaltech	BR	Fiscaltech
+gupy	fisiatalentos	BR	Fisia Talentos
+gupy	fitasprogresso	BR	Fitas Progresso
+gupy	fittersdecorafit	BR	Fitters Decorafit
+gupy	fivelabs	BR	Fivelabs
+gupy	flora	BR	Flora Cosméticos e Limpeza
+gupy	fluencyacademy	BR	Fluency
+gupy	fluxo	BR	Fluxo Soluções Integradas
+gupy	fmu	BR	FMU FIAM FAAM
+gupy	focusrhassessoria	BR	Assessoria Focus RH
+gupy	folks	BR	FOLKS
+gupy	fom	BR	FOM | Vagas
+gupy	foodservice	BR	Nexxa Food Service Solutions
+gupy	foresea	BR	Foresea
+gupy	forluz	BR	Fundação Forluminas de Seguridade Social
+gupy	formaturismo	BR	Forma Turismo
+gupy	formobrasil	BR	Formô Brasil | São Paulo
+gupy	formulahighticket	BR	Fórmula High Ticket
+gupy	forneria	BR	Forneria Copacabana LTDA
+gupy	fornodeminas	BR	Forno de Minas
+gupy	fortbras	BR	Fortbras
+gupy	fortlev	BR	Fortlev
+gupy	fotondiamantina	BR	Foton Diamantina
+gupy	fpcarreiras	BR	Grupo Friopeças
+gupy	fppm	BR	FUNDAÇÃO PEDRO PAES MENDONÇA
+gupy	fragataeantunes	BR	Fragata e Antunes Advogados
+gupy	franq	BR	FRANQ
+gupy	franquialoreal	BR	Franquias Loreal
+gupy	franquias-embracon	BR	Franquias Embracon
+gupy	franquiasportobelloshop	BR	Franquias Portobello Shop
+gupy	freitas	BR	Freitas
+gupy	fsj	BR	FSJ LOGÍSTICA
+gupy	fueltech	BR	FuelTech
+gupy	funcionalhealthtech	BR	Funcional Health Tech
+gupy	fundacao-lemann	BR	Fundação Lemann
+gupy	fundacaodorina	BR	Fundação Dorina Nowill Para Cegos
+gupy	fundacaodorinaempregabilidade	BR	Fundação Dorina Nowill para Cegos
+gupy	fundacaoitau	BR	Fundação Itaú
+gupy	fundacaojosesilveira	BR	Fundação José Silveira
+gupy	fundacaoosesp	BR	Fundação Osesp
+gupy	fundasp	BR	Fundação São Paulo
+gupy	gafisa	BR	Gafisa
+gupy	galapagoscapital	BR	Galapagos Capital
+gupy	galapos	BR	Galapos
+gupy	galo	BR	Atlético
+gupy	gara-school	BR	Gara School
+gupy	gastransportes	BR	G A S TRANSPORTES E SERVICOS LTDA
+gupy	gaudium	BR	Gaudium
+gupy	gaugecarreiras	BR	Gauge
+gupy	gavresorts	BR	GAV Resorts
+gupy	gazitbrasil	BR	Gazit Brasil
+gupy	gboex	BR	GBOEX
+gupy	gdbr	BR	GDBR Toyoda Gosei
+gupy	gdsul	BR	GDSUL - Construção Inteligente
+gupy	gedorebrasil	BR	Gedore Brasil
+gupy	geessa	BR	GEES S/A
+gupy	gelatoborelli	BR	Gelato Borelli
+gupy	genesis	BR	Genesis Group
+gupy	genesisbiotec	BR	Genesis Biotec
+gupy	genesistic	BR	Genesis Monitoramento
+gupy	genial	BR	Genial Investimentos
+gupy	genteraizen	BR	Raízen
+gupy	geopixel	BR	Geopixel
+gupy	geracaocyrela	BR	Geração Cyrela
+gupy	germanica	BR	Grupo Germânica
+gupy	geroscenter	BR	Geros Center
+gupy	gertec	BR	Gertec Brasil
+gupy	gestaoclick	BR	GestãoClick
+gupy	gestaocomercial-espacolaser	BR	Espaçolaser
+gupy	gestaotalentosconfidencial	BR	Gestão de Talentos Confidencial
+gupy	getatende	BR	Get Atende
+gupy	gfpneus	BR	GF Pneus
+gupy	ghfly	BR	GHFLY
+gupy	gifinternational	BR	GIF International
+gupy	gigashopping	BR	Giga Shopping
+gupy	girando-sol	BR	Girando Sol
+gupy	gleventsbrasilcarreiras	BR	GL events Brasil
+gupy	globalgroup	BR	Global Group
+gupy	globalhitss	BR	Hitss Brasil
+gupy	globalsatbrasil	BR	Globalsat Brasil
+gupy	globo	BR	Globo
+gupy	globopharma	BR	Globo Pharma
+gupy	gmidistribuidora	BR	GMI Distribuidora
+gupy	gmofacilities	BR	recrutamentoGMO
+gupy	gnlbrasil	BR	GNL Brasil Logística
+gupy	gntech	BR	GnTech Exames
+gupy	goahead	BR	Go Ahead
+gupy	goeyewear	BR	#TimeGO – Vem Fazer Parte!
+gupy	goiasa	BR	GOIASA GOIATUBA ALCOOL LTDA
+gupy	goiasverde	BR	Vagas - Goiás Verde Alimentos
+gupy	golcarreiras	BR	GOL Linhas Aéreas
+gupy	goldengoal	BR	Golden Goal
+gupy	goldengroup	BR	Golden Group
+gupy	goldpao	BR	Gold Pão
+gupy	golin	BR	Golin
+gupy	gomesdematos	BR	Gomes de Matos Consultoria
+gupy	goodstorage	BR	GoodStorage
+gupy	governancabrasil	BR	Governançabrasil
+gupy	gp-pneus	BR	Grupo Cantu Inc - GP Pneus
+gupy	gpa	BR	GPA
+gupy	graalengenharia	BR	Graal Engenharia
+gupy	granado	BR	Granado - Desde 1870
+gupy	green4t	BR	green4T
+gupy	greenpeople	BR	Greenpeople
+gupy	grupo-level	BR	Grupo Level
+gupy	grupo-rai	BR	Grupo Rái
+gupy	grupo-tlc	BR	https://www.linkedin.com/company/tellescom/
+gupy	grupo-veralana	BR	Veralana Recursos Humanos
+gupy	grupoabainfra	BR	Grupo ABA Infra
+gupy	grupoaldo	BR	Grupo Aldo
+gupy	grupoalphamg	BR	Vagas abertas • Grupo Alpha
+gupy	grupoalthaia	BR	Oportunidades Grupo Althaia
+gupy	grupoamperelinsa	BR	Elinsa do Brasil
+gupy	grupoarobr	BR	Grupo ARO
+gupy	grupoartico	BR	Grupo Artico
+gupy	grupobauminas	BR	Grupo BAUMINAS
+gupy	grupobel	BR	Bel de Beleza
+gupy	grupobignardi	BR	Grupo Bignardi
+gupy	grupobio	BR	Grupo Bio
+gupy	grupoboticario	BR	Grupo Boticário
+gupy	grupobrandness	BR	Brandness
+gupy	grupobrasiliense	BR	Grupo Brasiliense
+gupy	grupobreitkopf	BR	Grupo Breitkopf
+gupy	grupobrinox	BR	Grupo Brinox
+gupy	grupocaio	BR	Grupo Caio
+gupy	grupocapema	BR	Grupo Capema
+gupy	grupocapiau	BR	Grupo Capiau
+gupy	grupocarbel	BR	Carbel Auto Group
+gupy	grupocargolift	BR	Grupo Cargolift
+gupy	grupocev	BR	Grupo CEV
+gupy	grupocomercialmariano	BR	Grupo Comercial Mariano
+gupy	grupocometa	BR	GRUPO COMETA
+gupy	grupocomporte	BR	Piracicabana
+gupy	grupoconceito	BR	Grupo Conceito
+gupy	grupoconduzir	BR	Grupo Conduzir
+gupy	grupocoringa	BR	Grupo Coringa
+gupy	grupocoty	BR	COTY
+gupy	grupocrff	BR	Grupo CRFF
+gupy	grupocrm	BR	Grupo CRM
+gupy	grupocvlb	BR	GRUPO CVLB
+gupy	grupodestaque	BR	Grupo Destaque
+gupy	grupodiagonal	BR	Grupo Diagonal
+gupy	grupodocemel	BR	Grupo Doce Mel
+gupy	grupodomingao	BR	Grupo Domingão
+gupy	grupodrsul	BR	Grupo DRSUL Concessionárias
+gupy	grupodx	BR	Grupo DX Soluções em EPI
+gupy	grupoelfa	BR	Grupo Elfa
+gupy	grupoelo	BR	Grupo Elo
+gupy	grupoenergisa	BR	Energisa
+gupy	grupoep	BR	GRUPO EP
+gupy	grupofertipar	BR	Agronegócio
+gupy	grupofranzen	BR	Grupo Franzen
+gupy	grupofuturo	BR	GRUPO FUTURO
+gupy	grupogreencard	BR	Green Card
+gupy	grupogsh	BR	Grupo GSH
+gupy	grupohdi	BR	Grupo HDI
+gupy	grupohennings	BR	Grupo Hennings
+gupy	grupoherval	BR	Grupo Herval
+gupy	grupohidrautorque	BR	Grupo Hidrau Torque
+gupy	grupohinode	BR	Hinode Group
+gupy	grupohiperfarma	BR	Grupo Hiper Farma
+gupy	grupohuntington	BR	Grupo Huntington
+gupy	grupoiesa	BR	Grupo IESA
+gupy	grupoindiana	BR	Grupo Indiana
+gupy	grupoindustrial-carreiras	BR	Empresa de embalagem industrial & logística global
+gupy	grupointerveiculos	BR	Vagas Grupo Inter
+gupy	grupoitadil	BR	Grupo Itadil
+gupy	grupoitavema	BR	Grupo Itavema
+gupy	grupoiter	BR	Grupo Iter
+gupy	grupojardimdasaudade	BR	Grupo Jardim da Saudade
+gupy	grupojbs	BR	JBS
+gupy	grupokmr	BR	Grupo KMR
+gupy	grupolanlimp	BR	Grupo Lanlimp
+gupy	grupolimppano	BR	Limppano
+gupy	grupolondres	BR	Grupo Londres
+gupy	grupomag	BR	Grupo MAG
+gupy	grupomarata	BR	Grupo Maratá
+gupy	grupomarista	BR	Grupo Marista
+gupy	grupomarquise	BR	Grupo Marquise
+gupy	grupomater	BR	Grupo Mater
+gupy	grupomc	BR	GRUPO MC
+gupy	grupomedsystems	BR	Classys Brasil
+gupy	grupomegario	BR	Grupo Mega Rio
+gupy	grupomendes	BR	Grupo Mendes
+gupy	grupomoas	BR	GRUPO MOAS
+gupy	grupomonto	BR	Grupo Monto
+gupy	grupomoura	BR	Grupo Moura
+gupy	gruponewchase	BR	Grupo NewChase
+gupy	gruponohda	BR	PatBO
+gupy	gruponortis	BR	Grupo Nortis
+gupy	gruponos	BR	Grupo Nós
+gupy	grupoorizonti	BR	Grupo Orizonti
+gupy	grupoparana	-	Grupo Paraná
+gupy	grupopgprime	BR	Grupo PG Prime
+gupy	grupoplaenge	BR	Plaenge
+gupy	grupoprogresso	BR	Grupo Progresso
+gupy	gruporamirocampelo	BR	Grupo Ramiro Campelo
+gupy	gruporbs	BR	Grupo RBS
+gupy	gruporeal	BR	Grupo Real
+gupy	gruporedemais	BR	Grupo Rede Mais
+gupy	gruporehael	BR	Grupo Rehael
+gupy	gruporenova	BR	GRUPO RENOVA
+gupy	gruporezende	BR	Grupo Rezende
+gupy	gruporomabrasil	BR	Grupo Roma Brasil
+gupy	gruporpc	BR	Grupo RPC
+gupy	gruporpn	BR	Grupo RPN
+gupy	grupos2	BR	GRUPO S2
+gupy	gruposabin	BR	Vagas Grupo Sabin
+gupy	gruposaltaedu	BR	Grupo Salta Educação
+gupy	gruposantajoana	BR	Vagas Grupo Santa Joana
+gupy	gruposbftalentos	BR	Grupo SBF
+gupy	gruposc	BR	GrupoSC Distribuidora de Medicamentos
+gupy	gruposcala	BR	Scala
+gupy	gruposeb	BR	Grupo SEB
+gupy	gruposereng	BR	Grupo SERENG
+gupy	gruposhbrasil	BR	Grupo Santa Helena
+gupy	gruposimec	BR	Simec Cariacica
+gupy	gruposimoes	BR	Grupo Simões
+gupy	gruposinal	BR	Grupo Sinal
+gupy	gruposinosserra	BR	Grupo Sinosserra
+gupy	gruposoma	BR	AZZAS 2154 / GRUPO SOMA
+gupy	gruposomapcd	BR	GRUPO SOMA | Profissionais com Deficiência
+gupy	grupostarlis	BR	Starlis Group Hotels
+gupy	gruposunojobs	BR	Grupo Suno
+gupy	gruposysmap	BR	Grupo SysMap
+gupy	grupotecnoset	BR	Techub
+gupy	grupotecnospeed	BR	Grupo TecnoSpeed
+gupy	grupotix	BR	Grupo TIX
+gupy	grupotracan	BR	Grupo Tracan
+gupy	grupotrigo	BR	Grupo Trigo
+gupy	grupotrust	BR	Trust Group
+gupy	grupoubec	BR	UBEC
+gupy	grupoultra	BR	Grupo Ultra
+gupy	grupovalence	BR	Grupo Valence
+gupy	grupoverona	BR	Grupo Verona
+gupy	grupovertical	BR	Grupo Vertical
+gupy	grupovigorito	BR	Grupo Vigorito
+gupy	grupovpa	BR	Grupo VPA
+gupy	grupozaffari	BR	Grupo Zaffari
+gupy	grupozenir	BR	grupozenir.gupy.io
+gupy	gs1brasil	BR	GS1 Brasil
+gupy	gtutuse	BR	GTU - Guaratiba Transportes Urbanos SPE S.A. e TUSE - Transportes Urbanos Sepetiba SPE - S.A
+gupy	guabi	BR	Guabi Nutrição e Saúde Animal
+gupy	guanabara	BR	Somos todos Guanabara
+gupy	guararapes	BR	Guararapes Painéis
+gupy	guaridacarreiras	BR	Guarida
+gupy	guiderh	BR	Guide RH
+gupy	gurume	BR	Gurumê
+gupy	gvcsolucoes	BR	GVC SOLUÇÕES EM COBRANÇA
+gupy	haenke	BR	Haenke Tubos Flexíveis
+gupy	hanaelectronics	BR	Hana Electronics
+gupy	hapvidandi	BR	Página de Carreira
+gupy	hapvidanditea	BR	Pagina dedicada à cargos especializados em TEA e Medicina preventiva
+gupy	harald	BR	Harald
+gupy	hayamax	BR	Hayamax  Distribuidora
+gupy	hbrrealty	BR	HBR Realty
+gupy	hclpm	BR	Hospital das Clínicas Luzia de Pinho Melo - SPDM Afiliadas
+gupy	heartmanhouse	BR	Heartman House
+gupy	hed	BR	SPDM - Hospital Estadual de Diadema
+gupy	helbor	BR	Helbor Empreendimentos S. A.
+gupy	helpvagas	BR	Trabalhe conosco - help!
+gupy	henryschein	BR	Grupo Henry Schein Brasil
+gupy	herbarium	BR	HERBARIUM LABORATÓRIO BOTÂNICO
+gupy	herc	BR	Indústria de Plásticos HERC Ltda
+gupy	heringer	BR	Página de Carreiras Heringer
+gupy	hesselbach-company	BR	HB | Hesselbach Company
+gupy	hgg	BR	Hospital Geral de Guarulhos - SPDM Afiliadas
+gupy	hgp	BR	Hospital Geral de Pirajussara - SPDM Afiliadas
+gupy	hgped	BR	Hospital Geral de Pedreira - SPDM Afiliadas
+gupy	hidrovias	BR	Hidrovias do Brasil
+gupy	highline	BR	Faça parte do nosso time!
+gupy	hmbfm	BR	Hospital Municipal de Barueri Dr.Francisco Moran - SPDM Afiliadas
+gupy	hmdcc	BR	Hospital Metropolitano Dr. Célio de Castro
+gupy	hmdjcf	BR	Hospital Municipal Dr. José Carvalho Florence - SPDM Afiliadas
+gupy	hmengenharia	BR	HM Engenharia
+gupy	hmmc	BR	Hospital Municipal de Mogi das Cruzes - SPDM Afiliadas
+gupy	hmmdolc	BR	Hospital e Maternidade Municipal Dr. Odelmo Leão Carneiro - SPDM Afiliadas
+gupy	hmp	BR	Hospital Municipal de Parelheiros - SPDM Afiliadas
+gupy	hmut	BR	Hospital Municipal Universitário de Taubaté - SPDM Afiliadas
+gupy	hmvjs	BR	Hospital Municipal Vereador José Storopolli - SPDM Afiliadas
+gupy	homeagent	BR	Página de Carreira - Home Agent
+gupy	homologacao-parceiros	BR	Homologação Parceiros Integradores
+gupy	hon	BR	Hospital de Olhos de Niterói
+gupy	honda	BR	Honda
+gupy	hospital-prontocardio	BR	Hospital Prontocardio
+gupy	hospitaladventistademanaus	BR	Hospital Adventista Manaus
+gupy	hospitalcare	BR	Venha fazer parte do Corporativo da Hospital Care
+gupy	hospitaldeolhosniteroi	BR	Hospital de Olhos Niterói
+gupy	hospitalfeliciorocho	BR	Hospital Felício Rocho
+gupy	hospitallacan	BR	Hospital Lacan - SPDM Afiliadas
+gupy	hospitalmoinhos	BR	Hospital Moinhos de Vento
+gupy	hospitaloswaldocruz	BR	Hospital Alemão Oswaldo Cruz
+gupy	hospitalsaolucas	BR	Hospital São Lucas da PUCRS
+gupy	hospitalsaomarcelinochampagnat	BR	Hospital São Marcelino Champagnat
+gupy	hospitalsaomarcos	BR	Hospital São Marcos
+gupy	hospitaluniversitariocajuru	BR	Hospital Universitário Cajuru
+gupy	hospitalveros	BR	Veros Hospital Veterinário
+gupy	howbe	BR	How be Tecnologia
+gupy	hpe	BR	HPE Automotores do Brasil
+gupy	hrat	BR	Hospital Regional do Alto Tietê - SPDM Afiliadas
+gupy	hrsbb	BR	Hospital Regional de Sorocaba - Bata Branca - SPDM Afiliadas
+gupy	hrto	BR	Hospital Regional de Teófilo Otoni
+gupy	hsconsorcios	BR	HS Consórcios
+gupy	hsi	BR	HSI
+gupy	hsl	BR	Hospital Santa Lucinda
+gupy	hstelecom	BR	Grupo HS - Claro | Movidos por Conquistas
+gupy	htb	BR	Grupo HTB
+gupy	htejz	BR	Hospital de Transplantes Dr. Euryclides de Jesus Zerbini - SPDM Afiliadas
+gupy	htmicron	BR	HT Micron
+gupy	htn	BR	Humanitarian
+gupy	humania	BR	Humânia
+gupy	hyperapharma	BR	Hypera Pharma
+gupy	hyperativa	BR	Hyperativa
+gupy	hyvadobrasil	BR	HYVA DO BRASIL
+gupy	ibema	BR	Ibema
+gupy	ibeu	BR	Ibeu - Inglês Global
+gupy	ibiobi	BR	ibiobi smart club
+gupy	ibitu	BR	Ibitu Energia
+gupy	ibmec	BR	Ibmec
+gupy	ibsamericas	BR	IBS - International Business School Americas
+gupy	ibyte	BR	Ibyte | Get
+gupy	ici	BR	ICI – Instituto das Cidades Inteligentes
+gupy	icommgroup	BR	Icomm Group
+gupy	iconic	BR	ICONIC
+gupy	ictransportes	BR	IC Transportes
+gupy	ictssecurity	BR	ICTS Security
+gupy	ideal	BR	Colégio Ideal
+gupy	idor	BR	Instituto D'Or de Pesquisa e Ensino
+gupy	igc	BR	IGC
+gupy	ignicaodigital	BR	Grupo Ignição Digital
+gupy	ihara	BR	IHARA - Agricultura é a nossa vida
+gupy	ihr	BR	Instituto Hercílio Randon
+gupy	ilpea	BR	ILPEA
+gupy	imc	BR	IMC Vagas
+gupy	imcsaste	BR	IMC Saste
+gupy	imdepa	BR	https://br.linkedin.com/company/imdepa
+gupy	imediatonexway	BR	Imediato
+gupy	imodernizar	BR	INSTITUTO NACIONAL DE AMPARO A MODERNIZACAO DA GESTAO PUBLICA - IMODERNIZAR
+gupy	impacta	BR	IMPACTA TECNOLOGIA
+gupy	impactabrazil	BR	Impacta
+gupy	impactobioenergia	BR	Impacto Bioenergia
+gupy	impaktosistemasdelimpeza	BR	IMPAKTO SISTEMAS DE LIMPEZA E DESCARTAVEIS
+gupy	implacil	BR	Implacil De Bortoli
+gupy	importadorabage	BR	Importadora Bagé
+gupy	impulso-educacao	BR	Impulso Educação
+gupy	inatel	BR	Inatel
+gupy	inbetta	BR	Oportunidades InBetta
+gupy	inbrands	BR	Inbrands
+gupy	incasa	BR	INCASA S/A
+gupy	incentivar	BR	Incentivar
+gupy	incotep	BR	INCOTEP - Sistemas de Ancoragem
+gupy	indicacaofaculdadesantacasaba	-	Indicação Alunos Faculdade Santa Casa
+gupy	indiqueatento	BR	Campanha Indique um Amigo Remunerado
+gupy	industriasherval	BR	Herval Indústrias
+gupy	industriasrocha	BR	Indústrias Rocha
+gupy	inmetrics	BR	Vagas Inmetrics
+gupy	innova	BR	INNOVA - TRABALHE CONOSCO
+gupy	inovamachines	BR	INOVA MACHINES
+gupy	inpasabrasil	BR	Inpasa Brasil
+gupy	inpasateste	BR	Inpasa Brasil
+gupy	insa	BR	Instituto de Desenvolvimento Humano Nossa Senhora Aparecida - INSA
+gupy	insightenergy	BR	Insight Energy
+gupy	inspetoriasaojoaobosco	BR	Salesianos - Inspetoria São João Bosco
+gupy	institutoadimax	BR	Instituto Adimax
+gupy	institutoeldorado	BR	Instituto de Pesquisas ELDORADO
+gupy	institutoeurofarma	BR	Instituto Eurofarma
+gupy	institutofiladelfiadelondrina	BR	Instituto Filadélfia de Londrina
+gupy	institutojoclemente	BR	Instituto Jô Clemente (IJC)
+gupy	institutomaissaude	BR	Instituto Social Mais Saúde
+gupy	institutosj	BR	Instituto São José
+gupy	institutotransformaedu	BR	Instituto Transforma Edu
+gupy	integracsc	BR	Integra CSC
+gupy	intelipost	BR	Intelipost
+gupy	interfile	BR	Interfile
+gupy	internacionalschool	BR	Internacional School Of Cuiabá
+gupy	intralog	BR	Pagina de Carreiras | Intralog
+gupy	inventsoftware	BR	Invent Software
+gupy	ioasys	BR	ioasys
+gupy	iobh	BR	IOBH - Instituto de Olhos de Belo Horizonte
+gupy	ipiranga	BR	Ipiranga
+gupy	iplace	BR	iPlace - Apple Premium Reseller - Oficial
+gupy	ipsosbrasil	BR	Página de Carreiras Ipsos Brasil
+gupy	irssl	BR	Instituto de Responsabilidade Social Sírio-Libanês
+gupy	isaenergiabrasil	BR	ISA ENERGIA BRASIL
+gupy	ishaoc	BR	ISHAOC - Instituto Social Hospital Alemão Oswaldo Cruz
+gupy	ishtecnologia	BR	ISH Tecnologia
+gupy	isl	BR	ISL Soluções Logísticas
+gupy	ism	BR	Industria São Miguel
+gupy	iso	BR	Iso Colégio e Cursos
+gupy	italac	BR	Italac
+gupy	itam	BR	ITAM Transformadores
+gupy	itamarati	BR	Itamarati | Grupo Comporte
+gupy	itapevarec	BR	ITAPEVA Recuperação de Créditos
+gupy	itatiaia	BR	Itatiaia Móveis e Eletros
+gupy	itaueducacaoetrabalho	BR	Itaú Educação e Trabalho
+gupy	itausocial	BR	Itaú Social
+gupy	itubombas	BR	Itubombas - Part of Atlas Copco Group
+gupy	ituniverse	BR	IT Universe Tecnologia
+gupy	ivannegocios	BR	Ivan Negócios
+gupy	j-f	BR	J&F Investimentos
+gupy	janainarodrigues	BR	JANAINA RODRIGUES ASSESSORIA
+gupy	japi-sa-industria-comercio	BR	Japi
+gupy	jazztech	BR	Jazz Tech
+gupy	jcc	BR	Grupo JCC
+gupy	jcdecaux	BR	JCDecaux Brasil
+gupy	jcesa	BR	JCE SA Brazil
+gupy	jdrel	BR	JDREL
+gupy	jequiti	BR	Jequiti Cosméticos
+gupy	jesuitasbrasil	BR	Jesuítas Brasil
+gupy	jfenergia	BR	JF ENERGIA E AUTOMAÇÃO
+gupy	jfmineracao	BR	LHG MIINING
+gupy	jgpcarreira	BR	JGP
+gupy	jhsf	BR	JHSF | Holding
+gupy	jhsf-fasano	BR	JHSF | Hospitalidade e Gastronomia
+gupy	jhsf-malls	BR	JHSF | JHSF Malls e Fashion Retail
+gupy	jhsf-ni	BR	JHSF | Desenvolvimento Imobiliário
+gupy	jhsf-spaec	BR	JHSF | São Paulo Catarina Aeroporto Executivo
+gupy	jirauenergia	BR	Jirau Energia
+gupy	jjr	BR	Yees Incorporadora e Construtora
+gupy	jobcenterbrasil	BR	Jobcenter do Brasil
+gupy	jobsecreat	BR	jobssecreat
+gupy	jobszurichairportbrasil	BR	Faça parte do nosso time!
+gupy	jointecnologia	BR	Join | Creative Tech
+gupy	jovemaprendizgrupomarista	BR	Programa Jovem Aprendiz | Grupo Marista
+gupy	jovemaprendizmercantil	BR	Banco Mercantil
+gupy	jovenstecnicossolvi	BR	Programa Jovens Técnicos 2027 - Grupo Solví
+gupy	jrca	BR	Grupo JRCA
+gupy	jsl	BR	JSL
+gupy	juliookubo	BR	OKUBO JOIAS
+gupy	jumpadtail	BR	Jump Estágio Adtail
+gupy	juntoseguros	BR	Junto Seguros
+gupy	juntossomossinco	BR	Juntos Somos Sinco
+gupy	juparana	BR	https://juparana.com.br/
+gupy	justalittledata	BR	Just a Little Data
+gupy	justlive	BR	Just Live
+gupy	justsolutions	BR	Just Solutions
+gupy	jwmlogistica	BR	JWM Soluções Logísticas
+gupy	kaeferbrasil	BR	KAEFER RIP Serviços Industriais
+gupy	kaizen	BR	Kaizen - A Casa da Autopeça
+gupy	kallan	BR	Kallan Calçados
+gupy	kapazi	BR	Kapazi
+gupy	karoonbrasil	BR	Karoon Energy Brasil
+gupy	karsten	BR	Karsten
+gupy	kasvi	BR	Kasvi
+gupy	keeggotech	BR	Keggo Tech
+gupy	keepsimple	BR	Keep Simple
+gupy	kelcopetcare	BR	Kelco Pet Care
+gupy	ketchumbr	BR	Ketchum Brasil
+gupy	kfc	BR	KFC Brasil
+gupy	kharina	BR	Grupo KHARINA
+gupy	killing	BR	Killing Tintas e Adesivos
+gupy	kinea	BR	Kinea Investimentos
+gupy	kinross	BR	Kinross Brasil
+gupy	kisabor	BR	Food Brands Alimentos
+gupy	kla	BR	KLA Advogados
+gupy	kles	BR	Vem pra família Sangue Azul!
+gupy	koandina	BR	Coca-Cola Andina Brasil
+gupy	kokar	BR	Tintas Kokar
+gupy	komforthouse	BR	Komfort House Sofás e Colchões
+gupy	konatransportes	BR	KONA TRANSPORTES
+gupy	konecta	BR	Vagas Konecta
+gupy	konicaminolta	BR	Trabalhe Conosco
+gupy	kordsa	BR	Kordsa
+gupy	korp	BR	Korp ERP
+gupy	kovi	BR	KOVI ❤️
+gupy	kpmgbrasil1	BR	KPMG Brasil
+gupy	kraviamentos	BR	KR Aviamentos
+gupy	kryptus	BR	KRYPTUS
+gupy	kuehne-nagel	BR	Kuehne+Nagel Brasil
+gupy	kumonbrasil	BR	Kumon Brasil
+gupy	kwbrasil	BR	KW Brasil
+gupy	l8group	BR	L8 Group
+gupy	laboratoriobuainain	BR	Lab Vagas.
+gupy	laboratoriomaricondi	BR	Lab Vagas.
+gupy	labtest	BR	Labtest Diagnóstica S.A
+gupy	lamoda	BR	La Moda
+gupy	lancaperfume	BR	Lança Perfume
+gupy	larsantana	BR	Lar Sant`Ana
+gupy	laviniense	BR	Pingo de Gente e Laviniense
+gupy	lavoroagro	BR	Lavoro Agro
+gupy	layerup	BR	Layer Up
+gupy	lazzosecondment	BR	Lazzo Secondment
+gupy	lbca	BR	LBCA - Lee, Brock, Camargo Advogados
+gupy	lbrengenharia	BR	LBR ENGENHARIA E CONSULTORIA LTDA
+gupy	lcaconsultores	BR	LCA Consultores
+gupy	lda	BR	Broker LDA Recife
+gupy	ldcelulose	BR	LD Celulose S.A.
+gupy	leao	BR	Leão
+gupy	lebiscuit	BR	Le biscuit
+gupy	leega	BR	Leega Consultoria
+gupy	lefosse	BR	Lefosse
+gupy	leiriadeandrade	BR	Hospital de Olhos Leiria de Andrade
+gupy	leitederosas	BR	Leite de Rosas | Trabalhe Conosco
+gupy	leitefazendabelavista	BR	Leite Fazenda Bela Vista
+gupy	lennycarreiras	BR	LENNY NIEMEYER
+gupy	leomadeiras	BR	Vagas Leo Madeiras
+gupy	leste	BR	Grupo Leste
+gupy	levelgroup	BR	Level Group
+gupy	leveros	BR	Leveros
+gupy	levesaude	BR	Leve Saúde
+gupy	lge	BR	LG Electronics - Manaus/AM
+gupy	lhgmining	BR	Lhg Mining - Oportunidades
+gupy	licav	BR	LICAV – Estamparia de Metais
+gupy	lidercap	BR	Liderança Capitalização
+gupy	lideresoperacionais	BR	Davita Tratamento Renal - Líderes Operacionais
+gupy	lifar	BR	Grupo Panvel | Lifar
+gupy	ligademossoro	BR	Liga de Mossoró - De Estudos e Combate ao Câncer
+gupy	ligasolidaria	BR	Liga Solidária
+gupy	lightsolucoes	BR	Light Soluções
+gupy	limalobatocolen	BR	Faça parte do nosso time
+gupy	linea	BR	Linea Alimentos
+gupy	linhascorrente	BR	Linhas Corrente
+gupy	lipetral	BR	Grupo Lipetral
+gupy	liv	BR	LIV - Laboratório Inteligência de Vida
+gupy	livrariadavila	BR	Livraria da Vila
+gupy	liziecarreiras	BR	LIZIE
+gupy	lmvagas	BR	LM Mobilidade
+gupy	lobe	BR	Lobe Consultoria
+gupy	loboderizzo	BR	Lobo de Rizzo
+gupy	localiza	BR	Localiza&Co
+gupy	loccitanelojas	BR	Grupo L'Occitane
+gupy	lofytstyle	BR	Lofty Style
+gupy	log-adm	BR	LOG - Administração de Condomínios
+gupy	logcomex	BR	Logcomex
+gupy	logcp	BR	Log
+gupy	loginlogistica	BR	Log-In Logística Integrada
+gupy	logistica	BR	Empresa de Logística
+gupy	logisticagpa	BR	Logística GPA
+gupy	logisticapanvel	BR	Grupo Panvel
+gupy	logothink	BR	Junte-se a Nós! Seja um Logithinker :)
+gupy	lojas1a99	BR	Lojas 1A99
+gupy	lojasburiti	BR	Lojas Buriti
+gupy	lojasclaro	BR	Claro
+gupy	lojasgrupocasasbahia	BR	Lojas Grupo Casas Bahia
+gupy	lojaskoerich	BR	Lojas Koerich
+gupy	lojaspanvel	BR	Grupo Panvel
+gupy	lojasrenner	BR	Lojas Renner
+gupy	lojasrennersaplural	BR	Lojas Renner S.A. - Plural
+gupy	lojasshoesbags	BR	Carreiras nas Lojas | Azzas 2154 Shoes & Bags
+gupy	lojastorra	BR	Lojas Torra
+gupy	lojasvivo	BR	Vem Pra Vivo!
+gupy	lotsgroup	BR	LOTS Group
+gupy	lourenco-boavista	BR	Escola Lourenço Castanho - Alto da Boa Vista
+gupy	lourenco-vilanova	BR	Escola Lourenço Castanho - Vila Nova Conceição
+gupy	loxambr	BR	Loxam do Brasil
+gupy	lumarmetals	BR	Lumar Metals
+gupy	lumeinvestimentos	BR	Lume Investimentos
+gupy	lumiar-pinheiros	BR	Lumiar - Pinheiros, SP
+gupy	lumiar-vila-olimpia	BR	Lumiar - Vila Olímpia, SP
+gupy	luminiitsolutions	BR	Lumini IT Solutions
+gupy	lumis	BR	Lumis Experience
+gupy	luunabrasil	BR	Luuna Brasil
+gupy	luzagroup	BR	LUZA GROUP BRASIL LTDA
+gupy	lynx	BR	Lynx Process
+gupy	machadomeyer	BR	Machado Meyer Advogados
+gupy	macnor	BR	MACNOR MARINE
+gupy	macpontacaminhoes	BR	Confira as vagas abertas na MacPonta Caminhões!
+gupy	macpontacorretoradeseguros	BR	MacPonta Corretora de Seguros
+gupy	madesa	BR	Madesa Móveis
+gupy	maestralcarreira	BR	Maestral
+gupy	magaaviation	BR	Seja Maga
+gupy	magnumtires	BR	Magnum Tires
+gupy	magrela	BR	Magrela Café
+gupy	mahindra	BR	Mahindra Brasil
+gupy	maisaedu	BR	+A Educação
+gupy	maisaedu-sales	BR	+A Educação Sales
+gupy	maisdiversidade	BR	Mais Diversidade
+gupy	maismobi	BR	Mais Mobi
+gupy	makita	BR	MAKITA DO BRASIL
+gupy	makroengenharia	BR	Makro Engenharia
+gupy	maminfo	BR	MAMINFO SOLUCOES E SERVICOS EM TECNOLOGIA S.A.
+gupy	mamtech	BR	Mamtech Tecnologia
+gupy	mandu	BR	Mandū Inovação Social
+gupy	manipulae	BR	RD Saúde Manipulação
+gupy	maplebear	BR	Maple Bear
+gupy	maplebearescolas	BR	Maple Bear Escolas
+gupy	maplebearsantaamalia	BR	Maple Bear - Tatuapé
+gupy	maplebeartatuape	BR	Maple Bear Tatuapé
+gupy	maqcampo	BR	Maqcampo | John Deere
+gupy	maqcampoirrigacao	BR	Maqcampo | Irrigação
+gupy	maqnelson	BR	Grupo Maqnelson
+gupy	marchesan	BR	TATU MARCHESAN
+gupy	mariafilo	BR	MARIA FILÓ
+gupy	marilan	BR	Grupo Marilan
+gupy	mariopenna	BR	Rede Mário Penna
+gupy	marisol	BR	Marisol SA
+gupy	markaveiculos	BR	Marka Veículos
+gupy	market4u	BR	Portal de Carreiras | market4u
+gupy	markup	BR	Mark Up
+gupy	marquiseambiental	BR	Marquise Ambiental
+gupy	martgroup	BR	Mart Group
+gupy	martinbrowerbrasil	BR	Martin Brower Brasil
+gupy	martiplast	BR	OU
+gupy	masipack	BR	Masipack | Brasil
+gupy	master	BR	Colégio Master
+gupy	mastercargas	BR	Master Cargas Brasil
+gupy	materdei	BR	Hospital Mater Dei S/a
+gupy	matrixenergia	BR	Matrix Energia
+gupy	matrizeducacao	BR	Matriz Educação
+gupy	mattosfilho	BR	Mattos Filho
+gupy	maxsearch	BR	Máximo Executive Search
+gupy	mbj	BR	Mineração Bom Jesus - MBJ
+gupy	mcassab	BR	MCassab Institucional
+gupy	mcassabdistribuicao	BR	MCassab Distribuição
+gupy	mcassabnutricaoesaudeanimal	BR	MCassab Nutrição e Saúde Animal
+gupy	mcdonaldstraineegp	BR	Programa Trainee Gerente de Plantão – McDonald’s
+gupy	mdiasbranco	BR	M. Dias Branco
+gupy	medicalvm	BR	Medical Virtual Market
+gupy	medicicor	-	MEDICICOR COMERCIAL LTDA.
+gupy	medmais	BR	Administração
+gupy	medmaisrodovias	BR	Rodovias
+gupy	medsenior	BR	MedSênior
+gupy	megag	BR	MEGAG ALIMENTOS
+gupy	meiasola	BR	Grupo meia sola
+gupy	memed	BR	Memed ativo
+gupy	mendelics	BR	Mendelics
+gupy	mentore	BR	Mêntore
+gupy	mercadodetalentos	BR	Mercado de Talentos
+gupy	mercafacil	BR	Mercafacil
+gupy	mercantil	BR	Faça parte do time Mercantil
+gupy	mercedes-benzcaminhoeseonibus	BR	Mercedes-Benz Caminhões & Ônibus
+gupy	mercur	BR	MERCUR SA
+gupy	messergases	BR	Messer Gases Brasil
+gupy	metalsider	BR	METALSIDER LTDA
+gupy	metalurgicaatica	BR	Metalúrgica Ática
+gupy	metodo	BR	Método Grupo
+gupy	metrobh	BR	Metrô BH | Grupo Comporte
+gupy	meumais	BR	Meu +
+gupy	mezenergia	BR	MEZ ENERGIA
+gupy	mgitech	BR	MGITECH Carreiras
+gupy	michelinconnectedfleet	BR	MICHELIN Connected Fleet
+gupy	mideacarrier	BR	Midea Carrier
+gupy	mideaindustria	BR	Midea Indústria
+gupy	mignow	BR	MIGNOW
+gupy	mikromarket	BR	Mikro Market: Mini Mercados Autonômos 24h
+gupy	mills	BR	Trabalhe na Mills
+gupy	minastc	BR	Minas Tênis Clube
+gupy	minastcestagio	BR	Estágio MTC
+gupy	minasverde	BR	GRUPO MINAS VERDE
+gupy	mindlab	BR	Mind Lab
+gupy	mindminers	BR	MindMiners
+gupy	minerva-logistica	BR	Minerva Foods Logística
+gupy	minerva-operacoes	BR	Minerva Foods Operações
+gupy	minervacarreirainterna	BR	Carreiras Internas – Amplie suas conexões com a Minerva Foods
+gupy	minervafoods	BR	Minerva Foods
+gupy	minervatech	BR	Minerva Foods Tecnologia – Inovação que conecta, tecnologia que transforma.
+gupy	minhabiblioteca	BR	Minha Biblioteca
+gupy	minuano	BR	Companhia Minuano de Alimentos
+gupy	mitrerealty	BR	Mitre Realty
+gupy	mlradvogados	BR	MLR Advogados
+gupy	mobit	BR	Mobit Tecnologia
+gupy	mobiuslife	BR	Mobius
+gupy	modec-br	BR	MODEC
+gupy	modulardtc	BR	Modular Data Centers
+gupy	modulartransportes	BR	Modular Transportes
+gupy	mohawk	BR	Mohawk Brasil
+gupy	momenta	BR	Momenta
+gupy	mondelez	BR	Mondelez Brasil
+gupy	montecarlo	BR	Monte Carlo Joias
+gupy	montoboaventura	BR	Monto Industrial Itaboraí/RJ
+gupy	montreal	BR	Montreal | Tecnologia e Inovação
+gupy	mosele	BR	Vem pra Mosele
+gupy	motiva	BR	Motiva
+gupy	motivaengenharia	BR	Motiva Rodovias - Engenharia
+gupy	motorgroupbrasil	BR	Motor Group Brasil
+gupy	motz	BR	Motz
+gupy	moveon	BR	Moveon Consulting - Servicos de Consultoria Ltda
+gupy	movida	BR	Movida Aluguel de Carros
+gupy	mpdengenharia	BR	MPD Engenharia
+gupy	mrm	BR	Vagas MRM Brasil
+gupy	mroativa	BR	MRO
+gupy	mtpbrasil	BR	MTP Métodos e Tecnologia – Brasil
+gupy	mulheresdefibra	BR	Mulheres de Fibra (Vivo)
+gupy	multitude	BR	Multitude Sistema de Ensino
+gupy	mundiallogisticsgroup	BR	Mundial Logistics
+gupy	mutantbrvagas	BR	Mutant
+gupy	mybro	BR	Mybro Corretora de Seguros e Saúde
+gupy	mycon	BR	Mycon
+gupy	mz	BR	MZ
+gupy	nalin	BR	Lojas Nalin
+gupy	nantesfinancial	BR	Grupo Nantes
+gupy	naolistada	BR	Não Listada
+gupy	nardini	BR	Nardini Agroindustrial
+gupy	nasajon	BR	Nasajon
+gupy	natter	BR	Natter
+gupy	natto	BR	Natto
+gupy	nausconsultoria	BR	NAUS Recrutamento e Consultoria
+gupy	nazaria	BR	Nazária Distribuidora
+gupy	necxt	BR	Necxt
+gupy	nemakbrasil	BR	Nemak Brasil
+gupy	neoassist	BR	NeoAssist
+gupy	neogridcarreiras	BR	Neogrid Carreiras
+gupy	neohype	BR	Neohype
+gupy	neohypedigital	BR	Neohype Digital - Innovations
+gupy	neoortho	BR	NeoOrtho Medartis Group
+gupy	netconn	BR	Netconn
+gupy	netsecurity	BR	NetSecurity Brasil
+gupy	netturbotelecom	BR	Net Turbo Telecom
+gupy	neugebauer	BR	Neugebauer Alimentos S/A
+gupy	new-vegas	BR	NEW VEGAS
+gupy	newlife	BR	New Life
+gupy	nexatecnologia	BR	Nexa Vagas
+gupy	nextfit	BR	Next Fit
+gupy	nextmobilidade	BR	Next Mobilidade
+gupy	nidecga-br	BR	Nidec Global Appliance (Brasil)
+gupy	ninasaude	BR	Nina Saúde
+gupy	nio	BR	NIO
+gupy	nitaalimentos	BR	Nita
+gupy	nitro	BR	Nitro
+gupy	nitroagro	BR	Nitro Agro
+gupy	nobelpack	BR	Nobelpack Embalagens e Logística Ltda
+gupy	nomos	BR	Nomos - Melhores Investidores
+gupy	nonino	BR	Nonino • Equipamentos Agrícolas e Rodoviários Limitada
+gupy	nordware	BR	Nordware
+gupy	normatel	BR	Grupo Normatel
+gupy	norsul	BR	NORSUL
+gupy	nortox	BR	Nortox
+gupy	nossalavoura	BR	Nossa Lavoura
+gupy	nossasvagasconfidenciais	BR	Empresa Confidencial
+gupy	nova381	BR	Nova Rodovias
+gupy	novaescola	BR	Associação Nova Escola
+gupy	novapiramidal	BR	Piramidal
+gupy	novaredbrasil	BR	Novared Brasil
+gupy	novarodovias	BR	Nova Rodovias
+gupy	novohorizonte	BR	Viação Novo Horizonte
+gupy	novostalentosequatorial	BR	Programas Novos Talentos 2023
+gupy	novusprodutoseletronicos	BR	NOVUS Automation
+gupy	nsggroup	BR	NSG Group
+gupy	nubevagasefetivas	BR	Nube - Vagas
+gupy	nuclea	BR	Núclea
+gupy	nucleoengenharia	BR	NÚCLEO ENGENHARIA CONSULTIVA S.A.
+gupy	nutrimental	BR	Nutrimental
+gupy	nzaengenharia	BR	NZA Engenharia
+gupy	objetivo-barao	BR	Colégio Objetivo - Barão Geraldo
+gupy	objetivo-cambui	BR	Colégio Objetivo - Cambuí
+gupy	obrassociaisirmadulce	BR	Obras Sociais Irmã Dulce
+gupy	oceanic	BR	Grupo Oceanic
+gupy	oceanus	BR	CENTRO DE BIOLOGIA EXPERIMENTAL OCEANUS
+gupy	ocyan	BR	Ocyan
+gupy	ocyan-motaengil	BR	Consórcio Ocyan & Mota-Engil
+gupy	oemceleo	BR	Celeo
+gupy	offpremium	BR	OFF PREMIUM
+gupy	oficarreiras	BR	ofi
+gupy	ogacarreiras	BR	Olam Agri Brasil
+gupy	ogilvy	BR	Ogilvy
+gupy	ojicarreiras	BR	OJI PAPEIS ESPECIAIS
+gupy	oliveiraenergia	BR	Oliveira Energia S.A
+gupy	olsen	BR	Olsen Indústria e Comércio
+gupy	omatuto	BR	MTO Administração de Franquias | O Matuto
+gupy	omint	BR	Omint - Trabalhe Conosco
+gupy	omnitech	BR	Omni&co Tech
+gupy	oncologiador	BR	Oncologia D'Or
+gupy	oncovit	BR	Oncovit Distribuidora De Medicamentos
+gupy	onedoctoreducacao	BR	One Doctor Educação
+gupy	onesigga	BR	Sigga Technolgies
+gupy	onfly	BR	Novas oportunidades na Onfly!
+gupy	onset	BR	OnSet Tecnologia Ltda.
+gupy	openlabs	BR	Open Labs
+gupy	operadorasaude	BR	SAÚDE CONFD
+gupy	opiceblum	BR	Opice Blum Advogados
+gupy	oportunidadeconf	BR	Oportunidade Conf
+gupy	oportunidadeconfid	BR	Vagas Confidenciais
+gupy	oportunidadesale	BR	ALE Combustíveis
+gupy	oportunidadesconfidenciais	BR	Oportunidades Confidenciais
+gupy	oportunidadesmagseguros	BR	Novos Especialistas em Proteção Financeira MAG
+gupy	opportunity	BR	OPPORTUNITY
+gupy	opusconstrutech	BR	Opus Construtech | Indústria de Construções Modulares
+gupy	opusmultipla	BR	OpusMúltipla
+gupy	or	BR	OR
+gupy	oralsin	BR	Oral Sin Implantes
+gupy	oriba	BR	ORIBA
+gupy	origemenergia	BR	Origem Energia
+gupy	original	BR	Original Autos
+gupy	origoenergia	BR	Órigo Energia
+gupy	orizon	BR	Orizon Valorização de Resíduos
+gupy	orizzomarquesadvogados	BR	Orizzo Marques Advogados
+gupy	orthodontic	BR	ORTHODONTIC BRASIL
+gupy	orthodonticdentista	BR	ORTHODONTIC DENTISTAS
+gupy	orthopride	BR	Orthopride
+gupy	oticamabe	BR	ÓTICA MABE
+gupy	otusengenharia	BR	Bora fazer acontecer com a gente?
+gupy	ouribank	BR	Ouribank
+gupy	ourofino	BR	Ourofino Saúde Animal
+gupy	ourofinoagro	BR	Vem ser Ourofino Agrociência!
+gupy	oval	BR	OVAL - VAGAS
+gupy	ovd	BR	Oportunidades OVD!
+gupy	ozminerals	BR	OZ Minerals
+gupy	pabu	BR	Pacaembu Autopeças
+gupy	pacebr	BR	PACE
+gupy	paciente360	BR	Paciente 360
+gupy	pactoglobal	BR	Pacto Global - Rede Brasil
+gupy	padtec	BR	Padtec
+gupy	pagaleve	BR	Pagaleve
+gupy	pagbrasil	BR	PagBrasil
+gupy	pageoutsourcingbr	BR	Michael Page | Enterprise Solutions 2
+gupy	pageoutsourcingconfidencial	BR	Page Outsoucing
+gupy	paginacarreira	BR	Página de Carreira
+gupy	paginaconfidencial	BR	Vaga Confidencial
+gupy	paginaconfidencialoficial	BR	Página de carreira confidencial
+gupy	pagold	BR	P.A GOLD MINERAÇÃO E METALURGIA S.A
+gupy	pagrisa	BR	Usina Pagrisa
+gupy	pagseguro	BR	PagBank
+gupy	paguemenosextrafarma	BR	Farmácias Pague Menos
+gupy	palato	BR	Palato Supermercado
+gupy	panamerican	BR	Pan American Silver Brasil
+gupy	pantanalagricola	BR	Pantanal Agrícola
+gupy	panvelfarma	BR	Grupo Panvel
+gupy	panvelgeracao	BR	Grupo Panvel
+gupy	paprica	BR	Páprica Comunicação
+gupy	partage	BR	Grupo Partage
+gupy	paschoalotto	BR	Paschoalotto
+gupy	pashal	BR	Pashal Locadora de Equipamentos
+gupy	passaporte-franquias-cvc	BR	CVC Viagens
+gupy	pcd	BR	Vagas Exclusivas PcDs Atento
+gupy	pcdcyrela	BR	Cyrela Plurall
+gupy	pearsonsaudeanimal	BR	Pearson Saúde Animal
+gupy	pecval	BR	Pecval - Toyoda Gosei
+gupy	pellegrinaemonteiro	BR	Pellegrina & Monteiro Advogados
+gupy	pensi	BR	Pensi
+gupy	penso	BR	PensoJobs
+gupy	pensoespecialistas	BR	Penso Carreiras Especialistas
+gupy	pensotecnicas	BR	Penso Carreiras Tech's
+gupy	pentanovasp	BR	PENTANOVA do Brasil
+gupy	pequenoprincipestudium	BR	Pequeno Príncipe Studium
+gupy	perbras	BR	Perbras
+gupy	perbrasinterno	BR	Interno Perbras
+gupy	pernodricardbrasil	BR	Pernod Ricard Brasil
+gupy	pessemdor	BR	PES SEM DOR LTDA
+gupy	petiskeira	BR	Restaurante Petiskeira
+gupy	petrobahia	BR	Petrobahia S.A.
+gupy	petronas	BR	PETRONAS
+gupy	petros	BR	Oportunidades Petros
+gupy	petsociety	BR	Pet Society
+gupy	petz	BR	Petz
+gupy	pgadvogados	BR	PG Advogados
+gupy	ph	BR	Colégio pH
+gupy	pharlab	BR	Pharlab Indústria Farmacêutica
+gupy	pharlab-estagio	BR	Programa de inicio de carreira Pharlab - Semeando Talentos
+gupy	phdengenharia	BR	PHD Engenharia
+gupy	phiz	BR	PhizChat
+gupy	phoebus	BR	Phoebus Tecnologia
+gupy	phoenix	BR	Phoenix Global _ BR
+gupy	pibrio	BR	PIB Rio Carreiras
+gupy	pic	BR	Pampulha Iate Clube
+gupy	pifpafalimentos	BR	Pif Paf Alimentos
+gupy	pifpafalimentosadministrativo	BR	Pif Paf Alimentos Administrativo
+gupy	pifpafalimentosestagio	BR	Pif Paf Alimentos Estágio
+gupy	pifpafalimentosoperacoes	BR	Pif Paf Alimentos Operações
+gupy	pilarhospital	BR	Carreiras Pilar Hospital
+gupy	pillar	BR	Trabalhe em um de nossos clientes
+gupy	pimentadeavila	BR	Pimenta de Ávila Consultoria
+gupy	piracanjuba	BR	Grupo Piracanjuba
+gupy	piracicabana	BR	Piracicabana | Diadema - ABC Paulista, Grande São Paulo e Guarulhos
+gupy	piracicabanadistritofederal	BR	Viação Piracicabana S.A | Distrito Federal
+gupy	piracicabanasaovicente	BR	Piracicabana | São Vicente, Itanhaém, Peruíbe
+gupy	pisolar	BR	Grupo Pisolar
+gupy	pitsjc	BR	PIT – Parque de Inovação Tecnológica São José dos Campos
+gupy	pitzi	BR	Pitzi
+gupy	pkovidros	BR	PKO Vidros
+gupy	placitrabalheconosco	BR	Placi
+gupy	plamont	BR	PLAMONT ENGENHARIA
+gupy	planit	BR	Planit Gerenciamento de Projetos
+gupy	planosantacasasaude	BR	Plano Santa Casa Saúde
+gupy	platlog	BR	Platlog Soluções Logísticas
+gupy	plcadvogados	BR	Faça parte do nosso time
+gupy	plena	BR	Plena Alimentos
+gupy	ploomes	BR	Ploomes
+gupy	pluxee-br	BR	Pluxee Brasil
+gupy	pmenoslab	BR	Pague Menos | Vagas em Tecnologia e Transformação Digital
+gupy	pmweb	BR	Pmweb
+gupy	poi	BR	Evolução profissional a gente faz em casa
+gupy	polinutri	BR	Polinutri
+gupy	polirim	BR	Polirim do Brasil
+gupy	polloengenharia	BR	Pollo Engenharia e Construções
+gupy	polofilms	-	Polo Films - Trabalhe Conosco
+gupy	pontaverdefrances	BR	Hotéis Ponta Verde
+gupy	pontaverdemaceio	BR	Hotel Ponta Verde Maceió
+gupy	populos	BR	POPULOS Tecnologia
+gupy	porschebrasil	BR	Porsche Brasil
+gupy	porschegt3cup	BR	Porsche Cup Brasil
+gupy	porte	BR	Porte Engenharia e Urbanismo
+gupy	porto	BR	Porto Seguro
+gupy	portobello	BR	Portobello Grupo
+gupy	portobelloshop	BR	Portobello Shop
+gupy	posfrio	BR	Posfrio Refrigeracao
+gupy	positivo	BR	Grupo Positivo
+gupy	positivotecnologia	BR	Positivo Tecnologia
+gupy	postonovoparaiso	BR	Posto Novo Paraíso
+gupy	powerchina	BR	Powerchina International Group Limited do Brasil
+gupy	pradolux	BR	Pradolux Indústria e Comércio LTDA
+gupy	praxianbusiness	BR	Praxian Business & Marketing Specialists
+gupy	premierpet	BR	PremieRpet®
+gupy	premix	BR	Premix
+gupy	prensajundiai	BR	Prensa Jundiaí S/A
+gupy	prestadorseres	BR	Seres - Prestadores
+gupy	princesadonortesp	BR	Princesa do Norte | Grupo Comporte
+gupy	prio	BR	PRIO
+gupy	privalia	BR	Privalia
+gupy	probel	BR	Probel
+gupy	processoseletivoconfidencial	BR	Empresa Confidencial
+gupy	procuratioconsultoria	BR	Procuratio Consultoria
+gupy	prodalsaude	-	Prodal Saude S/A
+gupy	produtecnicaagro	BR	Produtécnica Agro - Uma Empresa do Grupo Syngenta
+gupy	produttivo	BR	Produttivo
+gupy	professor-ecdd	BR	ECDD - Professor na área da Indústria Criativa
+gupy	professor-infnet	BR	Faculdade Infnet - Professor(a) na área de engenharia, tecnologia, dados, marketing ou negócios
+gupy	professoresfacens	BR	Seleção de Professores (Presencial) - Centro Universitário Facens
+gupy	professoresmedicina	BR	Seleção Docentes Medicina
+gupy	programa-estagio-ve	BR	Oportunidades de Estágio VINCI Energies
+gupy	programadeestagiobritvicbr	BR	Britvic Brasil
+gupy	programadeestagiogrupobild	BR	Programa de Estágio Grupo Bild
+gupy	programadeestagioisaenergiabr	BR	Programa de Estágio ISA ENERGIA BRASIL 2027
+gupy	programadeestagiokemp	BR	Programa de Estágio Kempetro
+gupy	programadeestagiokoandina	BR	Programa de Estágio Coca-Cola Andina Brasil
+gupy	programadeestagiomills	BR	Trabalhe na Mills
+gupy	programadeestagiomrveco	BR	Programa de Estágio MRV&CO
+gupy	programadeestagiosantacasabh	BR	Programa de Estágio Santa Casa BH
+gupy	programadeestagioveo	BR	Programa de Estágios Veolia
+gupy	programaestagiargrendene	BR	Programa Estagiar Grendene
+gupy	programaestagioeurofarma	BR	Programa de Estágio Eurofarma
+gupy	programaestagiolideresloja	BR	Caedu
+gupy	programaestagiosolvi	BR	Programa de Estágio 2027 - Grupo Solví
+gupy	programaevoluir	BR	Programa Evoluir JBS
+gupy	programasdeentradausiminas	BR	Programas de Entrada Usiminas
+gupy	programasmichelinconnectedfleet	BR	MICHELIN Connected Fleet - Programas de desenvolvimento
+gupy	programatraineeagp	BR	Programa UTalent
+gupy	programatraineesolvi	BR	Programa Trainee #GrupoSolví
+gupy	progresso-baccarat	BR	Colégio Progresso Educação - Unidade Baccarat, Santos
+gupy	progresso-indaiatuba	BR	Colégio Progresso Educação - Unidade de Indaiatuba
+gupy	progresso-itu	BR	Colégio Progresso Educação - Unidade de Itu
+gupy	progresso-vinhedo	BR	Colégio Progresso Educação - Unidade de Vinhedo
+gupy	projetocarreira	BR	Projeto Carreira
+gupy	projetorede	BR	Projeto Rede - SPDM Afiliadas
+gupy	promaisgestao	BR	Pró Mais Gestão - Inteligência em Pessoas
+gupy	pronalirh	BR	Pronali RH
+gupy	prophixlatam	BR	Prophix Latam
+gupy	prosingpa	BR	PROSIN
+gupy	proximodegrau	BR	Grupo PD
+gupy	prumoengenharia	BR	Prumo Engenharia
+gupy	pucpr	BR	Grupo Marista
+gupy	pucrs	BR	Pontifícia Universidade Católica do Rio Grande do Sul - PUCRS
+gupy	pucsp	BR	PUC-SP - Pontifícia Universidade Católica de São Paulo
+gupy	pueridomus	BR	Pueri Domus
+gupy	pulsus	BR	Pulsus
+gupy	pwscloud	BR	PWS Cloud
+gupy	qca	BR	QCA
+gupy	qualidadecps	BR	Analista de Qualidade
+gupy	qualidados	BR	Qualidados
+gupy	qualitydigital	BR	Quality Digital
+gupy	quallygrama	BR	Qually Grama
+gupy	quantaprevidencia	BR	Quanta Previdência Cooperativa
+gupy	quata	BR	Savencia Brasil
+gupy	quebec	BR	Quebec S.A.
+gupy	queimadiaria	BR	Queima Diária
+gupy	queonetics	BR	Queonetics
+gupy	queroserhnipo	BR	Hospital Nipo-Brasileiro
+gupy	queroservertem	BR	Vertem
+gupy	quick-captacao	BR	-
+gupy	r2pharma	BR	R2PHARMA
+gupy	racinetratores	BR	Racine Tratores
+gupy	raizeducacao	BR	Raiz Educação
+gupy	ramosbenedettiadvogados	BR	Ramos Benedetti Advogados
+gupy	ramsons	BR	Lojas Ramsons
+gupy	rancheiro	BR	RANCHEIRO S.A.
+gupy	randon	BR	Empresas Randon
+gupy	randoncorp	BR	Randoncorp
+gupy	raphaelrodrigues	BR	R R de Oliveira e Silva & Cia Ltda
+gupy	raroo	BR	Raroo Special Coffee
+gupy	rastsbutanta	BR	Rede Assistencial da Supervisão Técnica de Saúde Butantã - SPDM Afiliadas
+gupy	rastsvmvg	BR	Rede Assistencial da Supervisão Técnica de Saúde Vila Maria/Vila Guilherme - SPDM Afiliadas
+gupy	raymundodafonte	BR	Grupo Raymundo da Fonte
+gupy	razekequipamentos	BR	Razek Equipamentos
+gupy	rbdimagem	BR	RBD Imagem
+gupy	rbe	BR	RBE
+gupy	rdamasio	BR	R Damásio
+gupy	rdmanipulacao	BR	RD Saúde Manipulação
+gupy	rdsaude-cd	BR	RD Saúde - Centro de Distribuição
+gupy	rdsaude-corporativo	BR	RD Saúde
+gupy	rdsaude-farmacia	BR	RD Saúde - Farmácias
+gupy	re-naolist-porto	BR	Não listadas (Externa)
+gupy	realduasrodas	BR	Real Duas Rodas
+gupy	realh	BR	Real H
+gupy	realize	BR	Lojas Renner S.A.
+gupy	rech	BR	Rech
+gupy	reciclabr	BR	Recicla BR
+gupy	recomecemulher-conexaotalento	BR	Recomece Mulher l Conexão Talento
+gupy	recordtv	BR	RECORD
+gupy	recrutamentoconfidencialrh	BR	Recrutamento Confidencial
+gupy	recrutamentocredirural	BR	Vem Ser Credi-Rural!
+gupy	recrutamentointernosimpar	BR	Recrutamento Interno SIMPAR
+gupy	recrutamentovagas	BR	Clínica de Estética Especializada
+gupy	redballoon	BR	Red Balloon
+gupy	redbeltsecurity	BR	Redbelt Security
+gupy	redeapice	BR	Rede Ápice
+gupy	redebatistadeeducacao	BR	Rede Batista de Educação
+gupy	redecacique	BR	REDE CACIQUE
+gupy	redecasadoconstrutor	BR	Casa do Construtor - Lojas
+gupy	rededamas	BR	Rede Damas Educacional
+gupy	rededor	BR	Rede D'Or
+gupy	redegazeta	BR	Rede Gazeta
+gupy	redehakuo	BR	Rede Hakuo de Supermercados
+gupy	redeinspiraeducadores	BR	Inspira Rede de Educadores
+gupy	redelojacorr	BR	Lojacorr - Carreiras
+gupy	redemaissaude	BR	Rede Mais Saúde
+gupy	redemoura	BR	Baterias Moura
+gupy	redenotredame	BR	Congregação de Nossa Senhora - Rede Notre Dame
+gupy	redenotredameeducacao	BR	Rede de Educação Notre Dame
+gupy	redeobjetivo	BR	Centro Educacional Objetivo Baixada Santista
+gupy	redeuniforca	BR	Rede Uniforça
+gupy	redeverbita	BR	Rede Verbita de Educação
+gupy	redhouse	BR	Red House International School
+gupy	redion	BR	Vagas Redion
+gupy	refricon	BR	REFRICON MERCANTIL
+gupy	refrigas	BR	Refrigás
+gupy	refrigerantesconvencao	BR	Refrigerantes Convenção
+gupy	refrio	BR	REFRIO ARMAZENS GERAIS
+gupy	regiacapital	BR	Régia Capital (Empresa BB Asset e JGP)
+gupy	regreen	BR	RE.GREEN PARTICIPACOES S.A.
+gupy	regresso	BR	Madá Pizza Bar
+gupy	reisadvogados	BR	Reis Advogados
+gupy	remaxbrasil	BR	OPORTUNIDADES RE/MAX BRASIL
+gupy	renner	BR	Lojas Renner S.A.
+gupy	renneruy	BR	Lojas Renner Uruguai
+gupy	rennova	BR	Rennova
+gupy	rensz	BR	Rensz Calçados
+gupy	repcomercial	BR	FORÇA DE VENDAS PJ
+gupy	representaargalit	BR	Representa Grupo Argalit
+gupy	reservasvotorantim	BR	Reservas Votorantim
+gupy	restaurantemc	BR	McDonald's Restaurante - Arcos Dorados
+gupy	rhelena	BR	Helena Soluções Globais para RH
+gupy	rhminhaempresa	BR	EMPRESA DE LOGÍSTICA - SÃO JOSÉ DOS PINHAIS
+gupy	rhrecrutamento	BR	RH Recrutamento
+gupy	rhvet	BR	Rh.Vet
+gupy	ribeira	BR	RIBEIRA | EMPREENDIMENTOS IMOBILIÁRIOS
+gupy	rid	BR	RID
+gupy	rinnai	BR	Rinnai Brasil
+gupy	rioenergy	BR	Rio Energy
+gupy	riomararacaju	BR	RioMar Aracaju
+gupy	riomarrecife	BR	RioMar Recife
+gupy	ripservicos	BR	KAEFER RIP Serviços Industriais
+gupy	rizatti	-	Rizatti
+gupy	rl	BR	RL Higiene
+gupy	rmp	BR	Real Moto Peças
+gupy	rnp	BR	Conecte seu talento a projetos que impulsionam a pesquisa, a educação e a inovação no Brasil e no mundo. Vem para a RNP!
+gupy	rocontec	BR	Rocontec - Rocha Construção e Tecnologia
+gupy	rodobenscarreiras	BR	Rodobens
+gupy	rodobensparticipacoes	BR	Rodobens Participações
+gupy	rodoil	BR	RodOil Distribuidora de Combustíveis S.A.
+gupy	rodonaves	BR	Vagas e oportunidades no Grupo Rodonaves
+gupy	rofe	BR	ROFE
+gupy	rogga	BR	Rôgga
+gupy	roldao	BR	Roldão Atacadista
+gupy	rondolog	BR	Rondolog Transportes
+gupy	rotadooeste	BR	@novarotadooeste
+gupy	rotasystem	BR	Rota System
+gupy	royalpalm	BR	Grupo Royal Palm
+gupy	rpe	BR	RPE
+gupy	rposolutions	BR	RPO Solutions
+gupy	rrstransporte	BR	RR TRANSPORTE
+gupy	rsmbrasil	BR	Trabalhe com a RSM
+gupy	rsvagasconfidenciais	BR	Vagas Confidenciais
+gupy	rttparts	BR	RTT Parts
+gupy	rullusbuffet	BR	Rullus
+gupy	rumolog	BR	Rumo Logística
+gupy	rvzconsultoria	BR	RVZ Consultoria
+gupy	s2holding	BR	S2 Holding SA
+gupy	s3saude	BR	S3 Gestão em Saúde
+gupy	s4sports	BR	S4 Sports
+gupy	sabarahospitalinfantil	BR	Sabará Hospital Infantil
+gupy	saber	BR	Saber Educação
+gupy	sabiumcarreiras	BR	Sabium Sistemas
+gupy	sacadaeohboy	BR	OH BOY! SACADA
+gupy	saeps	BR	Serviço De Apoio Escolar Psicossocial - SPDM Afiliadas
+gupy	sagrupo	BR	Grupo SA
+gupy	saipos	BR	Saipos | Sistema para Restaurante
+gupy	salvadorshopping	-	Salvador Shopping: Somos diferentes para você!
+gupy	samtronic	BR	Samtronic
+gupy	samusjc	BR	SAMU 192 - Regional do Alto Vale do Paraíba - SPDM Afiliadas
+gupy	sanchezadv	BR	Sanchez e Sanchez Sociedade de Advogados
+gupy	sandvik	BR	Sandvik Mining and Rock Technology
+gupy	sanpaologelato	BR	San Paolo Gelato e Café
+gupy	santaamaliasaude	BR	Colégio Santa Amália Saúde
+gupy	santacasa	BR	Venha ser Santa Casa
+gupy	santacasaba	-	Santa Casa da Bahia
+gupy	santacasabh	BR	Santa Casa BH
+gupy	santaclaragrupo	BR	Grupo Santa Clara
+gupy	santacolomba	BR	Santa Colomba
+gupy	santahelena	BR	Santa Helena Indústria de Alimentos S/A
+gupy	santamaria	BR	Grupo Santa Maria
+gupy	santamassa	BR	Oportunidades Santa Massa
+gupy	santillanabrasil	BR	Santillana Brasil
+gupy	santricontabilidade	BR	Santri Contabilidade
+gupy	santrisistemas	BR	Santri Sistemas
+gupy	sanydobrasil	BR	SANY do Brasil
+gupy	saocarlossaudeoncologica	BR	São Carlos Saúde Oncológica
+gupy	saojoseindustrial	BR	São José
+gupy	saolucashospital	BR	São Lucas Hospital
+gupy	sapaulista	BR	SA PAULISTA DE CONSTRUCOES E COMERCIO
+gupy	saqueepague	BR	Saque e Pague
+gupy	sarahdawseyjuizdefora	BR	Sarah Dawsey Juiz de Fora
+gupy	sarstedt	BR	Sarstedt - Sua parceira Mundial na Medicina e na Ciência
+gupy	saudeamericasapoio	BR	Rede Américas Apoio
+gupy	saudeamericasassistencial	BR	Rede Américas Assistencial
+gupy	saudeamericasatendimento	BR	Rede Américas Atendimento
+gupy	saudeamericascorp	BR	Rede Américas Corporativo
+gupy	saudeamericasprogramasdeentrada	BR	Rede Américas Programas de Entrada
+gupy	saudepasa	BR	Saúde PASA
+gupy	saudeunimed	BR	Saúde Unimed
+gupy	saudevagas	BR	Área da Saúde
+gupy	savoy	BR	Savoy Indústria de Cosméticos SA
+gupy	sbfarma	BR	SB Farma
+gupy	sbsc	BR	Sede das Entidades São Camilo
+gupy	scaladatacenters	BR	Scala Data Centers
+gupy	scania	BR	Scania Latin America
+gupy	scansource	BR	ScanSource
+gupy	scheffer	BR	Scheffer oficial
+gupy	schumann	BR	Schumann
+gupy	sciensa	BR	SCIENSA INOVACAO E ESTRATEGIA DIGITAL LTDA
+gupy	scoregroup	BR	Score Group
+gupy	sebeducation	BR	Seb Education
+gupy	sebrae-rs	BR	Venha fazer parte do nosso time!
+gupy	sebraeminas	BR	Sebrae Minas
+gupy	seconci-sp	BR	Seconci-SP
+gupy	secureway	BR	Secureway Tecnologia
+gupy	segalasalimentos	BR	Segala's Alimentos
+gupy	segalasalimentosop	BR	Segala's Alimentos
+gupy	segmentofashionlifestyle	BR	Grupo Fashion Life Style
+gupy	seguralta	BR	Seguralta
+gupy	seja-alest	BR	Alest Consultoria
+gupy	seja-santoanjo	BR	Colégio Santo Anjo - Curitiba/PR
+gupy	seja3pbrasil	BR	Seja 3P Brasil
+gupy	sejaalubar	BR	Seja Alubar
+gupy	sejabiostation	BR	BioStation Inovação em Segurança
+gupy	sejaccpa	BR	Colégio CCPA - Aracaju/SE
+gupy	sejadiagonal	BR	Diagonal
+gupy	sejadigna	BR	Vagas Grupo Digna
+gupy	sejadinamo	BR	Dinamo
+gupy	sejaelecnordobrasil	BR	Elecnor do Brasil
+gupy	sejaelgin	BR	Elgin
+gupy	sejaesm	BR	Expresso São Miguel
+gupy	sejaeven	BR	Even Construtora e Incorporadora
+gupy	sejaglobalweb	BR	Globalweb
+gupy	sejagreat	BR	The Great Schools Platform
+gupy	sejagwcloud	BR	GWCloud
+gupy	sejaitix	BR	Itix
+gupy	sejaloccitane	BR	Grupo L'Occitane
+gupy	sejamaru	BR	Colégio Marupiara - São Paulo/SP
+gupy	sejaobjetivo	BR	Colégio Objetivo - São José dos Campos/SP
+gupy	sejaoceanica	BR	Oceânica
+gupy	sejarepresentantehydronorth	BR	REPRESENTANTE COMERCIAL
+gupy	sejasbt	BR	SBT
+gupy	sejasegmentatecnologia	BR	Seja Segmenta Tecnologia
+gupy	sejaumrepresentantebraveo	BR	Representante Comercial Autônomo Braveo
+gupy	sejaumrepresentantestine	BR	Stine Sementes
+gupy	selpe	BR	SELPE GENTE & GESTÃO
+gupy	sementesgoias	BR	Sementes Goiás
+gupy	semparar	BR	Sem Parar Corpay
+gupy	senaicetiqt	BR	SENAI CETIQT
+gupy	senaigo	BR	SENAI GO
+gupy	sepromotora	BR	SE Promotora
+gupy	serhum	BR	Serhum Consultoria em RH
+gupy	serilon	BR	Serilon
+gupy	servicosassistenciais	BR	DaVita Tratamento Renal - Serviços Assistenciais aos Pacientes
+gupy	servicosintegradostecban	BR	Serviços Integrados -  Grupo TecBan
+gupy	servimexlogistica	BR	Oportunidade na Servimex!
+gupy	servizitaliabrasil	BR	Servizi Italia Brasil
+gupy	sescmg	BR	Sesc em Minas Gerais
+gupy	sesigo	BR	SESI GO
+gupy	sesisenaial	BR	Sesi Senai Alagoas
+gupy	sesisenaipa	BR	SESI SENAI Pará
+gupy	seteloc	BR	Seteloc S/A
+gupy	seulugarnaibh	BR	IBH I Serviços e Participações S.A.
+gupy	sevenapoio	BR	Seven Apoio Logístico
+gupy	shift	BR	Shift - Pulsa pela vida
+gupy	shopper	BR	#SejaShopper
+gupy	shoppingjardins	BR	Shopping Jardins
+gupy	shoulder	BR	Shoulder
+gupy	sicoobcoocrelivre	BR	Sicoob Coocrelivre
+gupy	sicoobcoopecredi	BR	Sicoob Coopecredi
+gupy	sicoobcooplivre	BR	Sicoob Cooplivre
+gupy	sicoobcredicom	BR	Sicoob Credicom
+gupy	sicoobcrediguacu	BR	Sicoob Crediguaçu
+gupy	sicoobcredimota	BR	Sicoob Crediceripa
+gupy	sicoobmetropolitano	BR	Sicoob Metropolitano
+gupy	sicoobnosso	BR	Sicoob Nosso
+gupy	sicoobpro	BR	Sicoob PRO
+gupy	sicoobsarom	BR	Sicoob Sarom
+gupy	sicoobsp	BR	Sicoob SP
+gupy	sicoobsul	BR	#SejaSicoobSul
+gupy	sicoobunicentrobr	BR	Sicoob UniCentro Br
+gupy	sidi	BR	SiDi
+gupy	sigilosas	BR	Vagas Sigilosas
+gupy	sigilovagas	BR	Oportunidades Sigilosas
+gupy	sigma-gp	BR	Sigma Gerenciamento de Projetos
+gupy	sigvaris	BR	SIGVARIS GROUP Brasil
+gupy	siliconecenter	BR	Silicone Center
+gupy	silvagym	BR	Silva Gym
+gupy	silveiroadvogados	BR	Silveiro Advogados
+gupy	simpar	BR	SIMPAR
+gupy	simpress	BR	Simpress
+gupy	sinergiaeducacao	BR	Sinergia Educação
+gupy	sinibrefminasvagas	BR	SINIBREF MINAS
+gupy	sipcamnichinobrasil	BR	Sipcam Nichino Brasil
+gupy	sipolatti	BR	Sipolatti
+gupy	siqueiracastro	BR	SIQUEIRACASTRO* - ADVOGADOS
+gupy	sisprimedobrasil	BR	Sisprime do Brasil
+gupy	sistemafiemt	BR	Sistema Fiemt | Fiemt, Sesi MT, Senai MT e IEL MT
+gupy	sistemaindustria	BR	Sistema Indústria - CNI SESI SENAI IEL - Departamento Nacional
+gupy	sitiodaserra	BR	Sítio da Serra
+gupy	sjimoveis	BR	Venha ser SJ!
+gupy	skillcerto	BR	Skillcerto | Recrutamento e Seleção
+gupy	skillconsultoria	BR	Skill Consultoria Empresarial
+gupy	slcagricola	BR	SLC Agrícola
+gupy	slcmaquinas	BR	SLC Máquinas
+gupy	smarthis	BR	Smarthis
+gupy	smartnx	BR	Smart NX
+gupy	smartspace	BR	Smartspace
+gupy	smollan	BR	Smollan Digital Commerce
+gupy	smstalents	BR	SMS group
+gupy	snackcontent	BR	Snack Content
+gupy	sociedadehipicapaulista	BR	Sociedade Hípica Paulista
+gupy	softexpert	BR	Carreiras SoftExpert
+gupy	softplan	BR	Softplan
+gupy	software	BR	Software.com.br
+gupy	softysfalcon	BR	Softys Falcon
+gupy	solarcocacola	BR	Solar Coca-Cola
+gupy	solargrid	BR	SolarGrid
+gupy	soldamaq	BR	Soldamaq - A Mais profissional
+gupy	solinftec	BR	Solinftec
+gupy	solvi	BR	Solví - Soluções Para A Vida
+gupy	solvinordeste	-	Regional Nordeste | Grupo Solví
+gupy	somat	BR	Somat Contadores
+gupy	somos	BR	Somos Educação
+gupy	somoscacengenharia	BR	CAC Engenharia
+gupy	sonhodospes	BR	Sonho Dos Pés
+gupy	soprano	BR	Soprano
+gupy	soulmalls	BR	Soul Malls
+gupy	soultrade	BR	Soul Trade Marketing
+gupy	sousaandrade	BR	Sousa Andrade
+gupy	soutocorrea	BR	Souto Correa Advogados
+gupy	spani	BR	Spani Atacadista
+gupy	spaniexpress	BR	Spani Express
+gupy	spcbrasil	BR	SPC Brasil
+gupy	spdmhsp	BR	SPDM Hospital São Paulo
+gupy	spdmpais	BR	SPDM/PAIS
+gupy	spdmpaisdiadema	BR	SPDM/PAIS DIADEMA
+gupy	spdmpaisfor	BR	SPDM/PAIS
+gupy	spdmpaismogi	BR	SPDM/PAIS
+gupy	spdmpaisrj	BR	SPDM/PAIS RIO DE JANEIRO
+gupy	spdmpaissa	BR	SPDM/PAIS SANTO ANDRE
+gupy	specialdogcompany	BR	Special Dog Company
+gupy	sphere	BR	Sphere
+gupy	spl	BR	SPL ENGENHARIA
+gupy	splice-vagas	BR	Grupo Splice
+gupy	spplus	BR	SP Plus
+gupy	spread	BR	Spread Tecnologia
+gupy	spx	BR	SPX Imagem
+gupy	squidit	BR	Squid Digital Media Channel Ltda
+gupy	ssa	BR	SSA - São Salvador Alimentos
+gupy	stampway	BR	Stampway Ferramentaria
+gupy	stanza	BR	Construtora Stanza
+gupy	stefanini	BR	Stefanini Group
+gupy	stemac	BR	STEMAC
+gupy	stinesementes	BR	Stine Sementes
+gupy	stmarche	BR	St. Marche Supermercados
+gupy	stmarchecorp	BR	St. Marche Supermercados
+gupy	stoccheforbes	BR	Stocche Forbes Advogados
+gupy	stormx	BR	Stormx
+gupy	strattner	BR	Carreira Strattner
+gupy	studioz	BR	Studio Z
+gupy	suavaga	BR	Sua Vaga
+gupy	suhaiseguradora	BR	Suhai Seguradora
+gupy	sumaumaparkshopping	BR	Sumaúma Park Shopping
+gupy	sumig	BR	SUMIG - Soluções para Solda e Corte
+gupy	sunguider	BR	Sunguider e Mega Group
+gupy	sunpharma	BR	Sun Pharma
+gupy	superafarma	BR	Supera Farma
+gupy	superautobr	BR	SuperAuto
+gupy	supergasbras	BR	Supergasbras
+gupy	supermercadosguanabara	BR	Supermercados Guanabara
+gupy	supermercadovital	BR	N V DA SILVA COMERCIO LTDA
+gupy	supersim	BR	SuperSim
+gupy	supertalentoseldorado	BR	Programa Super Talentos
+gupy	supremosecilcimentos	BR	Supremo Secil Cimentos
+gupy	suzano	BR	Suzano
+gupy	sveletrica	BR	SV ELÉTRICA
+gupy	swapfinancial	BR	Swap
+gupy	swift	BR	Swift
+gupy	syn	BR	SYN
+gupy	synnexwestconcomstor	BR	TD SYNNEX
+gupy	synvia	BR	Synvia
+gupy	systemic	BR	Systemic Bilingual
+gupy	taco	BR	TACO - Roupas, Moda / Varejo
+gupy	taconnections	BR	TA Connections
+gupy	taglivros	BR	TAG - Experiências Literárias
+gupy	tahto	BR	Tahto
+gupy	takara	BR	TAKARA
+gupy	talentgp	BR	Talent Gestão de Pessoas
+gupy	talentoreal	BR	GRUPO REAL
+gupy	talentos3stecnologia	BR	3S Tecnologia
+gupy	talentosautolife10	BR	Autolife Blindagens
+gupy	talentosbarcelos	BR	Programa de Estágio Talentos Barcelos
+gupy	talentoscmd	BR	Centro Médico e Diagnóstico HNIPO
+gupy	talentosconstrucap	BR	CONSTRUCAP
+gupy	talentosebm	BR	Banco de Talentos
+gupy	talentosinfogroup	BR	PlayMais Fibra
+gupy	talentosinovasaude	BR	INOVA SAÚDE
+gupy	talentoslight	BR	Light
+gupy	talentosmineirao	BR	MINAS ARENA
+gupy	talentosnd	BR	GRUPO ND
+gupy	talentosprime	BR	Prime Talentos
+gupy	talentossocic	BR	SOCIC
+gupy	talentosuniabeu	BR	UNIABEU
+gupy	talentosunifaccamp	BR	UNIFACCAMP
+gupy	talentosurbia	BR	Urbia Parques
+gupy	tamaviacaoexecutiva	BR	TAM Aviação Executiva
+gupy	tambasa	BR	Tambasa Atacadistas
+gupy	tanac	-	TANAC
+gupy	tania-bulhoes	BR	Tania Bulhões
+gupy	tania-bulhoes-uberaba	BR	Bosque Tania Bulhões | Uberaba
+gupy	taqi	BR	taQi
+gupy	targetsistemas	BR	Target Sistemas
+gupy	tarjab	BR	Tarjab Carreiras
+gupy	tauilechequer	BR	Tauil & Chequer | Mayer Brown
+gupy	tauilechequerahead	BR	Programa de Estágio AHEAD - Tauil & Chequer Advogados associado a Mayer Brown
+gupy	tauste	BR	Tauste Supermercados
+gupy	taxco	BR	Tax.Co
+gupy	tccc	BR	Transporte Coletivo Cidade Canção
+gupy	tcp	BR	Terminal de Contêineres de Paranaguá
+gupy	tdmotopecas	BR	TD Motopeças
+gupy	teadit	BR	Teadit Group
+gupy	tecban	BR	Tecban
+gupy	technogym	BR	Technogym Brasil
+gupy	technomar	BR	Technomar Engenharia
+gupy	techsicredi	BR	Sicredi
+gupy	tecmartransportes	BR	TECMAR TRANSPORTES
+gupy	tecnofit	BR	Tecnofit
+gupy	tecnogera	BR	Tecnogera Geradores
+gupy	tecnologiarededor	BR	Rede D'Or | Tecnologia
+gupy	teconsuape	BR	Carreira TSSA
+gupy	tecto	BR	Tecto Data Centers
+gupy	tecverde	BR	Tecverde S.A.
+gupy	tegma	BR	Tegma Gestão Logística
+gupy	tegraincorporadora	BR	Tegra Incorporadora
+gupy	tegravendas	BR	Tegra Vendas
+gupy	telemont	BR	TELEMONT
+gupy	telium	BR	Telium Networks
+gupy	telmac	BR	Telmac
+gupy	teltecdata	BR	Teltec Data
+gupy	teltecsolutions	BR	Teltec Solutions
+gupy	teltex	BR	Teltex Tecnologia
+gupy	tempo	BR	Tempo
+gupy	tenda	BR	Construtora Tenda
+gupy	terceirizadosparatecban	BR	Venha ser um profissional terceirizado na Tecban
+gupy	terminal39	BR	Terminal XXXIX de Santos S.A.
+gupy	terral	BR	Terral Shopping Centers
+gupy	terralincorporadora	BR	Terral Incorporadora
+gupy	terraverdegrupo	BR	Terraverde Grupo
+gupy	terraverdemaquinas	BR	Terraverde Máquinas
+gupy	testegpa	BR	Por dentro do GPA
+gupy	tetovinilico	BR	Teto Vinílico
+gupy	tfcarreira	BR	🚀 A seleção já está rolando na Track&Field! Vem com a gente?
+gupy	tfcarreiralojas	BR	🚀 A seleção já está rolando na Track&Field! Vem com a gente?
+gupy	tglog	BR	Tgestiona Logística
+gupy	thaisrodrigues	BR	Thais Rodrigues
+gupy	theconstellation	BR	Constellation Oil Services
+gupy	thomriss	BR	Thomriss Soluções em Embalagens
+gupy	thymosenergia	BR	Thymos Energia
+gupy	thyssenkruppebs	BR	TKMS Estaleiro Brasil Sul
+gupy	thyssenkruppses	BR	THYSSENKRUPP SPRINGS & STABILIZERS BRASIL LTDA
+gupy	tictrens	BR	TIC Trens
+gupy	tigre	BR	Grupo Tigre
+gupy	timacagro	BR	TIMAC Agro Brasil
+gupy	timacagro-safradetalentos	BR	Safra de Talentos - TIMAC AGRO
+gupy	time-now	BR	Timenow
+gupy	timecomercial-mag	BR	Time Comercial MAG
+gupy	tirolez	BR	Tirolez
+gupy	tirolez-gv	BR	Tirolez - Unidade Governador Valadares
+gupy	tjorgeto	BR	Transportes Jorgeto
+gupy	tkmsebs	BR	TKMS Estaleiro Brasil Sul
+gupy	tmamaquinas	BR	TMA MÁQUINAS
+gupy	tmsa	BR	TMSA - TECNOLOGIA EM MOVIMENTAÇÃO S/A
+gupy	toclog	BR	Toclog Transporte e Armazenagem
+gupy	tokiomarine	BR	Tokio Marine Seguradora
+gupy	toledobrasil	BR	Toledo do Brasil
+gupy	tomeducacao	BR	Tom Educação
+gupy	tommasiambiental	BR	Tommasi Ambiental
+gupy	topazbrasil	BR	Topaz Brasil
+gupy	topico	BR	Tópico Galpões
+gupy	torrentdobrasil	BR	Torrent do Brasil
+gupy	tortoromr	BR	Tortoro, Madureira & Ragazzi Advogados
+gupy	touticosmetics	BR	Kiosk Brands
+gupy	toyotadiamantina	BR	Toyota Diamantina
+gupy	tozzinifreire	BR	TozziniFreire Advogados
+gupy	tpc	BR	TPC Logística Inteligente
+gupy	trabalheconosco2024	BR	Oportunidade Confidencial
+gupy	trabalheconoscoorguel	BR	Orguel
+gupy	trabalheconoscosenacmg	BR	Senac Minas
+gupy	trabalhenaace	BR	Lojas ACE
+gupy	trabalhenaapas	BR	APAS - Associação Paulista de Supermercados
+gupy	trabalhenacontaja	BR	Contajá Contabilidade Online
+gupy	trabalhenahydronorth	BR	Hydronorth
+gupy	tractorparts	BR	Tractor Parts
+gupy	tradetechnology	BR	Trade Technology
+gupy	traineemoinhos	BR	Hospital Moinhos de Vento - Talentos em Evolução
+gupy	transbrasiliana	BR	Triunfo Transbrasiliana - Concessionária de Rodovia
+gupy	transpes	BR	Transpes
+gupy	transpocred	BR	Transpocred
+gupy	transpotech	BR	TranspoTech Equipamentos
+gupy	transrio	BR	Transrio Logística
+gupy	trendx	BR	Trendx Brasil
+gupy	trescon	BR	3CON | IT & Digital
+gupy	treviso	BR	TREVISO-VAGAS
+gupy	tribanco	BR	Tribanco
+gupy	triviatrens	BR	Trivia Trens
+gupy	trombini	BR	Trombini Embalagens S.A.
+gupy	trombini-estagio	BR	Estágio na Trombini
+gupy	trombini-jovemaprendiz	BR	Jovens Aprendizes Trombini
+gupy	tromink	BR	Tromink Industrial
+gupy	tronoxbrasil	BR	Tronox Brasil
+gupy	trrcacique	BR	TRR Cacique
+gupy	tsaengenharia	BR	TSA Tecnologia de Sistemas de Automação SA
+gupy	tsglobal	BR	TS GLOBAL
+gupy	ttech	BR	Telefónica Tech
+gupy	tuper	BR	ArcelorMittal Tuper
+gupy	tupy	BR	Tupy
+gupy	tutano	BR	Grupo Tutano
+gupy	txtbuild	-	TXT Build
+gupy	uais	BR	Unidades de Atendimento Integrado UAI do Município de Uberlândia - SPDM Afiliadas
+gupy	uberlandiarefrescos	BR	Uberlândia Refrescos
+gupy	ucb	BR	Universidade Católica de Brasília
+gupy	ucred	BR	Ulox
+gupy	udf	BR	UDF Centro Universitário
+gupy	ultracargo	BR	Ultracargo
+gupy	ultragazbiometano	BR	Ultragaz Biometano
+gupy	ultragazenergia	BR	Ultragaz Energia
+gupy	umauma	BR	Grupo UMAUMA
+gupy	umtelecom	BR	Um Telecom
+gupy	unecx	BR	une.cx
+gupy	unibeer	BR	Unibeer
+gupy	unicasamoveis	BR	UNICASA INDÚSTRIA DE MÓVEIS S/A
+gupy	unicatolica	BR	Centro Universitário Católica do Tocantins
+gupy	unicred	BR	Unicred - Núcleo Geração
+gupy	unicredbr	BR	Unicred
+gupy	unicredcentralconexao	BR	Unicred Regional Conexão
+gupy	unidas	BR	Unidas
+gupy	unifecaf	BR	Página Externa
+gupy	unifeob	BR	Unifeob
+gupy	unifertil	BR	Unifertil - Universal de Fertilizantes Ltda.
+gupy	unifique-investimentos	BR	Unifique Invest
+gupy	unijui	BR	Unijuí
+gupy	unileste	BR	Centro Universitário Católica do Leste de Minas Gerais
+gupy	unilider	BR	Unilider Distribuidora
+gupy	unilos	BR	Únilos | Fazendo Diferente, Fazendo a Diferença.
+gupy	unimed-amparo	BR	Unimed Amparo
+gupy	unimed-araruama	BR	Unimed Araruama
+gupy	unimed-brasil	BR	Vagas Unimed do Brasil
+gupy	unimed-federacaorio	BR	Unimed Ferj
+gupy	unimed-nortefluminense	BR	Unimed Norte Fluminense
+gupy	unimedbelem	BR	Unimed Belém
+gupy	unimedcampinagrande	BR	Unimed Campina Grande
+gupy	unimedcampinas	BR	Unimed Campinas
+gupy	unimedcentralrs	BR	Trabalhe Conosco - Unimed Central
+gupy	unimedcnu	BR	Unimed CNU
+gupy	unimedcostaverde	BR	Unimed Costa Verde
+gupy	unimedcuiaba	BR	Unimed Cuiabá
+gupy	unimedfederacaomg	BR	Unimed Federação Minas
+gupy	unimedfortaleza	BR	Unimed Fortaleza
+gupy	unimedgoiania	BR	Trabalhe Conosco Unimed Goiânia
+gupy	unimedgrandeflorianopolis	BR	Unimed Grande Florianópolis
+gupy	unimedguarulhos	BR	Unimed Guarulhos
+gupy	unimedhospitalferj	BR	Rede Própria Unimed Ferj
+gupy	unimedjf	BR	Unimed Juiz de Fora
+gupy	unimedmaceio	BR	Unimed Maceió
+gupy	unimednacional	BR	Unimed CNU
+gupy	unimednoroestecapixaba	BR	Unimed Noroeste Capixaba
+gupy	unimedpiracicaba	BR	Unimed Piracicaba
+gupy	unimedpoa	BR	Unimed Porto Alegre
+gupy	unimedportoalegre	BR	Unimed Porto Alegre
+gupy	unimedsjc	BR	Unimed São José dos Campos
+gupy	unimedsulcapixaba	BR	Unimed Sul Capixaba
+gupy	unimedteresina	BR	Unimed Teresina
+gupy	unimedvaledocai	-	Unimed Vale do Caí
+gupy	unimedvaledosinos	BR	Unimed Vale do Sinos/RS
+gupy	unipe	BR	Unipê - Centro Universitário de João Pessoa
+gupy	unisinos	BR	Unisinos
+gupy	universalsolucoesautomotivas	BR	Grupo Universal Soluções Automotivas
+gupy	uol	BR	UOL
+gupy	uoledtech	BR	UOL EdTech
+gupy	up	BR	Universidade Positivo
+gupy	upaon	BR	Upaon
+gupy	upaoropo	BR	UPA Oropó - Mogi das Cruzes - Dra. Corasi Alves de Andrade
+gupy	usaflex	BR	Usaflex
+gupy	usiminas	BR	Usiminas
+gupy	usinasantaadelia	BR	Usina Santa Adélia
+gupy	usinasantaterezinha	BR	Usina Santa Terezinha
+gupy	vaga-confidencial-oportunidades	BR	Empresa Confidencial
+gupy	vagas-c0nfidencial	BR	Vaga Confidencial
+gupy	vagas-homolog-kon	BR	Homologação - Vagas
+gupy	vagas-industria-alimentos	BR	Indústria de Alimentos
+gupy	vagas-infnet	BR	Instituto Infnet - venha fazer parte da equipe!
+gupy	vagas-mrveco	BR	Venha construir o futuro com a gente!
+gupy	vagas-youse	BR	Youse Seguros
+gupy	vagasache	BR	Aché Laboratórios Farmacêuticos
+gupy	vagasadministrativashaoc	BR	Hospital Alemão Oswaldo Cruz - Vagas Corporativas, Administrativas e de Atendimento
+gupy	vagasagis	BR	Agis Distribuição
+gupy	vagasahi	BR	Atlantica Hospitality International
+gupy	vagasaltona	BR	#VemParaAltona
+gupy	vagasamparosaude	BR	Vagas Amparo Saúde
+gupy	vagasassistenciaishaoc	BR	Vagas Assistenciais - Hospital Alemão Oswaldo Cruz
+gupy	vagasbhbrasiltecpar	BR	evo - VagasBH
+gupy	vagasbrasiltecpar	BR	evo
+gupy	vagasbrmania	BR	BR Mania
+gupy	vagasbrmobilidade	BR	BR Mobilidade | Piracicabana
+gupy	vagascolegioanchieta	-	Colégio Anchieta
+gupy	vagasconf1	BR	Vagas Sigilosas
+gupy	vagasconfi	BR	VAGAS CONFIDENCIAIS
+gupy	vagasconfidenciais2023	BR	Confidencial Geral
+gupy	vagasconfidenciais789	BR	Vagas Confidenciais
+gupy	vagasconfidenciaisoportunidades	BR	Confidencial Vagas
+gupy	vagasconfidencial	BR	VAGAS CONFIDENCIAL
+gupy	vagascorsanaegea	BR	Corsan Aegea
+gupy	vagasdermage	BR	Dermage
+gupy	vagasdrsgroup	BR	DRS Group
+gupy	vagaseldoradobrasil	BR	Eldorado Brasil
+gupy	vagasempresaoculta	BR	Empresa Oculta
+gupy	vagasfarmaciasaojoao	BR	Banco de Talentos 50+ | Conectando Gerações
+gupy	vagasfarmax	BR	Grupo Farmax
+gupy	vagasfgc	BR	FGC - Fundo Garantidor de Créditos
+gupy	vagasfogas	BR	Sociedade Fogás
+gupy	vagasfortaleza	BR	Confidencial
+gupy	vagasfruki	BR	Fruki
+gupy	vagasgpappp	BR	Gestores Prisionais Associados - GPA
+gupy	vagasgrupofit	BR	Grupo FIT - Oportunidades
+gupy	vagasgrupoigl	BR	GRUPO IGL
+gupy	vagasgsjse	BR	Vagas Granjas São José
+gupy	vagashunting	BR	Hunting de Talentos
+gupy	vagasiap	BR	IAP Cosméticos
+gupy	vagasidtbwa	BR	iD\TBWA
+gupy	vagasimed	BR	Imed
+gupy	vagasisasaude	BR	ISA SAÚDE
+gupy	vagasituran	BR	Ituran Brasil
+gupy	vagaslesta	BR	Lesta Atendimento
+gupy	vagaslogicalisbrasil	BR	Encontre aqui uma vaga na Logicalis Brasil
+gupy	vagaslopes	BR	Lopes Consultoria Imobiliária
+gupy	vagasmaispetoficial	BR	Mais Pet Planos Veterinários
+gupy	vagasmicroset	BR	Microset Tecnologia
+gupy	vagasodontoprev	BR	Odontoprev
+gupy	vagaspcdlavoro	BR	VAGAS PCD
+gupy	vagaspormadeportas	BR	Pormade Portas
+gupy	vagasrecrutamento	BR	Recrutamento
+gupy	vagasredeamericas	BR	Rede Américas
+gupy	vagasrheac	BR	Secretária Executiva Bilíngue
+gupy	vagasrodriguescolchoes	BR	Trabalhe Conosco - Rodrigues Colchões
+gupy	vagassaber	BR	Saber - Instituto Brasileiro de Aprendizagem
+gupy	vagassejagreat	BR	The Great Schools Platform
+gupy	vagasstefanini	BR	ADMINISTRADOR DE REDES
+gupy	vagassurftelecom	BR	SURF TELECOM
+gupy	vagastaticogoiania	BR	Vagas Tatico Goiânia
+gupy	vagasterratecnologia	BR	Terra Tecnologia Agrícola
+gupy	vagastijuca	BR	Vagas Tijuca Alimentos
+gupy	vagasultragaz	BR	Ultragaz
+gupy	vagasunimedpelotas	BR	Unimed Pelotas/RS
+gupy	vagasvagasvarejo	BR	Confidencial
+gupy	vagasvarejocosmeticos	BR	Casa Parente contrata!
+gupy	vagasvilaromana	BR	Vila Romana
+gupy	vagasweservice	BR	We Service
+gupy	vale-verde	BR	MINERAÇÃO VALE VERDE LTDA
+gupy	valenetcarreiras	BR	Valenet Carreiras
+gupy	valgroup	BR	Vagas Valgroup
+gupy	valid	BR	Valid
+gupy	validcarreiras-comercial	BR	Valid
+gupy	validcarreiras-jovenstalentos	BR	Valid
+gupy	validcarreiras-operacoes	BR	Valid
+gupy	vamos	BR	Grupo Vamos
+gupy	vastinfraestrutura	BR	Vast Infraestrutura
+gupy	vbalimentos	BR	VB Alimentos
+gupy	vector-unitech	BR	VECTOR
+gupy	veda	BR	Vedamotors
+gupy	vedacitcarreiras	BR	Vedacit
+gupy	veigaepostal	BR	Veiga & Postal
+gupy	veirano	BR	Veirano Advogados
+gupy	veiranomultiplica	BR	Veirano Multiplica
+gupy	vemfazerpartedoinpev	BR	inpEV
+gupy	vemkitem	BR	Vemkitem Atacarejo
+gupy	vemparaaveracel	BR	Vem para a Veracel
+gupy	vemparabombril	BR	Vem ser Bombril
+gupy	vempra	BR	Gupy
+gupy	vempraassist	BR	ASSIST - Associação dos Servidores Municipais, Estaduais e Federais RJ
+gupy	vemprabauminasagro	BR	BAUMINAS Agro
+gupy	vemprabcc	BR	BrasilCenter Comunicações
+gupy	vemprabip	BR	BIP Brasil
+gupy	vemprabritvicbrasil	BR	Britvic Brasil
+gupy	vempracartsp	BR	CART SP
+gupy	vempracbc	BR	CBC
+gupy	vempraclaro	BR	Claro
+gupy	vempraclaroempresas	BR	Vem ser Claro empresas 🔆
+gupy	vempraeixosp	BR	EIXO SP
+gupy	vempraentrevias	BR	ENTREVIAS
+gupy	vempraerobrasil	BR	ERO
+gupy	vempraestacio	BR	Estácio
+gupy	vemprafamiliamarcelina	BR	Santa Marcelina Educação
+gupy	vempraftd	BR	VempraFTD
+gupy	vemprag2l	BR	G2L Logística
+gupy	vempragestaods	BR	GestãoDS
+gupy	vempraiugu	BR	iugu
+gupy	vempralanlink	BR	Lanlink Informática
+gupy	vempralibbs	BR	Libbs Farmacêutica
+gupy	vempramwm	BR	MWM
+gupy	vempranexa	BR	#vempranexa Brasil
+gupy	vempranexdom	BR	Nexdom Healthtech
+gupy	vemprapixeon	BR	Vem Pra Pixeon
+gupy	vempraponta	BR	Ponta>
+gupy	vempraquod	BR	Quod
+gupy	vemprarededecisao	BR	Rede Decisão
+gupy	vemprasabesp	BR	Sabesp
+gupy	vemprasin	BR	Vem pra S.I.N.!
+gupy	vemprauby	BR	Ubyfol Agroquímica
+gupy	vempraviaaraucaria	BR	VIA ARAUCÁRIA
+gupy	vempraviacampopr	BR	VIA CAMPO PR
+gupy	vempraviarapososp	BR	VIA RAPOSO SP
+gupy	vempravitasertao	BR	VITA SERTÃO
+gupy	vemprocma	BR	Campos Mello Advogados
+gupy	vemproitau	BR	Itaú Unibanco
+gupy	vempropecege	BR	Pecege
+gupy	vemprosmercadinhossaoluiz	BR	Mercadinhos São Luiz
+gupy	vemprotime	BR	TIM Brasil
+gupy	vemprotimefarmarcas	BR	Vem pro time Farmarcas
+gupy	vemprotimefebrafar	BR	Vemprotimefebrafar
+gupy	vemser7lm	BR	7LM
+gupy	vemseradeste	BR	Adeste
+gupy	vemserakad	BR	Akad Seguros
+gupy	vemseralvorada	BR	Alvorada Produtos Agropecuários
+gupy	vemseraquarius	BR	Aquarius Software
+gupy	vemserbalaroti	BR	Vem ser Balaroti
+gupy	vemserbemisa	BR	Bemisa Holding S.A.
+gupy	vemserbenner	BR	Benner
+gupy	vemserbern-grt	BR	Bernhoeft GRT
+gupy	vemserbinario	BR	Binario
+gupy	vemserblue3	BR	Blue3 Investimentos
+gupy	vemserbp	BR	BP - A Beneficência Portuguesa de São Paulo
+gupy	vemserbrandt	BR	BRANDT Brasil
+gupy	vemserbrascabos	BR	Vem ser Brascabos!
+gupy	vemserbrasileirissimaofc	BR	VEM SER BRASILEIRISSIMA
+gupy	vemsercbmm	BR	CBMM
+gupy	vemsercedro	BR	Cedro Mineração
+gupy	vemsercomexport	BR	Comexport
+gupy	vemsercomgas	BR	Comgás
+gupy	vemserfornecedora	BR	Grupo Fornecedora
+gupy	vemsergr	BR	GRUPO GR
+gupy	vemsergran	BR	Gran
+gupy	vemsergreen	BR	Greenlife Academias
+gupy	vemsergrupoolx	BR	Grupo OLX
+gupy	vemsergrupotelles	BR	Grupo Telles
+gupy	vemseriff	BR	(IFF) Instituto Fernando Filgueiras
+gupy	vemserigua	BR	Iguá Saneamento
+gupy	vemserixcsoft	BR	IXC Soft
+gupy	vemserlifeunic	BR	Life Unic Education
+gupy	vemsermds	BR	MDS Group
+gupy	vemseromni	BR	Omni&co
+gupy	vemseroxxo	BR	OXXO Brasil - Operações
+gupy	vemseroxxocorp	BR	OXXO Brasil - Corporativo
+gupy	vemserplano	BR	Plano&Plano
+gupy	vemserplanoebrokers	BR	Plano&Brokers
+gupy	vemserpratica	BR	PRATICA
+gupy	vemserriomarfortaleza	BR	RioMar Fortaleza
+gupy	vemserselfit	BR	Selfit Academias
+gupy	vemsertahto	BR	Tahto - Staff e Executivo #VemSerTahto
+gupy	vemsertoyopar	BR	Trabalhe Conosco Toyopar
+gupy	vemsertruster	BR	Trust Control
+gupy	vemserunifique	BR	Unifique Telecomunicações
+gupy	vemserunig	BR	UNIG Carreiras
+gupy	vemserunimedpocos	BR	Unimed Poços de Caldas
+gupy	vemserwinover	BR	Winover
+gupy	vendas	BR	Yees Vendas
+gupy	vendedorminervafoods	BR	Faça parte do time comercial da Minerva Foods
+gupy	vendemmia	BR	Vendemmia Logística Integrada
+gupy	venhafazerparte	BR	Venha fazer parte de nossa equipe
+gupy	venhasereletrobras	BR	AXIA Energia
+gupy	venhasersafra	BR	Safra
+gupy	venparanexa	PE	#venparanexa Perú
+gupy	veper	BR	Grupo Veper
+gupy	veracruzhospital	BR	Carreiras Vera Cruz Hospital
+gupy	verdegreen	BR	Verdegreen Hotel
+gupy	vereda	BR	Vereda Educação
+gupy	veri	BR	Veri Soluções Tecnológicas
+gupy	verity	BR	#sejaveriter
+gupy	vero	BR	VERO
+gupy	vert-capital	BR	VERT Capital
+gupy	vertin	BR	VERTIN ENGENHARIA
+gupy	vetlog	BR	Vetlog Distribuidora
+gupy	vetta	BR	Vetta Tecnologia
+gupy	vfphospitalveterinario	BR	Hospital Veterinário VFP
+gupy	viaappia	BR	Via Appia Concessões
+gupy	viabrasilbr163	BR	Via Brasil BR-163
+gupy	viabrasilmt	BR	Via Brasil MT Concessões
+gupy	viacerta	BR	Viacerta Financeira
+gupy	viacredi	BR	Viacredi
+gupy	viacredialtovale	BR	Viacredi Alto Vale
+gupy	viadeacesso	BR	Via de Acesso
+gupy	viaflow	BR	Viaflow | Work Smarter, Not Harder
+gupy	vialaserdepilacao	BR	Vialaser Depilação
+gupy	viapol	BR	Viapol
+gupy	viasoft	BR	VIASOFT
+gupy	vibra	BR	Vibra Foods
+gupy	vibraenergia	BR	Vibra Energia
+gupy	vibraplural	BR	Banco de Talentos VIBRA - Pessoa Com Deficiência (PCD)
+gupy	vicengenharia	BR	VIC ENGENHARIA
+gupy	viceri-vagas	BR	Viceri SEIDOR
+gupy	vidalink	BR	Vidalink - Seu Plano de Bem-Estar
+gupy	vieirarezendeadv	BR	Faça parte do time Vieira Rezende Advogados!
+gupy	viemar	BR	Viemar Automotive
+gupy	vigna	BR	Vigna Advogados Associados
+gupy	vigoralimentos	BR	Vigor Alimentos
+gupy	vilanova	BR	Grupo Vila Nova
+gupy	vilaverdejf	BR	vila verde saúde mental
+gupy	villaresmetals	BR	Villares Metals
+gupy	villelabrasilbank	BR	GrupoVillela | Gestão de Carreiras
+gupy	villemor	BR	Villemor Amaral Advogados
+gupy	vinci-energies	BR	VINCI Energies e suas marcas de atuação: Actemium, Axians e Omexom
+gupy	vincula	BR	Víncula - Inspired by doctors commitment
+gupy	vipleiloes	BR	GRUPO VPL
+gupy	visagio	BR	Visagio
+gupy	visioncybersecurity	BR	Vision Cybersecurity
+gupy	vissimo	BR	Víssimo
+gupy	vitalwork	BR	Nossas vagas
+gupy	vitrio	BR	Trabalhe na Vitrio
+gupy	vittaresidencial	BR	Vitta Residencial
+gupy	vitus	BR	Vitus
+gupy	vivaeventos	BR	VIVA Eventos
+gupy	vivara	BR	Vivara
+gupy	vivarafabrica	BR	VIVARA Fábrica
+gupy	vivaralojas	BR	Vivara Lojas
+gupy	viveo	BR	Viveo
+gupy	vivo	BR	Vem Pra Vivo
+gupy	vivodigital	BR	Vivo Digital
+gupy	vivodiversidade	BR	Vivo Diversidade
+gupy	vivopay	BR	Vivo Pay
+gupy	vivovita	BR	Vivo Vita
+gupy	vivsaude	BR	ViV
+gupy	vli-vagas-externas	BR	VLI - portal de vagas externas
+gupy	vlmadv	BR	vezzilapolla.legal
+gupy	vocenakempetro	-	Kempetro Engenharia
+gupy	voeazul	BR	Azul Linhas Aéreas Brasileiras
+gupy	voke	BR	Voke
+gupy	voltz	BR	Voltz, a Fintech da Energisa
+gupy	votorantimcimentos	BR	Votorantim Cimentos
+gupy	votorantimcimentosbancos	BR	Votorantim Cimentos - Bancos de Talentos
+gupy	votorantimcimentostalentos	BR	Votorantim Cimentos - Jovens Talentos
+gupy	vtal	BR	V.tal | o futuro passa por aqui
+gupy	vulcabras	BR	Vulcabras
+gupy	vv	BR	Venturoso Valentini
+gupy	vwbrasil	BR	Volkswagen do Brasil
+gupy	vwgs-sam	BR	Volkswagen Group Services South America
+gupy	vyas	BR	Grupo Vyas
+gupy	vyttra	BR	Vyttra
+gupy	vzan-vagas	BR	VZAN - VAGAS
+gupy	w3hauscarreiras	BR	W3haus
+gupy	walsywa	BR	Walsywa - Fixação para Construção Civil
+gupy	wamadiagnostica	BR	Wama Oportunidades
+gupy	wamgroup	BR	WAM Group
+gupy	waybrasil	BR	Way Brasil
+gupy	wbgi	BR	We Believe in Great Ideas - WBGI
+gupy	webeneficios	BR	We Benefícios
+gupy	webershandwick	BR	Weber Shandwick
+gupy	weg	BR	WEG
+gupy	wegestagio	BR	WEG - Estágio
+gupy	werecruiter	BR	Recrutamento para área de tecnologia com Fit Cultural e Aderência Técnica.
+gupy	westrock	BR	Smurfit Westrock Brasil
+gupy	wheaton	BR	Grupo Wheaton
+gupy	wilsonsons	BR	Wilson Sons
+gupy	wine	BR	Wine
+gupy	winnerrh	BR	Winner RH
+gupy	wiz	BR	Wiz Co
+gupy	wmtrading	BR	WM Trading
+gupy	workontime	BR	Work On Time
+gupy	wtentretenimento	BR	WTorre Entretenimento
+gupy	wtorre	BR	Grupo WTorre
+gupy	wurthindustry	BR	Würth SW Industry
+gupy	wyden	BR	Wyden
+gupy	wyntech	BR	Wyntech
+gupy	yamaha	BR	Grupo Yamaha Brasil
+gupy	yduqs	BR	YDUQS
+gupy	yep	BR	YEP SOLUTIONS
+gupy	yogoberry	BR	Yogoberry
+gupy	yoki	BR	Yoki Alimentos
+gupy	yooga	BR	Yooga
+gupy	youcom	BR	Youcom
+gupy	yusenlogistics	BR	Yusen Logistics
+gupy	zamp	BR	ZAMP
+gupy	zamp-restaurantes	BR	ZAMP RESTAURANTES
+gupy	zancanaro	BR	Grupo Zancanaro
+gupy	zanini	BR	Zanini Renk
+gupy	zaraplast	BR	Zaraplast
+gupy	zdeli	BR	Z Deli
+gupy	zeedog	BR	Zee.Dog
+gupy	zensa	BR	ZEN
+gupy	zenvia	BR	Zenvia Jobs
+gupy	zgteam	BR	ZG Soluções
+gupy	ziliatech	BR	Zilia Technologies
+jazzhr	cpmholdingsinc	US	CPM Holdings, Inc.
+jazzhr	cyberdrone	BR	Cyberdrone
+jazzhr	draiver	BR	Draiver
+jazzhr	globallt	-	Global LT
+jazzhr	internationalemissionstradingassociation	-	International Emissions Trading Association
+jazzhr	languagetr	US	Language Trainers
+jazzhr	learnlightrecruitment	-	Learnlight
+jazzhr	lupusconsulting	-	Lupus Consulting Zrt.
+jazzhr	mmsholdingsinc	-	MMS
+jazzhr	npsprism	IN	NPS Prism
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	osw	-	OneSpaWorld
+jazzhr	primeup	BR	PrimeUp
+jazzhr	ruhrpumpen	-	Ruhrpumpen, Inc.
+jazzhr	rulescube	-	Rules Cube
+jazzhr	system1	-	System1 Group
+jazzhr	tbxnet	-	Toolbox OTT
+jazzhr	umbrellabpo	MX	Umbrella BPO
+jazzhr	watu	-	watu
+keka	outdoornorway	NO	Outdoor Norway
+keka	ultahost	-	UltaHost
+keka	wingify	IN	Wingify Software Pvt. Ltd.
 lever	activecampaign	-	ActiveCampaign
 lever	adlook	-	Adlook
 lever	anotherco	MX	another
@@ -275,6 +3057,7 @@ lever	ciandt	BR	CI&T
 lever	coins	PH	Coins.ph
 lever	despegar	-	Despegar
 lever	duetti	US	Duetti
+lever	equativ	-	Equativ
 lever	fanatee	BR	Fanatee
 lever	flashapp	BR	Flash
 lever	handoff	US	Handoff
@@ -342,7 +3125,7 @@ manatal	grupo-data	BR	Grupo Data
 manatal	gwm-brasil	BR	GWM Brasil
 manatal	hbtravels	US	HB Travels
 manatal	hiretidal	-	Tidal
-manatal	hireworksio	BR	hireworks.io
+manatal	hireworksio	-	hireworks.io
 manatal	hjbtravels	US	Hjbtravels
 manatal	hprojekt	BR	HProjekt
 manatal	huntz	BR	Huntz Recruiting Experts
@@ -358,7 +3141,6 @@ manatal	marathon-talent	MX	Marathon Talent
 manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
 manatal	minsait	-	Minsait Business Consulting
 manatal	motum	-	Motum
-manatal	nearshore-business-solutions	CO	Nearshore Business Solutions
 manatal	netpartners-international	-	NetPartners International
 manatal	nordicrecruiters	-	Nordicrecruiters
 manatal	novare-rh	BR	Novare RH
@@ -393,6 +3175,79 @@ personio	stark-partners	BR	Stark Partners
 personio	trina-solar-1	-	Trina Solar
 personio	victo-postanova-sl	-	Victo Postanova Sl
 personio	zoologisch	-	Zoologische Gesellschaft Frankfurt von 1858 e.V.
+phenom	career.electroluxgroup.com%2Fus%2Fen	-	Electrolux Group
+phenom	career.lanxess.com%2Fus%2Fen	-	LANXESS
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.brp.com%2Fus%2Fen	-	BRP
+phenom	careers.catalent.com%2Fus%2Fen	US	Catalent
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.conduent.com%2Fus%2Fen	-	Conduent
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.dupont.com%2Fus%2Fen	US	DuPont
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.fisglobal.com%2Fus%2Fen	US	FIS
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.geaerospace.com%2Fglobal%2Fen	US	GE Aerospace
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.hugoboss.com%2Fus%2Fen	US	Hugo Boss
+phenom	careers.idexx.com%2Fus%2Fen	US	IDEXX
+phenom	careers.lilly.com%2Fus%2Fen	US	Lilly
+phenom	careers.livanova.com%2Fus%2Fen	US	LivaNova
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.mccain.com%2Fus%2Fen	-	McCain Foods
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.msccruises.com%2Fgb%2Fen	-	MSC Cruises
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.skechers.com%2Fus%2Fen	US	Skechers
+phenom	careers.statestreet.com%2Fus%2Fen	-	State Street
+phenom	careers.straumann.com%2Fglobal%2Fen	-	Straumann Group
+phenom	careers.tateandlyle.com%2Fglobal%2Fen	-	Tate & Lyle
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	careers.tnc.org%2Fus%2Fen	US	The Nature Conservancy
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.united.com%2Fus%2Fen	US	United Airlines
+phenom	careers.verisure.com%2Fglobal%2Fen	-	Verisure
+phenom	careers.versuni.com%2Fgb%2Fen	-	Versuni
+phenom	careers.wbd.com%2Fus%2Fen	-	Warner Bros Discovery
+phenom	jobs.arla.com%2Fgb%2Fen	-	Arla Foods
+phenom	jobs.bureauveritas.com%2Fgb%2Fen	-	Bureau Veritas
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.organon.com%2Fus%2Fen	-	Organon
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.veralto.com%2Fglobal%2Fen	-	Veralto
+phenom	join.disneycareers.com%2Fglobal%2Fen	US	The Walt Disney Company
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+phenom	people.camparigroup.com%2Fglobal%2Fen	-	Campari Group
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	auroraer	-	Aurora Energy Research
+pinpoint	esss	BR	ESSS
+pinpoint	fifa-careers	-	FIFA
+pinpoint	franklin-electric	US	Franklin Electric
+pinpoint	indrive	-	inDrive
+pinpoint	infor	-	Infor
+pinpoint	inplanet-earth	BR	InPlanet
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	oxfordeconomics	-	Oxford Economics
+pinpoint	princesscruises	-	Princess Cruises
+pinpoint	sobencc	-	Soben part of Accenture
 recruitee	asksuite	BR	Asksuite
 recruitee	cbsconsulting	DE	cbs Corporate Business Solutions GmbH
 recruitee	distribusiontechnologies	DE	Distribusion Technologies
@@ -407,9 +3262,120 @@ recruitee	samy1	-	SAMY
 recruitee	sapiro	BR	Sapiro Legal Connections
 recruitee	stpaulsschool	BR	St. Paul's School
 recruitee	tgs	-	TransPerfect
+successfactors	AGAprod	-	Anglogold Ashanti Limited
+successfactors	altanamana	DE	ALTANA Management Services GmbH
+successfactors	Amcor	-	Amcor Group GmbH
+successfactors	andritzag	-	ANDRITZ AG
+successfactors	apply.careers.dynatrace.com	-	DynatraceLLC
+successfactors	aspirebake	US	Dycom Industries
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	basf	-	BASF SE
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	beldeninc	US	Belden Inc
+successfactors	britisht01P1	GB	British Telecommunications PLC
+successfactors	brosefahrz	-	Brose Fahrzeugteile SE & Co.
+successfactors	career	-	FRoSTA AG Career
+successfactors	careers	-	Associated British Ports P
+successfactors	careers-crocsinc.jobs.hr.cloud.sap	US	Crocs, Inc.
+successfactors	careers-inc	-	NTT DATA, Inc.
+successfactors	careers.bic.com	-	BIC
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.cofcointernational.com	-	COFCO International
+successfactors	careers.etexgroup.com	-	Etex Services NV
+successfactors	careers.faurecia.com	-	FORVIA Faurecia
+successfactors	careers.goldwind.com	CN	Xinjiang Goldwind Science & Technology
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.idemia.com	-	IDEMIA
+successfactors	careers.irco.com	-	Ingersoll Rand
+successfactors	careers.kaercher.com	-	Alfred Kärcher SE & Co. KG
+successfactors	careers.metso.com	-	Metso
+successfactors	careers.opmobility.com	-	OP Mobility
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	careers.suntoryglobalspirits.com	US	Suntory Global Spirits
+successfactors	careers.syensqo.com	-	Syensqo
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	cargill	-	Cargill, Inc.
+successfactors	carreiras	BR	BENSAUDE, S.A.
+successfactors	carreiras.preventsenior.com.br	BR	Prevent Senior
+successfactors	carrera.sonda.com	-	SONDA S.A.
+successfactors	casaisenge	PT	GRUPO CASAIS
+successfactors	chiesifarm	-	Chiesi Farmaceutici S.p.A.
+successfactors	Clariant	-	Clariant International Ltd.
+successfactors	columbusmc	US	Columbus Mc Kinnon Corporation
+successfactors	DanaLimitedP	-	Dana Incorporated
+successfactors	danfossas	-	Danfoss A/S
+successfactors	DENTSPLY	NA	Dentsply Sirona, Inc
+successfactors	dolcegabba	US	Dolce & Gabbana
+successfactors	donnelleyf	US	Murphy Oil
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	fmctechno	-	FMC Technologies, Inc.
+successfactors	Geistlich	BR	Geistlich
+successfactors	Hersheys	US	The Hershey Company
+successfactors	HOEProd	-	HOERBIGER
+successfactors	ICLPROD	-	ICL Group
+successfactors	job	-	Digipolis CVBA
+successfactors	jobboard	-	ams OSRAM GmbH
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.bcdtravel.com	-	BCD Travel Services B.V.
+successfactors	jobs.birlasoft.com	IN	Birlasoft Limited
+successfactors	jobs.caf.net	-	CONSTRUCCIONES Y AUXILIAR DE FERROCARRILES
+successfactors	jobs.diasorin.com	US	DiaSorin S.p.A.
+successfactors	jobs.enerflex.com	US	Enerflex Ltd
+successfactors	jobs.engie.com	-	ENGIE INFORMATION TECHNOLOGIES SA
+successfactors	jobs.galp.com	PT	Galp
+successfactors	jobs.gerdau.com	-	Gerdau Ameristeel Corporation
+successfactors	jobs.harting.com	-	HARTING Stiftung & Co. KG
+successfactors	jobs.hr-path.com	FR	HR PATH
+successfactors	jobs.iadb.org	US	Inter-American Development Bank
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	jobs.kellanova.com	-	Kellanova
+successfactors	jobs.leo-pharma.com	-	LEO Pharma
+successfactors	jobs.mersen.com	-	MERSEN CORPORATE SERVICES SAS
+successfactors	jobs.newellbrands.com	US	Newell Brands Inc.
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	join	-	SCHOTT AG
+successfactors	joysonsafety	MX	Joyson Safety Systems
+successfactors	kemira	-	Kemira Oyj
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	komatsu	US	Komatsu America Corp
+successfactors	kronesag	-	Krones AG
+successfactors	LandisGyrPROD	US	Landis+Gyr AG
+successfactors	LBI	US	Lyondell Basell North America
+successfactors	lightsourc	-	Lightsource Holdings 2 Limited
+successfactors	LiMySLive	-	Liebherr-International S.A.
+successfactors	mahleinter	-	MAHLE International GmbH
+successfactors	millikenco	US	Milliken & Company
+successfactors	Mindray	-	Mindray
+successfactors	Nemak	-	Nemak S.A.B. de C.V.
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	olympuscorP	US	Olympus Corporation of the Americas
+successfactors	oricaaus01	-	Orica Australia Pty Ltd
+successfactors	OUP	-	The Chancellor Masters and Scholars of
+successfactors	pestanaman	PT	PESTANA MANAGEMENT - SERVIÇOS
+successfactors	prodigiosiP	ES	Melia Hotels International
+successfactors	RCHLATpr	-	RICOH Latin America
+successfactors	rhimagnesi	-	RHI Magnesita GmbH
+successfactors	Siemens36dup	CN	RMKQATEST IOC-RD-V3 DC12
+successfactors	site-3ws21a.biomerieux.com	FR	BIOMERIEUX SA
+successfactors	solvaysa	-	Solvay SA
+successfactors	talents.mbrf.com	BR	MBRF S.A.
+successfactors	Tenaris	-	Tenaris
+successfactors	TennecoP1	US	Tenneco Automotive
+successfactors	timbrasil	BR	Tim Celular S.A.
+successfactors	triviumpac	US	Trivium Packaging Career Site
+successfactors	vagas.unimedbh.com.br	BR	Unimed BH
+successfactors	vagas.vixpar.com	BR	VIXPar
+successfactors	volkswagenP20	-	Scania
+successfactors	VWAGLPPROD10	-	Volkswagen AG
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
 teamtailor	abdulrauf1-1741255834	-	Burjline Builders
 teamtailor	arvo	BR	Arvo
-teamtailor	atrevia	-	ATREVIA
 teamtailor	autolivgroup	-	Autoliv Group
 teamtailor	bydbrazil	BR	BYD Auto do Brasil
 teamtailor	conseagroup	US	Consea America
@@ -474,7 +3440,6 @@ workable	rentokil-initial	-	Rentokil Initial
 workable	royal-ocean-marine	SG	Royal Ocean Marine
 workable	secheron-s-dot-a	-	Sécheron Hasler Group
 workable	sideinc	-	Side
-workable	sihamco	SA	SIHAMCO
 workable	ten-group	-	Ten Group
 workable	utopia-life-worth-living	-	Utopia
 workable	valsoft-corp	-	Valsoft Corporation
@@ -482,3 +3447,56 @@ workable	visit	-	Visit.org
 workable	whoosh-1	BR	Whoosh
 workable	workana-premium	-	Workana
 workable	zhejiang-dingli-machinery-co-dot-ltd	-	Zhejiang Dingli Machinery Co.,ltd
+zoho	4nrecrutamentoeselecao.zohorecruit.com	BR	4N Consultoria em Recrutamento e seleção
+zoho	advice.zohorecruit.com	UY	advice
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	agileengine.zohorecruit.com	-	AgileEngine
+zoho	andia.zohorecruit.com	BR	Andia Assessoria Contábil e Financeira
+zoho	aventos.zohorecruit.com	BR	Seja Aventos
+zoho	avodario.zohorecruit.com	BR	Avodá Rio
+zoho	blendit.zohorecruit.com	BR	Blend IT - Kron Digital
+zoho	bodytechniques.zohorecruit.com	US	Body Techniques
+zoho	bomlead.zohorecruit.com	BR	BomLead.com
+zoho	cassotis.zohorecruit.com	BR	Cassotis Consulting
+zoho	colband.zohorecruit.com	BR	Colégio Bandeirantes
+zoho	culturedesigner.zohorecruit.com	BR	Culture Designer
+zoho	datapolicy.zohorecruit.com%2Fcareers	BR	DataPolicy
+zoho	debernt.zohorecruit.com	BR	deBernt Executive Search
+zoho	dengage.zohorecruit.com	BR	D·engage
+zoho	elementhal.zohorecruit.com	-	Elementhal Engenharia e Consultoria
+zoho	flexondemand.zohorecruit.com	-	Flex On-Demand Consultants
+zoho	fuseitglobal.zohorecruit.com	BR	FuseIT Global
+zoho	gazetasp.zohorecruit.com	BR	Gazeta de S. Paulo
+zoho	getitalent.zohorecruit.com	BR	GET ITalent
+zoho	greatstart.zohorecruit.com	BR	Great Start
+zoho	intelexoutsourcing.zohorecruit.com	-	Intelex
+zoho	kaszek.zohorecruit.com	BR	MELI Kaszek Pioneer Corp
+zoho	lancastersearch.zohorecruit.com	US	LancasterSearch
+zoho	macro.zohorecruit.com	BR	macro
+zoho	malikmedia.zohorecruit.com	BR	Notable
+zoho	metaresourcesgroup.zohorecruit.com	-	Meta Resources Group
+zoho	mktcollection.zohorecruit.com	-	Marketing Collection
+zoho	osf-global.zohorecruit.com	-	OSF Digital
+zoho	otentecnologia.zohorecruit.com	BR	Oten Tecnologia Ltda
+zoho	p2prh.zohorecruit.com%2FVagas-People2People	BR	People2People
+zoho	petra-group.zohorecruit.com%2FPetra-Oppotunities	-	Petra Group
+zoho	presence.zohorecruit.com	BR	Presence Tecnologia e Aplicativos
+zoho	qrrh.zohorecruit.com	BR	qrrh
+zoho	rentingcarz.zohorecruit.com	-	rentingcarz
+zoho	retailmanagementservices.zohorecruit.eu	FR	RMS Consulting
+zoho	rhcapital.zohorecruit.com	BR	RH Capital Serviços
+zoho	runtalent.zohorecruit.com	BR	RunTalent
+zoho	satel.zohorecruit.com	BR	satel
+zoho	spadope.zohorecruit.com	BR	Spé, O Spa do Pé
+zoho	spassu.zohorecruit.com	BR	spassu
+zoho	spxcapital.zohorecruit.com	BR	spxcapital
+zoho	stor7.zohorecruit.com	BR	stor7
+zoho	supremacase.zohorecruit.com	BR	Grupo Suprema
+zoho	talentosenior.zohorecruit.com	BR	talentosenior
+zoho	topwork.zohorecruit.com	BR	Top Work Recursos Humanos - Eireli
+zoho	trinnusrh.zohorecruit.com	-	Trinnus RH
+zoho	ultracon.zohorecruit.com	BR	Ultracon Consultoria em TI Ltda.
+zoho	webpeak.zohorecruit.com	BR	webpeak
+zoho	wfglobal.zohorecruit.com	IN	Wadhwani Foundation
+zoho	wikiconsultoria.zohorecruit.com	BR	Wiki Consultoria
+zoho	workanova.zohorecruit.eu	RS	Workanova doo

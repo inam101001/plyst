@@ -1,0 +1,39 @@
+{
+ "meta": {
+  "totalCount": 2
+ },
+ "result": [
+  {
+   "id": "26",
+   "jobOpeningName": "Can't see a role for you? We always want to hear from like-minded people, apply here to keep your CV on file! ",
+   "location": {
+    "city": "Manchester",
+    "state": "Greater Manchester"
+   },
+   "atsLocation": {
+    "country": null,
+    "state": null,
+    "province": null,
+    "city": null
+   },
+   "isRemote": null,
+   "locationType": "0"
+  },
+  {
+   "id": "111",
+   "jobOpeningName": "Retail Maintenance Engineer",
+   "location": {
+    "city": null,
+    "state": null
+   },
+   "atsLocation": {
+    "country": "United Kingdom",
+    "state": null,
+    "province": null,
+    "city": "Watford"
+   },
+   "isRemote": null,
+   "locationType": "1"
+  }
+ ]
+}

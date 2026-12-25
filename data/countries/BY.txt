@@ -4,6 +4,7 @@ ashby	aaru	US	Aaru
 ashby	burga	LT	BURGA
 ashby	clickhouse	-	ClickHouse
 ashby	cuspai	-	CuspAI
+ashby	Mapbox	-	Mapbox
 ashby	microagi	DE	microagi
 ashby	Ouster	US	Ouster
 ashby	parasail	US	Parasail
@@ -14,9 +15,13 @@ ashby	rain	US	Rain
 ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	delveaccount	US	Delve
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	viber%2F04.002	-	Viber
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -24,7 +29,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
@@ -73,7 +77,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -90,6 +93,8 @@ greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wpp	-	WPP
+jazzhr	pipecaregroup	-	Pipecare Group
+jazzhr	scenicglobal	US	scenicglobal
 lever	global-cxm	-	Global Commissioning
 lever	idt	US	IDT
 lever	ircagroup	-	Irca Group
@@ -112,9 +117,16 @@ manatal	wsmjobs	-	WILHELMSEN SHIP MANAGEMENT
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
 personio	coriolis	BY	Coriolis
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.bauschlomb.com	US	Bausch Health US, LLC
 teamtailor	silverspin	-	Silverspin
 workable	neo-gg	-	Neo Group
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group

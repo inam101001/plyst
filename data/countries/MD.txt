@@ -14,9 +14,16 @@ ashby	rain	US	Rain
 ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	cloudxsystems	MD	CloudX Systems
+bamboohr	noction	MD	noction
+breezy	a-hiringgroup	US	A Hiring Group
+breezy	vald	-	VALD
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	alvys	-	Alvys
 greenhouse	amperon	-	Amperon
@@ -25,7 +32,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
@@ -77,7 +83,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -97,6 +102,22 @@ greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wpp	-	WPP
+jazzhr	arteratechnologies	MD	Artera Technologies
+jazzhr	careworkforcesolutions	US	Care Workforce Solutions
+jazzhr	gliacelltechnologies	US	GliaCell Technologies
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	irex	-	IREX
+jazzhr	levelonepersonnel	US	Level One Personnel
+jazzhr	maania	US	Maania Consultancy Services
+jazzhr	moldcell	MD	Moldcell
+jazzhr	natpow	US	National Power, LLC
+jazzhr	petersontechnologies	US	Peterson Technologies
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	talusholdings	US	Talus Holdings
+jazzhr	vecrainc	US	VECRA Inc
+jazzhr	wbengineering	US	WB Engineers+Consultants
+jazzhr	worcestereisenbrandtconstruction	US	Worcester Eisenbrandt Construction
+keka	ultahost	-	UltaHost
 lever	ajax	UA	Ajax Systems
 lever	global-cxm	-	Global Commissioning
 lever	ion	-	ION Group
@@ -122,14 +143,31 @@ manatal	scale-jet	-	ScaleJet
 manatal	seamlessassist	US	Seamlessassist
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	utilitiesone	US	Utilities One
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	veocareers	-	Veo Worldwide Services
+successfactors	biontechse	CN	BioNTech SE
+successfactors	careers	-	Associated British Ports P
+successfactors	d-career	RO	DRAEXLMAIER Group
+successfactors	danfossas	-	Danfoss A/S
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	wizzairhun	HU	Wizz Air Careers
 teamtailor	appsfactory	-	Appsfactory
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	picanova	-	The Customization Group
 teamtailor	silverspin	-	Silverspin
+workable	createq-space	CH	CREATEQ
 workable	cxg	-	CXG
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	urchinsys.zohorecruit.com	MD	Urchin Systems

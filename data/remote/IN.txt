@@ -10,7 +10,6 @@ ashby	ambient.ai	US	Ambient.ai
 ashby	amboss	-	AMBOSS
 ashby	amperos	US	Amperos
 ashby	anyone-ai	-	Anyone AI
-ashby	Apiphany	US	Apiphany
 ashby	apollo	US	Apollo
 ashby	aptura	GB	Aptura
 ashby	aries	US	Aries.com
@@ -71,10 +70,10 @@ ashby	gen-digital	-	Gen Digital Inc.
 ashby	glomo	IN	Glomopay
 ashby	grvt	-	GRVT TECHNOLOGIES
 ashby	harvey	US	Harvey
-ashby	hashgraph	-	Hashgraph
+ashby	hashgraph	US	Hashgraph
 ashby	headout	-	Headout
 ashby	hercules	-	Hercules
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hinge-health	US	Hinge Health
 ashby	hirehangar	US	Hire Hangar
 ashby	hopper	-	Hopper
@@ -97,7 +96,7 @@ ashby	lgads	US	LG Ad Solutions
 ashby	lilt-production	-	LILT (Production)
 ashby	litellm	US	LiteLLM
 ashby	loopio	CA	Loopio Inc.
-ashby	lyric	IN	Lyric
+ashby	lyric	-	Lyric
 ashby	lyzr	IN	Lyzr Inc.
 ashby	madhive	US	Madhive
 ashby	masabi	-	Masabi
@@ -183,11 +182,62 @@ ashby	vyn	-	Vyn
 ashby	wand-ai	-	Wand Synthesis AI Inc
 ashby	Wisdom-AI	US	Wisdom AI
 ashby	zapier	-	Zapier
+bamboohr	zaloni	IN	Zaloni Inc
+breezy	20four7va	PH	20four7VA
+breezy	akkarbakkar	IN	AkkarBakkar
+breezy	alphanumeric-systems	-	Alphanumeric Systems
+breezy	anovia	IN	Anovia
+breezy	atlasprimary	US	Manifest Health
+breezy	cloverleaf-care	-	Cloverleaf Care
+breezy	coherence-os-inc	-	Coherence OS
+breezy	comprehensive-rehab-consultants	US	Comprehensive Rehab Consultants
+breezy	faac-group	FR	FAAC Technologies
+breezy	finstrat-management	PH	FinStrat Management
+breezy	iix-global	-	IIX Global
+breezy	inallmedia-llc	SR	In All Media Inc
+breezy	infogravity	-	Infogravity
+breezy	inorg-global	IN	Avyka
+breezy	intellistocks	IN	Intellistocks
+breezy	ishir	US	ISHIR
+breezy	jarvis-ml	US	Aidaptive
+breezy	jay-analytix	CA	Jay Analytix
+breezy	lever-foundation	-	Lever Foundation
+breezy	ltg	-	LTG
+breezy	luxdecorcollection	PK	Lux Decor Collection
+breezy	marlabs	US	Marlabs
+breezy	mediboost	-	Mediboost
+breezy	meltzer-hellrung-llc	US	Meltzer Hellrung LLC
+breezy	netrix-global	-	Netrix Global
+breezy	norima-consulting	IN	Norima Consulting
+breezy	pulse-id	-	Pulse iD
+breezy	reach-digital	-	Reach Digital
+breezy	revamp-engineering-inc	US	Revamp Engineering
+breezy	ruvixx	-	Ruvixx
+breezy	solvative	-	Solvative
+breezy	startup-wonders	-	Startup Wonders
+breezy	streamhub	JP	Streamhub Limited
+breezy	uvation	-	Uvation
+breezy	vald	-	VALD
+breezy	zact-inc	US	Zact Inc.
+comeet	algosec%2F71.006	-	AlgoSec
+comeet	biocatch%2F03.00E	IL	BioCatch
+comeet	coralogix%2F06.004	US	Coralogix
+comeet	cycode%2FA8.00D	-	Cycode
+comeet	cynet%2F33.00D	-	Cynet
+comeet	innovaderm%2F15.003	-	Indero
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	max_security%2F2B.004	IN	MAX Security Solutions
+comeet	mwdn%2F61.005	-	MWDN
+comeet	scaleops%2F99.003	IL	ScaleOps
+comeet	sequoiaconnect%2F45.004	MX	Sequoia Connect
+comeet	silverfort%2F54.007	-	Silverfort
+comeet	snapscale%2FC9.006	PH	Snapscale
+comeet	tufin%2FA1.00B	-	Tufin
 greenhouse	acklenavenue	-	Acklen Avenue
 greenhouse	airbnb	-	Airbnb
 greenhouse	ajboggs	US	AJ Boggs/ProPower
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphasense	-	AlphaSense
 greenhouse	alphasenseindia	IN	AlphaSense India
 greenhouse	anaplan	-	Anaplan
@@ -196,13 +246,12 @@ greenhouse	arcanaanalytics	IN	Arcana Analytics
 greenhouse	b12	-	B12
 greenhouse	backblaze	US	Backblaze External Website
 greenhouse	beaconfunding	US	Beacon Funding
-greenhouse	bugcrowd	-	Bugcrowd
+greenhouse	bugcrowd	US	Bugcrowd
 greenhouse	chainguard	US	Chainguard
 greenhouse	cision	US	Cision
 greenhouse	coinbase	US	Coinbase
-greenhouse	connectwise	-	‎ConnectWise
+greenhouse	connectwise	IN	‎ConnectWise
 greenhouse	databricks	US	Databricks
-greenhouse	deepwatchindia	IN	Deepwatch India
 greenhouse	disco	US	DISCO
 greenhouse	dominodatalab	US	Domino Data Lab
 greenhouse	dotmatics	-	Dotmatics
@@ -211,7 +260,7 @@ greenhouse	echodynecorp	US	Echodyne Corp
 greenhouse	ecsfinancial	US	ECS Financial Services
 greenhouse	edb	-	EDB
 greenhouse	enchargeai36	IN	EnCharge AI
-greenhouse	ensono	IN	Ensono
+greenhouse	ensono	-	Ensono
 greenhouse	epickids	IN	Epic Kids Inc.
 greenhouse	eplusinc	US	ePlus Technology, inc.
 greenhouse	financialtechnologypartners	US	Financial Technology Partners
@@ -240,7 +289,7 @@ greenhouse	minio	-	MinIO
 greenhouse	momentumfinancialservicesgroup	CA	Momentum Financial Services Group
 greenhouse	neo4j	-	Neo4j
 greenhouse	neuraflash	-	NeuraFlash, Part of Accenture
-greenhouse	neweratech	US	New Era Technology
+greenhouse	neweratech	-	New Era Technology
 greenhouse	newsweek	-	Newsweek
 greenhouse	numerix	-	Numerix
 greenhouse	okx	-	OKX
@@ -254,6 +303,7 @@ greenhouse	praxisprecisionmedicines	US	Praxis Precision Medicines, Inc.
 greenhouse	precisionaq	US	Precision AQ
 greenhouse	precisionmedicinegroup	US	Precision Medicine Group
 greenhouse	pubmatic	US	PubMatic
+greenhouse	qualtrics	US	Qualtrics
 greenhouse	remotepeople	-	Remote People
 greenhouse	remotewoman	-	Remote Woman
 greenhouse	samainc	IN	Sama
@@ -275,9 +325,58 @@ greenhouse	xohealthinc	IN	XO Health Inc.
 greenhouse	yipitdata	US	YipitData
 greenhouse	yipitdatajobs	US	YipitData (Alternative)
 greenhouse	zscaler	-	Zscaler
+jazzhr	branchinternational	IN	Branch International
+jazzhr	brightvisiontechnologies	US	Bright Vision Technologies
+jazzhr	cellexialtd	-	Cellexia Ltd
+jazzhr	cginfinity	US	CG Infinity
+jazzhr	colab	-	Colab
+jazzhr	diligencevault	-	DiligenceVault
+jazzhr	efficiently	-	efficiently
+jazzhr	firstadvantage	IN	First Advantage
+jazzhr	fusemachines	-	Fusemachines
+jazzhr	hypersonix	IN	Hypersonix
+jazzhr	intellisurvey	IN	IntelliSurvey
+jazzhr	learntastic	-	Learntastic
+jazzhr	measuremarketingresultsinc	-	Measure Marketing Results Inc.
+jazzhr	mmsholdingsinc	-	MMS
+jazzhr	oneworldglobalservices	US	One World Global Services
+jazzhr	outsourcedproglobal	-	Outsourced Pro Global
+jazzhr	productiveplayhouse	-	Productive Playhouse
+jazzhr	regentcollegelondon	GB	Regent College London
+jazzhr	reviver	-	Reviver Global
+jazzhr	tmb	US	Trusted Media Brands
+jazzhr	wrshealth	-	WRS Health
+keka	abitainnovation	IN	Dezy
+keka	academian	IN	Academian
+keka	amberstudent	IN	amber
+keka	blitzenx	IN	BlitzenX Solutions
+keka	coredge	IN	COREDGE.IO
+keka	crepdogcrew	IN	Crepdog Crew Careers
+keka	deepdive	IN	DEEPDIVE INNOVATIONS
+keka	digiboxx	IN	Digiboxx
+keka	encardio	IN	ENCARDIO-RITE ELECTRONICS PRIVATE LIMITED
+keka	finacplus	IN	FINACPLUS GLOBAL SERVICES PRIVATE LIMITED
+keka	gallagherandmohan	IN	GALLAGHER AND MOHAN
+keka	indiefolio	US	IndieFolio
+keka	inoptra	IN	INOPTRA DIGITAL
+keka	integro	IN	INTEGRO FINSERV PRIVATE LIMITED
+keka	irsl	IN	IRIS RegTech Solutions Limited
+keka	ksquareenergy	IN	KSQUARE ENERGY
+keka	mydbops	IN	Mydbops LLP
+keka	nuclei	IN	Nuclei
+keka	praxian	IN	Praxian Global Private Limited
+keka	primetrace	IN	Primetrace Technologies
+keka	sarlaaviation	IN	SARLA AVIATION
+keka	tap	IN	The Apprentice Project
+keka	teampumpkin	IN	Team Pumpkin
+keka	toddle	IN	Toddle
+keka	uniathena	IN	UniAthena
+keka	wisdmlabs	IN	WisdmLabs
+keka	woundtech	US	Woundtech
 lever	acceldata	-	Acceldata
 lever	additionwealth	-	Addition
 lever	aeratechnology	US	Aera Technology
+lever	alimentiv-2	-	Alimentiv
 lever	ampd-energy	-	Ampd Energy
 lever	apryse	-	Apryse
 lever	beghouconsulting	IN	Beghou Consulting
@@ -330,7 +429,7 @@ lever	saviynt	US	Saviynt
 lever	smart-working-solutions	IN	Smart Working Solutions
 lever	spreetail	US	Spreetail
 lever	Sprinto	IN	Sprinto
-lever	sysdig	US	Sysdig
+lever	sysdig	-	Sysdig
 lever	tala	-	Tala
 lever	tandems	IN	Tandems
 lever	termgrid	IN	Termgrid
@@ -347,6 +446,21 @@ lever	westernacher	-	Westernacher Consulting
 lever	zimperium	-	Zimperium
 personio	cuculus-gmbh	IN	Cuculus
 personio	openprovider	IN	Openprovider
+phenom	careers.adobe.com%2Fus%2Fen	US	Adobe
+phenom	careers.cai.io%2Fus%2Fen	-	CAI
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.wexinc.com%2Fus%2Fen	US	WEX
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+pinpoint	admgroup	-	adm-Indicia
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	cfra	-	CFRA Research
+pinpoint	franklin-electric	US	Franklin Electric
+pinpoint	sunking	-	Sun King
 recruitee	aidigital	-	AI Digital
 recruitee	career.dbfinancial.ae	-	DB Financial
 recruitee	clanx	IN	ClanX
@@ -363,12 +477,16 @@ recruitee	mrmarinegroup	-	Mr. Marine
 recruitee	parallel	IN	Parallel
 recruitee	paralucent	CA	Paralucent
 recruitee	siouxvn	-	Sioux High Tech Software Ltd.
-recruitee	skycellag	-	SkyCell AG
 recruitee	tether	-	Tether Operations Limited
 recruitee	tgs	-	TransPerfect
 recruitee	toku	-	Toku Ltd
 recruitee	xogene	IN	Xogene Services LLC
-teamtailor	aoitgroup-1719309706	IN	A&O IT Group
+successfactors	careers-inc	-	NTT DATA, Inc.
+successfactors	Hersheys	US	The Hershey Company
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	opportunities.lamresearch.com	-	Lam Research
+teamtailor	aoitgroup-1719309706	-	A&O IT Group
 teamtailor	bsm	-	Bernhard Schulte Shipmanagement
 teamtailor	crimsonacademy	NZ	Crimson Academies
 teamtailor	ensto	-	Ensto
@@ -407,23 +525,23 @@ workable	bystadium	IN	Stadium
 workable	can-i-build	-	Canibuild Au Pty Ltd
 workable	capgemini-insurance	-	Capgemini
 workable	careers-at-sleek	-	Sleek
-workable	cequens	EG	CEQUENS
 workable	chaingpt	-	ChainGPT
 workable	cimmyt-1	MX	CIMMYT
 workable	civica-uk-ltd-1	GB	Civica
 workable	climate-catalyst-1	IN	Climate Catalyst
 workable	cloudstuff	IN	Trackier
-workable	codeninjapk	SA	CodeNinja
-workable	cooperidge-consulting-firm	US	Cooperidge Consulting Firm
+workable	collectiveresidential	US	Collective Residential
 workable	covergo	-	CoverGo
 workable	creativechaos	PK	Creative Chaos
 workable	crewai	-	CrewAI
+workable	crewbloom	-	CrewBloom
 workable	cxg	-	CXG
 workable	d-ploy	-	D-ploy
 workable	d2b-1	PH	D2B
 workable	datamark-inc	IN	Datamark, Inc.
 workable	esselenvironmental	US	Essel
 workable	euromonitor	-	Euromonitor
+workable	fairmoney	-	FairMoney
 workable	fioneer	-	SAP Fioneer
 workable	flosum	-	Flosum
 workable	fortanix	-	Fortanix
@@ -432,14 +550,13 @@ workable	genetec-inc	CA	Genetec
 workable	gigmos	IN	Gigmo Solutions
 workable	gramian	-	Gramian Consulting Group
 workable	gridlines	-	Gridlines
-workable	groundtruth	-	GroundTruth
+workable	groundtruth	US	GroundTruth
 workable	gsstech-group	AE	GSSTech Group
 workable	gtech	AE	GTECH Information Technology LLC
+workable	hadley-designs	-	Hadley Designs
 workable	hirehawk	-	HireHawk
-workable	huzzle	-	Huzzle
 workable	innovationteam	SA	InnovationTeam
 workable	intellecthq	-	Intellect
-workable	invygo	EG	invygo
 workable	irth-solutions	US	Irth Solutions
 workable	joincheckmate1	US	Checkmate
 workable	jove	-	JoVE
@@ -459,7 +576,6 @@ workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	mydbsync	-	DBSync Inc
 workable	niva-health-2	US	NIVA Health
 workable	origin-10x	US	Origin
-workable	osa	-	Outsourcing Advantage
 workable	packtpublishing	IN	Packt
 workable	pavago	-	Pavago
 workable	peoplecert	GR	PEOPLECERT
@@ -478,6 +594,7 @@ workable	sapsol-technologies-inc-7	-	Sapsol Technologies Inc
 workable	shadow-light-studios	-	Shadow Light Studios
 workable	shipa	-	Shipa
 workable	sideinc	-	Side
+workable	sortly	-	Sortly
 workable	spt-labtech	US	SPT Labtech
 workable	squadio23	SA	Squadio
 workable	steer-health	US	Steer Health
@@ -500,3 +617,38 @@ workable	workforceoptimizer	-	Workforce Optimizer Pte Ltd
 workable	xenon7	US	Xenon7
 workable	xponentiate	IN	xponentiate
 workable	zenara-health	IN	Zenara Health
+zoho	autovanceautomation.zohorecruit.eu	CY	Autovance
+zoho	bhumi.zohorecruit.in	IN	bhumi
+zoho	bpktech.zohorecruit.in	IN	BPK Tech Services India Private Limited
+zoho	ca-one.zohorecruit.com	IN	CA-One Tech Cloud Inc.
+zoho	dumroo.zohorecruit.com	IN	Dumroo AI
+zoho	expert.zohorecruit.in	IN	Awign Expert
+zoho	integratedlanguages.zohorecruit.com	IN	Integrated Language Solutions
+zoho	koantek.zohorecruit.com	IN	koantek
+zoho	latent-bridge.zohorecruit.in	IN	LatentBridge
+zoho	manningglobal.zohorecruit.eu	-	Manning Global
+zoho	marktine.zohorecruit.com	IN	Marktine Technology Solutions Pvt ltd
+zoho	maxfate.zohorecruit.in	IN	MaxFate Private Limited
+zoho	midsouthhotelsupply.zohorecruit.com	US	Midsouth Hotel Supply
+zoho	moring.zohorecruit.in	US	Moring Ai
+zoho	natlextech.zohorecruit.in	IN	NATLEX Technology Solutions Pvt Ltd
+zoho	next-link.zohorecruit.eu%2Fcareers	BE	Next-Link
+zoho	noct.zohorecruit.in	IN	noct
+zoho	orshel.zohorecruit.com	IN	Orshel
+zoho	overturerede.zohorecruit.in	IN	Overture Rede
+zoho	procreator.zohorecruit.com	IN	Procreator - Digital Design Agency
+zoho	proofofskill.zohorecruit.in	IN	Proof of Skill
+zoho	rplglobal.zohorecruit.com	IN	Rhydburg
+zoho	simbian.zohorecruit.in	IN	simbian
+zoho	softclouds.zohorecruit.com	IN	SoftClouds, LLC
+zoho	synthlane.zohorecruit.in	-	Synthlane Technologies Private Limited
+zoho	talentxplore.zohorecruit.in	IN	TalentXplore
+zoho	technopals.zohorecruit.com	SG	Technopals Pte.Ltd.
+zoho	translatebyhumans.zohorecruit.com	IN	Translate By Humans
+zoho	vandey.zohorecruit.in	IN	Vandey Global Services
+zoho	vcommission.zohorecruit.com	IN	vCommission Media Pvt. Ltd.
+zoho	vrinda-international.zohorecruit.in	IN	Vrinda International
+zoho	wadhwaniai.zohorecruit.in	IN	Wadhwani AI LEHS
+zoho	wenodo.zohorecruit.eu	IN	Wenodo Ltd
+zoho	wiselywise.zohorecruit.com	IN	WiselyWise Pte. Ltd.
+zoho	xtglobal.zohorecruit.in	IN	XTGLOBAL INFOTECH LIMITED

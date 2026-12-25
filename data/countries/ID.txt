@@ -8,6 +8,34 @@ ashby	kong	US	Kong
 ashby	plotlineso	IN	Plotline
 ashby	wonderful	-	Wonderful
 ashby	XDOF	US	XDOF
+bamboohr	accelbyte	ID	accelbyte
+bamboohr	acornstrategy	ID	Acorn Strategy
+bamboohr	aecc	-	aecc
+bamboohr	ahkgroup	-	Alfred H Knight Group
+bamboohr	bga	-	bga
+bamboohr	boundlesslife	-	Boundless Life
+bamboohr	climatepolicy	-	Climate Policy Initiative
+bamboohr	danaid	ID	PT Aliansi Teknologi Indonesia
+bamboohr	frostsullivan	-	Frost & Sullivan
+bamboohr	greenschool	ID	Green School Bali
+bamboohr	hoffmanagency	-	The Hoffman Agency
+bamboohr	internationalconnectivityservices	ID	International Connectivity Services
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	lanciaconsult	-	LanciaConsult
+bamboohr	srtmarine	GB	SRT Marine Systems plc
+bamboohr	vistamusic	SG	Vista Musical Instruments
+breezy	cove	SG	Cove Living Pte Ltd
+breezy	iix-global	-	IIX Global
+breezy	immersive-technologies	-	Immersive Technologies
+breezy	kredivo-group	-	Kredivo Group
+breezy	netpoleon-nssg	-	Netpoleon
+breezy	pt-git-gow-ayo	-	Meta Group,
+breezy	sa-global	-	sa.global
+breezy	seven-retail	-	Seven Retail
+breezy	softwareseni	ID	PT Software Services Indonesia
+breezy	sunday	TH	Ice Cream Insurance Broker Co.,Ltd.
+breezy	wagomu	-	WaGoMu #JapaneseClass needs you
+comeet	yourcompany%2F80.003	-	Spark Hire Recruit Jobs | Spark Hire Recruit - Collaborative Recruiting
 greenhouse	acommerce	TH	aCommerce
 greenhouse	adasiaholdings	-	AnyMind Group
 greenhouse	affiliateup	MY	AffiliateUp
@@ -45,7 +73,7 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	ptksi	ID	PT KOMODITAS SERVIS INTERNASIONAL
 greenhouse	reolink	SG	Reolink
 greenhouse	scbitdefendersrl	RO	Bitdefender
-greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
 greenhouse	spacexglobal	-	SpaceX_Global
 greenhouse	straitsx	-	StraitsX
 greenhouse	systemiq	-	Systemiq
@@ -53,10 +81,35 @@ greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	ubiquiti	-	Ubiquiti
 greenhouse	unchainedlabs	US	Unchained Labs
 greenhouse	veeamsoftware	-	Veeam Software
-greenhouse	winrock	-	Winrock International
 greenhouse	wppmedia	-	WPP Media
 greenhouse	wundermanthompson	-	VML
 greenhouse	xendit	-	Xendit
+jazzhr	abeamconsultingsingapore	SG	ABeam Consulting (Singapore)
+jazzhr	abeamindonesia	ID	PT ABeam Consulting Indonesia
+jazzhr	aliz	-	Aliz
+jazzhr	aspenmedical	US	Aspen Medical
+jazzhr	electrummerkmotor	ID	Electrum
+jazzhr	gfg	VN	GLOBAL FASHION GROUP SGP SERVICES PTE LTD.
+jazzhr	impactcreditsolutions	ID	Nikel
+jazzhr	internationalemissionstradingassociation	-	International Emissions Trading Association
+jazzhr	leapbrands	US	Leap Brands
+jazzhr	modernvet	ID	modernvet
+jazzhr	moladin	ID	Moladin
+jazzhr	paxerahealth	-	PaxeraHealth
+jazzhr	populix	ID	Populix
+jazzhr	saturdays	-	SATURDAYS
+jazzhr	shopline	-	SHOPLINE
+jazzhr	sterry	-	STERRY
+jazzhr	techinasia	SG	Tech in Asia
+jazzhr	thamringroup	ID	Thamrin Group
+jazzhr	workplaceoptions	-	Workplace Options
+jazzhr	zalora	-	ZALORA SOUTH EAST ASIA PTE LTD
+keka	fynd	IN	Fynd
+keka	mobisy	IN	MOBISY TECHNOLOGIES PRIVATE LIMITED
+keka	nreach	IN	Xoxoday
+keka	paathz	-	Paathz
+keka	supertribe	IN	Super Tribe
+keka	ultahost	-	UltaHost
 lever	ajax	UA	Ajax Systems
 lever	amarbank	ID	Amar Bank
 lever	ampd-energy	-	Ampd Energy
@@ -185,8 +238,47 @@ manatal	weshine-2	ID	Weshine
 manatal	wgt-ehr-pte-ltd	SG	WGT EHR Pte Ltd
 personio	arethia	-	Arethia
 personio	grupoenhol	ES	Grupoenhol
-personio	hemro	-	Hemro Group
+personio	hemro	DE	Hemro Group
 personio	hfmi	ID	Hertz Flavors Makmur Indonesia
+phenom	career.electroluxgroup.com%2Fus%2Fen	-	Electrolux Group
+phenom	career.lanxess.com%2Fus%2Fen	-	LANXESS
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fisglobal.com%2Fus%2Fen	US	FIS
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	jobs.bureauveritas.com%2Fgb%2Fen	-	Bureau Veritas
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.organon.com%2Fus%2Fen	-	Organon
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.veralto.com%2Fglobal%2Fen	-	Veralto
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	people.camparigroup.com%2Fglobal%2Fen	-	Campari Group
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	contegosearch	-	Contego
+pinpoint	hollandamericagroup	-	Holland America Line & Seabourn
+pinpoint	indrive	-	inDrive
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	scan-group	-	Scan-Group
 recruitee	cbsapac	-	cbs APAC
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	kcoverseaseducation	IN	KC Overseas Education
@@ -194,6 +286,44 @@ recruitee	kuonitumlare	-	Kuoni Tumlare
 recruitee	preciouscomms	-	PRecious Communications Pte. Ltd.
 recruitee	pur	-	PUR
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	Amcor	-	Amcor Group GmbH
+successfactors	andritzag	-	ANDRITZ AG
+successfactors	apply.careers.dynatrace.com	-	DynatraceLLC
+successfactors	aspirebake	US	Dycom Industries
+successfactors	basf	-	BASF SE
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers-crocsinc.jobs.hr.cloud.sap	US	Crocs, Inc.
+successfactors	careers.bic.com	-	BIC
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.iba-worldwide.com	BE	IBA SA
+successfactors	careers.idemia.com	-	IDEMIA
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	careers.iphlimited.com	-	IPH Limited
+successfactors	careers.irco.com	-	Ingersoll Rand
+successfactors	careers.metso.com	-	Metso
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	cargill	-	Cargill, Inc.
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	fmctechno	-	FMC Technologies, Inc.
+successfactors	hktservice	HK	HKT Services Limited
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	jobs.kuka.com	-	KUKA Aktiengesellschaft
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
+successfactors	join	-	SCHOTT AG
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	LiMySLive	-	Liebherr-International S.A.
+successfactors	Mindray	-	Mindray
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	OLAMP1	-	OLAM INTERNATIONAL LTD
+successfactors	oricaaus01	-	Orica Australia Pty Ltd
+successfactors	prodigiosiP	ES	Melia Hotels International
+successfactors	Tenaris	-	Tenaris
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
 teamtailor	accesspartnership	-	Access Partnership
 teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
 teamtailor	autolivgroup	-	Autoliv Group
@@ -241,10 +371,9 @@ workable	indico	-	PT Telkomsel Ekosistem Digital
 workable	intellecthq	-	Intellect
 workable	lovebonito	-	Love, Bonito
 workable	lrn-corporation	IN	LRN Corporation
-workable	luxasia	-	LUXASIA
+workable	luxasia	MY	LUXASIA
 workable	max-accelerate	-	MaxAccelerate
 workable	midplaza	-	Midplaza Holding
-workable	optasia	GR	Optasia
 workable	pt-link-net-tbk-1	-	PT Link Net Tbk
 workable	rentokil-initial	-	Rentokil Initial
 workable	resiliv	US	RESILIV
@@ -255,3 +384,29 @@ workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	waterorg	-	Water.org
 workable	xtremax-pte-ltd	SG	Xtremax Pte. Ltd.
 workable	youtapcareers	-	Youtap Limited
+zoho	accountingbaba.zohorecruit.com	IN	accountingbaba
+zoho	biomedglobal.zohorecruit.com	MY	Biomed Global
+zoho	biznetnetworks.zohorecruit.com	ID	Biznet
+zoho	cifor.zohorecruit.com	ID	cifor
+zoho	culturevitale.zohorecruit.eu	-	Culture Vitale
+zoho	easmed.zohorecruit.com	-	EASMED PTE LTD
+zoho	ekonid.zohorecruit.com	ID	ekonid
+zoho	evindotama.zohorecruit.com	ID	evindotama
+zoho	flintex.zohorecruit.com	SG	Flintex Consulting Pte Ltd
+zoho	go-yubi.zohorecruit.in%2Fcareers	IN	go-yubi
+zoho	internalconsulting.zohorecruit.com	AU	Internal Consulting Group
+zoho	lithan.zohorecruit.com	SG	EduCLaaS
+zoho	microsave.zohorecruit.in	IN	MicroSave Consulting
+zoho	mindreach.zohorecruit.com	ID	Pippeline
+zoho	mpm-rent.zohorecruit.com	ID	PT MPM Rent
+zoho	mvc-resources.zohorecruit.com%2Fcareers	MY	MVC Resources
+zoho	nhrms.zohorecruit.in	IN	N Human Resources & Management Systems
+zoho	qpon.zohorecruit.com	ID	Qpon
+zoho	rmgtalent.zohorecruit.com	-	RMG Talent
+zoho	seaplaneasia.zohorecruit.com	TH	seaplaneasia
+zoho	suryacipta.zohorecruit.com	ID	PT. Suryacipta Swadaya
+zoho	swaniti.zohorecruit.in	IN	swaniti
+zoho	waypointports.zohorecruit.eu	ID	waypointports
+zoho	wfglobal.zohorecruit.com	IN	Wadhwani Foundation
+zoho	wineadore.zohorecruit.com	ID	Wine Adore
+zoho	zylkerid.zohorecruit.com	ID	Affectum Agency

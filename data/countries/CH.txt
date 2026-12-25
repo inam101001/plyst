@@ -14,7 +14,7 @@ ashby	cynlr	IN	CynLr
 ashby	deepgram	US	Deepgram
 ashby	Deepgram	US	Deepgram
 ashby	deepjudge	CH	DeepJudge
-ashby	eh-energy	CH	EH Energy
+ashby	eh-energy	-	EH Energy
 ashby	enactintelligence	CH	Enact Intelligence
 ashby	exa	US	Exa
 ashby	flink	CH	Flink Robotics
@@ -47,12 +47,73 @@ ashby	Snyk	-	Snyk
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
 ashby	wonderful	-	Wonderful
+bamboohr	3ap	CH	3AP AG
+bamboohr	acino	EG	Acino
+bamboohr	adterra	-	Ad Terra
+bamboohr	akselos	-	akselos
+bamboohr	allthings	-	Allthings
+bamboohr	alpenpartners	CH	Alpen Partners
+bamboohr	anapaya	CH	Anapaya Systems
+bamboohr	bewtr	-	BE WTR
+bamboohr	blueorchard	-	BlueOrchard
+bamboohr	clearspace	GB	clearspace
+bamboohr	climartis	CH	Climartis AG
+bamboohr	coople	CH	Coople
+bamboohr	elutions	-	Elutions
+bamboohr	feey	CH	feey
+bamboohr	fotokite	CH	Fotokite AG
+bamboohr	foxnspwe	-	Retailors Netherlands B.V.
+bamboohr	giottoai	CH	Giotto.ai
+bamboohr	inakess	CH	INA KESS
+bamboohr	itmpowerplc	DE	ITM Power PLC
+bamboohr	jetfly	-	Jetfly
+bamboohr	legalactionworldwide	BD	Legal Action Worldwide
+bamboohr	marketsecurities	-	Market-Securities
+bamboohr	ontinue	CH	ontinue
+bamboohr	opench	-	opench
+bamboohr	phillipsauctioneers	-	Phillips Auctioneers LLC
+bamboohr	polustech	CH	Polus Tech
+bamboohr	safransed	US	Safran
+bamboohr	scb	CH	scb
+bamboohr	schneider	-	schneider
+bamboohr	smpag	CH	SwissMediaPartners AG
+bamboohr	sqh	CH	sqh
+bamboohr	squirro	-	Squirro
+bamboohr	swissquant	CH	Swiss Quant
+bamboohr	toniandguy	GB	Toni&Guy
+bamboohr	vaultica	IT	Vaultica
+bamboohr	voliroar	CH	Voliro AG
+bamboohr	wealthdynamix	-	Wealth Dynamix
+breezy	aceandcompany	CH	ACE & Company
+breezy	air-hr	CH	AIR HR
+breezy	artidis-ag	-	Artidis
+breezy	ascento-ag	CH	Ascento AG
+breezy	bota-systems-ag	CH	Bota Systems AG
+breezy	cluster-1-sa	CH	SwissVet Group
+breezy	creaholic-sa	CH	Creaholic
+breezy	eeproperty-sa	CH	eeproperty SA
+breezy	hes-so-rectorat	CH	HES-SO Rectorat
+breezy	kingfluencers-ag	CH	Kingfluencers AG
+breezy	microhabitat	-	MicroHabitat
+breezy	nexus-group	CH	Nexus Group
+breezy	revendo-new	CH	Revendo
+breezy	vald	-	VALD
+breezy	verity-ag	CH	Verity
+breezy	vyntra	CH	Vyntra
+breezy	wega-informatik-ag	FR	wega Informatik AG
+comeet	cyera%2F17.008	US	Cyera
+comeet	flo_optics%2FEA.00E	IL	Flo-Optics
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	yourcompany%2F80.003	-	Spark Hire Recruit Jobs | Spark Hire Recruit - Collaborative Recruiting
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	abinbev	BR	AB InBev  | Growth Group
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	alixpartners	-	AlixPartners
-greenhouse	alpaca	-	Alpaca
+greenhouse	aloyoga	US	ALO
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphafmcrolesearlycareers	-	Alpha Financial Markets Consulting - Early Careers
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
@@ -70,7 +131,6 @@ greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bridgebio	US	BridgeBio Pharma
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	capco	-	Capco
 greenhouse	cargoo	-	Cargoo
@@ -182,7 +242,6 @@ greenhouse	pt	CH	WePractice
 greenhouse	quberesearchandtechnologies	-	Qube Research & Technologies
 greenhouse	queracomputinginc	US	QuEra Computing, Inc.
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	revloncorporate	-	Revlon Corporate
 greenhouse	revolutionmedicines	US	Revolution Medicines
@@ -223,6 +282,25 @@ greenhouse	wpp	-	WPP
 greenhouse	wppmedia	-	WPP Media
 greenhouse	xebiadach	CH	Xebia DACH
 greenhouse	xntltd	-	EXANTE
+jazzhr	3gis	-	3-GIS
+jazzhr	adilstonegroup	-	Adilstone Group
+jazzhr	advertimavisionag	CH	Advertima Vision AG
+jazzhr	artificialy	CH	Artificialy
+jazzhr	axalptech	CH	Axalp Technologies AG
+jazzhr	boardinternationalsa	-	Board International
+jazzhr	fairtiq	CH	FAIRTIQ AG
+jazzhr	fincons	CH	Fincons Group
+jazzhr	forensicriskalliance	-	Forensic Risk Alliance
+jazzhr	globallt	-	Global LT
+jazzhr	impactgroupstlouis	-	IMPACT Group
+jazzhr	internationalschoolofzugandluzern	CH	International School of Zug and Luzern
+jazzhr	jimmyfairlyeyewear	-	Jimmy Fairly
+jazzhr	ltclanguagesolutions	US	LTC Language Solutions
+jazzhr	pipecaregroup	-	Pipecare Group
+jazzhr	riveradvice	CH	River Advice AG
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	snapprphotographer	-	Snappr Inc
+jazzhr	winning	PT	Winning Consulting
 lever	algorized	US	Algorized
 lever	anybotics	CH	ANYbotics
 lever	arcteryx.com	-	ARC'TERYX
@@ -323,12 +401,13 @@ personio	ait-schweiz	CH	ait Schweiz
 personio	albrings-mueller-ag	DE	albrings + müller ag
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	amina	-	Amina
+personio	antrimon-group-ag	CH	Antrimon Group AG
 personio	arethia	-	Arethia
 personio	aristo	DE	Aristo Group
 personio	arlewo-ausbildung	CH	Arlewo AG
-personio	astrafy	ES	Astrafy
 personio	athebio	CH	Athebio
 personio	atipik-sa	CH	Atipik Sa
+personio	atriumgroup	CH	Atrium Group AG
 personio	audif1	CH	Audi Revolut F1 Team
 personio	avantec-ag	CH	AVANTEC AG
 personio	avantgarde	DE	Avantgarde Gesellschaft für Kommunikation mbH
@@ -339,6 +418,7 @@ personio	benda	-	Benda Motor Europe
 personio	bergwerk	CH	Bergwerk
 personio	boost-group	CH	Boost
 personio	boost-inc	CH	Boost Inc
+personio	brandleadership	CH	Brand Leadership Circle
 personio	bring-labs	CH	Bring Labs
 personio	c4a8	-	glueckkanja AG
 personio	cascination-ag	CH	Cascination
@@ -346,6 +426,7 @@ personio	cdq-ag	-	CDQ AG
 personio	cfgigermany	DE	CFGI Germany GmbH
 personio	clark	DE	clark.jobs.personio.com
 personio	codex-partners	CH	Codex Partners
+personio	coldtec-ag	CH	Coldtec AG
 personio	collana	DE	MAC IT-Solutions GmbH
 personio	collanahealth	CH	collanahealth.jobs.personio.com
 personio	collanasolutions	CH	collana solutions AG
@@ -353,6 +434,7 @@ personio	comparis-ch	CH	comparis-ch.jobs.personio.com
 personio	consileon	DE	Consileon Business Consultancy GmbH
 personio	consimo	CH	consimo Ausgleichskasse SBV
 personio	corealis	CH	Corealis Consulting AG
+personio	csl-li	CH	CSL Corporate Services
 personio	dataunit	CH	Dataunit
 personio	ddag	CH	DATA DYNAMIC
 personio	dekom-ag	DE	DEKOM GmbH
@@ -376,22 +458,24 @@ personio	eurotrek	CH	Eurotrek AG
 personio	evulpo	CH	Evulpo
 personio	ewimed-gmbh-ch	CH	ewimed
 personio	falstaff	AT	Falstaff
+personio	fds	CH	fds.jobs.personio.com
 personio	felfel	CH	felfel.jobs.personio.com
 personio	filewave-europe-gmbh	CH	X-Development d.o.o
 personio	finnofleet	DE	FINNOFLEET GmbH
+personio	first-advisory	CH	First Advisory
 personio	flybotix	CH	Flybotix
 personio	gambit	DE	Gambit Consulting GmbH
 personio	garla	DE	Garla
-personio	gcs	DE	GCS Global Clearance Solutions
+personio	gateb	CH	Gateb
+personio	gcs	-	GCS Global Clearance Solutions
 personio	ginesta-immobilien	CH	Ginesta Immobilien AG
 personio	gptw-ag	CH	GPTW AG
 personio	gus	DE	Gus
 personio	gwp-group	CH	Gwp
 personio	haus-tabea	CH	Alterszentrum Haus Tabea
 personio	helvetic-trust	CH	Helvetic Trust AG
-personio	hemro	-	Hemro Group
+personio	hemro	DE	Hemro Group
 personio	hssh	CH	hssh.jobs.personio.com
-personio	ibec	-	Ibec
 personio	imp	DE	imp.jobs.personio.com
 personio	impactacoustic	-	ImpactAcoustic
 personio	informaticssolutions	CH	informatics solutions ag
@@ -403,6 +487,8 @@ personio	ironforge	CH	ironforge.jobs.personio.com
 personio	isolutions	CH	isolutions AG
 personio	jordi-ag	CH	Jordi AG
 personio	kellerhals-carrard	CH	Kellerhals Carrard
+personio	kibernetik-ag	CH	Kibernetik
+personio	kinderdorf-leuk	CH	Kinderdorf Leuk
 personio	kolmargroup	CH	Kolmar Group AG
 personio	ksg-schweiz	DE	der KSG
 personio	lakestar	CH	lakestar.jobs.personio.com
@@ -414,6 +500,7 @@ personio	liom	CH	Liom
 personio	lippuner	CH	Lippuner EMT
 personio	lobeco-gmbh	DE	LOBECO GmbH
 personio	lyceum-technology	-	Lyceum Technology Germany GmbH
+personio	m-asam-gmbh	DE	ASAMBEAUTY GmbH
 personio	magpie	DE	Magpie
 personio	martin-et-karczinski-gmbh	DE	Martin et Karczinski Gmbh
 personio	mbs-logistics	DE	MBS
@@ -431,6 +518,7 @@ personio	mpirix-ag	CH	Mpirix AG
 personio	myneva-group	-	myneva
 personio	myty	CH	myty.jobs.personio.com
 personio	naip-deutschland-gmbh	DE	n:aip Deutschland GmbH
+personio	nch	CH	Nch
 personio	neeyo	DE	neeyo Group
 personio	netplans	DE	NetPlans GmbH
 personio	netpresenter	-	Netpresenter
@@ -446,6 +534,7 @@ personio	oxygen-at-work-ag	CH	Oxygen at Work AG
 personio	papilio	CH	papilio ag
 personio	pmone	-	pmone.jobs.personio.com
 personio	postnova	DE	postnova.jobs.personio.com
+personio	ppura-sagl	-	PPURA
 personio	prime-time-fitness	DE	PRIME TIME fitness GmbH
 personio	product-dna-sa	CH	Product Dna Sa
 personio	pxl-vision	-	PXL Vision
@@ -456,6 +545,7 @@ personio	refine-projects-ag	-	refine Projects AG
 personio	repac	DE	Repac Montagetechnik GmbH & Co. KG
 personio	restor	CH	restor.jobs.personio.com
 personio	ridgelinediscovery	CH	Ridgeline Discovery
+personio	rivella	CH	Rivella
 personio	robnicolas	CH	ROB NICOLAS
 personio	ruba	CH	Ruba
 personio	rubigroup	CH	RUBI Group
@@ -465,12 +555,13 @@ personio	sawoo-gmbh	-	SAWOO GmbH
 personio	scewo-ag	CH	Scewo AG
 personio	schaeppi-grundstuecke	CH	Schaeppi Grundstücke AG
 personio	schulen-kvbl	CH	Schulen kvBL
-personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	screeningeagle	-	Screening Eagle Technologies SA
 personio	senovia	-	Senovia
 personio	session-gmbh-co-kg	DE	session GmbH & Co. KG
 personio	siloy-dach	DE	Siloy DACH
+personio	smarterion-ag	CH	smarterion-ag.jobs.personio.com
 personio	smp-ag-strategy-consulting	CH	Eve by Eraneos
-personio	soccagroup	HR	SOCCA GROUP
+personio	soccagroup	-	SOCCA GROUP
 personio	sonio-ag	CH	Sonio AG
 personio	spielmix	CH	spielmix.jobs.personio.com
 personio	st-gallen-symposium	CH	St. Gallen Symposium
@@ -479,6 +570,7 @@ personio	supertext	CH	Supertext
 personio	svatg	CH	SVZ Thurgau
 personio	swenex	CH	Swenex
 personio	swissbit	DE	swissbit.jobs.personio.com
+personio	swissdrones	CH	Swissdrones
 personio	swisslinx	CH	Swisslinx
 personio	swisspolymers	CH	Swiss Polymers AG
 personio	swisspost	CH	SwissPost
@@ -486,8 +578,10 @@ personio	switzerland2029	CH	World Winter Games 2029
 personio	ten23-health	CH	Ten23 Health
 personio	tenz	CH	tenz.jobs.personio.com
 personio	timetoact-group	DE	WCA Walldorf Consulting GmbH
+personio	tkp	CH	tkp.jobs.personio.com
 personio	topikpartner	CH	Topikpartner
 personio	udo-baer-gmbh	DE	UDO BÄR GmbH
+personio	ufenau-capital-partners	CH	Ufenau Capital Partners
 personio	vet-concept	-	Vet-Concept GmbH & Co. KG
 personio	vicafe	CH	Vicafe
 personio	vicollective	CH	ViCOLLECTIVE
@@ -500,6 +594,78 @@ personio	zentrum-fuer-bilddiagnostik-ag	CH	Zentrum für Bilddiagnostik
 personio	zollsoft	DE	zollsoft GmbH
 personio	zvoove	-	zvoove Switzerland AG
 personio	zvoovech	CH	zvoove Switzerland AG
+phenom	career.electroluxgroup.com%2Fus%2Fen	-	Electrolux Group
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.adobe.com%2Fus%2Fen	US	Adobe
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.brp.com%2Fus%2Fen	-	BRP
+phenom	careers.catalent.com%2Fus%2Fen	US	Catalent
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.dupont.com%2Fus%2Fen	US	DuPont
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.exyte.net%2Fglobal%2Fen	-	Exyte
+phenom	careers.fisglobal.com%2Fus%2Fen	US	FIS
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.genmab.com%2Fglobal%2Fen	US	Genmab
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.hugoboss.com%2Fus%2Fen	US	Hugo Boss
+phenom	careers.idexx.com%2Fus%2Fen	US	IDEXX
+phenom	careers.justeattakeaway.com%2Fglobal%2Fen	-	Just Eat Takeaway.com
+phenom	careers.macegroup.com%2Fgb%2Fen	-	Mace
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.msccruises.com%2Fgb%2Fen	-	MSC Cruises
+phenom	careers.opentext.com%2Fus%2Fen	-	OpenText
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.qnityelectronics.com%2Fus%2Fen	-	Qnity Electronics
+phenom	careers.rbi.com%2Fglobal%2Fen	US	Restaurant Brands International
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.scopely.com%2Fus%2Fen	-	Scopely
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.skechers.com%2Fus%2Fen	US	Skechers
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	careers.steris.com%2Ffr%2Ffr	US	STERIS
+phenom	careers.straumann.com%2Fglobal%2Fen	-	Straumann Group
+phenom	careers.summitllc.com%2Fus%2Fen	US	Summit School Services
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.ucb.com%2Fus%2Fen	-	UCB Pharma
+phenom	careers.verisure.com%2Fglobal%2Fen	-	Verisure
+phenom	careers.versuni.com%2Fgb%2Fen	-	Versuni
+phenom	careers.viega.com%2Feu%2Fen	DE	Viega
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	careersatricoh.com%2Fgb%2Fen	-	Ricoh
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.veralto.com%2Fglobal%2Fen	-	Veralto
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+phenom	people.camparigroup.com%2Fglobal%2Fen	-	Campari Group
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	alti-global	US	AlTi Tiedemann Global
+pinpoint	anthesisgroup	-	Anthesis Group
+pinpoint	fifa-careers	-	FIFA
+pinpoint	forterro	-	Forterro
+pinpoint	gloryglobal	-	GLORY
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	mmr-research	US	MMR Research
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	twiningsovocareers	-	Twinings Ovaltine
+pinpoint	wearehuman8	-	Human8
 recruitee	60secondstonapoli	DE	60 seconds to napoli Holding GmbH
 recruitee	artifactsa	CH	Artifact
 recruitee	asspro	CH	ASSpro
@@ -521,7 +687,7 @@ recruitee	cornerbancasa	CH	Cornèr Banca SA
 recruitee	crossing	CH	cross-ING AG
 recruitee	crowdhouse	CH	Crowdhouse AG
 recruitee	customssupport	-	Customs Support Group
-recruitee	deintraumjobwartet	DE	ANGEHEUERT GmbH
+recruitee	deintraumjobwartet	-	ANGEHEUERT GmbH
 recruitee	egeria	-	Egeria
 recruitee	elektrosupersaxoag	CH	Elektro Supersaxo AG
 recruitee	elevatedev	CH	Elevate Development AG
@@ -571,7 +737,6 @@ recruitee	puregymswiss	CH	PureGym AG
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	sautermetallbau	CH	Charles Sauter AG
 recruitee	signode	-	Signode
-recruitee	skycellag	-	SkyCell AG
 recruitee	smartrecruiting	CH	SMART Recruiting GmbH
 recruitee	swisschange	CH	Swisschange Financial Services AG
 recruitee	swisselect	CH	swisselect ag
@@ -585,6 +750,128 @@ recruitee	vdkgroep	NL	VDK Groep B.V.
 recruitee	veratronag	CH	Veratron AG
 recruitee	webrepublic	CH	Webrepublic AG
 recruitee	xalholdinggmbh	AT	XAL
+successfactors	administ04	CH	Etat de Fribourg - Staat Freiburg
+successfactors	altanamana	DE	ALTANA Management Services GmbH
+successfactors	Amcor	-	Amcor Group GmbH
+successfactors	amrest	PL	AmRest
+successfactors	andritzag	-	ANDRITZ AG
+successfactors	AOF	CH	AOF
+successfactors	apply	US	IAV GmbH
+successfactors	apply.careers.dynatrace.com	-	DynatraceLLC
+successfactors	arjohuntle	-	Arjo
+successfactors	aspirebake	US	Dycom Industries
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	avoltaP	-	Dufry International AG
+successfactors	barilla	-	BarillaGeRFratelliSpA
+successfactors	basf	-	BASF SE
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	BCV	CH	BCV
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	bestseller	-	Bestseller A/S
+successfactors	bouyguescoP	-	BOUYGUES CONSTRUCTION IT
+successfactors	breitlinga	-	Breitling
+successfactors	burberrycareers	-	Burberry
+successfactors	C0004534147P	-	Pictet
+successfactors	career	-	FRoSTA AG Career
+successfactors	career.fivesgroup.com	FR	FIVES
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.adnovum.com	CH	Adnovum AG
+successfactors	careers.aryzta.com	CH	ARYZTA
+successfactors	careers.burckhardtcompression.com	-	Burckhardt Compression
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.cofcointernational.com	-	COFCO International
+successfactors	careers.dachser.com	-	DACHSER SE
+successfactors	careers.hartmann.info	-	Paul Hartmann AG
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.irco.com	-	Ingersoll Rand
+successfactors	careers.jenoptik.com	-	JENOPTIK AG
+successfactors	careers.kaercher.com	-	Alfred Kärcher SE & Co. KG
+successfactors	careers.nttdata-solutions.com	-	NTT DATA Business Solutions
+successfactors	careers.sunchemical.com	US	Sun Chemical Corporation
+successfactors	careers.vatvalve.com	-	VAT Vakuumventile AG
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	carrieres	FR	TF1
+successfactors	Clariant	-	Clariant International Ltd.
+successfactors	colas.jobs.hr.cloud.sap	-	COLAS DIGITAL SOLUTIONS GESTION
+successfactors	comitinter	CH	ioc
+successfactors	corningjobs	-	Corning
+successfactors	danfossas	-	Danfoss A/S
+successfactors	dolcegabba	US	Dolce & Gabbana
+successfactors	donnelleyf	US	Murphy Oil
+successfactors	DTSwiss	CH	DT Swiss
+successfactors	emchaufzge	CH	EMCH Aufzüge AG
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	fressnapftP	-	Fressnapf Tiernahrungs GmbH
+successfactors	gaiushragP4	CH	Gaius HR AG
+successfactors	gaiushragP8	ES	Hero Group
+successfactors	Geistlich	BR	Geistlich
+successfactors	GetingeProd	-	Getinge Holding B.V. & Co. KG
+successfactors	greatjobs	AT	Gebrüder Weiss GmbH
+successfactors	Grunenthal	DE	Grünenthal GmbH
+successfactors	Hersheys	US	The Hershey Company
+successfactors	HOEProd	-	HOERBIGER
+successfactors	HRC	CH	Jobs @ HR Campus AG
+successfactors	hrmannkgve	CH	HÖRMANN KG Verkaufsgesellschaft
+successfactors	ibasa	-	Bank of Cyprus
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	imdinterna	CH	IMD - International Institute
+successfactors	impleniasc	CH	Implenia Schweiz AG
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	INTLSOS	US	International SOS Pte Ltd
+successfactors	job	-	Digipolis CVBA
+successfactors	job.groupe-e.ch	CH	Groupe E SA
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.bechtle.com	-	Bechtle
+successfactors	jobs.harting.com	-	HARTING Stiftung & Co. KG
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	jobs.jetaviation.com	US	Jet Aviation Management AG
+successfactors	jobs.kuka.com	-	KUKA Aktiengesellschaft
+successfactors	jobs.six-group.com	-	SIX Group Services AG
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	join	-	SCHOTT AG
+successfactors	jowatse	US	Jowat SE
+successfactors	kantonsspi	CH	Kantonsspital Graubünden
+successfactors	karlstor01	-	Karl Storz SE & Co. KG
+successfactors	klcknerpenP	US	Klöckner Pentaplast
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	LiMySLive	-	Liebherr-International S.A.
+successfactors	login	CH	login Berufsbildung
+successfactors	Lotus	BE	LOTUS BAKERIES CORPORATE NV
+successfactors	LUKB	CH	LUKB
+successfactors	Medartis	US	MedArtis
+successfactors	mediasatur	-	MediaMarktSaturn Retail Group
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	novocurein	US	Novocure Inc
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	nttdatade	AT	NTT DATA Deutschland GmbH
+successfactors	oberalpspa	IT	Oberalp S.p.A.
+successfactors	Octapharma	AT	Octapharma AG
+successfactors	Orior	-	Orior
+successfactors	otbspa	-	OTB S.p.A.
+successfactors	petsathomegroup	-	Pets at Home Limited
+successfactors	PSshlmedical	-	Scandinavian Health Limited
+successfactors	recruiting	CH	Ypsomed
+successfactors	rehaklinik	CH	Rehaklinik Bellikon
+successfactors	rhimagnesi	-	RHI Magnesita GmbH
+successfactors	SkyguidePROD	CH	Skyguide
+successfactors	sspfinanci	-	SSP- The food travel experts
+successfactors	stobag	HU	Stobag
+successfactors	STZH	CH	Stadt Zürich
+successfactors	Tillotts	CH	Tillotts
+successfactors	USB	CH	USB
+successfactors	USZ	CH	USZ
+successfactors	ValiantP	CH	Valiant
+successfactors	volkswagenP20	-	Scania
+successfactors	wrthitinteP2	DE	Würth Group
+successfactors	www	CH	Rolex
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
+successfactors	www.koccareers.com	-	Koc Holding A.S.
+successfactors	www.rehau.jobs	GB	REHAU AG + Co
+successfactors	YunexPROD	GB	YunexPROD
+successfactors	ZURZACHCare	CH	ZURZACH Care
 teamtailor	anicuraglobal	-	AniCura Group
 teamtailor	apcotechnologies	CH	Apco Technologies
 teamtailor	ascom	-	Ascom
@@ -650,7 +937,7 @@ teamtailor	weareerniswjobs	CH	ERNI Schweiz
 teamtailor	wspcentraleurope	-	WSP Central Europe
 workable	apm-monaco	-	APM Monaco
 workable	archimed	FR	ARCHIMED
-workable	batgroup	-	Batgroup
+workable	batgroup	CH	Batgroup
 workable	bbgc	-	BBGC
 workable	betterhomes	-	Betterhomes
 workable	bhaasha	CH	Bhaasha
@@ -665,7 +952,6 @@ workable	destinusgroup	-	Destinus
 workable	distalmotion	US	Distalmotion SA
 workable	fe-fundinfo	-	FE fundinfo
 workable	fifty-five	FR	Fifty-Five
-workable	fioneer	-	SAP Fioneer
 workable	flexion-robotics	CH	Flexion Robotics
 workable	flyability	CH	Flyability
 workable	full-stack-supply-co	-	Full Stack Supply Co
@@ -683,6 +969,7 @@ workable	justone-gr	GR	JUST ONE | Recruitment & Executive Search agency
 workable	latticeflow	CH	LatticeFlow AI
 workable	netcetera	MK	G+D Netcetera
 workable	owt-swiss	CH	OWT
+workable	quantis	FR	Quantis
 workable	realadvisor	-	RealAdvisor S.A.
 workable	retinai	-	RetinAI Medical
 workable	secheron-s-dot-a	-	Sécheron Hasler Group
@@ -693,3 +980,56 @@ workable	ten-group	-	Ten Group
 workable	unblu	-	Unblu Inc.
 workable	unit8	-	Unit8 SA
 workable	visium	ES	Visium SA
+zoho	2coms.zohorecruit.in	IN	2coms
+zoho	acquism.zohorecruit.eu	-	Acquism SARL
+zoho	aleydis.zohorecruit.eu	CH	ALEYDIS PRESTIGE
+zoho	artevie.zohorecruit.eu	DE	artevie
+zoho	atinary.zohorecruit.eu	CH	Atinary Technologies
+zoho	avandagroup.zohorecruit.eu	CH	Avanda Solutions
+zoho	basevision.zohorecruit.eu	CH	basevision
+zoho	beyondpotentials.zohorecruit.com	MC	Beyond Potentials
+zoho	biotech.zohorecruit.eu	IE	PSC Biotech Ltd
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	corpfin-search.zohorecruit.eu	DE	CorpFin Search GmbH
+zoho	culturevitale.zohorecruit.eu	-	Culture Vitale
+zoho	digitalhrecosystem.zohorecruit.eu	CH	Digital HR Ecosystem GmbH
+zoho	ecd.zohorecruit.eu	CH	ECD Consulting GmbH
+zoho	edmarinternational.zohorecruit.eu	MC	EDMAR International
+zoho	elp-consult.zohorecruit.eu	GB	ELP Consult Ltd.
+zoho	eth.zohorecruit.eu	CH	ETHjuniors
+zoho	exojob.zohorecruit.eu	CH	exojob
+zoho	exoscale.zohorecruit.com	-	exoscale
+zoho	fokustalent.zohorecruit.com	CH	FOKUS
+zoho	freightinvestorservices.zohorecruit.eu	-	FREIGHT INVESTOR SERVICES
+zoho	globalworking.zohorecruit.com	-	GLOBAL WORKING
+zoho	greenup-consulting.zohorecruit.eu	CH	GreenUp Consulting
+zoho	gubelin.zohorecruit.eu	CH	Gübelin
+zoho	heritage-staffing.zohorecruit.eu	CH	heritage-staffing
+zoho	itadvanced.zohorecruit.eu	CH	IT Advanced Consulting SA
+zoho	jobprofile.zohorecruit.com	CH	Jobprofile
+zoho	kinderstaff.zohorecruit.eu	-	Kinder Nannies & Staff Ltd.
+zoho	look4it.zohorecruit.com	PL	Look4IT Sp. z o. o. (KRAZ: 7880)
+zoho	luxuryexperts.zohorecruit.com	CH	luxuryexperts
+zoho	lynceus-partners.zohorecruit.eu	-	Lynceus Partners
+zoho	manningglobal.zohorecruit.eu	-	Manning Global
+zoho	marketing-autopilot.zohorecruit.eu	CH	marketing-autopilot
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	microlino-car.zohorecruit.eu	CH	Microlino
+zoho	multiscout.zohorecruit.com	DE	multiscout
+zoho	newi-personal.zohorecruit.eu	CH	NeWi Quality Workers GmbH
+zoho	noordglobal.zohorecruit.eu	-	Noord Global Recruitment
+zoho	physio-clinics.zohorecruit.eu	CH	Physio Clinics SA
+zoho	procurement-partner.zohorecruit.eu	CH	Procurement Partner AG
+zoho	progredo.zohorecruit.com	CH	PROGREDO AG
+zoho	relewant.zohorecruit.com	-	ReleWant
+zoho	shr.zohorecruit.eu	CH	Swiss Human Resources
+zoho	svajcimunka.zohorecruit.eu	CH	Svajci Munka KFT
+zoho	swibeco.zohorecruit.eu	CH	Swibeco SA
+zoho	takeoff.zohorecruit.eu	CH	takeoff.physio
+zoho	talent40.zohorecruit.eu	-	Talent 4.0 BVBA
+zoho	team-partners.zohorecruit.eu	CH	TEAM PARTNERS
+zoho	techrecruitment.zohorecruit.com	-	Tech Recruitment
+zoho	thrive-association.zohorecruit.com	CH	Association THRIVE
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	ullrichenterprise.zohorecruit.eu	CH	Ullrich Enterprise
+zoho	walser-personal.zohorecruit.eu	AT	Walser Personal

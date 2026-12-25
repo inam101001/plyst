@@ -9,9 +9,22 @@ ashby	devsavant	-	DevSavant Inc.
 ashby	elevenlabs	-	ElevenLabs
 ashby	ElevenLabs	-	ElevenLabs
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
 ashby	sieve	US	Sieve
+bamboohr	adistec	-	Adistec
+bamboohr	ahkgroup	-	Alfred H Knight Group
+bamboohr	bgcengineering	CA	BGC Engineering
+bamboohr	conetec	-	ConeTec Group
+bamboohr	energyx	US	EnergyX
+bamboohr	fudo	AR	fudo
+bamboohr	gmto	US	GMTO Corporation
+bamboohr	smith	CL	smith
+bamboohr	soben	-	Soben
+bamboohr	sohodragon	US	SoHo Dragon
+breezy	cumplo	CL	Cumplo
+breezy	nortedigital	-	Norte Digital
+breezy	salmonjobs	CL	Salmonjobs
+comeet	almaobservatory%2FF5.001	CL	Alma Observatory
 greenhouse	admios	-	Admios Jobs
 greenhouse	agency	-	Invisible Agency
 greenhouse	apiphani	US	apiphani
@@ -23,7 +36,6 @@ greenhouse	authenticbrandsgroup	-	Authentic Brands Group
 greenhouse	btgpactualchile	CL	BTG Pactual Chile
 greenhouse	bursonglobalcareers	-	Burson
 greenhouse	cabify	-	Cabify
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	chile	CL	Checkr - Chile
 greenhouse	clara	-	Clara
@@ -48,7 +60,6 @@ greenhouse	invgate	-	InvGate
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	monsterenergylatam	-	Monster Energy LATAM
 greenhouse	nasdaq	-	Nasdaq
@@ -78,11 +89,23 @@ greenhouse	toloka	US	Toloka
 greenhouse	topsort	-	Topsort
 greenhouse	unispace	-	Unispace
 greenhouse	veriff	US	Veriff
+greenhouse	vtex	-	VTEX
 greenhouse	warburgpincusllc	-	Warburg Pincus LLC
 greenhouse	welearn	-	WeLearn
 greenhouse	wundermanthompson	-	VML
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+gupy	decathlonchile	CL	¡Únete al equipo Decathlon!
+gupy	eurofarma	BR	Eurofarma
+gupy	minerva-chile	CL	Minerva Foods en Chile
+gupy	stefaninilatam	-	Stefanini Latam
+gupy	strattnercl	CL	Strattner Chile
+gupy	vacanteslogicalischile	CL	Logicalis Chile
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	archetypestrategy	US	The Archetype Strategy
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	osw	-	OneSpaWorld
+jazzhr	viseospain	-	VISEO - Spain
 lever	aleph	-	Aleph
 lever	coderio	AR	Coderio
 lever	despegar	-	Despegar
@@ -149,10 +172,82 @@ personio	flabelus	-	flabelus.jobs.personio.com
 personio	meteocontrol	DE	meteocontrol GmbH
 personio	netquest	ES	Netquest
 personio	trina-solar-1	-	Trina Solar
-personio	widergy	AR	Trabajos en Widergy
+personio	widergy	-	Trabajos en Widergy
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.molsoncoors.com%2Fus%2Fen	US	Molson Coors
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.skechers.com%2Fus%2Fen	US	Skechers
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.tnc.org%2Fus%2Fen	US	The Nature Conservancy
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.verisure.com%2Fglobal%2Fen	-	Verisure
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs.bechtel.com%2Fus%2Fen	US	Bechtel
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.veralto.com%2Fglobal%2Fen	-	Veralto
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	auroraer	-	Aurora Energy Research
+pinpoint	imagemaker	CL	Imagemaker
+pinpoint	princesscruises	-	Princess Cruises
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	joinready	-	Join ready
 recruitee	rebootmonkey	-	RM Staffing B.V.
+recruitee	samy1	-	SAMY
+successfactors	andritzag	-	ANDRITZ AG
+successfactors	apply.careers.dynatrace.com	-	DynatraceLLC
+successfactors	aspirebake	US	Dycom Industries
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.brightstarlottery.com	US	Brightstar Lottery
+successfactors	careers.etexgroup.com	-	Etex Services NV
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	careers.irco.com	-	Ingersoll Rand
+successfactors	careers.kaercher.com	-	Alfred Kärcher SE & Co. KG
+successfactors	careers.metso.com	-	Metso
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	careers.sunchemical.com	US	Sun Chemical Corporation
+successfactors	careers.syensqo.com	-	Syensqo
+successfactors	cargill	-	Cargill, Inc.
+successfactors	carrera.sonda.com	-	SONDA S.A.
+successfactors	Clariant	-	Clariant International Ltd.
+successfactors	euamcareers.minorhotels.com	-	MINOR HOTELS EUROPE & AMERICAS SA.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	Grunenthal	DE	Grünenthal GmbH
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.caf.net	-	CONSTRUCCIONES Y AUXILIAR DE FERROCARRILES
+successfactors	jobs.engie.com	-	ENGIE INFORMATION TECHNOLOGIES SA
+successfactors	jobs.iadb.org	US	Inter-American Development Bank
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	komatsu	US	Komatsu America Corp
+successfactors	LiMySLive	-	Liebherr-International S.A.
+successfactors	Mindray	-	Mindray
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	olympuscorP	US	Olympus Corporation of the Americas
+successfactors	oricaaus01	-	Orica Australia Pty Ltd
+successfactors	RCHLATpr	-	RICOH Latin America
+successfactors	site-3ws21a.biomerieux.com	FR	BIOMERIEUX SA
+successfactors	sma	-	SMA Solar Technology AG
+successfactors	trabajos	CL	Organizacion Terpel S.A.
+successfactors	volkswagenP20	-	Scania
+successfactors	VWAGLPPROD10	-	Volkswagen AG
 teamtailor	applusgroup	-	Applus+ Renewable Energy Unit
 teamtailor	barrosyerrazuriz	CL	Barros & Errázuriz
 teamtailor	conseagroup	US	Consea America
@@ -178,3 +273,18 @@ workable	life-academy	-	Life Academy
 workable	pepperstone	-	Pepperstone
 workable	rentokil-initial	-	Rentokil Initial
 workable	validate-talent	CL	Validate Talent
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	agileengine.zohorecruit.com	-	AgileEngine
+zoho	aspirerecruitment-mx.zohorecruit.com	MX	Aspire Recruitment Solutions
+zoho	atria.zohorecruit.com	CL	Atria Consultores SpA
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	frice-la.zohorecruit.com	PE	FRICE Consulting
+zoho	gard.zohorecruit.com	CL	Gard Security
+zoho	geminis.zohorecruit.com	CL	Transportes Geminis
+zoho	humanresourcesme.zohorecruit.com	JO	Human Resources M.E.
+zoho	manpowerchile.zohorecruit.com%2FManpowergroup	CL	manpowerchile
+zoho	masterwise.zohorecruit.com	CL	masterwise
+zoho	perfildinamico.zohorecruit.com	CL	Perfil Dinámico
+zoho	resolutor-ti.zohorecruit.com	CL	resolutor-ti
+zoho	who-co.zohorecruit.com	CL	WHO&Co.

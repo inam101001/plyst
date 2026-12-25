@@ -35,7 +35,7 @@ ashby	goodmaven	JP	Good Maven
 ashby	harvey	US	Harvey
 ashby	heidihealth.com.au	-	Heidi
 ashby	higgsfieldai	KZ	Higgsfield
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hiya	-	Hiya
 ashby	iceye	-	ICEYE
 ashby	ideals	-	Ideals
@@ -83,9 +83,25 @@ ashby	upguard	-	UpGuard Inc.
 ashby	vanta	-	Vanta
 ashby	wayve	-	Wayve
 ashby	whatnot	US	Whatnot
+breezy	pulse-id	-	Pulse iD
+breezy	vald	-	VALD
+comeet	claroty%2FF2.004	-	Claroty
+comeet	classiq%2FF7.008	-	Classiq
+comeet	fluenttech%2FE5.00E	-	Fluent Trade Technologies
+comeet	freightos%2FF0.000	-	Freightos
+comeet	intuitionrobotics%2FB3.00B	-	Intuition Robotics
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	noma_security%2F3A.005	IL	Noma Security
+comeet	qedma%2F7A.006	IL	Qedma
+comeet	quantummachines%2FD6.000	-	Quantum Machines
+comeet	upwind%2F49.004	-	Upwind Security
+comeet	vastdata%2F43.001	US	VAST Data
+comeet	youappi%2FC9.00B	-	Youappi
+comeet	yourcompany%2F80.003	-	Spark Hire Recruit Jobs | Spark Hire Recruit - Collaborative Recruiting
+comeet	zenity%2F19.000	US	Zenity
 greenhouse	acquia	US	Acquia
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	circleci	US	CircleCI
 greenhouse	concertai	US	ConcertAI
 greenhouse	cresta	-	Cresta
@@ -117,22 +133,29 @@ greenhouse	vercel	US	Vercel
 greenhouse	wekatest	US	WEKA
 greenhouse	wizinc	-	Wiz, Inc.
 greenhouse	zscaler	-	Zscaler
+jazzhr	cinter	US	Cinter Career
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	oneworldglobalservices	US	One World Global Services
 lever	aeva	US	Aeva, Inc.
 lever	apryse	-	Apryse
 lever	coupa	-	Coupa Software, Inc.
 lever	EnergyVault	US	Energy Vault
 lever	magnetforensics	-	Magnet Forensics
 lever	mujininc	JP	Mujin
-lever	pocketfm	-	Pocket Entertainment Corp
+lever	pocketfm	JP	Pocket Entertainment Corp
 lever	rapidmicrobio	US	Rapid Micro Biosystems
 lever	rws	-	RWS TrainAI
-lever	sysdig	US	Sysdig
+lever	sysdig	-	Sysdig
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 lever	xsolla	-	Xsolla
 lever	Zadara	-	Zadara
 lever	zimperium	-	Zimperium
 personio	ng-voice	DE	ng-voice GmbH
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	eisgroup	-	EIS
+pinpoint	jobs-aligntech	-	Align Technology
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	infomedijidoo	GE	INFOMEDIJI d.o.o.
@@ -142,6 +165,7 @@ recruitee	synspective	JP	Synspective
 recruitee	tether	-	Tether Operations Limited
 recruitee	tgs	-	TransPerfect
 recruitee	wasabit	JP	WASABIT株式会社
+successfactors	opportunities.lamresearch.com	-	Lam Research
 teamtailor	biotage-1708019070	-	Biotage
 teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
 teamtailor	eworgmbh	-	EWOR GmbH
@@ -171,6 +195,8 @@ workable	sideinc	-	Side
 workable	smartnews	JP	SmartNews
 workable	supplycore-1	US	SupplyCore
 workable	ten-group	-	Ten Group
+workable	three-trader	-	ThreeTrader
 workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	volga-partners	-	Volga Partners
 workable	weekday-1	US	Weekday AI
+zoho	morundakk.zohorecruit.com	JP	Morunda K.K.

@@ -1,5 +1,8 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	esperamos	CW	Esperamos Supermarket
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	rac	CW	rac
 lever	tsmg	-	TSMG
 manatal	assetara-limited	-	Assetara Limited
 manatal	bocobay	AW	Bocobay
@@ -9,6 +12,12 @@ manatal	thehivecareers	-	thehivecareers.co
 recruitee	boldergroup	-	Bolder Group
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	werkeninsuriname	SR	Werken in Suriname
+successfactors	careers	-	Associated British Ports P
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
 workable	continuity-global-solutions	US	Continuity Global Solutions
 workable	cxg	-	CXG
 workable	rentokil-initial	-	Rentokil Initial
+zoho	harborhotelcuracao.zohorecruit.com	CW	Harbor Hotel & Casino Curaçao
+zoho	iam.zohorecruit.com	CW	I AM Recruitment
+zoho	srssu.zohorecruit.com	SR	Humus Recruitment N.V.

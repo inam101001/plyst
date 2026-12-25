@@ -35,11 +35,396 @@ ashby	snowflake	US	Snowflake
 ashby	vinci	US	Vinci
 ashby	wonderful	-	Wonderful
 ashby	zafran-security	US	Zafran Security
+bamboohr	base	US	Base
+bamboohr	bringoz	IL	Bringoz
+bamboohr	convergenceisrael	IL	Convergence Israel
+bamboohr	dbil	IL	dbil
+bamboohr	evergreenfinance	IL	Evergreen Finance
+bamboohr	eybna	IL	Eybna
+bamboohr	firm	-	firm
+bamboohr	flolive	IL	Flo Live
+bamboohr	glassesusa	IL	glassesusa
+bamboohr	israaid	-	IsraAID
+bamboohr	jewishnewssyndicate	IL	JNS
+bamboohr	kodem	IL	Kodem
+bamboohr	lema	IL	lema
+bamboohr	lts	IL	LTS DT
+bamboohr	miggo	IL	Miggo Security
+bamboohr	nbn	IL	Nbn
+bamboohr	nilus	US	Nilus
+bamboohr	novetus	US	Novetus Engineering
+bamboohr	particle	IL	Particle
+bamboohr	r2net	IL	R2Net
+bamboohr	rapaport	-	Rapaport
+bamboohr	realsense	IL	RealSense, Inc.
+bamboohr	solitics	IL	solitics
+bamboohr	splitit	-	splitit
+bamboohr	starbird	IL	Starbird
+bamboohr	vayyar	IL	Vayyar
+bamboohr	vistairhr	-	Comply365
+bamboohr	wbais	IL	WBAIS
+bamboohr	wisor	IL	Wisor
+breezy	citybook	IL	Citybook Services LTD
+breezy	dropit	IL	Dropit Shopping
+breezy	eni-one-ltd	CY	ENI-ONE.LTD
+breezy	manyone	US	Manyone
+breezy	ourbond	-	Our Bond
+breezy	sync-me	IL	Sync.ME
+comeet	365scores%2FB3.006	IL	365scores
+comeet	44ventures%2F18.001	IL	44 ventures
+comeet	8fig%2F08.004	IL	8fig
+comeet	a_security%2FEA.007	US	A Security
+comeet	abovesecurity%2FFA.00D	IL	Above Security
+comeet	abra_rnd%2F15.007	IL	abra
+comeet	activefence%2FD5.005	IL	Alice
+comeet	adaptive6%2FAA.000	-	Adaptive6
+comeet	agora%2F08.007	IL	Agora
+comeet	ai21%2FE6.001	IL	AI21
+comeet	airobotics%2FAA.005	IL	Airobotics
+comeet	aitan%2FFA.006	IL	AITAN
+comeet	aitechsystems%2F88.004	-	Aitech
+comeet	aka_food%2F79.00D	IL	AKA Food
+comeet	akeyless%2F27.006	IL	Akeyless
+comeet	algosec%2F71.006	-	AlgoSec
+comeet	allbetter%2FF8.00E	IL	Better
+comeet	allcloud%2F71.008	-	AllCloud
+comeet	allied-universal-em%2FC2.00D	IL	Allied Universal Electronic Monitoring
+comeet	almalasers%2F67.006	US	Alma Lasers
+comeet	altair_semiconductor%2F88.003	IL	Altair Semiconductor
+comeet	anchorfintech%2F87.00D	-	Anchor Fintech
+comeet	anecdotes%2FF9.00B	US	anecdotes
+comeet	anyword%2F30.00B	IL	Anyword
+comeet	appdome%2FE6.005	-	Appdome
+comeet	applift%2F39.00A	IL	Applift
+comeet	appsforce%2F09.00C	IL	Appsforce
+comeet	appstock%2FDA.003	IL	Appstock
+comeet	aquasec%2F91.001	IL	Aqua Security
+comeet	arbe%2FC6.001	IL	Arbe
+comeet	arito%2FF9.00A	IL	Arito
+comeet	arpeely%2F57.001	IL	Arpeely
+comeet	artlist%2F85.003	-	Artlist
+comeet	asiotechnologies%2F7B.002	IL	Asio Technologies
+comeet	astelia%2F3B.003	US	Astelia
+comeet	atera%2F63.00B	US	Atera
+comeet	audiocodes%2F85.004	-	AudioCodes
+comeet	autobrains%2F57.004	DE	Autobrains Technologies
+comeet	automatit%2F26.003	-	Automat-it
+comeet	bagirasystems%2F47.006	IL	Bagira
+comeet	balance%2F67.008	-	Balance
+comeet	betshemeshengines%2F1A.002	IL	Bet Shemesh Engines
+comeet	bigabid%2FA4.003	IL	Bigabid
+comeet	biocatch%2F03.00E	IL	BioCatch
+comeet	biolojicdesign%2F7B.006	IL	Biolojic Design
+comeet	birdaero%2F97.006	IL	BIRD Aerosystems
+comeet	blinkops%2FC7.004	US	BlinkOps
+comeet	blockaid%2F69.00B	-	Blockaid
+comeet	bluewhite%2FD5.00D	IL	Bluewhite
+comeet	boaideas%2FEA.009	IL	BOA Ideas
+comeet	bondsports%2FF7.009	US	Bond Sports
+comeet	bridgewise%2FF9.009	-	Bridgewise
+comeet	brightdata%2F88.007	-	Bright Data
+comeet	btbisrael%2F78.00B	IL	Be The Bank
+comeet	buildots%2F36.004	-	Buildots
+comeet	bulls_media%2FF9.007	-	Bulls Media
+comeet	buyme%2FB2.008	IL	BUYME
+comeet	cardosystems%2FF2.003	IL	Cardo Systems
+comeet	cellebrite%2FC3.00F	-	Cellebrite
+comeet	cgen%2FD9.00E	IL	Compugen
+comeet	cglms%2F69.003	IL	Colmex
+comeet	checkmarx%2FC0.008	-	Checkmarx
+comeet	cheq%2F65.005	-	CHEQ
+comeet	claroty%2FF2.004	-	Claroty
+comeet	classiq%2FF7.008	-	Classiq
+comeet	clinch%2F42.007	US	Clinch
+comeet	clover_security%2F7A.00A	IL	Clover Security
+comeet	codevalue%2F81.009	IL	CodeValue
+comeet	cognyte%2FF2.009	-	Cognyte
+comeet	comm-it%2F76.008	-	CommIT
+comeet	commbox%2F0A.001	IL	Commbox
+comeet	coralogix%2F06.004	US	Coralogix
+comeet	crazylabs%2F32.00E	MK	CrazyLabs
+comeet	crossriver%2FC7.00F	IL	Cross River
+comeet	ctera%2FA0.003	IL	CTERA
+comeet	cyberillium%2F58.004	IL	Cyberillium
+comeet	cycode%2FA8.00D	-	Cycode
+comeet	cyera%2F17.008	US	Cyera
+comeet	cymotive%2FF1.008	IL	Cymotive
+comeet	cynet%2F33.00D	-	Cynet
+comeet	cyolo%2FF5.005	-	Cyolo
+comeet	daisy%2F67.002	US	Daisy
+comeet	dbank%2FF8.004	IL	Discount Bank
+comeet	dealhub%2F86.005	IL	DealHub
+comeet	deloitte%2FF7.00B	IL	Deloitte
+comeet	deltagalil%2F78.000	US	Delta Galil Industries
+comeet	directeam%2F29.008	IL	Directeam
+comeet	dotcompliance%2F89.00D	CA	Dot Compliance
+comeet	draftt%2F3A.00F	IL	Draftt
+comeet	dreamgroup%2F99.002	IL	Dream
+comeet	drivenets%2F72.006	IL	DRIVENETS
+comeet	dustphotonics%2F05.00B	-	Dustphotonics
+comeet	duve%2F58.00D	IL	DUVE
+comeet	earnix%2F93.00B	-	Earnix
+comeet	easy%2FB5.001	IL	Easy
+comeet	easysend%2FD5.009	IL	EasySend
+comeet	econergytech%2F88.00D	-	Econergy Tech
+comeet	eitanmedical%2FC6.00F	IL	Eitan Medical
+comeet	elsight%2FB9.006	IL	Elsight
+comeet	enercon%2FA4.00D	IL	Enercon Technologies Group
+comeet	enlightenergy%2F99.006	-	Enlight
+comeet	esh%2F87.003	IL	esh
+comeet	evinced%2F28.000	IL	Evinced
+comeet	exco%2FF0.005	US	EX.CO
+comeet	exodigo%2F89.005	-	Exodigo
+comeet	factify%2FA9.00F	IL	Factify
+comeet	fetcherr%2F68.006	-	Fetcherr
+comeet	figsecurity%2F0B.003	IL	Fig Security
+comeet	final%2FC0.009	IL	Final
+comeet	finbounce%2FE9.00C	US	Bounce AI
+comeet	finubit%2FA9.002	IL	Finubit
+comeet	fiverr%2F60.002	IL	Fiverr
+comeet	fivesigma%2F07.008	-	Five Sigma
+comeet	flexor%2FF9.006	IL	Flexor Technology
+comeet	flo_optics%2FEA.00E	IL	Flo-Optics
+comeet	fluenttech%2FE5.00E	-	Fluent Trade Technologies
+comeet	flytrex%2F77.003	US	Flytrex
+comeet	foresightauto%2F13.000	IL	Foresight Automotive
+comeet	forsightrobotics%2FE9.008	IL	ForSight Robotics
+comeet	framesecurity%2FFA.002	US	Frame Security
+comeet	freightos%2FF0.000	-	Freightos
+comeet	friends%2F81.00F	IL	Friends
+comeet	FrontStory%2F04.008	IL	FrontStory
+comeet	fullpath%2F54.002	IL	Fullpath
+comeet	g2risksolutions%2FC9.003	IL	G2 Risk Solutions
+comeet	gainencore_ai%2F0B.00C	US	Encore AI
+comeet	gambit_security%2FBA.00E	US	Gambit Security
+comeet	genpact%2FB9.008	IL	Genpact
+comeet	gett%2FA0.002	IL	Gett
+comeet	gilat%2F39.005	PE	Gilat
+comeet	gini-apps%2F66.000	IL	Gini Apps
+comeet	gloat%2FE5.000	IL	Gloat
+comeet	global-e%2F62.002	-	Global-e
+comeet	grain%2F4A.000	IL	Grain
+comeet	groundcover%2F88.008	-	groundcover
+comeet	groveventures%2F5A.002	IL	Grove Ventures
+comeet	guardio%2F57.000	IL	Guardio
+comeet	guesty%2F10.000	-	Guesty
+comeet	guideline%2F89.009	IL	Guideline
+comeet	helfy%2F3A.008	IL	Helfy
+comeet	hyperguest%2F09.00B	-	HyperGuest
+comeet	hypernative%2F8A.00E	-	Hypernative
+comeet	hyro%2FB9.00A	US	Hyro
+comeet	ilyon%2F42.00A	-	Ilyon
+comeet	imagen-ai%2F78.00F	IL	Imagen
+comeet	imagene-ai%2FD7.000	-	Imagene AI
+comeet	imagry%2FB7.00F	US	Imagry
+comeet	immunai%2F37.009	-	Immunai
+comeet	incredibuild%2F66.00F	IL	Incredibuild
+comeet	infinidat%2FD6.003	-	INFINIDAT
+comeet	inmanage%2Fb7.006	IL	inManage
+comeet	inmanage%2FB7.006	IL	inManage
+comeet	innoviz%2F52.004	IL	Innoviz Technologies
+comeet	insightec%2F4A.004	US	Insightec
+comeet	integritylabs%2F43.009	IL	Integrity Labs
+comeet	investing%2F42.002	IL	Investing
+comeet	ionix%2F08.003	-	IONIX
+comeet	ironscales%2F1A.007	IL	IRONSCALES
+comeet	island%2F09.00A	IL	Island
+comeet	israeltechguard%2F29.009	IL	Israel Tech Guard
+comeet	ivix%2F09.002	IL	Ivix
+comeet	jafi%2FC8.008	IL	The Jewish Agency for Israel
+comeet	jazz%2F6A.009	US	Jazz
+comeet	JDC%2FF3.004	IL	JDC
+comeet	jether-energy%2F87.001	IL	Jether Energy Research
+comeet	joinattil%2F38.00A	IL	AT&T Israel
+comeet	k2view%2FD5.000	US	K2view
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	kelatechnologies%2F2A.007	-	Kela Technologies
+comeet	kendago%2F49.00E	IL	Kendago
+comeet	keshet%2F26.009	IL	Keshet media group
+comeet	komodor%2F96.005	IL	Komodor
+comeet	lab42%2F58.001	IL	Lab42
+comeet	landacorp%2FA4.000	-	Landa Corporation
+comeet	lemalabs%2FEA.001	IL	Lema AI
+comeet	leverate%2F02.004	-	Leverate
+comeet	linxsecurity%2F99.00C	US	Linx Security
+comeet	liveu%2F90.00C	US	LiveU
+comeet	localize%2F33.00F	IL	Madlan
+comeet	lsports%2F26.002	IL	LSports
+comeet	lumen%2F1A.00E	IL	Lumen
+comeet	lumenis%2FA1.00C	IL	Lumenis
+comeet	lumus%2F62.00F	IL	Lumus
+comeet	maelyscosmetics%2F68.002	US	MAËLYS
+comeet	magalsolutions%2F7A.005	IL	Magal Solutions
+comeet	majesticlabs%2FAA.004	US	Majestic Labs
+comeet	mami%2FBA.008	IL	Mami
+comeet	maoz_il%2F19.00C	IL	Maoz
+comeet	masterschool%2F57.005	IL	Masterschool
+comeet	max_security%2F2B.004	IN	MAX Security Solutions
+comeet	maytronics%2FE3.008	IL	Maytronics
+comeet	mayven%2F0B.002	IL	Mayven
+comeet	mdclone%2F66.004	-	MDClone
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	medone%2F58.006	IL	MedOne
+comeet	megoafek%2F7A.003	IL	Mego Afek
+comeet	mentee_robotics%2F6A.002	IL	Mentee Robotics
+comeet	mindsecurity%2F4A.00D	IL	Mind Security Inc.
+comeet	minimus%2F19.00B	IL	Minimus
+comeet	minute%2F45.00A	IL	Minute
+comeet	mitiga%2F26.00B	US	Mitiga
+comeet	mize%2F88.000	IL	Mize
+comeet	moonshot%2F87.005	IL	Moonshot
+comeet	moovit%2F63.007	IL	Moovit
+comeet	morphisec%2F65.00C	-	Morphisec
+comeet	mprest%2F38.005	IL	mPrest
+comeet	nagish%2FD8.007	-	Rylo
+comeet	nanox%2F43.00F	IL	Nanox
+comeet	native%2F5A.00A	IL	Native
+comeet	naturalint%2F71.001	IL	Natural Intelligence
+comeet	navina%2FE6.00C	IL	Navina
+comeet	nayax%2F13.009	-	Nayax
+comeet	newcore%2F4B.00D	IL	NewCore
+comeet	nextsilicon%2F18.007	IL	NextSilicon
+comeet	nextta%2F5A.006	-	NextTA
+comeet	nimbleway%2F09.00F	US	NimbleWay
+comeet	noma_security%2F3A.005	IL	Noma Security
+comeet	nominal%2FE8.003	US	Nominal
+comeet	notch%2FCA.003	US	Notch
+comeet	notraffic%2F1A.00F	US	NoTraffic
+comeet	nova%2FA5.007	-	Nova Ltd.
+comeet	nuvoton%2F51.00F	IL	Nuvoton
+comeet	nymhealth%2F46.005	IL	Nym Health
+comeet	okoora%2F85.00C	IL	Okoora
+comeet	oligosecurity%2F5A.00B	IL	Oligo Security
+comeet	onezerobank%2F36.00A	IL	ONE ZERO Digital Bank
+comeet	onyxsecurity%2FBA.005	US	Onyx Security
+comeet	optibus%2FD1.00C	-	Optibus
+comeet	orbit_communication_systems%2F2B.008	IL	Orbit Communication Systems
+comeet	orca-ai%2F86.003	SG	Orca-AI
+comeet	Orca-AI%2F86.003	IL	Orca-AI
+comeet	oriient%2FEA.005	IL	Oriient
+comeet	Orpak%2F65.001	IL	Orpak
+comeet	ourcrowd%2FD3.00A	IL	OurCrowd
+comeet	overwolf%2FB1.001	IL	Overwolf
+comeet	ox_security%2FF8.006	-	OX Security
+comeet	pango%2F59.002	IL	Pango
+comeet	panorays%2F97.00D	-	Panorays
+comeet	papayagaming%2F46.00B	IL	PAPAYA
+comeet	papayaglobal%2F16.005	-	Papaya Global
+comeet	paragon%2F76.006	IL	Paragon
+comeet	passportcard%2F92.00A	IL	Passportcard
+comeet	pazu%2F67.001	IL	Pazu
+comeet	penlink%2FE5.002	US	penlink
+comeet	pentera%2FC5.00D	-	Pentera
+comeet	personetics%2F83.00A	IL	Personetics
+comeet	pi-cardia%2FA5.00B	IL	PI-Cardia
+comeet	pixelsight%2F7B.00E	IL	Pixel sight
+comeet	plainid%2FC4.00C	IL	PlainID
+comeet	port%2F59.004	US	Port
+comeet	protai%2F98.003	IL	Protai
+comeet	proteantecs%2FD5.00E	IL	proteanTecs
+comeet	qedma%2F7A.006	IL	Qedma
+comeet	qodo%2FB8.00B	US	Qodo
+comeet	qualityscore%2F94.002	IL	Quality Score
+comeet	quantummachines%2FD6.000	-	Quantum Machines
+comeet	quicklizard%2FC9.004	IL	Quicklizard
+comeet	rapyd%2F73.00E	-	Rapyd
+comeet	razorlabs%2FA5.002	-	Razor Labs
+comeet	realplay%2F9A.003	IL	Realplay
+comeet	reflectiz%2FCA.008	US	Reflectiz
+comeet	regulus%2F9A.00D	IL	Regulus
+comeet	remedio%2FCA.000	US	Remedio
+comeet	riverside%2F66.009	-	Riverside
+comeet	rounds%2F59.005	IL	Rounds
+comeet	samsung%2FD4.005	IL	Samsung Research and Development Center Israel
+comeet	saymine%2F39.003	US	Mine
+comeet	scaleops%2F99.003	IL	ScaleOps
+comeet	scylladb%2FE4.006	-	ScyllaDB
+comeet	scytale%2F2A.009	-	Scytale
+comeet	sedric%2F0A.00F	IL	Sedric.ai
+comeet	seekingalpha%2F46.006	-	Seeking Alpha
+comeet	seemplicity%2F67.00D	US	Seemplicity Security
+comeet	senai%2FCA.004	-	SENAI
+comeet	sentra%2F87.00B	-	Sentra
+comeet	sett%2F4A.00B	IL	Sett
+comeet	shieldfc%2FA5.00E	US	Shield
+comeet	shortical%2F3B.00A	IL	Shortical
+comeet	shva%2F1B.007	IL	Shva
+comeet	silverfort%2F54.007	-	Silverfort
+comeet	skai%2F22.00A	US	Skai
+comeet	skanarobotics%2F5B.007	IL	Skana Robotics
+comeet	skapion%2F2B.00F	IL	Skapion
+comeet	smart-shooter%2F0B.00A	IL	Smart-shooter
+comeet	sodastream%2F40.008	IL	SodaStream
+comeet	solaredge%2F71.00A	IN	SolarEdge
+comeet	soliduslabs%2FE6.007	-	Solidus Labs
+comeet	spines%2F2B.001	-	Spines
+comeet	stampli%2FF6.007	US	Stampli
+comeet	sunbit%2F37.001	US	Sunbit
+comeet	sunflower%2FAA.009	IL	Sunflower
+comeet	supercom%2F46.00A	IL	Supercom
+comeet	superplay%2F28.003	IL	SuperPlay
+comeet	surecomp%2F24.00E	-	Surecomp
+comeet	sygnia%2F78.00A	-	Sygnia
+comeet	sysaid%2F43.00A	CA	SysAid Technologies
+comeet	tailormed%2FE5.009	US	TailorMed
+comeet	talentco%2F36.005	-	Talent.co
+comeet	tango%2FB7.007	PL	Tango
+comeet	team8%2F61.003	IL	Team8
+comeet	tenengroup%2F93.00C	-	Tenengroup Ltd.
+comeet	terrasecurity%2F1B.006	-	Terra Security
+comeet	thetaray%2F72.00F	-	Thetaray
+comeet	toka%2F46.00D	IL	Toka
+comeet	topgummiceuticals%2FE9.00A	IL	TopGum
+comeet	travelbooster%2F37.00B	IL	Travel Booster
+comeet	trieye%2FA6.00E	IL	TriEye
+comeet	trigo%2FA6.005	IL	Trigo
+comeet	trivago%2F76.001	PL	Trivago
+comeet	trullion%2F07.000	-	Trullion
+comeet	truvid%2F4A.00E	IL	Truvid
+comeet	tufin%2FA1.00B	-	Tufin
+comeet	ultra%2FE3.004	IL	Ultra
+comeet	uppro%2F18.003	-	U.P.PRO
+comeet	upstream%2FE4.003	IL	Upstream Security
+comeet	upwind%2F49.004	-	Upwind Security
+comeet	utila%2FD9.00F	IL	Utila
+comeet	uveye%2F92.00F	US	UVeye
+comeet	variant%2F3B.00B	-	Variant
+comeet	vastdata%2F43.001	US	VAST Data
+comeet	vectoriousmedtech%2F68.003	IL	Vectorious Medical Technologies Ltd
+comeet	vega%2FC9.009	US	Vega
+comeet	venasecurity%2F89.00B	IL	Nagomi Security
+comeet	venice%2FCA.009	US	Venice
+comeet	vetric%2FA9.009	-	Vetric
+comeet	vi%2FB1.002	US	Vi
+comeet	viber%2F04.002	-	Viber
+comeet	voyantis%2F86.00B	US	Voyantis
+comeet	vpgsensors%2FC8.009	US	Vishay Precision Group
+comeet	waysecurity%2F2B.007	IL	Way Security
+comeet	weankor%2FC6.008	IL	We Ankor
+comeet	webselenese%2F84.005	IL	Webselenese
+comeet	webz%2FD9.00C	IL	Webz.io
+comeet	weski%2FF8.00C	IL	WeSki
+comeet	wiliot%2FF6.003	-	Wiliot
+comeet	withfaye%2F87.00A	US	Faye
+comeet	workiz%2FF6.006	-	Workiz
+comeet	wsc-sports%2F93.007	IL	WSC Sports
+comeet	xsightlabs%2F46.00C	IL	Xsight Labs
+comeet	xtend%2F85.00A	US	XTEND
+comeet	youappi%2FC9.00B	-	Youappi
+comeet	yourcompany%2F80.003	-	Spark Hire Recruit Jobs | Spark Hire Recruit - Collaborative Recruiting
+comeet	zencity%2F56.00B	IL	Zencity
+comeet	zenity%2F19.000	US	Zenity
+comeet	zeronetworks%2F39.00F	IL	Zero Networks
+comeet	zeroport%2F7A.00E	IL	Zeroport
+comeet	zesty%2F06.000	-	Zesty
+comeet	zim%2F72.008	-	ZIM
+comeet	zipher%2F4B.00C	-	Zipher
+comeet	zyg%2FDA.006	IL	ZyG
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	accessibe	-	accessiBe
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	aligned	IL	Aligned
 greenhouse	apiiro	IL	Apiiro
 greenhouse	appsflyer	-	AppsFlyer
@@ -57,8 +442,6 @@ greenhouse	blackduck	-	Black Duck Software, Inc.
 greenhouse	bloxstaking	IL	SSV Labs
 greenhouse	bluevineisrael	IL	Bluevine - Israel
 greenhouse	boomilp	-	Boomi
-greenhouse	brainpop	US	BrainPOP
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
 greenhouse	catonetworks	-	Cato Networks
@@ -73,10 +456,9 @@ greenhouse	cymulate	-	Cymulate
 greenhouse	databricks	US	Databricks
 greenhouse	datadog	US	Datadog
 greenhouse	dataflowsecurity	IL	Dataflow Security
-greenhouse	datarails	IL	Datarails
+greenhouse	datarails	-	Datarails
 greenhouse	daylightsecurity	US	Daylight Security
 greenhouse	descope	US	Descope
-greenhouse	doitintl	-	DoiT
 greenhouse	drweng	-	DRW
 greenhouse	duda	IL	Duda
 greenhouse	e2openllc	-	e2open
@@ -131,8 +513,9 @@ greenhouse	onapsis	-	Onapsis
 greenhouse	onestream	US	OneStream
 greenhouse	opswat	-	OPSWAT
 greenhouse	optimove	-	Optimove
-greenhouse	orcasecurity	-	Orca Security
-greenhouse	orioncscybersecurityltd	IL	ORION Security
+greenhouse	orcasecurity	US	Orca Security
+greenhouse	orioncscybersecurityltd	-	ORION Security
+greenhouse	outlookamusements	IL	Outlook Amusements
 greenhouse	pagayais	IL	Pagaya Israel
 greenhouse	partnerize	US	Partnerize
 greenhouse	payoneer	-	Payoneer
@@ -194,6 +577,23 @@ greenhouse	woltisrael	IL	Wolt - Hebrew
 greenhouse	worldquant	-	WorldQuant
 greenhouse	yotpo	-	Yotpo
 greenhouse	zscaler	-	Zscaler
+jazzhr	amadaseniorcarenorthshore	US	Amada Senior Care NorthShore
+jazzhr	assuredallies	IL	Assured Allies
+jazzhr	canarytelehealth	IL	Canary Telehealth
+jazzhr	gammaphibeta	-	Gamma Phi Beta
+jazzhr	healthforce	-	Healthforce
+jazzhr	ilsos	US	Illinois Secretary of State
+jazzhr	kelcoindustries	IL	Kelco Industries
+jazzhr	linderlakecorporation	-	Linderlake Corporation
+jazzhr	ltclanguagesolutions	US	LTC Language Solutions
+jazzhr	lutheranlifecommunities	US	Lutheran Life Communities
+jazzhr	myinterview	-	myInterview
+jazzhr	pacificadvisoryservice	US	Pacific Advisory Service
+jazzhr	questar	IL	Questar Auto Technologies
+jazzhr	roadranger	US	Road Ranger LLC
+jazzhr	saltworkstech	CA	Saltworks Technologies
+jazzhr	sepire	US	Sepire
+jazzhr	tecowestinghouse	US	TECO Westinghouse
 lever	biocatch	-	BioCatch
 lever	cloudinary	-	Cloudinary
 lever	controlup	US	ControlUp
@@ -255,6 +655,35 @@ manatal	yozmatech-2	IL	YozmaTech
 personio	depoly	IL	Depoly
 personio	package-ai	IL	Package.AI
 personio	sungrow-emea	-	Sungrow Europe
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.exyte.net%2Fglobal%2Fen	-	Exyte
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.justeattakeaway.com%2Fglobal%2Fen	-	Just Eat Takeaway.com
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.opentext.com%2Fus%2Fen	-	OpenText
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.scopely.com%2Fus%2Fen	-	Scopely
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+pinpoint	dazn	-	DAZN
+pinpoint	helpr	US	Helpr
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	togethergroup	US	Together Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	utilitiesone	US	Utilities One
+pinpoint	wearehuman8	-	Human8
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	applitools	IL	Applitools
 recruitee	eworgmbh	-	EWOR GmbH
@@ -263,15 +692,37 @@ recruitee	ontarget	-	OnTarget Communications
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	techbizglobal	-	TechBiz Global GmbH
 recruitee	tgs	-	TransPerfect
+successfactors	apply.careers.dynatrace.com	-	DynatraceLLC
+successfactors	aspirebake	US	Dycom Industries
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	danfossas	-	Danfoss A/S
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	hyundaiautP2	US	HYUNDAI Translead Inc
+successfactors	ICLPROD	-	ICL Group
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.caf.net	-	CONSTRUCCIONES Y AUXILIAR DE FERROCARRILES
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	novocurein	US	Novocure Inc
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	opportunities.lamresearch.com	-	Lam Research
+successfactors	ormatsyste	US	Ormat Careers
+successfactors	triviumpac	US	Trivium Packaging Career Site
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	hrplus-1669824102	IL	AGILINA
 teamtailor	infotreeglobalsolutions	PL	Infotree Global Solutions
 teamtailor	knaufgroup	-	Knauf Group
-teamtailor	nexar-1702298813	JP	Empiric Earth
+teamtailor	nexar-1702298813	-	Empiric Earth
 teamtailor	orbia-orbia-building-infrastructure-wavin	-	Orbia
 teamtailor	sinclair	-	Sinclair
 teamtailor	techsee	IL	TechSee
-workable	allucent	-	Allucent
 workable	autofleet	IL	Autofleet
 workable	cloudshare	US	CloudShare
 workable	cxg	-	CXG
@@ -284,3 +735,14 @@ workable	real-dev-inc	IL	REAL DEV INC
 workable	regatta-3	IL	Regatta
 workable	tat-technologies-ltd	US	TAT Technologies Ltd
 workable	tomax	IL	Tomax Think Academy
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	eprfireworks.zohorecruit.com	IL	EPR FireWorks
+zoho	eurolaser-tech.zohorecruit.in	NL	Eurolaser Technologies
+zoho	harrisonconsultingsolutions.zohorecruit.com	US	Harrison Consulting Solutions
+zoho	itbmgroup.zohorecruit.eu	XK	ITBM LLC
+zoho	oximio.zohorecruit.eu	-	oximio
+zoho	pangaea-inc.zohorecruit.com	US	Pangaea, Inc.
+zoho	rmgtalent.zohorecruit.com	-	RMG Talent
+zoho	vandey.zohorecruit.in	IN	Vandey Global Services
+zoho	wigbox.zohorecruit.com	IL	WIGBOX Ltd
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

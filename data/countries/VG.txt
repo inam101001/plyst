@@ -1,9 +1,22 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	agc	VG	agc
+bamboohr	bvifsc	VG	BVI Financial Services Commission
+bamboohr	campbellslegal	-	Campbells
+bamboohr	hlscc	VG	H. Lavity Stoutt Community College
+bamboohr	kroll	-	Kroll
+bamboohr	nationalbank	VG	National Bank of the Virgin Islands
+bamboohr	vicb	VG	vicb
+breezy	hamilton-recruitment	BM	Hamilton Recruitment
+jazzhr	aerialgroup	VG	The Aerial, BVI
 manatal	assetara-limited	-	Assetara Limited
 manatal	effortless-travel-solutions-ets	US	Effortless travel solutions ETS
 manatal	getaway-travel-agency	US	Getaway Travel Agency
 manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 manatal	true-adventure-travel	US	True Adventure Travel
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
 recruitee	boldergroup	-	Bolder Group
+successfactors	careers	-	Associated British Ports P
+successfactors	jobs	-	Aebi Schmidt Group
+zoho	incrediblepeople.zohorecruit.com	TT	Incredible People Resources Ltd.

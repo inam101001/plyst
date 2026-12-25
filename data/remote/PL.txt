@@ -55,7 +55,7 @@ ashby	GR8-TECH	-	GR8_TECH
 ashby	gridwise	US	Gridwise
 ashby	gt-hq	UA	GT
 ashby	hercules	-	Hercules
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hirehire	GB	hirehire
 ashby	horizon3ai	US	Horizon3 AI
 ashby	hostinger	LT	Hostinger
@@ -104,6 +104,7 @@ ashby	optro	-	Optro
 ashby	oviva	CH	Oviva
 ashby	parker	US	Parker Group Inc
 ashby	patrianna	-	Patrianna
+ashby	paymentology	-	Paymentology
 ashby	Payward	US	Payward
 ashby	pencil	-	Pencil
 ashby	percona	-	Percona
@@ -143,7 +144,7 @@ ashby	squads	-	Squads
 ashby	supabase	US	Supabase
 ashby	surfshark	LT	Surfshark
 ashby	swap	GB	Swap
-ashby	swarmer	UA	Swarmer
+ashby	swarmer	-	Swarmer
 ashby	techtorch	-	Techtorch
 ashby	tentens-tech	UA	TENTENS Tech
 ashby	testgorilla	-	TestGorilla
@@ -175,13 +176,63 @@ ashby	Zable	GB	Zable
 ashby	znanylekarz	PL	ZnanyLekarz
 ashby	zowie	PL	Zowie
 ashby	zuru	NZ	ZURU
-greenhouse	541	GB	Form3 (via Otta)
+bamboohr	alcor	UA	Alcor
+breezy	allcares	-	All Cares
+breezy	alphanumeric-systems	-	Alphanumeric Systems
+breezy	boldare	PL	Boldare
+breezy	codeminders	PL	Codeminders
+breezy	commerzbank-poland	PL	Commerzbank AG – Poland
+breezy	cvedia	-	CVEDIA
+breezy	ehvert-engineering-inc	UA	Ehvert Engineering a Salas O'Brien company
+breezy	erbis	PL	Erbis Inc.
+breezy	herocoders	PL	HeroCoders Sp. z o.o., PL5833433174
+breezy	lite-e-commerce	PL	Lite e-Commerce
+breezy	plan-left-llc	-	Plan Left
+breezy	reach-digital	-	Reach Digital
+breezy	sd-solutions	PL	SD Solutions
+breezy	talentc	UA	talentC
+breezy	uvation	-	Uvation
+breezy	vald	-	VALD
+breezy	voyagu	PL	Voyagu
+breezy	yiyienglish	-	YiYiEnglish
+comeet	altair_semiconductor%2F88.003	IL	Altair Semiconductor
+comeet	capslock%2F59.001	-	CapsLock
+comeet	claroty%2FF2.004	-	Claroty
+comeet	classiq%2FF7.008	-	Classiq
+comeet	comm-it%2F76.008	-	CommIT
+comeet	cyolo%2FF5.005	-	Cyolo
+comeet	enlightenergy%2F99.006	-	Enlight
+comeet	eteacher%2FE2.002	-	eTeacher Group
+comeet	fluenttech%2FE5.00E	-	Fluent Trade Technologies
+comeet	halon%2FB5.00E	US	Halon
+comeet	innovaderm%2F15.003	-	Indero
+comeet	landacorp%2FA4.000	-	Landa Corporation
+comeet	ledgebrook%2Fd9.006	PL	Ledgebrook
+comeet	ledgebrook%2FD9.006	US	Ledgebrook
+comeet	lsports%2F26.002	IL	LSports
+comeet	medvidi%2F2A.003	US	Medvidi
+comeet	metalbear%2F8A.002	-	MetalBear
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
+comeet	ox_security%2FF8.006	-	OX Security
+comeet	riverside%2F66.009	-	Riverside
+comeet	rounds%2F59.005	IL	Rounds
+comeet	seekingalpha%2F46.006	-	Seeking Alpha
+comeet	tripleten%2F98.008	-	TripleTen
+comeet	trivago%2F76.001	PL	Trivago
+comeet	utila%2FD9.00F	IL	Utila
+comeet	vega%2FC9.009	US	Vega
+comeet	vhive%2F08.002	-	vHive
+comeet	viber%2F04.002	-	Viber
+comeet	webbing%2F46.00E	-	Webbing
+comeet	yourcompany%2F80.003	-	Spark Hire Recruit Jobs | Spark Hire Recruit - Collaborative Recruiting
+greenhouse	541	-	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affirm	-	Affirm
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	aura798	US	Aura
@@ -190,6 +241,7 @@ greenhouse	bitmovin	US	Bitmovin
 greenhouse	boosta	UA	Boosta
 greenhouse	bybit	-	Bybit
 greenhouse	calif	US	Calif
+greenhouse	canonical	-	Canonical
 greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
 greenhouse	colabsoftware	US	CoLab Software
@@ -205,13 +257,13 @@ greenhouse	ecosio	AT	ecosio
 greenhouse	edb	-	EDB
 greenhouse	eh2	US	Electric Hydrogen
 greenhouse	emnify	DE	emnify
-greenhouse	ensono	IN	Ensono
+greenhouse	ensono	-	Ensono
 greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	extrahopnetworks	US	ExtraHop
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	finom	-	Finom
 greenhouse	fluxon	-	Fluxon
-greenhouse	form3	GB	Form3 - External
+greenhouse	form3	-	Form3 - External
 greenhouse	genscript	US	GenScript/ProBio
 greenhouse	gitlab	-	GitLab
 greenhouse	globalizationpartners	-	G-P
@@ -237,14 +289,17 @@ greenhouse	mozilla	-	Mozilla
 greenhouse	nearai	-	Near AI
 greenhouse	nebius	-	Nebius
 greenhouse	nuitee	-	Nuitée
+greenhouse	ojin	-	Ojin
 greenhouse	okx	-	OKX
 greenhouse	ora	US	Ora
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	pawapay	-	PawaPay
 greenhouse	payoneer	-	Payoneer
 greenhouse	peakdesign	-	Peak Design
 greenhouse	pfm	-	Precision for Medicine
 greenhouse	picarroinc	US	Picarro, Inc
 greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	probio	US	ProBio
 greenhouse	protonai	US	Proton.ai
 greenhouse	pubnub	PL	PubNub
 greenhouse	rapidsos	US	RapidSOS
@@ -272,6 +327,7 @@ greenhouse	valtech	-	Valtech
 greenhouse	vaynermedia	-	VaynerMedia LLC
 greenhouse	veeamsoftware	-	Veeam Software
 greenhouse	veramed	IN	Veramed
+greenhouse	vgw-eu	PL	VGW EU
 greenhouse	vonage	PL	Vonage
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
@@ -279,6 +335,15 @@ greenhouse	wrike	-	Wrike
 greenhouse	xntltd	-	EXANTE
 greenhouse	zencoder	-	Zencoder
 greenhouse	zenrows	-	Zenrows
+jazzhr	bambooworks	-	Bamboo Works
+jazzhr	codekeeper	-	Codekeeper
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	improvado	-	Improvado
+jazzhr	learntastic	-	Learntastic
+jazzhr	productivteam	-	Productiv Team
+jazzhr	techsoup	-	TechSoup
+jazzhr	thebarbrother	-	The Bar Brother
+jazzhr	trgintelligencerdsrl	-	TRG TECH RESEARCH GROUP Limited
 lever	adunaglobal	-	Aduna Global
 lever	aifi	PT	AiFi
 lever	airslate	PL	airSlate
@@ -290,10 +355,10 @@ lever	controlup	US	ControlUp
 lever	coupa	-	Coupa Software, Inc.
 lever	creatio	-	Creatio
 lever	distro	US	Distro
-lever	eleks	UA	Eleks
 lever	fp	PL	Future Processing
 lever	freebalance.com	-	FreeBalance
 lever	getwingapp	-	Wing Assistant
+lever	idt	US	IDT
 lever	insiderone	-	Insider One
 lever	laminarprojects	-	Laminar Projects
 lever	lingarogroup	-	Lingaro
@@ -331,6 +396,29 @@ personio	tv-development-gmbh	PL	Tradevest GmbH
 personio	veact	PL	VEACT GmbH
 personio	vodeno	PL	Vodeno
 personio	westwing	DE	Westwing
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+pinpoint	admgroup	-	adm-Indicia
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	dmchealthcare	GB	DMC Healthcare
+pinpoint	factbird	-	Factbird
+pinpoint	forterro	-	Forterro
+pinpoint	getresponse	PL	GetResponse
+pinpoint	infor	-	Infor
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	meliore	-	Meliore Foundation (FUP)
+pinpoint	oceantg	-	OneOcean Group Limited
+pinpoint	pandadoc	US	PandaDoc
+pinpoint	rubyplay	PL	RubyPlay
+pinpoint	scandiweb	-	scandiweb
+pinpoint	tabby	-	Tabby
+pinpoint	teaminternet	PL	Team Internet
+pinpoint	upway	DE	Upway
 recruitee	addepto	PL	Addepto
 recruitee	admindagency	PL	Admind
 recruitee	aegirmarine	-	AEGIR-Marine
@@ -349,7 +437,6 @@ recruitee	flyingbisons	PL	Flying Bisons
 recruitee	gravity9	PL	gravity9
 recruitee	hardrockdigital	US	Hard Rock Digital
 recruitee	heilindelectronicseurope	DE	Heilind Electronics
-recruitee	hypergenllc	-	Hypergen LLC
 recruitee	intent	PL	intent
 recruitee	jobs2	PL	SMARTWAYS SPÓŁKA Z OGRANICZONA ODPOWIEDZIALNOŚCIĄ
 recruitee	kodland	-	Kodland
@@ -376,6 +463,10 @@ recruitee	virtuslab2	PL	VirtusLab
 recruitee	withzeal	PL	Zeal
 recruitee	xfive	PL	xfive
 recruitee	ziflow	US	Ziflow
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.bauschlomb.com	US	Bausch Health US, LLC
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.newellbrands.com	US	Newell Brands Inc.
 teamtailor	appsilon-1739358905	PL	Appsilon
 teamtailor	b3consultingpoland	PL	B3 Consulting Poland
 teamtailor	bluethrone-1706091708	-	BlueThrone
@@ -414,40 +505,43 @@ teamtailor	spacelift	PL	Spacelift
 teamtailor	talentin	UA	Talentin
 teamtailor	tfscro	SE	TFS HealthScience
 teamtailor	tribebuilders	-	Tribe Wellness
-teamtailor	wsppoland	PL	WSP Polska
+teamtailor	wsppoland	PL	WSP Central Europe
 teamtailor	yokohama	-	Yokohama
 workable	360dialog-gmbh	-	360dialog GmbH
-workable	agt-group-1	GR	AGT Group
-workable	ai-acquisition	-	AI Acquisition
+workable	adfix	PL	Adfix
 workable	ajaia	US	AJAIA
 workable	alex-staff-agency-careers	-	Alex Staff Agency
 workable	avomind	-	Avomind
 workable	base-com	PL	Base.com
-workable	batgroup	-	Batgroup
+workable	batgroup	CH	Batgroup
 workable	blue-stout	-	Blue Stout
 workable	booksy-1	PL	Booksy
+workable	bystadium	IN	Stadium
 workable	carazo-enterprise-sl	-	Carazo Enterprise SL
 workable	cleeng-1	PL	Cleeng
 workable	client-accelerators	US	Client Accelerators
+workable	cloudlinux-1	JP	Cloudlinux
 workable	cloudtalk	-	Cloudtalk
 workable	covergo	-	CoverGo
 workable	crystalia-glass	-	Crystalia Glass
 workable	deblock	-	Deblock
 workable	dentons-europe	-	Dentons
-workable	devpro	-	Dev.Pro
+workable	devpro	CO	Dev.Pro
 workable	digital-control	US	Digital Control Inc.
 workable	domes-resorts	GR	Domes Resorts & Reserves
+workable	emerging-travel-group	-	Emerging Travel Group
 workable	fabulousco	-	Fabulous
 workable	flexcompute	US	Flexcompute Inc.
 workable	flosum	-	Flosum
-workable	fluentbe	PL	Fluentbe.com
+workable	fluentbe	-	Fluentbe.com
 workable	forgotten-empires	-	Forgotten Empires
 workable	getresponse	PL	GetResponse
 workable	globaldevgroup	PL	Globaldev Group
 workable	goglobal	-	GoGlobal
 workable	gomining	-	GoMining
-workable	gramian	-	Gramian Consulting Group
-workable	gypsy	PL	Gypsy Collective
+workable	gypsy	-	Gypsy Collective
+workable	hack-the-box-ltd	-	Hack The Box
+workable	hedepy	CZ	Hedepy
 workable	helprise-1	PL	Helprise
 workable	hustler-marketing	-	Hustler Marketing
 workable	huzzle	-	Huzzle
@@ -461,10 +555,10 @@ workable	laba	-	Laba Group
 workable	lbc-mortgage	US	LBC Mortgage
 workable	mercier-consultancy-group	GR	Mercier Consultancy Group
 workable	mmdsmart-ltd	BG	MMDSmart Ltd
+workable	navro	-	Navro
 workable	netguru	PL	Netguru
 workable	next-job-abroad	-	Next Job Abroad
-workable	oppizi	-	Oppizi
-workable	osa	-	Outsourcing Advantage
+workable	osa	DO	Outsourcing Advantage
 workable	oversee-1	-	Oversee
 workable	pairedrecruiting	-	Paired
 workable	pavago	-	Pavago
@@ -477,7 +571,7 @@ workable	simple-machines-3	-	Simple Machines
 workable	simply-tv	MX	Simply TV
 workable	softeta	PL	Softeta
 workable	solplanet	-	Solplanet
-workable	spd-technology	UA	SPD Technology
+workable	sonalake	-	Sonalake
 workable	sperasoft	-	Sperasoft
 workable	supportyourapp	-	SupportYourApp
 workable	sweat-pants-agency	-	Sweat Pants Agency
@@ -485,10 +579,15 @@ workable	telemedi	PL	Telemedi
 workable	ten-group	-	Ten Group
 workable	toloka-ai	US	Mindrift
 workable	trade-nation	-	Trade Nation
+workable	trinetix	AR	Trinetix
 workable	trivium	-	Trivium
 workable	unit8	-	Unit8 SA
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	volga-partners	-	Volga Partners
 workable	weekday-1	US	Weekday AI
+workable	workana-premium	-	Workana
+workable	workmotion	-	WorkMotion
 workable	xcelirate	-	Xcelirate
 workable	zyte	-	Zyte
+zoho	crimsonheightsbh.zohorecruit.com	US	Crimson Heights Behavioral Health
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

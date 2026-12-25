@@ -17,6 +17,19 @@ const FILES: [RegExp, string][] = [
   [/himalayas\.app/, "himalayas.json"],
   [/teaching-vacancies/, "teaching-vacancies.json"],
   [/taiwanjobs/, "taiwanjobs.xml"],
+  [/careers\.adnovum\.com/, "successfactors.xml"],
+  [/jobs\.bell\.ca/, "phenom.html"],
+  [/\.gupy\.io/, "gupy.html"],
+  [/\.zohorecruit\./, "zoho.html"],
+  [/\.bamboohr\.com/, "bamboohr.json"],
+  [/\.breezy\.hr/, "breezy.json"],
+  [/\.applytojob\.com/, "jazzhr.html"],
+  [/\.pinpointhq\.com/, "pinpoint.json"],
+  [/\.keka\.com/, "keka.json"],
+  [/\.zhiye\.com/, "beisen.json"],
+  [/www\.comeet\.com/, "comeet.html"],
+  [/\.myworkdayjobs\.com/, "workday.json"],
+  [/jobbank\.gc\.ca/, "jobbank.xml"],
 ];
 
 export const fixture = (file: string) => readFileSync(join(import.meta.dirname, "fixtures", file), "utf8");
@@ -29,7 +42,8 @@ export function recorded(answer: (url: string) => Partial<Reply> | undefined = (
   const net = new Net(async (url, ask) => {
     asked.push({ url, ask });
     const other = answer(url);
-    const file = FILES.find(([host]) => host.test(new URL(url).hostname))?.[1];
+    // No source here has a robots file unless a test gives it one.
+    const file = url.endsWith("/robots.txt") ? undefined : FILES.find(([host]) => host.test(new URL(url).hostname))?.[1];
     const body = other?.body ?? (file ? fixture(file) : "");
     return { status: other?.status ?? (file || other ? 200 : 404), headers: {}, body, bytes: body.length };
   }, async () => {});

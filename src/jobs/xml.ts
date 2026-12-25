@@ -1,5 +1,7 @@
 // The feeds that answer in XML are flat lists of named fields, so no XML library is needed.
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'",
+  nbsp: " ", ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", hellip: "…", bull: "•", middot: "·",
+};
 
 export const text = (value: string) =>
   value
@@ -13,3 +15,14 @@ export const all = (xml: string, name: string): string[] =>
   [...xml.matchAll(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, "g"))].map((found) => found[1]!);
 
 export const first = (xml: string, name: string): string => text(all(xml, name)[0] ?? "");
+
+/** The words of an ad given as HTML, with its paragraphs and list items on lines of their own. */
+export const plainText = (html: string) =>
+  text(
+    html
+      .replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, "")
+      .replace(/\s+/g, " ")
+      .replace(/<li\b[^>]*>/gi, "\n• ")
+      .replace(/<(br|\/p|\/div|\/h[1-6]|\/ul|\/ol|\/tr)\b[^>]*>/gi, "\n")
+      .replace(/<[^>]*>/g, ""),
+  ).replace(/[^\S\n]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();

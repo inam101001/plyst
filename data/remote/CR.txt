@@ -15,7 +15,6 @@ ashby	empirical	-	Empirical
 ashby	greenlight-workforce-solutions	-	GreenLight Workforce Solutions Inc
 ashby	jbs-dev	-	JBS Dev
 ashby	lemlist	FR	lemlist
-ashby	manifest-os	US	Manifest OS
 ashby	mimica	US	Mimica
 ashby	mobilefirst	-	The Mobile-First Company
 ashby	nexus.xyz	-	Nexus
@@ -38,17 +37,26 @@ ashby	tradeify	US	Tradeify
 ashby	wagmo	US	Wagmo
 ashby	wetravel	-	WeTravel
 ashby	whippy	IE	Whippy
+bamboohr	regroup	CR	Regroup Mass Notification
+breezy	bullfinch	-	Bullfinch Recruitment
+breezy	inallmedia-llc	SR	In All Media Inc
+breezy	inteldot	PR	Inteldot
+breezy	thefaculty	ZA	The Faculty
+breezy	yiyienglish	-	YiYiEnglish
+comeet	finch%2FDA.004	-	Finch
+comeet	halon%2FB5.00E	US	Halon
+comeet	tripleten%2F98.008	-	TripleTen
 greenhouse	6sense	US	6sense
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	acklenavenue	-	Acklen Avenue
 greenhouse	admios	-	Admios Jobs
 greenhouse	agency	-	Invisible Agency
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphalion	CO	Alphalion
 greenhouse	altisales	-	AltiSales
 greenhouse	amplemarket	US	Amplemarket
-greenhouse	bugcrowd	-	Bugcrowd
 greenhouse	bybit	-	Bybit
+greenhouse	canonical	-	Canonical
 greenhouse	cookunity	US	CookUnity
 greenhouse	cresteo	-	Cresteo
 greenhouse	customerio	-	Customer.io
@@ -69,7 +77,6 @@ greenhouse	minitab	US	Minitab
 greenhouse	nex	HK	Nex
 greenhouse	nimblegravity	US	Nimble Gravity
 greenhouse	nortal	US	Nortal
-greenhouse	okx	-	OKX
 greenhouse	ondofinance	US	Ondo Finance
 greenhouse	opswat	-	OPSWAT
 greenhouse	ora	US	Ora
@@ -86,11 +93,21 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	testlio	-	Testlio
 greenhouse	twindo	-	Twindo
 greenhouse	zscaler	-	Zscaler
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	kreatolanguagegroupllc	-	Kreato Global
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	provepartners	-	Prove Partners
 lever	bluecatnetworks	-	BlueCat
 lever	bluelightconsulting	-	Bluelight Consulting
 lever	chipping-concrete	US	TurFresh
 lever	cscgeneration-2	US	CSC Generation
 lever	getwingapp	-	Wing Assistant
+lever	ltjgroup	SV	Latin Top Jobs Group
+lever	sysdig	-	Sysdig
+personio	minut	GB	Minut
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	workbetternow	-	WorkBetterNow
 recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	primeworks	CO	PrimeWorks
@@ -98,16 +115,16 @@ teamtailor	dolead	US	Dolead
 teamtailor	gofluentjobs-1737148459	-	goFLUENT
 teamtailor	growthaccelerationpartners	CO	Growth Acceleration Partners
 teamtailor	tribebuilders	-	Tribe Wellness
+workable	bluetuskr	-	BlueTuskr
 workable	carazo-enterprise-sl	-	Carazo Enterprise SL
 workable	commercial-lending	US	World Business Lenders, LLC
 workable	covergo	-	CoverGo
 workable	cynet-corp	-	Cynet Corp
-workable	elvtrcom	-	ELVTR
 workable	goglobal	-	GoGlobal
 workable	huzzle	-	Huzzle
 workable	lago-1	PH	Lago
 workable	lawnstarter	-	LawnStarter
-workable	osa	-	Outsourcing Advantage
+workable	osa	DO	Outsourcing Advantage
 workable	pairedrecruiting	-	Paired
 workable	pavago	-	Pavago
 workable	toloka-ai	US	Mindrift

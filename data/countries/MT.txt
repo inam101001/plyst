@@ -15,11 +15,76 @@ ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
 ashby	wonderful	-	Wonderful
+bamboohr	airx	MT	AirX Charter
+bamboohr	albertamt	MT	Alberta Group
+bamboohr	alt21	-	ALT21
+bamboohr	altenar	MT	Altenar
+bamboohr	amsm	MT	AMSM
+bamboohr	andaria	MT	Andaria Financial Services Ltd
+bamboohr	atlasinsurancemalta	MT	Atlas Insurance PCC Limited
+bamboohr	atrium	MT	atrium
+bamboohr	aventogroup	MT	Avento Group
+bamboohr	bethard	MT	Bethard
+bamboohr	betstarters	PE	Starters Lab Ltd
+bamboohr	bmit	MT	BMIT Technologies
+bamboohr	brndwgn	MT	BRND WGN
+bamboohr	catenamedia	MT	Catena Operations Ltd.
+bamboohr	ccmalta	MT	Chetcuti Cauchi
+bamboohr	classoptical	MT	Class Optical
+bamboohr	comlux	AE	Comlux Aviation
+bamboohr	corriericilia	MT	Fortia International Services Limited
+bamboohr	dbgroup	MT	db Group
+bamboohr	digitainsoftware	AM	Digitain
+bamboohr	elmoinsurance	MT	Elmo Insurance
+bamboohr	eplay24	MT	E-Play24
+bamboohr	europe	-	europe
+bamboohr	evolveltd	MT	Evolve Limited
+bamboohr	exante	-	exante
+bamboohr	exient	MT	Exient
+bamboohr	financeincorporated	MT	Finance Incorporated Ltd
+bamboohr	hacksawoperations	MT	Hacksawoperations LTD
+bamboohr	hardrockcasinonl	MT	SpinCore Group
+bamboohr	homemate	MT	Homemate Co. Ltd
+bamboohr	hrnetrefer	MT	Arnold Media Ltd trading as NetRefer
+bamboohr	hudson	MT	Hudson Holdings Limited
+bamboohr	igamingidol	MT	iGaming Idol
+bamboohr	igroup	MT	igroup
+bamboohr	inspirefoundation	MT	Inspire
+bamboohr	intercomp	MT	Intercomp Marketing Ltd
+bamboohr	internetvikings	MT	Internet Vikings
+bamboohr	ivamediagroup	MT	Iva Media Group
+bamboohr	joigaming	MT	Joi Gaming Ltd
+bamboohr	kitchenconcepts	MT	Kitchen Concepts
+bamboohr	medirect	MT	MeDirect
+bamboohr	megapixelltd	MT	Megapixel Entertainment Limited
+bamboohr	nectar	MT	nectar
+bamboohr	novumbank	MT	Bank DiMare Limited
+bamboohr	playattack	MT	PlayAttack
+bamboohr	playnorth	MT	Play North
+bamboohr	pressentergroup	MT	PressEnterGroup
+bamboohr	raisemyfunds	MT	Raise Group
+bamboohr	reforgedstudios	MT	Reforged Studios
+bamboohr	reliato	-	Reliato Ltd
+bamboohr	sigmaworld	-	sigmaworld
+bamboohr	toly	MT	Toly Group
+bamboohr	tpf	MT	tpf
+bamboohr	unetsafe	MT	Unetsafe
+bamboohr	videoslots	MT	videoslots
+bamboohr	windcave	-	windcave
+bamboohr	xace	MT	xace
+breezy	betclic-group	FR	Betclic Group
+breezy	bullfinch	-	Bullfinch Recruitment
+breezy	recabroad	-	RoligaJobb
+breezy	talentuch	-	Talentuch
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	viber%2F04.002	-	Viber
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -29,7 +94,6 @@ greenhouse	bidease	-	Bidease
 greenhouse	blockchain	-	Blockchain.com
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	castaigroupinc	-	Cast AI
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	clinchoice	-	ClinChoice
@@ -86,7 +150,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -108,6 +171,9 @@ greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
 greenhouse	xntltd	-	EXANTE
+jazzhr	ascent	GB	ascent
+jazzhr	henleypartners	-	Henley & Partners - The Firm of Global Citizens
+jazzhr	scenicglobal	US	scenicglobal
 lever	crypto	-	Crypto.com
 lever	global-cxm	-	Global Commissioning
 lever	ircagroup	-	Irca Group
@@ -138,7 +204,6 @@ manatal	cross-border-talents-88	-	Cross Border Talents
 manatal	emerald-zebra-jobs	CY	Emerald Zebra
 manatal	fh-collective	-	FH Collective Academy
 manatal	idea-group	MT	IDEA Group
-manatal	initiate-2	ZA	Initiate International
 manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	itproposal	-	Itproposal
 manatal	manpower-malta	MT	Manpower Malta
@@ -154,10 +219,18 @@ manatal	workincryptoglobal	-	Workincrypto.global
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
 personio	booming-games	MT	Booming Games
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+pinpoint	bdo-malta	MT	BDO Malta
+pinpoint	compregroup	GB	Compre Group
+pinpoint	gig	-	Gaming Innovation Group
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	poloworks	GB	PoloWorks
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	astonjet	MT	ASTONJET
 recruitee	ballysintralotsa	-	BALLY’S INTRALOT SA
 recruitee	clairgroup	MT	CLAIR GROUP
@@ -168,6 +241,13 @@ recruitee	onejar1	CY	OneJar
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	techbizglobal	-	TechBiz Global GmbH
 recruitee	vcfc	MT	Valletta Credit Finance Corporation Ltd
+successfactors	avoltaP	-	Dufry International AG
+successfactors	careers	-	Associated British Ports P
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	prodigiosiP	ES	Melia Hotels International
+successfactors	regasifica	MT	REGASIFICADORA DEL NOROESTE, S.A.
 teamtailor	abroader-1746694588	-	Abroader
 teamtailor	careerseeze	MT	Eeze
 teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
@@ -195,7 +275,6 @@ workable	comeon-group	MT	ComeOn Group
 workable	crossbordertalents	-	Cross Border Talents
 workable	cxg	-	CXG
 workable	fortytwo	MT	Fortytwo
-workable	goodtime	GR	Goodtime International Entertainment
 workable	maltairport	MT	Malta International Airport plc
 workable	neo-gg	-	Neo Group
 workable	next-job-abroad	-	Next Job Abroad
@@ -205,3 +284,17 @@ workable	sasmar	MT	SASMAR
 workable	speakitjobs	GR	speakit
 workable	stakemate	MT	Stakemate
 workable	yellow-social-interactive	GI	Yellow Social Interactive
+zoho	2coms.zohorecruit.in	IN	2coms
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	castillians.zohorecruit.eu	MT	Castille Resources Ltd
+zoho	dewanconsultants.zohorecruit.in	MT	Dewan Consultants
+zoho	fndcs.zohorecruit.com	-	FNDCS Immigration
+zoho	fortunaskills.zohorecruit.com	-	Fortuna enterprises
+zoho	iristhaumas.zohorecruit.com	MT	IRIS THAUMAS LTD
+zoho	luxwing.zohorecruit.eu	MT	luxwing
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	noordglobal.zohorecruit.eu	-	Noord Global Recruitment
+zoho	thelatinoagent.zohorecruit.eu	MT	The Latino Agent
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

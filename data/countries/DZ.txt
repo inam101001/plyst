@@ -9,18 +9,19 @@ ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	The-Flex	DZ	The Flex
 ashby	vinci	US	Vinci
+bamboohr	piworks	TR	P.I. Works Inc
+breezy	boxtro	US	Boxtro LLP 123
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
@@ -38,7 +39,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -51,6 +51,8 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	serioplast	-	Serioplast
+jazzhr	stormideas	-	Storm Ideas
 lever	heetch	CI	Heetch
 lever	ircagroup	-	Irca Group
 lever	Yassir	DZ	Yassir
@@ -63,8 +65,23 @@ manatal	ithouse	PT	Egor
 manatal	scale-jet	-	ScaleJet
 manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
 personio	harren-group	-	Harren
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	msfmenaamman	-	MSF MENA AMMAN
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	fmctechno	-	FMC Technologies, Inc.
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	stnberkhol	-	Üstünberk Holding A.S.
 teamtailor	capago	DZ	Capago International
 teamtailor	knaufgroup	-	Knauf Group
 teamtailor	sacyr	-	SACYR
@@ -73,3 +90,8 @@ workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	sihamco	SA	SIHAMCO
 workable	ssc-hr	EG	SSC HR Solutions
 workable	tehora	CA	TEHORA
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	cei-halfaoui.zohorecruit.com	DZ	CEI HALFAOUI
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	irada.zohorecruit.com	LB	Khoubourat
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano

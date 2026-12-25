@@ -6,14 +6,17 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
+bamboohr	gk	HN	GK
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	hopechildrenshome	US	Hope Children's Home
+bamboohr	puzzle	HN	puzzle
+breezy	orange-talent-group	GT	ORANGE TALENT GROUP
 greenhouse	admios	-	Admios Jobs
 greenhouse	agency	-	Invisible Agency
 greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	cleartelligence	US	Cleartelligence
 greenhouse	cloudbeds	-	Cloudbeds
@@ -33,7 +36,6 @@ greenhouse	invgate	-	InvGate
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	nix	UA	N-iX
 greenhouse	nortal	US	Nortal
@@ -61,6 +63,15 @@ greenhouse	warburgpincusllc	-	Warburg Pincus LLC
 greenhouse	welearn	-	WeLearn
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+gupy	phdengenharia	BR	PHD Engenharia
+gupy	stefaninilatam	-	Stefanini Latam
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	crossboundary	-	CrossBoundary
+jazzhr	gbmcostaricacompanyid3101003252	-	GBM
+jazzhr	hirehoratiocx	DO	Hire Horatio CX
+jazzhr	islandlifeinvestment	HN	Island Life Investment
+jazzhr	osw	-	OneSpaWorld
+jazzhr	roremoteoffice	HN	Regis Remote Office
 lever	distro	US	Distro
 lever	ircagroup	-	Irca Group
 lever	ltjgroup	SV	Latin Top Jobs Group
@@ -92,10 +103,26 @@ manatal	tmapp-jobs	CO	T-mapp Jobs
 manatal	unimedhn	HN	UNIMED
 manatal	vana	GT	Vana
 personio	atlantica-agrcola-s-a	-	Atlantica AGrcola S A
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.united.com%2Fus%2Fen	US	United Airlines
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
 recruitee	alliedglobal	-	Allied Global
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	cargill	-	Cargill, Inc.
+successfactors	empleos.grupoq.com	-	Grupo Q El Salvador, S.A. de C.V.
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	ggasolutions	MX	GGA Solutions
 workable	charger-logistics-inc	-	Charger Logistics Inc
 workable	cuso-international	-	Cuso International
 workable	hi-jobs	-	Handicap International
 workable	marathon-talent	CO	Marathon Talent
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	mayatanfoundation.zohorecruit.com	HN	Mayatan Bilingual School and Foundation
+zoho	myvasupport.zohorecruit.com	-	My VA Support, Inc.
+zoho	softwareestrategico.zohorecruit.com	-	Softgic
+zoho	usamericanvisa.zohorecruit.com	HN	US American Visa International

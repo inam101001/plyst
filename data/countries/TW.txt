@@ -14,6 +14,34 @@ ashby	pragmatike	-	Pragmatike
 ashby	sesame	US	Sesame
 ashby	shield	US	Shield
 ashby	verda	FI	Verda
+bamboohr	17live	TW	17LIVE
+bamboohr	bga	-	bga
+bamboohr	continent8	-	Continent8
+bamboohr	dcard	TW	Dcard Taiwan Ltd.
+bamboohr	fabcom	-	FABCOM
+bamboohr	freakoutglobal	-	FreakOut Pte in Singapore
+bamboohr	froresystems	US	Frore Systems
+bamboohr	funnow	TW	FUNNOW Group
+bamboohr	grcompany	JP	The GR Company
+bamboohr	hoffmanagency	-	The Hoffman Agency
+bamboohr	inline	TW	inline
+bamboohr	kkday	-	kkday
+bamboohr	luminus	TW	Luminus
+bamboohr	mixxtech	-	Mixx Technologies
+bamboohr	morrisonexpress	-	Morrison Express
+bamboohr	phillipsauctioneers	-	Phillips Auctioneers LLC
+bamboohr	questel	-	questel
+bamboohr	rctech	TW	rctech
+bamboohr	roveconcepts	-	Rove Concepts
+bamboohr	soben	-	Soben
+bamboohr	systemsgo	-	Systemsgo
+bamboohr	taipeimsf	TW	Médecins Sans Frontières
+breezy	amazingtalker	TW	AmazingTalker
+breezy	forge-nano	US	Forge Nano
+breezy	jumbo-consulting-group-a-s	-	JUMBO Consulting Group A/S
+breezy	xrex	TW	XREX
+comeet	nova%2FA5.007	-	Nova Ltd.
+comeet	vastdata%2F43.001	US	VAST Data
 greenhouse	adasiaholdings	-	AnyMind Group
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	agoda	TH	Agoda
@@ -40,7 +68,7 @@ greenhouse	cscale	-	CScale
 greenhouse	css	US	CloudKitchens
 greenhouse	cssmerge	US	ATOMS Careers page
 greenhouse	dcard	TW	Dcard
-greenhouse	delartech	US	Delart
+greenhouse	delartech	-	Delart
 greenhouse	echodynecorp	US	Echodyne Corp
 greenhouse	eositsolutions	US	EOS https://app2.greenhouse.io/job_boards/4008206002/settings
 greenhouse	ewor	-	EWOR GmbH
@@ -70,7 +98,7 @@ greenhouse	optiver	-	Optiver
 greenhouse	peloton	US	Peloton
 greenhouse	picoquantitativetrading	IN	Pico
 greenhouse	placementsio	US	Placements.io
-greenhouse	point72	US	Point72
+greenhouse	point72	-	Point72
 greenhouse	proton	-	Proton
 greenhouse	purestorage	US	Everpure
 greenhouse	quince-careers	IN	Quince
@@ -79,7 +107,7 @@ greenhouse	sitimecorporation	-	SiTime
 greenhouse	smxtech	US	SMX
 greenhouse	sonicwall	IN	SonicWall
 greenhouse	sonyinteractiveentertainmentglobal	US	PlayStation Global
-greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
 greenhouse	sothebys	US	Sotheby's
 greenhouse	stmichaelsinc	US	St. Michael's Inc
 greenhouse	straitsx	-	StraitsX
@@ -101,6 +129,19 @@ greenhouse	wekatest	US	WEKA
 greenhouse	woo	TW	WOO X
 greenhouse	worldquant	-	WorldQuant
 greenhouse	xendit	-	Xendit
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	foxconnassemblyllc	US	Foxconn Industrial Internet - FII
+jazzhr	henleypartners	-	Henley & Partners - The Firm of Global Citizens
+jazzhr	idsinternational	US	IDS International
+jazzhr	itri	TW	ITRI
+jazzhr	opissrl	-	OPIS s.r.l.
+jazzhr	reachtoteachrecruiting	KR	Reach To Teach Recruiting
+jazzhr	seamachines	US	Sea Machines
+jazzhr	shopline	-	SHOPLINE
+jazzhr	teamson	-	Teamson
+jazzhr	ubnt	TW	Ubiquiti Inc.
+jazzhr	zealogicsllc	US	Zealogics.com
+keka	liminal	TW	Liminal
 lever	arcteryx.com	-	ARC'TERYX
 lever	BTSE	TW	BTSE
 lever	cargo-partner	-	cargo-partner
@@ -161,10 +202,104 @@ manatal	tokalent	HK	Tokalent
 manatal	tradebeyond	HK	TradeBeyond
 manatal	unitedyouventures	AE	UnitedYou
 personio	fairphone	NL	Fairphone
+phenom	career.lanxess.com%2Fus%2Fen	-	LANXESS
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.asurion.com%2Fus%2Fen	US	Asurion
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.circle.com%2Fus%2Fen	US	Circle
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.dupont.com%2Fus%2Fen	US	DuPont
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.exyte.net%2Fglobal%2Fen	-	Exyte
+phenom	careers.fiserv.com%2Fus%2Fen	US	Fiserv
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.geaerospace.com%2Fglobal%2Fen	US	GE Aerospace
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.lilly.com%2Fus%2Fen	US	Lilly
+phenom	careers.livanova.com%2Fus%2Fen	US	LivaNova
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.qnityelectronics.com%2Fus%2Fen	-	Qnity Electronics
+phenom	careers.quest-global.com%2Fglobal%2Fen	IN	Quest Global
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.statestreet.com%2Fus%2Fen	-	State Street
+phenom	careers.steris.com%2Ffr%2Ffr	US	STERIS
+phenom	careers.straumann.com%2Fglobal%2Fen	-	Straumann Group
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.ucb.com%2Fus%2Fen	-	UCB Pharma
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.organon.com%2Fus%2Fen	-	Organon
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	join.disneycareers.com%2Fglobal%2Fen	US	The Walt Disney Company
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	anotherstar	-	Another Star
+pinpoint	contegosearch	-	Contego
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	lswengineers	US	LSW Engineers
 recruitee	kuonitumlare	-	Kuoni Tumlare
 recruitee	nearfieldinstruments1	NL	Nearfield Instruments
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	siouxvn	-	Sioux High Tech Software Ltd.
+successfactors	ADBDP	-	ADB SAFEGATE Careers
+successfactors	anzbanking	AU	ANZ Banking Group Limited
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	aventinc	US	Leprino Foods
+successfactors	basf	-	BASF SE
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	bournsinc	-	Bourns
+successfactors	burberrycareers	-	Burberry
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.bauschlomb.com	US	Bausch Health US, LLC
+successfactors	careers.elementsolutionsinc.com	-	Element Solutions Inc
+successfactors	careers.groupeclarins.com	-	Clarins
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.irco.com	-	Ingersoll Rand
+successfactors	careers.nec.com	TW	NEC Corporation Career Site
+successfactors	careers.suntorybeverageandfood.com	-	Suntory System Technology Limited
+successfactors	careers.syensqo.com	-	Syensqo
+successfactors	careers.vatvalve.com	-	VAT Vakuumventile AG
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	cargill	-	Cargill, Inc.
+successfactors	corningjobs	-	Corning
+successfactors	danfossas	-	Danfoss A/S
+successfactors	DENTSPLY	NA	Dentsply Sirona, Inc
+successfactors	dongenergyP2	-	Ørsted Services A/S
+successfactors	DTSwiss	CH	DT Swiss
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	GetingeProd	-	Getinge Holding B.V. & Co. KG
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.ametek.com	US	Ametek, Inc.
+successfactors	jobs.buschvacuum.com	-	Busch Group
+successfactors	jobs.harting.com	-	HARTING Stiftung & Co. KG
+successfactors	jobs.nuvoton.com	TW	Nuvoton Technology Corporation
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	mlnlyckehe	-	Mölnlycke Health Care
+successfactors	nomurahold	US	Nomura Holdings, inc.
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	opportunities.lamresearch.com	-	Lam Research
+successfactors	PSshlmedical	-	Scandinavian Health Limited
+successfactors	vodafone	-	Vodafone Procurement Company S.a.r.l.
+successfactors	volkswagenP20	-	Scania
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	pasqal	FR	Pasqal
 teamtailor	remotepeople	-	Remote People
@@ -186,3 +321,11 @@ workable	hitec-ups	NL	HITEC Power Protection
 workable	onlogic-inc	-	OnLogic
 workable	rentokil-initial	-	Rentokil Initial
 workable	winbro-group-technologies	-	Winbro Group Technologies
+zoho	aeolusbot.zohorecruit.com	TW	Aeolus Robotics
+zoho	experiorasia.zohorecruit.com	HK	Experior Asia
+zoho	flintex.zohorecruit.com	SG	Flintex Consulting Pte Ltd
+zoho	gorilla-technology.zohorecruit.com	TH	Gorilla Technology Group
+zoho	intelexoutsourcing.zohorecruit.com	-	Intelex
+zoho	leomarshell.zohorecruit.com	SG	Leo Marshell Agency
+zoho	swag.zohorecruit.com	TW	swag
+zoho	uniconnect.zohorecruit.com	SG	Uni Connect Pte Ltd

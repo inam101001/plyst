@@ -19,12 +19,35 @@ ashby	rescale	US	Rescale
 ashby	surfshark	LT	Surfshark
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	betgames	LT	betgames
+bamboohr	bluebridge	LT	Blue Bridge group
+bamboohr	digitalai	-	Digital.ai
+bamboohr	estateguru	-	EstateGuru
+bamboohr	finoragroup	LT	FINORA BANK UAB
+bamboohr	greenparkcontent	-	Greenpark
+bamboohr	gritmind	LT	gritmind
+bamboohr	hmd	-	HMD Trucking Inc.
+bamboohr	hyarchis	LT	Hyarchis
+bamboohr	integrity360	-	Integrity360
+bamboohr	juvare	LT	Juvare
+bamboohr	mpsbaltic	LT	MPS Baltic
+bamboohr	phoenixpbs	LT	PHOENIX Business Services, UAB
+bamboohr	ppmi	LT	Ppmi
+bamboohr	spark	LT	spark
+bamboohr	windcave	-	windcave
+breezy	draugiemgroup	LT	Prime Prometics
+breezy	gritmind	LT	gritmind
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	levl%2FC4.005	-	CUJO AI
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	1stdibscom	-	1stdibs.com
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -34,7 +57,6 @@ greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
 greenhouse	bybit	-	Bybit
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	castaigroupinc	-	Cast AI
 greenhouse	catonetworks	-	Cato Networks
@@ -58,6 +80,7 @@ greenhouse	eqtpartners	-	EQT Group
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	finom	-	Finom
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
@@ -101,7 +124,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	robinhood	US	Robinhood
 greenhouse	roller	-	ROLLER
@@ -127,6 +149,12 @@ greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
+jazzhr	acceleronmedia	LT	Acceleron Media
+jazzhr	fortismedia	-	Fortis Media
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	soweloconsulting	-	Sowelo Consulting sp. z o.o.
+jazzhr	ubnt	TW	Ubiquiti Inc.
+keka	ultahost	-	UltaHost
 lever	aleph	-	Aleph
 lever	bazaarvoice	-	Bazaarvoice
 lever	Civitta	-	Civitta
@@ -194,18 +222,39 @@ personio	getjet	LT	Getjet
 personio	getjet2	LT	Getjet2
 personio	hellermanntyton-gmbh	-	Hellermanntyton
 personio	hometogo	DE	HomeToGo
-personio	ibec	-	Ibec
 personio	macaw	NL	Macaw Germany
 personio	macaw-lt	LT	Macaw Lithuania
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	sungrow-emea	-	Sungrow Europe
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	workwithus.circlek.com%2Fus%2Fen	US	Circle K
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	axiomametering1	LT	UAB Axioma Metering
 recruitee	cvonlineltuab	LT	CV-Online LT UAB
 recruitee	itcc	LT	ITCC
 recruitee	paynexpay	LT	UAB Nexpay
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.etexgroup.com	-	Etex Services NV
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.metso.com	-	Metso
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.kuka.com	-	KUKA Aktiengesellschaft
+successfactors	jobs.nkt.com	-	NKT Cables Group A/S
+successfactors	jsclithuan	LT	JSC Lithuanian Railways
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	Mediq	LT	Mediq
+successfactors	outokumpuoP	-	Outokumpu Oyj
+successfactors	volkswagenP20	-	Scania
 teamtailor	adform	LT	Adform
 teamtailor	bitelithuania	LT	BITĖ Lietuva
 teamtailor	booztfashion	DK	Boozt
@@ -246,7 +295,7 @@ teamtailor	tfbank	-	Avarda Group
 teamtailor	tmvcapital	LT	TMV Capital įmonių grupė
 teamtailor	twodaylithuania	LT	Twoday Lithuania
 teamtailor	veholithuania	LT	Veho Lithuania
-teamtailor	vismacc	LV	Visma
+teamtailor	vismacc	-	Visma
 teamtailor	zenitech	LT	Zenitech
 workable	architus	LT	Architus
 workable	automotive-modus-group	LT	Modus Automotive
@@ -262,8 +311,18 @@ workable	inventi	LT	Inventi
 workable	invest-lithuania	LT	Invest Lithuania
 workable	karohealthcare	-	Karo Healthcare
 workable	modus-group	LT	Modus Group
-workable	nuvei	-	Nuvei
 workable	obdeleven	LT	OBDeleven
 workable	payabl	-	payabl.
 workable	softeta	PL	Softeta
 workable	uab-koncernas-sba	LT	SBA Grupė
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	apexalliance.zohorecruit.eu	LT	Apex Alliance Hotel Management
+zoho	atlasadvisors.zohorecruit.com	US	atlasadvisors
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	clubconcierge.zohorecruit.com	NG	Club Concierge
+zoho	fortunaskills.zohorecruit.com	-	Fortuna enterprises
+zoho	kubaslabs.zohorecruit.eu	LT	KUBAS Labs
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	premierglobal.zohorecruit.com	-	Premier Global Recruitment
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

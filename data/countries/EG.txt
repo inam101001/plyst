@@ -9,16 +9,48 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	acino	EG	Acino
+bamboohr	arqaamcapital	-	Arqaam Capital
+bamboohr	artelia	AE	Artelia
+bamboohr	axiosint	-	Axios International
+bamboohr	bayut	EG	bayut
+bamboohr	bosta	EG	bosta
+bamboohr	datascience	EG	DataScience LLC
+bamboohr	f6vc	-	F6 Ventures
+bamboohr	flat6labs	EG	Flat6Labs
+bamboohr	globalfoodinvestment	EG	Global Food Investment
+bamboohr	grubtech	EG	Grubtech Software Design LLC
+bamboohr	inovapharma	-	iNova Pharmaceuticals
+bamboohr	instabug	-	instabug
+bamboohr	keepersadvisory	EG	Keepers Advisory
+bamboohr	meniga	-	Meniga
+bamboohr	onetechcapital	-	One Tech Capital LLC
+bamboohr	pelcro	EG	pelcro
+bamboohr	studynow	NG	Study Now
+bamboohr	tribex	EG	Tribe X Digital
+bamboohr	virtualworkernow	EG	Virtual Worker Now
+bamboohr	xs	-	XS
+breezy	almentor	EG	almentor
+breezy	bokra-holding	EG	Bokra Holding
+breezy	csi-global	SA	CSI Global
+breezy	digisay	EG	DigiSay
+breezy	manara	EG	Manara
+breezy	ontrac-solutions-llc	-	Ontrac Solutions
+breezy	plat4mation	SA	Plat4mation
+breezy	takwene	EG	Takwene
+breezy	vcloud-interactive-llc	-	VCloud Interactive LLC
+breezy	yalla-fel-sekka	EG	Yalla Fel Sekka
+breezy	zeal	EG	Zeal
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	adasiaholdings	-	AnyMind Group
 greenhouse	agency	-	Invisible Agency
 greenhouse	agoda	TH	Agoda
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	boomilp	-	Boomi
 greenhouse	brkz	SA	BRKZ
 greenhouse	bursonglobalcareers	-	Burson
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
 greenhouse	catonetworks	-	Cato Networks
@@ -31,7 +63,6 @@ greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	ebanx	-	EBANX
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	ewor	-	EWOR GmbH
 greenhouse	exeinspa	US	Exein
@@ -57,7 +88,6 @@ greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
 greenhouse	rapp	MU	RAPP
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -77,12 +107,32 @@ greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wppmedia	-	WPP Media
 greenhouse	wundermanthompson	-	VML
+jazzhr	appficiencyinc	-	Appficiency Inc.
+jazzhr	beno	AE	Beno
+jazzhr	flash	EG	Flash
+jazzhr	henleypartners	-	Henley & Partners - The Firm of Global Citizens
+jazzhr	itcdefense	US	ITC Defense Corp.
+jazzhr	justlife	AE	Justlife
+jazzhr	kalsoft	-	KALSOFT
+jazzhr	misrtechnologyservices	EG	Misr Technology Services
+jazzhr	nagwa	EG	Nagwa
+jazzhr	northbay	PK	NorthBay Solutions
+jazzhr	osw	-	OneSpaWorld
+jazzhr	paxerahealth	-	PaxeraHealth
+jazzhr	pipecaregroup	-	Pipecare Group
+jazzhr	protagona	EG	Protagona
+jazzhr	serioplast	-	Serioplast
+jazzhr	serverhubhr	-	ServerHub
+jazzhr	stormideas	-	Storm Ideas
+jazzhr	thorsolutionsllc	US	THOR Solutions, LLC
+keka	toddle	IN	Toddle
+keka	ultahost	-	UltaHost
+keka	valeohealth	-	VALEO WELLBEING TECHNOLOGIES
 lever	aleph	-	Aleph
 lever	Bosta	EG	Bosta
 lever	contentsquare	-	Contentsquare
 lever	econstruct	AE	econstruct
 lever	farfetch	PT	Farfetch
-lever	gradion	-	GRADION
 lever	ircagroup	-	Irca Group
 lever	klivvr	EG	Klivvr
 lever	strategicgears	EG	Strategic Gears
@@ -111,7 +161,7 @@ manatal	dafater	SA	Dafater
 manatal	datapatrol	-	DataPatrol
 manatal	digihyre	-	DigiHyre
 manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
-manatal	exequt	-	Exequt
+manatal	exequt	SA	Exequt
 manatal	f-g	EG	Future Group
 manatal	grifols-egypt-for-plasma-derivatives	EG	Grifols Egypt for Plasma Derivatives
 manatal	healthopm	CA	HealthOPM
@@ -120,7 +170,6 @@ manatal	hiretidal	-	Tidal
 manatal	hr-ways-3	PK	HR Ways
 manatal	hypr-service	-	HYPR Service
 manatal	info-resume-edge	US	Info Resume Edge
-manatal	initiate-2	ZA	Initiate International
 manatal	innovative-consulting-partners	EG	Innovative Consulting Partners
 manatal	insharo-consulting	-	Insharo Consulting
 manatal	itproposal	-	Itproposal
@@ -153,12 +202,79 @@ manatal	worood	EG	WOROOD
 personio	dental21	-	Dental21.de
 personio	inyad	MA	Inyad
 personio	sheratonmarriottfrankfurtairporthotel	EG	Sheraton & Marriott Frankfurt Airport Hotel
+phenom	career.electroluxgroup.com%2Fus%2Fen	-	Electrolux Group
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.livanova.com%2Fus%2Fen	US	LivaNova
+phenom	careers.macegroup.com%2Fgb%2Fen	-	Mace
+phenom	careers.majidalfuttaim.com%2Fglobal%2Fen	-	Majid Al Futtaim
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	jobs.bechtel.com%2Fus%2Fen	US	Bechtel
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+phenom	talents.hikma.com%2Fus%2Fen	-	Hikma
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	driverondemand	US	Driver on Demand
+pinpoint	indrive	-	inDrive
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	sunking	-	Sun King
+pinpoint	tabby	-	Tabby
+pinpoint	togethergroup	US	Together Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	career.dbfinancial.ae	-	DB Financial
 recruitee	hudsonmanpower	-	Hudson Manpower
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	sahl	EG	Sahl
 recruitee	siwaresystems	EG	Si-Ware Systems
 recruitee	synapseanalytics	EG	Synapse Analytics
+successfactors	04T2	-	PRICE WATERHOUSECOOPERS
+successfactors	altayyartr	JO	Almosafer
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.goldwind.com	CN	Xinjiang Goldwind Science & Technology
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	cityedgede	EG	CED
+successfactors	colas.jobs.hr.cloud.sap	-	COLAS DIGITAL SOLUTIONS GESTION
+successfactors	daikineuro	-	Daikin Europe NV
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	ibasa	-	Bank of Cyprus
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	job	-	Digipolis CVBA
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.caf.net	-	CONSTRUCCIONES Y AUXILIAR DE FERROCARRILES
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	jpcoatsltd	IN	J&P Coats Ltd
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	vodafone	-	Vodafone Procurement Company S.a.r.l.
+successfactors	www.koccareers.com	-	Koc Holding A.S.
 teamtailor	abdulrauf1-1741255834	-	Burjline Builders
 teamtailor	bbi	EG	BBI
 teamtailor	chalhoubgroup	-	Chalhoub Group
@@ -192,7 +308,6 @@ workable	cequens	EG	CEQUENS
 workable	chain-reaction-1	-	Chain Reaction
 workable	company	EG	Company
 workable	crossbordertalents	-	Cross Border Talents
-workable	deepsource	-	DeepSource Technologies
 workable	dopay-8	EG	Dopay
 workable	dsquares-loyalty-dmcc	EG	Dsquares
 workable	dubizzlemena	EG	Dubizzle MENA
@@ -201,7 +316,7 @@ workable	emaratech-2	AE	Emaratech
 workable	envisiones	EG	Envision Employment Solutions
 workable	eva-pharma	EG	Eva Pharma
 workable	experts-plus	AE	Experts Plus Recruitment Services
-workable	flapkap	AE	FlapKap
+workable	flapkap	-	FlapKap
 workable	flat6labs	EG	Flat6Labs
 workable	foodics	SA	Foodics
 workable	highart	EG	High Art
@@ -221,6 +336,7 @@ workable	on-hire-1	EG	On-Hire
 workable	optasia	GR	Optasia
 workable	petroapp	EG	PetroApp
 workable	pipeline-gurus	EG	Pipeline Gurus
+workable	pixelogicmedia	-	Pixelogic Media Partners, LLC
 workable	rainmaking-innovation	AE	Rainmaking
 workable	squadio23	SA	Squadio
 workable	ssc-hr	EG	SSC HR Solutions
@@ -232,3 +348,93 @@ workable	weekday-1	US	Weekday AI
 workable	xenon7	US	Xenon7
 workable	yalent-dot-com	EG	Yalent
 workable	zaintech	-	ZainTECH
+zoho	360imaging.zohorecruit.com	EG	3Sixty
+zoho	adeer-egy.zohorecruit.com	EG	Adeer International Egypt
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	alahlymomkn.zohorecruit.com	EG	Al Ahly Momkn For E-Payment
+zoho	alchemy01.zohorecruit.com	EG	Alchemy
+zoho	alnafitha.zohorecruit.com	SA	Alnafitha IT
+zoho	amlakfinance.zohorecruit.com	EG	Amlak Finance
+zoho	aqaryinvestment.zohorecruit.com	EG	aqary investement and development
+zoho	areebgroup.zohorecruit.com	EG	Areeb Technology
+zoho	black-grey.zohorecruit.com	AE	Black & Grey HR
+zoho	blueoceanacademy.zohorecruit.com	-	BLUE OCEAN CORPORATION
+zoho	bordersngates.zohorecruit.com	EG	Borders & Gates
+zoho	careersinafrica.zohorecruit.eu	-	Careers in Africa
+zoho	carinawear.zohorecruit.eu	EG	Carina Wear
+zoho	cidconsulting.zohorecruit.com	EG	cidconsulting
+zoho	collarshr.zohorecruit.com	EG	Collars
+zoho	coorb.zohorecruit.com	SA	CoorB
+zoho	creteagency.zohorecruit.com	EG	Crete Agency
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	dawam-eg.zohorecruit.com	EG	Dawam Business Solutions
+zoho	delmar-attalla.zohorecruit.com	EG	Delmar-Attalla Chain pharmacies
+zoho	digitalhrecosystem.zohorecruit.eu	CH	Digital HR Ecosystem GmbH
+zoho	dotit.zohorecruit.com	EG	dotit
+zoho	enjaz.zohorecruit.com	EG	Enjaz Consultancy & Enterprise Management
+zoho	fawrymicrofinance.zohorecruit.com	EG	FawryMSME Finance
+zoho	financialgym.zohorecruit.com	EG	Financial Gym
+zoho	fixedmea.zohorecruit.com	EG	Fixed Solutions
+zoho	fluidcodes.zohorecruit.com	AE	Fluid Codes
+zoho	fyerx.zohorecruit.in	US	FyerX
+zoho	garment.zohorecruit.com	EG	garment
+zoho	globe-international.zohorecruit.com	EG	GLOBE International
+zoho	go-yubi.zohorecruit.in%2Fcareers	IN	go-yubi
+zoho	gotocme.zohorecruit.com	EG	CME
+zoho	growwithfusion.zohorecruit.com	-	growwithfusion
+zoho	hope-amc.zohorecruit.com	-	Hope Abilitation Medical Center, LLC
+zoho	humanresourcesme.zohorecruit.com	JO	Human Resources M.E.
+zoho	illa.zohorecruit.com	EG	Illa
+zoho	indexinfotech.zohorecruit.com	-	Index Infotech
+zoho	infoarabmedia.zohorecruit.com	EG	Al Mashhad
+zoho	intelexoutsourcing.zohorecruit.com	-	Intelex
+zoho	interface-egypt.zohorecruit.com	EG	IN
+zoho	istnetworks.zohorecruit.com	EG	IST Networks
+zoho	kaiilab.zohorecruit.com	EG	kaiilab
+zoho	kashier.zohorecruit.com	EG	kashier
+zoho	khebratmisr.zohorecruit.com	EG	KHEBRAT MISR
+zoho	kinderstaff.zohorecruit.eu	-	Kinder Nannies & Staff Ltd.
+zoho	kn-it.zohorecruit.com	EG	kn-it
+zoho	knightfrank.zohorecruit.com	-	Knight Frank MENA
+zoho	lenme.zohorecruit.com	EG	Lenme Inc
+zoho	luckyegypt.zohorecruit.com	EG	Lucky
+zoho	medicalsolutionme.zohorecruit.com	EG	Medsol
+zoho	megreatplacetowork.zohorecruit.com	-	Great Place To Work Middle East
+zoho	menaalliances.zohorecruit.com	-	MENA Alliances
+zoho	nahdetmisr.zohorecruit.com	EG	Nahdet Misr Organization
+zoho	nilux-gmbh.zohorecruit.com	DE	Nilux GmbH
+zoho	ocoda.zohorecruit.com	EG	OCODA / أوكودا
+zoho	orion360.zohorecruit.com	EG	Orion Digital Solutions
+zoho	proven-sa.zohorecruit.com	SA	Proven Arabia
+zoho	purexhc.zohorecruit.com	EG	Purex Health Care Pharmaceuticals
+zoho	qnb.zohorecruit.com	EG	QNB Egypt
+zoho	quantumskillup.zohorecruit.com	EG	Quantum SkillUp
+zoho	qutip.zohorecruit.com	EG	qutip
+zoho	recodeworld.zohorecruit.com	-	Recode Advertising LLC
+zoho	reference-agcy.zohorecruit.com	EG	Reference Agency
+zoho	sajoom.zohorecruit.com	EG	Impact Sustainability Holding Company
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	sarhaneg.zohorecruit.com	EG	SARHAN FOR MARBLE AND GRANITE
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	seenapay.zohorecruit.com	EG	seenapay
+zoho	sigma-cap.zohorecruit.com	EG	SIGMA Capital
+zoho	smartera3s.zohorecruit.com	EG	Smartera 3S
+zoho	smgeac.zohorecruit.com	EG	SMG Engineering Automotive Company
+zoho	snap-14.zohorecruit.com	EG	SNAP14 Production
+zoho	soleeklab.zohorecruit.com	EG	Soleek Lab LLC
+zoho	sopharmaegypt.zohorecruit.com	EG	So Pharma Egypt
+zoho	sourcet.zohorecruit.com	EG	Sourcet Global
+zoho	sprint.zohorecruit.com	EG	Sprint Logistics
+zoho	tawzef.zohorecruit.com	EG	Tawzef for Recruitment & HR Consultancy
+zoho	techno-ways.zohorecruit.com	EG	Techno ways
+zoho	techsa-careers.zohorecruit.com	-	Techsa
+zoho	theportalagency.zohorecruit.com	EG	The Portal Agency
+zoho	tis-hub.zohorecruit.com	EG	TIS (Tech for Integrated Services)
+zoho	travcoproperties.zohorecruit.com	EG	Travco Properties
+zoho	trufinance.zohorecruit.com	EG	TRU
+zoho	wallstreetenglish.zohorecruit.com	OM	Wall Street English - Oman
+zoho	wanasapps.zohorecruit.com	EG	Wanas Apps
+zoho	weareaugustus.zohorecruit.com	-	weareaugustus
+zoho	wuilt.zohorecruit.com	EG	wuilt
+zoho	zerotoonesearch.zohorecruit.eu	DE	Zero to One search
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

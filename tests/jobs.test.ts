@@ -17,9 +17,9 @@ import { listed } from "../src/jobs/list.ts";
 import { BlockedError, Net, transport } from "../src/jobs/net.ts";
 import { readCities, whereIs } from "../src/jobs/places.ts";
 import { search } from "../src/jobs/search.ts";
-import { detect, system, SYSTEMS } from "../src/jobs/systems.ts";
+import { detect, system } from "../src/jobs/systems.ts";
 import { CODES, countryName } from "../src/shared/countries.ts";
-import { type Choice, NO_CHOICE, readChoice } from "../src/shared/search.ts";
+import { type Choice, missing, NO_CHOICE, readChoice } from "../src/shared/search.ts";
 import { fixture, recorded } from "./recorded.ts";
 
 const data = join(import.meta.dirname, "..", "data");
@@ -48,7 +48,7 @@ test("before the person chose, nothing is asked", async () => {
     NO_CHOICE,
     { ...NO_CHOICE, onSite: true, anyTitle: true },
     { ...NO_CHOICE, onSite: true, countries: ["DE"] },
-    { ...NO_CHOICE, remote: true, anyTitle: true, countries: "world" },
+    { ...NO_CHOICE, remote: true, anyTitle: true, countries: ["DE"] },
   ];
   for (const choice of half) {
     const { net, asked } = recorded();
@@ -56,6 +56,18 @@ test("before the person chose, nothing is asked", async () => {
     await search({ choice, follows, net, files: new CountryFiles(data, net), cache: newCache() });
     assert.deepEqual(asked, []);
   }
+});
+
+test("a person who had chosen the whole world is asked to choose countries", async () => {
+  const saved = readChoice({ onSite: true, remote: true, anyTitle: true, countries: "world", remoteFrom: "world" });
+  assert.deepEqual([saved.countries, saved.remoteFrom, saved.hadWorld], [[], [], true]);
+  assert.deepEqual(missing(saved), ["countries", "remoteFrom"]);
+  const { net, asked } = recorded();
+  await search({ choice: saved, follows: [], net, files: new CountryFiles(data, net), cache: newCache() });
+  assert.deepEqual(asked, []);
+  // Saved again and read again, it is still known, so they are still told why.
+  assert.deepEqual(readChoice(JSON.parse(JSON.stringify(saved))), saved);
+  assert.equal(readChoice({ onSite: true, countries: ["DE"] }).hadWorld, undefined);
 });
 
 test("with one country chosen, only the sources of that country are asked", async () => {
@@ -69,11 +81,32 @@ test("with one country chosen, only the sources of that country are asked", asyn
   const feeds = asked.filter((one) => !one.url.includes("githubusercontent"));
   assert.ok(feeds.length > 0);
   for (const { url } of feeds) {
-    assert.ok(kenya.some((employer) => url.includes(employer.slug)), `${url} is not an employer of Kenya's file`);
+    // A job page's host is asked for its robots file first, which names no employer.
+    if (!url.endsWith("/robots.txt")) assert.ok(kenya.some((employer) => asksFor(url, employer)), `${url} is not an employer of Kenya's file`);
   }
   // No public service covers Kenya, so none of another country is asked either.
-  assert.deepEqual(hosts(asked).filter((host) => /europa|himalayas|teaching|taiwan/.test(host)), []);
+  assert.deepEqual(hosts(asked).filter((host) => /europa\.eu|himalayas\.app|teaching-vacancies|taiwanjobs/.test(host)), []);
 });
+
+// The systems that give each employer a host under their own domain.
+const OWN_HOST: Record<string, string> = {
+  bamboohr: "bamboohr.com", breezy: "breezy.hr", gupy: "gupy.io", jazzhr: "applytojob.com", keka: "keka.com",
+  personio: "jobs.personio.de", pinpoint: "pinpointhq.com", recruitee: "recruitee.com", teamtailor: "teamtailor.com",
+};
+
+/**
+ * Whether a request is for this employer. A slug holds a host, or a name in the address; several
+ * parts, such as a host and a site, are joined by "%2F".
+ */
+function asksFor(url: string, employer: { system: string; slug: string }): boolean {
+  const { hostname, pathname } = new URL(url);
+  const parts = decodeURIComponent(employer.slug).split("/");
+  if (OWN_HOST[employer.system]) return hostname === `${employer.slug}.${OWN_HOST[employer.system]}`.toLowerCase();
+  const hosted = parts[0]!.includes(".") && hostname === parts[0]!.toLowerCase();
+  if (parts[0]!.includes(".") && !hosted) return false;
+  const path = pathname.toLowerCase().split("/");
+  return parts.slice(hosted ? 1 : 0).every((part) => path.includes(part.toLowerCase()));
+}
 
 function fixtureData(file: string): string {
   return fixture(join("..", "..", "data", file));
@@ -194,11 +227,15 @@ test("a search that runs out of time goes on where it stopped", async () => {
   const second = await night();
   assert.equal(second.report.total, first.report.total);
   // A system the first night did not get through goes on; one it got through starts again.
-  const kenya = readEmployers(fixtureData("countries/KE.txt")).sort((one, other) => other.slug.length - one.slug.length);
-  const employerOf = (url: string) => kenya.find((employer) => url.includes(employer.slug))!;
-  const reached = new Set(first.asked.map((one) => employerOf(one.url)));
+  const kenya = readEmployers(fixtureData("countries/KE.txt"));
+  // Those told by their host first, the ones naming a site on it before the rest: a name such as
+  // "careers" is also a word of another employer's address.
+  const hosted = (one: { system: string; slug: string }) => (OWN_HOST[one.system] || one.slug.includes(".") ? 1 + one.slug.split("%2F").length : 0);
+  const byHost = [...kenya].sort((one, other) => hosted(other) - hosted(one));
+  const employerOf = (url: string) => byHost.find((employer) => asksFor(url, employer))!;
+  const reached = new Set(first.asked.filter((one) => !one.url.endsWith("/robots.txt")).map((one) => employerOf(one.url)));
   const unfinished = new Set(kenya.filter((employer) => !reached.has(employer)).map((employer) => employer.system));
-  const again = second.asked.filter((one) => reached.has(employerOf(one.url)) && unfinished.has(employerOf(one.url).system) && !one.url.includes("page="));
+  const again = second.asked.filter((one) => !one.url.endsWith("/robots.txt") && reached.has(employerOf(one.url)) && unfinished.has(employerOf(one.url).system) && !one.url.includes("page="));
   assert.ok(unfinished.size > 0);
   assert.deepEqual(again, []);
 });
@@ -214,7 +251,8 @@ test("every system's feed is read into ads with a title, an address and a place"
     teamtailor: ["a471d98a-0064-497e-ab2c-c9eae9e3166c", "https://jobb.1komma5.com/jobs/8786141"],
     manatal: ["L9Y69V66", "https://www.careers-page.com/x/job/L9Y69V66"],
   };
-  for (const { id } of SYSTEMS) {
+  // The job pages without a feed are read in pages.test.ts.
+  for (const id of Object.keys(expected)) {
     const [first] = await system(id)!.read(recorded().net, "x");
     assert.equal(first!.id, expected[id]![0], id);
     assert.ok(first!.url.startsWith(expected[id]![1]), `${id}: ${first!.url}`);
@@ -483,7 +521,7 @@ test("a newer list in the repository still works, without the systems this versi
   const served: Record<string, string> = {
     "index.txt": "countries/KE\n",
     "places.txt": `${cities}kisumu-east\tKE\n`,
-    "countries/KE.txt": `${real}successfactors\tacme\tKE\tAcme\n`,
+    "countries/KE.txt": `${real}latersystem\tacme\tKE\tAcme\n`,
   };
   const net = new Net(async (url) => {
     const body = served[url.slice(REPOSITORY.length + 1)] ?? "";
@@ -492,7 +530,7 @@ test("a newer list in the repository still works, without the systems this versi
   // Nothing shipped: everything read here came from the repository.
   const files = new CountryFiles(join(work, "nothing-shipped"), net);
   assert.equal((await files.cities()).get("kisumu-east"), "KE");
-  const employers = await files.employers(choose({ onSite: true, countries: ["KE"] }), ["KE"]);
+  const employers = await files.employers(choose({ onSite: true, countries: ["KE"] }));
   assert.deepEqual(employers, readEmployers(real));
 });
 
@@ -642,7 +680,7 @@ test("while a search runs, a list that took long to make is made again less ofte
   let made = 0;
   const list = new Lister(async () => {
     made++;
-    // As long as a whole-world list takes.
+    // As long as a list for many countries takes.
     context.mock.timers.tick(9_000);
     return { jobs: [], total: 0 };
   }, () => {});

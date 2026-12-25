@@ -1,8 +1,21 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	allbeauty	GG	All Beauty
+bamboohr	themedicalsg	GG	The Medical Specialist Group
+breezy	gpfs	US	GP Fund Solutions
 manatal	catalyst-labs	US	Catalyst Labs
 manatal	hr-solutions-offshore-limited	JE	HR Solutions Offshore Limited
+pinpoint	bdoguernsey	GG	BDO Limited - Guernsey
+pinpoint	bedellcristin	JE	Bedell Cristin
+pinpoint	c5alliance	JE	The BDO Group
+pinpoint	collascrill	-	Collas Crill
+pinpoint	gtci	-	Grant Thornton Channel Islands
+pinpoint	guernseyelectricity	GG	Guernsey Electricity
+pinpoint	ogier	-	Ogier
+pinpoint	saffery	GG	Saffery Trust
+pinpoint	sandpiperci	-	SandpiperCI
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	directmedics	GB	Direct Medics
 teamtailor	operagroup	GG	Opera
 teamtailor	operagroup-hfl	GG	Opera

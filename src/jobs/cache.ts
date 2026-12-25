@@ -63,6 +63,12 @@ export class Cache {
     }
   }
 
+  /** The saved ad at this address, and where it was found. */
+  at(url: string): { origin: string; job: Job } | undefined {
+    const row = this.#db.prepare("SELECT origin, data FROM jobs WHERE data ->> 'url' = ? LIMIT 1").get(url);
+    return row ? { origin: row.origin as string, job: JSON.parse(row.data as string) as Job } : undefined;
+  }
+
   all(): Found[] {
     const old = this.#now() - STALE_MS;
     return this.#db.prepare("SELECT data, closed, seen FROM jobs").all()

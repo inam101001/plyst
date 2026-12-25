@@ -1,5 +1,35 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	advantagelife	PR	Advantage Life Insurance
+bamboohr	bac	BM	BAC Group of Companies
+bamboohr	bcb	BM	Bermuda Commercial Bank
+bamboohr	bermudair	BM	Bermudair
+bamboohr	bermudasanitation	BM	Bermuda Sanitation
+bamboohr	bermudaskyport	BM	Bermuda Skyport
+bamboohr	bermudawaterworksltd	BM	Bermuda Waterworks Ltd
+bamboohr	buei	BM	Bermuda Underwater Exploration Institute
+bamboohr	burrowslightbourn	BM	Burrows Lightbourn
+bamboohr	bvbm	BM	Bvbm
+bamboohr	cityhall	BM	Corporation of Hamilton
+bamboohr	conduitre	BM	Conduit Re
+bamboohr	conference	BM	conference
+bamboohr	coralbeachandtennisclub	BM	Coral Beach & Tennis Club
+bamboohr	efficiency	BM	Efficiency Ltd
+bamboohr	foodhub	BM	FoodHub
+bamboohr	libertybm	BM	Liberty Group Limited
+bamboohr	marketplacebm	BM	The MarketPlace
+bamboohr	mef	BM	MEF Enterprises
+bamboohr	mrchicken	BM	Mr. Chicken Limited
+bamboohr	nmacbm	BM	North Shore Medical & Aesthetics Center
+bamboohr	onecomm	BM	One Comm
+bamboohr	performancesolutions	BM	Performance Solutions Limited
+bamboohr	rubisbermuda	BM	Rubis Energy Bermuda Ltd
+bamboohr	saltus	BM	Saltus
+bamboohr	thebestgroup	BM	The Best Group LTD
+bamboohr	thelorenhotel	BM	The Loren at Pink Beach
+bamboohr	thewaterfront	BM	The Waterfront Group
+breezy	black-mcdonald-limited	CA	Black & McDonald Limited
+breezy	hamilton-recruitment	BM	Hamilton Recruitment
 greenhouse	bakerhicks	GB	BakerHicks
 greenhouse	biermanautismcenters	US	Bierman Autism Centers
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
@@ -25,5 +55,10 @@ manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.qbe.com%2Fgb%2Fen	-	QBE
+pinpoint	compregroup	GB	Compre Group
+pinpoint	maverick-games	BM	Maverick Games
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	EYHRISPRD1	-	EY Global Services
 teamtailor	globalmarine	-	Global Marine Group

@@ -25,18 +25,27 @@ ashby	Scale%20Army%20Careers	AR	Scale Army Careers
 ashby	specright	-	Specright
 ashby	supabase	US	Supabase
 ashby	techyrecruiter	-	Techy Recruiter
-ashby	The%20Agency%20Fund	IN	The Agency Fund
 ashby	thndr	-	Thndr
 ashby	vClusterLabs	US	vCluster Labs
 ashby	wetravel	-	WeTravel
+bamboohr	fika	UG	fika
+breezy	manara	EG	Manara
+breezy	mediboost	-	Mediboost
+breezy	nexalink	EG	NexaLink
+breezy	pulse-id	-	Pulse iD
+breezy	respond-io	-	Respond.io
+breezy	ruvixx	-	Ruvixx
+breezy	vcloud-interactive-llc	-	VCloud Interactive LLC
+comeet	resolvglobal%2FBA.006	MX	Resolv.Global
+comeet	utila%2FD9.00F	IL	Utila
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	agency	-	Invisible Agency
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	-	Alpaca
-greenhouse	alu	RW	ALU
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axios	US	Axios
+greenhouse	canonical	-	Canonical
 greenhouse	consensys	US	Consensys
 greenhouse	customerio	-	Customer.io
 greenhouse	databento	US	Databento
@@ -57,6 +66,7 @@ greenhouse	tulip	US	Tulip Interfaces
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	zenrows	-	Zenrows
+jazzhr	contactlinksolutions	-	ContactLink Solutions
 lever	ajax	UA	Ajax Systems
 lever	beyondmenu	EG	Beyond Menu
 lever	Bosta	EG	Bosta
@@ -66,6 +76,13 @@ lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 lever	xm	CY	XM
 lever	Yassir	DZ	Yassir
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	leadelimination	-	Lead Exposure Elimination Project
+pinpoint	magic	PH	Magic, Inc
+pinpoint	spiralyze	-	Spiralyze
+pinpoint	tabby	-	Tabby
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	heliumdoc	-	HeliumDoc
 recruitee	kodland	-	Kodland
@@ -76,11 +93,13 @@ workable	99brightminds	JO	99brightminds
 workable	azeus-convene	-	Azeus Convene
 workable	blackstone-eit-2	AE	BlackStone eIT
 workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	codeninjapk	SA	CodeNinja
 workable	company	EG	Company
 workable	covergo	-	CoverGo
 workable	crossbordertalents	-	Cross Border Talents
 workable	division50	-	division50
 workable	elvtrcom	-	ELVTR
+workable	foodics	SA	Foodics
 workable	gathern	SA	Gathern
 workable	hire-overseas	PH	Hire Overseas
 workable	huzzle	-	Huzzle
@@ -89,7 +108,7 @@ workable	infomineo	MA	Infomineo
 workable	innovationteam	SA	InnovationTeam
 workable	intellecthq	-	Intellect
 workable	intetics-2	-	Intetics
-workable	lamdax	EG	Lamdax
+workable	lamdax	-	Lamdax
 workable	lucidya	SA	Lucidya
 workable	madarplatform	SA	Madar
 workable	masterworksco	SA	Master-Works
@@ -99,8 +118,10 @@ workable	nasoft-eg	EG	Nasoft.eg
 workable	pavago	-	Pavago
 workable	petroapp	EG	PetroApp
 workable	platinum-list	-	Platinumlist
+workable	smeetz	-	Smeetz
 workable	squadio23	SA	Squadio
 workable	ssc-hr	EG	SSC HR Solutions
+workable	tamatem	-	Tamatem
 workable	tawantech	SA	TAWANTECH
 workable	uxbert-labs-1	SA	Uxbert Labs
 workable	volga-partners	-	Volga Partners
@@ -108,3 +129,4 @@ workable	wati-dot-i-o	-	WATI.io
 workable	webook	-	webook.com
 workable	workmotion	-	WorkMotion
 workable	yalent-dot-com	EG	Yalent
+zoho	dawam-eg.zohorecruit.com	EG	Dawam Business Solutions

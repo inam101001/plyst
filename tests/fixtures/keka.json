@@ -1,0 +1,46 @@
+[
+ {
+  "id": 151030,
+  "title": "Infrastructure Engineer 1",
+  "publishedOn": "2026-12-24T07:09:17.62Z",
+  "jobLocations": [
+   {
+    "name": "Bengaluru",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "countryCode": "IN",
+    "countryName": "India"
+   },
+   {
+    "name": "Chennai",
+    "city": "Chennai",
+    "state": "TN",
+    "countryCode": "IN",
+    "countryName": "India"
+   }
+  ],
+  "description": "<div>Job Summary </div><div>We are looking for an Infrastructure Engineer to build and run the hosting layer for the</div><div>automated installation of a Kubernetes-based industrial data platform. The same install</div><div>must work on AW"
+ },
+ {
+  "id": 151028,
+  "title": "DevOps Engineer 02",
+  "publishedOn": "2026-12-24T07:08:09.053Z",
+  "jobLocations": [
+   {
+    "name": "Bengaluru",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "countryCode": "IN",
+    "countryName": "India"
+   },
+   {
+    "name": "Chennai",
+    "city": "Chennai",
+    "state": "TN",
+    "countryCode": "IN",
+    "countryName": "India"
+   }
+  ],
+  "description": "<div>Job Summary </div><div>We are looking for a DevOps Engineer to build, run and improve the automated installation</div><div>of a Kubernetes-based industrial data platform. The same install must work on AWS, on</div><div>VMware vSphere, "
+ }
+]

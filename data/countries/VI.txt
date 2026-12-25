@@ -1,7 +1,16 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+breezy	kimmel-associates	US	Kimmel & Associates
+breezy	thirdchannel-inc	US	ThirdChannel
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+jazzhr	ophthalmologyconsultantspllc1	-	OPHTHALMOLOGY CONSULTANTS PLLC
+jazzhr	rangeramerican	PR	Ranger American
+pinpoint	taco	VI	Taco Family of Companies
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	bouyguescoP	-	BOUYGUES CONSTRUCTION IT
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.aecon.com	CA	Aecon Construction Group Inc.
+successfactors	tuyendung.vpbank.com.vn	VN	Tuyển dụng VPBank
 teamtailor	batemancivilsurvey	US	Bateman Civil Survey
 workable	consigli-construction-1	US	Consigli Construction
 workable	cxg	-	CXG

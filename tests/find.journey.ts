@@ -9,7 +9,9 @@ import { join } from "node:path";
 import { test } from "node:test";
 import electron from "electron";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
+import { CODES } from "../src/shared/countries.ts";
 import { en } from "../src/shared/i18n/en.ts";
+import { Store } from "../src/data/store.ts";
 import { keep, profile as answered } from "./journey-app.ts";
 import { answerFromRecordings, asked, type Sources } from "./recorded-window.ts";
 
@@ -48,8 +50,7 @@ async function follow(page: Page, address: string): Promise<void> {
 
 async function chooseRemote(page: Page): Promise<void> {
   await key(page, "mode:remote").check();
-  await key(page, "remoteFrom:some").check();
-  await key(page, "remoteFrom:add").selectOption("NL");
+  await key(page, "remoteFrom:pick:NL").check();
   await key(page, "home").selectOption("PT");
   await key(page, "anyTitle").check();
 }
@@ -59,6 +60,34 @@ async function searchNow(page: Page): Promise<void> {
   await results(page).first().waitFor();
   await key(page, "start").waitFor();
 }
+
+test("a person who had chosen the whole world is asked to choose countries, and keeps what was found", async () => {
+  const folder = profile();
+  let { app, page } = await open(folder);
+  try {
+    await chooseRemote(page);
+    await searchNow(page);
+    await app.close();
+    // What an earlier plyst saved for that choice.
+    const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+    const [saved] = store.list("choice");
+    store.set(saved!.id, { json: JSON.stringify({ ...JSON.parse(String(saved!.fields.json)), remoteFrom: "world" }) });
+    store.close();
+
+    ({ app, page } = await open(folder));
+    await page.getByText(en["find.pickAgain"]).waitFor();
+    assert.equal(await key(page, "start").isDisabled(), true);
+    assert.equal(await results(page).count(), 0);
+    await shot(page, "search-asked-to-choose");
+    await key(page, "remoteFrom:pick:NL").check();
+    await page.getByText(en["find.pickAgain"]).waitFor({ state: "hidden" });
+    // Listed from what the search before had saved, without asking anyone.
+    await results(page).first().waitFor();
+    assert.deepEqual(await asked(app), []);
+  } finally {
+    await app.close();
+  }
+});
 
 test("nothing is ticked and nothing is asked until the person has chosen", async () => {
   const { app, page } = await open();
@@ -72,14 +101,45 @@ test("nothing is ticked and nothing is asked until the person has chosen", async
     assert.equal(await key(page, "start").isDisabled(), true);
     assert.deepEqual(await asked(app), []);
     await shot(page, "search-nothing-chosen");
-    const cost = page.getByText(en["find.worldCost"]);
-    assert.equal(await cost.filter({ visible: true }).count(), 0);
-    await key(page, "countries:world").check();
-    await cost.filter({ visible: true }).waitFor();
+    // There is no choice of the whole world; every country is in the list.
+    assert.equal(await page.locator(".find input[type=radio]").count(), 0);
+    assert.equal(await page.locator('[data-key^="countries:pick:"]').count(), CODES.length);
     await key(page, "mode:remote").check();
-    await key(page, "remoteFrom:world").check();
-    assert.equal(await cost.filter({ visible: true }).count(), 1);
-    await shot(page, "search-world-cost");
+    await shot(page, "search-countries");
+    // Many are picked one after another: words and Enter, or a tick.
+    const find = key(page, "countries:find");
+    for (const words of ["germa", "nether", "ivoire"]) {
+      await find.fill(words);
+      await find.press("Enter");
+      assert.equal(await find.inputValue(), "");
+    }
+    await find.fill("united");
+    // Only the countries the words are in stay in the list.
+    assert.equal(await page.locator('[data-key^="countries:pick:"]:visible').count(), 3);
+    await key(page, "countries:pick:GB").check();
+    await key(page, "countries:pick:US").check();
+    await shot(page, "search-countries-picking");
+    await find.fill("zzz");
+    await page.locator(".find fieldset").filter({ has: find }).getByText(en["find.noCountry"]).waitFor();
+    await find.fill("");
+    const chips = page.locator('[data-key^="countries:"]:not([data-key^="countries:pick:"]):not([data-key="countries:find"])');
+    await key(page, "countries:US").waitFor();
+    assert.equal(await chips.count(), 5);
+    await key(page, "countries:CI").click();
+    await key(page, "countries:CI").waitFor({ state: "detached" });
+    assert.equal(await key(page, "countries:pick:CI").isChecked(), false);
+    await shot(page, "search-countries-chosen");
+    // From the keyboard the list is one stop, and the arrows move within it.
+    const focused = () => page.evaluate(() => (document.activeElement as HTMLElement).dataset.key);
+    await find.focus();
+    await page.keyboard.press("Tab");
+    const first = await focused();
+    assert.match(first!, /^countries:pick:/);
+    await page.keyboard.press("ArrowDown");
+    assert.match((await focused())!, /^countries:pick:/);
+    assert.notEqual(await focused(), first);
+    await page.keyboard.press("Tab");
+    assert.equal(await focused(), "remoteFrom:find");
   } finally {
     await app.close();
   }
@@ -106,7 +166,7 @@ test("a choice shows the jobs that fit it, names their source, and is still ther
     await key(page, "remoteFrom:NL").waitFor();
     await netherlands().waitFor();
     // Changed to another country, the ad for the Netherlands alone is no longer listed.
-    await key(page, "remoteFrom:add").selectOption("GB");
+    await key(page, "remoteFrom:pick:GB").check();
     await key(page, "remoteFrom:NL").click();
     await netherlands().waitFor({ state: "detached" });
     await searchNow(page);
@@ -121,8 +181,7 @@ test("an ad from a country's own employers says where the employer hires", async
   const { app, page } = await open();
   try {
     await key(page, "mode:hybrid").check();
-    await key(page, "countries:some").check();
-    await key(page, "countries:add").selectOption("US");
+    await key(page, "countries:pick:US").check();
     await key(page, "anyTitle").check();
     await searchNow(page);
     const york = results(page).filter({ hasText: "Backend Software Engineer - Application Development" });
@@ -226,4 +285,44 @@ test("an ad that names many places shows the first of them and the rest at a pre
   } finally {
     await app.close();
   }
+});
+
+test("a found job is kept on the Timeline in one press, with its ad, and only once", async () => {
+  const folder = profile();
+  let { app, page } = await open(folder);
+  const title = "Account Executive, Netherlands Public Sector";
+  const found = () => results(page).filter({ hasText: title });
+  try {
+    await chooseRemote(page);
+    await follow(page, "https://job-boards.greenhouse.io/gitlab");
+    await page.locator('[data-key^="unfollow:"]').waitFor();
+    await searchNow(page);
+    await found().getByRole("button", { name: en["find.keepNamed"].replace("{name}", title) }).click();
+    await found().getByText(en["find.kept"]).waitFor();
+    await shot(page, "keep-kept");
+    // A link to the same ad, pasted afterwards, is already there.
+    await key(page, "entry:" + en["find.link"]).fill("https://job-boards.greenhouse.io/gitlab/jobs/8985068002");
+    await page.keyboard.press("Enter");
+    await page.locator(".find .kept").nth(1).waitFor();
+    await page.locator('[data-act="today"]').first().click();
+    await page.locator(".scroll .nm", { hasText: "GitLab" }).waitFor();
+    await shot(page, "keep-timeline");
+
+    // A link that could not be read asks for the rest, with the address filled in.
+    await page.locator('[data-act="find-jobs"]').click();
+    await key(page, "entry:" + en["find.link"]).fill("https://www.linkedin.com/jobs/view/4012345678");
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: en["find.keep"], exact: true }).first().click();
+    await page.locator('[data-act="f:company"]').waitFor();
+    assert.equal(await page.locator('[data-act="f:link"]').inputValue(), "https://www.linkedin.com/jobs/view/4012345678");
+    await shot(page, "keep-pasted-link");
+  } finally {
+    await app.close();
+  }
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  const jobs = store.list("job").map((one) => one.fields);
+  store.close();
+  assert.equal(jobs.length, 1);
+  assert.deepEqual([jobs[0]!.company, jobs[0]!.title, jobs[0]!.link], ["GitLab", title, "https://job-boards.greenhouse.io/gitlab/jobs/8985068002"]);
+  assert.ok(String(jobs[0]!.ad).length > 20, "the words of the ad are kept");
 });

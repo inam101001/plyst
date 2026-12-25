@@ -1,6 +1,9 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
+bamboohr	armada	BN	Armada Properties
+bamboohr	tendrill	BN	Tendrill International Sdn Bhd
+breezy	ashber-offshore-sdn-bhd	BN	Ashber Offshore Sdn Bhd (Brunei)
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	evydtech	BN	EVYD Technology
@@ -15,5 +18,14 @@ manatal	asialocalize	-	Asialocalize
 manatal	assetara-limited	-	Assetara Limited
 manatal	itproposal	-	Itproposal
 manatal	philore-manpower-corporation	-	Philore Manpower Corporation
+phenom	jobs.bureauveritas.com%2Fgb%2Fen	-	Bureau Veritas
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.da.com.bn	BN	Darussalam Assets Sdn Bhd
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	INTLSOS	US	International SOS Pte Ltd
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
 workable	rentokil-initial	-	Rentokil Initial
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	bgplimited.zohorecruit.com	BN	BGP Group Limited

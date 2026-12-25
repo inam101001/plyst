@@ -33,6 +33,7 @@ type Posting = {
   "@type"?: unknown;
   "@graph"?: unknown;
   title?: unknown;
+  description?: unknown;
   hiringOrganization?: { name?: unknown };
   jobLocation?: unknown;
 };
@@ -53,6 +54,13 @@ function posting(page: string): Posting | undefined {
   return undefined;
 }
 
+/** The words of the job a page describes for search engines, as HTML, when it does. */
+export function description(page: string): string | null {
+  const words = posting(page)?.description;
+  // Some pages write the HTML itself as entities.
+  return typeof words === "string" ? (words.includes("<") ? words : text(words)) : null;
+}
+
 const string = (value: unknown) => (typeof value === "string" && value.trim() ? text(value) : null);
 
 export async function readLink(net: Net, address: string): Promise<Pasted> {
@@ -65,8 +73,9 @@ export async function readLink(net: Net, address: string): Promise<Pasted> {
       // A link can lead to an ad its employer left off the list, so the whole feed is looked through.
       const jobs = await system(feed.system)!.read(net, feed.slug, true);
       const job = jobs.find((one) => one.id === feed.job || names(one.url, feed.job!));
-      if (!job) return { ...link, closed: true };
-      return { ...link, title: job.title.trim(), company: job.company ?? feed.slug, place: job.places.join("; ") || null };
+      // A list read only in part cannot say that an ad is gone, so the ad's own page is asked.
+      if (!job && !jobs.partial) return { ...link, closed: true };
+      if (job) return { ...link, title: job.title.trim(), company: job.company ?? feed.slug, place: job.places.join("; ") || null };
     } catch (error) {
       // The employer's feed is closed to us or has moved; the page itself may still answer.
       if (!(error instanceof FeedError)) throw error;

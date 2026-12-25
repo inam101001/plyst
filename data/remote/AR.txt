@@ -1,6 +1,5 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
-ashby	3y-health	-	3Y Health
 ashby	abacum	-	Abacum
 ashby	acentecom	-	Acentecom
 ashby	Agent	MX	Agent
@@ -88,21 +87,62 @@ ashby	testgorilla	-	TestGorilla
 ashby	tradeify	US	Tradeify
 ashby	wagmo	US	Wagmo
 ashby	wallbit	AR	Wallbit
-ashby	webflow	-	Webflow
+ashby	webflow	US	Webflow
 ashby	wetravel	-	WeTravel
 ashby	whippy	IE	Whippy
 ashby	wonderful	-	Wonderful
 ashby	xds	-	XDS
+bamboohr	parser	-	Parser Limited
+bamboohr	satellogic	AR	satellogic
+breezy	accelone	AR	AccelOne
+breezy	cardahealth	US	Carda Health
+breezy	ckh-group	-	CKH Group
+breezy	finstrat-management	PH	FinStrat Management
+breezy	growthub-agency	-	Growthub Agency
+breezy	inallmedia-llc	SR	In All Media Inc
+breezy	jumpseat	AR	JumpSeat
+breezy	kastech-canada-inc	-	Kastech Software Solutions Group
+breezy	marsie	AR	Marsie
+breezy	netrix-global	-	Netrix Global
+breezy	paramo-technologies	AR	Paramo Technologies
+breezy	property-leads	AR	Property Leads
+breezy	prosper-cfo	US	Prosper CFO
+breezy	reach-digital	-	Reach Digital
+breezy	rockcruit	AR	Rockcruit
+breezy	ruvixx	-	Ruvixx
+breezy	sd-solutions	PL	SD Solutions
+breezy	skyline-media	AR	Skyline Media
+breezy	special-touch-home-care	US	Special Touch Home Care
+breezy	talentuch	-	Talentuch
+breezy	vert-environmental	-	Vert Environmental
+breezy	yiyienglish	-	YiYiEnglish
+comeet	cobaltotalent%2F9A.00E	MX	Cobalto Talent
+comeet	comm-it%2F76.008	-	CommIT
+comeet	cycode%2FA8.00D	-	Cycode
+comeet	eteacher%2FE2.002	-	eTeacher Group
+comeet	finch%2FDA.004	-	Finch
+comeet	fluenttech%2FE5.00E	-	Fluent Trade Technologies
+comeet	halon%2FB5.00E	US	Halon
+comeet	hyperguest%2F09.00B	-	HyperGuest
+comeet	innovaderm%2F15.003	-	Indero
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	mize%2F88.000	IL	Mize
+comeet	ox_security%2FF8.006	-	OX Security
+comeet	sequoiaconnect%2F45.004	MX	Sequoia Connect
+comeet	spines%2F2B.001	-	Spines
+comeet	thetaray%2F72.00F	-	Thetaray
+comeet	tripleten%2F98.008	-	TripleTen
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	acklenavenue	-	Acklen Avenue
 greenhouse	admios	-	Admios Jobs
 greenhouse	agency	-	Invisible Agency
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphalion	CO	Alphalion
 greenhouse	altisales	-	AltiSales
 greenhouse	amperity	US	Amperity
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	bybit	-	Bybit
+greenhouse	canonical	-	Canonical
 greenhouse	coinbase	US	Coinbase
 greenhouse	cookunity	US	CookUnity
 greenhouse	cresteo	-	Cresteo
@@ -139,7 +179,7 @@ greenhouse	qventus	US	Qventus
 greenhouse	realtimeboardglobal	JP	Miro
 greenhouse	revx	-	RevX
 greenhouse	rga	-	R/GA
-greenhouse	robotsandpencils	US	Robots and Pencils
+greenhouse	robotsandpencils	-	Robots and Pencils
 greenhouse	sezzle	-	Sezzle
 greenhouse	sportygroup	-	Sporty Group
 greenhouse	testlio	-	Testlio
@@ -148,7 +188,25 @@ greenhouse	twindo	-	Twindo
 greenhouse	udacity	-	Udacity
 greenhouse	valtech	-	Valtech
 greenhouse	webstacks	US	Webstacks
-greenhouse	zinier	-	Zinier
+gupy	stefaninilatam	-	Stefanini Latam
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	axxonconsulting	AR	Axxon Consulting
+jazzhr	bambooworks	-	Bamboo Works
+jazzhr	baybiz	-	Bay Business Group
+jazzhr	beautybyearth	US	Beauty By Earth
+jazzhr	bizongroupinc	US	Conexwest
+jazzhr	blackdragoncap	-	Black Dragon Capital
+jazzhr	bmdigital	-	BM Digital
+jazzhr	codekeeper	-	Codekeeper
+jazzhr	fiestahealth	US	Fiesta Health
+jazzhr	improvado	-	Improvado
+jazzhr	kreatolanguagegroupllc	-	Kreato Global
+jazzhr	oneworldglobalservices	US	One World Global Services
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	peoplelift	US	PeopleLift
+jazzhr	tbxnet	-	Toolbox OTT
+jazzhr	wrshealth	-	WRS Health
+jazzhr	zulaykitchen	-	Zulay Kitchen
 lever	airtm	-	Airtm
 lever	Allata	-	Allata
 lever	asapp-2	US	ASAPP
@@ -176,12 +234,20 @@ lever	Wayground	IN	Wayground (formerly Quizizz)
 lever	weloglobal	-	Welo Global
 lever	zencore	US	Zencore
 personio	la-finteca	-	La Finteca
+personio	minut	GB	Minut
 personio	victo-postanova-sl	-	Victo Postanova Sl
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	open-cosmos	-	Open Cosmos
+pinpoint	rise-collective	US	Rise Collective
+pinpoint	spiralyze	-	Spiralyze
+pinpoint	workbetternow	-	WorkBetterNow
 recruitee	aerolab	AR	Aerolab
 recruitee	bitfinex	-	Bitfinex
 recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
 recruitee	eworgmbh	-	EWOR GmbH
-recruitee	hypergenllc	-	Hypergen LLC
 recruitee	natuvion	DE	Natuvion GmbH
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	tether	-	Tether Operations Limited
@@ -198,19 +264,17 @@ teamtailor	suessa	AR	Suessa
 teamtailor	tribebuilders	-	Tribe Wellness
 workable	acclaro	-	Acclaro
 workable	alabama-solutions	UY	Alabama Solutions
-workable	azumo	AR	Azumo
-workable	beon	AR	BEON.tech
+workable	azumo	-	Azumo
 workable	blue-altair	IN	Blue Altair
 workable	blue-stout	-	Blue Stout
-workable	bluetuskr	-	BlueTuskr
 workable	c-serv	-	C-Serv
 workable	cache	US	Cache Ventures
 workable	chaingpt	-	ChainGPT
-workable	chemin	MY	Chemin
 workable	clients-blackbox-inc	US	Clients Blackbox, Inc.
 workable	commercial-lending	US	World Business Lenders, LLC
 workable	community-sports-partners	CA	Community Sports Partners
 workable	covergo	-	CoverGo
+workable	crewbloom	-	CrewBloom
 workable	crossbordertalents	-	Cross Border Talents
 workable	dacodes-mx	MX	DaCodes
 workable	eandd	PH	Elevate and Delegate
@@ -219,36 +283,34 @@ workable	flosum	-	Flosum
 workable	followoz	-	OZ Digital LLC
 workable	fpm-global	AR	FPM Global
 workable	fpmarkets	-	FP Markets
-workable	freelance-latin-america	VE	Freelance Latin America
 workable	fromdayone	-	From Day One, Inc.
 workable	fuku	-	Fuku
 workable	fusionhitjobs	PE	FusionHit
+workable	gomining	-	GoMining
 workable	gramian	-	Gramian Consulting Group
 workable	hire-overseas	PH	Hire Overseas
 workable	huzzle	-	Huzzle
 workable	imachines	-	Intuition Machines, Inc.
 workable	interlaced	US	Interlaced
 workable	jove	-	JoVE
-workable	keywords-intl1	-	Keywords Studios
 workable	lago-1	PH	Lago
 workable	lawofficesofsabrinali	-	Law Offices of Sabrina Li
+workable	lbc-mortgage	US	LBC Mortgage
 workable	libertexgroup	-	Libertex Group
 workable	marathon-talent	CO	Marathon Talent
 workable	measured	AR	Measured
 workable	neowork	-	NeoWork
 workable	nexum-consulting	UY	Nexum Consulting
-workable	oktopayments	AR	OKTO PAYMENTS
 workable	pairedrecruiting	-	Paired
 workable	pavago	-	Pavago
+workable	pearltalent	US	Pearl
+workable	quickteam	-	QuickTeam
 workable	ratehawk	-	RateHawk
-workable	realadvisor	-	RealAdvisor S.A.
-workable	regexseocareers	-	REGEX SEO
 workable	remote-talent-latam	-	Remote Talent LATAM
 workable	rockstar-3	US	Rockstar
-workable	scalesource-1	-	Scalesource
 workable	shadow-light-studios	-	Shadow Light Studios
-workable	stackbuilders	EC	Stack Builders
-workable	stafi	-	Voxidea-Stafi
+workable	spaceinch	-	Space Inch
+workable	stackbuilders	-	Stack Builders
 workable	super-speciosa	US	Super Speciosa
 workable	supportyourapp	-	SupportYourApp
 workable	surglobal	-	Sur
@@ -256,13 +318,14 @@ workable	sweat-pants-agency	-	Sweat Pants Agency
 workable	toloka-ai	US	Mindrift
 workable	trinetix	AR	Trinetix
 workable	trivium	-	Trivium
-workable	uncommonagency	-	UN/COMMON
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	valatam	-	Valatam
 workable	valsoft-corp	-	Valsoft Corporation
 workable	wallstreetquants	AR	WallStreetQuants
 workable	wati-dot-i-o	-	WATI.io
 workable	weekday-1	US	Weekday AI
-workable	wifi-tribe	GB	WiFi Tribe
+workable	wifi-tribe	-	WiFi Tribe
 workable	workana-premium	-	Workana
 workable	wpt-global	-	WPT Global
+zoho	softwareestrategico.zohorecruit.com	-	Softgic
+zoho	zellatech.zohorecruit.com	TR	Zella Technologies, LLC

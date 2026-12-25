@@ -21,10 +21,16 @@ const WHY: Record<string, Key> = {
   "took too long": "find.why.slow",
   "sent an answer plyst cannot read": "find.why.unreadable",
   "has more jobs than plyst reads": "find.why.tooMany",
+  "does not let programs read this page": "find.why.disallowed",
 };
 
-/** `choiceOnly` is the first start's search step: the choice alone, naming countries and never the whole world. */
-export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
+/** Without `on` it is the first start's search step: the choice alone. */
+export function findScreen(ask: Ask, redraw: () => void, on?: {
+  /** A job was made an application. */
+  kept(): void;
+  /** An ad plyst could not read is added by hand, with what is known of it filled in. */
+  add(fields: Record<string, string>): void;
+}) {
   const node = classed(make("div"), "find pane");
   let answer: SearchAnswer | null = null;
   // Kept apart from the answer, so that a second tick does not undo one still on its way.
@@ -75,6 +81,9 @@ export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
     redraw();
     void act("choose", JSON.stringify(choice));
   }
+
+  // The jobs being kept, whose ads are still being read.
+  const keeping = new Set<string>();
 
   const press = (label: string, key: string, run: () => void, kind = "outline") => {
     const element = classed(make("button", label), kind);
@@ -147,37 +156,67 @@ export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
     const modes = (["onSite", "hybrid", "remote"] as const).map((mode) =>
       [mode, tick("checkbox", t(`find.${mode}`), `mode:${mode}`, (on) => choose({ [mode]: on }))] as const);
 
+    // Without the marks over Latin letters, so that "reunion" finds "Réunion".
+    const folded = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(tag);
+    /** Every country as a tick, narrowed by typing, so that many are picked one after another. */
     const places = (field: "countries" | "remoteFrom", title: string) => {
-      const listed = (): string[] => (Array.isArray(choice![field]) ? (choice![field] as string[]) : []);
-      const world = tick("radio", t("find.world"), `${field}:world`, () => choose({ [field]: "world" }));
-      const some = tick("radio", t("find.some"), `${field}:some`, () => choose({ [field]: listed() }));
-      const select = countrySelect(t("find.addCountry"), `${field}:add`, t("find.addCountry"), (code) => {
-        if (code) choose({ [field]: [...listed(), code].sort() });
-        select.value = "";
-      });
+      const pick = (code: string, on: boolean) =>
+        choose({ [field]: on ? [...new Set([...choice![field], code])].sort() : choice![field].filter((one) => one !== code) });
       const chips = part("chips");
-      const cost = classed(make("p", t("find.worldCost")), "hint");
-      const box = choiceOnly ? group(title, select, chips.element)
-        : group(title, classed(make("div", "", world.label, some.label), "ticks"), cost, select, chips.element);
-      // "Chosen countries" with none added yet is the same value as nothing chosen, so it is remembered here.
-      let asked = false;
-      some.input.addEventListener("change", () => { asked = true; redraw(); });
-      world.input.addEventListener("change", () => { asked = false; });
+      const rows = sorted.map(([code, name]) => ({ code, name: folded(name), ...tick("checkbox", name, `${field}:pick:${code}`, (on) => pick(code, on)) }));
+      const list = classed(make("div", "", ...rows.map((row) => row.label)), "countries");
+      // The window moves this page when it redraws at the first start, which would scroll the list back.
+      list.dataset.scroll = `countries:${field}`;
+      const none = classed(make("p", t("find.noCountry")), "hint");
+      none.hidden = true;
+      const filter = Object.assign(make("input"), { type: "search", ariaLabel: `${title}: ${t("find.findCountry")}`, placeholder: t("find.findCountry") });
+      filter.dataset.key = `${field}:find`;
+      // Tab stops once at the list, however long it is, and the arrow keys move within it.
+      const stop = (at: HTMLInputElement | undefined) => {
+        for (const row of rows) row.input.tabIndex = row.input === at ? 0 : -1;
+      };
+      stop(rows[0]?.input);
+      list.addEventListener("focusin", (event) => stop(event.target as HTMLInputElement));
+      list.addEventListener("keydown", (event) => {
+        const shown = rows.filter((row) => !row.label.hidden);
+        const at = shown.findIndex((row) => row.input === event.target);
+        const steps: Record<string, number> = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1, Home: 0, End: shown.length - 1 };
+        if (at < 0 || !Object.hasOwn(steps, event.key)) return;
+        event.preventDefault();
+        shown[Math.max(0, Math.min(shown.length - 1, steps[event.key]!))]!.input.focus();
+      });
+      const narrow = () => {
+        const wanted = folded(filter.value.trim());
+        for (const row of rows) row.label.hidden = !row.name.includes(wanted);
+        const shown = rows.find((row) => !row.label.hidden);
+        stop(shown?.input);
+        none.hidden = shown !== undefined;
+        list.scrollTop = 0;
+      };
+      filter.addEventListener("input", narrow);
+      // Enter takes the first country shown, one that begins with the words before one that only holds them.
+      filter.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || event.isComposing) return;
+        event.preventDefault();
+        const wanted = folded(filter.value.trim());
+        if (!wanted) return;
+        const first = rows.find((row) => row.name.startsWith(wanted)) ?? rows.find((row) => !row.label.hidden);
+        if (!first) return;
+        if (!choice![field].includes(first.code)) pick(first.code, true);
+        filter.value = "";
+        narrow();
+      });
       return {
-        box,
-        cost,
+        box: group(title, chips.element, classed(make("div", "", filter), "field"), list, none),
         draw(value: Places) {
-          const chosen = value !== "world" && (value.length > 0 || asked);
-          world.input.checked = value === "world";
-          some.input.checked = chosen;
-          select.hidden = !chosen && !choiceOnly;
-          chips.draw(value, () => (value === "world" ? [] : value.map((code) =>
-            chip(names.of(code) ?? code, `${field}:${code}`, () => choose({ [field]: listed().filter((one) => one !== code) })))));
+          for (const row of rows) row.input.checked = value.includes(row.code);
+          chips.draw(value, () => value.map((code) => chip(names.of(code) ?? code, `${field}:${code}`, () => pick(code, false))));
         },
       };
     };
     const countries = places("countries", t("find.countries"));
     const remoteFrom = places("remoteFrom", t("find.remoteFrom"));
+    const again = classed(make("p", t("find.pickAgain")), "notice warning");
     const home = countrySelect(t("find.home"), "home", t("find.homeNone"), (code) => choose({ home: code || null }));
     const homeGroup = group(t("find.home"), home);
 
@@ -203,10 +242,10 @@ export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
 
     const asked = [
       group(t("find.kind"), classed(make("div", "", ...modes.map(([, one]) => one.label)), "ticks")),
-      countries.box, remoteFrom.box, homeGroup,
+      again, countries.box, remoteFrom.box, homeGroup,
       group(t("find.titles"), title.form, titles.element, anyTitle.label),
     ];
-    node.replaceChildren(...(choiceOnly ? [...asked, problem] : [
+    node.replaceChildren(...(!on ? [...asked, problem] : [
       make("h1", t("find.title")),
       ...asked,
       problem, run.element, status.element, results.element,
@@ -224,6 +263,20 @@ export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
         fold(key, t("find.morePlaces", { n: all.length - PLACES }), own(all.slice(PLACES).join("; "))),
       ];
     };
+    const keep = (url: string, kept: boolean | undefined, name: string) => {
+      if (kept) return classed(make("span", t("find.kept")), "kept");
+      const button = press(t("find.keep"), `keep:${url}`, () => {
+        keeping.add(url);
+        button.disabled = true;
+        void act("keep", url).then(on!.kept).finally(() => {
+          keeping.delete(url);
+          button.disabled = false;
+        });
+      });
+      button.disabled = keeping.has(url);
+      button.ariaLabel = t("find.keepNamed", { name });
+      return button;
+    };
     const tags = (...words: (string | false)[]) => words.filter(Boolean).map((word) => classed(make("span", word as string), "tag"));
 
     return (say) => {
@@ -234,10 +287,6 @@ export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
       remoteFrom.box.hidden = homeGroup.hidden = !choice.remote;
       countries.draw(choice.countries);
       remoteFrom.draw(choice.remoteFrom);
-      // Said once: beside the first list that takes in the whole world.
-      const everywhere = !countries.box.hidden && choice.countries === "world";
-      countries.cost.hidden = choice.countries !== "world";
-      remoteFrom.cost.hidden = choice.remoteFrom !== "world" || everywhere;
       home.value = choice.home ?? "";
       anyTitle.input.checked = choice.anyTitle;
       titles.draw(choice.titles, () => choice!.titles.map((name) =>
@@ -248,6 +297,7 @@ export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
       problem.textContent = !wrong ? "" : PROBLEMS.includes(wrong) ? t(`find.problem.${wrong}` as Key) : said(t, wrong);
 
       const needed = missing(choice);
+      again.hidden = !choice.hadWorld || !needed.some((one) => one === "countries" || one === "remoteFrom");
       run.draw([running, needed], () => [
         running ? press(t("find.stop"), "stop", () => void act("stop"))
           : Object.assign(press(t("find.start"), "start", () => void act("start"), "fill"), { disabled: needed.length > 0 }),
@@ -293,7 +343,8 @@ export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
               job.countryUnclear && t("find.countryUnclear"),
               job.notFromHome && t("find.notFromHome", { country: names.of(choice!.home!) ?? choice!.home! }),
             )), "tags"),
-            classed(make("p", "", ...credits), "credits")), job.closed ? "closed" : "");
+            classed(make("p", "", ...credits), "credits"),
+            keep(job.url, job.kept, job.title)), job.closed ? "closed" : "");
         });
         return [
           make("p", answer!.total ? t("find.found", { n: answer!.total }) : t("find.none")),
@@ -306,6 +357,8 @@ export function findScreen(ask: Ask, redraw: () => void, choiceOnly = false) {
         open(one.title ?? one.url, one.url, `link:${one.id}`),
         classed(make("div", "", ...(one.company ? [own(one.company)] : []), ...(one.place ? placed(one.place, `places:link:${one.id}`) : [])), "meta"),
         classed(make("p", "", ...tags(one.closed && t("find.closed"), one.unread && t("find.unreadLink"))), "tags"),
+        one.title && one.company ? keep(one.url, one.kept, one.title)
+          : press(t("find.keep"), `keep:${one.url}`, () => on!.add({ link: one.url, title: one.title ?? "", company: one.company ?? "", place: one.place ?? "" })),
         Object.assign(press("×", `unlink:${one.id}`, () => void act("removeLink", one.id), "round drop"), {
           ariaLabel: t("find.remove", { name: one.title ?? one.url }), title: t("find.remove", { name: one.title ?? one.url }),
         }),

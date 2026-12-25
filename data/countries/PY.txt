@@ -6,16 +6,16 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
 ashby	rehire	AR	Rehire
+bamboohr	abstra	PY	Abstra
+breezy	fortyau	-	FortyAU
 greenhouse	admios	-	Admios Jobs
 greenhouse	agency	-	Invisible Agency
 greenhouse	apiphani	US	apiphani
 greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	cleartelligence	US	Cleartelligence
 greenhouse	cloudbeds	-	Cloudbeds
@@ -34,7 +34,6 @@ greenhouse	invgate	-	InvGate
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	nix	UA	N-iX
 greenhouse	nortal	US	Nortal
@@ -61,6 +60,11 @@ greenhouse	warburgpincusllc	-	Warburg Pincus LLC
 greenhouse	welearn	-	WeLearn
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+gupy	cervepar	PY	CERVEPAR
+gupy	hidroviases	PY	Hidrovias do Brasil - PY
+gupy	minervafoods-paraguay	PY	Minerva Foods Paraguay
+gupy	vacanteslogicalislatam	-	Logicalis Latam
+jazzhr	oneworldglobalservices	US	One World Global Services
 lever	aleph	-	Aleph
 lever	anotherco	MX	another
 lever	coderio	AR	Coderio
@@ -76,5 +80,19 @@ manatal	laoffisa	PY	La OFFI SA
 manatal	maxit-consulting-jobs	AR	MaxIT Consulting - Max Corporate Group
 manatal	nordicrecruiters	-	Nordicrecruiters
 manatal	we-are-tims	-	We are Tims
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+pinpoint	princesscruises	-	Princess Cruises
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	cargill	-	Cargill, Inc.
+successfactors	claroempleos-aup.com	AR	Claro
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.iadb.org	US	Inter-American Development Bank
 workable	life-academy	-	Life Academy
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	agileengine.zohorecruit.com	-	AgileEngine
+zoho	datapar.zohorecruit.com	PY	Datapar SA
+zoho	itseasyco.zohorecruit.com	PY	Easyco
+zoho	todocostura.zohorecruit.com	PY	Todo Costura

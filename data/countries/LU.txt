@@ -17,12 +17,38 @@ ashby	rescale	US	Rescale
 ashby	the-exploration-company	DE	The Exploration Company
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	clearspace	GB	clearspace
+bamboohr	cronoseuropa	BE	Cronos Europa
+bamboohr	data4	-	data4
+bamboohr	dnxcorp	LU	DNXCORP
+bamboohr	foxnspwe	-	Retailors Netherlands B.V.
+bamboohr	fundbankeurope	LU	IRACE Digital Bank (Europe) S.A.
+bamboohr	fundsdlt	LU	FundsDLT SA
+bamboohr	harmonicfundservices	-	Harmonic Fund Services
+bamboohr	intellecteu	-	intellecteu
+bamboohr	jetfly	-	Jetfly
+bamboohr	kolodc	-	Kolo
+bamboohr	kurtosys	-	Kurtosys
+bamboohr	lunaroutposteu	LU	Lunar Outpost European Union
+bamboohr	luxaviation	-	luxaviation
+bamboohr	moventum	LU	Moventum
+bamboohr	northstarearthandspace	CA	Northstar Earth and Space
+bamboohr	steelshed	LU	Steel Shed Solutions
+bamboohr	utmost	LU	utmost
+bamboohr	vikingemea	-	Viking S.A.
+bamboohr	waystone	-	waystone
+breezy	cartesoft	LU	Cartesoft
+breezy	cronoseuropa	-	Cronos Europa
+breezy	gpfs	US	GP Fund Solutions
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	musegroup%2FFA.001	CY	Muse Group
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
 greenhouse	airbnb	-	Airbnb
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphafmcroles	-	Alpha Financial Markets Consulting
 greenhouse	alphafmcrolesearlycareers	-	Alpha Financial Markets Consulting - Early Careers
 greenhouse	altamiratechnologies	UA	Altamira.ai
@@ -32,7 +58,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	castaigroupinc	-	Cast AI
 greenhouse	catonetworks	-	Cato Networks
@@ -56,6 +81,7 @@ greenhouse	eqtpartners	-	EQT Group
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
 greenhouse	genscript	US	GenScript/ProBio
@@ -94,7 +120,6 @@ greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
 greenhouse	redwirespaceeurope	BE	Redwire Space
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	robinhood	US	Robinhood
 greenhouse	roller	-	ROLLER
@@ -118,6 +143,11 @@ greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wpp	-	WPP
 greenhouse	wundermanthompson	-	VML
+jazzhr	endurosat	-	EnduroSat
+jazzhr	globallt	-	Global LT
+jazzhr	learnlightrecruitment	-	Learnlight
+jazzhr	offworld	US	OffWorld
+jazzhr	scenicglobal	US	scenicglobal
 lever	byborgenterprises	HU	Byborg Enterprises
 lever	engelvoelkers	DE	Engel & Völkers
 lever	factor	-	Factor
@@ -167,7 +197,6 @@ personio	empira	DE	Empira Group
 personio	examion-gmbh-center-benelux	-	EXAMION GMBH CENTER BENELUX
 personio	hq-capital-deutschland-gmbh	LU	HQ Capital
 personio	hwp	DE	HWP Handwerkspartner GmbH
-personio	ibec	-	Ibec
 personio	kindernothilfe	-	Kindernothilfe e.V.
 personio	lnds	LU	Lnds
 personio	maxim-gruppe	LU	International CAN S.A.
@@ -175,13 +204,32 @@ personio	netpresenter	-	Netpresenter
 personio	orbitsiq	-	Orbitsiq
 personio	primecapital-ag	LU	Prime Capital AG
 personio	r3robotics	LU	R3 Robotics
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	tcm	LU	tcm.jobs.personio.com
 personio	tdagroup	-	TDA Group B.V.
 personio	trg	DE	The Relevance Group
-personio	ufenau-capital-partners	NL	Ufenau Capital Partners
+personio	ufenau-capital-partners	CH	Ufenau Capital Partners
 personio	ufundservices	LU	U Fund Services S.à r.l.
+personio	vivid	-	Vivid
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.dupont.com%2Fus%2Fen	US	DuPont
+phenom	careers.hugoboss.com%2Fus%2Fen	US	Hugo Boss
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.statestreet.com%2Fus%2Fen	-	State Street
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	careersatricoh.com%2Fgb%2Fen	-	Ricoh
+phenom	jobs.ebayinc.com%2Fus%2Fen	-	eBay
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+pinpoint	convexin	GB	Convex Insurance
+pinpoint	langhamhall	LU	Langham Hall
+pinpoint	ogier	-	Ogier
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	almavivadebelgique	BE	AlmavivA de Belgique
 recruitee	aramark	BE	Aramark
 recruitee	asdadvancedstreetdefencesarl	LU	ASD Advanced Street Defence S.àr.l.
@@ -201,6 +249,33 @@ recruitee	roucoucou	BE	Roucoucou
 recruitee	signode	-	Signode
 recruitee	swordtechnologies	LU	Sword Technologies N.V./S.A.
 recruitee	threon	BE	threon NV
+successfactors	bahagag	LU	BAUHAUS
+successfactors	bestseller	-	Bestseller A/S
+successfactors	C0004534147P	-	Pictet
+successfactors	career	-	FRoSTA AG Career
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.dachser.com	-	DACHSER SE
+successfactors	careers.etexgroup.com	-	Etex Services NV
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	dekabankdeP	-	DekaBank Deutsche Girozentrale
+successfactors	evershedss	GB	Eversheds Sutherland
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	job	-	Digipolis CVBA
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.six-group.com	-	SIX Group Services AG
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	mllerservi	DE	Unternehmensgruppe Theo Müller
+successfactors	nomurahold	US	Nomura Holdings, inc.
+successfactors	Orior	-	Orior
+successfactors	postluxemb	LU	Post Luxembourg
+successfactors	Tenaris	-	Tenaris
+successfactors	vodafone	-	Vodafone Procurement Company S.a.r.l.
+successfactors	volkswagenP20	-	Scania
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
 teamtailor	adveez	LU	Adveez for talents
 teamtailor	atdomco-1739192595	LU	Atdomco
 teamtailor	camca	FR	CAMCA
@@ -218,15 +293,35 @@ teamtailor	silverspin	-	Silverspin
 teamtailor	sourceup-1683018558	LU	Source Up
 workable	control-risks-6	-	Control Risks
 workable	cxg	-	CXG
-workable	eurobank	-	Eurobank Private Bank Luxembourg SA
 workable	european-dynamics	GR	EUROPEAN DYNAMICS
 workable	fe-fundinfo	-	FE fundinfo
 workable	goodtime	GR	Goodtime International Entertainment
 workable	gramian	-	Gramian Consulting Group
 workable	gumption	BE	Gumption
-workable	helical	-	Helical
 workable	hi-jobs	-	Handicap International
 workable	intellecthq	-	Intellect
-workable	suade	-	Suade
+workable	suade	GB	Suade
 workable	uni-systems	GR	Uni Systems
 workable	zodia-custody	LU	Zodia Custody
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	artevie.zohorecruit.eu	DE	artevie
+zoho	avandagroup.zohorecruit.eu	CH	Avanda Solutions
+zoho	be-consultancy-group.zohorecruit.com	BE	be-consultancy-group
+zoho	blackridgegroup.zohorecruit.eu	LU	Blackridge Group
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	connect-people.zohorecruit.com	BE	Atelier Informatique
+zoho	culturevitale.zohorecruit.eu	-	Culture Vitale
+zoho	elp-consult.zohorecruit.eu	GB	ELP Consult Ltd.
+zoho	fastrack.zohorecruit.eu	LU	Fast Track Delivery Sarl
+zoho	hospitality-jobs.zohorecruit.eu	BE	hospitality-jobs
+zoho	innovex-recruitment.zohorecruit.eu	GB	Innovex Recruitment
+zoho	look4it.zohorecruit.com	PL	Look4IT Sp. z o. o. (KRAZ: 7880)
+zoho	luxsb.zohorecruit.com	LU	luxsb
+zoho	manningglobal.zohorecruit.eu	-	Manning Global
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	next-link.zohorecruit.eu%2Fcareers	BE	Next-Link
+zoho	talent40.zohorecruit.eu	-	Talent 4.0 BVBA
+zoho	techrecruitment.zohorecruit.com	-	Tech Recruitment
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited
+zoho	ydtechnologysolutions.zohorecruit.com	-	YDTS Global

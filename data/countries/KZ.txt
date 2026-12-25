@@ -1,6 +1,15 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	higgsfieldai	KZ	Higgsfield
+bamboohr	comlux	AE	Comlux Aviation
+bamboohr	exante	-	exante
+bamboohr	plugandplaytechcenter	-	Plug and Play Tech Center
+bamboohr	transglobe	KZ	Trans Globe
+bamboohr	tumodo	-	tumodo
+bamboohr	xcaliburmp	ES	Xcalibur
+breezy	blue-projects	-	Blue Projects
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	razorlabs%2FA5.002	-	Razor Labs
 greenhouse	binance	-	Binance
 greenhouse	bradken	-	Bradken
 greenhouse	decimainternational	-	Decima International
@@ -10,6 +19,9 @@ greenhouse	platacard	MX	Plata Card
 greenhouse	portwest	-	Portwest
 greenhouse	w-high-volume	-	Wolt High Volume
 greenhouse	wolt	-	Wolt - English
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	henleypartners	-	Henley & Partners - The Firm of Global Citizens
+keka	ultahost	-	UltaHost
 lever	aleph	-	Aleph
 lever	creatio	-	Creatio
 lever	tsmg	-	TSMG
@@ -33,8 +45,32 @@ manatal	pro-globalsearch	KZ	PRO-Global Search GmbH
 manatal	scale-jet	-	ScaleJet
 manatal	telus-international	-	Telus International
 manatal	tenaz-management	KZ	Tenaz Management
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	indrive	-	inDrive
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	unu	-	United Nations University
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.metso.com	-	Metso
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	careers.syensqo.com	-	Syensqo
+successfactors	danfossas	-	Danfoss A/S
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kronesag	-	Krones AG
+successfactors	Mindray	-	Mindray
+successfactors	oricaaus01	-	Orica Australia Pty Ltd
 teamtailor	issinternational	IT	ISS International SpA
 teamtailor	knaufgroup	-	Knauf Group
 workable	cxg	-	CXG
@@ -42,3 +78,4 @@ workable	dentons-europe	-	Dentons
 workable	enermech	-	EnerMech
 workable	eramtalent-1	SA	Eram Talent
 workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	neo-gg	-	Neo Group

@@ -9,6 +9,8 @@ const ANSWERS: [string, string][] = [
   ["raw.githubusercontent.com/inam101001/plyst/main/data/index.txt", "countries/US\n"],
   ["raw.githubusercontent.com/inam101001/plyst/main/data/countries/US.txt", "lever\tpalantir\tUS\tPalantir Technologies\n"],
   ["api.lever.co/v0/postings/palantir", fixture("lever.json")],
+  // Before the board's list, which its address also lies under: one job's own words.
+  ["boards-api.greenhouse.io/v1/boards/gitlab/jobs/8985068002", JSON.stringify({ content: "&lt;p&gt;Sell to the public sector in the Netherlands.&lt;/p&gt;" })],
   ["boards-api.greenhouse.io/v1/boards/gitlab/", fixture("greenhouse.json")],
   ["jobs.personio.de/xml", fixture("personio.xml")],
   ["himalayas.app", fixture("himalayas.json")],

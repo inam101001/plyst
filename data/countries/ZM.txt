@@ -8,11 +8,22 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	ahkgroup	-	Alfred H Knight Group
+bamboohr	akros	ZM	Akros
+bamboohr	bdozambia	ZM	BDO Zambia
+bamboohr	fika	UG	fika
+bamboohr	flutterwavego	NG	Flutterwave
+bamboohr	healthylearners	ZM	Healthy Learners
+bamboohr	marybeggclinic	ZM	Mary Begg Clinic
+bamboohr	worldbicyclerelief	-	World Bicycle Relief
+breezy	jabu	ZA	Jabu
+breezy	m2m	-	Mothers2Mothers
+breezy	turaco	-	Turaco
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
@@ -20,7 +31,6 @@ greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	dexisconsultinggroup	US	Dexis
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
@@ -40,7 +50,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -54,6 +63,11 @@ greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	zambold	ZM	KoBold Metals Zambia
+jazzhr	ajc	-	Alistair James Company Ltd
+jazzhr	burnmanufacturing	-	BURN MANUFACTURING
+jazzhr	cure	-	CURE International Children's Hospitals
+jazzhr	enkoeducation	-	Enko Education
+jazzhr	mamoru	-	Mamoru
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
 manatal	air-talent	ZA	AiR
@@ -65,7 +79,32 @@ manatal	gozambiajobszm	ZM	GO ZAMBIA JOBS ZM
 manatal	initiate-2	ZA	Initiate International
 manatal	itproposal	-	Itproposal
 personio	zoologisch	-	Zoologische Gesellschaft Frankfurt von 1858 e.V.
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	careers	-	Associated British Ports P
+successfactors	LiMySLive	-	Liebherr-International S.A.
 workable	iita	ZM	International Institute of Tropical Agriculture(IITA)
 workable	marys-meals	-	Mary's Meals International
 workable	topfloor-1	ZM	TopFloor
+zoho	acetinfotech.zohorecruit.in	-	ACET Infotech
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	bioversityinternational.zohorecruit.eu	-	Alliance Bioversity & CIAT
+zoho	blackpearlconsult.zohorecruit.com	AE	Black Pearl Consult
+zoho	cquail.zohorecruit.com	ZA	Copper Quail
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	dbkmanagementconsulting.zohorecruit.com	ZM	DBK Management Consulting
+zoho	digbywells.zohorecruit.com	-	Digby Wells Environmental
+zoho	dlight.zohorecruit.in	NG	dlight
+zoho	foresight-analytix.zohorecruit.com	ZM	Foresight Analytix
+zoho	isatafrica.zohorecruit.com	TZ	iSAT Africa Ltd FZC
+zoho	kendrickrecruitment.zohorecruit.com	ZA	Kendrick Recruitment
+zoho	korridor.zohorecruit.com	-	korridor
+zoho	nchitonet.zohorecruit.com	ZM	Nchitonet Recruitment
+zoho	netone.zohorecruit.com	ZM	netone
+zoho	orbs-zambia.zohorecruit.com	ZM	ORBS- OutResource Business Support Ltd
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	technicalplacements.zohorecruit.com	ZA	Technical Placements
+zoho	testhiring.zohorecruit.in	IN	TestHiring

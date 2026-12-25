@@ -8,17 +8,18 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	sesenergy	-	SES Energy
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	mitrelli%2FF6.008	AO	Mitrelli
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	dexisconsultinggroup	US	Dexis
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
@@ -36,7 +37,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -49,6 +49,7 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	mamoru	-	Mamoru
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -64,8 +65,26 @@ manatal	minsait	-	Minsait Business Consulting
 manatal	multipessoal-angola	AO	Multipessoal Angola
 manatal	open-mind-2	AO	Open Mind
 manatal	telus-international	-	Telus International
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.tnc.org%2Fus%2Fen	US	The Nature Conservancy
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	aviapartner	ES	Aviapartner
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	casaisenge	PT	GRUPO CASAIS
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.deloitte.pt	PT	DELOITTE CENTRAL SERVICES, S.A.
 workable	access-bank	-	Access Bank PLC
 workable	apt-resources	AE	Apt Resources
 workable	enermech	-	EnerMech
+zoho	4operations.zohorecruit.eu	PT	Ofertas de Emprego na 4.Operations
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	bioversityinternational.zohorecruit.eu	-	Alliance Bioversity & CIAT
+zoho	careersinafrica.zohorecruit.eu	-	Careers in Africa
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	rightadvisors.zohorecruit.in	IN	Right Advisors
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano

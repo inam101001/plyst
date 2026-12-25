@@ -6,14 +6,13 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
+bamboohr	jambrinacpa5	-	Jambrina CPA
 greenhouse	admios	-	Admios Jobs
 greenhouse	apiphani	US	apiphani
 greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	cleartelligence	US	Cleartelligence
 greenhouse	cloudbeds	-	Cloudbeds
@@ -33,7 +32,6 @@ greenhouse	invgate	-	InvGate
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	nix	UA	N-iX
 greenhouse	nortal	US	Nortal
@@ -60,6 +58,11 @@ greenhouse	warburgpincusllc	-	Warburg Pincus LLC
 greenhouse	welearn	-	WeLearn
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+gupy	craft	BR	Craft Group
+gupy	tigre	BR	Grupo Tigre
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	osw	-	OneSpaWorld
+keka	ultahost	-	UltaHost
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -84,5 +87,18 @@ manatal	live-the-dash-travel	-	Live the Dash Travel
 manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	rudybtravel	US	Rudybtravel
 manatal	seamlessassist	US	Seamlessassist
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+pinpoint	princesscruises	-	Princess Cruises
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.kaercher.com	-	Alfred Kärcher SE & Co. KG
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.iadb.org	US	Inter-American Development Bank
 workable	intellecthq	-	Intellect
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	fairplay.zohorecruit.com	BO	Grupo Fair Play
+zoho	lancastersearch.zohorecruit.com	US	LancasterSearch
+zoho	petra-group.zohorecruit.com%2FPetra-Oppotunities	-	Petra Group

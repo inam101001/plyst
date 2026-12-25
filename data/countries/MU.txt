@@ -9,17 +9,29 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	africaspecialtyrisks	MU	Africa Specialty Risks
+bamboohr	aptis	MU	Aptis Group
+bamboohr	bigbang	CA	Big Bang
+bamboohr	claritycx	-	CLARITY
+bamboohr	clincloud	US	Clinglobal Group
+bamboohr	hangar	MU	Hangar Worldwide
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	kryptonfs	MY	Krypton Fund Services
+bamboohr	myscott	MU	Scott & Co Ltd
+bamboohr	peachpayments	MU	Peach Payments
+bamboohr	structureit	ZA	Structureit
+bamboohr	thebrandhousemu	MU	TheBrandHouse
+breezy	grofin	MU	GroFin
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	alu	RW	ALU
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
@@ -38,7 +50,6 @@ greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
 greenhouse	rapp	MU	RAPP
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -51,6 +62,11 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	hungrylion	ZA	Hungry Lion Fast Foods (Pty) Ltd
+jazzhr	viseo	FR	VISEO
+keka	erhospitality	MU	ER Hospitality
+keka	impronics	IN	IMPRONICS DIGITECH PRIVATE LIMITED
+keka	serviqual	MU	Serviqual - Jobs
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -69,11 +85,28 @@ manatal	scale-jet	-	ScaleJet
 manatal	thegem	-	The Gem
 personio	aryza	-	Aryza
 personio	aryza-group	-	Aryza
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	customssupport	-	Customs Support Group
 recruitee	intescia	FR	INTESCIA GROUP
 recruitee	novityrecrute	MG	Novity
 recruitee	olosourcing	MG	OLO Sourcing SARL
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	groupecana	FR	Our jobs - CANAL+ Group
+successfactors	INTLSOS	US	International SOS Pte Ltd
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.hr-path.com	FR	HR PATH
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	jobs.kerzner.com	-	Kerzner International Management FZE
 teamtailor	cybervadis-1697115397	MU	CyberVadis
 teamtailor	ekium-1706706638	FR	Ekium
 teamtailor	gofluentjobs-1737148459	-	goFLUENT
@@ -82,7 +115,20 @@ teamtailor	oxya	-	oXya
 teamtailor	sdworxgroup	-	SD Worx Group
 teamtailor	sdworxnv	-	SD Worx
 teamtailor	skillyou	MU	Skill and You
+workable	apt-resources	AE	Apt Resources
 workable	proactive-talent-solutions	MU	Proactive Talent Solutions
 workable	sihamco	SA	SIHAMCO
 workable	tmgm	AU	TMGM
 workable	vivo-energy	-	Vivo Energy
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	conicsports.zohorecruit.com	MU	ConicSports ltd
+zoho	cquail.zohorecruit.com	ZA	Copper Quail
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	hfeu.zohorecruit.eu	CY	HFM
+zoho	korridor.zohorecruit.com	-	korridor
+zoho	lynceus-partners.zohorecruit.eu	-	Lynceus Partners
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	technopride.zohorecruit.eu	GB	Technopride Ltd
+zoho	zenbssolutions.zohorecruit.in	MU	Zen business solutions
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

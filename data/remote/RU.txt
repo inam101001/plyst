@@ -1,6 +1,10 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	lilt-production	-	LILT (Production)
+breezy	a-hiringgroup	US	A Hiring Group
+breezy	apple-tree-global-consulting-llc	RU	Apple Tree Global Consulting
+breezy	peerboard	RU	Peerboard
+breezy	yiyienglish	-	YiYiEnglish
 lever	csmcy	-	Columbia Shipmanagement
 lever	lionbridge	-	Lionbridge
 lever	xsolla	-	Xsolla
@@ -9,4 +13,4 @@ recruitee	novacard	MX	NOVACARD
 teamtailor	remotepeople	-	Remote People
 workable	alex-staff-agency-careers	-	Alex Staff Agency
 workable	cxmdirect	-	CXM Direct LLC
-workable	renmoney	RU	Renmoney
+workable	renmoney	-	Renmoney

@@ -1,5 +1,16 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	autobidmaster	-	autobidmaster
+bamboohr	digitalellc	GE	Digitale LLC
+bamboohr	hrforyou	-	Giti2c
+bamboohr	spaceinternational	GE	Space International
+bamboohr	timeteam	AM	TI'ME
+breezy	growmore-marketing	GE	GrowMore Recruitment
+breezy	sd-solutions	PL	SD Solutions
+breezy	united-fleet-corp	GE	United Fleet Corp
+comeet	helfy%2F3A.008	IL	Helfy
+comeet	mwdn%2F61.005	-	MWDN
+comeet	yourcompany%2F80.003	-	Spark Hire Recruit Jobs | Spark Hire Recruit - Collaborative Recruiting
 greenhouse	artisanpartners	US	Artisan Partners
 greenhouse	billiontoone	US	BillionToOne
 greenhouse	dmcengineering	US	DMC Engineering
@@ -8,6 +19,7 @@ greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	w-high-volume	-	Wolt High Volume
 greenhouse	wolt	-	Wolt - English
 greenhouse	yqn	US	YQN
+keka	ultahost	-	UltaHost
 lever	adjarabet	GE	Adjarabet.com
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
@@ -34,8 +46,21 @@ manatal	the-ivf-guide	GB	The IVF Guide
 manatal	the-talent-hunter-hireme	-	The Talent Hunter
 personio	data-hub-tbilisi	GE	Data and Operational excellence Hub Tbilisi
 personio	migx	GE	Migx
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
 recruitee	academyofdigitalindustries	GE	Academy of Digital Industries
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers.rompetrol.com	RO	KMG International
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	greatjobs	AT	Gebrüder Weiss GmbH
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	wizzairhun	HU	Wizz Air Careers
 teamtailor	everymatrix	RO	EveryMatrix
 teamtailor	tradingview	-	TradingView
 workable	neo-gg	-	Neo Group
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	internalconsulting.zohorecruit.com	AU	Internal Consulting Group
+zoho	statusneo.zohorecruit.in	US	StatusNeo

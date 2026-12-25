@@ -9,12 +9,22 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	aimsnei	-	AIMS-NEI
+bamboohr	basigo	RW	BasiGo
+bamboohr	fika	UG	fika
+bamboohr	iskr	RW	iskr
+bamboohr	kashainc	RW	Kasha
+bamboohr	primecs	US	PrimECS
+bamboohr	renewcapital	-	Renew Capital
+bamboohr	sparkmicrogrants	RW	Spark MicroGrants
+breezy	ampersand-energy	KE	Ampersand Energy
+breezy	raisingthevillage	-	Raising The Village Career Page
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	alu	RW	ALU
 greenhouse	alxafrica	-	ALX Africa
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
@@ -43,7 +53,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -56,6 +65,8 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	thepinnaclekigali	RW	The Pinnacle Kigali
+jazzhr	watu	-	watu
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -66,10 +77,25 @@ manatal	m365connect	-	M365Connect
 manatal	proto	-	Proto
 manatal	right-seat-2	RW	Right Seat
 manatal	volt-management-services-limited	KE	Volt Management Services Limited
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.kerzner.com	-	Kerzner International Management FZE
 workable	afreximbank	EG	Afreximbank
 workable	crossbordertalents	-	Cross Border Talents
 workable	iita	ZM	International Institute of Tropical Agriculture(IITA)
 workable	inkomoko	TD	Inkomoko
 workable	rising-academies	-	Rising Academies
 workable	vivo-energy	-	Vivo Energy
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	africanmanagers.zohorecruit.com	KE	africanmanagers
+zoho	bioversityinternational.zohorecruit.eu	-	Alliance Bioversity & CIAT
+zoho	chancen.zohorecruit.eu	-	Chancen International
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	hfeu.zohorecruit.eu	CY	HFM
+zoho	qsourcing.zohorecruit.com	-	Q-Sourcing
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	warwanda.zohorecruit.com	RW	Water Access Rwanda

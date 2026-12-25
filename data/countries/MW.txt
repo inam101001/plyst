@@ -9,18 +9,23 @@ ashby	prefect	US	Prefect
 ashby	qed-ai	-	QED.ai
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	dtree	MW	D-tree
+bamboohr	pula	-	pula
+bamboohr	seedglobal	MW	Seed Global Health
+bamboohr	sparkmicrogrants	RW	Spark MicroGrants
+breezy	reliant-mission	US	Reliant Mission
+breezy	westrocon	ZA	Westrocon
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
@@ -41,7 +46,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -55,6 +59,8 @@ greenhouse	wavemm1	-	Wave
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	burnmanufacturing	-	BURN MANUFACTURING
+jazzhr	cicgroup	KE	CIC Group
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -62,6 +68,17 @@ manatal	assetara-limited	-	Assetara Limited
 manatal	boardroom-appointments	ZA	Boardroom Appointments
 manatal	itproposal	-	Itproposal
 manatal	stelogroup	ZA	STELO
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	letsbuild	MW	Let's Build Foundation
+workable	tingathe	MW	Baylor College of Medicine - Children's Foundation Malawi
 workable	villagereachcareers	CD	VillageReach
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	kpsiaj.zohorecruit.com	-	Khoja (Pirhai) Shia Isna Asheri Jamaat Karachi
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	shortlist.zohorecruit.com	-	Shortlist Professionals
+zoho	vitalitemw.zohorecruit.com	MW	VITALITE Group Limited Malawi

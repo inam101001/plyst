@@ -9,13 +9,14 @@ ashby	prefect	US	Prefect
 ashby	quartermaster	US	Quartermaster
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	srtmarine	GB	SRT Marine Systems plc
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	binance	-	Binance
 greenhouse	boomilp	-	Boomi
 greenhouse	c3el	US	C3EL
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
 greenhouse	catonetworks	-	Cato Networks
@@ -41,7 +42,6 @@ greenhouse	onestream	US	OneStream
 greenhouse	opswat	-	OPSWAT
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -52,6 +52,12 @@ greenhouse	sourceability	-	Sourceability
 greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	adilstonegroup	-	Adilstone Group
+jazzhr	bankabc	BH	Bank ABC
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	idsinternational	US	IDS International
+jazzhr	ilabank	BH	ila Bank
+jazzhr	spmaritimecanadainc	-	Seapeak
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -73,9 +79,28 @@ manatal	snk-hr-vacancies	AE	S&K HR Consulting
 manatal	teccodd	AE	TECCODD
 manatal	top-notch-consultancy-2	-	Top Notch Consultancy
 manatal	virtucruit	SA	Virtucruit
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.majidalfuttaim.com%2Fglobal%2Fen	-	Majid Al Futtaim
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.trinzic.com%2Fus%2Fen	US	Trinzic
+phenom	chatbot.parsons.com%2Fglobal%2Fen	US	Parsons
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	togethergroup	US	Together Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	hudsonmanpower	-	Hudson Manpower
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	saudigeophysical	BH	SAUDI GEOPHYSICAL CONSULTING OFFICE (A Sole Proprietorship)
+successfactors	career.fivesgroup.com	FR	FIVES
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.enerflex.com	US	Enerflex Ltd
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
 teamtailor	abdulrauf1-1741255834	-	Burjline Builders
 teamtailor	chalhoubgroup	-	Chalhoub Group
 teamtailor	eworgmbh	-	EWOR GmbH
@@ -92,3 +117,17 @@ workable	hirefellows	-	Hire Fellows
 workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	sigmadefense	US	Sigma Defense
 workable	teleport-careers	MY	Teleport
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	bahrainsurfpark.zohorecruit.com	BH	Club Hawaii Bahrain Company WLL
+zoho	bcth.zohorecruit.com	BH	Bahrain College for Tourism and Hospitality WLL
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	digitalaicademy.zohorecruit.in	AU	Digital Aicademy
+zoho	grnata.zohorecruit.com	BH	Grnata Group
+zoho	rcsi-mub.zohorecruit.com	BH	RCSI Bahrain
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	sharpbhglobal.zohorecruit.eu	SA	Sharp BH Global Manpower
+zoho	siscojobs.zohorecruit.com	-	Sisco Jobs
+zoho	teachingnomad.zohorecruit.com	-	Teaching Nomad
+zoho	venustusy.zohorecruit.com	BH	Venustusy IT Solutions W.L.L.
+zoho	weareaugustus.zohorecruit.com	-	weareaugustus
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

@@ -14,9 +14,14 @@ ashby	rain	US	Rain
 ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	alminerech	MC	Almine Rech
+bamboohr	marketsecurities	-	Market-Securities
+bamboohr	scorpiogroup	-	Scorpio Group
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -24,7 +29,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
@@ -72,7 +76,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -89,6 +92,7 @@ greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wpp	-	WPP
+jazzhr	scenicglobal	US	scenicglobal
 lever	global-cxm	-	Global Commissioning
 lever	ircagroup	-	Irca Group
 lever	quantco-	US	QuantCo
@@ -100,7 +104,7 @@ manatal	assetara-limited	-	Assetara Limited
 manatal	catalyst-labs	US	Catalyst Labs
 manatal	cbtalents-71	-	Cross Border Talents
 manatal	crew-manning	CH	Crew Manning
-manatal	digway-2	FR	DIGWAY
+manatal	digway-2	-	DIGWAY
 manatal	fh-collective	-	FH Collective Academy
 manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	itproposal	-	Itproposal
@@ -108,17 +112,30 @@ manatal	normanalexjobs	-	Norman Alex
 manatal	platinum-nanny-agency	-	Platinum Nanny
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	yco	MC	Y.CO
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	Bombardier	CA	Bombardier Inc.
+successfactors	bouyguescoP	-	BOUYGUES CONSTRUCTION IT
+successfactors	careers	-	Associated British Ports P
+successfactors	dolcegabba	US	Dolce & Gabbana
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	atlantiqueautomatismesincendie	FR	Atlantique Automatismes Incendie
 teamtailor	blurizon	FR	blurizon
 teamtailor	hunteed	FR	Hunteed
 teamtailor	jobtalentfrance	FR	Job&Talent France
 teamtailor	sarawakfrance	FR	Sarawak France
 teamtailor	silverspin	-	Silverspin
-workable	apm-monaco	-	APM Monaco
 workable	cxg	-	CXG
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	beyondpotentials.zohorecruit.com	MC	Beyond Potentials
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	edmarinternational.zohorecruit.eu	MC	EDMAR International
+zoho	foxandclubs.zohorecruit.eu	GB	Fox & Cubs
+zoho	huntersgroup.zohorecruit.eu	IT	Hunters Group
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group

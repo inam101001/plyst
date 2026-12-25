@@ -31,7 +31,7 @@ ashby	fundamental	US	Fundamental
 ashby	glia	-	Glia
 ashby	GR8-TECH	-	GR8_TECH
 ashby	hercules	-	Hercules
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hirehire	GB	hirehire
 ashby	HRS	-	HRS
 ashby	hyperhug	CY	HyperHug
@@ -88,12 +88,23 @@ ashby	welltech	-	Welltech
 ashby	wetravel	-	WeTravel
 ashby	wincent	-	Wincent
 ashby	yepoda	DE	Yepoda
-greenhouse	541	GB	Form3 (via Otta)
+bamboohr	monartec	CY	Monartec
+bamboohr	toyou	-	ToYou
+breezy	scarpel-telecom	CY	Scarpel Telecom
+comeet	capslock%2F59.001	-	CapsLock
+comeet	cyolo%2FF5.005	-	Cyolo
+comeet	halon%2FB5.00E	US	Halon
+comeet	lsports%2F26.002	IL	LSports
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	sunflower%2FAA.009	IL	Sunflower
+comeet	utila%2FD9.00F	IL	Utila
+comeet	vega%2FC9.009	US	Vega
+greenhouse	541	-	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -101,6 +112,7 @@ greenhouse	bitmovin	US	Bitmovin
 greenhouse	boosta	UA	Boosta
 greenhouse	bybit	-	Bybit
 greenhouse	calif	US	Calif
+greenhouse	canonical	-	Canonical
 greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
 greenhouse	colabsoftware	US	CoLab Software
@@ -114,7 +126,7 @@ greenhouse	eh2	US	Electric Hydrogen
 greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	finom	-	Finom
-greenhouse	form3	GB	Form3 - External
+greenhouse	form3	-	Form3 - External
 greenhouse	genscript	US	GenScript/ProBio
 greenhouse	halcyon	US	Halcyon
 greenhouse	highmetric	US	NewRocket
@@ -131,11 +143,14 @@ greenhouse	moovvhealthbv	-	Moovv Health BV
 greenhouse	nearai	-	Near AI
 greenhouse	nebius	-	Nebius
 greenhouse	nuitee	-	Nuitée
+greenhouse	ojin	-	Ojin
 greenhouse	okx	-	OKX
 greenhouse	ora	US	Ora
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	pawapay	-	PawaPay
 greenhouse	peakdesign	-	Peak Design
 greenhouse	picarroinc	US	Picarro, Inc
+greenhouse	probio	US	ProBio
 greenhouse	protonai	US	Proton.ai
 greenhouse	rapidsos	US	RapidSOS
 greenhouse	remotepeople	-	Remote People
@@ -153,12 +168,15 @@ greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	tulip	US	Tulip Interfaces
 greenhouse	twindo	-	Twindo
 greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	vgw-eu	PL	VGW EU
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	wrike	-	Wrike
 greenhouse	xntltd	-	EXANTE
 greenhouse	zencoder	-	Zencoder
 greenhouse	zenrows	-	Zenrows
+jazzhr	ortnec	-	Centro.team
+jazzhr	trgintelligencerdsrl	-	TRG TECH RESEARCH GROUP Limited
 lever	xm	CY	XM
 lever	xsolla	-	Xsolla
 personio	cycloid	GB	Cycloid
@@ -167,10 +185,18 @@ personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
 personio	rcventures	CY	Rcventures
 personio	teamative	DE	teamative Germany GmbH
 personio	vivid	-	Vivid
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	dmchealthcare	GB	DMC Healthcare
+pinpoint	meliore	-	Meliore Foundation (FUP)
+pinpoint	pandadoc	US	PandaDoc
+pinpoint	scandiweb	-	scandiweb
+pinpoint	teaminternet	PL	Team Internet
+pinpoint	upway	DE	Upway
 recruitee	mayflower	CY	Mayflower
 recruitee	sfors	AE	Sfors
 recruitee	techbizglobal	-	TechBiz Global GmbH
 recruitee	testerwork	-	Tester Work
+successfactors	jobs.foundever.com	-	Foundever®
 teamtailor	ebujobs	CH	EBU
 teamtailor	eerpoland	PL	EER Poland
 teamtailor	eworgmbh	-	EWOR GmbH
@@ -184,11 +210,16 @@ workable	base-com	PL	Base.com
 workable	brainforce	CY	Brainforce
 workable	chaingpt	-	ChainGPT
 workable	cxmdirect	-	CXM Direct LLC
-workable	emerging-travel-group	-	Emerging Travel Group
+workable	fpm-global	AR	FPM Global
 workable	fpmarkets	-	FP Markets
 workable	goglobal	-	GoGlobal
 workable	gomining	-	GoMining
 workable	intergotelecom	CY	Intergo Telecom Ltd
 workable	intetics-2	-	Intetics
+workable	keycafe	-	Keycafe
 workable	payabl	-	payabl.
 workable	thesoul-publishing-1	CY	TheSoul Group
+workable	volga-partners	-	Volga Partners
+zoho	crimsonheightsbh.zohorecruit.com	US	Crimson Heights Behavioral Health
+zoho	rmgtalent.zohorecruit.com	-	RMG Talent
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

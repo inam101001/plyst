@@ -16,6 +16,63 @@ ashby	solidgate	UA	Solidgate
 ashby	uipath	-	UiPath
 ashby	uncountable	US	Uncountable Inc.
 ashby	wonderful	-	Wonderful
+bamboohr	ajcgroup	-	AJC International
+bamboohr	ambergroup	HK	Ambergroup
+bamboohr	animalsasia	VN	Animals Asia Foundation Limited
+bamboohr	artelia	AE	Artelia
+bamboohr	asquangroup	HK	Asquan Group
+bamboohr	blackpanda	SG	blackpanda
+bamboohr	bonhams	US	bonhams
+bamboohr	bravomedia	HK	Bravo Media
+bamboohr	crholdingslimited	HK	C&R Holdings Limited
+bamboohr	currenxie	HK	Currenxie
+bamboohr	exante	-	exante
+bamboohr	fabcom	-	FABCOM
+bamboohr	fivestones	HK	FiveStones Limited
+bamboohr	fortis	US	Fortis
+bamboohr	funnow	TW	FUNNOW Group
+bamboohr	getzhealthcare	PH	Getz Healthcare
+bamboohr	hoffmanagency	-	The Hoffman Agency
+bamboohr	ibselectronicsgroup	-	IBS Electronics
+bamboohr	idnerd	HK	idNerd Studio Ltd.
+bamboohr	inovapharma	-	iNova Pharmaceuticals
+bamboohr	kroll	-	Kroll
+bamboohr	lojel	-	LOJEL
+bamboohr	macrobond	-	Macrobond Financial AB
+bamboohr	marketsecurities	-	Market-Securities
+bamboohr	monat	HK	Charles Monat Associates
+bamboohr	morrisonexpress	-	Morrison Express
+bamboohr	nativeunion	HK	Nativeunion
+bamboohr	olea	IN	olea
+bamboohr	onthelist	-	OnTheList
+bamboohr	phillipsauctioneers	-	Phillips Auctioneers LLC
+bamboohr	plug	HK	PLUG Limited
+bamboohr	preface	HK	Preface Technopreneur Limited
+bamboohr	ram	-	RAM Group
+bamboohr	sac	HK	sac
+bamboohr	smr	HK	Specialty Metals Resources
+bamboohr	ssgil	AE	Shun Shing Group International Limited
+bamboohr	systemsgo	-	Systemsgo
+bamboohr	tcihk	HK	The Children's Institute of Hong Kong
+bamboohr	theharbourschool	HK	The Harbour School
+bamboohr	trtglobalsolutions	PH	TRT Global Solutions
+bamboohr	tsn	-	The Straits Network
+bamboohr	turtles	HK	turtles
+bamboohr	twelvenyc	US	Twelve NYC
+bamboohr	vandenrecycling	-	Vanden Global Ltd
+bamboohr	waystone	-	waystone
+bamboohr	welab	HK	welab
+bamboohr	wellcomlondon	-	Wellcom London Limited
+bamboohr	wobbleworks	HK	wobbleworks
+bamboohr	wwfhk	HK	WWF Hong Kong
+bamboohr	zenlayer	US	Zenlayer, Inc
+breezy	ingenius-prep	US	Ingenius Prep
+breezy	marex	-	Marex
+breezy	monocle	GB	Monocle
+breezy	novus-precision-partners	-	Novus Precision Partners
+breezy	univers	SG	Univers
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	zim%2F72.008	-	ZIM
 greenhouse	adasiaholdings	-	AnyMind Group
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	agilysys	US	Agilysys
@@ -47,7 +104,7 @@ greenhouse	commoditysupplies	-	Commodity Supplies
 greenhouse	convera	-	Convera
 greenhouse	cssmerge	US	ATOMS Careers page
 greenhouse	davinciderivatives	NL	Da Vinci
-greenhouse	delartech	US	Delart
+greenhouse	delartech	-	Delart
 greenhouse	designbridge	-	Design Bridge and Partners
 greenhouse	digitalassetcorp	US	Digital Asset
 greenhouse	drweng	-	DRW
@@ -105,14 +162,14 @@ greenhouse	onrunning	CN	On
 greenhouse	payoneer	-	Payoneer
 greenhouse	pharomanagement	-	Pharo Management
 greenhouse	pingcap	-	TiDB
-greenhouse	point72	US	Point72
+greenhouse	point72	-	Point72
 greenhouse	purestorage	US	Everpure
 greenhouse	quberesearchandtechnologies	-	Qube Research & Technologies
 greenhouse	quince	US	Quince
 greenhouse	rockbund	CN	Rock Bund Capital
 greenhouse	schonfeld	-	Schonfeld
 greenhouse	sohohouseco	-	Soho House & Co.
-greenhouse	sonymusicentertainment	-	Sony Music Global Job Board
+greenhouse	sonymusicentertainment	US	Sony Music Global Job Board
 greenhouse	sothebys	US	Sotheby's
 greenhouse	squarepointcapital	-	Squarepoint Capital
 greenhouse	srm	-	S-RM
@@ -144,6 +201,22 @@ greenhouse	wundermanthompson	-	VML
 greenhouse	xntltd	-	EXANTE
 greenhouse	yipitdata	US	YipitData
 greenhouse	yipitdatajobs	US	YipitData (Alternative)
+jazzhr	anastasiabeverlyhills	US	Anastasia Beverly Hills
+jazzhr	anticapital	HK	Anti Capital
+jazzhr	buyandship	HK	Buyandship Limited
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	firstadvantage	IN	First Advantage
+jazzhr	gogovan	-	gogovan
+jazzhr	henleypartners	-	Henley & Partners - The Firm of Global Citizens
+jazzhr	joinus	US	Finn Partners
+jazzhr	learnlightrecruitment	-	Learnlight
+jazzhr	linjer	HK	Linjer
+jazzhr	otcmarkets	US	OTC Markets Group Inc
+jazzhr	peaktwentyone	GB	Peak 21
+jazzhr	scentair	US	ScentAir Technologies LLC
+jazzhr	scmp	HK	South China Morning Post
+jazzhr	shopline	-	SHOPLINE
+jazzhr	sterry	-	STERRY
 lever	aleph	-	Aleph
 lever	ampd-energy	-	Ampd Energy
 lever	animocabrands	HK	Animoca Brands Limited
@@ -216,7 +289,6 @@ manatal	pro-globalsearch	KZ	PRO-Global Search GmbH
 manatal	pyramid-global-technologies	AU	Pyramid Global Technologies
 manatal	rgh-global	GB	RGH-Global Limited
 manatal	righthireplus	MY	RighthirePlus
-manatal	searchandcounsel	-	Search & Counsel
 manatal	searchcp	HK	SearchCP
 manatal	second-talent-4	-	Second Talent
 manatal	shanghai-bsf-human-resources-co-ltd	-	Shanghai BSF Human Resources Co., Ltd
@@ -243,6 +315,55 @@ personio	security-research-labs	DE	Security Research Labs
 personio	starteam	CN	Starteam
 personio	valaston	-	Valaston
 personio	willybognergmbh	-	Willy Bogner GmbH
+phenom	careers.adobe.com%2Fus%2Fen	US	Adobe
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.fisglobal.com%2Fus%2Fen	US	FIS
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.macegroup.com%2Fgb%2Fen	-	Mace
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.michaels.com%2Fus%2Fen	US	Michaels
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.qbe.com%2Fgb%2Fen	-	QBE
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.statestreet.com%2Fus%2Fen	-	State Street
+phenom	careers.steris.com%2Ffr%2Ffr	US	STERIS
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.ucb.com%2Fus%2Fen	-	UCB Pharma
+phenom	careers.wbd.com%2Fus%2Fen	-	Warner Bros Discovery
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.organon.com%2Fus%2Fen	-	Organon
+phenom	jobs.rbc.com%2Fca%2Fen	CA	Royal Bank of Canada
+phenom	jobs.thecignagroup.com%2Fus%2Fen	US	Cigna Group
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.tjx.com%2Fglobal%2Fen	US	TJX
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	join.disneycareers.com%2Fglobal%2Fen	US	The Walt Disney Company
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+phenom	www.spinmastercareers.com%2Fglobal%2Fbe	-	Spin Master
+pinpoint	anthesisgroup	-	Anthesis Group
+pinpoint	glas-agency	-	GLAS
+pinpoint	gloryglobal	-	GLORY
+pinpoint	krestonreeves	GB	Kreston Reeves
+pinpoint	moxbank	HK	Mox Bank
+pinpoint	ogier	-	Ogier
+pinpoint	scan-group	-	Scan-Group
 recruitee	asmpthk	HK	ASMPT
 recruitee	diuna5	PL	harkonnen
 recruitee	finnovasia	HK	Finoverse
@@ -253,10 +374,57 @@ recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	tagaviation3	HK	TAG Aviation
 recruitee	tccglobal	-	TCC Global
 recruitee	tgs	-	TransPerfect
+successfactors	anzbanking	AU	ANZ Banking Group Limited
+successfactors	apply.mottmac.com	-	Mott MacDonald
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	avoltaP	-	Dufry International AG
+successfactors	basf	-	BASF SE
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	beldeninc	US	Belden Inc
+successfactors	bestseller	-	Bestseller A/S
+successfactors	bouyguescoP	-	BOUYGUES CONSTRUCTION IT
+successfactors	C0004534147P	-	Pictet
+successfactors	career	-	FRoSTA AG Career
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.dachser.com	-	DACHSER SE
+successfactors	careers.haeco.com	HK	Hong Kong Aircraft Engineering Company
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	GetingeProd	-	Getinge Holding B.V. & Co. KG
+successfactors	HangLung	CN	Hang Lung Properties Limited
+successfactors	hktservice	HK	HKT Services Limited
+successfactors	hongkongsh	HK	HSITP
+successfactors	hshmanagem	-	HSH Management Services Limited
+successfactors	hysancorpo	HK	HYSAN CORPORATE SERVICES LIMITED
+successfactors	INTLSOS	US	International SOS Pte Ltd
+successfactors	jebsen	CN	Jebsen Careers
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.dlapiper.com	-	DLA Piper UK LLP
+successfactors	jobs.jetaviation.com	US	Jet Aviation Management AG
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
+successfactors	kmartaustr	AU	K MART Australia Ltd
+successfactors	LaneCrawford	HK	LaneCrawford
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	linkassetm	SG	Link
+successfactors	mycareers	GB	John Swire & Sons (H.K.) Limited
+successfactors	nomurahold	US	Nomura Holdings, inc.
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	OUP	-	The Chancellor Masters and Scholars of
+successfactors	smbcP6	HK	Careers | SMBC Hong Kong Branch
+successfactors	sspfinanci	-	SSP- The food travel experts
+successfactors	volkswagenP20	-	Scania
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
+successfactors	YunexPROD	GB	YunexPROD
+teamtailor	bsm	-	Bernhard Schulte Shipmanagement
 teamtailor	cartrackasiacareerpage	-	Cartrack
 teamtailor	chapmanfreeborn	-	Chapman Freeborn
 teamtailor	collercapital-1660725598	-	Coller Capital
 teamtailor	fgeinternationalbvfiveguysnetherla	-	Five Guys International
+teamtailor	gallagher-1742430446	-	Gallagher Group
 teamtailor	hirschbednerassociates	-	Hirsch Bedner Associates
 teamtailor	itpmediagroup	AE	ITP Media Group
 teamtailor	keyrusgroup	-	Keyrus Group
@@ -292,7 +460,7 @@ workable	interpath-advisory	-	Interpath Advisory
 workable	kody	HK	Kody
 workable	konew-fintech	HK	Konew FinTech Corporation Limited
 workable	lovebonito	-	Love, Bonito
-workable	luxasia	-	LUXASIA
+workable	luxasia	MY	LUXASIA
 workable	marcura	-	Marcura
 workable	moomoo	-	moomoo
 workable	oikonomakis-law-firm	-	Oikonomakis Law Firm
@@ -304,3 +472,26 @@ workable	ten-group	-	Ten Group
 workable	visit	-	Visit.org
 workable	vita-green	CN	Vita Green Health Product Company Limited
 workable	wati-dot-i-o	-	WATI.io
+zoho	andrewfound.zohorecruit.com	HK	Andrew Found Limited
+zoho	bcw.zohorecruit.com	-	BCW Group
+zoho	boundlessconsultants.zohorecruit.com	HK	Boundless Consultants Limited
+zoho	bradleydavidassociates.zohorecruit.eu	GB	Bradley David Associates
+zoho	comaeaconsulting.zohorecruit.com	-	Comaea Consulting
+zoho	culturevitale.zohorecruit.eu	-	Culture Vitale
+zoho	eatigo.zohorecruit.com	HK	eatigo
+zoho	endeavourasia.zohorecruit.com	HK	Endeavour Search
+zoho	experiorasia.zohorecruit.com	HK	Experior Asia
+zoho	fccihk.zohorecruit.com	HK	FCCI Hong Kong
+zoho	fis.zohorecruit.com	HK	fis
+zoho	flexrecruitment.zohorecruit.com	HK	Flex
+zoho	flintex.zohorecruit.com	SG	Flintex Consulting Pte Ltd
+zoho	iforce.zohorecruit.eu	GB	iForce Connect
+zoho	internalconsulting.zohorecruit.com	AU	Internal Consulting Group
+zoho	mvc-resources.zohorecruit.com%2Fcareers	MY	MVC Resources
+zoho	nexuscorp.zohorecruit.com%2Fcareers	JP	Nexus Corporation
+zoho	nhrms.zohorecruit.in	IN	N Human Resources & Management Systems
+zoho	pacificfocus.zohorecruit.com	HK	PFCC Group
+zoho	teachingnomad.zohorecruit.com	-	Teaching Nomad
+zoho	technopals.zohorecruit.com	SG	Technopals Pte.Ltd.
+zoho	tekispire.zohorecruit.com	HK	Teki'Spire Limited
+zoho	zerotoonesearch.zohorecruit.eu	DE	Zero to One search

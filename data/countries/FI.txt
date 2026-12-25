@@ -31,11 +31,22 @@ ashby	toogeza	UA	Toogeza
 ashby	verda	FI	Verda
 ashby	vinci	US	Vinci
 ashby	wonderful	-	Wonderful
+bamboohr	ardmac	-	Ardmac
+bamboohr	centumengineering	-	Centum
+bamboohr	jetfly	-	Jetfly
+bamboohr	thor	FI	Thor Dynamics
+bamboohr	verneglobal	-	VERNE
+breezy	mapon	-	Mapon
+breezy	staffmill-oy	FI	StaffMill
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	levl%2FC4.005	-	CUJO AI
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	musegroup%2FFA.001	CY	Muse Group
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphasense	-	AlphaSense
 greenhouse	alphasensehelsinki	FI	AlphaSense Helsinki
 greenhouse	altamiratechnologies	UA	Altamira.ai
@@ -47,7 +58,6 @@ greenhouse	bidease	-	Bidease
 greenhouse	blackduck	-	Black Duck Software, Inc.
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	castaigroupinc	-	Cast AI
 greenhouse	catonetworks	-	Cato Networks
@@ -71,6 +81,7 @@ greenhouse	ewor	-	EWOR GmbH
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	feverup	-	FeverUp
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
@@ -120,7 +131,6 @@ greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	psl	-	Pearson Spectre Litt
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	relex	-	RELEX Solutions
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
@@ -159,6 +169,10 @@ greenhouse	wppmedia	-	WPP Media
 greenhouse	xtxmarketstechnologies	-	XTX Markets
 greenhouse	yousician	FI	Yousician
 greenhouse	zyngacareers	-	Zynga
+jazzhr	gatelesis	US	GA Telesis, LLC
+jazzhr	lmitechnologies	-	LMI Technologies
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	snapprphotographer	-	Snappr Inc
 lever	alifsemi	-	Alif Semiconductor
 lever	brightlyworks	FI	Brightly Works
 lever	global-cxm	-	Global Commissioning
@@ -207,7 +221,6 @@ personio	bolt	FI	Bolt.Works
 personio	buddyhealthcare	FI	Buddy Healthcare
 personio	c4a8	-	glueckkanja AG
 personio	elcogen	FI	Elcogen
-personio	ibec	-	Ibec
 personio	infrakit	-	Infrakit
 personio	matrix42	-	Matrix42
 personio	myneva-group	-	myneva
@@ -215,11 +228,35 @@ personio	netpresenter	-	Netpresenter
 personio	nnz	-	the Royal NNZ Group B.V.
 personio	quuppa-oy	FI	Quuppa Oy
 personio	resoniks	-	RESONIKS
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	sport-import-gmbh	-	Sport Import GmbH
 personio	sungrow-emea	-	Sungrow Europe
 personio	visual-components	-	Visual Components
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.idexx.com%2Fus%2Fen	US	IDEXX
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.opentext.com%2Fus%2Fen	-	OpenText
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.quest-global.com%2Fglobal%2Fen	IN	Quest Global
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	careers.steris.com%2Ffr%2Ffr	US	STERIS
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.verisure.com%2Fglobal%2Fen	-	Verisure
+phenom	careersatricoh.com%2Fgb%2Fen	-	Ricoh
+phenom	jobs.organon.com%2Fus%2Fen	-	Organon
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	atostek	FI	Atostek Oy
 recruitee	biovian	FI	3PBIOVIAN
 recruitee	cbsconsulting	DE	cbs Corporate Business Solutions GmbH
@@ -248,6 +285,41 @@ recruitee	tornatoroyj	FI	Tornator Oyj
 recruitee	veritas	FI	Veritas
 recruitee	vikingmalt	-	Viking Malt
 recruitee	walki	FI	Walki
+successfactors	ADBDP	-	ADB SAFEGATE Careers
+successfactors	Amcor	-	Amcor Group GmbH
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	bestseller	-	Bestseller A/S
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.metso.com	-	Metso
+successfactors	careers.nextpharma.com	-	NextPharma GmbH
+successfactors	careers.nordea.com	-	Nordea Bank Abp
+successfactors	careers.nttdata-solutions.com	-	NTT DATA Business Solutions
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	corningjobs	-	Corning
+successfactors	danfossas	-	Danfoss A/S
+successfactors	euamcareers.minorhotels.com	-	MINOR HOTELS EUROPE & AMERICAS SA.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	helsinginy	FI	Helsingin yliopisto
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.ametek.com	US	Ametek, Inc.
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kemira	-	Kemira Oyj
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	mlnlyckehe	-	Mölnlycke Health Care
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	op-careers	FI	OP-Palvelut Oy
+successfactors	outokumpuoP	-	Outokumpu Oyj
+successfactors	sappipapie	-	Sappi Papier Holding
+successfactors	SPX	US	SPX Corporation
+successfactors	ura	FI	Kansaneläkelaitos (Kela)
+successfactors	vaisalaoyj	-	Vaisala Oyj
+successfactors	volkswagenP20	-	Scania
+successfactors	xpologisti	US	GXO Logistics
 teamtailor	3stepit-1732609133	US	3stepIT
 teamtailor	admicomoy	FI	Admicom
 teamtailor	adven	-	Adven Group
@@ -500,8 +572,20 @@ workable	cxg	-	CXG
 workable	evolution-security1	GB	Evolution Security
 workable	goodtime	GR	Goodtime International Entertainment
 workable	karohealthcare	-	Karo Healthcare
+workable	next-job-abroad	-	Next Job Abroad
 workable	nitor	FI	Nitor
 workable	skeletontech	DE	Skeleton Technologies
 workable	talent-voyager	-	Talent Voyager
 workable	varjo-1	FI	Varjo
 workable	winthrop-technologies	-	Winthrop Technologies
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	careersinternational.zohorecruit.com	AE	careersinternational
+zoho	culturevitale.zohorecruit.eu	-	Culture Vitale
+zoho	fohntechgroup.zohorecruit.eu	IE	Fohntech Group
+zoho	gamesfactorytalents.zohorecruit.eu	-	Games Factory Talents
+zoho	manningglobal.zohorecruit.eu	-	Manning Global
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	uplus.zohorecruit.eu	FI	Uplus Oy
+zoho	wannado.zohorecruit.eu	ES	wannado
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

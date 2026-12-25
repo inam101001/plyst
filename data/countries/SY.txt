@@ -1,21 +1,37 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	civilians	-	civilians
+bamboohr	karamfoundation	SY	Karam Foundation
+bamboohr	neareast	SY	Near East Foundation
+bamboohr	ri	-	Relief International
+bamboohr	toters	LB	Toters
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	goal	IE	GOAL
+keka	protectol	IN	Protectol Health
 manatal	assetara-limited	-	Assetara Limited
 manatal	career-land-center-2	-	Career Land Center
 manatal	cb-talents	-	CB Talents SP
 manatal	cross-border-talents-7	-	Cross Border Talents
-manatal	exequt	-	Exequt
+manatal	exequt	SA	Exequt
 manatal	jobskeyconsultancy	-	Jobskey Consultancy
 manatal	linked4hr-human-resources-consultancies-llc	-	Linked4HR Human Resources Consultancies LLC
 manatal	platform-human-capital-development	SY	Platform Human Capital Development
 manatal	virtucruit	SA	Virtucruit
 personio	war-child-alliance	-	War Child Alliance
 recruitee	globalsurvivorsfund1	SY	Global Survivors Fund
+successfactors	careers	-	Associated British Ports P
 teamtailor	impactinitiatives	-	IMPACT Initiatives
 workable	careers-imdad	-	Imdad
 workable	company	EG	Company
 workable	hi-jobs	-	Handicap International
 workable	khibraty	-	Khibraty
 workable	mag-international	-	MAG (Mines Advisory Group)
+zoho	doroob.zohorecruit.com	JO	DOROOB HR CONSULTING
+zoho	expertiserecruitment.zohorecruit.com	-	Expertise Recruitment
+zoho	ici-sy.zohorecruit.com	SY	Information Consultancies & Installations
+zoho	irada.zohorecruit.com	LB	Khoubourat
+zoho	l-one.zohorecruit.eu	SY	L-One Systems
+zoho	peoplique.zohorecruit.com	-	Holistique Training
+zoho	sirenassociates.zohorecruit.com%2FSiren-Analytics	LB	sirenassociates
+zoho	tamimi-commercial.zohorecruit.com	SA	Tamimi commercial
+zoho	turkeyanaclinic.zohorecruit.com	SY	Turkeyana Clinic

@@ -85,7 +85,6 @@ remote/CU
 countries/CV
 remote/CV
 countries/CW
-remote/CW
 countries/CY
 remote/CY
 countries/CZ
@@ -135,6 +134,7 @@ remote/GH
 countries/GI
 remote/GI
 countries/GL
+remote/GL
 countries/GM
 remote/GM
 countries/GN
@@ -146,6 +146,7 @@ remote/GR
 countries/GT
 remote/GT
 countries/GU
+remote/GU
 countries/GW
 remote/GW
 countries/GY
@@ -197,6 +198,7 @@ countries/KM
 remote/KM
 countries/KN
 countries/KP
+remote/KP
 countries/KR
 remote/KR
 countries/KW
@@ -238,7 +240,6 @@ remote/ME
 countries/MG
 remote/MG
 countries/MH
-remote/MH
 countries/MK
 remote/MK
 countries/ML
@@ -320,6 +321,7 @@ remote/RW
 countries/SA
 remote/SA
 countries/SB
+remote/SB
 countries/SC
 remote/SC
 countries/SD
@@ -365,6 +367,7 @@ countries/TJ
 remote/TJ
 countries/TL
 countries/TM
+remote/TM
 countries/TN
 remote/TN
 countries/TO

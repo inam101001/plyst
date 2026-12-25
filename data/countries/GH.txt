@@ -9,21 +9,34 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	aimsnei	-	AIMS-NEI
+bamboohr	ashesi	GH	Ashesi University
+bamboohr	cellulant	-	Cellulant
+bamboohr	chowdeck	NG	Chowdeck
+bamboohr	completefarmer	GH	Complete Farmer LTD
+bamboohr	genserenergy	GH	Genser Energy
+bamboohr	oze	-	oze
+bamboohr	payinc	GH	Pay Inc Group
+bamboohr	studynow	NG	Study Now
+bamboohr	upenergygroup	GH	UpEnergy Group
+bamboohr	wusc	-	wusc
+bamboohr	ylabs	GH	YLabs
+breezy	asantegold	GH	Asante Gold Corporation
+breezy	turaco	-	Turaco
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	alxafrica	-	ALX Africa
 greenhouse	beaconpowerservices	GH	Beacon Power Services
 greenhouse	boomilp	-	Boomi
 greenhouse	bradken	-	Bradken
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	ewor	-	EWOR GmbH
 greenhouse	exeinspa	US	Exein
@@ -46,7 +59,6 @@ greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
 greenhouse	pulse	GB	Pulse Healthcare
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -60,6 +72,8 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	burnmanufacturing	-	BURN MANUFACTURING
+jazzhr	farmerline	GH	Farmerline Limited
 lever	ircagroup	-	Irca Group
 lever	Terraformation	US	Terraformation
 lever	zartis	IE	Zartis
@@ -76,7 +90,23 @@ manatal	itproposal	-	Itproposal
 manatal	leaders-global-company-ltd	GH	Leaders Global Company Ltd
 manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
 manatal	scale-jet	-	ScaleJet
+pinpoint	10kbi	GB	10,000 Black Interns 23/24
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	sunking	-	Sun King
+pinpoint	thecfocentre	GB	The CFO Centre
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	AGAprod	-	Anglogold Ashanti Limited
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	casaisenge	PT	GRUPO CASAIS
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	groupecana	FR	Our jobs - CANAL+ Group
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs.perentigroup.com	-	PERENTI GROUP SERVICES PTY LTD
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	OLAMP1	-	OLAM INTERNATIONAL LTD
 teamtailor	ecomtradinggroup	-	ECOM Trading
 teamtailor	solevo-1695109387	-	SOLEVO
 workable	access-bank	-	Access Bank PLC
@@ -84,3 +114,32 @@ workable	apex-network-1	GH	Apex Network
 workable	rising-academies	-	Rising Academies
 workable	tatucity	KE	Tatu City
 workable	torqcommodities	IN	TORQCOMMODITIES
+zoho	500.zohorecruit.com	-	500
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	africadyslexia.zohorecruit.com	GH	africadyslexia
+zoho	africanmanagers.zohorecruit.com	KE	africanmanagers
+zoho	appzonegroup.zohorecruit.com	NG	Qore Technologies Limited
+zoho	capabilitytrust.zohorecruit.com	GH	Capability Trust
+zoho	capital-jobs.zohorecruit.com	GH	The Capital Group Limited
+zoho	careersinafrica.zohorecruit.eu	-	Careers in Africa
+zoho	careersinghana.zohorecruit.com	GH	Careers in Ghana : Recruitment
+zoho	cloudplexo.zohorecruit.com	-	CloudPlexo
+zoho	cquail.zohorecruit.com	ZA	Copper Quail
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	elidelprestige.zohorecruit.com	GH	Elidel Prestige Limited
+zoho	eoconsulting.zohorecruit.com.au	AU	EO Consulting
+zoho	expertiserecruitment.zohorecruit.com	-	Expertise Recruitment
+zoho	gigmile.zohorecruit.com	NG	Gamma Mobility
+zoho	greenwheels.zohorecruit.com	KE	Greenwheels Electric Mobility
+zoho	jobberman.zohorecruit.com	NG	Associate Program Jobberman
+zoho	omlafrica.zohorecruit.com	GH	OML Africa
+zoho	peopleandpartnersgroup.zohorecruit.com	GH	People and Partners Group Company Limited
+zoho	pmrenaissance.zohorecruit.com	GH	P. M. Renaissance
+zoho	rectrain.zohorecruit.com	GH	RecTrain Services Limited
+zoho	roam.zohorecruit.com	NG	Jobberman
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	shortlist.zohorecruit.com	-	Shortlist Professionals
+zoho	telecel.zohorecruit.com	GH	Telecel Ghana
+zoho	thelawinstitutegh.zohorecruit.com	GH	The Law Institute
+zoho	ulizagroup.zohorecruit.com	KE	ULIZA GROUP LLC
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

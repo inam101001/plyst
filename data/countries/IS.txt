@@ -15,10 +15,23 @@ ashby	rain	US	Rain
 ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	abler	IS	abler
+bamboohr	borealisdatacenter	IS	Borealis Data Center
+bamboohr	dteehf	IS	DTE ehf
+bamboohr	gangverk	IS	Gangverk
+bamboohr	hiiceland	IS	HI Iceland
+bamboohr	lucinity	IS	Lucinity
+bamboohr	reitir	IS	Reitir
+bamboohr	treble	IS	Treble Technologies
+bamboohr	verneglobal	-	VERNE
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	rapyd%2F73.00E	-	Rapyd
+comeet	vastdata%2F43.001	US	VAST Data
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	asana	-	Asana
@@ -27,7 +40,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
@@ -80,7 +92,6 @@ greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	psl	-	Pearson Spectre Litt
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	reformation	US	Reformation
 greenhouse	remotepeople	-	Remote People
 greenhouse	ripple	US	Ripple
@@ -101,6 +112,7 @@ greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
+jazzhr	scenicglobal	US	scenicglobal
 lever	bloom	-	Bloom
 lever	global-cxm	-	Global Commissioning
 lever	ircagroup	-	Irca Group
@@ -121,10 +133,22 @@ manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	itproposal	-	Itproposal
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	career.fivesgroup.com	FR	FIVES
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	silverspin	-	Silverspin
+workable	next-job-abroad	-	Next Job Abroad
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	starfx.zohorecruit.eu	IS	Nordic Hire - StarfX - starfsmannaleiga
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

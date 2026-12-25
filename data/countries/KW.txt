@@ -8,12 +8,26 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	abckuwait	KW	ABC of Kuwait
+bamboohr	absedu	KW	ABS
+bamboohr	aiu	KW	aiu
+bamboohr	axiosint	-	Axios International
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	iuk	KW	iuk
+bamboohr	keepersadvisory	EG	Keepers Advisory
+bamboohr	marss	-	MARSS
+bamboohr	nabd	KW	nabd
+bamboohr	onetechcapital	-	One Tech Capital LLC
+bamboohr	srtmarine	GB	SRT Marine Systems plc
+breezy	damas-jewellery	-	Damas Jewellery
+breezy	the-english-school	KW	The English School
+breezy	v-thru	KW	V-Thru
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
 greenhouse	catonetworks	-	Cato Networks
@@ -41,7 +55,6 @@ greenhouse	onestream	US	OneStream
 greenhouse	opswat	-	OPSWAT
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -54,6 +67,10 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wundermanthompson	-	VML
+jazzhr	aus	KW	American United School of Kuwait (AUS)
+jazzhr	globallt	-	Global LT
+keka	protectol	IN	Protectol Health
+keka	valeohealth	-	VALEO WELLBEING TECHNOLOGIES
 lever	ircagroup	-	Irca Group
 lever	pingwind	US	PingWind
 lever	zartis	IE	Zartis
@@ -87,13 +104,27 @@ manatal	soshr	KW	SOS HR Solutions
 manatal	sylvcare	-	Sylvcare
 manatal	talent-bridge-dubai	AE	Talent Bridge HR Consultancy Dubai
 manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.majidalfuttaim.com%2Fglobal%2Fen	-	Majid Al Futtaim
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+pinpoint	tabby	-	Tabby
+pinpoint	togethergroup	US	Together Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	hudsonmanpower	-	Hudson Manpower
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	precisiondril	CA	Precision Drilling Corporation
 teamtailor	chalhoubgroup	-	Chalhoub Group
 teamtailor	fitstaff	-	Fit Staff Recruitment Agency
 teamtailor	millenniumhotelsandresorts	AE	Millennium Hotels and Resorts MEA
 teamtailor	qureosltd	AE	Elevon Core
-workable	apt-resources	AE	Apt Resources
 workable	arabicai	-	Arabic.AI
 workable	capitex	-	Capitex
 workable	cxg	-	CXG
@@ -102,3 +133,21 @@ workable	high-street-resources	AE	High Street Resources
 workable	nasoft-eg	EG	Nasoft.eg
 workable	progressoft	-	ProgressSoft
 workable	zaintech	-	ZainTECH
+zoho	2c2s.zohorecruit.com%2FArabic-Career-page	-	2c2s
+zoho	2coms.zohorecruit.in	IN	2coms
+zoho	blackpearlconsult.zohorecruit.com	AE	Black Pearl Consult
+zoho	business-umbrella.zohorecruit.com	AE	Business Umbrella
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	dawam-eg.zohorecruit.com	EG	Dawam Business Solutions
+zoho	digitalaicademy.zohorecruit.in	AU	Digital Aicademy
+zoho	fortunaskills.zohorecruit.com	-	Fortuna enterprises
+zoho	hr-plus.zohorecruit.com	KW	HR Plus Consultancy
+zoho	koobs.zohorecruit.com	KW	NEBULAS Holdings
+zoho	littlethinkerkw.zohorecruit.com	KW	Little Thinker Academy
+zoho	macenwheeler.zohorecruit.in	KW	Mace & Wheeler Pvt Ltd
+zoho	rsm.zohorecruit.com	KW	rsm
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	siscojobs.zohorecruit.com	-	Sisco Jobs
+zoho	skills-provision.zohorecruit.eu	KW	Skills Provision
+zoho	trymasaj.zohorecruit.com	KW	Masaj Home Spa & Sports Therapy
+zoho	weareaugustus.zohorecruit.com	-	weareaugustus

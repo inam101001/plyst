@@ -1,9 +1,41 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	centerfield	JM	Centerfield
+bamboohr	allhandsandhearts	-	All Hands and Hearts Smart Response, Inc.
+bamboohr	bertsautopartsjm	JM	Bert's Auto Parts
+bamboohr	brydens	-	The Brydens Group
+bamboohr	canopy	JM	Canopy Insurance
+bamboohr	caribbeanautomotivenetwork	BB	Caribbean Automotive Network
+bamboohr	carimed	JM	CariMed
+bamboohr	cbf	JM	Creative Building Finishes Ltd
+bamboohr	cbljm	JM	cbljm
+bamboohr	commonpurpose	-	Common Purpose
+bamboohr	couples	JM	Couples Resorts Jamaica
+bamboohr	cpj	JM	Caribbean Producers Jamaica
+bamboohr	fraser	JM	Fraser
+bamboohr	genac	JM	General Accident Insurance Co
+bamboohr	halfmoon	JM	Half Moon Resort
+bamboohr	itel	JM	itel
+bamboohr	kingshouse	JM	Kings House
+bamboohr	mycbgroup	JM	CB Group
+bamboohr	nightingalejamaica	JM	Nightingale Jamaica - NJ Management Services Limited
+bamboohr	phase3prod	JM	Phase 3 Productions
+bamboohr	psci	JM	psci
+bamboohr	rebcsc	JM	Real Estate Board
+bamboohr	rjrgleaner	JM	RJRGLEANER Communications Group
+bamboohr	securys	JM	Securys
+bamboohr	thelabjamaica	JM	The Lab Jamaica
+bamboohr	tml	JM	Trident Hotel
+bamboohr	transparentbpo	BZ	Transparent BPO
+bamboohr	yellomedia	-	Yello Media Group
+breezy	flat-bridge	JM	Flat Bridge
+breezy	galaxy-global-solutions	JM	Galaxy Global Solutions
+breezy	jamaica-ssg	JM	Support Services Group
+comeet	zim%2F72.008	-	ZIM
 greenhouse	agency	-	Invisible Agency
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	dept	-	DEPT®
+greenhouse	iai	-	i.AI
 greenhouse	jamaica	JM	Jamaica
 greenhouse	lhvuk	GB	LHV Bank
 greenhouse	liquidpersonnel	GB	Liquid Personnel
@@ -11,6 +43,12 @@ greenhouse	oosmanagementcorp	US	OOS Management Corp.
 greenhouse	plscareers	US	PLS
 greenhouse	pulse	GB	Pulse Healthcare
 greenhouse	virginactivelimited	GB	Virgin Active & KAUAI
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	bankofjamaica	JM	Bank of Jamaica
+jazzhr	contax360bposolutions	JM	Contax360 BPO Solutions
+jazzhr	cosan	JM	Cosan Group
+jazzhr	jcaa	JM	Jamaica Civil Aviation Authority
+jazzhr	theenterprisebyir	JM	The Enterprise by IR
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	affinity-travels	US	Affinity Travels
 manatal	assetara-limited	-	Assetara Limited
@@ -40,9 +78,32 @@ manatal	sweet-carolina-travels	-	Sweet Carolina Travels
 manatal	tcm-group	-	TCM Group
 manatal	thehivecareers	-	thehivecareers.co
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+phenom	careers.conduent.com%2Fus%2Fen	-	Conduent
+phenom	careers.oshkoshcorp.com%2Fus%2Fen	US	Oshkosh Corporation
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	people.camparigroup.com%2Fglobal%2Fen	-	Campari Group
+pinpoint	americanveterinarygroup	US	American Veterinary Group
+pinpoint	davies	GB	Davies
+pinpoint	freshstartineducation	GB	Fresh Start in Education
+pinpoint	goodenergy	GB	Good Energy
+pinpoint	made-tech	JM	Made Tech
+pinpoint	natcen	GB	the National Centre for Social Research
+pinpoint	thecfocentre	GB	The CFO Centre
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.brightstarlottery.com	US	Brightstar Lottery
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	estelingenieriayobrassa-1721654438	ES	Estel
 workable	cuso-international	-	Cuso International
 workable	dentons-europe	-	Dentons
 workable	job-bridge-global-1	-	Job Bridge Global
 workable	rentokil-initial	-	Rentokil Initial
+zoho	2coms.zohorecruit.in	IN	2coms
+zoho	adlinc.zohorecruit.com	JM	Adlinc Business Services Limited
+zoho	bluedotinsights.zohorecruit.com	JM	bluedotinsights
+zoho	cittaahealth.zohorecruit.in	IN	Cittaa Health
+zoho	digitaglobal.zohorecruit.com	JM	Digita Global Group Inc.
+zoho	hyltoninsights.zohorecruit.com	JM	Hylton Insights
+zoho	jngroup.zohorecruit.com	JM	jngroup
+zoho	jobboxja.zohorecruit.com	JM	Job box ja

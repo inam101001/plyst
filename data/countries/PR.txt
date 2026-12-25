@@ -7,8 +7,22 @@ ashby	codex	-	Codex
 ashby	deaa6ad2-d184-436b-b69e-17f761da1d94	US	Spring Health
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
+bamboohr	advantagelife	PR	Advantage Life Insurance
+bamboohr	apadventista	PR	Asociación Puertorriqueña del Este
+bamboohr	bldmpr	PR	Bermudez Longo Diaz-Masso LLC
+bamboohr	centroararat	PR	Centro Ararat
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	inmediata	PR	Inmediata
+bamboohr	invid	PR	INVID
+bamboohr	moriahpr	PR	Moriah Engineering
+bamboohr	tppr	PR	tppr
+bamboohr	unode50	US	UNOde50
+bamboohr	zenus	PR	Zenus Bank
+breezy	hr-works	PR	HR Works
+breezy	inteldot	PR	Inteldot
+breezy	psyphycare-7d99d547f19b	US	PsyPhyCare
+breezy	scientific-safety-alliance	US	Scientific Safety Alliance
 greenhouse	admios	-	Admios Jobs
 greenhouse	airspace	US	Airspace
 greenhouse	apartmentlife	US	Apartment Life
@@ -16,7 +30,6 @@ greenhouse	arcoeducacao	BR	Arco Educação
 greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	cleartelligence	US	Cleartelligence
 greenhouse	cloudbeds	-	Cloudbeds
@@ -38,7 +51,6 @@ greenhouse	livecareer	IN	BOLD
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
 greenhouse	mettel	US	MetTel
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	monsterenergy	US	Monster Energy
 greenhouse	nix	UA	N-iX
@@ -71,6 +83,36 @@ greenhouse	wundermanthompson	-	VML
 greenhouse	xebialatam	-	LATAM
 greenhouse	xtillion	PR	Xtillion
 greenhouse	yalochatinc	MX	Yalo Inc.
+jazzhr	aireko	PR	Aireko
+jazzhr	anastasiabeverlyhills	US	Anastasia Beverly Hills
+jazzhr	archetypestrategy	US	The Archetype Strategy
+jazzhr	atento1	US	Atento
+jazzhr	avista	PR	AvistaHR
+jazzhr	bullseyejobs	US	BullsEye Jobs
+jazzhr	cabreraauto	PR	Cabrera Auto
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	drivenadvisors	PR	Driven Advisors
+jazzhr	energyresiliencepartnersllc	DE	Energy Resilience Partners, LLC
+jazzhr	eqval	PR	EQVAL
+jazzhr	fitspr	PR	Flexible & Integrated Technical Services, LLC
+jazzhr	fulcroinsurance	PR	People Talent Acquisition
+jazzhr	gbmcostaricacompanyid3101003252	-	GBM
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	icpgroup	US	ICP Group
+jazzhr	infopaginas	PR	Infomedia PR
+jazzhr	loccitaneenprovence	US	L'Occitane En Provence
+jazzhr	ltclanguagesolutions	US	LTC Language Solutions
+jazzhr	mentortechnicalgroup	PR	Mentor Technical Group
+jazzhr	moneygroup	PR	Money Group, LLC
+jazzhr	paciv	US	PACIV
+jazzhr	peoplelift	US	PeopleLift
+jazzhr	pepeabad	PR	Pepe Abad Auto
+jazzhr	primejanitorialservice	PR	Prime One
+jazzhr	qualityconsultinggroup	PR	Quality Consulting Group
+jazzhr	rangeramerican	PR	Ranger American
+jazzhr	selfierest	PR	# SELFIE REST
+jazzhr	truenorthcorporation	PR	Truenorth Corporation
+jazzhr	westmanatelier	US	Westman Atelier
 lever	aleph	-	Aleph
 lever	boxlunch	US	BoxLunch & Hot Topic
 lever	ircagroup	-	Irca Group
@@ -96,7 +138,28 @@ manatal	sostrabajo	PR	SOS Trabajo
 manatal	thehivecareers	-	thehivecareers.co
 manatal	upturn-co	PR	Upturn Co.
 personio	taav	PR	Taav
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.hugoboss.com%2Fus%2Fen	US	Hugo Boss
+phenom	careers.icf.com%2Fus%2Fen	US	ICF
+phenom	careers.lilly.com%2Fus%2Fen	US	Lilly
+phenom	careers.macegroup.com%2Fgb%2Fen	-	Mace
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.molsoncoors.com%2Fus%2Fen	US	Molson Coors
+phenom	careers.quest-global.com%2Fglobal%2Fen	IN	Quest Global
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+pinpoint	cottonholdings	US	Cotton Holdings
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers-inc	-	NTT DATA, Inc.
+successfactors	evertecgro	PR	Evertec
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.gainwelltechnologies.com	US	Gainwell Technologies LLC
+successfactors	langan	US	Langan Engineering and Environmenta
+successfactors	puertorico	PR	Puerto Rico Telephone Company
 teamtailor	lovisacareers	US	Lovisa
 teamtailor	wsa2	US	WSA Americas
 workable	barharborhampton	US	Hampton Bar Harbor
@@ -107,3 +170,12 @@ workable	greenberg-larraby-inc-gli	US	Greenberg-Larraby, Inc. (GLI)
 workable	job-bridge-global-1	-	Job Bridge Global
 workable	pan-american-grain	PR	Pan American Grain
 workable	rentokil-initial	-	Rentokil Initial
+zoho	fidelisllc.zohorecruit.com	PR	FiDelis Solutions
+zoho	jsatautomation.zohorecruit.com	US	JSat Automation
+zoho	medialgroup.zohorecruit.com	PR	MG STAFFING GROUP
+zoho	oleogroup.zohorecruit.com	-	OLEO Consulting Group
+zoho	prosolaramerica.zohorecruit.com%2Fcareers	US	prosolaramerica
+zoho	prosolarflorida.zohorecruit.com	US	prosolarflorida
+zoho	qrcgroup.zohorecruit.com	PR	QRC Group
+zoho	smartlogixpr.zohorecruit.com	PR	SmartLogix
+zoho	vocespr.zohorecruit.com	PR	Voces Coalición de Inmunicación y Promoción de La Salud

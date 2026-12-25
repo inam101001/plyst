@@ -1,5 +1,11 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	apcbank	NL	APC Bank
+bamboohr	sls	SX	sls
+breezy	maho-group	SX	Maho Group
 lever	tsmg	-	TSMG
 manatal	assetara-limited	-	Assetara Limited
 manatal	thehivecareers	-	thehivecareers.co
+phenom	jobs.rbc.com%2Fca%2Fen	CA	Royal Bank of Canada
+successfactors	careers.brightstarlottery.com	US	Brightstar Lottery
+zoho	iam.zohorecruit.com	CW	I AM Recruitment

@@ -21,12 +21,39 @@ ashby	rescale	US	Rescale
 ashby	rho	US	Rho
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	birdseyeaccount	-	Birdseye Solutions
+bamboohr	capcade	RS	Capcade
+bamboohr	coneo	RS	CONEO Consulting d.o.o.
+bamboohr	daoninc	-	Daon Inc
+bamboohr	deploy	RS	Deploy Inc.
+bamboohr	ibisgroup	RS	Ibis Group
+bamboohr	ivyexec	RS	Ivy Exec
+bamboohr	iwconnect	-	IWConnect
+bamboohr	kliklak	RS	kliklak
+bamboohr	navipartner	RS	NaviPartner
+bamboohr	neotechsolutions	RS	Neotech Solutions
+bamboohr	purefreightlinesltd	RS	Pure freight lines ltd
+bamboohr	sigmaworld	-	sigmaworld
+bamboohr	strade	RS	STRADE AG.
+bamboohr	tbs	-	tbs
+bamboohr	vortexwest	RS	Vortex West
+breezy	beter	UA	BETER
+breezy	ehvert-engineering-inc	UA	Ehvert Engineering a Salas O'Brien company
+breezy	eigenblue	-	eigenblue
+breezy	eni-one-ltd	CY	ENI-ONE.LTD
+breezy	insightful	US	Insightful
+breezy	mydesigns	RS	MyDesigns
+breezy	resupply	US	ReSupply
+breezy	yiyienglish	-	YiYiEnglish
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	3lateral	RS	3Lateral
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	abbyy	HU	ABBYY
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -34,7 +61,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
@@ -47,7 +73,7 @@ greenhouse	constructortech	-	Constructor TECH
 greenhouse	coreweaveu	-	CoreWeave Europe
 greenhouse	databricks	US	Databricks
 greenhouse	dbeaver	-	DBeaver
-greenhouse	deepintent	IN	DeepIntent
+greenhouse	deepintent	US	DeepIntent
 greenhouse	e2openllc	-	e2open
 greenhouse	easyship	-	Easyship
 greenhouse	edb	-	EDB
@@ -80,7 +106,6 @@ greenhouse	justmarkets	CY	JustMarkets
 greenhouse	justmarkets_tech	-	JustMarkets Tech
 greenhouse	jwp	-	JWX
 greenhouse	learnupon	-	LearnUpon
-greenhouse	loganpremiumlogistics	-	Logan Premium Logistics
 greenhouse	lokainc	US	Loka, Inc
 greenhouse	lokajobs	US	Loka® Inc
 greenhouse	microblink	US	Microblink
@@ -101,7 +126,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -127,6 +151,13 @@ greenhouse	wpp	-	WPP
 greenhouse	wppmedia	-	WPP Media
 greenhouse	xntltd	-	EXANTE
 greenhouse	xometryeurope	-	Xometry Europe
+jazzhr	holycodedoo	RS	Holycode
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	luminize	US	Luminize
+jazzhr	osw	-	OneSpaWorld
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	wonderdynamics	RS	Wonder Dynamics
+keka	ultahost	-	UltaHost
 lever	aleph	-	Aleph
 lever	bluecatnetworks	-	BlueCat
 lever	cargo-partner	-	cargo-partner
@@ -135,7 +166,7 @@ lever	ircagroup	-	Irca Group
 lever	leversys	-	Leversys
 lever	quantco-	US	QuantCo
 lever	symphony	BA	Symphony
-lever	sysdig	US	Sysdig
+lever	sysdig	-	Sysdig
 lever	tsmg	-	TSMG
 lever	unlimit	-	Unlimit
 lever	volta-medical	FR	Volta Medical
@@ -181,16 +212,28 @@ personio	amberalerteurope	-	AMBER Alert Europe
 personio	bauer-elektroanlagen	DE	BAUER Elektroanlagen
 personio	benda	-	Benda Motor Europe
 personio	enovetic	CH	Enovetic
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
 personio	nrs	RS	Nrs
 personio	nussli	DE	NUSSLI Group
 personio	proglove	DE	ProGlove
-personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	screeningeagle	-	Screening Eagle Technologies SA
 personio	smileai	DE	Smile.AI
-personio	soccagroup	HR	SOCCA GROUP
+personio	soccagroup	-	SOCCA GROUP
 personio	sungrow-emea	-	Sungrow Europe
 personio	wysslila	RS	W&L Engineering DOO
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.fisglobal.com%2Fus%2Fen	US	FIS
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+phenom	jobs.ardaghgroup.com%2Fglobal%2Fen	-	Ardagh Group
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	avedo	DE	Avedo - Eine Marke der Ströer X GmbH
 recruitee	balkanbet1	RS	Balkan Bet
 recruitee	bettercollective	-	Better Collective A/S
@@ -202,6 +245,32 @@ recruitee	netconomy	-	Netconomy GmbH
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	uniprometdoocacak	RS	Unipromet Ltd. Čačak
 recruitee	zelh	RS	Zelh
+successfactors	amrest	PL	AmRest
+successfactors	apply.mottmac.com	-	Mott MacDonald
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	brosefahrz	-	Brose Fahrzeugteile SE & Co.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	d-career	RO	DRAEXLMAIER Group
+successfactors	erstegroup-careers	-	Erste Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.ametek.com	US	Ametek, Inc.
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	mahleinter	-	MAHLE International GmbH
+successfactors	msgglobals	-	msg global solutions Deutschland GmbH
+successfactors	telekomsrb	RS	Telekom Srbija a.d. Beograd
+successfactors	vgpholding	US	Valvoline Global
+successfactors	volkswagenP20	-	Scania
+successfactors	VWAGLPPROD10	-	Volkswagen AG
+successfactors	www.koccareers.com	-	Koc Holding A.S.
 teamtailor	davidantonijevic	-	Friendly HR
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	gentoomedia	RS	Gentoo Media
@@ -221,15 +290,30 @@ teamtailor	teamcubate	RS	Teamcubate ApS
 teamtailor	txservices	RS	TX Services
 teamtailor	webglobe	RS	groupone
 teamtailor	worksterjobs	-	Workster Jobs
-workable	allucent	-	Allucent
+workable	allucent	US	Allucent
 workable	cxg	-	CXG
 workable	fioneer	-	SAP Fioneer
 workable	first-circle	PH	First Circle
 workable	goldair-handling-s-dot-a	GR	Goldair Handling
 workable	hooloovoo	RS	HOOLOOVOO
+workable	logifuture	-	Logifuture
 workable	neo-gg	-	Neo Group
 workable	printec	-	Printec
-workable	renmoney	RU	Renmoney
 workable	secheron-s-dot-a	-	Sécheron Hasler Group
 workable	sperasoft	-	Sperasoft
 workable	tgp-international-3	-	TGP International
+zoho	2coms.zohorecruit.in	IN	2coms
+zoho	aksa.zohorecruit.eu	RS	Keprom Grupa
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	drmax.zohorecruit.eu	RS	Dr. Max
+zoho	hrfabrika.zohorecruit.eu	RS	hrfabrika
+zoho	macan-recrutement.zohorecruit.com	MA	macan recrutement
+zoho	maxbet.zohorecruit.eu	BA	Max Bet
+zoho	partner-bmmconsulting.zohorecruit.eu	RS	Bmm
+zoho	rmgtalent.zohorecruit.com	-	RMG Talent
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	silverbellgroup.zohorecruit.eu	RS	Silver Bell Group
+zoho	skrozdobrapekara.zohorecruit.eu	RS	Skroz dobra pekara
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	tnation.zohorecruit.com	RS	TNation
+zoho	workanova.zohorecruit.eu	RS	Workanova doo

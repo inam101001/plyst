@@ -1,13 +1,23 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	idiguam	GU	IDI Guam
+bamboohr	woah	GU	Wise Owl Animal Hospital
+breezy	allana-buick-bers	US	Allana Buick & Bers
+breezy	military-autosource	GU	Military AutoSource
 greenhouse	analyticservicesinc	US	Analytic Services Inc
 greenhouse	hawthornemachineryco	US	Hawthorne Machinery Co.
 greenhouse	thtbc	US	Tlingit Haida Tribal Business Corporation
+jazzhr	consultbfrench	-	French Consulting
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
 lever	true-environmental	US	True Environmental
 manatal	assetara-limited	-	Assetara Limited
 manatal	citadel-pacific	PH	CITADEL
 manatal	companium-hospitality	-	CØMPΛNIUM Hospitality
 manatal	esr-healthcare	US	ESRhealthcare and EXEC STAFF RECRUITERS
 manatal	schyma-md-staffing-inc	US	MD Staffing Services Inc.
+phenom	chatbot.parsons.com%2Fglobal%2Fen	US	Parsons
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	houghtonmiP	US	Houghton Mifflin Harcourt
 workable	cxg	-	CXG
+zoho	estcos.zohorecruit.com	US	EST Companies LLC

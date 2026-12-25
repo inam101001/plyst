@@ -49,7 +49,7 @@ ashby	GR8-TECH	-	GR8_TECH
 ashby	harvey	US	Harvey
 ashby	Helsing	DE	Helsing
 ashby	hercules	-	Hercules
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hirehire	GB	hirehire
 ashby	HRS	-	HRS
 ashby	ideals	-	Ideals
@@ -123,12 +123,26 @@ ashby	wetravel	-	WeTravel
 ashby	wincent	-	Wincent
 ashby	xds	-	XDS
 ashby	yepoda	DE	Yepoda
-greenhouse	541	GB	Form3 (via Otta)
+breezy	exo-arnvind	-	ARNVIND GROUP
+breezy	superloyal	SE	Superloyal
+breezy	talent-venture-group	SE	Talent Venture Group
+comeet	cyolo%2FF5.005	-	Cyolo
+comeet	enlightenergy%2F99.006	-	Enlight
+comeet	global-e%2F62.002	-	Global-e
+comeet	guesty%2F10.000	-	Guesty
+comeet	halon%2FB5.00E	US	Halon
+comeet	lsports%2F26.002	IL	LSports
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	upstream%2FE4.003	IL	Upstream Security
+comeet	upwind%2F49.004	-	Upwind Security
+comeet	utila%2FD9.00F	IL	Utila
+comeet	vega%2FC9.009	US	Vega
+greenhouse	541	-	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -136,11 +150,12 @@ greenhouse	bitmovin	US	Bitmovin
 greenhouse	boosta	UA	Boosta
 greenhouse	bybit	-	Bybit
 greenhouse	calif	US	Calif
+greenhouse	canonical	-	Canonical
 greenhouse	castrol	-	Castrol
 greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
 greenhouse	colabsoftware	US	CoLab Software
-greenhouse	connectwise	-	‎ConnectWise
+greenhouse	connectwise	IN	‎ConnectWise
 greenhouse	consensys	US	Consensys
 greenhouse	customerio	-	Customer.io
 greenhouse	databento	US	Databento
@@ -153,7 +168,7 @@ greenhouse	eh2	US	Electric Hydrogen
 greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	finom	-	Finom
-greenhouse	form3	GB	Form3 - External
+greenhouse	form3	-	Form3 - External
 greenhouse	genscript	US	GenScript/ProBio
 greenhouse	gitlab	-	GitLab
 greenhouse	grafanalabs	-	Grafana Labs
@@ -179,16 +194,20 @@ greenhouse	nearai	-	Near AI
 greenhouse	nebius	-	Nebius
 greenhouse	neo4j	-	Neo4j
 greenhouse	nuitee	-	Nuitée
+greenhouse	ojin	-	Ojin
 greenhouse	okx	-	OKX
 greenhouse	ora	US	Ora
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	pawapay	-	PawaPay
 greenhouse	peakdesign	-	Peak Design
 greenhouse	picarroinc	US	Picarro, Inc
+greenhouse	probio	US	ProBio
 greenhouse	protonai	US	Proton.ai
 greenhouse	purestorage	US	Everpure
 greenhouse	rapidsos	US	RapidSOS
 greenhouse	readdle70	-	Readdle
 greenhouse	remotepeople	-	Remote People
+greenhouse	revolutionmedicines	US	Revolution Medicines
 greenhouse	rubrik	-	Rubrik Job Board
 greenhouse	saasgroup	-	saas.group
 greenhouse	seranking	-	SE Ranking
@@ -204,6 +223,7 @@ greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	tulip	US	Tulip Interfaces
 greenhouse	twindo	-	Twindo
 greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	vgw-eu	PL	VGW EU
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	wrike	-	Wrike
@@ -225,6 +245,16 @@ personio	ecovacs-europe-gmbh	DE	Ecovacs Europe GmbH
 personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
 personio	teamative	DE	teamative Germany GmbH
 personio	teveo-gmbh	DE	TEVEO GmbH
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	join.disneycareers.com%2Fglobal%2Fen	US	The Walt Disney Company
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	dmchealthcare	GB	DMC Healthcare
+pinpoint	meliore	-	Meliore Foundation (FUP)
+pinpoint	pandadoc	US	PandaDoc
+pinpoint	scandiweb	-	scandiweb
+pinpoint	teaminternet	PL	Team Internet
+pinpoint	upway	DE	Upway
 recruitee	anywhere365	-	AnywhereNow
 recruitee	koninklijkegazelle	NL	Gazelle
 recruitee	testerwork	-	Tester Work
@@ -290,15 +320,20 @@ teamtailor	telebyran	SE	Telebyrån
 teamtailor	tfscro	SE	TFS HealthScience
 teamtailor	vesiveksverige	SE	Vesivek Sverige
 teamtailor	viljaniof	SE	Viljan
-workable	allucent	-	Allucent
+workable	allucent	US	Allucent
 workable	crossbordertalents	-	Cross Border Talents
+workable	fioneer	-	SAP Fioneer
 workable	huzzle	-	Huzzle
 workable	infosys-consulting-europe	-	Infosys Consulting - Europe
 workable	intellecthq	-	Intellect
 workable	keywords-intl1	-	Keywords Studios
-workable	max-accelerate	-	MaxAccelerate
 workable	mercier-consultancy-group	GR	Mercier Consultancy Group
 workable	next-job-abroad	-	Next Job Abroad
+workable	reallygreatteachers	-	The Really Great Teacher Company
 workable	saleshub	SE	Saleshub
 workable	volga-partners	-	Volga Partners
 workable	zhejiang-dingli-machinery-co-dot-ltd	-	Zhejiang Dingli Machinery Co.,ltd
+zoho	crimsonheightsbh.zohorecruit.com	US	Crimson Heights Behavioral Health
+zoho	elp-consult.zohorecruit.eu	GB	ELP Consult Ltd.
+zoho	manningglobal.zohorecruit.eu	-	Manning Global
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

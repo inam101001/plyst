@@ -24,10 +24,49 @@ ashby	trener-robotics	-	Trener
 ashby	vinci	US	Vinci
 ashby	wonderful	-	Wonderful
 ashby	xyz-reality	US	XYZ Reality
+bamboohr	advokatfirmaetmoltebergnilsenas	NO	Advokatfirmaet Molteberg Nilsen AS
+bamboohr	aider	NO	Aider AS
+bamboohr	airthings	NO	airthings
+bamboohr	akerbiomarine	-	Aker BioMarine AS
+bamboohr	aquaexpeditionshr	-	Aqua Expeditions
+bamboohr	ashteadtechnology	-	Ashtead Technology
+bamboohr	bahras	-	Advokatfirmaet BAHR
+bamboohr	bluestonepim	NO	Bluestone
+bamboohr	bradyplc	GB	Brady Technologies Limited
+bamboohr	cerivo	DK	Cerivo
+bamboohr	connectorsubseasolutions	NO	Connector Subsea Solutions
+bamboohr	deepwindoffshore	NO	Deep Wind Offshore AS
+bamboohr	disruptive	NO	Disruptive Technologies AS
+bamboohr	eltekholding	-	Eltek Holding AS
+bamboohr	enghouse	-	enghouse
+bamboohr	flynnmc	IE	Flynn
+bamboohr	foxnspwe	-	Retailors Netherlands B.V.
+bamboohr	greenscale	-	GreenScale
+bamboohr	huddly	NO	Huddly Inc.
+bamboohr	innovasea	CA	Innovasea
+bamboohr	joymo	NO	Joymo
+bamboohr	norskrenewables	NO	Norsk Renewables
+bamboohr	oche	GB	oche
+bamboohr	pexip	NO	pexip
+bamboohr	piano	-	piano
+bamboohr	qfree	NO	Q-Free
+bamboohr	revocean	NO	REV Ocean as
+bamboohr	salesscreen	NO	SalesScreen
+bamboohr	servicetec	US	ServiceTec
+bamboohr	sesenergy	-	SES Energy
+bamboohr	thenewgen	GB	thenewgen
+bamboohr	vaultica	IT	Vaultica
+bamboohr	vespaai	NO	Vespa.ai
+bamboohr	wangengroup	NO	Wangen Group
+bamboohr	xcaliburmp	ES	Xcalibur
+bamboohr	zivid	NO	Zivid AS
+breezy	bitdeer	US	Bitdeer Technologies Group
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -37,7 +76,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	clariness	-	Clariness
@@ -48,7 +86,7 @@ greenhouse	cognite	-	Cognite - AI for Industry
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	constructorknowledg	-	Constructor Knowledge
 greenhouse	coreweaveu	-	CoreWeave Europe
-greenhouse	delartech	US	Delart
+greenhouse	delartech	-	Delart
 greenhouse	e2openllc	-	e2open
 greenhouse	easyship	-	Easyship
 greenhouse	edb	-	EDB
@@ -101,7 +139,6 @@ greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	psl	-	Pearson Spectre Litt
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -125,7 +162,11 @@ greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
 greenhouse	wppmedia	-	WPP Media
-lever	aquabyte	-	Aquabyte
+jazzhr	globallt	-	Global LT
+jazzhr	scenicglobal	US	scenicglobal
+keka	inoptra	IN	INOPTRA DIGITAL
+keka	outdoornorway	NO	Outdoor Norway
+lever	aquabyte	NO	Aquabyte
 lever	bekk	NO	Bekk
 lever	dnb	-	Dun & Bradstreet
 lever	global-cxm	-	Global Commissioning
@@ -182,14 +223,39 @@ personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
 personio	c4a8	-	glueckkanja AG
 personio	fuhrmann	NO	Fuhrmann Nutzfahrzeuge Service GmbH
-personio	ibec	-	Ibec
 personio	inspace	-	InSpace
 personio	netpresenter	-	Netpresenter
 personio	schwer-fittings-gmbh	-	Schwer Fittings GmbH
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	sport-import-gmbh	-	Sport Import GmbH
 personio	syroco	FR	Syroco
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.hugoboss.com%2Fus%2Fen	US	Hugo Boss
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.skechers.com%2Fus%2Fen	US	Skechers
+phenom	careers.straumann.com%2Fglobal%2Fen	-	Straumann Group
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.verisure.com%2Fglobal%2Fen	-	Verisure
+phenom	jobs.ebayinc.com%2Fus%2Fen	-	eBay
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.veralto.com%2Fglobal%2Fen	-	Veralto
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+phenom	workwithus.circlek.com%2Fus%2Fen	US	Circle K
+pinpoint	infor	-	Infor
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	ansettras	NO	Ansettr AS
 recruitee	antire	NO	Antire
 recruitee	balchem	-	Balchem
@@ -205,6 +271,43 @@ recruitee	otovo	US	Otovo
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	tampnet	-	Tampnet AS
 recruitee	tgs	-	TransPerfect
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	banenorP1	NO	Bane NOR SF
+successfactors	barilla	-	BarillaGeRFratelliSpA
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	bestseller	-	Bestseller A/S
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.kaercher.com	-	Alfred Kärcher SE & Co. KG
+successfactors	careers.nordea.com	-	Nordea Bank Abp
+successfactors	careers.nttdata-solutions.com	-	NTT DATA Business Solutions
+successfactors	careers.tine.no	NO	TINE SA
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	cargill	-	Cargill, Inc.
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	flggeras	-	Flügger A/S
+successfactors	fmctechno	-	FMC Technologies, Inc.
+successfactors	gjensidige	NO	Gjensidige
+successfactors	impleniasc	CH	Implenia Schweiz AG
+successfactors	inovynchlo	-	Inovyn ChlorVinyls Ltd
+successfactors	jobb	SE	DNB
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.nkt.com	-	NKT Cables Group A/S
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	lyseas	NO	Lyse AS
+successfactors	Mediq	LT	Mediq
+successfactors	mlnlyckehe	-	Mölnlycke Health Care
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	nokasas	NO	Avarn Security
+successfactors	protanas	NO	Protan AS
+successfactors	saribaasT2	ES	Sariba AS
+successfactors	sspfinanci	-	SSP- The food travel experts
+successfactors	volkswagenP20	-	Scania
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
 teamtailor	2care	NO	2Care
 teamtailor	2ho	NO	Hålogaland Helse og Omsorg
 teamtailor	4servicecamp	NO	4Service Camp
@@ -223,7 +326,7 @@ teamtailor	amploy	-	Amploy AS
 teamtailor	anicuraglobal	-	AniCura Group
 teamtailor	aofost	NO	AOF Østlandet
 teamtailor	aofvast	NO	Tirna
-teamtailor	aoitgroup-1719309706	IN	A&O IT Group
+teamtailor	aoitgroup-1719309706	-	A&O IT Group
 teamtailor	aritmaas	NO	Aritma
 teamtailor	arkbokhandel	NO	ARK Bokhandel
 teamtailor	arva	NO	Arva AS
@@ -532,7 +635,7 @@ workable	cxg	-	CXG
 workable	dof	-	DOF
 workable	enermech	-	EnerMech
 workable	evolution-security1	GB	Evolution Security
-workable	goodtime	GR	Goodtime International Entertainment
+workable	flatgigs	PK	Flatgigs
 workable	intellecthq	-	Intellect
 workable	intertek	-	Intertek
 workable	inventura	NO	Inventura
@@ -546,3 +649,16 @@ workable	saleshub	SE	Saleshub
 workable	slb	NO	SLB Capturi
 workable	strise	NO	Strise
 workable	viva	-	Viva.com
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	carbonlimits.zohorecruit.eu	NO	Carbon Limits AS
+zoho	culturevitale.zohorecruit.eu	-	Culture Vitale
+zoho	educated-households.zohorecruit.eu	-	Educated Households
+zoho	globalworking.zohorecruit.com	-	GLOBAL WORKING
+zoho	ks-privatestaff.zohorecruit.eu	GB	Katherine Shields Private Staff Ltd
+zoho	manningglobal.zohorecruit.eu	-	Manning Global
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	onoffstaffing.zohorecruit.eu	NO	OnOff Staffing Group
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	tnation.zohorecruit.com	RS	TNation
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

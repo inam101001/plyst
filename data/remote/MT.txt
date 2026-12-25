@@ -31,7 +31,7 @@ ashby	fundamental	US	Fundamental
 ashby	glia	-	Glia
 ashby	GR8-TECH	-	GR8_TECH
 ashby	hercules	-	Hercules
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hirehire	GB	hirehire
 ashby	HRS	-	HRS
 ashby	jua	CH	Jua
@@ -87,12 +87,20 @@ ashby	wayflyer	-	Wayflyer
 ashby	wetravel	-	WeTravel
 ashby	wincent	-	Wincent
 ashby	yepoda	DE	Yepoda
-greenhouse	541	GB	Form3 (via Otta)
+breezy	bullfinch	-	Bullfinch Recruitment
+comeet	capslock%2F59.001	-	CapsLock
+comeet	cyolo%2FF5.005	-	Cyolo
+comeet	halon%2FB5.00E	US	Halon
+comeet	lsports%2F26.002	IL	LSports
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	utila%2FD9.00F	IL	Utila
+comeet	vega%2FC9.009	US	Vega
+greenhouse	541	-	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -100,6 +108,7 @@ greenhouse	bitmovin	US	Bitmovin
 greenhouse	boosta	UA	Boosta
 greenhouse	bybit	-	Bybit
 greenhouse	calif	US	Calif
+greenhouse	canonical	-	Canonical
 greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
 greenhouse	colabsoftware	US	CoLab Software
@@ -113,7 +122,7 @@ greenhouse	eh2	US	Electric Hydrogen
 greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	finom	-	Finom
-greenhouse	form3	GB	Form3 - External
+greenhouse	form3	-	Form3 - External
 greenhouse	geniussports	-	Genius Sports
 greenhouse	genscript	US	GenScript/ProBio
 greenhouse	halcyon	US	Halcyon
@@ -131,11 +140,14 @@ greenhouse	moovvhealthbv	-	Moovv Health BV
 greenhouse	nearai	-	Near AI
 greenhouse	nebius	-	Nebius
 greenhouse	nuitee	-	Nuitée
+greenhouse	ojin	-	Ojin
 greenhouse	okx	-	OKX
 greenhouse	ora	US	Ora
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	pawapay	-	PawaPay
 greenhouse	peakdesign	-	Peak Design
 greenhouse	picarroinc	US	Picarro, Inc
+greenhouse	probio	US	ProBio
 greenhouse	protonai	US	Proton.ai
 greenhouse	rapidsos	US	RapidSOS
 greenhouse	remotepeople	-	Remote People
@@ -153,11 +165,14 @@ greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	tulip	US	Tulip Interfaces
 greenhouse	twindo	-	Twindo
 greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	vgw-eu	PL	VGW EU
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	wrike	-	Wrike
 greenhouse	zencoder	-	Zencoder
 greenhouse	zenrows	-	Zenrows
+jazzhr	fortismedia	-	Fortis Media
+jazzhr	productiveplayhouse	-	Productive Playhouse
 lever	Legend	-	Legend
 lever	rws	-	RWS TrainAI
 lever	weloglobal	-	Welo Global
@@ -166,6 +181,14 @@ personio	deck13	-	DECK 13 Interactive GmbH
 personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
 personio	raw-group	MT	RAW Group
 personio	teamative	DE	teamative Germany GmbH
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	dmchealthcare	GB	DMC Healthcare
+pinpoint	meliore	-	Meliore Foundation (FUP)
+pinpoint	pandadoc	US	PandaDoc
+pinpoint	rubyplay	PL	RubyPlay
+pinpoint	scandiweb	-	scandiweb
+pinpoint	teaminternet	PL	Team Internet
+pinpoint	upway	DE	Upway
 recruitee	egroup	-	eGroup
 recruitee	mindbeat	MT	Mindbeat
 teamtailor	alea	ES	ALEA
@@ -184,5 +207,8 @@ workable	mercier-consultancy-group	GR	Mercier Consultancy Group
 workable	mmdsmart-ltd	BG	MMDSmart Ltd
 workable	next-job-abroad	-	Next Job Abroad
 workable	speakitjobs	GR	speakit
+workable	the-mill-adventure	-	The Mill Adventure
 workable	volga-partners	-	Volga Partners
 workable	wpt-global	-	WPT Global
+zoho	crimsonheightsbh.zohorecruit.com	US	Crimson Heights Behavioral Health
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

@@ -10,16 +10,20 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	aimsnei	-	AIMS-NEI
+bamboohr	dakaracademy	SN	Dakar Academy
+bamboohr	essustainability	SN	ESS
+bamboohr	niyel	SN	Niyel
+breezy	djamo	-	Djamo
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
@@ -38,7 +42,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -52,6 +55,11 @@ greenhouse	wavemm1	-	Wave
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	burnmanufacturing	-	BURN MANUFACTURING
+jazzhr	corpsafrica	SN	CorpsAfrica
+jazzhr	crossboundary	-	CrossBoundary
+jazzhr	enkoeducation	-	Enko Education
+jazzhr	lapaireglasses	-	Lapaire Group
 lever	ircagroup	-	Irca Group
 lever	valiantys	-	Valiantys
 lever	Yassir	DZ	Yassir
@@ -64,8 +72,30 @@ manatal	one-world-global-services	-	One World Global Services
 manatal	peergrowth	AE	Peergrowth Consultancy Co.
 manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
 personio	help-logistics	-	HELP Logistics
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	consultdss	-	dss+
 recruitee	eworgmbh	-	EWOR GmbH
+recruitee	meridiam	FR	Meridiam
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	ARCACONTAL	-	Arca Continental, S.A.B. de C.V.  P
+successfactors	careers	-	Associated British Ports P
+successfactors	groupecana	FR	Our jobs - CANAL+ Group
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	jobs.perentigroup.com	-	PERENTI GROUP SERVICES PTY LTD
 teamtailor	impactinitiatives	-	IMPACT Initiatives
 workable	cimmyt-1	MX	CIMMYT
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	blackpenrecruitment.zohorecruit.com	ZA	Black Pen Immigration
+zoho	careersinafrica.zohorecruit.eu	-	Careers in Africa
+zoho	cgiar.zohorecruit.com	PE	cgiar
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	globaltalnt.zohorecruit.com	SN	globaltalnt
+zoho	koolboksnigeria-org855252717.zohorecruit.com	NG	Koolboks
+zoho	medical-rh.zohorecruit.com	SN	Médical RH
+zoho	paradigmhq.zohorecruit.com	-	Paradigm Initiative
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	shortlist.zohorecruit.com	-	Shortlist Professionals

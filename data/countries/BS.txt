@@ -1,11 +1,34 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	247indigo	BS	Indigo Insurance Ltd
+bamboohr	amcservices	-	AMC Services
+bamboohr	bafsolutions	BS	BAF Global Group
+bamboohr	bahamas	BS	Bahamas Ministry of Tourism
+bamboohr	bonaventurelab	BS	Bonaventure Medical Lab
+bamboohr	cciottawa	CA	CCI OTTAWA
+bamboohr	ceis	BS	Cape Eleuthera Island School
+bamboohr	cloudcarib	BS	Cloud Carib
+bamboohr	comfortsuitespi	BS	Comfort Suites Paradise Island
+bamboohr	drm	BS	drm
+bamboohr	goldwynnresorts	BS	Goldwynn Resort & Residences
+bamboohr	grupoandersons	BS	Grupo Anderson's
+bamboohr	gsolegal	BS	Glinton Sweeting O'Brien
+bamboohr	hlbbahamas	BS	HLB Acme Advisors
+bamboohr	loweswholesale	BS	Lowe's Wholesale Drug Agencies Limited
+bamboohr	lyfordcay	BS	The Lyford Cay Club
+bamboohr	micronet	BS	Micronet
+bamboohr	oaktree	BS	Oaktree Medical Center
+bamboohr	pcb	BS	pcb
+bamboohr	rf	BS	rf
 greenhouse	altevarcm	US	Alteva RCM
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	ceribell	US	Ceribell, Inc
 greenhouse	iovino	-	Iovino Enterprises
 greenhouse	lovable	IT	Lovable
 greenhouse	oosmanagementcorp	US	OOS Management Corp.
+jazzhr	bahamasharvestchurch	BS	Harvest in the Gardens
+jazzhr	johnbullltde2	BS	John Bull Ltd.
+jazzhr	osw	-	OneSpaWorld
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	affinity-travels	US	Affinity Travels
 manatal	assetara-limited	-	Assetara Limited
@@ -25,6 +48,23 @@ manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.msccruises.com%2Fgb%2Fen	-	MSC Cruises
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.rbc.com%2Fca%2Fen	CA	Royal Bank of Canada
+phenom	join.disneycareers.com%2Fglobal%2Fen	US	The Walt Disney Company
+pinpoint	pxlimited	GB	px Group
+pinpoint	stonefieldeng	US	Stonefield Engineering and Design
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	bouyguescoP	-	BOUYGUES CONSTRUCTION IT
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.iadb.org	US	Inter-American Development Bank
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
 workable	eqltech	US	EQL Tech
 workable	rentokil-initial	-	Rentokil Initial
+zoho	accessaccelerator.zohorecruit.com	BS	accessaccelerator
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	numentica.zohorecruit.com	US	Numentica LLC
+zoho	titanhospitalitygroup.zohorecruit.com	BS	Titan Hospitality

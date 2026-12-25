@@ -2,6 +2,10 @@
 # system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
 ashby	Commure	US	Commure
+bamboohr	ding	BD	ding
+bamboohr	legalactionworldwide	BD	Legal Action Worldwide
+bamboohr	noorahealth	IN	Noora Health
+bamboohr	quantanite	-	Quantanite
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	agency	-	Invisible Agency
 greenhouse	applytopopulate	-	Populate
@@ -12,10 +16,11 @@ greenhouse	justmarkets	CY	JustMarkets
 greenhouse	nuitee	-	Nuitée
 greenhouse	privategdcareers	BD	GiveDirectly [Private]
 greenhouse	unchainedlabs	US	Unchained Labs
-greenhouse	winrock	-	Winrock International
+greenhouse	winrock	TH	Winrock International
+jazzhr	palmpaylimited	NG	PALMPAY LIMITED
+keka	sjinnovation	IN	SJ Innovation
 lever	aleph	-	Aleph
 lever	clovirtualfashion	-	CLO Virtual Fashion
-lever	fieldnation	BD	Field Nation
 lever	ircagroup	-	Irca Group
 lever	lalamove	-	Lalamove
 manatal	alphaiotabpo	-	Alpha Iota BPO Sdn Bhd
@@ -31,7 +36,26 @@ manatal	riseup-labs	-	Riseup Labs
 manatal	talvette	BD	Talvette
 manatal	thehivecareers	-	thehivecareers.co
 manatal	yeah-global	-	Yeah! Global
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	jobs.bureauveritas.com%2Fgb%2Fen	-	Bureau Veritas
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+pinpoint	enosisbd	BD	Enosis Solutions
 recruitee	nextventures	MY	NEXT Ventures
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.brandix.com	IN	Brandix Apparel Limited
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jpcoatsltd	IN	J&P Coats Ltd
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	www.koccareers.com	-	Koc Holding A.S.
 teamtailor	eskimi	-	Eskimi
 workable	cimmyt-1	MX	CIMMYT
+zoho	adgolabs.zohorecruit.ca	BD	Adgo Interactive
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	getlevrg.zohorecruit.com	BD	Get Levrg
+zoho	nhrms.zohorecruit.in	IN	N Human Resources & Management Systems
+zoho	w3scloud.zohorecruit.com	BD	W3S Cloud Technology

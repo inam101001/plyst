@@ -15,14 +15,36 @@ ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
 ashby	voodoo	FR	Voodoo
 ashby	wonderful	-	Wonderful
+bamboohr	acino	EG	Acino
+bamboohr	edcengineering	IE	EDC Engineering Design Consultants LTD.
+bamboohr	hesapkurdu	TR	Hesapkurdu
+bamboohr	icron	TR	ICRON
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	piworks	TR	P.I. Works Inc
+bamboohr	sestek	TR	Sestek
+bamboohr	supplychainwizard	TR	Supply Chain Wizard
+bamboohr	triconenergy	-	Tricon Energy
+bamboohr	vandenrecycling	-	Vanden Global Ltd
+bamboohr	vikingemea	-	Viking S.A.
+breezy	digitus	TR	Digitus
+breezy	dogma-alares	TR	Dogma Alares
+breezy	fifth-games	TR	Fifth Games
+breezy	fugo-games	TR	Fugo Games
+breezy	glocalzone	TR	Glocalzone OÜ
+breezy	hotelrunner	TR	HotelRunner
+breezy	smartmessage	TR	ODC İş Çözümleri Danışmanlık Ticaret A.Ş - SmartMessage
+breezy	solvoyo	TR	Solvoyo
+breezy	terrestris-global-solutions	US	Terrestris Global Solutions
+comeet	comm-it%2F76.008	-	CommIT
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	medison%2F67.00A	-	Medison Pharma
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	binance	-	Binance
 greenhouse	boomilp	-	Boomi
 greenhouse	bybit	-	Bybit
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
 greenhouse	castrol	-	Castrol
@@ -64,7 +86,6 @@ greenhouse	polyai	US	PolyAI
 greenhouse	portwest	-	Portwest
 greenhouse	purestorage	US	Everpure
 greenhouse	quince	US	Quince
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -84,6 +105,12 @@ greenhouse	wppmedia	-	WPP Media
 greenhouse	wundermanthompson	-	VML
 greenhouse	xometryturkey	TR	Xometry Turkey
 greenhouse	zyngacareers	-	Zynga
+jazzhr	armut	TR	Armut Teknoloji AS
+jazzhr	gatelesis	US	GA Telesis, LLC
+jazzhr	modanisa	TR	Modanisa Elektronik Magazaclk ve Ticaret A.S.
+jazzhr	serioplast	-	Serioplast
+jazzhr	soweloconsulting	-	Sowelo Consulting sp. z o.o.
+keka	ultahost	-	UltaHost
 lever	ajax	UA	Ajax Systems
 lever	aleph	-	Aleph
 lever	appsamurai	-	AppSamurai
@@ -157,8 +184,50 @@ personio	loesche-gmbh-1	DE	Loesche GmbH
 personio	nagase-europa-gmbh	-	NAGASE (EUROPA) GmbH
 personio	orientrade	-	Orien Trade
 personio	raynet-gmbh	DE	Raynet GmbH
-personio	schletter-solar-gmbh	-	Schletter Solar GmbH
+personio	schletter-solar-gmbh	DE	Schletter Solar GmbH
 personio	sungrow-emea	-	Sungrow Europe
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.conduent.com%2Fus%2Fen	-	Conduent
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.geaerospace.com%2Fglobal%2Fen	US	GE Aerospace
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.hugoboss.com%2Fus%2Fen	US	Hugo Boss
+phenom	careers.lilly.com%2Fus%2Fen	US	Lilly
+phenom	careers.livanova.com%2Fus%2Fen	US	LivaNova
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.straumann.com%2Fglobal%2Fen	-	Straumann Group
+phenom	careers.tateandlyle.com%2Fglobal%2Fen	-	Tate & Lyle
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.trinzic.com%2Fus%2Fen	US	Trinzic
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	careersatricoh.com%2Fgb%2Fen	-	Ricoh
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.veralto.com%2Fglobal%2Fen	-	Veralto
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	franklin-electric	US	Franklin Electric
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	togethergroup	US	Together Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	avedo	DE	Avedo - Eine Marke der Ströer X GmbH
 recruitee	bunq	-	bunq
 recruitee	cbsconsulting	DE	cbs Corporate Business Solutions GmbH
@@ -175,6 +244,65 @@ recruitee	tgs	-	TransPerfect
 recruitee	triomobil	TR	Trio Mobil
 recruitee	unifonic	SA	Unifonic
 recruitee	zirvebilgiteknolojilerisanayiticaretanonimsirketi	TR	ZİRVE BİLGİ TEKNOLOJİLERİ SANAYİ TİCARET ANONİM ŞİRKETİ
+successfactors	acwapowerc	SA	ACWA Power Co. - Saudi listed Joint
+successfactors	AGPeopleFirst	TR	AG Anadolu Grubu Holding
+successfactors	Amcor	-	Amcor Group GmbH
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	avoltaP	-	Dufry International AG
+successfactors	barilla	-	BarillaGeRFratelliSpA
+successfactors	basf	-	BASF SE
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	bestseller	-	Bestseller A/S
+successfactors	bouyguescoP	-	BOUYGUES CONSTRUCTION IT
+successfactors	calikholdi	TR	Calik Holding A.S.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.bauschlomb.com	US	Bausch Health US, LLC
+successfactors	careers.cofcointernational.com	-	COFCO International
+successfactors	careers.dachser.com	-	DACHSER SE
+successfactors	careers.egger.com	-	Fritz Egger GmbH & Co. OG
+successfactors	careers.elementsolutionsinc.com	-	Element Solutions Inc
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.metso.com	-	Metso
+successfactors	careers.opmobility.com	-	OP Mobility
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	cargill	-	Cargill, Inc.
+successfactors	CFlex	-	Constantia Flexibles International GmbH
+successfactors	danfossas	-	Danfoss A/S
+successfactors	DENTSPLY	NA	Dentsply Sirona, Inc
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	GetingeProd	-	Getinge Holding B.V. & Co. KG
+successfactors	hshmanagem	-	HSH Management Services Limited
+successfactors	ibasa	-	Bank of Cyprus
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	job	-	Digipolis CVBA
+successfactors	jobboard	-	ams OSRAM GmbH
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.bekaert.com	-	Bekaert NV
+successfactors	jobs.deloitte.pt	PT	DELOITTE CENTRAL SERVICES, S.A.
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	jobs.snop.eu	CZ	Snop
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	join	-	SCHOTT AG
+successfactors	kariyer.gratis.com	TR	Gratis Ic ve Dıs Tic. A.S.
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	LiMySLive	-	Liebherr-International S.A.
+successfactors	mahleinter	-	MAHLE International GmbH
+successfactors	mondiag	-	Mondi AG
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	novaresfra	-	NOVARES FRANCE
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	Siemens36dup	CN	RMKQATEST IOC-RD-V3 DC12
+successfactors	site-3ws21a.biomerieux.com	FR	BIOMERIEUX SA
+successfactors	stnberkhol	-	Üstünberk Holding A.S.
+successfactors	vodafone	-	Vodafone Procurement Company S.a.r.l.
+successfactors	www.koccareers.com	-	Koc Holding A.S.
+successfactors	yorglass	TR	YORGLASS CAM SANAYI VE TICARET
 teamtailor	adform	LT	Adform
 teamtailor	aebr	-	Interreg Volunteer Youth (IVY)
 teamtailor	dfdsturkey	TR	DFDS Türkiye
@@ -203,3 +331,27 @@ workable	peoplecert	GR	PEOPLECERT
 workable	planet-sa-1	GR	PLANET S.A.
 workable	rapsodo	-	Rapsodo
 workable	wingieenuygun	TR	Wingie Enuygun Group
+zoho	2c2s.zohorecruit.com%2FArabic-Career-page	-	2c2s
+zoho	3m-consultancy.zohorecruit.com	US	3M Consultancy
+zoho	adaptivehvm.zohorecruit.com	IE	Adaptive HVM Ltd
+zoho	asterahr.zohorecruit.com%2FCopy-of-Careers	TR	Astera Insan Kaynakları
+zoho	bilgeadam.zohorecruit.eu	TR	BGTS
+zoho	biotech.zohorecruit.eu	IE	PSC Biotech Ltd
+zoho	bizimservis.zohorecruit.com	TR	Bizim Servis
+zoho	bsl-qatar.zohorecruit.eu	QA	BAE Systems Strategic Aerospace Services WLL
+zoho	cepres.zohorecruit.com	DE	CEPRES
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	dnbik.zohorecruit.com	TR	DNB İNSAN KAYNAKLARI
+zoho	evrim.zohorecruit.com	TR	EVRİM YAZILIM VE DANIŞMANLIK TİCARET ANONİM ŞİRKETİ
+zoho	humanresourcesme.zohorecruit.com	JO	Human Resources M.E.
+zoho	indexinfotech.zohorecruit.com	-	Index Infotech
+zoho	likecard.zohorecruit.com	-	Like Card Electronics
+zoho	maveninsights.zohorecruit.com	SA	Maven Insights & Solutions
+zoho	nolto.zohorecruit.com	TR	Nolto Teknoloji A.Ş.
+zoho	nwmea.zohorecruit.com	AE	Nationwide Middle East Properties LLC
+zoho	oximio.zohorecruit.eu	-	oximio
+zoho	peoplique.zohorecruit.com	-	Holistique Training
+zoho	peranet.zohorecruit.com	TR	peranet
+zoho	tongues.zohorecruit.com	-	tongues
+zoho	viravira.zohorecruit.com	TR	viravira
+zoho	wotech.zohorecruit.com	TR	wotech

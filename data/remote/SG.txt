@@ -5,6 +5,7 @@ ashby	3imembers	US	3i Members
 ashby	actcareers	-	Act
 ashby	adjoe	DE	adjoe
 ashby	airwallex	-	Airwallex
+ashby	alchemy	US	Alchemy
 ashby	amplitude	US	Amplitude
 ashby	bjakcareer	-	Bjak
 ashby	cantina	US	Cantina
@@ -34,7 +35,7 @@ ashby	grvt	-	GRVT TECHNOLOGIES
 ashby	harvey	US	Harvey
 ashby	heidihealth.com.au	-	Heidi
 ashby	higgsfieldai	KZ	Higgsfield
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	horizon3ai	US	Horizon3 AI
 ashby	hoxhunt	FI	Hoxhunt
 ashby	hoyoverse	-	HoYoverse
@@ -93,9 +94,27 @@ ashby	windranger	US	Windranger Labs
 ashby	wonderful	-	Wonderful
 ashby	xbowcareers	-	XBOW
 ashby	zuru	NZ	ZURU
+breezy	alemhealth	SG	AlemHealth
+breezy	beter	UA	BETER
+breezy	degate	CN	DeGate
+breezy	inallmedia-llc	SR	In All Media Inc
+breezy	pulse-id	-	Pulse iD
+breezy	simera-sense	-	Simera Sense
+breezy	talentuch	-	Talentuch
+breezy	uvation	-	Uvation
+comeet	appdome%2FE6.005	-	Appdome
+comeet	bridgewise%2FF9.009	-	Bridgewise
+comeet	classiq%2FF7.008	-	Classiq
+comeet	hypernative%2F8A.00E	-	Hypernative
+comeet	ionix%2F08.003	-	IONIX
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	orca-ai%2F86.003	SG	Orca-AI
+comeet	papayaglobal%2F16.005	-	Papaya Global
+comeet	quantummachines%2FD6.000	-	Quantum Machines
+comeet	upwind%2F49.004	-	Upwind Security
 greenhouse	addepar1	-	Addepar
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	arizeai	US	Arize AI
 greenhouse	axiomtalentplatform	-	Axiom Talent Platform
 greenhouse	chainguard	US	Chainguard
@@ -127,6 +146,11 @@ greenhouse	technologyadvice	-	TechnologyAdvice
 greenhouse	twilio	-	Twilio
 greenhouse	wizinc	-	Wiz, Inc.
 greenhouse	zscaler	-	Zscaler
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	oneworldglobalservices	US	One World Global Services
+jazzhr	sterry	-	STERRY
+jazzhr	talentwwinc	-	Career.io
+jazzhr	trgintelligencerdsrl	-	TRG TECH RESEARCH GROUP Limited
 lever	90seconds	-	90 Seconds
 lever	anchorage	US	Anchorage Digital
 lever	apryse	-	Apryse
@@ -135,7 +159,8 @@ lever	certik	US	CertiK
 lever	coingecko	MY	CoinGecko
 lever	coinmarketcap	-	Coin Market Cap Ltd
 lever	coupa	-	Coupa Software, Inc.
-lever	cyara	IN	Cyara
+lever	cyara	-	Cyara
+lever	espace	US	E-Space
 lever	getwingapp	-	Wing Assistant
 lever	GurobiOptimization	US	Gurobi Optimization
 lever	jumpcloud	IN	JumpCloud
@@ -156,24 +181,29 @@ lever	zimperium	-	Zimperium
 personio	magnolia-international	-	Magnolia International
 personio	neptune-software	-	Neptune Software
 personio	wfa	SG	Wfa
+phenom	careers.wexinc.com%2Fus%2Fen	US	WEX
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	xeneta	-	Xeneta
 recruitee	aegirmarine	-	AEGIR-Marine
 recruitee	decircletalentpartner	US	deCircle
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	testerwork	-	Tester Work
 recruitee	tether	-	Tether Operations Limited
+successfactors	opportunities.lamresearch.com	-	Lam Research
 teamtailor	agrocorpinternational	-	Agrocorp International
 teamtailor	clunetech-transfermate	-	CluneTech
 teamtailor	gofluentjobs-1737148459	-	goFLUENT
 teamtailor	indigoresearch	US	Indigo Research
 teamtailor	stiltz-1706106824	GB	Stiltz Homelifts
 workable	avomind	-	Avomind
-workable	careers-at-sleek	-	Sleek
 workable	covergo	-	CoverGo
 workable	euromonitor	-	Euromonitor
 workable	functionalinspiredtraining	US	FIT - Functional Inspired Training
 workable	genetec-inc	CA	Genetec
 workable	gridlines	-	Gridlines
 workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
+workable	huzzle	-	Huzzle
 workable	intellecthq	-	Intellect
 workable	keywords-intl1	-	Keywords Studios
 workable	kody	HK	Kody
@@ -189,3 +219,4 @@ workable	valutico-2	-	Valutico
 workable	volga-partners	-	Volga Partners
 workable	weekday-1	US	Weekday AI
 workable	xenon7	US	Xenon7
+zoho	wiselywise.zohorecruit.com	IN	WiselyWise Pte. Ltd.

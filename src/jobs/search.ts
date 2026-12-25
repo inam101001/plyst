@@ -7,7 +7,7 @@ import { type CountryFiles, type Employer } from "./files.ts";
 import { fits, type Job, jobFrom } from "./job.ts";
 import type { Net } from "./net.ts";
 import type { Cities } from "./places.ts";
-import { EVERY_COUNTRY, serving } from "./public.ts";
+import { serving } from "./public.ts";
 import { FeedError, system } from "./systems.ts";
 
 /** A search stops asking after this long; employers it did not reach come first the next time. */
@@ -58,7 +58,7 @@ async function readEmployer(run: Run, employer: Employer, cities: Cities): Promi
   const raws = await feed.read(run.net, employer.slug);
   const jobs = raws.map((raw) => jobFrom(raw, feed.id, employer.name, employer.country, cities));
   run.cache.save(keyOf(employer), jobs, (job) => fits(job, run.choice) !== null);
-  run.cache.closeMissing(keyOf(employer), new Set(raws.map((raw) => raw.id)));
+  if (!raws.partial) run.cache.closeMissing(keyOf(employer), new Set(raws.map((raw) => raw.id)));
 }
 
 export async function search(run: Run): Promise<Report> {
@@ -166,7 +166,7 @@ async function searching(run: Run): Promise<Report> {
 
   const listed = async () => {
     const followed = new Set(run.follows.map(keyOf));
-    const employers = (await run.files.employers(run.choice, EVERY_COUNTRY)).filter((employer) => !followed.has(keyOf(employer)));
+    const employers = (await run.files.employers(run.choice)).filter((employer) => !followed.has(keyOf(employer)));
     // The same choice goes on where the last search stopped; a new one starts at the beginning.
     const of = createHash("sha256").update(JSON.stringify(run.choice)).digest("hex");
     const saved = run.cache.get<Cursor>("cursor");

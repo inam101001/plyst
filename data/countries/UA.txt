@@ -29,15 +29,46 @@ ashby	Sine%20Engineering	UA	Sine Engineering
 ashby	skelar	UA	SKELAR
 ashby	skelar-platform	UA	SKELAR Platform
 ashby	solidgate	UA	Solidgate
-ashby	swarmer	UA	Swarmer
+ashby	swarmer	-	Swarmer
 ashby	tentens-tech	UA	TENTENS Tech
 ashby	toogeza	UA	Toogeza
 ashby	unicornpro	-	Unicorn Pro
 ashby	universe	UA	Universe
 ashby	vinci	US	Vinci
+bamboohr	alcor	UA	Alcor
+bamboohr	axiosint	-	Axios International
+bamboohr	civilians	-	civilians
+bamboohr	icmp	VN	icmp
+bamboohr	in2comms	-	IN2
+bamboohr	integrity360	-	Integrity360
+bamboohr	mcpk	UA	mcpk
+bamboohr	nonviolentpeaceforce	-	Nonviolent Peaceforce
+bamboohr	squadukraine	UA	SQUAD
+bamboohr	whitelabelagency	UA	White Label Agency
+breezy	6037	PL	6037
+breezy	a-hiringgroup	US	A Hiring Group
+breezy	allcares	-	All Cares
+breezy	beter	UA	BETER
+breezy	clearly	ES	Clearly
+breezy	code-street	UA	Code Street
+breezy	ehvert-engineering-inc	UA	Ehvert Engineering a Salas O'Brien company
+breezy	everstar	UA	Everstar
+breezy	gen-tech	UA	Genesis
+breezy	helpware-inc	-	Helpware
+breezy	leobit	UA	Leobit
+breezy	talentc	UA	talentC
+comeet	bulls_media%2FF9.007	-	Bulls Media
+comeet	hyperguest%2F09.00B	-	HyperGuest
+comeet	JDC%2FF3.004	IL	JDC
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
+comeet	nayax%2F13.009	-	Nayax
+comeet	wiliot%2FF6.003	-	Wiliot
+comeet	yourcompany%2F80.003	-	Spark Hire Recruit Jobs | Spark Hire Recruit - Collaborative Recruiting
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	appflame	UA	appflame
@@ -51,7 +82,6 @@ greenhouse	binance	-	Binance
 greenhouse	boomilp	-	Boomi
 greenhouse	boosta	UA	Boosta
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	castaigroupinc	-	Cast AI
 greenhouse	catonetworks	-	Cato Networks
@@ -111,9 +141,7 @@ greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
 greenhouse	readdle70	-	Readdle
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
-greenhouse	robotsandpencils	US	Robots and Pencils
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
 greenhouse	safebreach	IL	SafeBreach
@@ -134,6 +162,13 @@ greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wpp	-	WPP
+jazzhr	pixelsmatter	UA	Pixels Matter
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	softjourn	UA	Softjourn
+jazzhr	ubnt	TW	Ubiquiti Inc.
+jazzhr	verbitsoftwareltd	UA	Verbit
+jazzhr	watu	-	watu
+keka	ultahost	-	UltaHost
 lever	ajax	UA	Ajax Systems
 lever	amo	UA	Amo
 lever	blablacar	FR	BlaBlaCar
@@ -163,6 +198,7 @@ manatal	cbtalents-71	-	Cross Border Talents
 manatal	centrum-ai	-	Centrum-AI
 manatal	chaingpt	-	ChainGPT
 manatal	cross-border-talents-25	-	Cross Border Talents
+manatal	cross-border-talents-47	-	Cross Border Talents
 manatal	cross-border-talents-7	-	Cross Border Talents
 manatal	cross-border-talents-86	-	Cross Border Talents
 manatal	devop1	-	Devop.One
@@ -187,12 +223,25 @@ manatal	yeah-global	-	Yeah! Global
 manatal	yozmatech-2	IL	YozmaTech
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
 personio	oesterreichisches-rotes-kreuz	AT	Österreichisches Rotes Kreuz
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	sungrow-emea	-	Sungrow Europe
+phenom	career.electroluxgroup.com%2Fus%2Fen	-	Electrolux Group
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	clario	UA	Clario
 recruitee	diuna5	PL	harkonnen
 recruitee	intelic	-	Intelic
@@ -203,6 +252,20 @@ recruitee	quantumsystemsgmbh	DE	Quantum-Systems GmbH
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	smartercorp	CY	Smarter Corp
 recruitee	zelh	RS	Zelh
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	cargill	-	Cargill, Inc.
+successfactors	danfossas	-	Danfoss A/S
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	Mindray	-	Mindray
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	VWAGLPPROD10	-	Volkswagen AG
 teamtailor	3shape	-	3Shape
 teamtailor	endeavor	-	Endeavor
 teamtailor	everymatrix	RO	EveryMatrix
@@ -218,6 +281,11 @@ teamtailor	talentin	UA	Talentin
 workable	hi-jobs	-	Handicap International
 workable	kpmg-ukraine	UA	KPMG in Ukraine
 workable	laba	-	Laba Group
-workable	loopme	US	LoopMe
+workable	loopme	-	LoopMe
 workable	raiffeisen-ukraine	UA	Raiffeisen Bank Ukraine
 workable	supportyourapp	-	SupportYourApp
+zoho	agileengine.zohorecruit.com	-	AgileEngine
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	zerotoonesearch.zohorecruit.eu	DE	Zero to One search

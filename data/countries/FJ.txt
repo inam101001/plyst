@@ -1,6 +1,8 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
+bamboohr	fredhollows	FJ	Fred Hollows NZ
+bamboohr	interlinc	-	Interlinc
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	formlabs	US	Formlabs
@@ -14,4 +16,11 @@ manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
 manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
 personio	ippf	-	Ippf
+successfactors	anzbanking	AU	ANZ Banking Group Limited
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	birdlifeinternational	GB	BirdLife International
+zoho	2coms.zohorecruit.in	IN	2coms
+zoho	bde.zohorecruit.com.au	FJ	Vuvale Outsourcing (a BDE Group company)
+zoho	kendrickrecruitment.zohorecruit.com	ZA	Kendrick Recruitment
+zoho	pacificaircrew.zohorecruit.com	PG	Pacific Aircrew Services

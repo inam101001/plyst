@@ -1,0 +1,4 @@
+# Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
+# system	slug	country it mostly hires in	employer
+comeet	freightos%2FF0.000	-	Freightos
+comeet	insightec%2F4A.004	US	Insightec

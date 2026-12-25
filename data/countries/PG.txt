@@ -1,6 +1,15 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
+bamboohr	fredhollows	FJ	Fred Hollows NZ
+bamboohr	ibs	PG	ibs
+bamboohr	interlinc	-	Interlinc
+bamboohr	ktf	PG	Kokoda Track Foundation
+bamboohr	nbcpng	PG	National Banking Corporation
+bamboohr	ntmpng	PG	New Tribes Mission-PNG
+bamboohr	oilmin	PG	O.M. HOLDINGS LIMITED
+bamboohr	oxfampacific	PG	Oxfam in the Pacific
+bamboohr	teamchildfund	-	ChildFund Australia
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	formlabs	US	Formlabs
@@ -20,4 +29,14 @@ manatal	rgh-global	GB	RGH-Global Limited
 manatal	talentrecruit	MY	Talent Recruit
 manatal	talentstides	AE	Talents Tide
 manatal	taptalent-ai	PH	TapTalent.ai
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	jobs.newmont.com%2Fus%2Fen	-	Newmont
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	INTLSOS	US	International SOS Pte Ltd
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	oricaaus01	-	Orica Australia Pty Ltd
+zoho	hireyu.zohorecruit.com.au	PG	Hireyu Pty Ltd
+zoho	pacificaircrew.zohorecruit.com	PG	Pacific Aircrew Services
+zoho	pacificmanpower.zohorecruit.com	PG	Pacific Manpower PNG Limited
+zoho	premierglobal.zohorecruit.com	-	Premier Global Recruitment

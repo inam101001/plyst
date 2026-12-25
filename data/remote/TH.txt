@@ -8,7 +8,7 @@ ashby	doit	-	Doit
 ashby	finch	-	Finch Care
 ashby	GetYourGuide	DE	GetYourGuide
 ashby	halter	-	Halter
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	lilt-production	-	LILT (Production)
 ashby	palo-it	-	PALO IT
 ashby	sensor-tower	-	Sensor Tower
@@ -16,6 +16,13 @@ ashby	snowflake	US	Snowflake
 ashby	the-studio	QA	The Utopia Venture Platform
 ashby	The%20Agency%20Fund	IN	The Agency Fund
 ashby	uipath	-	UiPath
+breezy	inallmedia-llc	SR	In All Media Inc
+breezy	sunday	TH	Ice Cream Insurance Broker Co.,Ltd.
+breezy	vald	-	VALD
+breezy	wongnai-media-co-ltd	TH	LINE MAN Wongnai
+comeet	freightos%2FF0.000	-	Freightos
+comeet	liveu%2F90.00C	US	LiveU
+comeet	mize%2F88.000	IL	Mize
 greenhouse	akuity	US	Akuity
 greenhouse	datadog	US	Datadog
 greenhouse	interpetrolsa	CH	Interpetrol Group
@@ -25,13 +32,16 @@ greenhouse	remotepeople	-	Remote People
 greenhouse	sitimecorporation	-	SiTime
 greenhouse	ubiquiti	-	Ubiquiti
 greenhouse	zscaler	-	Zscaler
+jazzhr	contactlinksolutions	-	ContactLink Solutions
 lever	getwingapp	-	Wing Assistant
 lever	lionbridge	-	Lionbridge
+lever	penumbrainc	US	Penumbra
 lever	quadcode	-	Quadcode
 lever	rws	-	RWS TrainAI
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 personio	ling	TH	Ling
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	pur	-	PUR
 recruitee	rebootmonkey	-	RM Staffing B.V.
@@ -43,6 +53,7 @@ teamtailor	crimsonacademy	NZ	Crimson Academies
 teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
 teamtailor	remotepeople	-	Remote People
 teamtailor	smartrecruitment	PH	SmartRecruitment.com
+teamtailor	tiltcollective	TH	Tilt Collective
 teamtailor	tradingview	-	TradingView
 workable	ajaib	-	Ajaib
 workable	arpu-telecommunication-services	EG	Arpu Telecommunication Services
@@ -51,7 +62,6 @@ workable	carazo-enterprise-sl	-	Carazo Enterprise SL
 workable	covergo	-	CoverGo
 workable	cxg	-	CXG
 workable	elvtrcom	-	ELVTR
-workable	emerging-travel-group	-	Emerging Travel Group
 workable	euromonitor	-	Euromonitor
 workable	exely	-	Exely
 workable	exus	-	EXUS
@@ -62,6 +72,7 @@ workable	intellecthq	-	Intellect
 workable	libertexgroup	-	Libertex Group
 workable	oocahq	-	OOCA
 workable	reallygreatteachers	-	The Really Great Teacher Company
+workable	shadow-light-studios	-	Shadow Light Studios
 workable	solplanet	-	Solplanet
 workable	supportyourapp	-	SupportYourApp
 workable	triptease	-	Triptease

@@ -13,11 +13,49 @@ ashby	rescale	US	Rescale
 ashby	talentsafari	-	Talent Safari
 ashby	vinci	US	Vinci
 ashby	wonderful	-	Wonderful
+bamboohr	africapractice	-	Africa Practice
+bamboohr	bfaglobal	KE	BFA Global
+bamboohr	busara	KE	Busara Center for Behavioral Economics
+bamboohr	carepay	KE	Carepay
+bamboohr	cellulant	-	Cellulant
+bamboohr	civilians	-	civilians
+bamboohr	crisisaction	KE	Crisis Action
+bamboohr	dvt	ZA	DVT
+bamboohr	fika	UG	fika
+bamboohr	icolohr	KE	iColo.io
+bamboohr	isk	KE	isk
+bamboohr	israaid	-	IsraAID
+bamboohr	justicedefenders	KE	Justice Defenders
+bamboohr	kashainc	RW	Kasha
+bamboohr	maishameds	KE	Maisha Meds
+bamboohr	navitasgsm	-	Navitas
+bamboohr	pearldairy	KE	Pearldairy
+bamboohr	powerfinancialwellness	KE	Power Financial Wellness
+bamboohr	precisiondev	IN	Precision Development
+bamboohr	pula	-	pula
+bamboohr	qs	-	QS Quacquarelli Symonds
+bamboohr	solidaridadnetworkeca	-	Solidaridad East & Central Africa
+bamboohr	srtmarine	GB	SRT Marine Systems plc
+bamboohr	standrewsturi	KE	St. Andrews Turi
+bamboohr	teachingattherightlevel	KE	teachingattherightlevel
+bamboohr	thirdway	-	Thirdway Partners
+bamboohr	verodcapitalmanagement	NG	Verod Capital Management
+bamboohr	vizxglobal	KE	vizxglobal
+bamboohr	worldbicyclerelief	-	World Bicycle Relief
+bamboohr	worldreader	-	Worldreader
+bamboohr	wusc	-	wusc
+breezy	ampersand-energy	KE	Ampersand Energy
+breezy	angaza-technology-literacy-center	-	Angaza Center
+breezy	busha	NG	Busha
+breezy	cdh	ZA	Cliffe Dekker Hofmeyr
+breezy	keep-it-cool	KE	Keep IT Cool
+breezy	snappycx	-	SnappyCX
+breezy	turaco	-	Turaco
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	binance	-	Binance
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
@@ -52,7 +90,6 @@ greenhouse	pharomanagement	-	Pharo Management
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
 greenhouse	range	CA	Range
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -69,7 +106,27 @@ greenhouse	thunes	-	Thunes
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	adilstonegroup	-	Adilstone Group
+jazzhr	antler	-	Antler
+jazzhr	burnmanufacturing	-	BURN MANUFACTURING
+jazzhr	cicgroup	KE	CIC Group
+jazzhr	credablegroup	KE	credablegroup
+jazzhr	crossboundary	-	CrossBoundary
+jazzhr	cure	-	CURE International Children's Hospitals
+jazzhr	digitalgreen	IN	Digital Green
+jazzhr	fin	KE	Fin Kenya
+jazzhr	jacarandamaternity	KE	Jacaranda Maternity
+jazzhr	livinggoods	-	Living Goods
+jazzhr	novapioneer	-	Nova Pioneer
+jazzhr	opencapitaladvisors	KE	Open Capital Advisors
+jazzhr	pendahealth	KE	Penda Health
+jazzhr	redcross	KE	Kenya Red Cross Society
+jazzhr	spoutsofwater	KE	SPOUTS International
+jazzhr	thesocialhouse	KE	The Social House
+jazzhr	umba	KE	Umba
+jazzhr	watu	-	watu
 lever	BusaraCenter	KE	Busara Center for Behavioral Economics
+lever	capital	-	capital.com
 lever	distro	US	Distro
 lever	ircagroup	-	Irca Group
 lever	unlimit	-	Unlimit
@@ -85,7 +142,6 @@ manatal	crew-life-at-sea	ZA	Crew Life at Sea
 manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
 manatal	gender-resources-inc	KE	Gender Resources, Inc.
 manatal	ilara-health	KE	Ilara Health
-manatal	initiate-2	ZA	Initiate International
 manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	level-up-2	ZA	Level-Up
 manatal	m365connect	-	M365Connect
@@ -101,7 +157,27 @@ manatal	wsmjobs	-	WILHELMSEN SHIP MANAGEMENT
 personio	help-logistics	-	HELP Logistics
 personio	ippf	-	Ippf
 personio	maliasili	KE	Maliasili
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.majidalfuttaim.com%2Fglobal%2Fen	-	Majid Al Futtaim
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.tnc.org%2Fus%2Fen	US	The Nature Conservancy
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.thecignagroup.com%2Fus%2Fen	US	Cigna Group
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	peachcareers	KE	Peach Tech Limited
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
+successfactors	petsathomegroup	-	Pets at Home Limited
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	impactinitiatives	-	IMPACT Initiatives
 workable	agility	-	Agility
@@ -118,3 +194,101 @@ workable	nalamoney	-	NALA
 workable	rentokil-initial	-	Rentokil Initial
 workable	tatucity	KE	Tatu City
 workable	trocaire	-	Trócaire
+zoho	360recruit.zohorecruit.com	KE	360 Staffing Limited
+zoho	500.zohorecruit.com	-	500
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	africanmanagers.zohorecruit.com	KE	africanmanagers
+zoho	agriemp.zohorecruit.com	KE	Agriemp
+zoho	barazalab.zohorecruit.com	KE	Baraza Media Lab
+zoho	billioneventsea.zohorecruit.com	KE	Billion - Listable Events
+zoho	bioversityinternational.zohorecruit.eu	-	Alliance Bioversity & CIAT
+zoho	blackpenrecruitment.zohorecruit.com	ZA	Black Pen Immigration
+zoho	boltcargo.zohorecruit.com	IN	Boltcargo India Pvt Ltd
+zoho	bridgetalentgroup.zohorecruit.com	KE	The Partnership Agency
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	btn-solutions.zohorecruit.com	KE	Baran Telecom Networks Kenya Limited
+zoho	careerbridge.zohorecruit.com	KE	Career Bridge Limited
+zoho	careersinafrica.zohorecruit.eu	-	Careers in Africa
+zoho	carepointstaffing.zohorecruit.com	KE	Carepoint Medical Staffing
+zoho	cchubnigeria.zohorecruit.com	KE	Co-Creation HUB
+zoho	cdl.zohorecruit.com	KE	Career Directions Limited (CDL)
+zoho	cgiar.zohorecruit.com	PE	cgiar
+zoho	chajigo.zohorecruit.com	KE	CHAJI Services Limited
+zoho	chancen.zohorecruit.eu	-	Chancen International
+zoho	cifor.zohorecruit.com	ID	cifor
+zoho	cquail.zohorecruit.com	ZA	Copper Quail
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	dariansterling.zohorecruit.com	KE	Darian Sterling LLP
+zoho	delfintours.zohorecruit.com	-	Delfin Tours
+zoho	digital-zolutions.zohorecruit.eu	CY	Digital Zolutions GmbH
+zoho	dlight.zohorecruit.in	NG	dlight
+zoho	elimn.zohorecruit.com	KE	Elimn Limited
+zoho	emadvisorytz.zohorecruit.com	-	EM People & Culture Advisory
+zoho	emergencymedicinekenya.zohorecruit.com	KE	Emergency Medicine Kenya Foundation
+zoho	execo.zohorecruit.com	IN	execo
+zoho	fastspeed.zohorecruit.com	QA	FastSpeed Manpower
+zoho	filmspaceinc.zohorecruit.com	KE	Film Space Inc,.
+zoho	friscoengineers.zohorecruit.com	KE	Frisco Engineers
+zoho	geneva-msf.zohorecruit.com	KE	Médecins Sans Frontières
+zoho	greenboafrica.zohorecruit.com	KE	GREENBO AFRICA LIMITED
+zoho	greenwheels.zohorecruit.com	KE	Greenwheels Electric Mobility
+zoho	hfeu.zohorecruit.eu	CY	HFM
+zoho	hipposautospa.zohorecruit.com	KE	Hippos Auto Spa
+zoho	hpdafrica.zohorecruit.com	KE	HPD Africa
+zoho	humanasset.zohorecruit.com	KE	Human Asset Consultants Ltd
+zoho	ihr.zohorecruit.com	KE	iHR Consulting
+zoho	inet.zohorecruit.com	KE	Zeplin Investments Ltd
+zoho	interlinkmanagementltd.zohorecruit.com	KE	Interlink M
+zoho	ke-actionagainsthunger.zohorecruit.com	KE	Action Against Hunger - Kenya
+zoho	kendrickrecruitment.zohorecruit.com	ZA	Kendrick Recruitment
+zoho	kepro.zohorecruit.com	KE	Kenya Extended Producer Responsibility Organization (KEPRO)
+zoho	kkcoeastafrica.zohorecruit.com	KE	KKCO East Africa LLP
+zoho	koolboksnigeria-org855252717.zohorecruit.com	NG	Koolboks
+zoho	ladyaskari.zohorecruit.com	KE	Lady Askari
+zoho	m-payaenergy.zohorecruit.com	KE	M-PAYA Energy
+zoho	majid.zohorecruit.com	KE	Majid Trading
+zoho	mediacent.zohorecruit.com	KE	mediacent
+zoho	microsave.zohorecruit.in	IN	MicroSave Consulting
+zoho	nanyukicotthosp.zohorecruit.com	KE	Nanyuki Cottage Hospital
+zoho	ncgafrica.zohorecruit.com	KE	Nathan Claire Africa
+zoho	nestara.zohorecruit.com	KE	Nestara Limited
+zoho	paradigmhq.zohorecruit.com	-	Paradigm Initiative
+zoho	pawait.zohorecruit.com	KE	Pawa IT Solutions Ltd
+zoho	pulselive.zohorecruit.com	KE	pulselive
+zoho	pycs.zohorecruit.com	KE	Pi Consulting Services (PYCS)
+zoho	qsourcing.zohorecruit.com	-	Q-Sourcing
+zoho	raino.zohorecruit.com	KE	Raino Tech4Impact Limited
+zoho	redaugustgroup.zohorecruit.com	KE	Red August Group
+zoho	riana.zohorecruit.com	KE	Riana Infotech Limited
+zoho	roam.zohorecruit.com	NG	Jobberman
+zoho	rolssltd.zohorecruit.com	KE	ROLSS Africa Solutions Limited
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	samuelhall.zohorecruit.com	KE	Samuel Hall
+zoho	sauti.zohorecruit.com	KE	Sauti Contact Center
+zoho	seargentsolutions.zohorecruit.com	KE	Seargent Solutions
+zoho	selfserviceuat.zohorecruit.com	KE	ICEA Lion Group
+zoho	sentinelafricaconsulting.zohorecruit.com	KE	Sentinel Africa Consulting
+zoho	sentinelafricatraining.zohorecruit.com	KE	Excelis
+zoho	smartapplicationsgroup.zohorecruit.eu	KE	Smart Applications International Limited
+zoho	smartsales.zohorecruit.com	KE	Smart Sales Kenya LTD
+zoho	softwareestrategico.zohorecruit.com	-	Softgic
+zoho	sohnandsol.zohorecruit.com	KE	Sohn and Sol Technologies Limited
+zoho	sotikgroup.zohorecruit.com	KE	Sotik Group
+zoho	spaceandstyle.zohorecruit.com	KE	Space and Style Limited
+zoho	stratostaff.zohorecruit.com	KE	Stratostaff East Africa
+zoho	synkron-international.zohorecruit.com	KE	synkron-international
+zoho	talentfanatics.zohorecruit.in	-	Talent Fanatics Consultancy
+zoho	talentxplore.zohorecruit.in	IN	TalentXplore
+zoho	techfirstgulf.zohorecruit.com	-	Tech First Gulf
+zoho	technobraingroup.zohorecruit.in	KE	Techno Brain Group
+zoho	technopriseconsulting.zohorecruit.com	KE	Technoprise Global Inc
+zoho	testhiring.zohorecruit.in	IN	TestHiring
+zoho	thetalentcabin.zohorecruit.com	KE	The Talent Cabin
+zoho	torrasdigital.zohorecruit.com	KE	Torras Digital
+zoho	ulizagroup.zohorecruit.com	KE	ULIZA GROUP LLC
+zoho	valleyhospital.zohorecruit.com	KE	Valley Hospital
+zoho	virtual-pay.zohorecruit.com	KE	virtual-pay
+zoho	visionplus.zohorecruit.com	KE	visionplus
+zoho	yusudi.zohorecruit.com	KE	Yusudi Limited
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

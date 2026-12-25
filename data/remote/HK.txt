@@ -10,7 +10,7 @@ ashby	deepgram	US	Deepgram
 ashby	doit	-	Doit
 ashby	finch	-	Finch Care
 ashby	grvt	-	GRVT TECHNOLOGIES
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	kayak	US	KAYAK
 ashby	lilt-production	-	LILT (Production)
 ashby	n1	US	N1
@@ -22,6 +22,9 @@ ashby	sensor-tower	-	Sensor Tower
 ashby	solidgate	UA	Solidgate
 ashby	The%20Agency%20Fund	IN	The Agency Fund
 ashby	voyfai	DE	Voyfai
+breezy	adbro	HK	ADBRO
+comeet	bridgewise%2FF9.009	-	Bridgewise
+comeet	freightos%2FF0.000	-	Freightos
 greenhouse	akuity	US	Akuity
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	okx	-	OKX
@@ -33,6 +36,7 @@ greenhouse	teachforall	-	Teach For All
 greenhouse	token2049	SG	TOKEN2049
 greenhouse	vaynermedia	-	VaynerMedia LLC
 greenhouse	zscaler	-	Zscaler
+jazzhr	contactlinksolutions	-	ContactLink Solutions
 lever	90seconds	-	90 Seconds
 lever	animocabrands	HK	Animoca Brands Limited
 lever	binance	-	Binance
@@ -45,6 +49,8 @@ lever	pioneer-services	-	Powered by Pioneer
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 personio	metycle	-	Metycle
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+pinpoint	jobs-aligntech	-	Align Technology
 recruitee	testerwork	-	Tester Work
 recruitee	tgs	-	TransPerfect
 teamtailor	gofluentjobs-1737148459	-	goFLUENT
@@ -55,7 +61,6 @@ workable	abi-hiring	-	Abi Global Health
 workable	ascendis-pharma	-	Ascendis Pharma
 workable	chemin	MY	Chemin
 workable	covergo	-	CoverGo
-workable	cxg	-	CXG
 workable	intellecthq	-	Intellect
 workable	lovebonito	-	Love, Bonito
 workable	reapra-pte-ltd	-	REAPRA PTE. LTD.

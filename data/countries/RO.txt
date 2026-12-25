@@ -21,11 +21,50 @@ ashby	uipath	-	UiPath
 ashby	vinci	US	Vinci
 ashby	wonderful	-	Wonderful
 ashby	zowie	PL	Zowie
+bamboohr	atta	RO	Atta Systems
+bamboohr	bengenro	RO	BENGEN
+bamboohr	cloudhero	RO	Cloud Hero
+bamboohr	compalusa	US	Compal USA
+bamboohr	digitainsoftware	AM	Digitain
+bamboohr	essensys	RO	Essensys
+bamboohr	fintechos	GB	Fintech OS SRL
+bamboohr	foyusrl	RO	Foyu
+bamboohr	jparo	RO	JPARO
+bamboohr	laurentisenergy	RO	Laurentis Energy Partners
+bamboohr	macrobond	-	Macrobond Financial AB
+bamboohr	p3group	RO	P3 Romania
+bamboohr	paradine	AT	Paradine
+bamboohr	pgl	RO	PGL ESPORTS SRL
+bamboohr	qs	-	QS Quacquarelli Symonds
+bamboohr	solarpro	-	Solarpro Technology
+bamboohr	sq	RO	DevHub Tech
+bamboohr	tdg	GR	tdg
+bamboohr	tecss	RO	TEC
+bamboohr	wow	RO	wow
+breezy	blue-projects	-	Blue Projects
+breezy	helpware-inc	-	Helpware
+breezy	quantios	-	Quantios
+breezy	socradar	-	SOCRadar
+breezy	vald	-	VALD
+breezy	yardiromania	RO	Yardi Romania
+comeet	allcloud%2F71.008	-	AllCloud
+comeet	cognyte%2FF2.009	-	Cognyte
+comeet	coralogix%2F06.004	US	Coralogix
+comeet	econergytech%2F88.00D	-	Econergy Tech
+comeet	evoke%2FE2.001	RO	evoke
+comeet	global-e%2F62.002	-	Global-e
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
+comeet	superplay%2F28.003	IL	SuperPlay
+comeet	yourcompany%2F80.003	-	Spark Hire Recruit Jobs | Spark Hire Recruit - Collaborative Recruiting
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -38,7 +77,6 @@ greenhouse	bitpanda	AT	Bitpanda
 greenhouse	boomilp	-	Boomi
 greenhouse	braze	US	Braze
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	careerscf	RO	idea.ai
 greenhouse	castaigroupinc	-	Cast AI
@@ -66,6 +104,7 @@ greenhouse	exeinspa	US	Exein
 greenhouse	explorasolutions	RO	Explora Solutions
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	finom	-	Finom
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
@@ -118,7 +157,6 @@ greenhouse	polyai	US	PolyAI
 greenhouse	portwest	-	Portwest
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	reolink	SG	Reolink
 greenhouse	roller	-	ROLLER
@@ -154,6 +192,21 @@ greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
 greenhouse	xebiacee	PL	Xebia
 greenhouse	yesenergy	US	Yes Energy
+jazzhr	bluevoyant	US	BlueVoyant
+jazzhr	crescendoai	-	Crescendo.ai
+jazzhr	electrogrup	RO	E-INFRA
+jazzhr	geologinternationalbvnl817417813b01	US	Geolog
+jazzhr	globaljobs	RO	GLOBAL Jobs
+jazzhr	happymammoth	-	Happy Koala LLC
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	romarg	RO	ROMARG
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	soweloconsulting	-	Sowelo Consulting sp. z o.o.
+jazzhr	tcn	US	tcn
+jazzhr	totalsoft	RO	TotalSoft
+jazzhr	ubnt	TW	Ubiquiti Inc.
+jazzhr	wonderbotz	-	WonderBotz
+keka	ultahost	-	UltaHost
 lever	aeratechnology	US	Aera Technology
 lever	aleph	-	Aleph
 lever	brillio-2	IN	Brillio
@@ -263,19 +316,60 @@ personio	gopagroup	-	GOPA Group
 personio	greencells-gmbh	-	Greencells Group
 personio	helbako	RO	Helbako
 personio	hellermanntyton-gmbh	-	Hellermanntyton
-personio	ibec	-	Ibec
 personio	impower	DE	Impower
 personio	intelli-eng	DE	Intelli Eng
 personio	meteocontrol	DE	meteocontrol GmbH
 personio	netpresenter	-	Netpresenter
 personio	otonomee	-	Otonomee
 personio	schwer-fittings-gmbh	-	Schwer Fittings GmbH
-personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	screeningeagle	-	Screening Eagle Technologies SA
 personio	ske-engineering	AT	Ske Engineering
 personio	skeholding	AT	Skeholding
-personio	soccagroup	HR	SOCCA GROUP
+personio	soccagroup	-	SOCCA GROUP
 personio	sungrow-emea	-	Sungrow Europe
 personio	vsg	DE	vsg.jobs.personio.com
+phenom	career.electroluxgroup.com%2Fus%2Fen	-	Electrolux Group
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.adobe.com%2Fus%2Fen	US	Adobe
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.conduent.com%2Fus%2Fen	-	Conduent
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.mccain.com%2Fus%2Fen	-	McCain Foods
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.opentext.com%2Fus%2Fen	-	OpenText
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.straumann.com%2Fglobal%2Fen	-	Straumann Group
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.versuni.com%2Fgb%2Fen	-	Versuni
+phenom	careers.viega.com%2Feu%2Fen	DE	Viega
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	afiniti	-	Afiniti
+pinpoint	oceantg	-	OneOcean Group Limited
+pinpoint	reconomy	GB	Reconomy
+pinpoint	sievo	RO	Sievo
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	utilitiesone	US	Utilities One
+pinpoint	wearehuman8	-	Human8
+pinpoint	xeneta	-	Xeneta
 recruitee	accilium	-	accilium Group GmbH
 recruitee	affidearomania	RO	Affidea Romania
 recruitee	alewijnse	NL	ALEWIJNSE
@@ -296,6 +390,79 @@ recruitee	tbibankro	RO	TBI BANK RO
 recruitee	tgs	-	TransPerfect
 recruitee	veocareers	-	Veo Worldwide Services
 recruitee	zigwebsoftwarebv	NL	Zig Software B.V.
+successfactors	Amcor	-	Amcor Group GmbH
+successfactors	amrest	PL	AmRest
+successfactors	apply	US	IAV GmbH
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	basf	-	BASF SE
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	beldeninc	US	Belden Inc
+successfactors	bertrandta	-	BERTRANDT AG
+successfactors	bmtinterna	-	Bmt International
+successfactors	careers	-	Associated British Ports P
+successfactors	careers-inc	-	NTT DATA, Inc.
+successfactors	careers.bic.com	-	BIC
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.egger.com	-	Fritz Egger GmbH & Co. OG
+successfactors	careers.elementsolutionsinc.com	-	Element Solutions Inc
+successfactors	careers.faurecia.com	-	FORVIA Faurecia
+successfactors	careers.goldwind.com	CN	Xinjiang Goldwind Science & Technology
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.idemia.com	-	IDEMIA
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	careers.kaercher.com	-	Alfred Kärcher SE & Co. KG
+successfactors	careers.metso.com	-	Metso
+successfactors	careers.opmobility.com	-	OP Mobility
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	careers.rompetrol.com	RO	KMG International
+successfactors	careers.vatvalve.com	-	VAT Vakuumventile AG
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	cariere	RO	Groupama Asigurări
+successfactors	d-career	RO	DRAEXLMAIER Group
+successfactors	daikineuro	-	Daikin Europe NV
+successfactors	danfossas	-	Danfoss A/S
+successfactors	erstegroup-careers	-	Erste Group
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	fressnapftP	-	Fressnapf Tiernahrungs GmbH
+successfactors	gknaerospa	-	GKN Aerospace Careers
+successfactors	jobboard	-	ams OSRAM GmbH
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	joblistings	-	Colt Technology Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.bekaert.com	-	Bekaert NV
+successfactors	jobs.dlapiper.com	-	DLA Piper UK LLP
+successfactors	jobs.engie.com	-	ENGIE INFORMATION TECHNOLOGIES SA
+successfactors	jobs.gruppoab.com	IT	AB Holding Spa
+successfactors	jobs.harting.com	-	HARTING Stiftung & Co. KG
+successfactors	jobs.kellanova.com	-	Kellanova
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kariera	PL	Powszechna Kasa Oszczędności
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	kronesag	-	Krones AG
+successfactors	L3HHCM20	US	L3Harris Technologies, Inc.
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	mahleinter	-	MAHLE International GmbH
+successfactors	McCormick	US	McCormick & Company
+successfactors	Mindray	-	Mindray
+successfactors	omvagPRD	RO	OMV Group
+successfactors	Perrigo	US	Perrigo Company
+successfactors	richterged	HU	Richter Gedeon Vegyészeti Gyár Nyrt.
+successfactors	schwarz	-	SchwarzIT Sourcing GmbH & Co. KG
+successfactors	sofidelspa	US	Sofidel S.p.A.
+successfactors	stnberkhol	-	Üstünberk Holding A.S.
+successfactors	tekasystemP	GR	Teka Systems S.A.
+successfactors	Tenaris	-	Tenaris
+successfactors	TennecoP1	US	Tenneco Automotive
+successfactors	vgpholding	US	Valvoline Global
+successfactors	VitescoProd	-	Vitesco Technologies GmbH
+successfactors	vodafone	-	Vodafone Procurement Company S.a.r.l.
+successfactors	volkswagenP20	-	Scania
+successfactors	www.koccareers.com	-	Koc Holding A.S.
 teamtailor	abgi	FR	ABGi
 teamtailor	ascom	-	Ascom
 teamtailor	assessio-1664363992	-	Assessio Group
@@ -336,17 +503,15 @@ teamtailor	twlglobalservicessrl	RO	Talentwelove
 teamtailor	veoneerro	RO	Veoneer Romania Safety Systems
 teamtailor	voxsolutions	-	Vox Solutions
 teamtailor	worksterjobs	-	Workster Jobs
-workable	apt-resources	AE	Apt Resources
 workable	base-com	PL	Base.com
-workable	createq-space	CH	CREATEQ
 workable	crossbordertalents	-	Cross Border Talents
 workable	cxg	-	CXG
+workable	d-ploy	-	D-ploy
 workable	flowxai	-	FlowX.AI
 workable	fme-romania	RO	FME Romania
 workable	garmin-cluj	RO	Garmin Cluj
 workable	goodtime	GR	Goodtime International Entertainment
 workable	intertek	-	Intertek
-workable	ipid	MY	IPID
 workable	job-bridge-global-1	-	Job Bridge Global
 workable	justone-gr	GR	JUST ONE | Recruitment & Executive Search agency
 workable	logifuture	-	Logifuture
@@ -358,6 +523,28 @@ workable	printec	-	Printec
 workable	qodea	-	Beyond
 workable	runware	-	Runware
 workable	sideinc	-	Side
+workable	sihamco	SA	SIHAMCO
 workable	tecknoworks	RO	Tecknoworks Europe
 workable	viva	-	Viva.com
 workable	winnow	-	Winnow
+zoho	agileengine.zohorecruit.com	-	AgileEngine
+zoho	apexalliance.zohorecruit.eu	LT	Apex Alliance Hotel Management
+zoho	be-consultancy-group.zohorecruit.com	BE	be-consultancy-group
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	fyerx.zohorecruit.in	US	FyerX
+zoho	itbmgroup.zohorecruit.eu	XK	ITBM LLC
+zoho	look4it.zohorecruit.com	PL	Look4IT Sp. z o. o. (KRAZ: 7880)
+zoho	manningglobal.zohorecruit.eu	-	Manning Global
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	metaresourcesgroup.zohorecruit.com	-	Meta Resources Group
+zoho	newpharma-development.zohorecruit.eu	RO	Newpharma Development
+zoho	oleogroup.zohorecruit.com	-	OLEO Consulting Group
+zoho	osf-global.zohorecruit.com	-	OSF Digital
+zoho	rmgtalent.zohorecruit.com	-	RMG Talent
+zoho	sabir-consulting.zohorecruit.eu	DE	Sabir Consulting
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	sharpbhglobal.zohorecruit.eu	SA	Sharp BH Global Manpower
+zoho	siscojobs.zohorecruit.com	-	Sisco Jobs
+zoho	smartid.zohorecruit.eu	RO	Smart ID Technology
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

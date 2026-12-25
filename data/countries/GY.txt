@@ -1,15 +1,38 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	brydens	-	The Brydens Group
+bamboohr	caribbeanautomotivenetwork	BB	Caribbean Automotive Network
+bamboohr	cevonswaste	GY	Cevons Waste Management Inc.
+bamboohr	cjairport	GY	Cheddi Jagan International Airport Corporation
+bamboohr	enetworksinc	GY	E-Networks Inc.
+bamboohr	expressgroup	GY	Express Group
+bamboohr	giagy	GY	Georgetown International Academy
+bamboohr	gminingventures	GY	G Mining Ventures
+bamboohr	interlinc	-	Interlinc
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	massygroup	GY	Massy Distribution
+bamboohr	rovd	GY	ROVD Group of Companies
+bamboohr	silvies	GY	Silvie's
 greenhouse	agency	-	Invisible Agency
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+gupy	modec-br	BR	MODEC
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
 manatal	cakum-global	PG	Cakum Global
 manatal	elevatecallsinc	PH	Elevate Calls Inc
 manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+pinpoint	princesscruises	-	Princess Cruises
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	ansamcalli	TT	ANSA McAL Limited
+successfactors	careers	-	Associated British Ports P
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	fmctechno	-	FMC Technologies, Inc.
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	groupeadf-1729182026	FR	GROUPE ADF
 teamtailor	plissonneau	FR	Plissonneau
 workable	enermech	-	EnerMech
 workable	rentokil-initial	-	Rentokil Initial
+zoho	srssu.zohorecruit.com	SR	Humus Recruitment N.V.
+zoho	totaltec-os.zohorecruit.com	GY	TotalTec Inc

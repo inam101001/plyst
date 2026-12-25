@@ -49,7 +49,7 @@ ashby	GR8-TECH	-	GR8_TECH
 ashby	harvey	US	Harvey
 ashby	headout	-	Headout
 ashby	hercules	-	Hercules
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hirehire	GB	hirehire
 ashby	Holidu	-	Holidu
 ashby	hopper	-	Hopper
@@ -71,7 +71,7 @@ ashby	magiceden	AU	Magic Eden
 ashby	mesh	US	Mesh
 ashby	meshy	US	Meshy LLC
 ashby	miodottore	IT	MioDottore
-ashby	mollie	NL	Mollie
+ashby	mollie	-	Mollie
 ashby	nebuly	IT	Nebuly
 ashby	netgear	IN	NETGEAR
 ashby	neura-robotics-gmbh	DE	Neura Robotics
@@ -124,13 +124,38 @@ ashby	wonderful	-	Wonderful
 ashby	xds	-	XDS
 ashby	yepoda	DE	Yepoda
 ashby	zuru	NZ	ZURU
-greenhouse	541	GB	Form3 (via Otta)
+breezy	a-hiringgroup	US	A Hiring Group
+breezy	enapter-gmbh	-	Enapter
+breezy	fatturaelettronicapa	IT	FatturaElettronica APP
+breezy	pixel-service--consulting-srl	IT	Pixel Service & Consulting Srl
+breezy	thefaculty	ZA	The Faculty
+breezy	vald	-	VALD
+breezy	welld-sagl	IT	WellD
+breezy	wstudio	IT	WSTUDIO
+comeet	algosec%2F71.006	-	AlgoSec
+comeet	biocatch%2F03.00E	IL	BioCatch
+comeet	capslock%2F59.001	-	CapsLock
+comeet	checkmarx%2FC0.008	-	Checkmarx
+comeet	classiq%2FF7.008	-	Classiq
+comeet	cyolo%2FF5.005	-	Cyolo
+comeet	enlightenergy%2F99.006	-	Enlight
+comeet	global-e%2F62.002	-	Global-e
+comeet	halon%2FB5.00E	US	Halon
+comeet	infinidat%2FD6.003	-	INFINIDAT
+comeet	lsports%2F26.002	IL	LSports
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
+comeet	pentera%2FC5.00D	-	Pentera
+comeet	tufin%2FA1.00B	-	Tufin
+comeet	utila%2FD9.00F	IL	Utila
+comeet	vega%2FC9.009	US	Vega
+greenhouse	541	-	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	acadiapharmaceuticals	US	Acadia Pharmaceuticals Inc.
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -138,6 +163,7 @@ greenhouse	bitmovin	US	Bitmovin
 greenhouse	boosta	UA	Boosta
 greenhouse	bybit	-	Bybit
 greenhouse	calif	US	Calif
+greenhouse	canonical	-	Canonical
 greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
 greenhouse	colabsoftware	US	CoLab Software
@@ -152,7 +178,7 @@ greenhouse	eh2	US	Electric Hydrogen
 greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	finom	-	Finom
-greenhouse	form3	GB	Form3 - External
+greenhouse	form3	-	Form3 - External
 greenhouse	genscript	US	GenScript/ProBio
 greenhouse	globalizationpartners	-	G-P
 greenhouse	gostudent	-	GoStudent
@@ -175,12 +201,15 @@ greenhouse	nearai	-	Near AI
 greenhouse	nebius	-	Nebius
 greenhouse	neo4j	-	Neo4j
 greenhouse	nuitee	-	Nuitée
+greenhouse	ojin	-	Ojin
 greenhouse	okx	-	OKX
 greenhouse	ora	US	Ora
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	pawapay	-	PawaPay
 greenhouse	peakdesign	-	Peak Design
 greenhouse	picarroinc	US	Picarro, Inc
 greenhouse	planetlabs	US	Planet
+greenhouse	probio	US	ProBio
 greenhouse	protonai	US	Proton.ai
 greenhouse	quince	US	Quince
 greenhouse	rapidsos	US	RapidSOS
@@ -199,13 +228,18 @@ greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	tulip	US	Tulip Interfaces
 greenhouse	twindo	-	Twindo
 greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	vgw-eu	PL	VGW EU
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	wrike	-	Wrike
 greenhouse	zencoder	-	Zencoder
 greenhouse	zenrows	-	Zenrows
 greenhouse	zscaler	-	Zscaler
+jazzhr	translated	IT	Translated
+jazzhr	trgintelligencerdsrl	-	TRG TECH RESEARCH GROUP Limited
 lever	ajax	UA	Ajax Systems
+lever	alltrails	US	AllTrails
 lever	brafton	-	Brafton
 lever	elty	IT	Elty
 lever	insiderone	-	Insider One
@@ -217,7 +251,7 @@ lever	penumbrainc	US	Penumbra
 lever	prima	-	Prima
 lever	radformation	US	Radformation
 lever	rws	-	RWS TrainAI
-lever	sysdig	US	Sysdig
+lever	sysdig	-	Sysdig
 lever	tsmg	-	TSMG
 lever	unisoninfra	-	Unison Infrastructure
 lever	vestiairecollective	FR	Vestiaire Collective
@@ -235,10 +269,25 @@ personio	ecovacs-europe-gmbh	DE	Ecovacs Europe GmbH
 personio	hikrobot	-	Hikrobot Europe
 personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
 personio	peakpeak	-	Peak & Peak GmbH
-personio	schletter-solar-gmbh	-	Schletter Solar GmbH
+personio	pno-group-europe	NL	PNO Group Europe
+personio	schletter-solar-gmbh	DE	Schletter Solar GmbH
 personio	taschen	DE	TASCHEN
 personio	teamative	DE	teamative Germany GmbH
-recruitee	deintraumjobwartet	DE	ANGEHEUERT GmbH
+personio	trina-solar-1	-	Trina Solar
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	cubico	-	Cubico Sustainable Investments
+pinpoint	dmchealthcare	GB	DMC Healthcare
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	meliore	-	Meliore Foundation (FUP)
+pinpoint	osapiens	DE	osapiens
+pinpoint	pandadoc	US	PandaDoc
+pinpoint	scandiweb	-	scandiweb
+pinpoint	teaminternet	PL	Team Internet
+pinpoint	upway	DE	Upway
+recruitee	deintraumjobwartet	-	ANGEHEUERT GmbH
 recruitee	exelab	IT	Exelab S.r.l.
 recruitee	innovationroundtable	IT	Innovation Roundtable ApS
 recruitee	itsprodigy	IT	it's prodigy srl10046450960
@@ -247,6 +296,11 @@ recruitee	marcusevanscareers	-	Marcus Evans
 recruitee	n2jsoft	FR	N2JSoft
 recruitee	tesaeurope	-	tesa
 recruitee	tether	-	Tether Operations Limited
+successfactors	careers	-	Associated British Ports P
+successfactors	chiesifarm	-	Chiesi Farmaceutici S.p.A.
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	opportunities.lamresearch.com	-	Lam Research
 teamtailor	accessiway	IT	Accessiway
 teamtailor	agilelab	IT	Agile Lab
 teamtailor	baconsultingsrl-1749809296	IT	B&A Consulting Srl
@@ -255,7 +309,6 @@ teamtailor	coverflex	PT	Coverflex
 teamtailor	cybertexex	IT	Cybertexex
 teamtailor	ebujobs	CH	EBU
 teamtailor	eerpoland	PL	EER Poland
-teamtailor	eoliann-1670252117	IT	EOLIANN
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	hrspecialist	IT	HRSpecialist Italia
 teamtailor	idealista	ES	idealista
@@ -280,27 +333,29 @@ workable	airs-medical-inc	US	AIRS Medical Inc
 workable	avomind	-	Avomind
 workable	base-com	PL	Base.com
 workable	c-serv	-	C-Serv
+workable	cloudfactory	-	CloudFactory
 workable	crossbordertalents	-	Cross Border Talents
 workable	deepsource	-	DeepSource Technologies
 workable	eightcap	-	Eightcap
-workable	excelerate360	-	Excelerate360
 workable	fuku	-	Fuku
-workable	hilobyaktiia	DE	Hilo By Aktiia
 workable	huzzle	-	Huzzle
 workable	intellecthq	-	Intellect
 workable	intertek	-	Intertek
 workable	kiratech	IT	Kiratech
+workable	max-accelerate	-	MaxAccelerate
 workable	mcs	IT	MCS
 workable	mercier-consultancy-group	GR	Mercier Consultancy Group
 workable	next-job-abroad	-	Next Job Abroad
 workable	pavago	-	Pavago
 workable	realadvisor	-	RealAdvisor S.A.
-workable	roundtrip-travel	-	Roundtrip
 workable	spaceinch	-	Space Inch
 workable	supportyourapp	-	SupportYourApp
 workable	toloka-ai	US	Mindrift
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	valsoft-corp	-	Valsoft Corporation
+workable	vinmar-international	-	Vinmar International
 workable	viva	-	Viva.com
 workable	volga-partners	-	Volga Partners
 workable	wati-dot-i-o	-	WATI.io
+zoho	crimsonheightsbh.zohorecruit.com	US	Crimson Heights Behavioral Health
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

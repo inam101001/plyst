@@ -1,5 +1,6 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	ofti	-	ofti
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
@@ -7,5 +8,12 @@ manatal	balijobsrecruitment	ID	Bali Jobs Recruitment
 manatal	companium-hospitality	-	CØMPΛNIUM Hospitality
 manatal	european-institute-of-policy-research-and-human-rights-aisbl	-	European Institute of Policy Research and Human Rights AISBL
 manatal	tree-top-hospital-maldives	MV	Tree Top Hospital Maldives
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+pinpoint	sto	MV	State Trading Organization
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	jobs.kerzner.com	-	Kerzner International Management FZE
+successfactors	prodigiosiP	ES	Melia Hotels International
 workable	beond	AE	BEOND
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	transmaldivian.zohorecruit.com	MV	Trans Maldivian Airways

@@ -470,7 +470,7 @@ test("closing the window keeps plyst by the clock, which opens it again and quit
 /** Gives the Find jobs page a choice, what a search of one recorded feed saved, a follow and a pasted link. */
 async function searched(folder: string): Promise<string> {
   const store = Store.open(join(folder, "data", "plyst.db"), "journey");
-  store.add("choice", { json: JSON.stringify({ ...NO_CHOICE, onSite: true, hybrid: true, countries: "world", anyTitle: true }) });
+  store.add("choice", { json: JSON.stringify({ ...NO_CHOICE, onSite: true, hybrid: true, countries: ["DE", "US"], anyTitle: true }) });
   store.add("follow", { system: "lever", slug: "palantir", name: "Palantir Technologies" });
   store.add("link", { url: "https://www.linkedin.com/jobs/view/4012345678", title: null, company: null, place: null, closed: false, unread: true });
   store.close();
@@ -502,7 +502,8 @@ test("Tab reaches every control of each page, and a screen reader is told its na
       const wanted = await page.locator("main").evaluate(() => {
         const all = [...document.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), textarea, select, [tabindex='0']")]
           // Tab goes to one button of a set of radios; the arrow keys move within it.
-          .filter((e) => e.getClientRects().length && !(e instanceof HTMLInputElement && e.type === "radio" && !e.checked));
+          // A long list of ticks takes one Tab too, and marks the rest as passed over.
+          .filter((e) => e.getClientRects().length && e.tabIndex >= 0 && !(e instanceof HTMLInputElement && e.type === "radio" && !e.checked));
         all.forEach((e, i) => { e.dataset.seen = String(i); });
         return all.length;
       });

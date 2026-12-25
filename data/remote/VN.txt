@@ -12,7 +12,7 @@ ashby	deepgram	US	Deepgram
 ashby	doit	-	Doit
 ashby	finch	-	Finch Care
 ashby	grvt	-	GRVT TECHNOLOGIES
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	HRS	-	HRS
 ashby	Infinite%20Lambda	GB	Infinite Lambda
 ashby	lilt-production	-	LILT (Production)
@@ -23,12 +23,25 @@ ashby	thatgamecompany	CN	thatgamecompany
 ashby	The%20Agency%20Fund	IN	The Agency Fund
 ashby	thoughtworks	SG	Thoughtworks
 ashby	voodoo	FR	Voodoo
-ashby	what3words	VN	what3words
+breezy	beex	SG	BeeX
+breezy	coherence-os-inc	-	Coherence OS
+breezy	colonial-surety-company	VN	Colonial Surety Company
+breezy	inkr	VN	INKR
+breezy	lever-foundation	-	Lever Foundation
+breezy	open-fabric	VN	Slice Commerce Network Pte Ltd
+breezy	telos-media	-	Telos Media
+breezy	yiyienglish	-	YiYiEnglish
+comeet	freightos%2FF0.000	-	Freightos
+comeet	leverate%2F02.004	-	Leverate
+comeet	penlink%2FE5.002	US	penlink
 greenhouse	akuity	US	Akuity
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	okx	-	OKX
 greenhouse	remotepeople	-	Remote People
 greenhouse	rzr	-	RZR Global Inc.
+jazzhr	bambooworks	-	Bamboo Works
+jazzhr	oneworldglobalservices	US	One World Global Services
+jazzhr	wrshealth	-	WRS Health
 lever	amanotes	VN	Amanotes
 lever	arcteryx.com	-	ARC'TERYX
 lever	certik	US	CertiK
@@ -39,7 +52,10 @@ lever	rws	-	RWS TrainAI
 lever	tsmg	-	TSMG
 lever	viseven	-	Viseven
 lever	weloglobal	-	Welo Global
-recruitee	distribusiontechnologies	DE	Distribusion Technologies
+phenom	career.electroluxgroup.com%2Fus%2Fen	-	Electrolux Group
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	oxfordeconomics	-	Oxford Economics
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	novakidschool	GE	Novakid School
 recruitee	pum	NL	PUM
@@ -65,7 +81,7 @@ workable	pavago	-	Pavago
 workable	qodeworld	VN	Qode
 workable	realadvisor	-	RealAdvisor S.A.
 workable	rentokil-initial	-	Rentokil Initial
-workable	shadow-light-studios	-	Shadow Light Studios
 workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	umbra-1	US	Umbra
 workable	volga-partners	-	Volga Partners
+zoho	alohaconsulting.zohorecruit.com	VN	Aloha Consulting Group
