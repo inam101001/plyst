@@ -212,6 +212,32 @@ test("Enter sends the typed words into the sun, but not while a word is being wr
   }
 });
 
+// "The brow keeps Jost", on a still picture that is "redrawn only on a change": the letters arriving is one.
+test("with reduced motion from the start the name joins the brow once its letters are ready", async () => {
+  const { app, page } = await openDrawn();
+  try {
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    // The brow's letters are held back until the first picture is up, the order a cold start can give.
+    await page.addInitScript(() => {
+      const load = document.fonts.load.bind(document.fonts);
+      document.fonts.load = (font: string, text?: string) =>
+        font.includes("Jost") ? new Promise((done) => ((window as { letters?: () => void }).letters = () => done(load(font, text)))) : load(font, text);
+    });
+    await page.reload();
+    await page.locator(".toggle").waitFor();
+    await fill(page, home);
+    await drawn(page);
+    await later(page);
+    const bare = await page.locator("#solar").screenshot();
+    const was = await frames(page);
+    await page.evaluate(() => (window as { letters?: () => void }).letters!());
+    await drawsOn(page, was);
+    assert.equal(bare.equals(await page.locator("#solar").screenshot()), false);
+  } finally {
+    await app.close();
+  }
+});
+
 // Check 6: "reduced motion is respected"; for the sun, "one still picture with eyes open, redrawn
 // only on a change".
 test("with reduced motion the sun is one still picture, words stay typed and a new theme cuts in", async () => {

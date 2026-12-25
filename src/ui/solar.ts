@@ -207,6 +207,7 @@ async function load(): Promise<void> {
     loaded.canvas.setAttribute("aria-hidden", "true");
     loaded.words(() => document.querySelector<HTMLInputElement>(".box input"), () => document.querySelector<HTMLElement>(".box"));
     scene = loaded;
+    void loaded.named.finally(() => (dirty = true));
     show(wanted!);
   } catch (error) {
     giveUp(error);

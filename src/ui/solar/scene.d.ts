@@ -12,6 +12,7 @@ export const solar: {
   finish(id: string): boolean;
   tell(id: string, name: string, task: string): void;
 };
+export const named: Promise<void>;
 export function resize(): void;
 /** The angle and distance the scene is seen from. */
 export function eye(): [number, number];

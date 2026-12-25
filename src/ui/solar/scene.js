@@ -163,13 +163,16 @@ const clouds = new THREE.WebGLRenderTarget(1024, 1024, { type: THREE.HalfFloatTy
 
 // ------------------------------------------------------------------ the sun
 
+/** Settles once the name is painted; a still picture drawn before then has a bare brow and must be drawn again. */
+export let named;
+
 /** The name on the sun's brow, painted once the page's own font is ready. */
 function namePlate(text) {
   const canvas = Object.assign(document.createElement("canvas"), { width: 512, height: 256 }), g = canvas.getContext("2d");
   const plate = new THREE.CanvasTexture(canvas);
   plate.anisotropy = 8;
   const font = "500 190px 'Jost Variable'";
-  document.fonts.load(font).finally(() => {
+  named = document.fonts.load(font).finally(() => {
     Object.assign(g, { font, fillStyle: "#fff", textAlign: "center", letterSpacing: "8px" });
     const box = g.measureText(text);
     g.fillText(text, 260, 128 + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2);
