@@ -2,6 +2,13 @@
 # system	slug	country it mostly hires in	employer
 ashby	Away	US	Away
 ashby	Cape	US	Cape
+bamboohr	aquaexpeditionshr	-	Aqua Expeditions
+bamboohr	cxm	-	cxm
+bamboohr	destinyrescueinternational	-	Destiny Rescue International
+bamboohr	freethebears	-	Free The Bears
+bamboohr	insuco	-	Insuco
+bamboohr	plugandplaytechcenter	-	Plug and Play Tech Center
+bamboohr	teamchildfund	-	ChildFund Australia
 greenhouse	adasiaholdings	-	AnyMind Group
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
@@ -12,6 +19,8 @@ greenhouse	justmarkets	CY	JustMarkets
 greenhouse	keenfootwear	US	KEEN Footwear
 greenhouse	nuitee	-	Nuitée
 greenhouse	unchainedlabs	US	Unchained Labs
+jazzhr	learnlightrecruitment	-	Learnlight
+jazzhr	topdecktravel	-	Topdeck Travel Ltd
 lever	ircagroup	-	Irca Group
 lever	tsmg	-	TSMG
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -23,7 +32,7 @@ manatal	citadel-pacific	PH	CITADEL
 manatal	elegant-consulting	KH	Elegant TD Consulting Co., Ltd
 manatal	itproposal	-	Itproposal
 manatal	mrtjc	KH	MR Training & Jobs Center
-manatal	nextstep	KH	Nextstep Recruitment
+manatal	nextstep	-	Nextstep Recruitment
 manatal	one-hr-hub	KH	One HR Hub
 manatal	one-world-global-services	-	One World Global Services
 manatal	people-profilers-vietnam	VN	People Profilers Vietnam
@@ -38,9 +47,23 @@ manatal	ttukoffer	-	TTUKoffer
 manatal	wownow	KH	WowNow
 manatal	wownowcareer	KH	WowNow
 personio	denk-family	DE	Denk Pharma GmbH & Co. KG
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jpcoatsltd	IN	J&P Coats Ltd
+successfactors	kronesag	-	Krones AG
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	OxfamNovibP	-	Oxfamnovib
 workable	avomind	-	Avomind
 workable	cxg	-	CXG
 workable	dfdl	-	DFDL
 workable	fuku	-	Fuku
 workable	ide-global	KH	iDE
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	comaeaconsulting.zohorecruit.com	-	Comaea Consulting
+zoho	panamaxil.zohorecruit.com	IN	Bankai Infotech Pvt Ltd.
+zoho	teachingnomad.zohorecruit.com	-	Teaching Nomad

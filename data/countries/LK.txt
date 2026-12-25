@@ -2,6 +2,15 @@
 # system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
 ashby	qlub	-	qlub
+bamboohr	aecc	-	aecc
+bamboohr	codimitepvt	LK	Codimite Pvt Ltd
+bamboohr	earthsystems	-	Earth Systems
+bamboohr	healthsystemsinsight	-	Health Systems Insight
+bamboohr	ipd	LK	IPD Group
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	seminal	-	seminal
+bamboohr	vitalhub	LK	VitalHub
+breezy	iix-global	-	IIX Global
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	formlabs	US	Formlabs
@@ -11,6 +20,12 @@ greenhouse	justmarkets	CY	JustMarkets
 greenhouse	nuitee	-	Nuitée
 greenhouse	unchainedlabs	US	Unchained Labs
 greenhouse	wppmedia	-	WPP Media
+jazzhr	ekwamarketinginc	LK	Ekwa Marketing Inc.
+jazzhr	h2oai	-	h2oai
+jazzhr	madmobileinc	LK	MAD MOBILE, INC.
+jazzhr	ren	LK	ren
+jazzhr	serverhubhr	-	ServerHub
+jazzhr	stax	LK	stax
 lever	dijital-team-pty-ltd	LK	Dijital Team
 lever	freebalance.com	-	FreeBalance
 lever	ircagroup	-	Irca Group
@@ -43,11 +58,31 @@ manatal	skaleart	LK	Skaleart
 manatal	thakral-one-4	-	Thakral One
 manatal	tutopiya-pte-ltd	LK	Tutopiya Pte Ltd
 personio	surf-spirit	PT	Surf Spirit
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.onelineage.com%2Fnl%2Fnl	US	Lineage
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	gpvlanka	LK	GPV Lanka (Private), Ltd.
 recruitee	infoconsultinggroup	-	InfoConsulting Group
 recruitee	nextventures	MY	NEXT Ventures
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.brandix.com	IN	Brandix Apparel Limited
+successfactors	careers.cipla.com	US	Cipla Limited
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	ibasa	-	Bank of Cyprus
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.bcdtravel.com	-	BCD Travel Services B.V.
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
+successfactors	johnkeells	LK	John Keells Holdings Plc
+successfactors	jpcoatsltd	IN	J&P Coats Ltd
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	southasiacareers.deloitte.com	LK	Deloitte Shared Services India LLP
 teamtailor	hartmannrecruitment	PT	Hartmann Recruitment
 teamtailor	nxtgentechnologyllc-1738565931-next-gen-technology	MY	ADMIN
 teamtailor	sunshinestories	LK	Sunshinestories
@@ -62,3 +97,19 @@ workable	orfium	LK	Orfium
 workable	rentokil-initial	-	Rentokil Initial
 workable	sbprivate	LK	S&B Private
 workable	two95-international-inc-3	MY	Two95 International Inc.
+zoho	500.zohorecruit.com	-	500
+zoho	archcorp.zohorecruit.com	AE	Archcorp Architectural Engineering
+zoho	ascentis.zohorecruit.in	IN	Ascentis Group
+zoho	bistecglobal.zohorecruit.com	LK	BISTEC Global Services (Pvt) Ltd
+zoho	cifor.zohorecruit.com	ID	cifor
+zoho	internalconsulting.zohorecruit.com	AU	Internal Consulting Group
+zoho	msfindia.zohorecruit.in	LK	MSF
+zoho	nimidev.zohorecruit.com	LK	Nimi Tech Limited
+zoho	olankatravels.zohorecruit.com	LK	Olanka Travels Global
+zoho	perituza.zohorecruit.com	LK	Perituza Software Solutions
+zoho	royalinstitute.zohorecruit.com	LK	Royal Institute (Pvt) Ltd.
+zoho	srilankan.zohorecruit.com	LK	SriLankan
+zoho	srilankan.zohorecruit.com%2Fslc	LK	SriLankan Catering
+zoho	talent40.zohorecruit.eu	-	Talent 4.0 BVBA
+zoho	typeb.zohorecruit.com	SA	Type B Digital
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

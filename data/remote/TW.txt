@@ -10,7 +10,7 @@ ashby	finch	-	Finch Care
 ashby	forma	US	Forma
 ashby	fractile	GB	Fractile
 ashby	grvt	-	GRVT TECHNOLOGIES
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	kandou-ai	-	Kandou AI
 ashby	lilt-production	-	LILT (Production)
 ashby	menlosecurity	-	Menlo Security
@@ -27,8 +27,11 @@ ashby	The%20Agency%20Fund	IN	The Agency Fund
 ashby	truelogic	-	Truelogic
 ashby	uipath	-	UiPath
 ashby	vinci	US	Vinci
+breezy	vald	-	VALD
+comeet	freightos%2FF0.000	-	Freightos
 greenhouse	aift	TW	AIFT
 greenhouse	akuity	US	Akuity
+greenhouse	canonical	-	Canonical
 greenhouse	cresta	-	Cresta
 greenhouse	echodynecorp	US	Echodyne Corp
 greenhouse	globalizationpartners	-	G-P
@@ -41,7 +44,8 @@ greenhouse	precisionmedicinegroup	US	Precision Medicine Group
 greenhouse	remotepeople	-	Remote People
 greenhouse	rockbund	CN	Rock Bund Capital
 greenhouse	sitimecorporation	-	SiTime
-lever	alimentiv-2	-	Alimentiv
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	kreatolanguagegroupllc	-	Kreato Global
 lever	cambiumnetworks	IN	Cambium Networks
 lever	getwingapp	-	Wing Assistant
 lever	houzz	-	Houzz
@@ -51,6 +55,7 @@ lever	rws	-	RWS TrainAI
 lever	tsmg	-	TSMG
 lever	upscale-ai	US	Upscale, Inc.
 lever	weloglobal	-	Welo Global
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	lomography	-	Lomography
 recruitee	taroko	US	Taroko Software
@@ -59,11 +64,13 @@ teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	gofluentjobs-1737148459	-	goFLUENT
 teamtailor	remotepeople	-	Remote People
 teamtailor	smartrecruitment	PH	SmartRecruitment.com
+workable	cxg	-	CXG
 workable	intellecthq	-	Intellect
 workable	keywords-intl1	-	Keywords Studios
 workable	lawofficesofsabrinali	-	Law Offices of Sabrina Li
 workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
 workable	slasify	TW	Slasify
+workable	stakefish	-	stakefish
 workable	stellar-cyber	US	Stellar Cyber
-workable	three-trader	CN	ThreeTrader
+workable	three-trader	-	ThreeTrader
 workable	volga-partners	-	Volga Partners

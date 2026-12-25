@@ -5,7 +5,7 @@ ashby	bjakcareer	-	Bjak
 ashby	deepgram	US	Deepgram
 ashby	doit	-	Doit
 ashby	finch	-	Finch Care
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hostinger	LT	Hostinger
 ashby	idinsight	-	IDinsight
 ashby	lilt-production	-	LILT (Production)
@@ -14,6 +14,14 @@ ashby	sensor-tower	-	Sensor Tower
 ashby	sophos	-	Sophos
 ashby	The%20Agency%20Fund	IN	The Agency Fund
 ashby	uipath	-	UiPath
+breezy	auric	-	AURIC
+breezy	coherence-os-inc	-	Coherence OS
+breezy	iix-global	-	IIX Global
+breezy	pulse-id	-	Pulse iD
+breezy	seven-retail	-	Seven Retail
+breezy	telos-media	-	Telos Media
+breezy	vald	-	VALD
+breezy	yiyienglish	-	YiYiEnglish
 greenhouse	akuity	US	Akuity
 greenhouse	doitintl	-	DoiT
 greenhouse	interpetrolsa	CH	Interpetrol Group
@@ -22,17 +30,27 @@ greenhouse	remotepeople	-	Remote People
 greenhouse	rzr	-	RZR Global Inc.
 greenhouse	ubiquiti	-	Ubiquiti
 greenhouse	zscaler	-	Zscaler
+jazzhr	bambooworks	-	Bamboo Works
+jazzhr	codekeeper	-	Codekeeper
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	moladin	ID	Moladin
+jazzhr	oneworldglobalservices	US	One World Global Services
+jazzhr	populix	ID	Populix
+jazzhr	sterry	-	STERRY
+jazzhr	travelodgehotelsasia	JP	Travelodge Hotels - Asia
+jazzhr	wrshealth	-	WRS Health
 lever	ajax	UA	Ajax Systems
 lever	amarbank	ID	Amar Bank
 lever	ampd-energy	-	Ampd Energy
 lever	BTSE	TW	BTSE
 lever	csmcy	-	Columbia Shipmanagement
 lever	getwingapp	-	Wing Assistant
-lever	pocketfm	-	Pocket Entertainment Corp
+lever	pocketfm	JP	Pocket Entertainment Corp
 lever	rws	-	RWS TrainAI
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 personio	sfc	-	SFC
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
 recruitee	consultdss	-	dss+
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	lomography	-	Lomography
@@ -54,7 +72,6 @@ workable	azeus-convene	-	Azeus Convene
 workable	bit-by-bit-inc	-	Bit by Bit Inc
 workable	botsync-1	-	Botsync
 workable	caddi	-	CADDi
-workable	chemin	MY	Chemin
 workable	climateworks-foundation-1	-	ClimateWorks Foundation
 workable	covergo	-	CoverGo
 workable	elvtrcom	-	ELVTR
@@ -67,6 +84,7 @@ workable	keywords-intl1	-	Keywords Studios
 workable	maker-lab	-	Maker Lab
 workable	pairedrecruiting	-	Paired
 workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
+workable	righthookdigital	-	Right Hook Digital
 workable	toloka-ai	US	Mindrift
 workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	uptalent-dot-i-o	-	Uptalent.io

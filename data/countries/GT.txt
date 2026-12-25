@@ -6,15 +6,23 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
 ashby	rehire	AR	Rehire
 ashby	telus-digital	-	TELUS Digital
+bamboohr	endavant	MX	Endavant
+bamboohr	endlessaccess	GT	Endless Access LLC
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	promed	-	Promed
+bamboohr	uniteller	-	uniteller
+bamboohr	vivo	GT	Vivo Consulting
+breezy	behavior-treatment-analysis	US	Behavior Treatment & Analysis
+breezy	core-mkt	GT	MEG
+breezy	orange-talent-group	GT	ORANGE TALENT GROUP
+breezy	tigo	GT	Tigo Guatemala
 greenhouse	admios	-	Admios Jobs
 greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	clara	-	Clara
 greenhouse	cleartelligence	US	Cleartelligence
@@ -33,7 +41,6 @@ greenhouse	invgate	-	InvGate
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	nix	UA	N-iX
 greenhouse	nortal	US	Nortal
@@ -61,6 +68,9 @@ greenhouse	warburgpincusllc	-	Warburg Pincus LLC
 greenhouse	welearn	-	WeLearn
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+jazzhr	archetypestrategy	US	The Archetype Strategy
+jazzhr	gbmcostaricacompanyid3101003252	-	GBM
+jazzhr	osw	-	OneSpaWorld
 lever	aleph	-	Aleph
 lever	getfivestar	GT	Five Star Solutions
 lever	idt	US	IDT
@@ -101,9 +111,38 @@ manatal	tmapp-jobs	CO	T-mapp Jobs
 manatal	true-adventure-travel	US	True Adventure Travel
 manatal	uplift-people-consulting	-	Uplift People Consulting
 manatal	vana	GT	Vana
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	franklin-electric	US	Franklin Electric
+pinpoint	indrive	-	inDrive
 recruitee	alliedglobal	-	Allied Global
 recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers.bic.com	-	BIC
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	cargill	-	Cargill, Inc.
+successfactors	carrera.sonda.com	-	SONDA S.A.
+successfactors	empleo	ES	ABANCA Corporación Bancaria S.A.
+successfactors	empleos.grupoq.com	-	Grupo Q El Salvador, S.A. de C.V.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	kronesag	-	Krones AG
+successfactors	RCHLATpr	-	RICOH Latin America
 teamtailor	orbia-orbia-building-infrastructure-wavin	-	Orbia
 teamtailor	qualacompany	-	Quala Internacional
 workable	marathon-talent	CO	Marathon Talent
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	agileengine.zohorecruit.com	-	AgileEngine
+zoho	aspirerecruitment-mx.zohorecruit.com	MX	Aspire Recruitment Solutions
+zoho	comunicagroup.zohorecruit.com	GT	Comunica Group
+zoho	myvasupport.zohorecruit.com	-	My VA Support, Inc.
+zoho	softwareestrategico.zohorecruit.com	-	Softgic

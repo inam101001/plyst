@@ -57,6 +57,95 @@ ashby	unitxlabs	US	UnitX
 ashby	vinci	US	Vinci
 ashby	windranger	US	Windranger Labs
 ashby	Windward	-	Windward
+bamboohr	abaxx	SG	Abaxx Technologies
+bamboohr	abiresearch	-	ABI Research
+bamboohr	afg	SA	Asia Football Group
+bamboohr	aquaexpeditionshr	-	Aqua Expeditions
+bamboohr	bare	US	BARE International
+bamboohr	bbenergy	-	B.B. Energy
+bamboohr	bemyguest	SG	BeMyGuest
+bamboohr	bga	-	bga
+bamboohr	billigence	-	Billigence
+bamboohr	blackpanda	SG	blackpanda
+bamboohr	blacksunplc	SG	Black Sun Ltd
+bamboohr	blueorchard	-	BlueOrchard
+bamboohr	bud	SG	Bud Communications
+bamboohr	cardioscan	-	CardioScan
+bamboohr	constructdigital	SG	Construct Digital
+bamboohr	crea	TH	crea
+bamboohr	embed	-	embed
+bamboohr	forvismazarssingapore	SG	Forvis Mazars Singapore
+bamboohr	frostsullivan	-	Frost & Sullivan
+bamboohr	fundsdlt	LU	FundsDLT SA
+bamboohr	funnow	TW	FUNNOW Group
+bamboohr	fusang	MY	Fusang
+bamboohr	hoffmanagency	-	The Hoffman Agency
+bamboohr	hrlmorrison	-	Morrison
+bamboohr	hummingbirdbio	SG	Hummingbird Bioscience Pte. Ltd
+bamboohr	inline	TW	inline
+bamboohr	inovapharma	-	iNova Pharmaceuticals
+bamboohr	internationalconnectivityservices	ID	International Connectivity Services
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	laigames	SG	LAI Games
+bamboohr	lanciaconsult	-	LanciaConsult
+bamboohr	lhw	-	lhw
+bamboohr	luxaviation	-	luxaviation
+bamboohr	monat	HK	Charles Monat Associates
+bamboohr	navitasgsm	-	Navitas
+bamboohr	ogp	SG	Open Government Products
+bamboohr	olea	IN	olea
+bamboohr	onthelist	-	OnTheList
+bamboohr	otcflow	NL	OTC Flow
+bamboohr	phillipj	US	Phillip Jeffries
+bamboohr	plugandplaytechcenter	-	Plug and Play Tech Center
+bamboohr	polynomial	SG	Polynomial Partners
+bamboohr	portcullis	-	Portcullis Global Services Pte. Ltd.
+bamboohr	principleone	-	Principle One
+bamboohr	revantageasia	SG	Revantage Asia Pacific
+bamboohr	rollingwireless	HU	Rolling Wireless
+bamboohr	solace	CA	Solace Corporation
+bamboohr	sqh	CH	sqh
+bamboohr	systemsgo	-	Systemsgo
+bamboohr	telummedia	-	Telum Media
+bamboohr	terrapinnholdingltd	-	Terrapinn Holding
+bamboohr	trtglobalsolutions	PH	TRT Global Solutions
+bamboohr	truegenics	SG	Truegenics Pte Ltd
+bamboohr	vistamusic	SG	Vista Musical Instruments
+bamboohr	vkey	SG	V-Key Pte Ltd
+bamboohr	vuealta	SG	Vuealta
+bamboohr	waystone	-	waystone
+bamboohr	zenlayer	US	Zenlayer, Inc
+breezy	abc-arbitrage	FR	ABC arbitrage
+breezy	beex	SG	BeeX
+breezy	bitdeer	US	Bitdeer Technologies Group
+breezy	buddhist-compassion-relief-tzu-chi-foundation-singapore	SG	Buddhist Compassion Relief Tzu-Chi Foundation (Singapore)
+breezy	centurion-information-security	-	Centurion Information Security
+breezy	cove	SG	Cove Living Pte Ltd
+breezy	doodle-labs-llc	SG	Doodle Labs
+breezy	eurekarobotics	VN	Eureka Robotics
+breezy	hubble	SG	Hubble.Build
+breezy	iix-global	-	IIX Global
+breezy	kegmil	-	Kegmil
+breezy	kredivo-group	-	Kredivo Group
+breezy	marex	-	Marex
+breezy	moi-global	SG	MOI Global
+breezy	netpoleon-nssg	-	Netpoleon
+breezy	sa-global	-	sa.global
+breezy	seven-retail	-	Seven Retail
+breezy	styletribute	SG	StyleTribute
+breezy	ultrasupernew-k-k	JP	UltraSuperNew
+breezy	univers	SG	Univers
+comeet	browzwear%2F03.000	-	Browzwear
+comeet	cellebrite%2FC3.00F	-	Cellebrite
+comeet	checkmarx%2FC0.008	-	Checkmarx
+comeet	cyera%2F17.008	US	Cyera
+comeet	nova%2FA5.007	-	Nova Ltd.
+comeet	orca-ai%2F86.003	SG	Orca-AI
+comeet	pentera%2FC5.00D	-	Pentera
+comeet	soliduslabs%2FE6.007	-	Solidus Labs
+comeet	sygnia%2F78.00A	-	Sygnia
+comeet	vastdata%2F43.001	US	VAST Data
+comeet	zim%2F72.008	-	ZIM
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	acadianassetmanagementllc	US	Acadian Asset Management
 greenhouse	accelerationpartners	-	Acceleration Partners
@@ -104,7 +193,7 @@ greenhouse	bloomreach	-	Bloomreach
 greenhouse	bluewireless	-	Blue Wireless
 greenhouse	boku	-	Boku
 greenhouse	boomilp	-	Boomi
-greenhouse	brainlabs	-	Brainlabs
+greenhouse	brainlabs	GB	Brainlabs
 greenhouse	braze	US	Braze
 greenhouse	bridgewater89	US	Bridgewater Associates
 greenhouse	bursonglobalcareers	-	Burson
@@ -116,6 +205,7 @@ greenhouse	carta	US	Carta
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	chronograph	US	Chronograph
 greenhouse	citigatedewerogerson	-	CDR
+greenhouse	cityoffortworth	US	The City of Fort Worth
 greenhouse	cloudflare	-	Cloudflare
 greenhouse	commvault	-	Commvault
 greenhouse	complyadvantage	-	ComplyAdvantage
@@ -157,7 +247,6 @@ greenhouse	feverup	-	FeverUp
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	figma	US	Figma
 greenhouse	finitestate	US	Finite State
-greenhouse	finnapp	-	FINN
 greenhouse	fireblocks	-	Fireblocks
 greenhouse	firmus	AU	Firmus Technologies
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
@@ -184,7 +273,7 @@ greenhouse	govtech	SG	GovTech
 greenhouse	gps	-	Thredd
 greenhouse	grasshopperasia	SG	Grasshopper
 greenhouse	gravitonresearchcapital	IN	Graviton Research Capital LLP
-greenhouse	gruve	-	Gruve
+greenhouse	gruve	IN	Gruve
 greenhouse	gsrmarkets	-	GSR
 greenhouse	guardsquare	BE	Guardsquare
 greenhouse	guidepoint	-	Guidepoint
@@ -231,7 +320,7 @@ greenhouse	nebius	-	Nebius
 greenhouse	neteasegames	SG	NetEase Games
 greenhouse	netskope	-	Netskope
 greenhouse	neu	US	Fora
-greenhouse	neweratech	US	New Era Technology
+greenhouse	neweratech	-	New Era Technology
 greenhouse	nice	-	NICE
 greenhouse	ninjaone	US	NinjaOne
 greenhouse	nksecuritiesresearch	IN	NK Securities Research
@@ -240,24 +329,24 @@ greenhouse	nuitee	-	Nuitée
 greenhouse	numerix	-	Numerix
 greenhouse	oagaviationworldwide	-	OAG Aviation Worldwide
 greenhouse	objectfirsts	-	Object First
-greenhouse	oceanx	SG	OceanX
+greenhouse	oceanx	-	OceanX
 greenhouse	ogilvy	-	Ogilvy
 greenhouse	okta	-	Okta
 greenhouse	okx	-	OKX
 greenhouse	oliverseapac	-	OLIVER Agency - APAC
 greenhouse	onestream	US	OneStream
 greenhouse	onetrust	US	OneTrust
-greenhouse	openfx	-	OpenFX
+greenhouse	openfx	IN	OpenFX
 greenhouse	optiver	-	Optiver
 greenhouse	optiverprivate	-	Optiver Private Jobs
-greenhouse	orcasecurity	-	Orca Security
+greenhouse	orcasecurity	US	Orca Security
 greenhouse	payoneer	-	Payoneer
 greenhouse	physicsx	-	PhysicsX
 greenhouse	pingcap	-	TiDB
 greenhouse	pingidentity	US	Ping Identity
 greenhouse	pinterest	US	Pinterest
 greenhouse	pitchbookdata	US	PitchBook Data
-greenhouse	point72	US	Point72
+greenhouse	point72	-	Point72
 greenhouse	preciselyinternationaljobs	-	Precisely
 greenhouse	psiquantum	US	PsiQuantum
 greenhouse	pubmatic	US	PubMatic
@@ -350,6 +439,36 @@ greenhouse	yipitdatajobs	US	YipitData (Alternative)
 greenhouse	ysoftcorporation	CZ	Y Soft
 greenhouse	yubico	-	Yubico Inc.
 greenhouse	zscaler	-	Zscaler
+jazzhr	abeamconsultingsingapore	SG	ABeam Consulting (Singapore)
+jazzhr	antler	-	Antler
+jazzhr	cpmholdingsinc	US	CPM Holdings, Inc.
+jazzhr	credoassurance	SG	Credo Assurance
+jazzhr	gatelesis	US	GA Telesis, LLC
+jazzhr	genzero	SG	GenZero
+jazzhr	gogovan	-	gogovan
+jazzhr	h2oai	-	h2oai
+jazzhr	heliosww	US	Helios WorldWide
+jazzhr	horizonquantum	IE	Horizon Quantum Computing
+jazzhr	joinus	US	Finn Partners
+jazzhr	ltclanguagesolutions	US	LTC Language Solutions
+jazzhr	minden	SG	minden.ai
+jazzhr	oddsingapore	SG	ODD Singapore
+jazzhr	pixalate	-	Pixalate, Inc.
+jazzhr	recruitcomsgpteltd	SG	recruitSG
+jazzhr	regask	-	Regask
+jazzhr	scmp	HK	South China Morning Post
+jazzhr	shopline	-	SHOPLINE
+jazzhr	smadexslu	ES	Smadex SLU
+jazzhr	spaceweiss	SG	Spaceweiss
+jazzhr	straitsmeridiancapitaloffice	SG	Straits Meridian Capital Office
+jazzhr	techinasia	SG	Tech in Asia
+jazzhr	thebartonpartnership	GB	The Barton Partnership
+jazzhr	travelodgehotelsasia	JP	Travelodge Hotels - Asia
+jazzhr	zalora	-	ZALORA SOUTH EAST ASIA PTE LTD
+keka	canopusgbs	-	CANOPUS-GBS
+keka	centena	-	Centena
+keka	paathz	-	Paathz
+keka	ultahost	-	UltaHost
 lever	alifsemi	-	Alif Semiconductor
 lever	analyticpartners	US	Analytic Partners
 lever	azul	US	Azul
@@ -502,7 +621,6 @@ manatal	righthireplus	MY	RighthirePlus
 manatal	scale-jet	-	ScaleJet
 manatal	sci-insurance-jobs-listing	SG	Singapore College of Insurance
 manatal	seacare-manpower-services-pte-ltd	SG	Seacare Manpower Services Pte Ltd
-manatal	searchandcounsel	-	Search & Counsel
 manatal	searchcp	HK	SearchCP
 manatal	searchcube	SG	Search Cube
 manatal	second-talent-4	-	Second Talent
@@ -542,9 +660,91 @@ personio	bewunder	-	BeWunder
 personio	dm-financial	-	Dm Financial
 personio	help-logistics	-	HELP Logistics
 personio	kolmargroup	CH	Kolmar Group AG
-personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	screeningeagle	-	Screening Eagle Technologies SA
 personio	sport-driving-gmbh	SG	Sport Driving GmbH
 personio	valaston	-	Valaston
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.adobe.com%2Fus%2Fen	US	Adobe
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.asurion.com%2Fus%2Fen	US	Asurion
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.birkenstock-group.com%2Fus%2Fen	-	Birkenstock
+phenom	careers.catalent.com%2Fus%2Fen	US	Catalent
+phenom	careers.cboe.com%2Fus%2Fen	US	CBOE
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.dupont.com%2Fus%2Fen	US	DuPont
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.exyte.net%2Fglobal%2Fen	-	Exyte
+phenom	careers.fiserv.com%2Fus%2Fen	US	Fiserv
+phenom	careers.fisglobal.com%2Fus%2Fen	US	FIS
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.geaerospace.com%2Fglobal%2Fen	US	GE Aerospace
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.idexx.com%2Fus%2Fen	US	IDEXX
+phenom	careers.lilly.com%2Fus%2Fen	US	Lilly
+phenom	careers.livanova.com%2Fus%2Fen	US	LivaNova
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.onelineage.com%2Fnl%2Fnl	US	Lineage
+phenom	careers.opentext.com%2Fus%2Fen	-	OpenText
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.qbe.com%2Fgb%2Fen	-	QBE
+phenom	careers.qnityelectronics.com%2Fus%2Fen	-	Qnity Electronics
+phenom	careers.quest-global.com%2Fglobal%2Fen	IN	Quest Global
+phenom	careers.rbi.com%2Fglobal%2Fen	US	Restaurant Brands International
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	careers.statestreet.com%2Fus%2Fen	-	State Street
+phenom	careers.steris.com%2Ffr%2Ffr	US	STERIS
+phenom	careers.summitllc.com%2Fus%2Fen	US	Summit School Services
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.versuni.com%2Fgb%2Fen	-	Versuni
+phenom	careers.wbd.com%2Fus%2Fen	-	Warner Bros Discovery
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.rbc.com%2Fca%2Fen	CA	Royal Bank of Canada
+phenom	jobs.thecignagroup.com%2Fus%2Fen	US	Cigna Group
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	join.disneycareers.com%2Fglobal%2Fen	US	The Walt Disney Company
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	people.camparigroup.com%2Fglobal%2Fen	-	Campari Group
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	auroraer	-	Aurora Energy Research
+pinpoint	bandlab	SG	BandLab Technologies
+pinpoint	bmt	-	BMT
+pinpoint	dacbeachcroft	GB	DAC Beachcroft
+pinpoint	davies	GB	Davies
+pinpoint	deel	SG	Deel
+pinpoint	glas-agency	-	GLAS
+pinpoint	gloryglobal	-	GLORY
+pinpoint	infor	-	Infor
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	ogier	-	Ogier
+pinpoint	oxfordeconomics	-	Oxford Economics
+pinpoint	peninsula360	-	Peninsula
+pinpoint	scan-group	-	Scan-Group
+pinpoint	wearehuman8	-	Human8
+pinpoint	zevohealth	-	Zevo Health
 recruitee	advancy	-	Advancy Partners
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	boldergroup	-	Bolder Group
@@ -569,6 +769,101 @@ recruitee	swlog	SG	SW Logistics
 recruitee	tgs	-	TransPerfect
 recruitee	tnp	-	True North Partners LLP
 recruitee	toku	-	Toku Ltd
+successfactors	anzbanking	AU	ANZ Banking Group Limited
+successfactors	apply.careers.dynatrace.com	-	DynatraceLLC
+successfactors	apply.mottmac.com	-	Mott MacDonald
+successfactors	aspirebake	US	Dycom Industries
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	aventinc	US	Leprino Foods
+successfactors	avoltaP	-	Dufry International AG
+successfactors	BAE	GB	BAE Systems Applied Intelligence Limited
+successfactors	basf	-	BASF SE
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	beldeninc	US	Belden Inc
+successfactors	Bombardier	CA	Bombardier Inc.
+successfactors	breitlinga	-	Breitling
+successfactors	britisht01P1	GB	British Telecommunications PLC
+successfactors	burberrycareers	-	Burberry
+successfactors	C0001106122P	AU	Chandra Asri
+successfactors	C0004534147P	-	Pictet
+successfactors	career	-	FRoSTA AG Career
+successfactors	careers	-	Associated British Ports P
+successfactors	careers-crocsinc.jobs.hr.cloud.sap	US	Crocs, Inc.
+successfactors	careers-public-healthtech-jobs.synapxe.sg	SG	Synapxe
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.cofcointernational.com	-	COFCO International
+successfactors	careers.criver.com	US	Charles River Laboratories
+successfactors	careers.elementsolutionsinc.com	-	Element Solutions Inc
+successfactors	careers.groupeclarins.com	-	Clarins
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.iphlimited.com	-	IPH Limited
+successfactors	careers.irco.com	-	Ingersoll Rand
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	careers.sats.com.sg	SG	SATS Ltd
+successfactors	careers.suntorybeverageandfood.com	-	Suntory System Technology Limited
+successfactors	careers.suntoryglobalspirits.com	US	Suntory Global Spirits
+successfactors	careers.sutd.edu.sg	SG	Singapore University of Technology And Design
+successfactors	careers.vatvalve.com	-	VAT Vakuumventile AG
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	cargill	-	Cargill, Inc.
+successfactors	Clariant	-	Clariant International Ltd.
+successfactors	corningjobs	-	Corning
+successfactors	danfossas	-	Danfoss A/S
+successfactors	dentonsgro	-	Dentons Group B.V.
+successfactors	DENTSPLY	NA	Dentsply Sirona, Inc
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EVS	US	EVS Broadcast Equipment NV
+successfactors	excelitast	US	Excelitas Technologies Corp.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	fmctechno	-	FMC Technologies, Inc.
+successfactors	GetingeProd	-	Getinge Holding B.V. & Co. KG
+successfactors	glanbiaplc	US	Glanbia PLC
+successfactors	groupcareers	SG	Singapore Telecommunications Ltd
+successfactors	hktservice	HK	HKT Services Limited
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	interpol	FR	Interpol
+successfactors	INTLSOS	US	International SOS Pte Ltd
+successfactors	job	-	Digipolis CVBA
+successfactors	jobboard	-	ams OSRAM GmbH
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	joblistings	-	Colt Technology Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.ametek.com	US	Ametek, Inc.
+successfactors	jobs.bcdtravel.com	-	BCD Travel Services B.V.
+successfactors	jobs.diasorin.com	US	DiaSorin S.p.A.
+successfactors	jobs.dlapiper.com	-	DLA Piper UK LLP
+successfactors	jobs.engie.com	-	ENGIE INFORMATION TECHNOLOGIES SA
+successfactors	jobs.harting.com	-	HARTING Stiftung & Co. KG
+successfactors	jobs.hr-path.com	FR	HR PATH
+successfactors	jobs.jetaviation.com	US	Jet Aviation Management AG
+successfactors	jobs.six-group.com	-	SIX Group Services AG
+successfactors	jobs.standardchartered.com	-	Standard Chartered Bank
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	karlstor01	-	Karl Storz SE & Co. KG
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	knorrbremsP2	US	Knorr-Bremse
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	LiMySLive	-	Liebherr-International S.A.
+successfactors	linkassetm	SG	Link
+successfactors	millikenco	US	Milliken & Company
+successfactors	mlnlyckehe	-	Mölnlycke Health Care
+successfactors	mondiag	-	Mondi AG
+successfactors	nomurahold	US	Nomura Holdings, inc.
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	OLAMP1	-	OLAM INTERNATIONAL LTD
+successfactors	opportunities.lamresearch.com	-	Lam Research
+successfactors	Orior	-	Orior
+successfactors	seagatecareers	-	Seagate Technology, LLC
+successfactors	site-3ws21a.biomerieux.com	FR	BIOMERIEUX SA
+successfactors	SMBC	SG	Sumitomo Mitsui Banking Corporation
+successfactors	sspfinanci	-	SSP- The food travel experts
+successfactors	tcctechnolP1	-	T.C.C. Technology Co., Ltd.
+successfactors	vgpholding	US	Valvoline Global
+successfactors	volkswagenP20	-	Scania
+successfactors	VWAGLPPROD10	-	Volkswagen AG
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
+successfactors	www.nuhscareers.edu.sg	SG	Integrated Health Information Systems
 teamtailor	accesspartnership	-	Access Partnership
 teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
 teamtailor	adventus	-	Adventus
@@ -582,6 +877,7 @@ teamtailor	cartrackasiacareerpage	-	Cartrack
 teamtailor	doverparkhospice-1726647805	SG	Dover Park Hospice
 teamtailor	evacgroup	-	Evac Group
 teamtailor	fonngroup	-	Fonn Group AS
+teamtailor	gallagher-1742430446	-	Gallagher Group
 teamtailor	globalswitch-	-	Global Switch
 teamtailor	hirschbednerassociates	-	Hirsch Bedner Associates
 teamtailor	hka	US	HKA
@@ -622,7 +918,6 @@ workable	azeus-convene	-	Azeus Convene
 workable	bbgc	-	BBGC
 workable	beame	-	Beame
 workable	botsync-1	-	Botsync
-workable	bw-energy	BR	BW Energy
 workable	cabin	SG	Cabin
 workable	canopy-cloud	SG	Canopy Pte Ltd
 workable	careers	-	Workable
@@ -655,7 +950,6 @@ workable	genetec-inc	CA	Genetec
 workable	gridlines	-	Gridlines
 workable	guess-europe-sagl	-	Guess Europe Sagl
 workable	happy-hour-games	SG	Happy Hour Games
-workable	hextrust	-	Hex Trust
 workable	high-street-resources	AE	High Street Resources
 workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
 workable	hudabeauty	AE	Huda Beauty
@@ -665,15 +959,15 @@ workable	iglooinsure	VN	Igloo
 workable	infosys-singaporeand-australia	SG	Infosys Singapore & Australia
 workable	insidersecurity	MY	InsiderSecurity
 workable	intellecthq	-	Intellect
+workable	interocean	GB	Interocean
 workable	interpath-advisory	-	Interpath Advisory
-workable	intertek	-	Intertek
+workable	ipid	MY	IPID
 workable	javelin-global-commodities	-	Javelin Global Commodities
 workable	keywords-intl1	-	Keywords Studios
 workable	ksisters	SG	Ksisters
 workable	lotte-travel-retail-singapore	SG	LOTTE Travel Retail Singapore
 workable	lovebonito	-	Love, Bonito
-workable	lrn-corporation	IN	LRN Corporation
-workable	luxasia	-	LUXASIA
+workable	luxasia	MY	LUXASIA
 workable	maker-lab	-	Maker Lab
 workable	moomoo	-	moomoo
 workable	morrow-health	SG	MORROW & MORROW Medical
@@ -716,3 +1010,64 @@ workable	xtremax-pte-ltd	SG	Xtremax Pte. Ltd.
 workable	youtapcareers	-	Youtap Limited
 workable	youtrip	SG	YouTrip
 workable	zhejiang-dingli-machinery-co-dot-ltd	-	Zhejiang Dingli Machinery Co.,ltd
+zoho	amicustalent.zohorecruit.com	US	Amicus Talent Group
+zoho	anderson-global.zohorecruit.com	-	Anderson Global
+zoho	ascelaadvisors.zohorecruit.in	IN	ASCELA Management Consultancies LLC
+zoho	attoforce.zohorecruit.com	IN	Attoforce
+zoho	aven-sys-sg.zohorecruit.com	SG	Avensys Consulting Pte Ltd
+zoho	bata.zohorecruit.com	SG	bata
+zoho	biomedglobal.zohorecruit.com	MY	Biomed Global
+zoho	biotech.zohorecruit.com%2Fcareers	-	PSC Biotech
+zoho	cakedefi.zohorecruit.com	SG	Cake DeFi
+zoho	careersinternational.zohorecruit.com	AE	careersinternational
+zoho	cedar-consulting.zohorecruit.com	IN	Cedar Group
+zoho	comaeaconsulting.zohorecruit.com	-	Comaea Consulting
+zoho	cubepayment.zohorecruit.com	SG	CubePay
+zoho	culturevitale.zohorecruit.eu	-	Culture Vitale
+zoho	cyberrecruitz.zohorecruit.com	SG	CYBER RECRUITZ (PTE. LTD.)
+zoho	easmed.zohorecruit.com	-	EASMED PTE LTD
+zoho	ennovatez.zohorecruit.com	SG	Ennovatez Pte Ltd
+zoho	evorecruit.zohorecruit.eu	GB	Evo Search & Selection
+zoho	ezecloudconsulting.zohorecruit.in	IN	Cloud EZE Private Limited
+zoho	fcs-careers.zohorecruit.com	SG	FCS Careers Pte Ltd
+zoho	flexrecruitment.zohorecruit.com	HK	Flex
+zoho	flintex.zohorecruit.com	SG	Flintex Consulting Pte Ltd
+zoho	freightinvestorservices.zohorecruit.eu	-	FREIGHT INVESTOR SERVICES
+zoho	gia.zohorecruit.com	SG	General Insurance Association of Singapore
+zoho	goldzonecenter.zohorecruit.com	SG	goldzonecenter
+zoho	ins-globalconsulting.zohorecruit.com%2FCareers-external-positions	-	ins-globalconsulting
+zoho	inspirext.zohorecruit.eu	IN	InspireXT Consulting
+zoho	internalconsulting.zohorecruit.com	AU	Internal Consulting Group
+zoho	jaga.zohorecruit.com	SG	Jaga-Me
+zoho	leomarshell.zohorecruit.com	SG	Leo Marshell Agency
+zoho	lithan.zohorecruit.com	SG	EduCLaaS
+zoho	lynceus-partners.zohorecruit.eu	-	Lynceus Partners
+zoho	manningglobal.zohorecruit.eu	-	Manning Global
+zoho	mci.zohorecruit.com	SG	MCI Career Services
+zoho	minfytech.zohorecruit.com	IN	Minfy Technologies Private Limited
+zoho	mvc-resources.zohorecruit.com%2Fcareers	MY	MVC Resources
+zoho	myfindoc.zohorecruit.com	IN	Findoc Investmart Private Ltd
+zoho	nexuscorp.zohorecruit.com%2Fcareers	JP	Nexus Corporation
+zoho	nhrms.zohorecruit.in	IN	N Human Resources & Management Systems
+zoho	nrisg.zohorecruit.com	SG	Nomura Research Institute Singapore Pte Ltd
+zoho	nucleussoftware.zohorecruit.in	-	nucleussoftware
+zoho	onebyzero.zohorecruit.com	-	OnebyZero Pte Ltd.
+zoho	peoplecentral.zohorecruit.com	IN	A&B Group of Companies
+zoho	quesscorp.zohorecruit.com	SG	Quess Corp
+zoho	recruiters.zohorecruit.com	MY	Agensi Pekerjaan Executive Recruiters Sdn Bhd
+zoho	rmgtalent.zohorecruit.com	-	RMG Talent
+zoho	schultegroup.zohorecruit.eu	SG	Schulte Group
+zoho	scicollege.zohorecruit.com	SG	Singapore College of Insurance
+zoho	siscojobs.zohorecruit.com	-	Sisco Jobs
+zoho	slash.zohorecruit.com	SG	Slash Digital
+zoho	stationsatcom.zohorecruit.com	IN	Station Satcom
+zoho	talent-merge.zohorecruit.com	SG	Talent-Merge Pte Ltd
+zoho	technopals.zohorecruit.com	SG	Technopals Pte.Ltd.
+zoho	thinkbridge.zohorecruit.in%2Fcareers	IN	thinkbridge
+zoho	turtle-tortoise.zohorecruit.com	SG	Live Turtle Museum (Singapore) Pte. Ltd.
+zoho	uniconnect.zohorecruit.com	SG	Uni Connect Pte Ltd
+zoho	wegotthis.zohorecruit.com	SG	We Got This Pte Ltd
+zoho	wiselywise.zohorecruit.com	IN	WiselyWise Pte. Ltd.
+zoho	wsqr.zohorecruit.eu	SG	WSQR Lifestyle UG
+zoho	ydtechnologysolutions.zohorecruit.com	-	YDTS Global
+zoho	ymgit.zohorecruit.com	SG	YM Global Technologies

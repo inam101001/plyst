@@ -8,10 +8,18 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	alliedgold	CI	Allied Gold Corp
+bamboohr	binghamacademy	ET	Bingham Academy
+bamboohr	fika	UG	fika
+bamboohr	pula	-	pula
+bamboohr	renewcapital	-	Renew Capital
+bamboohr	sankuphc	TZ	Sanku-PHC
+bamboohr	solidaridadnetworkeca	-	Solidaridad East & Central Africa
+bamboohr	triggerise	-	triggerise
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
@@ -41,7 +49,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -54,6 +61,8 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	lastmilehealth	ET	Last Mile Health
+keka	athenainfonomics	IN	ATHENA INFONOMICS
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -63,10 +72,31 @@ manatal	ataraxismgmt	-	Ataraxis
 manatal	m365connect	-	M365Connect
 manatal	the-team-builders	AE	The Team Builders
 personio	zoologisch	-	Zoologische Gesellschaft Frankfurt von 1858 e.V.
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	hudsonmanpower	-	Hudson Manpower
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	interpol	FR	Interpol
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	impactinitiatives	-	IMPACT Initiatives
 teamtailor	toppansecurity	-	TOPPAN Security
 workable	ciff	KE	The Children's Investment Fund Foundation
 workable	cuso-international	-	Cuso International
+workable	nutritionintl	-	Nutrition International
 workable	quickteam	-	QuickTeam
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	appzonegroup.zohorecruit.com	NG	Qore Technologies Limited
+zoho	bioversityinternational.zohorecruit.eu	-	Alliance Bioversity & CIAT
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	hfeu.zohorecruit.eu	CY	HFM
+zoho	hst-et.zohorecruit.com	ET	HST Consulting PLC
+zoho	microsave.zohorecruit.in	IN	MicroSave Consulting
+zoho	nilebridgeib.zohorecruit.com	ET	NileBridge Investment Bank
+zoho	panamaxil.zohorecruit.com	IN	Bankai Infotech Pvt Ltd.
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	shugulika.zohorecruit.com	TZ	Shugulika Africa Limited
+zoho	stratostaff.zohorecruit.com	KE	Stratostaff East Africa

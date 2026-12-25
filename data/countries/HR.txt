@@ -16,11 +16,29 @@ ashby	teya	-	Teya
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
 ashby	wonderful	-	Wonderful
+bamboohr	cialdnb	-	CIAL D&B Services Inc
+bamboohr	compinghr	HR	Comping
+bamboohr	decode	HR	DECODE
+bamboohr	eon	HR	E.ON Digital Dialog
+bamboohr	foxnspcee	-	Retailors Poland Sp. z o.o
+bamboohr	jungheinrich	HR	Jungheinrich Business Service Croatia d.o.o.
+bamboohr	ownsolutions	HR	Own Solutions
+bamboohr	tbs	-	tbs
+bamboohr	visagetechnologies	HR	Visage Technologies
+bamboohr	zeuspackaging	-	Zeus Packaging
+breezy	artidis-ag	-	Artidis
+comeet	enlightenergy%2F99.006	-	Enlight
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
+comeet	uppro%2F18.003	-	U.P.PRO
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
@@ -30,7 +48,6 @@ greenhouse	betsson	-	Betsson Group
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	castaigroupinc	-	Cast AI
 greenhouse	catonetworks	-	Cato Networks
@@ -53,6 +70,7 @@ greenhouse	ewor	-	EWOR GmbH
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
 greenhouse	flix	-	Flix
@@ -88,7 +106,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -110,6 +127,9 @@ greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
 greenhouse	zscaler	-	Zscaler
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	soweloconsulting	-	Sowelo Consulting sp. z o.o.
+keka	ultahost	-	UltaHost
 lever	Civitta	-	Civitta
 lever	global-cxm	-	Global Commissioning
 lever	ircagroup	-	Irca Group
@@ -157,15 +177,27 @@ personio	benda	-	Benda Motor Europe
 personio	digacon-software	HR	Digacon Software Solutions
 personio	framos	HR	FRAMOS Technologies d.o.o
 personio	hellermanntyton-gmbh	-	Hellermanntyton
-personio	ibec	-	Ibec
 personio	kb1	DE	Konstruktionsgruppe Bauen AG
 personio	netpresenter	-	Netpresenter
 personio	reev	DE	reev.jobs.personio.com
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	sungrow-emea	-	Sungrow Europe
 personio	trusteq-gmbh	DE	TRUSTEQ
 personio	wera-werkzeuge	-	Wera Werkzeuge GmbH
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+phenom	jobs.bureauveritas.com%2Fgb%2Fen	-	Bureau Veritas
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	talents.hikma.com%2Fus%2Fen	-	Hikma
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	frasers-group	US	Frasers Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	afsgroup	NL	AFS Group B.V.
 recruitee	ballysintralotsa	-	BALLY’S INTRALOT SA
 recruitee	cbsconsulting	DE	cbs Corporate Business Solutions GmbH
@@ -174,6 +206,23 @@ recruitee	konectateamforcocacola	GB	Konecta Digital and SL&E Team for Coca-Cola
 recruitee	marktlink	NL	Marktlink
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	tomsoft	HR	Tomsoft d.o.o.
+successfactors	amrest	PL	AmRest
+successfactors	apply	US	IAV GmbH
+successfactors	bmtinterna	-	Bmt International
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	CFlex	-	Constantia Flexibles International GmbH
+successfactors	daikineuro	-	Daikin Europe NV
+successfactors	danfossas	-	Danfoss A/S
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	euamcareers.minorhotels.com	-	MINOR HOTELS EUROPE & AMERICAS SA.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	volkswagenP20	-	Scania
 teamtailor	davidantonijevic	-	Friendly HR
 teamtailor	dechra	-	Dechra
 teamtailor	homeexchange	FR	HomeExchange
@@ -191,3 +240,12 @@ workable	intellecthq	-	Intellect
 workable	job-bridge-global-1	-	Job Bridge Global
 workable	quistor	DE	Broadpin
 workable	reversinglabs	HR	ReversingLabs
+zoho	agenciaocean.zohorecruit.com	US	AGENCIA OCEAN
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	cookingeurope.zohorecruit.eu	-	Cooking Europe
+zoho	hrfabrika.zohorecruit.eu	RS	hrfabrika
+zoho	manningglobal.zohorecruit.eu	-	Manning Global
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

@@ -10,17 +10,26 @@ ashby	prefect	US	Prefect
 ashby	qed-ai	-	QED.ai
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	ahkgroup	-	Alfred H Knight Group
+bamboohr	alliedgold	CI	Allied Gold Corp
+bamboohr	genserenergy	GH	Genser Energy
+bamboohr	kuunda	-	Kuunda
+bamboohr	pula	-	pula
+bamboohr	studely	-	Studely
+bamboohr	wusc	-	wusc
+breezy	djamo	-	Djamo
+breezy	haussmann-group-africa	CI	Haussmann Africa
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	mitrelli%2FF6.008	AO	Mitrelli
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
@@ -40,7 +49,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -55,6 +63,10 @@ greenhouse	wavemm1	-	Wave
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	crossboundary	-	CrossBoundary
+jazzhr	enkoeducation	-	Enko Education
+jazzhr	lapaireglasses	-	Lapaire Group
+jazzhr	mamoru	-	Mamoru
 lever	heetch	CI	Heetch
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
@@ -66,12 +78,34 @@ manatal	ithouse	PT	Egor
 manatal	itproposal	-	Itproposal
 manatal	paytech-nexus-ltd	-	PayTech Nexus Ltd
 manatal	top-notch-consultancy-2	-	Top Notch Consultancy
+phenom	careers.livanova.com%2Fus%2Fen	US	LivaNova
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+pinpoint	indrive	-	inDrive
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	medecinssansfrontiereswaca	CI	Medecins Sans Frontières-WaCA
 recruitee	msf	-	MSF International
 recruitee	mstudio	CI	M-studio
 recruitee	preciamolen	FR	PRECIA MOLEN
 recruitee	pur	-	PUR
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	africandev	CI	African Development Bank
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.jesagroup.com	-	JESA Group Careers
+successfactors	cargill	-	Cargill, Inc.
+successfactors	colas.jobs.hr.cloud.sap	-	COLAS DIGITAL SOLUTIONS GESTION
+successfactors	fmctechno	-	FMC Technologies, Inc.
+successfactors	Hersheys	US	The Hershey Company
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	mondiag	-	Mondi AG
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	OLAMP1	-	OLAM INTERNATIONAL LTD
 teamtailor	brutfrance	FR	Brut. France
 teamtailor	lagardere	FR	Lagardère
 teamtailor	solevo-1695109387	-	SOLEVO
@@ -79,3 +113,17 @@ teamtailor	thais	MA	Thaïs
 workable	afreximbank	EG	Afreximbank
 workable	evidence-action	-	Evidence Action
 workable	optasia	GR	Optasia
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	africaextractivepartners.zohorecruit.com	CI	Africa Extractive Partners
+zoho	bioversityinternational.zohorecruit.eu	-	Alliance Bioversity & CIAT
+zoho	bluepearl.zohorecruit.com	ZA	bluepearl
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	careersinafrica.zohorecruit.eu	-	Careers in Africa
+zoho	cquail.zohorecruit.com	ZA	Copper Quail
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	digbywells.zohorecruit.com	-	Digby Wells Environmental
+zoho	eoconsulting.zohorecruit.com.au	AU	EO Consulting
+zoho	expertiserecruitment.zohorecruit.com	-	Expertise Recruitment
+zoho	infinity-africa.zohorecruit.com	CI	INFINITY AFRICA GROUP
+zoho	motomedia-group.zohorecruit.com	CI	Motomedia Reflomax Limited
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano

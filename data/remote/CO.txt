@@ -76,17 +76,56 @@ ashby	whippy	IE	Whippy
 ashby	wonderful	-	Wonderful
 ashby	worldly	US	Worldly
 ashby	yourhandoff	CO	Handoff
+bamboohr	parser	-	Parser Limited
+breezy	aimpoint-digital	US	Aimpoint Digital
+breezy	auric	-	AURIC
+breezy	converge-cybersecurity-insurance	US	Converge Insurance
+breezy	dalal-mehta-law-llc	-	Dalal & Mehta Law Firm
+breezy	gamebreaking-studios-inc	BR	Gamebreaking Studios
+breezy	gsd-staffing	-	GSD Staffing
+breezy	horizon-premier-staffing	CO	Horizon Premier Staffing
+breezy	inallmedia-llc	SR	In All Media Inc
+breezy	kastech-canada-inc	-	Kastech Software Solutions Group
+breezy	ltg	-	LTG
+breezy	luxdecorcollection	PK	Lux Decor Collection
+breezy	modak-live	CO	Modak Live
+breezy	odisea-cultura	CO	Odisea Cultura | Cultsure
+breezy	prosper-cfo	US	Prosper CFO
+breezy	reach-digital	-	Reach Digital
+breezy	rockcruit	AR	Rockcruit
+breezy	sd-solutions	PL	SD Solutions
+breezy	snappycx	-	SnappyCX
+breezy	sola-wood-flowers	-	Sola Wood Flowers
+breezy	storage-scholars	US	Storage Scholars
+breezy	talentuch	-	Talentuch
+breezy	tekton-labs	-	Tekton Labs
+breezy	urrly	US	Urrly
+breezy	vald	-	VALD
+breezy	vert-environmental	-	Vert Environmental
+breezy	virtual-construction-assistants	PH	Virtual Construction Assistants
+breezy	yiyienglish	-	YiYiEnglish
+comeet	cobaltotalent%2F9A.00E	MX	Cobalto Talent
+comeet	finch%2FDA.004	-	Finch
+comeet	guesty%2F10.000	-	Guesty
+comeet	halon%2FB5.00E	US	Halon
+comeet	hyperguest%2F09.00B	-	HyperGuest
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	papayaglobal%2F16.005	-	Papaya Global
+comeet	resolvglobal%2FBA.006	MX	Resolv.Global
+comeet	tripleten%2F98.008	-	TripleTen
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	acklenavenue	-	Acklen Avenue
 greenhouse	admios	-	Admios Jobs
 greenhouse	affinipay1	-	8am
 greenhouse	agency	-	Invisible Agency
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphalion	CO	Alphalion
 greenhouse	altisales	-	AltiSales
 greenhouse	amplemarket	US	Amplemarket
+greenhouse	auviknetworks	CA	Auvik Networks
 greenhouse	backblaze	US	Backblaze External Website
 greenhouse	bybit	-	Bybit
+greenhouse	canonical	-	Canonical
 greenhouse	converted	US	Converted Board Dana
 greenhouse	cookunity	US	CookUnity
 greenhouse	cresteo	-	Cresteo
@@ -111,7 +150,6 @@ greenhouse	neuraflash	-	NeuraFlash, Part of Accenture
 greenhouse	nimblegravity	US	Nimble Gravity
 greenhouse	nortal	US	Nortal
 greenhouse	offerup	US	OfferUp
-greenhouse	okx	-	OKX
 greenhouse	ondofinance	US	Ondo Finance
 greenhouse	opswat	-	OPSWAT
 greenhouse	ora	US	Ora
@@ -123,7 +161,7 @@ greenhouse	powerdigitalmarketing	-	Power Digital
 greenhouse	protonai	US	Proton.ai
 greenhouse	qventus	US	Qventus
 greenhouse	realtimeboardglobal	JP	Miro
-greenhouse	robotsandpencils	US	Robots and Pencils
+greenhouse	robotsandpencils	-	Robots and Pencils
 greenhouse	sezzle	-	Sezzle
 greenhouse	sezzleinternships	CO	Sezzle Internships
 greenhouse	sportygroup	-	Sporty Group
@@ -132,7 +170,23 @@ greenhouse	timeleft	-	Timeleft
 greenhouse	twilio	-	Twilio
 greenhouse	twindo	-	Twindo
 greenhouse	valtech	-	Valtech
-greenhouse	zinier	-	Zinier
+gupy	atlas-governance-es	CO	Atlas Governance
+gupy	padtec	BR	Padtec
+gupy	stefaninilatam	-	Stefanini Latam
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	bambooworks	-	Bamboo Works
+jazzhr	bmdigital	-	BM Digital
+jazzhr	bydrec	CO	Bydrec
+jazzhr	codekeeper	-	Codekeeper
+jazzhr	improvado	-	Improvado
+jazzhr	insideouthiring	-	Inside Out Hiring
+jazzhr	kreatolanguagegroupllc	-	Kreato Global
+jazzhr	oneworldglobalservices	US	One World Global Services
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	starlims	-	STARLIMS Corporation
+jazzhr	tbxnet	-	Toolbox OTT
+jazzhr	treatspace	US	Treatspace, Inc.
+jazzhr	zulaykitchen	-	Zulay Kitchen
 lever	airslate	PL	airSlate
 lever	assist-world	ZA	Assist World
 lever	atmosera	US	Atmosera
@@ -145,8 +199,6 @@ lever	ciandt	BR	CI&T
 lever	coderio	AR	Coderio
 lever	coupa	-	Coupa Software, Inc.
 lever	deuna	-	DEUNA
-lever	distro	US	Distro
-lever	Flex	US	Flex
 lever	getwingapp	-	Wing Assistant
 lever	immiland-canada-inc	CA	Immiland Canada Inc.
 lever	jobandtalent	ES	Job&Talent
@@ -162,6 +214,18 @@ lever	tryjeeves	-	Jeeves
 lever	unlimit	-	Unlimit
 lever	weloglobal	-	Welo Global
 lever	yuno	CO	Yuno
+personio	minut	GB	Minut
+personio	trina-solar-1	-	Trina Solar
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	avreklaw	US	Avrek Law
+pinpoint	clever-digital-marketing	CA	Clever Digital Marketing
+pinpoint	imagemaker	CL	Imagemaker
+pinpoint	magic	PH	Magic, Inc
+pinpoint	newfireglobal	-	Newfire Global Partners
+pinpoint	oxfordeconomics	-	Oxford Economics
+pinpoint	rise-collective	US	Rise Collective
+pinpoint	workbetternow	-	WorkBetterNow
 recruitee	aidigital	-	AI Digital
 recruitee	bitfinex	-	Bitfinex
 recruitee	boldteam	CO	Bold
@@ -169,34 +233,33 @@ recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	goodrec	CO	GoodRec
 recruitee	kodland	-	Kodland
-recruitee	novakidschool	GE	Novakid School
 recruitee	primeworks	CO	PrimeWorks
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	tether	-	Tether Operations Limited
 recruitee	theacareer	-	The A Career
+successfactors	jobs.newellbrands.com	US	Newell Brands Inc.
 teamtailor	dolead	US	Dolead
 teamtailor	eerpoland	PL	EER Poland
 teamtailor	growthaccelerationpartners	CO	Growth Acceleration Partners
 teamtailor	inhaus	-	INHAUS
-teamtailor	jadeer2	EG	Jadeer
 teamtailor	keyruscolombia	CO	Keyrus Colombia
 teamtailor	keyrusgroup	-	Keyrus Group
 teamtailor	perceptio	CO	PERCEPTIO S.A.S
 teamtailor	tribebuilders	-	Tribe Wellness
 workable	arpu-telecommunication-services	EG	Arpu Telecommunication Services
 workable	assistant-launch	CO	Assistant Launch
-workable	azumo	AR	Azumo
 workable	blue-stout	-	Blue Stout
 workable	bushand-bush-law-group	US	Bush & Bush Law Group
 workable	carazo-enterprise-sl	-	Carazo Enterprise SL
 workable	clients-blackbox-inc	US	Clients Blackbox, Inc.
 workable	commercial-lending	US	World Business Lenders, LLC
 workable	community-sports-partners	CA	Community Sports Partners
+workable	cooperidge-consulting-firm	US	Cooperidge Consulting Firm
 workable	covergo	-	CoverGo
-workable	crewbloom	PH	CrewBloom
+workable	crewbloom	-	CrewBloom
 workable	cuso-international	-	Cuso International
 workable	dacodes-mx	MX	DaCodes
-workable	devpro	-	Dev.Pro
+workable	devpro	CO	Dev.Pro
 workable	devsu	EC	Devsu
 workable	eandd	PH	Elevate and Delegate
 workable	elvtrcom	-	ELVTR
@@ -215,6 +278,7 @@ workable	itg	GB	Inspired Thinking Group (ITG)
 workable	jove	-	JoVE
 workable	keen	ZA	Keen
 workable	kennyhabetzlaw	US	Kenny Habetz Injury Law
+workable	keywords-intl1	-	Keywords Studios
 workable	lago-1	PH	Lago
 workable	lawnstarter	-	LawnStarter
 workable	lawofficesofsabrinali	-	Law Offices of Sabrina Li
@@ -226,13 +290,13 @@ workable	mydbsync	-	DBSync Inc
 workable	neowork	-	NeoWork
 workable	nuvei	-	Nuvei
 workable	omilia-natural-language-solutions-ua-ltd	-	Omilia
-workable	osa	-	Outsourcing Advantage
+workable	osa	DO	Outsourcing Advantage
 workable	outwork-staffing	CO	Outwork Staffing
 workable	pairedrecruiting	-	Paired
 workable	pavago	-	Pavago
 workable	pearltalent	US	Pearl
 workable	puulse-marketing	CA	Puulse Marketing
-workable	quickteam	-	QuickTeam
+workable	realadvisor	-	RealAdvisor S.A.
 workable	remote-talent-latam	-	Remote Talent LATAM
 workable	righthookdigital	-	Right Hook Digital
 workable	scale-virtually	PH	Scale Virtually
@@ -247,10 +311,12 @@ workable	supportyourapp	-	SupportYourApp
 workable	sweat-pants-agency	-	Sweat Pants Agency
 workable	toloka-ai	US	Mindrift
 workable	tutor-me-education-1	US	Tutor Me Education
-workable	tyk-technologies	-	Tyk Technologies
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	valatam	-	Valatam
+workable	winning-assistants	PH	Winning Assistants
 workable	wisevu	-	Wisevu
 workable	workana-premium	-	Workana
 workable	workstate	CO	Workstate
-workable	zipdev	MX	Zipdev
+workable	zipdev	-	Zipdev
+zoho	ars3pl.zohorecruit.com	-	ARS Logistics
+zoho	xnrsolutions.zohorecruit.com	CO	XnR Solutions

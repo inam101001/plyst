@@ -36,7 +36,7 @@ ashby	fundamental	US	Fundamental
 ashby	glia	-	Glia
 ashby	GR8-TECH	-	GR8_TECH
 ashby	hercules	-	Hercules
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hirehire	GB	hirehire
 ashby	horizon3ai	US	Horizon3 AI
 ashby	HRS	-	HRS
@@ -110,12 +110,28 @@ ashby	wincent	-	Wincent
 ashby	wonderful	-	Wonderful
 ashby	xds	-	XDS
 ashby	yepoda	DE	Yepoda
-greenhouse	541	GB	Form3 (via Otta)
+breezy	adoc-tm	-	Adoc Talent Management
+breezy	clean-air-task-force	BE	Clean Air Task Force
+breezy	deecide	BE	DeeCide
+breezy	landfriend	BE	Landfriend
+breezy	vald	-	VALD
+comeet	capslock%2F59.001	-	CapsLock
+comeet	cyolo%2FF5.005	-	Cyolo
+comeet	eteacher%2FE2.002	-	eTeacher Group
+comeet	halon%2FB5.00E	US	Halon
+comeet	lsports%2F26.002	IL	LSports
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	pentera%2FC5.00D	-	Pentera
+comeet	toka%2F46.00D	IL	Toka
+comeet	upwind%2F49.004	-	Upwind Security
+comeet	utila%2FD9.00F	IL	Utila
+comeet	vega%2FC9.009	US	Vega
+greenhouse	541	-	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axon	US	Axon
@@ -124,6 +140,7 @@ greenhouse	bitmovin	US	Bitmovin
 greenhouse	boosta	UA	Boosta
 greenhouse	bybit	-	Bybit
 greenhouse	calif	US	Calif
+greenhouse	canonical	-	Canonical
 greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
 greenhouse	colabsoftware	US	CoLab Software
@@ -139,7 +156,7 @@ greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fieldwire	US	Fieldwire
 greenhouse	finom	-	Finom
-greenhouse	form3	GB	Form3 - External
+greenhouse	form3	-	Form3 - External
 greenhouse	genscript	US	GenScript/ProBio
 greenhouse	halcyon	US	Halcyon
 greenhouse	highmetric	US	NewRocket
@@ -157,12 +174,15 @@ greenhouse	mozilla	-	Mozilla
 greenhouse	nearai	-	Near AI
 greenhouse	nebius	-	Nebius
 greenhouse	nuitee	-	Nuitée
+greenhouse	ojin	-	Ojin
 greenhouse	okx	-	OKX
 greenhouse	ora	US	Ora
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	pawapay	-	PawaPay
 greenhouse	peakdesign	-	Peak Design
 greenhouse	picarroinc	US	Picarro, Inc
 greenhouse	pingidentity	US	Ping Identity
+greenhouse	probio	US	ProBio
 greenhouse	protonai	US	Proton.ai
 greenhouse	rapidsos	US	RapidSOS
 greenhouse	remotepeople	-	Remote People
@@ -186,12 +206,17 @@ greenhouse	tulip	US	Tulip Interfaces
 greenhouse	twindo	-	Twindo
 greenhouse	vaynermedia	-	VaynerMedia LLC
 greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	vgw-eu	PL	VGW EU
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	wrike	-	Wrike
 greenhouse	zencoder	-	Zencoder
 greenhouse	zenrows	-	Zenrows
 greenhouse	zscaler	-	Zscaler
+jazzhr	cogstate	-	Cogstate
+jazzhr	eyelit	BE	Eyelit Technologies
+jazzhr	foodchainidgroupinc	IN	FoodChain ID Group, Inc
+jazzhr	ruhrpumpen	-	Ruhrpumpen, Inc.
 lever	apryse	-	Apryse
 lever	ChamberofProgress	US	Chamber of Progress
 lever	penumbrainc	US	Penumbra
@@ -206,10 +231,24 @@ personio	deck13	-	DECK 13 Interactive GmbH
 personio	desotec	BE	desotec.jobs.personio.com
 personio	ja-solar	CZ	JA Solar GmbH
 personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
-personio	polytech-health-aesthetics-gmbh	-	POLYTECH Health & Aesthetics GmbH
+personio	polytech-health-aesthetics-gmbh	DE	POLYTECH Health & Aesthetics GmbH
 personio	qivalis-eu	DE	Qivalis
 personio	teamative	DE	teamative Germany GmbH
 personio	timefold	BE	Timefold, where scheduling optimization made easy
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	careers.versuni.com%2Fgb%2Fen	-	Versuni
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	dmchealthcare	GB	DMC Healthcare
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	meliore	-	Meliore Foundation (FUP)
+pinpoint	nccgroup	-	NCC Group
+pinpoint	pandadoc	US	PandaDoc
+pinpoint	scandiweb	-	scandiweb
+pinpoint	teaminternet	PL	Team Internet
+pinpoint	upway	DE	Upway
 recruitee	advancedforcesgroup	NL	Advanced Forces Group
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	allstars	-	All-Stars
@@ -253,6 +292,8 @@ recruitee	tether	-	Tether Operations Limited
 recruitee	tgs	-	TransPerfect
 recruitee	vandervalkluxembourg	BE	Van der Valk Hotel Luxembourg
 recruitee	victussales	BE	Victus Sales
+successfactors	kuritaeuro	US	Kurita Europe GmbH
+successfactors	opportunities.lamresearch.com	-	Lam Research
 teamtailor	ebujobs	CH	EBU
 teamtailor	eerpoland	PL	EER Poland
 teamtailor	epicompany	DE	Epi Company
@@ -291,3 +332,7 @@ workable	next-job-abroad	-	Next Job Abroad
 workable	reach-europe	FR	REACH
 workable	soda-data-nv	-	Soda Data
 workable	volga-partners	-	Volga Partners
+zoho	bundl.zohorecruit.com	BE	Bundl BV
+zoho	crimsonheightsbh.zohorecruit.com	US	Crimson Heights Behavioral Health
+zoho	next-link.zohorecruit.eu%2Fcareers	BE	Next-Link
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

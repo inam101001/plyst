@@ -1,6 +1,12 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	brydens	-	The Brydens Group
+bamboohr	goanswer	BZ	Go Answer
+bamboohr	growresources	LC	Grow Resources
+bamboohr	interlinc	-	Interlinc
+bamboohr	itel	JM	itel
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+jazzhr	automotiveart	LC	Automotive Art
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	affinity-travels	US	Affinity Travels
 manatal	assetara-limited	-	Assetara Limited
@@ -15,3 +21,4 @@ manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	rudybtravel	US	Rudybtravel
 manatal	sweet-carolina-travels	-	Sweet Carolina Travels
 manatal	thehivecareers	-	thehivecareers.co
+successfactors	careers	-	Associated British Ports P

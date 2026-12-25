@@ -14,10 +14,19 @@ ashby	rain	US	Rain
 ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	icmp	VN	icmp
+bamboohr	klix	BA	KLIX d.o.o.
+bamboohr	mediastream	BA	MediaStream
+bamboohr	rolla	BA	Rolla
+bamboohr	rubicon	BA	rubicon
+breezy	alem-sistem	BA	ALEM Sistem
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -25,7 +34,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
@@ -33,7 +41,7 @@ greenhouse	cognite	-	Cognite - AI for Industry
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	constructorknowledg	-	Constructor Knowledge
 greenhouse	coreweaveu	-	CoreWeave Europe
-greenhouse	deepintent	IN	DeepIntent
+greenhouse	deepintent	US	DeepIntent
 greenhouse	e2openllc	-	e2open
 greenhouse	easyship	-	Easyship
 greenhouse	edb	-	EDB
@@ -46,6 +54,7 @@ greenhouse	fgsglobal	-	FGS Global
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
 greenhouse	genomenoninc	BA	Genomenon
 greenhouse	genscript	US	GenScript/ProBio
+greenhouse	getnet	-	Getnet
 greenhouse	goodman	-	Goodman
 greenhouse	gradle	-	Gradle Technologies
 greenhouse	greynoiseintelligence	US	GreyNoise Intelligence
@@ -75,7 +84,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -91,6 +99,14 @@ greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wpp	-	WPP
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	osw	-	OneSpaWorld
+jazzhr	scenicglobal	US	scenicglobal
+keka	bahrainbus	BA	BPTC
+keka	daralshifa	BA	Dar al Shifa Medical Centre
+keka	dcx	-	BitOasis
+keka	protectol	IN	Protectol Health
+keka	ultahost	-	UltaHost
 lever	Civitta	-	Civitta
 lever	global-cxm	-	Global Commissioning
 lever	ircagroup	-	Irca Group
@@ -118,17 +134,36 @@ manatal	the-clean-network	GB	The Clean Network
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
 personio	filewave-europe-gmbh	CH	X-Development d.o.o
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	stiftung-schueler-helfen-leben	DE	Stiftung Schueler Helfen Leben
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	saltsquare	BA	SaltSquare
 recruitee	zira	BA	Zira
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	erstegroup-careers	-	Erste Group
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	mahleinter	-	MAHLE International GmbH
+successfactors	VWAGLPPROD10	-	Volkswagen AG
 teamtailor	aebr	-	Interreg Volunteer Youth (IVY)
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	huaweidusseldorf-1719303222	-	Huawei Europe
 teamtailor	silverspin	-	Silverspin
 workable	atlantbh	BA	Atlantbh
 workable	cxg	-	CXG
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	maxbet.zohorecruit.eu	BA	Max Bet
+zoho	peoplique.zohorecruit.com	-	Holistique Training
+zoho	sharpbhglobal.zohorecruit.eu	SA	Sharp BH Global Manpower
+zoho	silverbellgroup.zohorecruit.eu	RS	Silver Bell Group
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group

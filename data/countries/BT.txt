@@ -1,7 +1,10 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+breezy	bitdeer	US	Bitdeer Technologies Group
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
 manatal	career-land-center-2	-	Career Land Center
+pinpoint	mountainwarehouse	-	Mountain Warehouse
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	jobs.leo-pharma.com	-	LEO Pharma

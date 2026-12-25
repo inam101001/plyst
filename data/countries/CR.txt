@@ -6,8 +6,19 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
+bamboohr	dfx5hq	-	DFX5
+bamboohr	establishmentlabs	CR	Establishment Labs
+bamboohr	exsquared	CR	EX Squared
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	hangar	MU	Hangar Worldwide
+bamboohr	sseguras	CR	Soluciones Seguras
+bamboohr	strategichrsolutions	CR	Strategic HR Solutions
+breezy	bildtek	CR	BILDTEK
+breezy	inteldot	PR	Inteldot
+breezy	orange-talent-group	GT	ORANGE TALENT GROUP
+breezy	s-b-technical-products	CR	Hultec Group
+breezy	ssg-cr	CR	Support Services Group
 greenhouse	admios	-	Admios Jobs
 greenhouse	agency	-	Invisible Agency
 greenhouse	ajtutoring	US	AJ Tutoring
@@ -15,7 +26,6 @@ greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
 greenhouse	bluelinkwireless	US	Blue Link Wireless an Authorized Retailer of AT&T
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	clara	-	Clara
 greenhouse	cleartelligence	US	Cleartelligence
@@ -33,6 +43,7 @@ greenhouse	encora10	-	Encora
 greenhouse	energyexemplarllc	IN	Energy Exemplar
 greenhouse	eso	US	ESO
 greenhouse	factored	-	Factored
+greenhouse	frontierdermatologystaffcareers	-	Frontier Dermatology Staff
 greenhouse	futurhealth	US	Futurhealth
 greenhouse	greenlightconsulting	CA	Greenlight Consulting
 greenhouse	hark	CR	Hark
@@ -53,7 +64,6 @@ greenhouse	lumimeds	US	Lumimeds
 greenhouse	map	-	VML MAP
 greenhouse	mejuri	US	Mejuri
 greenhouse	micasnetworks	CR	Micas Networks
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	netskope	-	Netskope
 greenhouse	nix	UA	N-iX
@@ -102,6 +112,20 @@ greenhouse	yalochatinc	MX	Yalo Inc.
 greenhouse	zenoti	IN	Zenoti
 greenhouse	zscaler	-	Zscaler
 greenhouse	zuora	US	Zuora
+jazzhr	andesglobaltradingllc	US	Andes
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	archetypestrategy	US	The Archetype Strategy
+jazzhr	cambridgeinternationalsystems	US	Cambridge International Systems Inc
+jazzhr	freewayconsulting	-	Freeway Consulting - Summit Partner Salesforce
+jazzhr	freshconsulting	US	Fresh Consulting
+jazzhr	gbmcostaricacompanyid3101003252	-	GBM
+jazzhr	innteciinnovations	-	INNTECI - QUID - BGWI
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	osw	-	OneSpaWorld
+jazzhr	sherwooddesignengineers	US	Sherwood Design Engineers
+jazzhr	smashcr	CR	Smash CR
+jazzhr	viseospain	-	VISEO - Spain
+jazzhr	zealogicsllc	US	Zealogics.com
 lever	activecampaign	-	ActiveCampaign
 lever	aleph	-	Aleph
 lever	freebalance.com	-	FreeBalance
@@ -154,10 +178,59 @@ manatal	travelingmedic	US	Travelingmedic
 manatal	true-adventure-travel	US	True Adventure Travel
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
 personio	atlantica-agrcola-s-a	-	Atlantica AGrcola S A
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.newmont.com%2Fus%2Fen	-	Newmont
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	indrive	-	inDrive
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	zevohealth	-	Zevo Health
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	hiring	-	Recruitment
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	tgs	-	TransPerfect
+successfactors	asesoradee	-	GRUMA
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	Bombardier	CA	Bombardier Inc.
+successfactors	bournsinc	-	Bourns
+successfactors	careers	-	Associated British Ports P
+successfactors	careers-inc	-	NTT DATA, Inc.
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	cargill	-	Cargill, Inc.
+successfactors	carrera.sonda.com	-	SONDA S.A.
+successfactors	DENTSPLY	NA	Dentsply Sirona, Inc
+successfactors	empleos.grupoq.com	-	Grupo Q El Salvador, S.A. de C.V.
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.bcdtravel.com	-	BCD Travel Services B.V.
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	jobs.iadb.org	US	Inter-American Development Bank
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	oportunidades.grupodokka.com	CR	Grupo Cuestamoras
+successfactors	RCHLATpr	-	RICOH Latin America
 teamtailor	videndumproductionsolutions	US	Videndum
 workable	answerhero	US	AnswerHero
 workable	cxg	-	CXG
@@ -166,3 +239,23 @@ workable	marathon-talent	CO	Marathon Talent
 workable	nextern	CR	Nextern
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	utopia-life-worth-living	-	Utopia
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	antit.zohorecruit.com	CR	Antit Mobile Development Company
+zoho	bayappsinc.zohorecruit.com	-	BayApps, Inc.
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	centriz.zohorecruit.com	CR	centriz
+zoho	costaricaporsiempre.zohorecruit.com	CR	Asociación Costa Rica por Siempre
+zoho	empleate.zohorecruit.com	CR	M. Express CR
+zoho	fidelisllc.zohorecruit.com	PR	FiDelis Solutions
+zoho	fusionetcorp.zohorecruit.com	CR	fusionetcorp
+zoho	intensa.zohorecruit.com	CR	Intensa
+zoho	logosoftla.zohorecruit.com	-	Logosoft
+zoho	metaresourcesgroup.zohorecruit.com	-	Meta Resources Group
+zoho	osctopsolutionsgroup.zohorecruit.com	CO	OSC Top Solutions Group
+zoho	otsi-global.zohorecruit.com	IN	otsi-global
+zoho	ozapato.zohorecruit.com	PA	OZAPATO
+zoho	pecb.zohorecruit.com	XK	pecb
+zoho	qapot.zohorecruit.com	CR	CGV
+zoho	rumzer.zohorecruit.com	MX	rumzer.com
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	talentboostercr.zohorecruit.com	CR	Talent Booster Costa Rica

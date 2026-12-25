@@ -1,6 +1,10 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	reteam	-	Reteam
+bamboohr	latromanagedservices	AF	LATRO Managed Services
+bamboohr	skywalker	US	Skywalker Enterprises
+breezy	boxtro	US	Boxtro LLP 123
+keka	anubhutiorganization	IN	Anubhuti Samiti
 manatal	assetara-limited	-	Assetara Limited
 manatal	caliberly	AE	Caliberly
 manatal	professional-employers-pvt-ltd	AF	Professional Employers Pvt Ltd
@@ -8,5 +12,9 @@ manatal	sflinternational	-	Shelter For Life International
 personio	war-child-alliance	-	War Child Alliance
 recruitee	diuna5	PL	harkonnen
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	ICRCPROD	-	International Committee of the Red Cross
 teamtailor	impactinitiatives	-	IMPACT Initiatives
 workable	hi-jobs	-	Handicap International
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	capaxrecruitment.zohorecruit.com	DK	Capax Recruitment
+zoho	pfc-group.zohorecruit.eu	-	PFC Group

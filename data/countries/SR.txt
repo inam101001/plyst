@@ -1,5 +1,6 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	fdrmetals	SR	Founders Metals Inc
 greenhouse	agency	-	Invisible Agency
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 lever	tsmg	-	TSMG
@@ -10,6 +11,8 @@ manatal	cbtalents-10	-	Velenosi&Meredith
 manatal	iperform-suriname-nv	SR	iPerform Suriname NV
 manatal	telus-international	-	Telus International
 manatal	thehivecareers	-	thehivecareers.co
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	jobs.newmont.com%2Fus%2Fen	-	Newmont
 recruitee	change	NL	Change
 recruitee	customconnect	-	Custom Connect
 recruitee	globalsupportcompanybv	SR	Global Support Company
@@ -19,5 +22,10 @@ recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	rosebelgoldmines	SR	Rosebel Gold Mines N.V.
 recruitee	teleperformance	SR	Teleperformance Benelux & Surinam
 recruitee	werkeninsuriname	SR	Werken in Suriname
+successfactors	careers	-	Associated British Ports P
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	veog-1741097303	-	VINCI Energies Oil & Gas
 workable	enermech	-	EnerMech
+zoho	hcmsnv.zohorecruit.com	SR	HCMS N.V.
+zoho	srssu.zohorecruit.com	SR	Humus Recruitment N.V.

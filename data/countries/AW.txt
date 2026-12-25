@@ -1,6 +1,8 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	glm	-	GomezLee Marketing
 greenhouse	agency	-	Invisible Agency
+jazzhr	bucuti	AW	Bucuti & Tara Beach Resort
 lever	tsmg	-	TSMG
 manatal	affinity-travels	US	Affinity Travels
 manatal	assetara-limited	-	Assetara Limited
@@ -19,6 +21,13 @@ manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+phenom	careers.oshkoshcorp.com%2Fus%2Fen	US	Oshkosh Corporation
+pinpoint	alliancehealthsystem	US	Alliance Health Systems
 recruitee	werkeninsuriname	SR	Werken in Suriname
+successfactors	careers	-	Associated British Ports P
+successfactors	dolcegabba	US	Dolce & Gabbana
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	depalmtoursaruba	AW	DE PALM TOURS ARUBA
 workable	cxg	-	CXG
+zoho	outsourcdpartner.zohorecruit.com	AW	Outsourc'd Partner

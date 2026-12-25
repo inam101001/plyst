@@ -1,4 +1,7 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+breezy	el-live	-	el-live Productions
 manatal	assetara-limited	-	Assetara Limited
 manatal	orca-communications	-	Orca Communications
+successfactors	careers.bic.com	-	BIC
+successfactors	jobsearch	-	Insight Enterprises, Inc.

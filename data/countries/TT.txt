@@ -1,6 +1,18 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	anvil-robotics	-	Anvil Robotics
+bamboohr	brydens	-	The Brydens Group
+bamboohr	caribbeanideas	-	Caribbean Ideas
+bamboohr	cloudcarib	BS	Cloud Carib
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	hadcogroup	TT	Hadco Ltd
+bamboohr	maritimefinancial	TT	Maritime Financial Group
+bamboohr	massyenergy	TT	Massy Energy
+bamboohr	massyfinancegfcltd	TT	Massy Finance GFC Ltd
+bamboohr	massyltd	-	Massy Investment Holding Company
+bamboohr	nh	-	nh
+bamboohr	scl	TT	Sacha Cosmetics
+bamboohr	teleiossystems	-	Teleios Systems Ltd
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	flix	-	Flix
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -21,8 +33,19 @@ manatal	mountainviewtravel99	US	Mountainviewtravel99
 manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+phenom	jobs.rbc.com%2Fca%2Fen	CA	Royal Bank of Canada
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	thecareercentrett	-	The Career Centre
+successfactors	ansamcalli	TT	ANSA McAL Limited
+successfactors	careers.brightstarlottery.com	US	Brightstar Lottery
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobs	-	Aebi Schmidt Group
 workable	enermech	-	EnerMech
 workable	job-bridge-global-1	-	Job Bridge Global
 workable	rentokil-initial	-	Rentokil Initial
+zoho	advensus.zohorecruit.com	TT	Advensus Trinidad
+zoho	incrediblepeople.zohorecruit.com	TT	Incredible People Resources Ltd.
+zoho	ricoteck.zohorecruit.com	TT	RICOTECK Recruitment Services
+zoho	targetsolutionstt.zohorecruit.com	TT	Target Solutions Ltd
+zoho	wonderfulworldltd.zohorecruit.com	TT	Wonderful World Limited
+zoho	yescareerstt.zohorecruit.com	TT	Yes Careers Ltd

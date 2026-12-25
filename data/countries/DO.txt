@@ -6,15 +6,24 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
-ashby	Forward%20Financing	-	Forward Financing
+ashby	Forward%20Financing	US	Forward Financing
 ashby	oden-technologies	US	Oden Technologies
+bamboohr	equiposoventix	DO	Soventix Caribbean S.R.L.
+bamboohr	evopoint	DO	EvoPoint Solutions
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	hrfh	-	hrfh
+bamboohr	insuco	-	Insuco
+bamboohr	itabo	DO	ITABO
+bamboohr	myitcrew	US	My IT Crew
+bamboohr	promed	-	Promed
+breezy	bullfinch	-	Bullfinch Recruitment
+breezy	sourcefit	PH	Sourcefit
+breezy	ssg-dr	DO	Support Services Group
 greenhouse	admios	-	Admios Jobs
 greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
 greenhouse	baltimoreorioles	US	Baltimore Orioles
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	clara	-	Clara
 greenhouse	cleartelligence	US	Cleartelligence
@@ -36,7 +45,6 @@ greenhouse	invgate	-	InvGate
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	nix	UA	N-iX
 greenhouse	nortal	US	Nortal
@@ -44,7 +52,7 @@ greenhouse	nscaleoperationsukltd	US	Nscale
 greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
 greenhouse	ordergroove	US	Ordergroove
 greenhouse	perform-careers	-	Total Performance Consulting
-greenhouse	philliesbaseballoperations	-	Philadelphia Phillies - Baseball Operations
+greenhouse	philliesbaseballoperations	US	Philadelphia Phillies - Baseball Operations
 greenhouse	planitroillc	US	PlanITROI LLC
 greenhouse	plative	CA	Plative
 greenhouse	privateidentity	US	Private Identity
@@ -65,6 +73,17 @@ greenhouse	welearn	-	WeLearn
 greenhouse	wppmedia	-	WPP Media
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+jazzhr	americor	US	Americor
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	aspenmedical	US	Aspen Medical
+jazzhr	gbmcostaricacompanyid3101003252	-	GBM
+jazzhr	hirehoratiocx	DO	Hire Horatio CX
+jazzhr	icpgroup	US	ICP Group
+jazzhr	offbeattravel	DO	Offbeat Travel
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	osw	-	OneSpaWorld
+jazzhr	primejanitorialservice	PR	Prime One
+keka	thoughtfocusinc	IN	globalthoughtfocus
 lever	aleph	-	Aleph
 lever	despegar	-	Despegar
 lever	investorflow	-	InvestorFlow
@@ -111,13 +130,39 @@ manatal	watu-2	DO	Watu
 manatal	we-are-tims	-	We are Tims
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
 manatal	zarego	-	Zarego
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.mccain.com%2Fus%2Fen	-	McCain Foods
+phenom	careers.steris.com%2Ffr%2Ffr	US	STERIS
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
 recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	tgs	-	TransPerfect
+successfactors	ARCACONTAL	-	Arca Continental, S.A.B. de C.V.  P
+successfactors	arjohuntle	-	Arjo
+successfactors	bancopop01	DO	Banco Popular Dominicano
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.kaercher.com	-	Alfred Kärcher SE & Co. KG
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	centrodese	DO	Banco Popular Dominicano
+successfactors	dolcegabba	US	Dolce & Gabbana
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	prodigiosiP	ES	Melia Hotels International
 teamtailor	estelingenieriayobrassa-1721654438	ES	Estel
 teamtailor	qualacompany	-	Quala Internacional
 workable	apt-resources	AE	Apt Resources
 workable	life-academy	-	Life Academy
-workable	one-park-financial	DO	One Park Financial
-workable	osa	-	Outsourcing Advantage
+workable	one-park-financial	-	One Park Financial
+workable	osa	DO	Outsourcing Advantage
 workable	utopia-life-worth-living	-	Utopia
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	allpeopleint.zohorecruit.com	DO	All People Int
+zoho	altice.zohorecruit.com	DO	Altice Dominicana
+zoho	blackbirchgroup.zohorecruit.com	DO	Black Birch Technology Group
+zoho	corebfr.zohorecruit.com	DO	Core BFR
+zoho	fidelisllc.zohorecruit.com	PR	FiDelis Solutions
+zoho	petra-group.zohorecruit.com%2FPetra-Oppotunities	-	Petra Group

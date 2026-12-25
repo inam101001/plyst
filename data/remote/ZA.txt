@@ -42,13 +42,48 @@ ashby	vClusterLabs	US	vCluster Labs
 ashby	verint	-	Verint
 ashby	wetravel	-	WeTravel
 ashby	xero	-	Xero
+bamboohr	deimoscloud	-	Deimos
+bamboohr	fika	UG	fika
+bamboohr	structureit	ZA	Structureit
+breezy	arrcc	ZA	ARRCC
+breezy	atlas-technica	US	Atlas Technica
+breezy	blue-bean-software-207b3997d9d4	ZA	Blue Bean Software
+breezy	bluegrass-technologies-pty-ltd	ZA	Bluegrass Digital
+breezy	development-gateway	ZA	Development Gateway
+breezy	heath-media	ZA	Heath Media
+breezy	hopscotch	ZA	Hopscotch
+breezy	inspired-testing	ZA	Inspired Testing
+breezy	insure-connect-services	ZA	Insure Connect Services
+breezy	lulalend	ZA	Lula
+breezy	luxdecorcollection	PK	Lux Decor Collection
+breezy	mediboost	-	Mediboost
+breezy	saota	ZA	SAOTA
+breezy	savvital	-	Savvital
+breezy	seidor	ZA	SEIDOR
+breezy	storage-scholars	US	Storage Scholars
+breezy	symbionix	ZA	Symbionix
+breezy	telos-media	-	Telos Media
+breezy	thefaculty	ZA	The Faculty
+breezy	trialfacts	ZA	Trialfacts
+breezy	vald	-	VALD
+breezy	vert-environmental	-	Vert Environmental
+breezy	westrocon	ZA	Westrocon
+breezy	wise-pelican-llc	US	Wise Pelican
+breezy	yiyienglish	-	YiYiEnglish
+comeet	comm-it%2F76.008	-	CommIT
+comeet	innovaderm%2F15.003	-	Indero
+comeet	resolvglobal%2FBA.006	MX	Resolv.Global
+comeet	silvalininghr%2FDA.005	-	Silva-Lining HR
+comeet	utila%2FD9.00F	IL	Utila
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	agency	-	Invisible Agency
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alu	RW	ALU
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	beyondtrust	-	BeyondTrust
+greenhouse	canonical	-	Canonical
 greenhouse	consensys	US	Consensys
 greenhouse	customerio	-	Customer.io
 greenhouse	databento	US	Databento
@@ -75,6 +110,15 @@ greenhouse	tulip	US	Tulip Interfaces
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	zenrows	-	Zenrows
+jazzhr	bambooworks	-	Bamboo Works
+jazzhr	busbud	ZA	Busbud
+jazzhr	codekeeper	-	Codekeeper
+jazzhr	colab	-	Colab
+jazzhr	insideouthiring	-	Inside Out Hiring
+jazzhr	learntastic	-	Learntastic
+jazzhr	pomelohq	US	Pomelo
+jazzhr	productiveplayhouse	-	Productive Playhouse
+jazzhr	supportrevolution	GB	Support Revolution
 lever	alimentiv-2	-	Alimentiv
 lever	assist-world	ZA	Assist World
 lever	brafton	-	Brafton
@@ -87,6 +131,13 @@ lever	tsmg	-	TSMG
 lever	viseven	-	Viseven
 lever	weloglobal	-	Welo Global
 personio	smart-pa	GB	SmartPA
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.versuni.com%2Fgb%2Fen	-	Versuni
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	instant-impact	-	Instant Impact
+pinpoint	leadelimination	-	Lead Exposure Elimination Project
+pinpoint	magic	PH	Magic, Inc
+pinpoint	spiralyze	-	Spiralyze
 recruitee	anywhere365	-	AnywhereNow
 recruitee	arealytics	ZA	Arealytics
 recruitee	customconnect	-	Custom Connect
@@ -94,7 +145,6 @@ recruitee	dvtcareers	ZA	DVT
 recruitee	emplyfy	GB	Emplyfy
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	goodwall	-	Goodwall
-recruitee	hypergenllc	-	Hypergen LLC
 recruitee	kodland	-	Kodland
 recruitee	nawirigroup	ZA	NawiriGroup
 recruitee	rebootmonkey	-	RM Staffing B.V.
@@ -124,14 +174,15 @@ workable	azeus-convene	-	Azeus Convene
 workable	boldr-1	-	Boldr
 workable	capitex	-	Capitex
 workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	chaingpt	-	ChainGPT
 workable	covergo	-	CoverGo
 workable	crossbordertalents	-	Cross Border Talents
 workable	d-ploy	-	D-ploy
 workable	d2b-1	PH	D2B
+workable	dentons-europe	-	Dentons
 workable	division50	-	division50
 workable	dotactiv	ZA	DotActiv
 workable	elvtrcom	-	ELVTR
-workable	fairmoney	-	FairMoney
 workable	fioneer	-	SAP Fioneer
 workable	fuku	-	Fuku
 workable	fusiontek	US	FusionTek
@@ -144,17 +195,15 @@ workable	hirehawk	-	HireHawk
 workable	huble	-	Huble
 workable	hustler-marketing	-	Hustler Marketing
 workable	huzzle	-	Huzzle
-workable	impact-clients	-	Impact Clients
 workable	intellecthq	-	Intellect
 workable	ista-2	PH	ISTA Personnel Solutions
 workable	jadeclass-education	CN	Jadeclass Education
-workable	jobrack	-	JobRack
 workable	keen	ZA	Keen
 workable	lbc-mortgage	US	LBC Mortgage
 workable	longdue-games	ZA	Longdue Games
 workable	max-accelerate	-	MaxAccelerate
 workable	mweb-6	ZA	Mweb
-workable	osa	-	Outsourcing Advantage
+workable	osa	DO	Outsourcing Advantage
 workable	pairedrecruiting	-	Paired
 workable	pavago	-	Pavago
 workable	peopleworth	-	peopleworth
@@ -172,6 +221,7 @@ workable	sweat-pants-agency	-	Sweat Pants Agency
 workable	ten-group	-	Ten Group
 workable	the-optimal-group	GB	Optimal Group
 workable	toloka-ai	US	Mindrift
+workable	trivium	-	Trivium
 workable	tydeco	-	TydeCo
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	utopia-life-worth-living	-	Utopia
@@ -179,3 +229,8 @@ workable	valsoft-corp	-	Valsoft Corporation
 workable	virtuestaff	-	VirtueStaff
 workable	virtuhire	ZA	VirtuHire
 workable	weconnectu-2	ZA	WeconnectU
+zoho	centrax.zohorecruit.com	ZA	Centrax Group
+zoho	rmgtalent.zohorecruit.com	-	RMG Talent
+zoho	scalableos.zohorecruit.com	PH	ScalableOS
+zoho	talent-shore.zohorecruit.com	ZA	Talent Shore
+zoho	velle.zohorecruit.com	ZA	LEFA PRIMARY CO-OPERATIVE LIMITED(Velle)

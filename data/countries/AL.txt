@@ -15,9 +15,17 @@ ashby	rain	US	Rain
 ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	engage3	AL	engage3
+bamboohr	oraclelawglobal	-	Oracle Law Global
+breezy	boxtro	US	Boxtro LLP 123
+breezy	revenued-albania	AL	Revenued Albania
+comeet	bulls_media%2FF9.007	-	Bulls Media
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -25,7 +33,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
@@ -74,7 +81,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -92,6 +98,15 @@ greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
+jazzhr	arcancapital	US	ARCAN Capital
+jazzhr	birminghaminternationalforestproductsllc	-	Birmingham International Forest Products, LLC.
+jazzhr	bizaway	ES	BizAway
+jazzhr	healthforce	-	Healthforce
+jazzhr	lyonshrllc	US	Lyons HR, LLC
+jazzhr	osw	-	OneSpaWorld
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	teamsunshineconstructionllc	US	Team Sunshine Construction, LLC
+jazzhr	touchsupport	-	Touch Support
 lever	global-cxm	-	Global Commissioning
 lever	ircagroup	-	Irca Group
 lever	quantco-	US	QuantCo
@@ -121,18 +136,39 @@ manatal	the-talent-hunter-hireme	-	The Talent Hunter
 manatal	vets-hired-2	US	Vets Hired
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
 personio	oppenheim-architecture	-	Oppenheim Architecture
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+pinpoint	americancampus	US	American Campus Communities
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	avedo	DE	Avedo - Eine Marke der Ströer X GmbH
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	prodigiosiP	ES	Melia Hotels International
+successfactors	vodafone	-	Vodafone Procurement Company S.a.r.l.
+successfactors	VWAGLPPROD10	-	Volkswagen AG
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	facilization-1634200931	AL	Facilization
 teamtailor	sdworxgroup	-	SD Worx Group
 teamtailor	sdworxnv	-	SD Worx
 teamtailor	silverspin	-	Silverspin
-workable	apt-resources	AE	Apt Resources
 workable	mellongroup	GR	Mellon Group of Companies
 workable	sihamco	SA	SIHAMCO
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	balfin.zohorecruit.eu	AL	Balfin Shpk
+zoho	balfinconstruction.zohorecruit.eu	AL	balfinconstruction
+zoho	balfindevelopment.zohorecruit.com	AL	Balfin Development
+zoho	balfinrealestate.zohorecruit.eu	AL	balfinrealestate
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	fndcs.zohorecruit.com	-	FNDCS Immigration
+zoho	puneere.zohorecruit.eu	AL	Pune e re
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	tiranabank.zohorecruit.eu	AL	Tirana Bank
+zoho	zeroabsolute.zohorecruit.eu	AL	Zero Absolute

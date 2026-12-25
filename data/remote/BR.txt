@@ -1,6 +1,5 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
-ashby	3y-health	-	3Y Health
 ashby	acentecom	-	Acentecom
 ashby	adjoe	DE	adjoe
 ashby	Agent	MX	Agent
@@ -16,7 +15,7 @@ ashby	articul8	-	Articul8
 ashby	asymmetric.re	-	asymmetric.re
 ashby	atomic-invest	US	Atomic Invest
 ashby	avra	BR	Avra
-ashby	belvo	BR	Belvo
+ashby	belvo	-	Belvo
 ashby	breakmark	-	Breakmark
 ashby	Cambly	-	Cambly
 ashby	canals	US	Canals
@@ -48,6 +47,7 @@ ashby	gridwise	US	Gridwise
 ashby	hamstergarage	US	Hamster Garage
 ashby	happyrobot.ai	US	Happyrobot Inc.
 ashby	harvey	US	Harvey
+ashby	HighlightTA	CA	HighlightTA
 ashby	hopper	-	Hopper
 ashby	hostinger	LT	Hostinger
 ashby	Hubs.is	US	Hubs.is
@@ -57,7 +57,6 @@ ashby	Kite	US	Kite
 ashby	kraken.com	US	Kraken
 ashby	kyra	-	Kyra
 ashby	latamcent	-	LatamCent
-ashby	LeanLayer	-	Lean Layer
 ashby	lemlist	FR	lemlist
 ashby	lilt-production	-	LILT (Production)
 ashby	manychat	-	Manychat, Inc
@@ -132,6 +131,47 @@ ashby	wetravel	-	WeTravel
 ashby	whippy	IE	Whippy
 ashby	Winona	US	Winona
 ashby	withclutch	US	Clutch
+breezy	a-hiringgroup	US	A Hiring Group
+breezy	alphanumeric-systems	-	Alphanumeric Systems
+breezy	auric	-	AURIC
+breezy	coherence-os-inc	-	Coherence OS
+breezy	econdos-sistemas	BR	eCondos Sistemas
+breezy	euler	-	EULER
+breezy	freeeup	US	FreeUp
+breezy	gamebreaking-studios-inc	BR	Gamebreaking Studios
+breezy	hatch-innovations-canada	-	Hatch
+breezy	in-loco	BR	Inloco
+breezy	inallmedia-llc	SR	In All Media Inc
+breezy	jungsoft-io	BR	Jungsoft GmbH
+breezy	lastro	BR	Lastro
+breezy	looqbox	BR	Looqbox
+breezy	onspot	BR	OnSpot Travel Solutions
+breezy	plan-left-llc	-	Plan Left
+breezy	prosper-cfo	US	Prosper CFO
+breezy	reach-digital	-	Reach Digital
+breezy	respond-io	-	Respond.io
+breezy	ruvixx	-	Ruvixx
+breezy	telos-media	-	Telos Media
+breezy	thefaculty	ZA	The Faculty
+breezy	vigil-global	-	TXP
+breezy	yallaplay	AE	YallaPlay
+breezy	yiyienglish	-	YiYiEnglish
+breezy	zero-hash	US	zerohash
+comeet	algosec%2F71.006	-	AlgoSec
+comeet	biocatch%2F03.00E	IL	BioCatch
+comeet	cyera%2F17.008	US	Cyera
+comeet	deepdub%2FE7.00C	BR	Deepdub
+comeet	eteacher%2FE2.002	-	eTeacher Group
+comeet	finch%2FDA.004	-	Finch
+comeet	halon%2FB5.00E	US	Halon
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	nayax%2F13.009	-	Nayax
+comeet	optibus%2FD1.00C	-	Optibus
+comeet	papayaglobal%2F16.005	-	Papaya Global
+comeet	scaleops%2F99.003	IL	ScaleOps
+comeet	thetaray%2F72.00F	-	Thetaray
+comeet	tripleten%2F98.008	-	TripleTen
+comeet	upwind%2F49.004	-	Upwind Security
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	abinbev	BR	AB InBev  | Growth Group
 greenhouse	acklenavenue	-	Acklen Avenue
@@ -139,7 +179,7 @@ greenhouse	admios	-	Admios Jobs
 greenhouse	aestudio	US	AE Studio
 greenhouse	agency	-	Invisible Agency
 greenhouse	airbnb	-	Airbnb
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphalion	CO	Alphalion
 greenhouse	alphasights	-	AlphaSights
 greenhouse	altisales	-	AltiSales
@@ -149,6 +189,7 @@ greenhouse	blip-global	BR	Blip Global
 greenhouse	brandwatch	-	Brandwatch
 greenhouse	bryantparkconsulting	US	Bryant Park Consulting
 greenhouse	bybit	-	Bybit
+greenhouse	canonical	-	Canonical
 greenhouse	chainguard	US	Chainguard
 greenhouse	cision	US	Cision
 greenhouse	coinbase	US	Coinbase
@@ -160,7 +201,7 @@ greenhouse	doitintl	-	DoiT
 greenhouse	dotmatics	-	Dotmatics
 greenhouse	edb	-	EDB
 greenhouse	engine	US	Engine
-greenhouse	ensono	IN	Ensono
+greenhouse	ensono	-	Ensono
 greenhouse	entrupy	IN	Entrupy
 greenhouse	enumerate	US	Enumerate
 greenhouse	freshprints	PH	Fresh Prints
@@ -182,7 +223,7 @@ greenhouse	nimblegravity	US	Nimble Gravity
 greenhouse	nortal	US	Nortal
 greenhouse	okx	-	OKX
 greenhouse	ondofinance	US	Ondo Finance
-greenhouse	openfx	-	OpenFX
+greenhouse	openfx	IN	OpenFX
 greenhouse	opswat	-	OPSWAT
 greenhouse	ora	US	Ora
 greenhouse	particle41llc	IN	Particle41
@@ -204,14 +245,396 @@ greenhouse	twilio	-	Twilio
 greenhouse	twindo	-	Twindo
 greenhouse	valtech	-	Valtech
 greenhouse	wizinc	-	Wiz, Inc.
-greenhouse	zinier	-	Zinier
 greenhouse	zscaler	-	Zscaler
+gupy	2024conf	BR	EMPRESA CONFIDENCIAL
+gupy	4mk	BR	4MK Solutions
+gupy	abcbrasil	BR	Quem somos
+gupy	adama	BR	ADAMA
+gupy	adtail	BR	Adtail | Serviços em Marketing Digital
+gupy	afya	BR	Afya
+gupy	afyamedicina	BR	Carreira Médica na Afya
+gupy	agriness	BR	Agriness
+gupy	aircompany	BR	AIR
+gupy	algar	BR	VEM SER #GENTEALGAR
+gupy	allohafibra	BR	Giga+
+gupy	alpercarreiras	BR	Alper Carreiras
+gupy	alterdata	BR	Alterdata Software
+gupy	ambartech	BR	Ambar Tech
+gupy	ambev	BR	Ambev
+gupy	ambientaly	BR	Ambientaly
+gupy	ame	BR	AME (Amigos Metroviários dos Excepcionais)
+gupy	ancoragroup	BR	Âncora Group
+gupy	aprovadigital	BR	Aprova
+gupy	asaas	BR	Asaas
+gupy	atendimentovivo	BR	Vem Pra Vivo
+gupy	atento	BR	Atento Brasil
+gupy	atentoacredita	BR	Atento Acredita do Primeiro Passo
+gupy	atentodigital	BR	Atento Digital  - Mídias Digitais
+gupy	atentoti	BR	Atento TI
+gupy	ativagr	BR	Ativa GR
+gupy	atlas-governance	BR	Atlas Governance
+gupy	attus	BR	Attus Procuradoria Digital
+gupy	autoavaliar	BR	Auto Avaliar
+gupy	autoforce	BR	AutoForce
+gupy	autoglasslojas	BR	Grupo Autoglass Lojas e Centros de Distribuição
+gupy	autoglasstech	BR	Grupo Autoglass Tech
+gupy	auvpcapital	BR	AUVP
+gupy	avanti	BR	PENSEAVANTI
+gupy	avivacarreiras	BR	Aviva
+gupy	avla	BR	Avla Brasil
+gupy	azzasfashion	BR	AZZAS 2154 FASHION & LIFESTYLE
+gupy	bancorbras	BR	Oportunidades
+gupy	bancosofisa	BR	Vagas Banco Sofisa
+gupy	beepsaude	BR	Beep Saúde
+gupy	befly	BR	BeFly
+gupy	bemoldigital	BR	Bemol Digital
+gupy	bernoullieducacao	BR	Bernoulli Educação
+gupy	bhs	BR	Somos BHS 💚
+gupy	biotropbr	BR	Biotrop
+gupy	bmchyundai	BR	BMC Hyundai
+gupy	c0nf	BR	Empresa confidencial
+gupy	cadastra	BR	Cadastra
+gupy	caju	BR	Caju
+gupy	capemisa	BR	CAPEMISA Seguradora e CAPEMISA Capitalização
+gupy	carreirasomie	BR	Omie
+gupy	carreirasquali	BR	Qualicorp
+gupy	ccee	BR	CCEE
+gupy	cea	BR	C&A Brasil
+gupy	celksistemas	BR	Celk Sistemas
+gupy	centralailos	BR	Central Ailos
+gupy	certsys	BR	Certsys
+gupy	cibra	BR	Cibra
+gupy	ciee	BR	CIEE - Centro de Integração Empresa-Escola
+gupy	cimed	BR	Cimed
+gupy	clicksign	BR	Clicksign
+gupy	cloudplusplus	BR	CPP Digital
+gupy	cmcorp	BR	Grupo CM
+gupy	cmdp	BR	Centro Médico Dom Pedro
+gupy	cnaidiomas	BR	CNA Idiomas
+gupy	codenapp	BR	Code n' App
+gupy	cogna	BR	Cogna Educação
+gupy	comercialeurofarma	BR	Força de Vendas Eurofarma
+gupy	compass	BR	Compass UOL
+gupy	conexacorpoclinico	BR	Conexa Vagas Corpo Clinico
+gupy	conexasaude	BR	CONEXA
+gupy	confitec	BR	Confitec
+gupy	constructin	BR	Construct IN
+gupy	construmarket	BR	Construmarket
+gupy	convenia	BR	Vem ser Convenia! 💚
+gupy	convisoappsec	BR	Conviso Application Security
+gupy	cortex	BR	Cortex
+gupy	craft	BR	Craft Group
+gupy	creditas	BR	Creditas Soluções Financeiras
+gupy	cresolcarreiras	BR	Cresol Oficial
+gupy	cuattro	BR	Cuattro Live & Digital
+gupy	cuponomia	BR	Cuponomia
+gupy	cvccorp	BR	CVC Corp
+gupy	cxpbrasil	BR	CXP Brasil
+gupy	daniel-ip	BR	DANIEL
+gupy	darede	BR	Darede
+gupy	db	BR	DB
+gupy	dedalus	BR	Dedalus Prime
+gupy	deliverit	BR	Deliver IT
+gupy	diversabip	BR	Diversa - BIP Brasil
+gupy	domo	BR	domoinovacao
+gupy	dsbr	BR	Daiichi Sankyo Brasil Farmacêutica
+gupy	dsf-advogados	BR	Dupont Spiller Fadanelli Advogados
+gupy	dunlop	BR	Sumitomo Rubber do Brasil | Dunlop Pneus
+gupy	dwsbrazil	BR	Dentsu World Services Brazil
+gupy	e-deploy	BR	Vagas 3S Checkout
+gupy	ebeg	BR	Grupo EBEG
+gupy	ebs-itservices	BR	Oportunidades EBS-IT
+gupy	ecoadventuretour	BR	ECO ADVENTURE TOUR LTDA
+gupy	edag	BR	EDAG Group
+gupy	edgeuol	BR	Edge.UOL
+gupy	editorapaninibrasil	BR	Editora Panini
+gupy	effecti	BR	Effecti
+gupy	eloware	BR	Eloware Participações
+gupy	emflora	BR	EMFLORA: Cultivando Talentos, Regando Paixões, e Colhendo o Brilho Único de Pessoas Inspiradoras!
+gupy	engiebrasilenergia	BR	ENGIE Brasil
+gupy	estagio-e-trainee-infnet	BR	Instituto Infnet - Venha ser estagiário ou trainee!
+gupy	estante-magica	BR	Estante Mágica
+gupy	estruturametalica	BR	Estrutura Metálica
+gupy	evolua	BR	Evolua
+gupy	evoluservices	BR	Evoluservices Meios de Pagamentos
+gupy	farmaciasaojoao	BR	Farmácias São João
+gupy	fcamara	BR	VENHA SER #SANGUELARANJA 🧡🚀
+gupy	fineasytech	BR	Oportunidade para atuar na Fineasy Tech
+gupy	finx	BR	Finx
+gupy	fittersdecorafit	BR	Fitters Decorafit
+gupy	fluencyacademy	BR	Fluency
+gupy	formulahighticket	BR	Fórmula High Ticket
+gupy	friend	BR	Friend Consulting
+gupy	funcionalhealthtech	BR	Funcional Health Tech
+gupy	futturis	BR	Futturis Tecnologia
+gupy	gaudium	BR	Gaudium
+gupy	gaugecarreiras	BR	Gauge
+gupy	gelatoborelli	BR	Gelato Borelli
+gupy	genesistic	BR	Genesis Monitoramento
+gupy	genial	BR	Genial Investimentos
+gupy	gera	BR	Gera Sales Ecosystem
+gupy	gfpneus	BR	GF Pneus
+gupy	girotech	BR	GIRO.TECH - Tecnologia para originação e distribuição de crédito.
+gupy	globalhitss	BR	Hitss Brasil
+gupy	globo	BR	Globo
+gupy	granado	BR	Granado - Desde 1870
+gupy	gringoezapay	BR	Gringo & Zapay
+gupy	grupo-level	BR	Grupo Level
+gupy	grupo-tlc	BR	https://www.linkedin.com/company/tellescom/
+gupy	grupoboticario	BR	Grupo Boticário
+gupy	grupoitavema	BR	Grupo Itavema
+gupy	grupojcpm	BR	GRUPO JCPM
+gupy	gruporbs	BR	Grupo RBS
+gupy	gruposaltaedu	BR	Grupo Salta Educação
+gupy	gruposbftalentos	BR	Grupo SBF
+gupy	gruposoma	BR	AZZAS 2154 / GRUPO SOMA
+gupy	gruposunojobs	BR	Grupo Suno
+gupy	gruposysmap	BR	Grupo SysMap
+gupy	grupotecnospeed	BR	Grupo TecnoSpeed
+gupy	handtalk	BR	Hand Talk
+gupy	harald	BR	Harald
+gupy	henryschein	BR	Grupo Henry Schein Brasil
+gupy	hyperativa	BR	Hyperativa
+gupy	ibmec	BR	Ibmec
+gupy	icarotech	BR	Icaro Tech
+gupy	ihara	BR	IHARA - Agricultura é a nossa vida
+gupy	inatel	BR	Inatel
+gupy	inbetta	BR	Oportunidades InBetta
+gupy	incentivar	BR	Incentivar
+gupy	inflor	BR	Remsoft INFLOR
+gupy	inmetrics	BR	Vagas Inmetrics
+gupy	institutoeldorado	BR	Instituto de Pesquisas ELDORADO
+gupy	intelipost	BR	Intelipost
+gupy	invillia	BR	Invillia
+gupy	ipedigital	BR	Ipê Digital
+gupy	ipiranga	BR	Ipiranga
+gupy	ishaoc	BR	ISHAOC - Instituto Social Hospital Alemão Oswaldo Cruz
+gupy	jdrel	BR	JDREL
+gupy	jobcenterbrasil	BR	Jobcenter do Brasil
+gupy	jointecnologia	BR	Join | Creative Tech
+gupy	justsolutions	BR	Just Solutions
+gupy	keepsimple	BR	Keep Simple
+gupy	ketchumbr	BR	Ketchum Brasil
+gupy	korp	BR	Korp ERP
+gupy	kryptus	BR	KRYPTUS
+gupy	lbca	BR	LBCA - Lee, Brock, Camargo Advogados
+gupy	ldcelulose	BR	LD Celulose S.A.
+gupy	leega	BR	Leega Consultoria
+gupy	lefosse	BR	Lefosse
+gupy	letras	BR	Letras (letras.mus.br)
+gupy	levesaude	BR	Leve Saúde
+gupy	liv	BR	LIV - Laboratório Inteligência de Vida
+gupy	localiza	BR	Localiza&Co
+gupy	logcomex	BR	Logcomex
+gupy	loglabdigital	BR	Log Lab
+gupy	logothink	BR	Junte-se a Nós! Seja um Logithinker :)
+gupy	magnumtires	BR	Magnum Tires
+gupy	maisaedu	BR	+A Educação
+gupy	maisaedu-tech	BR	+A Educação Tech
+gupy	markup	BR	Mark Up
+gupy	materdei	BR	Hospital Mater Dei S/a
+gupy	medmais	BR	Administração
+gupy	medsenior	BR	MedSênior
+gupy	memed	BR	Memed ativo
+gupy	mendelics	BR	Mendelics
+gupy	mercafacil	BR	Mercafacil
+gupy	mercantil	BR	Faça parte do time Mercantil
+gupy	metodo	BR	Método Grupo
+gupy	michelinconnectedfleet	BR	MICHELIN Connected Fleet
+gupy	mignow	BR	MIGNOW
+gupy	minasverde	BR	GRUPO MINAS VERDE
+gupy	minervafoods	BR	Minerva Foods
+gupy	minervatech	BR	Minerva Foods Tecnologia – Inovação que conecta, tecnologia que transforma.
+gupy	montreal	BR	Montreal | Tecnologia e Inovação
+gupy	motriz	BR	Motriz
+gupy	moveon	BR	Moveon Consulting - Servicos de Consultoria Ltda
+gupy	mtpbrasil	BR	MTP Métodos e Tecnologia – Brasil
+gupy	multitude	BR	Multitude Sistema de Ensino
+gupy	mycon	BR	Mycon
+gupy	nasajon	BR	Nasajon
+gupy	neogridcarreiras	BR	Neogrid Carreiras
+gupy	nexatecnologia	BR	Nexa Vagas
+gupy	nextfit	BR	Next Fit
+gupy	nomus	BR	Nomus
+gupy	novaescola	BR	Associação Nova Escola
+gupy	nubevagasefetivas	BR	Nube - Vagas
+gupy	nucleoengenharia	BR	NÚCLEO ENGENHARIA CONSULTIVA S.A.
+gupy	octagon	BR	Octagon Brasil
+gupy	oddz	BR	ODDZ
+gupy	onesigga	BR	Sigga Technolgies
+gupy	onfly	BR	Novas oportunidades na Onfly!
+gupy	openlabs	BR	Open Labs
+gupy	opusmultipla	BR	OpusMúltipla
+gupy	or	BR	OR
+gupy	oriba	BR	ORIBA
+gupy	ourofinoagro	BR	Vem ser Ourofino Agrociência!
+gupy	paciente360	BR	Paciente 360
+gupy	padtec	BR	Padtec
+gupy	pagaleve	BR	Pagaleve
+gupy	pageoutsourcingbr	BR	Michael Page | Enterprise Solutions 2
+gupy	pagseguro	BR	PagBank
+gupy	parceriasvexpenses	BR	VExpenses
+gupy	pcd	BR	Vagas Exclusivas PcDs Atento
+gupy	petronas	BR	PETRONAS
+gupy	pillar	BR	Trabalhe em um de nossos clientes
+gupy	polinutri	BR	Polinutri
+gupy	portabilis	BR	Portábilis
+gupy	porto	BR	Porto Seguro
+gupy	professor-ecdd	BR	ECDD - Professor na área da Indústria Criativa
+gupy	professor-infnet	BR	Faculdade Infnet - Professor(a) na área de engenharia, tecnologia, dados, marketing ou negócios
+gupy	projedata	BR	Projedata Informática
+gupy	prophixlatam	BR	Prophix Latam
+gupy	prothera	BR	Prothera Tecnologia
+gupy	pucrs	BR	Pontifícia Universidade Católica do Rio Grande do Sul - PUCRS
+gupy	qualidados	BR	Qualidados
+gupy	qualifica	BR	Qualifica
+gupy	qualitydigital	BR	Quality Digital
+gupy	queimadiaria	BR	Queima Diária
+gupy	queroservertem	BR	Vertem
+gupy	randoncorp	BR	Randoncorp
+gupy	recursoshumanos	BR	Vagas Simples Dental
+gupy	redhouse	BR	Red House International School
+gupy	repcomercial	BR	FORÇA DE VENDAS PJ
+gupy	revizia	BR	RevizIA
+gupy	rposolutions	BR	RPO Solutions
+gupy	rubeus	BR	Rubeus
+gupy	saipos	BR	Saipos | Sistema para Restaurante
+gupy	sanchezadv	BR	Sanchez e Sanchez Sociedade de Advogados
+gupy	santahelena	BR	Santa Helena Indústria de Alimentos S/A
+gupy	savvi	BR	Savvi Marketing de Performance
+gupy	seguralta	BR	Seguralta
+gupy	sejadinamo	BR	Dinamo
+gupy	sejaefi	BR	Efí
+gupy	sejaelecnordobrasil	BR	Elecnor do Brasil
+gupy	sejaglobalweb	BR	Globalweb
+gupy	sejagreat	BR	The Great Schools Platform
+gupy	sejagwcloud	BR	GWCloud
+gupy	sejaumrepresentantestine	BR	Stine Sementes
+gupy	shoulder	BR	Shoulder
+gupy	sidi	BR	SiDi
+gupy	sipolatti	BR	Sipolatti
+gupy	sjcc	BR	SJCC
+gupy	skillconsultoria	BR	Skill Consultoria Empresarial
+gupy	smarthis	BR	Smarthis
+gupy	smollan	BR	Smollan Digital Commerce
+gupy	softdesign	BR	SoftDesign
+gupy	softex	BR	Softex
+gupy	softexpert	BR	Carreiras SoftExpert
+gupy	softplan	BR	Softplan
+gupy	softysfalcon	BR	Softys Falcon
+gupy	solveplan	BR	SolvePlan
+gupy	somos	BR	Somos Educação
+gupy	soutocorrea	BR	Souto Correa Advogados
+gupy	spread	BR	Spread Tecnologia
+gupy	ssa	BR	SSA - São Salvador Alimentos
+gupy	starian	BR	Starian
+gupy	stefanini	BR	Stefanini Group
+gupy	stefaninicyber	BR	Stefanini Cyber
+gupy	stormx	BR	Stormx
+gupy	studiosol	BR	STUDIO SOL
+gupy	superafarma	BR	Supera Farma
+gupy	supergasbras	BR	Supergasbras
+gupy	systemic	BR	Systemic Bilingual
+gupy	tailormedia	BR	Tailor Media
+gupy	talentgp	BR	Talent Gestão de Pessoas
+gupy	techne	BR	Techne
+gupy	techsicredi	BR	Sicredi
+gupy	teltecsolutions	BR	Teltec Solutions
+gupy	tfcarreira	BR	🚀 A seleção já está rolando na Track&Field! Vem com a gente?
+gupy	tfcarreiralojas	BR	🚀 A seleção já está rolando na Track&Field! Vem com a gente?
+gupy	time-now	BR	Timenow
+gupy	torrentdobrasil	BR	Torrent do Brasil
+gupy	tozzinifreire	BR	TozziniFreire Advogados
+gupy	trabalhenacontaja	BR	Contajá Contabilidade Online
+gupy	tradetechnology	BR	Trade Technology
+gupy	trakto	BR	Trakto
+gupy	trescon	BR	3CON | IT & Digital
+gupy	ultragazenergia	BR	Ultragaz Energia
+gupy	unicredbr	BR	Unicred
+gupy	unidas	BR	Unidas
+gupy	unimedvaledosinos	BR	Unimed Vale do Sinos/RS
+gupy	universalsolucoesautomotivas	BR	Grupo Universal Soluções Automotivas
+gupy	vagas-homolog-kon	BR	Homologação - Vagas
+gupy	vagas-infnet	BR	Instituto Infnet - venha fazer parte da equipe!
+gupy	vagasafirmativaspcd	BR	Vagas Afirmativas PcD | Cadastra
+gupy	vagasahi	BR	Atlantica Hospitality International
+gupy	vagasbrasiltecpar	BR	evo
+gupy	vagascomercial	BR	Representante Comercial PJ - EBEG Embalagens
+gupy	vagasconfi	BR	VAGAS CONFIDENCIAIS
+gupy	vagasfarmax	BR	Grupo Farmax
+gupy	vagasgrupofit	BR	Grupo FIT - Oportunidades
+gupy	vagasituran	BR	Ituran Brasil
+gupy	vagasrepresentantecomercial	BR	Representante Comercial PJ - Grupo Brinox
+gupy	vagasstefanini	BR	ADMINISTRADOR DE REDES
+gupy	vagasultragaz	BR	Ultragaz
+gupy	vagaswbrain	BR	wBrain
+gupy	valesaude	BR	Vale Saúde
+gupy	vbalimentos	BR	VB Alimentos
+gupy	vemfazerpartedoinpev	BR	inpEV
+gupy	vemparabombril	BR	Vem ser Bombril
+gupy	vemprabcc	BR	BrasilCenter Comunicações
+gupy	vemprabip	BR	BIP Brasil
+gupy	vempraestacio	BR	Estácio
+gupy	vempralanlink	BR	Lanlink Informática
+gupy	vempralibbs	BR	Libbs Farmacêutica
+gupy	vempranexdom	BR	Nexdom Healthtech
+gupy	vemprapixeon	BR	Vem Pra Pixeon
+gupy	vempraponta	BR	Ponta>
+gupy	vempraquod	BR	Quod
+gupy	vemprasofist	BR	Sofist
+gupy	vemprotime	BR	TIM Brasil
+gupy	vemseralvorada	BR	Alvorada Produtos Agropecuários
+gupy	vemserblue3	BR	Blue3 Investimentos
+gupy	vemserfreto	BR	Vem ser Freto
+gupy	vemsergran	BR	Gran
+gupy	vemsergrupoolx	BR	Grupo OLX
+gupy	vemsertahto	BR	Tahto - Staff e Executivo #VemSerTahto
+gupy	vemserunifique	BR	Unifique Telecomunicações
+gupy	verity	BR	#sejaveriter
+gupy	vetta	BR	Vetta Tecnologia
+gupy	vexpenses	BR	VExpenses
+gupy	viacerta	BR	Viacerta Financeira
+gupy	viadeacesso	BR	Via de Acesso
+gupy	viaflow	BR	Viaflow | Work Smarter, Not Harder
+gupy	viasoft	BR	VIASOFT
+gupy	viceri-vagas	BR	Viceri SEIDOR
+gupy	vinci-energies	BR	VINCI Energies e suas marcas de atuação: Actemium, Axians e Omexom
+gupy	visto	BR	Visto Tecnologia
+gupy	vistrabrazil	BR	Vistra
+gupy	vitalwork	BR	Nossas vagas
+gupy	vitrio	BR	Trabalhe na Vitrio
+gupy	vivo	BR	Vem Pra Vivo
+gupy	vivodigital	BR	Vivo Digital
+gupy	vivodiversidade	BR	Vivo Diversidade
+gupy	vivovita	BR	Vivo Vita
+gupy	voeazul	BR	Azul Linhas Aéreas Brasileiras
+gupy	voltz	BR	Voltz, a Fintech da Energisa
+gupy	vtal	BR	V.tal | o futuro passa por aqui
+gupy	vyttra	BR	Vyttra
+gupy	waycarbon	BR	WayCarbon
+gupy	werecruiter	BR	Recrutamento para área de tecnologia com Fit Cultural e Aderência Técnica.
+gupy	wilsonsons	BR	Wilson Sons
+gupy	workontime	BR	Work On Time
+gupy	yduqstech	BR	YDUQS - Vagas Tech
+gupy	zenvia	BR	Zenvia Jobs
+jazzhr	bmdigital	-	BM Digital
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	foodchainidgroupinc	IN	FoodChain ID Group, Inc
+jazzhr	fusemachines	-	Fusemachines
+jazzhr	improvado	-	Improvado
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	plumtreegroup	-	The Plum Tree Group
+jazzhr	productivteam	-	Productiv Team
+jazzhr	reviver	-	Reviver Global
+jazzhr	ruhrpumpen	-	Ruhrpumpen, Inc.
+jazzhr	zulaykitchen	-	Zulay Kitchen
 lever	alimentiv-2	-	Alimentiv
 lever	ampeco-global	-	Ampeco Ltd
 lever	base-flowa	BR	base-flowa
 lever	bluelightconsulting	-	Bluelight Consulting
 lever	brafton	-	Brafton
 lever	britecore	-	BriteCore
+lever	bv	BR	Banco BV
 lever	caliza-financial-technologies	US	Caliza
 lever	certik	US	CertiK
 lever	chipping-concrete	US	TurFresh
@@ -224,7 +647,6 @@ lever	distro	US	Distro
 lever	doola	US	doola
 lever	fanatee	BR	Fanatee
 lever	flashapp	BR	Flash
-lever	Flex	US	Flex
 lever	getwingapp	-	Wing Assistant
 lever	hkr	-	HKR.TEAM
 lever	lionbridge	-	Lionbridge
@@ -259,7 +681,21 @@ personio	bfgroup	-	BlackForest Solutions GmbH
 personio	eschbach	DE	Eschbach
 personio	evorait	US	Evorait
 personio	evorait-us	BR	Evora IT Solutions Inc.
+personio	minut	GB	Minut
 personio	victo-postanova-sl	-	Victo Postanova Sl
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	careers.wexinc.com%2Fus%2Fen	US	WEX
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+pinpoint	esss	BR	ESSS
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	magic	PH	Magic, Inc
+pinpoint	spiralyze	-	Spiralyze
+pinpoint	workbetternow	-	WorkBetterNow
 recruitee	aegirmarine	-	AEGIR-Marine
 recruitee	asksuite	BR	Asksuite
 recruitee	benfatto	BR	Ben Fatto
@@ -295,15 +731,14 @@ teamtailor	rawfury	SE	Raw Fury
 teamtailor	remotepeople	-	Remote People
 teamtailor	smartrecruitment	PH	SmartRecruitment.com
 teamtailor	tribebuilders	-	Tribe Wellness
-workable	aperture-london	GB	Aperture
 workable	avomind	-	Avomind
-workable	azumo	AR	Azumo
+workable	azumo	-	Azumo
 workable	bask-health-1	US	Bask Health
-workable	beon	AR	BEON.tech
+workable	beon	-	BEON.tech
 workable	bigdatacorp	BR	BigDataCorp
-workable	bystadium	IN	Stadium
 workable	capgemini-insurance	-	Capgemini
 workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	chemin	MY	Chemin
 workable	client-accelerators	US	Client Accelerators
 workable	clients-blackbox-inc	US	Clients Blackbox, Inc.
 workable	commercial-lending	US	World Business Lenders, LLC
@@ -311,18 +746,19 @@ workable	community-sports-partners	CA	Community Sports Partners
 workable	covergo	-	CoverGo
 workable	creativechaos	PK	Creative Chaos
 workable	crewai	-	CrewAI
-workable	crewbloom	PH	CrewBloom
 workable	crystalia-glass	-	Crystalia Glass
-workable	devpro	-	Dev.Pro
+workable	dacodes-mx	MX	DaCodes
+workable	devpro	CO	Dev.Pro
 workable	ellaexecutivesearch	BR	Ella Executive Search
 workable	elvtrcom	-	ELVTR
 workable	euromonitor	-	Euromonitor
 workable	flosum	-	Flosum
+workable	focuslab	-	Focus Lab
 workable	fpmarkets	-	FP Markets
 workable	freedup	-	FreedUp
 workable	fuku	-	Fuku
-workable	gomining	-	GoMining
 workable	gxa-it	-	GXA
+workable	hadley-designs	-	Hadley Designs
 workable	hire-overseas	PH	Hire Overseas
 workable	huzzle	-	Huzzle
 workable	imachines	-	Intuition Machines, Inc.
@@ -350,21 +786,23 @@ workable	sapsol-technologies-inc-7	-	Sapsol Technologies Inc
 workable	scalesource-1	-	Scalesource
 workable	shadow-light-studios	-	Shadow Light Studios
 workable	sideinc	-	Side
-workable	smart-apartment-data	PH	Smart Apartment Data
-workable	spaceinch	-	Space Inch
-workable	stackbuilders	EC	Stack Builders
+workable	stackbuilders	-	Stack Builders
+workable	stafi	-	Voxidea-Stafi
 workable	stellar-cyber	US	Stellar Cyber
 workable	supportyourapp	-	SupportYourApp
-workable	surglobal	-	Sur
 workable	sweat-pants-agency	-	Sweat Pants Agency
 workable	thaloz	BR	Thaloz
 workable	tiger-analytics	US	Tiger Analytics Inc.
 workable	toloka-ai	US	Mindrift
 workable	trivium	-	Trivium
+workable	tyk-technologies	-	Tyk Technologies
 workable	uncommonagency	-	UN/COMMON
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	valsoft-corp	-	Valsoft Corporation
 workable	valutico-2	-	Valutico
 workable	volga-partners	-	Volga Partners
+workable	wecloneyou	MX	We Clone You
 workable	weekday-1	US	Weekday AI
 workable	workana-premium	-	Workana
+workable	zipdev	-	Zipdev
+zoho	blendit.zohorecruit.com	BR	Blend IT - Kron Digital

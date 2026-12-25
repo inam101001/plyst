@@ -9,19 +9,30 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	agbl	AE	agbl
+bamboohr	cognira	TN	Cognira
+bamboohr	dunetechnology	TN	Dune Technology
+bamboohr	greenpowercommodities	AE	Green Power Commodities
+bamboohr	itergy	-	Itergy
+bamboohr	marketsecurities	-	Market-Securities
+bamboohr	ofti	-	ofti
+bamboohr	questel	-	questel
+bamboohr	saveyourwardrobe	-	Save Your Wardrobe
+bamboohr	tunup	TN	Tunisia Upload and Print SARL
+bamboohr	venarisecurity	TN	Venari Security
+breezy	eigenblue	-	eigenblue
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	binance	-	Binance
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
-greenhouse	cascadeloans	TN	Cascade Financial Services
+greenhouse	cascadeloans	-	Cascade Financial Services
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	ewor	-	EWOR GmbH
 greenhouse	exeinspa	US	Exein
@@ -41,7 +52,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	resultspt	US	Results Physiotherapy
 greenhouse	roller	-	ROLLER
@@ -57,6 +67,15 @@ greenhouse	urpt	US	Upstream Rehabilitation
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	blueprintcreativegroupllc	-	Blueprint Creative Group
+jazzhr	healthforce	-	Healthforce
+jazzhr	managementsolutionsllc	US	Management Solutions LLC
+jazzhr	mutualmortgage	US	Mutual of Omaha Mortgage
+jazzhr	newhopeinhomecare	US	New Hope In-Home Care
+jazzhr	onetherapynetwork	US	One Therapy Network
+jazzhr	oneworldglobalservices	US	One World Global Services
+jazzhr	qualityhomecaremichiganprivatedutyaides	US	Quality Home Care: Michigan Private Duty Aides
+jazzhr	stormideas	-	Storm Ideas
 lever	ircagroup	-	Irca Group
 lever	maquettevirtuelle	-	Maquette Virtuelle
 lever	Yassir	DZ	Yassir
@@ -77,11 +96,34 @@ manatal	the-talent-hunter-hireme	-	The Talent Hunter
 manatal	vneuron-group	TN	Vneuron
 personio	elco-solutions	-	Elco Solutions
 personio	l-mobile	-	L-mobile
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.fisglobal.com%2Fus%2Fen	US	FIS
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+pinpoint	infor	-	Infor
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	armatisfrance	-	Armatis
 recruitee	msfmenaamman	-	MSF MENA AMMAN
 recruitee	mycashcollector	TN	FINOPTI
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	veocareers	-	Veo Worldwide Services
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.dachser.com	-	DACHSER SE
+successfactors	careers.faurecia.com	-	FORVIA Faurecia
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	d-career	RO	DRAEXLMAIER Group
+successfactors	danfossas	-	Danfoss A/S
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.mersen.com	-	MERSEN CORPORATE SERVICES SAS
+successfactors	omvagPRD	RO	OMV Group
 teamtailor	autolivgroup	-	Autoliv Group
 teamtailor	borgautomotive	TN	BORG Automotive
 teamtailor	keyrusgroup	-	Keyrus Group
@@ -94,3 +136,14 @@ workable	itrs	GB	ITRS
 workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	sogeclair	-	SOGECLAIR
 workable	tehora	CA	TEHORA
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	clusterlab.zohorecruit.com	TN	clusterlab
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	gifed.zohorecruit.com	DE	German Institute For Educaition
+zoho	pixelstrade.zohorecruit.com	TN	Pixels Trade Group
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	technopride.zohorecruit.eu	GB	Technopride Ltd
+zoho	utctunisie.zohorecruit.com	TN	UTC - University of Tunis Carthage
+zoho	vitae-recrutement.zohorecruit.com	TN	Vitae Recrutement International
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

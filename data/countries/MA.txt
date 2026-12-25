@@ -11,14 +11,23 @@ ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	TaptapSend	-	Taptap Send
 ashby	vinci	US	Vinci
+bamboohr	africaspecialtyrisks	MU	Africa Specialty Risks
+bamboohr	bbenergy	-	B.B. Energy
+bamboohr	hudson	MT	Hudson Holdings Limited
+bamboohr	iaim	-	Architecture in Motion Inc.
+bamboohr	renewcapital	-	Renew Capital
+bamboohr	studynow	NG	Study Now
+breezy	faac-group	FR	FAAC Technologies
+breezy	lunajets-sa	MA	LunaJets SA
+breezy	sa-global	-	sa.global
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	alnylampharmaceuticals	US	Alnylam Pharmaceuticals
 greenhouse	alxafrica	-	ALX Africa
 greenhouse	artefact	-	Artefact
 greenhouse	artefactlinkedin	-	LinkedIn Job Wrapping
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
@@ -29,7 +38,6 @@ greenhouse	dexisconsultinggroup	US	Dexis
 greenhouse	e2openllc	-	e2open
 greenhouse	eclinicalsolutions	IN	eClinical Solutions
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
@@ -52,7 +60,6 @@ greenhouse	pindropsecurity	US	Pindrop
 greenhouse	plscareers	US	PLS
 greenhouse	polyai	US	PolyAI
 greenhouse	range	CA	Range
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -62,12 +69,25 @@ greenhouse	singlestore	US	SingleStore
 greenhouse	soficonv	-	Sofico
 greenhouse	sourceability	-	Sourceability
 greenhouse	sportygroup	-	Sporty Group
-greenhouse	tonixpharmaceuticals	US	Tonix Pharmaceuticals
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wppmedia	-	WPP Media
 greenhouse	wundermanthompson	-	VML
+jazzhr	bostonneurobehavioralassociates	US	Boston Neurobehavioral Associates
+jazzhr	elevated	US	ElevatEd
+jazzhr	gammaphibeta	-	Gamma Phi Beta
+jazzhr	healthcarecosmetologyservicesincdbaresidentsalonservices	US	Resident Salon Services
+jazzhr	healthforce	-	Healthforce
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	kenzup	MA	Kenz'up
+jazzhr	lapaireglasses	-	Lapaire Group
+jazzhr	lovedonescare	US	Loved Ones Care
+jazzhr	mamoru	-	Mamoru
+jazzhr	paxerahealth	-	PaxeraHealth
+jazzhr	readingmunicipallightdepartment	US	Reading Municipal Light Department
+jazzhr	selectra	ES	Selectra
+jazzhr	viseo	FR	VISEO
 lever	ircagroup	-	Irca Group
 lever	theodo	FR	Theodo
 lever	Yassir	DZ	Yassir
@@ -103,6 +123,34 @@ personio	schryver	DE	H. J. Schryver & Co. (GmbH & Co. KG)
 personio	solclef	MA	Trabajos en
 personio	telc-ggmbh	DE	telc gGmbH
 personio	tinsa-maroc	MA	Tinsa Maroc
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.altusgroup.com%2Fus%2Fen	-	Altus Group
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.dupont.com%2Fus%2Fen	US	DuPont
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+phenom	talents.hikma.com%2Fus%2Fen	-	Hikma
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	dfat-gov	-	The Commonwealth Government of Australia
+pinpoint	forterro	-	Forterro
+pinpoint	helpinghands	GB	Helping Hands Homecare
+pinpoint	indrive	-	inDrive
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	marcusevanscareers	-	Marcus Evans
 recruitee	msfmenaamman	-	MSF MENA AMMAN
@@ -110,6 +158,45 @@ recruitee	onemobility	-	One Mobility
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	tgs	-	TransPerfect
 recruitee	veocareers	-	Veo Worldwide Services
+successfactors	basf	-	BASF SE
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	beldeninc	US	Belden Inc
+successfactors	bertrandta	-	BERTRANDT AG
+successfactors	biontechse	CN	BioNTech SE
+successfactors	bouyguescoP	-	BOUYGUES CONSTRUCTION IT
+successfactors	career	-	FRoSTA AG Career
+successfactors	careers	-	Associated British Ports P
+successfactors	careers-apply.fortescue.com	GB	Fortescue
+successfactors	careers.bic.com	-	BIC
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.cipla.com	US	Cipla Limited
+successfactors	careers.dachser.com	-	DACHSER SE
+successfactors	careers.faurecia.com	-	FORVIA Faurecia
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	careers.jesagroup.com	-	JESA Group Careers
+successfactors	careers.opmobility.com	-	OP Mobility
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	colas.jobs.hr.cloud.sap	-	COLAS DIGITAL SOLUTIONS GESTION
+successfactors	corningjobs	-	Corning
+successfactors	daikineuro	-	Daikin Europe NV
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	jobs.hr-path.com	FR	HR PATH
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	jobs.snop.eu	CZ	Snop
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	jpcoatsltd	IN	J&P Coats Ltd
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	LiMySLive	-	Liebherr-International S.A.
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	novaresfra	-	NOVARES FRANCE
+successfactors	stnberkhol	-	Üstünberk Holding A.S.
+successfactors	TennecoP1	US	Tenneco Automotive
+successfactors	www.koccareers.com	-	Koc Holding A.S.
 teamtailor	ahmgestion	MA	EXPERIENCIAH
 teamtailor	amelkissolutions	-	Amelkis Solutions
 teamtailor	doga	-	DOGA
@@ -133,12 +220,30 @@ workable	apt-resources	AE	Apt Resources
 workable	auto24	MA	AUTO24
 workable	crossbordertalents	-	Cross Border Talents
 workable	cxg	-	CXG
-workable	icarda	LB	ICARDA
 workable	imtf	MA	IMTF
 workable	infomineo	MA	Infomineo
 workable	mod-careers	-	MyOutDesk
 workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	platinum-list	-	Platinumlist
 workable	shiftmove	DE	Shiftmove
-workable	sogeclair	-	SOGECLAIR
 workable	tehora	CA	TEHORA
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	agenz.zohorecruit.eu	MA	agenz
+zoho	amana-tech.zohorecruit.eu	MA	Amana Technologies & Talents
+zoho	axone-sys.zohorecruit.eu	MA	AXONE SYS
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	cquail.zohorecruit.com	ZA	Copper Quail
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	expertiserecruitment.zohorecruit.com	-	Expertise Recruitment
+zoho	gec-groupe.zohorecruit.com	MA	gec-groupe
+zoho	groupermo.zohorecruit.com	MA	Groupe RMO Maroc
+zoho	itunlock.zohorecruit.com	CA	IT UNLOCK CONSULTING INC.
+zoho	macan-recrutement.zohorecruit.com	MA	macan recrutement
+zoho	mouhima.zohorecruit.com	MA	Mouhima Tech
+zoho	mtperformance.zohorecruit.com	MA	MT PERFORMANCE
+zoho	peoplique.zohorecruit.com	-	Holistique Training
+zoho	recodeworld.zohorecruit.com	-	Recode Advertising LLC
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	techfirstgulf.zohorecruit.com	-	Tech First Gulf
+zoho	united-exports.zohorecruit.com	-	united-exports
+zoho	yolafresh.zohorecruit.com	MA	YOLA FRESH

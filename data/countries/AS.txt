@@ -1,4 +1,10 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	mytbas	AS	Territorial Bank of American Samoa
+breezy	boxtro	US	Boxtro LLP 123
+jazzhr	jazzwebinars	US	JazzHR Webinars
+jazzhr	myinterview	-	myInterview
 manatal	assetara-limited	-	Assetara Limited
 manatal	itproposal	-	Itproposal
+successfactors	beiersdorfP	-	Bang & Olufsen
+zoho	testhiring.zohorecruit.in	IN	TestHiring

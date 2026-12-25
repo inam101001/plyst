@@ -1,7 +1,27 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	affinityplusbb	BB	AffinityPlus Credit Union Limited
+bamboohr	brydens	-	The Brydens Group
+bamboohr	bti	BB	bti
+bamboohr	btmi	BB	Barbados Tourism Marketing Inc.
+bamboohr	caribbeanautomotivenetwork	BB	Caribbean Automotive Network
+bamboohr	cloudcarib	BS	Cloud Carib
+bamboohr	cow	BB	C.O. Williams Construction
+bamboohr	evolvestudioinc	BB	Evolve Studio Inc
+bamboohr	montroseholdings	BB	Montrose Holdings
+bamboohr	pvhgroupinc	BB	PVH Group Inc.
+bamboohr	qualityassuredsolutions	BB	Quality Assured Solutions INC
+bamboohr	rf	BS	rf
+bamboohr	sandylane	BB	Sandy Lane Hotel
+bamboohr	simplextrading	BB	Simplex Trading Co. Ltd.
+bamboohr	suncompanies	BB	Suncompanies
+bamboohr	terracaribbean100	BB	TerraCaribbean
+bamboohr	thecrane	BB	The Crane Resort
+bamboohr	theocc	BB	theocc
+bamboohr	tridenttrust	-	Trident Trust Co
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	viralnation	-	Viral Nation Inc.
+jazzhr	rangeramerican	PR	Ranger American
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
 manatal	destinytravel	-	Destinytravel
@@ -20,6 +40,17 @@ manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
 personio	fle	DE	fle.jobs.personio.com
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
 recruitee	marcusevanscareers	-	Marcus Evans
-workable	apt-resources	AE	Apt Resources
+successfactors	ansamcalli	TT	ANSA McAL Limited
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.brightstarlottery.com	US	Brightstar Lottery
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs.aecon.com	CA	Aecon Construction Group Inc.
 workable	dentons-europe	-	Dentons
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	faviogroup.zohorecruit.com	BB	FAVIO Inc.
+zoho	jadagroup.zohorecruit.com	BB	JADA Group Inc
+zoho	tssgbarbados.zohorecruit.com	BB	T.S.S.G (Barbados) Ltd
+zoho	urgentcarebarbados.zohorecruit.com	BB	Urgent Care Barbados

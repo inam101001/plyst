@@ -8,11 +8,16 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	in2comms	-	IN2
+bamboohr	nonviolentpeaceforce	-	Nonviolent Peaceforce
+bamboohr	ofti	-	ofti
+bamboohr	toters	LB	Toters
+breezy	1001	IQ	1001
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
 greenhouse	catonetworks	-	Cato Networks
@@ -38,7 +43,6 @@ greenhouse	onestream	US	OneStream
 greenhouse	opswat	-	OPSWAT
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -50,6 +54,10 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wppmedia	-	WPP Media
+jazzhr	aadmi	PH	Aadmi
+jazzhr	globallt	-	Global LT
+jazzhr	hoplitegroup	US	Hoplite Group
+jazzhr	idsinternational	US	IDS International
 lever	ircagroup	-	Irca Group
 lever	tsmg	-	TSMG
 lever	zartis	IE	Zartis
@@ -62,12 +70,22 @@ manatal	khana-jobs	IQ	Khana
 manatal	knelevators	IQ	KNE for Elevators & Escalators
 manatal	kulturetalent	PT	KultureTalent - Global Talent
 manatal	mfc-ith	LB	MINDFREE Consulting | Insurance Talent Hub
+manatal	ppl-dynamics	QA	PPL Dynamics
 manatal	rgh-global	GB	RGH-Global Limited
 manatal	tashgheel	IQ	Tashgheel Career
 manatal	the-team-builders	AE	The Team Builders
 manatal	top-notch-consultancy-2	-	Top Notch Consultancy
 personio	care-international-iraq	IQ	Care International Iraq
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	jobs.arla.com%2Fgb%2Fen	-	Arla Foods
+pinpoint	togethergroup	US	Together Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	Mindray	-	Mindray
 teamtailor	qureosinc	-	Qureos Inc
 workable	bank-al-etihad	IQ	Bank al Etihad
 workable	bank-of-jordan	IQ	Bank of Jordan
@@ -75,3 +93,9 @@ workable	control-risks-6	-	Control Risks
 workable	elite-talent	IQ	Elite Talent
 workable	zaincash-1	IQ	ZainCash
 workable	ziyut-al-adaa	-	Ziyut Al Adaa
+zoho	careersinternational.zohorecruit.com	AE	careersinternational
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	divine.zohorecruit.com	IQ	Divine Real Estate
+zoho	humanresourcesme.zohorecruit.com	JO	Human Resources M.E.
+zoho	shull.zohorecruit.com	IQ	Shull for Employment Solutions
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

@@ -6,16 +6,20 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
 ashby	telus-digital	-	TELUS Digital
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	motiva	SV	Motiva Networks
+bamboohr	ogilvy	SV	ogilvy
+bamboohr	promed	-	Promed
+breezy	aviation-technology-associates-llc	US	AVTECH Global
+breezy	orange-talent-group	GT	ORANGE TALENT GROUP
 greenhouse	admios	-	Admios Jobs
 greenhouse	akidolabs	US	Akido
 greenhouse	appdirect	CA	AppDirect
 greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	cleartelligence	US	Cleartelligence
 greenhouse	cloudbeds	-	Cloudbeds
@@ -32,7 +36,6 @@ greenhouse	invgate	-	InvGate
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	nix	UA	N-iX
 greenhouse	nortal	US	Nortal
@@ -60,6 +63,13 @@ greenhouse	welearn	-	WeLearn
 greenhouse	wppmedia	-	WPP Media
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+gupy	stefaninilatam	-	Stefanini Latam
+jazzhr	freewayconsulting	-	Freeway Consulting - Summit Partner Salesforce
+jazzhr	fusionspan	-	fusionSpan
+jazzhr	gbmcostaricacompanyid3101003252	-	GBM
+jazzhr	innteciinnovations	-	INNTECI - QUID - BGWI
+jazzhr	rulescube	-	Rules Cube
+jazzhr	uassistsus	SV	Uassist.ME
 lever	ircagroup	-	Irca Group
 lever	ltjgroup	SV	Latin Top Jobs Group
 lever	zartis	IE	Zartis
@@ -92,9 +102,32 @@ manatal	tmapp-jobs	CO	T-mapp Jobs
 manatal	true-adventure-travel	US	True Adventure Travel
 personio	plan-international	-	Fundación Plan International España
 personio	suitepad	-	SuitePad GmbH
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	empleo	ES	ABANCA Corporación Bancaria S.A.
+successfactors	empleos.grupoq.com	-	Grupo Q El Salvador, S.A. de C.V.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	McCormick	US	McCormick & Company
+successfactors	RCHLATpr	-	RICOH Latin America
 teamtailor	airtificial	SV	AIRTIFICIAL
 teamtailor	eworgmbh	-	EWOR GmbH
+workable	apt-resources	AE	Apt Resources
 workable	epay	-	epay, a Euronet Worldwide Company
 workable	intellecthq	-	Intellect
 workable	marathon-talent	CO	Marathon Talent
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	aspirerecruitment-mx.zohorecruit.com	MX	Aspire Recruitment Solutions
+zoho	encore.zohorecruit.com	CA	Encore Travel
+zoho	gloovoutsourcing.zohorecruit.com	SV	Gloov Outsourcing
+zoho	myvasupport.zohorecruit.com	-	My VA Support, Inc.
+zoho	promaica.zohorecruit.com	SV	PROMAICA S.A. de C.V.
+zoho	vivavs.zohorecruit.com	SV	VIVA Virtual Solutions LLC

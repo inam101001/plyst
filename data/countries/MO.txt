@@ -1,6 +1,8 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
+bamboohr	preface	HK	Preface Technopreneur Limited
+breezy	school-of-the-nations	MO	School of the Nations, Macau
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	aloyoga	US	ALO
 greenhouse	formlabs	US	Formlabs
@@ -10,6 +12,11 @@ greenhouse	metropublicadjustment	US	Metro Public Adjustment
 greenhouse	nuitee	-	Nuitée
 greenhouse	onrunning	CN	On
 greenhouse	unchainedlabs	US	Unchained Labs
+jazzhr	fantasticsamscutcolorofstlouis	US	Fantastic Sams Cut & Color of St. Louis
+jazzhr	gammaphibeta	-	Gamma Phi Beta
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	joeannshomehealthservicesllc	-	JoeAnns Home Health Services LLC
+jazzhr	jovienanniesandsitters	US	Jovie Nannies and Sitters (Cooee Group Ltd Team)
 lever	ircagroup	-	Irca Group
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	asialocalize	-	Asialocalize
@@ -19,6 +26,16 @@ manatal	nexussearch	HK	NexusSearch International Limited
 manatal	partner-j-solutions-limited	HK	Partner J. Solutions Limited
 manatal	rgh-global	GB	RGH-Global Limited
 manatal	talentrecruit	MY	Talent Recruit
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.qbe.com%2Fgb%2Fen	-	QBE
+pinpoint	mountainwarehouse	-	Mountain Warehouse
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	unu	-	United Nations University
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	hktservice	HK	HKT Services Limited
+successfactors	jebsen	CN	Jebsen Careers
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	www.mygalaxycareer.com	MO	Galaxy Entertainment Management Services
 workable	apm-monaco	-	APM Monaco
+zoho	solaireresort.zohorecruit.com	PH	solaireresort

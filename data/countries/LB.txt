@@ -8,13 +8,22 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	digicosolutions	LB	Digico Solutions
+bamboohr	ergos	US	Ergos Technology Partners SAL Offshore
+bamboohr	horizonsinternational	LB	Horizons International
+bamboohr	in2hrsystem	LB	In2
+bamboohr	oneroyal	CY	One Royal
+bamboohr	ri	-	Relief International
+bamboohr	telecelglobal	LB	Telecel Global
+bamboohr	thinktriangle	LB	Triangle
+bamboohr	toters	LB	Toters
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	artefact	-	Artefact
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
 greenhouse	catonetworks	-	Cato Networks
@@ -45,7 +54,6 @@ greenhouse	onestream	US	OneStream
 greenhouse	opswat	-	OPSWAT
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -59,6 +67,11 @@ greenhouse	webbing	-	Webbing
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wppmedia	-	WPP Media
 greenhouse	wundermanthompson	-	VML
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	presentail	LB	Presentail
+keka	fenix	-	Skill Up Mena
+keka	ultahost	-	UltaHost
+keka	valeohealth	-	VALEO WELLBEING TECHNOLOGIES
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -84,9 +97,26 @@ manatal	the-talent-hunter-hireme	-	The Talent Hunter
 manatal	top-notch-consultancy-2	-	Top Notch Consultancy
 manatal	upvantage	LB	Upvantage Digital Marketing
 manatal	virtucruit	SA	Virtucruit
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.majidalfuttaim.com%2Fglobal%2Fen	-	Majid Al Futtaim
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+pinpoint	alcumus	GB	Veriforce
+pinpoint	compasshealthnetwork	US	Compass Health Network
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	togethergroup	US	Together Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	onejar1	CY	OneJar
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	04T2	-	PRICE WATERHOUSECOOPERS
+successfactors	careers	-	Associated British Ports P
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	itpmediagroup	AE	ITP Media Group
 teamtailor	proximie-1709630474	-	Proximie
 teamtailor	qureosinc	-	Qureos Inc
@@ -94,8 +124,27 @@ workable	capitalpartnersme	LB	Capital Partners
 workable	chain-reaction-1	-	Chain Reaction
 workable	icarda	LB	ICARDA
 workable	infoquest	LB	Infoquest
+workable	mathspace	AU	Mathspace
 workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	rentokil-initial	-	Rentokil Initial
 workable	sihamco	SA	SIHAMCO
 workable	trocaire	-	Trócaire
 workable	valsoft-corp	-	Valsoft Corporation
+zoho	ajialouna.zohorecruit.com	LB	Ajialouna Organization
+zoho	alfacorp.zohorecruit.com	-	ALFA Innovations inc.
+zoho	borninteractive.zohorecruit.com	LB	Born Interactive
+zoho	ciscareercommunity.zohorecruit.com	LB	CIS College
+zoho	daherfoods.zohorecruit.com	LB	Daher Foods
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	expertiserecruitment.zohorecruit.com	-	Expertise Recruitment
+zoho	gravitas-consultants.zohorecruit.com	LB	Gravitas
+zoho	irada.zohorecruit.com	LB	Khoubourat
+zoho	itp.zohorecruit.com	AE	itp
+zoho	maids.zohorecruit.com	LB	maids.cc
+zoho	megaprefab.zohorecruit.com	LB	megaprefab
+zoho	metlife.zohorecruit.com	LB	metlife
+zoho	nnrentacar.zohorecruit.com	LB	NN Rent a Car
+zoho	sevenofficial.zohorecruit.com	AE	SEVEN Wellness Club
+zoho	sirenassociates.zohorecruit.com%2FSiren-Analytics	LB	sirenassociates
+zoho	upgrade-now.zohorecruit.com	LB	Upgrade
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

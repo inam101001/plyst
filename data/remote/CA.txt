@@ -5,7 +5,7 @@ ashby	3y-health	-	3Y Health
 ashby	7shifts	CA	7shifts
 ashby	829studios	US	829 Studios
 ashby	abacum	-	Abacum
-ashby	absorblms	-	Absorb
+ashby	absorblms	CA	Absorb
 ashby	Accord	-	Accord
 ashby	acquird	CA	Acquird.io
 ashby	AeroVect	US	AeroVect
@@ -22,13 +22,14 @@ ashby	Aphex	-	Aphex
 ashby	apollo-graphql	US	Apollo GraphQL
 ashby	Ashby	-	Ashby
 ashby	asymmetric.re	-	asymmetric.re
-ashby	Atolio	CA	Atolio
+ashby	Atolio	-	Atolio
 ashby	auror	-	Auror
 ashby	averi	US	AVERI
 ashby	avida	-	Avida
 ashby	bankjoy	CA	Bankjoy
 ashby	beaconholdings	CA	Beacon Holdings
 ashby	benevity	CA	Benevity
+ashby	betterup	US	BetterUp
 ashby	billups	-	billups
 ashby	biobox	CA	BioBox
 ashby	biorender-inc	IE	BioRender
@@ -68,7 +69,7 @@ ashby	directive	CA	Directive
 ashby	disco	CA	Disco
 ashby	docebo	-	Docebo
 ashby	docker	US	Docker
-ashby	doorloop	-	DoorLoop
+ashby	doorloop	US	DoorLoop
 ashby	Doppel	US	Doppel
 ashby	dourolabs.xyz	-	Douro Labs
 ashby	dtact	NL	DTACT
@@ -86,7 +87,7 @@ ashby	FirstPrinciples	CA	FirstPrinciples
 ashby	flex	US	Flex
 ashby	Float	CA	Float
 ashby	forum-ventures	US	Forum Ventures
-ashby	Forward%20Financing	-	Forward Financing
+ashby	Forward%20Financing	US	Forward Financing
 ashby	fours	CA	Fours
 ashby	fr	CA	Maya HTT (FR)
 ashby	futureworks	-	Future Works
@@ -107,13 +108,13 @@ ashby	harvey	US	Harvey
 ashby	helm-ai	US	Helm.ai
 ashby	heymilo	-	Milo
 ashby	HighlightTA	CA	HighlightTA
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hinge-health	US	Hinge Health
 ashby	homebase	CA	Homebase
 ashby	homera-health	CA	Homera Health
 ashby	hopper	-	Hopper
+ashby	horizon3ai	US	Horizon3 AI
 ashby	hoyoverse	-	HoYoverse
-ashby	HUMAN	US	HUMAN
 ashby	human-computer-lab	-	Human Computer Lab
 ashby	icounter	US	iCOUNTER
 ashby	Ideogram	CA	Ideogram
@@ -147,7 +148,7 @@ ashby	litmus	-	Litmus
 ashby	livekit	US	LiveKit
 ashby	localstack	CA	LocalStack
 ashby	loopio	CA	Loopio Inc.
-ashby	lyric	IN	Lyric
+ashby	lyric	-	Lyric
 ashby	maintainx	CA	MaintainX
 ashby	marqeta-inc	US	Marqeta
 ashby	masabi	-	Masabi
@@ -195,7 +196,6 @@ ashby	planera	US	Planera
 ashby	plotly	-	Plotly
 ashby	praecipio	CA	Praecipio Consulting
 ashby	pragmatike	-	Pragmatike
-ashby	Prava%20Therapy	US	Prava Therapy
 ashby	procurify	CA	Procurify
 ashby	progress-partners	CA	Progress Partners
 ashby	project-expedition	US	Project Expedition
@@ -205,7 +205,7 @@ ashby	ramp	US	Ramp
 ashby	Redis	-	Redis
 ashby	redlygames	-	Redly Games
 ashby	relayfi	CA	Relay
-ashby	remarcable-inc	-	Remarcable, Inc.
+ashby	remarcable-inc	US	Remarcable, Inc.
 ashby	render	US	Render
 ashby	Replicant	-	Replicant
 ashby	resq	US	ResQ
@@ -244,7 +244,7 @@ ashby	spellbook.com	CA	Spellbook
 ashby	squads	-	Squads
 ashby	stack-ai	US	StackAI
 ashby	stream	-	Stream
-ashby	studson	CA	Studson, Inc.
+ashby	studson	-	Studson, Inc.
 ashby	successionai	CA	Succession AI
 ashby	supabase	US	Supabase
 ashby	super.com	-	Super.com
@@ -271,6 +271,7 @@ ashby	tradeify	US	Tradeify
 ashby	tradinghub	GB	TradingHub
 ashby	trener-robotics	-	Trener
 ashby	Trexo%20Robotics	US	Trexo Robotics
+ashby	true-talent-solutions-partners	US	True Talent Solutions Partners
 ashby	trulioo	CA	Trulioo
 ashby	turbopuffer	-	turbopuffer
 ashby	Uberall	-	Uberall
@@ -289,7 +290,7 @@ ashby	voleon	US	The Voleon Group
 ashby	wagmo	US	Wagmo
 ashby	wayve	-	Wayve
 ashby	wealthsimple	CA	Wealthsimple Technologies
-ashby	webflow	-	Webflow
+ashby	webflow	US	Webflow
 ashby	wetravel	-	WeTravel
 ashby	Wordly.ai%20Careers	-	Wordly.ai
 ashby	workwhilejobs	-	WorkWhile
@@ -300,13 +301,118 @@ ashby	xona-space	US	Xona Space Systems
 ashby	xyz-reality	US	XYZ Reality
 ashby	zafran-security	US	Zafran Security
 ashby	zip	US	Zip
+bamboohr	carbon60	CA	carbon60
+bamboohr	frontiercfo	CA	FrontierCFO
+bamboohr	grafiti	-	Grafiti LLC
+bamboohr	immiland	CA	Immiland Canada
+bamboohr	mitacs	CA	mitacs
+bamboohr	originoutside	CA	Origin
+bamboohr	planacorporate	CA	Plan A Corporate
+bamboohr	savanta	-	savanta
+bamboohr	theluxusgroup	CA	The Luxus Group
+breezy	021-strategic	CA	ZeroToOne Strategic
+breezy	above-flights	CA	Above Flights
+breezy	alphanumeric-systems	-	Alphanumeric Systems
+breezy	anovia	IN	Anovia
+breezy	barbara-kowk-success-and-empowerment	-	Barbara Kowk Success and Empowerment
+breezy	bird-be	-	Bird&Be
+breezy	boxknight	CA	BoxKnight
+breezy	bursting-silver	CA	Bursting Silver
+breezy	click-tie	CA	Click Tie
+breezy	cloudcure	CA	CloudCure
+breezy	clubrunner	CA	ClubRunner
+breezy	curio-digital	CA	Curio Digital
+breezy	cvedia	-	CVEDIA
+breezy	dmc	CA	DMC Engineering
+breezy	ehvert-engineering-inc	UA	Ehvert Engineering a Salas O'Brien company
+breezy	endossed	CA	Endossed
+breezy	entreflow-consulting-group	CA	Entreflow Consulting Group
+breezy	envisio	CA	Envisio
+breezy	euler	-	EULER
+breezy	fabstation	CA	FabStation
+breezy	fintros	CA	Fintros
+breezy	home-spritz	CA	Home Spritz
+breezy	hutwork	CA	Hutwork
+breezy	incubeta-global	-	Incubeta
+breezy	inspire-direct-marketing	CA	Inspire Direct Marketing
+breezy	intiveo	CA	Intiveo
+breezy	intrahealth	CA	Intrahealth
+breezy	kabesa	CA	Kabesa Solutions
+breezy	km-impact	CA	Km Impact
+breezy	knit-people	CA	Knit People
+breezy	let-s-go	CA	LGG
+breezy	lucky-logic	CA	Lucky Logic
+breezy	matheson-constructors	CA	Matheson Constructors
+breezy	mawari-technologies-inc	CA	Mawari Technologies
+breezy	mello	CA	mello
+breezy	microhabitat	-	MicroHabitat
+breezy	new-york-holdings	CA	New York Holdings
+breezy	nexscale	CA	NexScale
+breezy	next-generation-inc	US	Next Generation Inc
+breezy	nextec-group	US	NexTec Group
+breezy	norbert-health	-	Norbert Health
+breezy	nubinary	CA	NuBinary
+breezy	octav	CA	Octav
+breezy	odd-bunch	CA	Odd Bunch
+breezy	pagefreezer-software-inc	CA	Pagefreezer
+breezy	panda7	CA	Panda7
+breezy	powered-by-search	CA	Powered by search
+breezy	prep-academy-tutors	US	Prep Academy Tutors
+breezy	privacyworks-consulting-inc	CA	PrivacyWorks Consulting Inc.
+breezy	puzzle-cats	CA	Puzzle Cats
+breezy	raisingthevillage	-	Raising The Village Career Page
+breezy	rhythmq	CA	RhythmQ
+breezy	salesdraft-recruiting	US	Openings at SalesDraft Recruiting
+breezy	selectstar-solutions	CA	SelectStar Solutions
+breezy	sense-engineering	CA	Sense Engineering
+breezy	shearwater-aerospace	CA	Shearwater Aerospace
+breezy	sikhri	-	SikhRI
+breezy	software-secured	CA	Software Secured
+breezy	solen-software-group	US	Solen Software Group
+breezy	spark-power	US	Spark Power
+breezy	st-amant	CA	St.Amant
+breezy	stinson	CA	STINSON
+breezy	talentuch	-	Talentuch
+breezy	telus-health-care-centers	CA	TELUS Health
+breezy	the-international-data-organization-for-transport	CA	MobilityData
+breezy	the-sutherland-group	CA	The Sutherland Group of Companies
+breezy	thirdandgrove	US	Third and Grove
+breezy	topolio	CA	TOPOLIO
+breezy	tsunami-tsolutions	US	Tsunami Tsolutions
+breezy	vald	-	VALD
+breezy	volume7	CA	Volume7
+breezy	willful	CA	Willful
+breezy	wmc	CA	WMC
+breezy	youset	CA	YouSet
+comeet	algosec%2F71.006	-	AlgoSec
+comeet	altair_semiconductor%2F88.003	IL	Altair Semiconductor
+comeet	buildots%2F36.004	-	Buildots
+comeet	clarius%2FD7.009	CA	Clarius Mobile Health
+comeet	comm-it%2F76.008	-	CommIT
+comeet	cyera%2F17.008	US	Cyera
+comeet	dotcompliance%2F89.00D	CA	Dot Compliance
+comeet	earnix%2F93.00B	-	Earnix
+comeet	guesty%2F10.000	-	Guesty
+comeet	innovaderm%2F15.003	-	Indero
+comeet	inspiredhr%2F7A.008	CA	Inspired HR
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	ox_security%2FF8.006	-	OX Security
+comeet	pushoperations%2F3A.006	CA	Push Operations
+comeet	resolvglobal%2FBA.006	MX	Resolv.Global
+comeet	riverside%2F66.009	-	Riverside
+comeet	silverfort%2F54.007	-	Silverfort
+comeet	terrasecurity%2F1B.006	-	Terra Security
+comeet	tufin%2FA1.00B	-	Tufin
+comeet	upwind%2F49.004	-	Upwind Security
+comeet	vastdata%2F43.001	US	VAST Data
+greenhouse	541	-	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	abilitie	-	Abilitie
 greenhouse	addepar1	-	Addepar
 greenhouse	affirm	-	Affirm
 greenhouse	agency	-	Invisible Agency
 greenhouse	aligned	IL	Aligned
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	alphasense	-	AlphaSense
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	anthropic	US	Anthropic
@@ -315,13 +421,15 @@ greenhouse	archera	US	Archera
 greenhouse	archlynkllc	IN	ArchLynk
 greenhouse	array	US	Array
 greenhouse	autotradercanada	CA	AutoTrader.ca
+greenhouse	auviknetworks	CA	Auvik Networks
 greenhouse	axiomtalentplatform	-	Axiom Talent Platform
 greenhouse	axon	US	Axon
 greenhouse	bestpass	US	Fleetworthy
-greenhouse	beyondtrust	US	BeyondTrust
+greenhouse	beyondtrust	-	BeyondTrust
 greenhouse	bluecherry	US	BlueCherry
 greenhouse	branchmetrics	US	Branch Metrics
 greenhouse	brighthire	US	BrightHire
+greenhouse	canonical	-	Canonical
 greenhouse	capintel	CA	CapIntel
 greenhouse	cardata	CA	Cardata
 greenhouse	censys	US	Censys
@@ -359,9 +467,9 @@ greenhouse	encorem	CA	Encore Market Engagement
 greenhouse	envoyglobalinc	-	Envoy Global, Inc.
 greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	extrahopnetworks	US	ExtraHop
-greenhouse	firstprinciples	CA	FirstPrinciples
 greenhouse	fluxon	-	Fluxon
 greenhouse	foresightmentalhealth	CA	Foresight Mental Health
+greenhouse	form3	-	Form3 - External
 greenhouse	geotab	-	Geotab
 greenhouse	gitlab	-	GitLab
 greenhouse	gleanwork	US	Glean
@@ -381,7 +489,7 @@ greenhouse	insurityllc	CA	Insurity
 greenhouse	kapitus	US	Kapitus
 greenhouse	keepersecurity	US	Keeper Security
 greenhouse	keyfactorinc	-	Keyfactor, Inc.
-greenhouse	kivaorg	CO	Kiva.org
+greenhouse	kivaorg	-	Kiva.org
 greenhouse	lastpass	US	LastPass
 greenhouse	lattice	US	Lattice
 greenhouse	launch2	US	Launch Potato
@@ -392,6 +500,7 @@ greenhouse	liftoff	US	Liftoff
 greenhouse	lightforceorthodontics	US	LightForce Orthodontics
 greenhouse	lovelytics	US	Lovelytics
 greenhouse	lush	US	Lush Handmade Cosmetics
+greenhouse	mediavalet	CA	MediaValet
 greenhouse	mercyforanimals	-	Mercy For Animals
 greenhouse	mhi	US	Myers-Holum
 greenhouse	minitab	US	Minitab
@@ -402,7 +511,6 @@ greenhouse	netbrain	US	NetBrain
 greenhouse	neuraflash	-	NeuraFlash, Part of Accenture
 greenhouse	nextiva	US	Nextiva
 greenhouse	nice	-	NICE
-greenhouse	nmi	US	NMI
 greenhouse	northbeam	US	Northbeam
 greenhouse	novoed	US	NovoEd, Inc.
 greenhouse	numerix	-	Numerix
@@ -414,7 +522,6 @@ greenhouse	osmosis	-	Osmosis
 greenhouse	outshine	CA	Outshine
 greenhouse	pantheon	US	Pantheon Systems, Inc
 greenhouse	penninteractive	US	Penn Interactive
-greenhouse	pfm	-	Precision for Medicine
 greenhouse	phaidra	GB	Phaidra
 greenhouse	pipetechnologies	US	Pipe Technologies
 greenhouse	planetlabs	US	Planet
@@ -424,19 +531,18 @@ greenhouse	postscript	-	Postscript
 greenhouse	powerdigitalmarketing	-	Power Digital
 greenhouse	practicebetter	CA	Practice Better
 greenhouse	prenuvo	US	Prenuvo
-greenhouse	proof	US	Proof
 greenhouse	purestorage	US	Everpure
 greenhouse	purposemed	US	PurposeMed
 greenhouse	quadbridge	CA	Quadbridge
 greenhouse	quince	US	Quince
 greenhouse	qventus	US	Qventus
-greenhouse	reallygreatreading	-	Really Great Reading
+greenhouse	reallygreatreading	US	Really Great Reading
 greenhouse	reddit	US	Reddit
 greenhouse	remotepeople	-	Remote People
 greenhouse	remotewoman	-	Remote Woman
 greenhouse	revolutionmedicines	US	Revolution Medicines
 greenhouse	ridemobilityllc	US	RIDE Mobility
-greenhouse	robotsandpencils	US	Robots and Pencils
+greenhouse	robotsandpencils	-	Robots and Pencils
 greenhouse	rushstreetinteractive	-	Rush Street Interactive
 greenhouse	samsara	US	Samsara
 greenhouse	scileads	GB	SciLeads
@@ -479,6 +585,48 @@ greenhouse	ww	US	Weight Watchers
 greenhouse	yubico	-	Yubico Inc.
 greenhouse	zetaglobal	US	Zeta Global
 greenhouse	zscaler	-	Zscaler
+jazzhr	aequilibrium	CA	Aequilibrium Software Inc.
+jazzhr	apertera	CA	Apertera
+jazzhr	arcbusinesssolutions	CA	ARC Business Solutions
+jazzhr	bmdigital	-	BM Digital
+jazzhr	brunel	US	Brunel
+jazzhr	btadesignservices	CA	BTA Design Services
+jazzhr	choicetranslating	US	Choice Translating, Inc. and TravelingBrand
+jazzhr	cogstate	-	Cogstate
+jazzhr	company3	CA	Company3
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	contactlinktalent	CA	GLS
+jazzhr	crescendoai	-	Crescendo.ai
+jazzhr	diligencevault	-	DiligenceVault
+jazzhr	earthdaily	CA	EarthDaily Analytics
+jazzhr	ethosveterinaryhealth	US	Ethos Veterinary Health
+jazzhr	fusemachines	-	Fusemachines
+jazzhr	fusionspan	-	fusionSpan
+jazzhr	heartandstroke	CA	Heart & Stroke
+jazzhr	improvado	-	Improvado
+jazzhr	ixsolutionsltd	CA	IX Solutions Ltd.
+jazzhr	jobget	MX	JobGet
+jazzhr	languagetr	US	Language Trainers
+jazzhr	lmitechnologies	-	LMI Technologies
+jazzhr	lunaagencies	US	lunaagencies
+jazzhr	marketbridge	-	Marketbridge
+jazzhr	mogo	CA	Orion Digital
+jazzhr	nulogy	CA	Nulogy
+jazzhr	nuvant	US	Nuvant Consulting Group
+jazzhr	oceanmd	CA	OceanMD
+jazzhr	oneworldglobalservices	US	One World Global Services
+jazzhr	ontariomedicalassociation	CA	Ontario Medical Association
+jazzhr	paystone	-	Paystone
+jazzhr	protagona	EG	Protagona
+jazzhr	ratehubinc	CA	Ratehub
+jazzhr	reviver	-	Reviver Global
+jazzhr	ruhrpumpen	-	Ruhrpumpen, Inc.
+jazzhr	spadepartners	US	spadepartners
+jazzhr	synccominc	CA	Sync.com
+jazzhr	talentminded74	CA	TalentMinded
+jazzhr	valorx	-	Valorx
+jazzhr	wellhealthtechnologiescorp	CA	WELLSTAR
+jazzhr	workplaceoptions	-	Workplace Options
 lever	360learning	-	360Learning
 lever	achievers	CA	Achievers
 lever	additionwealth	-	Addition
@@ -511,12 +659,12 @@ lever	deepsky	CA	Deep Sky
 lever	drivetrain	IN	Drivetrain
 lever	dutch	US	Dutch
 lever	elfbeauty	US	e.l.f. Beauty
+lever	emburse	US	Emburse
 lever	enable	-	Enable
 lever	erpsuccesspartners	CA	Erpsuccesspartners
 lever	everbridge	-	Everbridge
 lever	extremenetworks	IN	Extreme Networks
 lever	fabertechnologies	CA	Faber Work
-lever	Flex	US	Flex
 lever	freebalance.com	-	FreeBalance
 lever	fullscript	CA	Fullscript
 lever	getmaple	CA	Maple
@@ -533,7 +681,7 @@ lever	immiland-canada-inc	CA	Immiland Canada Inc.
 lever	intersect	US	Intersect
 lever	jetsupport	US	Jet Support Services, Inc.
 lever	jobscan-2	-	Jobscan
-lever	keyloop	-	Keyloop
+lever	knix	CA	Knix
 lever	leadershipconnect	US	Leadership Connect
 lever	Lillio	CA	Lillio (formerly HiMama)
 lever	luxurypresence	US	Luxury Presence
@@ -556,17 +704,16 @@ lever	rws	-	RWS TrainAI
 lever	saviynt	US	Saviynt
 lever	servicerocket	-	ServiceRocket
 lever	shyftlabs	CA	ShyftLabs
-lever	sitetracker	-	Sitetracker
+lever	sitetracker	US	Sitetracker
 lever	smiledigitalhealth	CA	Smile Digital Health
 lever	sonatype	-	Sonatype
-lever	sprypointservices	CA	SpryPoint
+lever	sprypointservices	-	SpryPoint
 lever	sunsrce	US	SunSource
 lever	superside	CA	Superside
 lever	systemex	CA	Systemex
 lever	tali-ai	CA	Tali AI
 lever	terawattinfrastructure	US	Terawatt Infrastructure
 lever	thesalesfactory	CA	The Sales Factory
-lever	toptal	-	Toptal
 lever	true-environmental	US	True Environmental
 lever	tryjeeves	-	Jeeves
 lever	tsmg	-	TSMG
@@ -589,6 +736,37 @@ personio	evorait	US	Evorait
 personio	evorait-us	BR	Evora IT Solutions Inc.
 personio	peakpeak	-	Peak & Peak GmbH
 personio	youth-climate-lab	CA	Youth Climate Lab
+phenom	careers.antechdiagnostics.com%2Fus%2Fen	US	Antech Diagnostics
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.drivenbrands.com%2Fus%2Fen	US	Driven Brands
+phenom	careers.fiserv.com%2Fus%2Fen	US	Fiserv
+phenom	careers.geaerospace.com%2Fglobal%2Fen	US	GE Aerospace
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	hdsupply.jobs%2Fus%2Fen	US	HD Supply
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+pinpoint	alcumus	GB	Veriforce
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	clever-digital-marketing	CA	Clever Digital Marketing
+pinpoint	confluence	CA	Confluence Technologies
+pinpoint	copper	CA	Copper
+pinpoint	eventbase	CA	Eventbase Technology
+pinpoint	flatironssolutions	US	Flatirons Solutions
+pinpoint	franklin-electric	US	Franklin Electric
+pinpoint	hhglobalnacareers	-	H&H Group
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	nexgenergy	CA	NexGen Energy
+pinpoint	oceantg	-	OneOcean Group Limited
+pinpoint	oneplan	-	OnePlan Solutions
+pinpoint	orangutech	CA	Orangutech
+pinpoint	rise-collective	US	Rise Collective
+pinpoint	sevenpointscapital	US	Seven Points Capital
+pinpoint	srk	CA	SRK Consulting
+pinpoint	vena	CA	Vena Solutions
+pinpoint	workstaff360	CA	WorkStaff360
+pinpoint	worldanimalprotection	CA	World Animal Protection
 recruitee	acturis	GB	Acturis
 recruitee	amilia	CA	Amilia
 recruitee	anciapersonnelinc	CA	ANCIA
@@ -597,6 +775,7 @@ recruitee	decircletalentpartner	US	deCircle
 recruitee	gravity9	PL	gravity9
 recruitee	guarana	CA	Guarana
 recruitee	hightechgenesiscareers	CA	High Tech Genesis
+recruitee	ichoosr	-	iChoosr
 recruitee	johnhowardsocietyofokanagankootenay	CA	John Howard Society of Okanagan & Kootenay
 recruitee	jumpfactor	CA	Jumpfactor
 recruitee	medmehealth	CA	MedMe Health
@@ -613,6 +792,14 @@ recruitee	tether	-	Tether Operations Limited
 recruitee	timedoctor	-	Time Doctor
 recruitee	voltairegroup	-	Voltaire Group
 recruitee	wiseworthcanadaindustries	CA	Wiseworth Canada Industries Ltd.
+successfactors	741838241	US	ZimVie US Corp LLC
+successfactors	careers	-	Associated British Ports P
+successfactors	careers-inc	-	NTT DATA, Inc.
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	jobs.wawanesa.com	CA	The Wawanesa Mutual Insurance Company
+successfactors	xpologisti	US	GXO Logistics
 teamtailor	73strings	IN	73 Strings
 teamtailor	agrocorpinternational	-	Agrocorp International
 teamtailor	bemsiqab	-	Bemsiq AB
@@ -633,9 +820,10 @@ teamtailor	vetwise	CA	VetWise
 teamtailor	wagepoint	CA	Wagepoint
 workable	accurant	US	Accurant International
 workable	actionstep	US	Actionstep
+workable	adapt1solution	-	Adapt1Solution
 workable	ai-acquisition	-	AI Acquisition
 workable	aktion-associates	CA	Aktion Associates
-workable	allucent	-	Allucent
+workable	allucent	US	Allucent
 workable	atimi	CA	Atimi
 workable	aviso	CA	Aviso Wealth
 workable	azeus-convene	-	Azeus Convene
@@ -670,7 +858,7 @@ workable	fiq	US	Fulfillment IQ
 workable	flinks	CA	Flinks
 workable	flo-addenergie	CA	FLO EV Charging
 workable	flosum	-	Flosum
-workable	fluent	US	Fluent, LLC
+workable	fluent	CA	Fluent, LLC
 workable	fromdayone	-	From Day One, Inc.
 workable	fuku	-	Fuku
 workable	functionalinspiredtraining	US	FIT - Functional Inspired Training
@@ -678,7 +866,8 @@ workable	gatekeeper-3	CA	Gatekeeper
 workable	genetec-inc	CA	Genetec
 workable	geomagical-labs	-	Geomagical Labs
 workable	habitat-learn-inc	CA	Habitat Learn Inc
-workable	hadley-designs	US	Hadley Designs
+workable	hadley-designs	-	Hadley Designs
+workable	hextrust	-	Hex Trust
 workable	high-voltage-software	CA	High Voltage Software
 workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
 workable	hirehawk	-	HireHawk
@@ -687,6 +876,7 @@ workable	imachines	-	Intuition Machines, Inc.
 workable	impact-clients	-	Impact Clients
 workable	intelligentchange	-	Intelligent Change
 workable	intersog-na	CA	Intersog
+workable	jacobian	-	Jacobian
 workable	john-brooks-company	CA	John Brooks Company
 workable	jove	-	JoVE
 workable	keycafe	-	Keycafe
@@ -698,7 +888,6 @@ workable	moonshot	GB	Moonshot
 workable	mydbsync	-	DBSync Inc
 workable	nelson-education	CA	Nelson Education LTD
 workable	new-flyer	US	New Flyer
-workable	newrich-network	US	Newrich Network
 workable	nuovophotography	CA	Nuovo Photography
 workable	nuvei	-	Nuvei
 workable	omilia-natural-language-solutions-ua-ltd	-	Omilia
@@ -709,7 +898,6 @@ workable	phasorengineering	CA	Phasor Engineering Inc
 workable	pixelogicmedia	-	Pixelogic Media Partners, LLC
 workable	primeglobalpeople-join-us	-	Prime
 workable	prosci	-	Prosci
-workable	realpython	-	Real Python
 workable	responsiveads-inc	CA	ResponsiveAds, Inc.
 workable	reusables-dot-c-om	CA	Reusables.com
 workable	righthookdigital	-	Right Hook Digital
@@ -746,11 +934,16 @@ workable	uptalent-dot-i-o	-	Uptalent.io
 workable	valard-construction-lp	CA	Valard Construction
 workable	valsoft-corp	-	Valsoft Corporation
 workable	valutico-2	-	Valutico
-workable	victor-energy	-	Victor Energy
 workable	volga-partners	-	Volga Partners
 workable	wateraid	GB	WaterAid
 workable	wealth-without-wallstreet	US	Wealth Without Wallstreet
+workable	weatherbug	IN	WeatherBug
 workable	weekday-1	US	Weekday AI
-workable	xtm	CA	XTM International
+workable	xtm	-	XTM International
 workable	zaelab	MX	Zaelab
 workable	zirtual-llc	US	Zirtual
+zoho	berkeleypayment.zohorecruit.com	CA	Berkeley Payment Solutions Inc.
+zoho	dordar.zohorecruit.com	CA	Dordar Inc.
+zoho	jamppharma.zohorecruit.com	CA	Groupe JAMP Pharma
+zoho	soluflex.zohorecruit.com	CA	Soluflex
+zoho	swatmaps.zohorecruit.com	CA	Croptimistic Technology Inc/SWATMAPS

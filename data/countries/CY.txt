@@ -25,21 +25,76 @@ ashby	Talos-Trading	-	Talos
 ashby	toogeza	UA	Toogeza
 ashby	trading212	-	Trading212
 ashby	vinci	US	Vinci
+bamboohr	adtechholding	CY	AdTech Holding
+bamboohr	alchemygroup	-	Alchemy Group
+bamboohr	aloplay	CY	Aloplay
+bamboohr	bbf	CY	bbf
+bamboohr	betonalfa	CY	Bet on Alfa
+bamboohr	bidx1	CY	Bidx1
+bamboohr	corestar	CY	corestar
+bamboohr	ehr	NZ	ehr
+bamboohr	ehrware	CY	EHR Ware
+bamboohr	exante	-	exante
+bamboohr	fmgames	CY	FM Games
+bamboohr	fxprimus	CY	FX Primus
+bamboohr	gamingtec	AM	gamingtec
+bamboohr	hudson	MT	Hudson Holdings Limited
+bamboohr	icmarkets	CY	icmarkets
+bamboohr	icmarketseu	CY	IC Markets (EU) Ltd
+bamboohr	icmarketsglobal	CY	IC
+bamboohr	inexgroup	CY	Inex Group
+bamboohr	ingotbrokers	JO	Ingot
+bamboohr	intermaritime	CY	InterMaritime Shipmanagement
+bamboohr	isl	CY	isl
+bamboohr	itcap	CY	iTech Capital
+bamboohr	keytomarkets	CY	Key To Markets
+bamboohr	latchiwatersportsgroup	CY	Latchi Watersports Group
+bamboohr	monartec	CY	Monartec
+bamboohr	mypersonnel	CY	MYPERSONNEL LIMITED
+bamboohr	oneroyal	CY	One Royal
+bamboohr	oryxgroup	CY	M4Markets
+bamboohr	pay	CY	pay
+bamboohr	paydepot	CY	PayDepot
+bamboohr	robo	CY	Evomatrix Services Ltd
+bamboohr	scopemarkets	CY	Scope Markets
+bamboohr	shamrock	CY	Shamrock Shipping & Trading
+bamboohr	sigmaworld	-	sigmaworld
+bamboohr	teroxx	CY	Teroxx
+bamboohr	thesoulpublishing	-	TheSoul Publishing
+bamboohr	tickmill	-	tickmill
+bamboohr	tototheo	CY	Tototheo Global
+bamboohr	tridenttrust	-	Trident Trust Co
+bamboohr	ttcm	CY	Traders Trust
+bamboohr	webtheoria	CY	Web Theoria Ltd
+bamboohr	windsorbrokers	-	Windsor Brokers
+bamboohr	wirex	CY	Wirex
+bamboohr	wiztech	CY	Wide Mind Holding Ltd
+bamboohr	work4u	GR	Work4u
+bamboohr	xflow	PL	X-FLOW
+bamboohr	xs	-	XS
+breezy	eni-one-ltd	CY	ENI-ONE.LTD
+comeet	cognyte%2FF2.009	-	Cognyte
+comeet	comm-it%2F76.008	-	CommIT
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	leverate%2F02.004	-	Leverate
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
+comeet	sunflower%2FAA.009	IL	Sunflower
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
 greenhouse	axicorpfinancialservicesptyltd	-	Axi
-greenhouse	aylo	CA	Aylo Careers
+greenhouse	aylo	-	Aylo Careers
 greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	brainrocketltd	CY	BrainRocket
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	castaigroupinc	-	Cast AI
 greenhouse	catonetworks	-	Cato Networks
@@ -61,6 +116,7 @@ greenhouse	etoroltd	CY	etoro Ltd
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	feverup	-	FeverUp
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	finom	-	Finom
@@ -103,7 +159,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	rimestechnologies	-	Rimes Technologies
 greenhouse	roller	-	ROLLER
@@ -130,6 +185,12 @@ greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
 greenhouse	wrike	-	Wrike
 greenhouse	xntltd	-	EXANTE
+jazzhr	gcsc	CY	G C School of Careers
+jazzhr	henleypartners	-	Henley & Partners - The Firm of Global Citizens
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	spotware	CY	Spotware Systems
+jazzhr	trgintelligencerdsrl	-	TRG TECH RESEARCH GROUP Limited
+jazzhr	velitech	-	Veli Technologies Ltd.
 lever	ajax	UA	Ajax Systems
 lever	aleph	-	Aleph
 lever	capital	-	capital.com
@@ -153,7 +214,6 @@ manatal	catalyst-labs	US	Catalyst Labs
 manatal	cb-talents	-	CB Talents SP
 manatal	cbtalents-10	-	Velenosi&Meredith
 manatal	cbtalents-71	-	Cross Border Talents
-manatal	citrus-system	RS	Citrus Systems
 manatal	cross-border-talents-22	-	Cross Border Talents
 manatal	cross-border-talents-23	-	Cross Border Talents
 manatal	cross-border-talents-29	PT	Cross Border Talents
@@ -189,12 +249,19 @@ manatal	triskelconsulting	-	Triskel Consulting
 manatal	ziptalents	-	ZipTalents
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
 personio	oceonix-services-limited	-	Oceonix SErvices Limited
 personio	rcventures	CY	Rcventures
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fisglobal.com%2Fus%2Fen	US	FIS
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+pinpoint	frasers-group	US	Frasers Group
+pinpoint	indrive	-	inDrive
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	boldergroup	-	Bolder Group
 recruitee	mayflower	CY	Mayflower
 recruitee	onejar1	CY	OneJar
@@ -202,6 +269,18 @@ recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	sfors	AE	Sfors
 recruitee	smartercorp	CY	Smarter Corp
 recruitee	techbizglobal	-	TechBiz Global GmbH
+successfactors	bouyguescoP	-	BOUYGUES CONSTRUCTION IT
+successfactors	career.kotsovolos.gr	GR	NEXT GEN RETAIL SERVICES
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	ibasa	-	Bank of Cyprus
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.aegeanair.com	GR	Aegean Airlines
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	wizzairhun	HU	Wizz Air Careers
 teamtailor	alberblanc	CY	Àlber Blanc Capital
 teamtailor	autohellasgroup	GR	Autohellas Group
 teamtailor	bsm	-	Bernhard Schulte Shipmanagement
@@ -240,7 +319,6 @@ workable	intertek	-	Intertek
 workable	intetics-2	-	Intetics
 workable	libertex-europe	CY	Libertex Europe
 workable	mandynamic	GR	MANDYNAMIC
-workable	mathspace	AU	Mathspace
 workable	mellongroup	GR	Mellon Group of Companies
 workable	navarino	GR	Navarino
 workable	nuvei	-	Nuvei
@@ -254,3 +332,20 @@ workable	tmgm	AU	TMGM
 workable	upcominds	CY	UpcoMinds
 workable	viva	-	Viva.com
 workable	withplum	GB	Plum Fintech
+zoho	2coms.zohorecruit.in	IN	2coms
+zoho	autovanceautomation.zohorecruit.eu	CY	Autovance
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	comaeaconsulting.zohorecruit.com	-	Comaea Consulting
+zoho	cyfieldgroup.zohorecruit.eu	CY	Cyfield Group
+zoho	digital-zolutions.zohorecruit.eu	CY	Digital Zolutions GmbH
+zoho	forbesnannies.zohorecruit.eu%2Fchildcare	GB	Forbes Nannies
+zoho	hfeu.zohorecruit.eu	CY	HFM
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	mlvmarine.zohorecruit.com	CY	MLV MARINE LTD.
+zoho	pharmalliance.zohorecruit.eu	-	Pharmalliance Consulting Ltd
+zoho	rmgtalent.zohorecruit.com	-	RMG Talent
+zoho	sc-silver.zohorecruit.com	CY	SC Silver Consultancy LTD
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	ultimate-group.zohorecruit.eu	CY	ultimate-group
+zoho	ultrarecruitment.zohorecruit.com	CY	ULTRA Recruitment
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

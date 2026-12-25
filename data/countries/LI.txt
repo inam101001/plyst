@@ -14,10 +14,12 @@ ashby	rain	US	Rain
 ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -25,7 +27,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
@@ -72,7 +73,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -88,6 +88,7 @@ greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wpp	-	WPP
+jazzhr	scenicglobal	US	scenicglobal
 lever	global-cxm	-	Global Commissioning
 lever	ircagroup	-	Irca Group
 lever	quantco-	US	QuantCo
@@ -110,14 +111,23 @@ personio	benda	-	Benda Motor Europe
 personio	celsion	LI	Celsion
 personio	digicube-ag	LI	digicube AG
 personio	everience	DE	everience Germany GmbH
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
 personio	prosperity	LI	prosperity.jobs.personio.com
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	sgsindustrialservicesgmbh	AT	SGS Industrial Services GmbH
+successfactors	careers	-	Associated British Ports P
+successfactors	CFlex	-	Constantia Flexibles International GmbH
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	silverspin	-	Silverspin
 workable	avomind	-	Avomind
 workable	kaiserpartner	LI	Kaiser Partner
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	walser-personal.zohorecruit.eu	AT	Walser Personal
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

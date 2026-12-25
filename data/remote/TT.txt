@@ -1,4 +1,6 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
-workable	geeks-on-site	US	Geeks on Site
+pinpoint	spiralyze	-	Spiralyze
+successfactors	careers.firstsource.com	US	Firstsource Solutions Limited
+workable	hire-overseas	PH	Hire Overseas
 workable	pavago	-	Pavago

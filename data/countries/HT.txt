@@ -1,9 +1,15 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	hopeforhaiti	HT	Hope For Haiti
+bamboohr	worldhopeinternational	SL	World Hope International
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	goalhaiti	HT	GOAL Haiti
+jazzhr	aspenmedical	US	Aspen Medical
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	mrfusion	US	Mr. Fusion
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
 manatal	nylc-sa	HT	NYLC S.A.
 manatal	thehivecareers	-	thehivecareers.co
+successfactors	careers	-	Associated British Ports P
 teamtailor	qualacompany	-	Quala Internacional

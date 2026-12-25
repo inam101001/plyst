@@ -6,13 +6,14 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	mdb	NI	MDB Capital
+bamboohr	mdbcapital	NI	MDB Capital Holdings
 greenhouse	admios	-	Admios Jobs
 greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	cleartelligence	US	Cleartelligence
 greenhouse	cloudbeds	-	Cloudbeds
@@ -29,7 +30,6 @@ greenhouse	invgate	-	InvGate
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	nix	UA	N-iX
 greenhouse	nortal	US	Nortal
@@ -56,6 +56,11 @@ greenhouse	warburgpincusllc	-	Warburg Pincus LLC
 greenhouse	welearn	-	WeLearn
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	excello	NI	Excello
+jazzhr	freewayconsulting	-	Freeway Consulting - Summit Partner Salesforce
+jazzhr	gbmcostaricacompanyid3101003252	-	GBM
+keka	ultahost	-	UltaHost
 lever	freebalance.com	-	FreeBalance
 lever	ircagroup	-	Irca Group
 lever	redsox	US	Boston Red Sox
@@ -84,8 +89,22 @@ manatal	recursos-tecnico-industrial-rti	NI	Recursos Técnico Industrial (RTI)
 manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 manatal	white-shark-media	NI	White Shark Media
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+pinpoint	princesscruises	-	Princess Cruises
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers.yazaki.com	-	Yazaki International Corporation
+successfactors	cargill	-	Cargill, Inc.
+successfactors	CCN	NI	Compañía Cervecera de Nicaragua S.A
+successfactors	d-career	RO	DRAEXLMAIER Group
+successfactors	empleos.grupoq.com	-	Grupo Q El Salvador, S.A. de C.V.
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	oportunidades.grupodokka.com	CR	Grupo Cuestamoras
 teamtailor	ecomtradinggroup	-	ECOM Trading
 workable	marathon-talent	CO	Marathon Talent
 workable	sago-group	US	Sago
 workable	tri-source-international	NI	Tri Source & Nearstaff Solutions
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe

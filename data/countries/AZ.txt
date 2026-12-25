@@ -1,7 +1,12 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	wonderful	-	Wonderful
-greenhouse	cascadeloans	TN	Cascade Financial Services
+bamboohr	oraclelawglobal	-	Oracle Law Global
+bamboohr	plugandplaytechcenter	-	Plug and Play Tech Center
+bamboohr	thesoulpublishing	-	TheSoul Publishing
+breezy	ckh-group	-	CKH Group
+comeet	mwdn%2F61.005	-	MWDN
+greenhouse	cascadeloans	-	Cascade Financial Services
 greenhouse	charliehealth	US	Charlie Health
 greenhouse	charliehealthoutreach	US	Charlie Health Outreach
 greenhouse	contract	AZ	Internal External
@@ -13,6 +18,15 @@ greenhouse	mind247	US	MIND 24-7
 greenhouse	plscareers	US	PLS
 greenhouse	w-high-volume	-	Wolt High Volume
 greenhouse	wolt	-	Wolt - English
+jazzhr	archetypestrategy	US	The Archetype Strategy
+jazzhr	arizonaautismunited	US	Arizona Autism United
+jazzhr	dualpathllc	US	Dual Path LLC
+jazzhr	healthforce	-	Healthforce
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	ignitehumancapital	US	Ignite Human Capital
+jazzhr	merkinvineyards	US	Merkin Vineyards
+jazzhr	pawfectpetsitter	US	Pawfect Pet Sitter
+jazzhr	universitypartners	US	University Partners
 lever	aleph	-	Aleph
 lever	Civitta	-	Civitta
 lever	xsolla	-	Xsolla
@@ -27,9 +41,21 @@ manatal	idea-llc	AZ	IDEA LLC
 manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	pixelchain	-	PixelChain
 manatal	scale-jet	-	ScaleJet
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+pinpoint	utilitiesone	US	Utilities One
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	acwapowerc	SA	ACWA Power Co. - Saudi listed Joint
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	pashainsurance-1739364474	AZ	PASHA Insurance
 workable	alumil	GR	ALUMIL
 workable	eramtalent-1	SA	Eram Talent
 workable	interocean	GB	Interocean
 workable	pasha-holding	AZ	PASHA Holding
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	2coms.zohorecruit.in	IN	2coms
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	be-exec.zohorecruit.eu	RU	Be Exec.Tech DOO
+zoho	be-exec.zohorecruit.eu%2FInternational	UZ	Be Exec.Tech DOO

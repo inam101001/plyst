@@ -6,15 +6,29 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
+bamboohr	agilityfeat	PA	AgilityFeat/WebRTC.ventures
+bamboohr	bvifsc	VG	BVI Financial Services Commission
+bamboohr	endavant	MX	Endavant
+bamboohr	fcds	PA	Fundación Ciudad del Saber
+bamboohr	flyttr	GB	Flyttr
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	mallol	PA	Mallol
+bamboohr	promed	-	Promed
+bamboohr	scl	TT	Sacha Cosmetics
+bamboohr	sseguras	CR	Soluciones Seguras
+bamboohr	tridenttrust	-	Trident Trust Co
+breezy	j-cain	PA	J Cain
+breezy	realt	PA	RealT
+breezy	ssg-corp	PH	Support Services Group
+breezy	topmanage	-	TopManage
 greenhouse	admios	-	Admios Jobs
 greenhouse	alnylampharmaceuticals	US	Alnylam Pharmaceuticals
 greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
 greenhouse	binance	-	Binance
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	clara	-	Clara
 greenhouse	cleartelligence	US	Cleartelligence
@@ -43,7 +57,6 @@ greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
 greenhouse	methodco	US	Method Co.
 greenhouse	metropublicadjustment	US	Metro Public Adjustment
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	monsterenergy	US	Monster Energy
 greenhouse	netskope	-	Netskope
@@ -54,7 +67,7 @@ greenhouse	nttdatausa	US	NTT DATA, Europe & LATAM, Branch in USA, Inc.
 greenhouse	oliver	GB	OLIVER Agency
 greenhouse	ordergroove	US	Ordergroove
 greenhouse	perform-careers	-	Total Performance Consulting
-greenhouse	philliesbaseballoperations	-	Philadelphia Phillies - Baseball Operations
+greenhouse	philliesbaseballoperations	US	Philadelphia Phillies - Baseball Operations
 greenhouse	planitroillc	US	PlanITROI LLC
 greenhouse	plative	CA	Plative
 greenhouse	privateidentity	US	Private Identity
@@ -76,6 +89,29 @@ greenhouse	warburgpincusllc	-	Warburg Pincus LLC
 greenhouse	welearn	-	WeLearn
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+gupy	stefaninilatam	-	Stefanini Latam
+gupy	theconstellation	BR	Constellation Oil Services
+jazzhr	aassociates	US	A & Associates
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	archetypestrategy	US	The Archetype Strategy
+jazzhr	aspenmedical	US	Aspen Medical
+jazzhr	bhhep	PA	BHHEP
+jazzhr	cambridgeinternationalsystems	US	Cambridge International Systems Inc
+jazzhr	caringtransitionscareers	US	Caring Transitions
+jazzhr	fsttechnicalservices	US	FST Technical Services
+jazzhr	gammaphibeta	-	Gamma Phi Beta
+jazzhr	gbmcostaricacompanyid3101003252	-	GBM
+jazzhr	healthforce	-	Healthforce
+jazzhr	henleypartners	-	Henley & Partners - The Firm of Global Citizens
+jazzhr	inabia	US	Inabia Software & Consulting Inc.
+jazzhr	lycomingclintonworkforce	PA	Lycoming-Clinton Behavioral HealthChoices Workforce Development
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	osw	-	OneSpaWorld
+jazzhr	pennfleetcorp	US	PennFleet Corp
+jazzhr	spheremobiledigitalimagingservicesllc	US	Sphere Mobile Digital Imaging Services LLC
+jazzhr	taylornortheast	US	Taylor Northeast
+jazzhr	tecowestinghouse	US	TECO Westinghouse
+jazzhr	truckingpeople	US	TRUCKING PEOPLE
 lever	aleph	-	Aleph
 lever	anotherco	MX	another
 lever	ircagroup	-	Irca Group
@@ -109,22 +145,61 @@ manatal	people-working	PA	People Working
 manatal	pwc-panama-2	PA	People Working Panamá
 manatal	rudybtravel	US	Rudybtravel
 manatal	slctrade	GT	SLC TRADE
-manatal	sostrabajo	PR	SOS Trabajo
 manatal	sweet-carolina-travels	-	Sweet Carolina Travels
 manatal	tmapp-jobs	CO	T-mapp Jobs
 manatal	true-adventure-travel	US	True Adventure Travel
 manatal	we-are-tims	-	We are Tims
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fiserv.com%2Fus%2Fen	US	Fiserv
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.ppg.com%2Fus%2Fen	-	PPG
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.organon.com%2Fus%2Fen	-	Organon
+phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+pinpoint	indrive	-	inDrive
+pinpoint	princesscruises	-	Princess Cruises
+pinpoint	smithsonian	US	Smithsonian Institution
 recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	carrera.sonda.com	-	SONDA S.A.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	Grunenthal	DE	Grünenthal GmbH
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	LiMySLive	-	Liebherr-International S.A.
+successfactors	triviumpac	US	Trivium Packaging Career Site
 teamtailor	atrevia	-	ATREVIA
 teamtailor	global66	CL	Global66
 teamtailor	inhaus	-	INHAUS
 teamtailor	periferiait	CO	Periferia IT
-teamtailor	sperton	-	Sperton Global AS
 workable	carazo-enterprise-sl	-	Carazo Enterprise SL
 workable	control-risks-6	-	Control Risks
 workable	cxg	-	CXG
 workable	marathon-talent	CO	Marathon Talent
 workable	visit	-	Visit.org
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	aspirerecruitment-mx.zohorecruit.com	MX	Aspire Recruitment Solutions
+zoho	atlantictalentservices.zohorecruit.com	PA	Atlantic Talent Services
+zoho	cognacore.zohorecruit.com	-	CognaCore LLC
+zoho	dashbpo.zohorecruit.com	ZA	Dash BPO
+zoho	digitalresetla.zohorecruit.com	PA	RESET
+zoho	gbitcorp.zohorecruit.com	PA	Global Business IT Corp
+zoho	harrisonconsultingsolutions.zohorecruit.com	US	Harrison Consulting Solutions
+zoho	intelexoutsourcing.zohorecruit.com	-	Intelex
+zoho	josast.zohorecruit.com	PA	Josa Seguridad S,A.
+zoho	optimizandopty.zohorecruit.com	PA	Optimizando Pty
+zoho	ozapato.zohorecruit.com	PA	OZAPATO
+zoho	philipjamesrealty.zohorecruit.com	PA	Philip James Realty Corp.
+zoho	tecology.zohorecruit.com	PA	Tecology S.A.

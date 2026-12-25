@@ -83,7 +83,7 @@ ashby	harvey	US	Harvey
 ashby	hcompany	-	H Company
 ashby	hercules	-	Hercules
 ashby	hexa	FR	Hexa
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hirehire	GB	hirehire
 ashby	horizon3ai	US	Horizon3 AI
 ashby	HRS	-	HRS
@@ -147,7 +147,6 @@ ashby	owkin	US	Owkin
 ashby	palo-it	-	PALO IT
 ashby	paradox	-	Paradox
 ashby	parker	US	Parker Group Inc
-ashby	parloa	DE	Parloa
 ashby	Pelico	FR	Pelico
 ashby	pencil	-	Pencil
 ashby	pennylane	FR	Pennylane SAS
@@ -219,14 +218,46 @@ ashby	yepoda	DE	Yepoda
 ashby	yubo	FR	Yubo
 ashby	zefir	FR	Zefir
 ashby	zip	US	Zip
-greenhouse	541	GB	Form3 (via Otta)
+breezy	adoc-tm	-	Adoc Talent Management
+breezy	altodia	FR	Altodia
+breezy	betclic-group	FR	Betclic Group
+breezy	faac-group	FR	FAAC Technologies
+breezy	forge-nano	US	Forge Nano
+breezy	sa-global	-	sa.global
+breezy	the-assistant	FR	TheAssistant
+breezy	vald	-	VALD
+breezy	wega-informatik-ag	FR	wega Informatik AG
+breezy	zoomer	FR	Zoomer
+comeet	biocatch%2F03.00e	-	BioCatch
+comeet	biocatch%2F03.00E	IL	BioCatch
+comeet	capslock%2F59.001	-	CapsLock
+comeet	cellebrite%2FC3.00F	-	Cellebrite
+comeet	classiq%2FF7.008	-	Classiq
+comeet	cyolo%2FF5.005	-	Cyolo
+comeet	dixio%2F0B.00E	FR	Dixio
+comeet	eitanmedical%2FC6.00F	IL	Eitan Medical
+comeet	eteacher%2FE2.002	-	eTeacher Group
+comeet	halon%2FB5.00E	US	Halon
+comeet	lsports%2F26.002	IL	LSports
+comeet	maytronics%2FE3.008	IL	Maytronics
+comeet	medvidi%2F2A.003	US	Medvidi
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
+comeet	pentera%2FC5.00D	-	Pentera
+comeet	quantummachines%2FD6.000	-	Quantum Machines
+comeet	silverfort%2F54.007	-	Silverfort
+comeet	upwind%2F49.004	-	Upwind Security
+comeet	utila%2FD9.00F	IL	Utila
+comeet	vega%2FC9.009	US	Vega
+comeet	yourcompany%2F80.003	-	Spark Hire Recruit Jobs | Spark Hire Recruit - Collaborative Recruiting
+greenhouse	541	-	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	airship	US	Airship
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	algolia	-	Algolia
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -236,6 +267,7 @@ greenhouse	boosta	UA	Boosta
 greenhouse	braze	US	Braze
 greenhouse	bybit	-	Bybit
 greenhouse	calif	US	Calif
+greenhouse	canonical	-	Canonical
 greenhouse	castrol	-	Castrol
 greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
@@ -253,7 +285,7 @@ greenhouse	eh2	US	Electric Hydrogen
 greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	finom	-	Finom
-greenhouse	form3	GB	Form3 - External
+greenhouse	form3	-	Form3 - External
 greenhouse	genscript	US	GenScript/ProBio
 greenhouse	gitlab	-	GitLab
 greenhouse	grafanalabs	-	Grafana Labs
@@ -274,15 +306,18 @@ greenhouse	mozilla	-	Mozilla
 greenhouse	nearai	-	Near AI
 greenhouse	nebius	-	Nebius
 greenhouse	nuitee	-	Nuitée
+greenhouse	ojin	-	Ojin
 greenhouse	okx	-	OKX
 greenhouse	ora	US	Ora
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	pawapay	-	PawaPay
 greenhouse	peakdesign	-	Peak Design
 greenhouse	pfm	-	Precision for Medicine
 greenhouse	picarroinc	US	Picarro, Inc
 greenhouse	pingidentity	US	Ping Identity
 greenhouse	platformsh	FR	Upsun
 greenhouse	precisionmedicinegroup	US	Precision Medicine Group
+greenhouse	probio	US	ProBio
 greenhouse	protonai	US	Proton.ai
 greenhouse	purestorage	US	Everpure
 greenhouse	rapidsos	US	RapidSOS
@@ -309,6 +344,7 @@ greenhouse	tulip	US	Tulip Interfaces
 greenhouse	twindo	-	Twindo
 greenhouse	vaynermedia	-	VaynerMedia LLC
 greenhouse	veeamsoftware	-	Veeam Software
+greenhouse	vgw-eu	PL	VGW EU
 greenhouse	wekatest	US	WEKA
 greenhouse	wizinc	-	Wiz, Inc.
 greenhouse	workleap	CA	Workleap - en
@@ -317,11 +353,13 @@ greenhouse	wrike	-	Wrike
 greenhouse	zencoder	-	Zencoder
 greenhouse	zenrows	-	Zenrows
 greenhouse	zscaler	-	Zscaler
+jazzhr	endurosat	-	EnduroSat
 lever	360learning	-	360Learning
 lever	actian	-	Actian Corporation
 lever	additionwealth	-	Addition
 lever	agicap	-	Agicap
 lever	ajax	UA	Ajax Systems
+lever	alltrails	US	AllTrails
 lever	ampeco-global	-	Ampeco Ltd
 lever	BeemEnergy	FR	Beem
 lever	blablacar	FR	BlaBlaCar
@@ -361,8 +399,23 @@ personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
 personio	sungrow-emea	-	Sungrow Europe
 personio	syroco	FR	Syroco
 personio	teamative	DE	teamative Germany GmbH
+phenom	careers.antechdiagnostics.com%2Fus%2Fen	US	Antech Diagnostics
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	compregroup	GB	Compre Group
+pinpoint	dmchealthcare	GB	DMC Healthcare
+pinpoint	forterro	-	Forterro
+pinpoint	intandem	FR	In Tandem
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	meliore	-	Meliore Foundation (FUP)
+pinpoint	pandadoc	US	PandaDoc
+pinpoint	productsup	FR	Productsup
+pinpoint	scandiweb	-	scandiweb
+pinpoint	teaminternet	PL	Team Internet
+pinpoint	upway	DE	Upway
 recruitee	3h18	FR	3H18
-recruitee	aditodeveloppement	FR	Adito RH
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	akacia	FR	Akacia
 recruitee	alphorm	MA	Alphorm
@@ -406,6 +459,7 @@ recruitee	mda	FR	MDA Performance & Consulting
 recruitee	medactafrance	FR	MEDACTA FRANCE SAS
 recruitee	mediantechnologies	FR	Median Technologies
 recruitee	mgiconsultants	FR	MGI Consultants
+recruitee	mnhi	-	Maternal Newborn Health Innovations
 recruitee	mytower	FR	MY TOWER
 recruitee	n2jsoft	FR	N2JSoft
 recruitee	normecsunl	NL	Normec Sustainability NL
@@ -431,7 +485,11 @@ recruitee	varef	FR	VAREF
 recruitee	voltairegroup	-	Voltaire Group
 recruitee	welcomemonchasseurimmo	FR	Mon Chasseur Immo
 recruitee	yourcompany	DE	Your Company
-teamtailor	achtsolutions-1745911588	FR	Achat Solutions
+successfactors	careers	-	Associated British Ports P
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.newellbrands.com	US	Newell Brands Inc.
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	opportunities.lamresearch.com	-	Lam Research
 teamtailor	almond-board-of-cyber	FR	Almond
 teamtailor	asapwork	FR	asapwork
 teamtailor	auguste-academie	FR	Auguste Académie
@@ -450,7 +508,6 @@ teamtailor	ekiprh	FR	EKIP RH
 teamtailor	electrify	-	Electrify
 teamtailor	esker-esker-u-s	-	Esker
 teamtailor	eworgmbh	-	EWOR GmbH
-teamtailor	fichorga	FR	Fichorga
 teamtailor	fonrochelighting-1741108097	FR	Fonroche Lighting
 teamtailor	geelyeurope	-	Geely Europe
 teamtailor	goldenhire	FR	Golden Hire
@@ -496,11 +553,13 @@ teamtailor	vitrolife	-	Vitrolife Group
 teamtailor	voscours	FR	Vos Cours
 teamtailor	wemaintain-1711647498	-	WeMaintain
 teamtailor	yousign	FR	Yousign
+workable	adapt1solution	-	Adapt1Solution
 workable	aperture-london	GB	Aperture
 workable	archimed	FR	ARCHIMED
 workable	avomind	-	Avomind
 workable	azeus-convene	-	Azeus Convene
 workable	belmond-uk-ltd	IT	Belmond
+workable	cloudfactory	-	CloudFactory
 workable	cowboy	-	Cowboy
 workable	cxg	-	CXG
 workable	deblock	-	Deblock
@@ -511,7 +570,9 @@ workable	exotec	-	Exotec
 workable	fabulousco	-	Fabulous
 workable	fuku	-	Fuku
 workable	genetec-inc	CA	Genetec
+workable	gramian	-	Gramian Consulting Group
 workable	gunnebo-entrance-control	-	Gunnebo Entrance Control
+workable	haus	US	Haus
 workable	homa-games	FR	Homa
 workable	huggingface	US	Hugging Face
 workable	huzzle	-	Huzzle
@@ -523,13 +584,18 @@ workable	learnlight	-	Learnlight
 workable	max-accelerate	-	MaxAccelerate
 workable	mercier-consultancy-group	GR	Mercier Consultancy Group
 workable	omilia-natural-language-solutions-ua-ltd	-	Omilia
+workable	qualcogroup	GR	Qualco Group
 workable	re7-capital	-	Re7 Capital
 workable	reach-europe	FR	REACH
 workable	realadvisor	-	RealAdvisor S.A.
-workable	runware	-	Runware
 workable	rydoo	-	Rydoo
 workable	searoutes	FR	Searoutes
 workable	volga-partners	-	Volga Partners
 workable	weekday-1	US	Weekday AI
 workable	workana-premium	-	Workana
+workable	xcelirate	-	Xcelirate
 workable	zhejiang-dingli-machinery-co-dot-ltd	-	Zhejiang Dingli Machinery Co.,ltd
+zoho	crimsonheightsbh.zohorecruit.com	US	Crimson Heights Behavioral Health
+zoho	elp-consult.zohorecruit.eu	GB	ELP Consult Ltd.
+zoho	gec-groupe.zohorecruit.com	MA	gec-groupe
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

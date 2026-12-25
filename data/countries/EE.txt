@@ -2,7 +2,6 @@
 # system	slug	country it mostly hires in	employer
 ashby	aaru	US	Aaru
 ashby	burga	LT	BURGA
-ashby	checkout.com	-	Checkout.com
 ashby	clickhouse	-	ClickHouse
 ashby	creem	EE	Armitage Labs
 ashby	cuspai	-	CuspAI
@@ -23,11 +22,36 @@ ashby	rescale	US	Rescale
 ashby	restream	EE	Restream
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	azolver	DE	Azolver
+bamboohr	benrey	EE	Benrey
+bamboohr	bkgroup	EE	BK Eesti OÜ
+bamboohr	cachet	EE	cachet
+bamboohr	cobaltlawaccount	EE	Cobalt Law Firm
+bamboohr	estateguru	-	EstateGuru
+bamboohr	infrafly	PL	Infrafly
+bamboohr	kodality	EE	Kodality
+bamboohr	magnetic	EE	Magnetic Group
+bamboohr	pactum	EE	Pactum
+bamboohr	playstack	EE	Playstack OÜ
+bamboohr	reachu	EE	Reach-U
+bamboohr	ridango	SI	Ridango
+bamboohr	spacedrip	EE	Spacedrip
+bamboohr	stargatehydrogen	EE	Stargate Hydrogen
+bamboohr	tickmill	-	tickmill
+bamboohr	torrero	EE	Torrero
+bamboohr	velosiot	EE	Velos IoT
+bamboohr	wallester	EE	wallester
+breezy	mapon	-	Mapon
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -36,7 +60,6 @@ greenhouse	betsson	-	Betsson Group
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	cargoo	-	Cargoo
 greenhouse	castaigroupinc	-	Cast AI
@@ -57,6 +80,7 @@ greenhouse	eqtpartners	-	EQT Group
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	finom	-	Finom
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
@@ -96,7 +120,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -116,6 +139,10 @@ greenhouse	whalarinc	GB	Whalar Group
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
+jazzhr	happymammoth	-	Happy Koala LLC
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	soweloconsulting	-	Sowelo Consulting sp. z o.o.
+keka	ultahost	-	UltaHost
 lever	Civitta	-	Civitta
 lever	global-cxm	-	Global Commissioning
 lever	ircagroup	-	Irca Group
@@ -154,21 +181,38 @@ personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
 personio	elcogen	FI	Elcogen
 personio	hellermanntyton-gmbh	-	Hellermanntyton
-personio	ibec	-	Ibec
 personio	infrakit	-	Infrakit
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	workwithus.circlek.com%2Fus%2Fen	US	Circle K
+pinpoint	frasers-group	US	Frasers Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	gpvestonia	EE	GPV Estonia
 recruitee	kuonitumlare	-	Kuoni Tumlare
 recruitee	quantumsystemsgmbh	DE	Quantum-Systems GmbH
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.nordea.com	-	Nordea Bank Abp
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	karlstor01	-	Karl Storz SE & Co. KG
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	lidlstiftuP2	-	Lidl
 teamtailor	adven	-	Adven Group
 teamtailor	assessio-1664363992	-	Assessio Group
 teamtailor	autolivgroup	-	Autoliv Group
 teamtailor	birnpartners	-	Birn+Partners
 teamtailor	biteestonia	EE	TV3 Grupp Eesti
 teamtailor	brightway	EE	Brightway
+teamtailor	capaloai	EE	Capalo AI
 teamtailor	datelreal	EE	Datel
 teamtailor	eckeroline	-	Eckerö Line
 teamtailor	estonew	EE	ESTO
@@ -176,7 +220,6 @@ teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	finestabaltics	-	Finesta
 teamtailor	finnplay	FI	Finnplay
 teamtailor	foxway	-	Foxway
-teamtailor	frankenburg1-1734600107	LV	Frankenburg Technologies Group
 teamtailor	huaweidusseldorf-1719303222	-	Huawei Europe
 teamtailor	ikeaestonia	EE	IKEA Eesti
 teamtailor	ipfdigital	-	IPF Digital
@@ -200,5 +243,13 @@ workable	crossbordertalents	-	Cross Border Talents
 workable	cxg	-	CXG
 workable	marabu	-	Marabu Airlines
 workable	mullers-solutions-1	SA	Müller`s Solutions
+workable	next-job-abroad	-	Next Job Abroad
 workable	skeletontech	DE	Skeleton Technologies
 workable	talent-voyager	-	Talent Voyager
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	culturevitale.zohorecruit.eu	-	Culture Vitale
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	prnews.zohorecruit.eu	EE	PRNEWS
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

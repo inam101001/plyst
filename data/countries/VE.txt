@@ -6,9 +6,9 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
 ashby	rehire	AR	Rehire
+bamboohr	israaid	-	IsraAID
 greenhouse	admios	-	Admios Jobs
 greenhouse	apiphani	US	apiphani
 greenhouse	arionkoder	-	Arionkoder
@@ -16,7 +16,6 @@ greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
 greenhouse	authenticbrandsgroup	-	Authentic Brands Group
 greenhouse	baltimoreorioles	US	Baltimore Orioles
-greenhouse	canonical	-	Canonical
 greenhouse	clara	-	Clara
 greenhouse	cleartelligence	US	Cleartelligence
 greenhouse	cloudbeds	-	Cloudbeds
@@ -34,7 +33,6 @@ greenhouse	invgate	-	InvGate
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	nix	UA	N-iX
 greenhouse	nortal	US	Nortal
@@ -56,12 +54,14 @@ greenhouse	telnyx54	-	Telnyx
 greenhouse	thoropass	US	Thoropass
 greenhouse	toloka	US	Toloka
 greenhouse	unispace	-	Unispace
-greenhouse	unybrands	US	unybrands
+greenhouse	unybrands	-	unybrands
 greenhouse	veriff	US	Veriff
 greenhouse	warburgpincusllc	-	Warburg Pincus LLC
 greenhouse	welearn	-	WeLearn
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+gupy	bynv	BR	NV
+keka	ultahost	-	UltaHost
 lever	ircagroup	-	Irca Group
 lever	redsox	US	Boston Red Sox
 lever	zartis	IE	Zartis
@@ -86,10 +86,22 @@ manatal	stayd-collective	-	Stayd Collective
 manatal	tmapp-jobs	CO	T-mapp Jobs
 manatal	tutalentoweb	VE	TuTalentoWeb
 manatal	we-are-tims	-	We are Tims
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+pinpoint	princesscruises	-	Princess Cruises
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	Amcor	-	Amcor Group GmbH
+successfactors	empleos	MX	AT&T Services, Inc.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jetblueair	US	JetBlue Airways Corporation
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	Tenaris	-	Tenaris
+successfactors	tuyendung.vpbank.com.vn	VN	Tuyển dụng VPBank
 teamtailor	estelingenieriayobrassa-1721654438	ES	Estel
 teamtailor	impactinitiatives	-	IMPACT Initiatives
 workable	eramtalent-1	SA	Eram Talent
 workable	freelance-latin-america	VE	Freelance Latin America
 workable	hi-jobs	-	Handicap International
 workable	intellecthq	-	Intellect
+zoho	adamslimitless.zohorecruit.com	-	Adams Limitless Inc
+zoho	nutriwhitesalud.zohorecruit.com	VE	nutriwhite

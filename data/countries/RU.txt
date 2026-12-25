@@ -1,9 +1,15 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	provectus	RU	Provectus
+bamboohr	thesoulpublishing	-	TheSoul Publishing
+comeet	appnext%2F42.003	-	Appnext
 greenhouse	eosfitness	US	EōS Fitness
 greenhouse	jla	-	Justice League of America
 greenhouse	primexbt	RU	primexbt
 greenhouse	waymo	US	Waymo
+jazzhr	idsinternational	US	IDS International
+jazzhr	pipecaregroup	-	Pipecare Group
+keka	ultahost	-	UltaHost
 lever	xsolla	-	Xsolla
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	career-land-center-2	-	Career Land Center
@@ -23,10 +29,21 @@ manatal	pixelchain	-	PixelChain
 manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
 manatal	ttukoffer	-	TTUKoffer
 manatal	ziptalents	-	ZipTalents
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+pinpoint	holtgrp	US	HOLT Group
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	remotepeople	-	Remote People
+workable	apt-resources	AE	Apt Resources
 workable	d-ploy	-	D-ploy
 workable	intellecthq	-	Intellect
-workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	oikonomakis-law-firm	-	Oikonomakis Law Firm
-workable	renmoney	RU	Renmoney
+workable	renmoney	-	Renmoney
+zoho	alshehiya.zohorecruit.in	RU	Al Shehiya
+zoho	be-exec.zohorecruit.eu	RU	Be Exec.Tech DOO
+zoho	educated-households.zohorecruit.eu	-	Educated Households

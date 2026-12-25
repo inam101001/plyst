@@ -33,7 +33,7 @@ ashby	fundamental	US	Fundamental
 ashby	glia	-	Glia
 ashby	GR8-TECH	-	GR8_TECH
 ashby	hercules	-	Hercules
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hirehire	GB	hirehire
 ashby	Holidu	-	Holidu
 ashby	HRS	-	HRS
@@ -93,12 +93,24 @@ ashby	wayflyer	-	Wayflyer
 ashby	wetravel	-	WeTravel
 ashby	wincent	-	Wincent
 ashby	yepoda	DE	Yepoda
-greenhouse	541	GB	Form3 (via Otta)
+bamboohr	deusexmachina	GR	DEUS EX MACHINA
+breezy	captainbook	GR	captainbook
+breezy	census	GR	CENSUS SA
+breezy	reach-digital	-	Reach Digital
+comeet	capslock%2F59.001	-	CapsLock
+comeet	cyolo%2FF5.005	-	Cyolo
+comeet	halon%2FB5.00E	US	Halon
+comeet	lsports%2F26.002	IL	LSports
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
+comeet	utila%2FD9.00F	IL	Utila
+comeet	vega%2FC9.009	US	Vega
+greenhouse	541	-	Form3 (via Otta)
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	affle	-	Affle
 greenhouse	akuity	US	Akuity
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	bayasystems	-	Baya Systems
@@ -106,6 +118,7 @@ greenhouse	bitmovin	US	Bitmovin
 greenhouse	boosta	UA	Boosta
 greenhouse	bybit	-	Bybit
 greenhouse	calif	US	Calif
+greenhouse	canonical	-	Canonical
 greenhouse	catawiki	-	Catawiki
 greenhouse	chainguard	US	Chainguard
 greenhouse	colabsoftware	US	CoLab Software
@@ -120,7 +133,7 @@ greenhouse	eh2	US	Electric Hydrogen
 greenhouse	ethernovia	-	Ethernovia, Inc.
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	finom	-	Finom
-greenhouse	form3	GB	Form3 - External
+greenhouse	form3	-	Form3 - External
 greenhouse	fschumacherco	US	F. Schumacher & Co.
 greenhouse	genscript	US	GenScript/ProBio
 greenhouse	halcyon	US	Halcyon
@@ -138,11 +151,14 @@ greenhouse	moovvhealthbv	-	Moovv Health BV
 greenhouse	nearai	-	Near AI
 greenhouse	nebius	-	Nebius
 greenhouse	nuitee	-	Nuitée
+greenhouse	ojin	-	Ojin
 greenhouse	okx	-	OKX
 greenhouse	ora	US	Ora
 greenhouse	parsecautomationcorp	US	Parsec Automation Corp.
+greenhouse	pawapay	-	PawaPay
 greenhouse	peakdesign	-	Peak Design
 greenhouse	picarroinc	US	Picarro, Inc
+greenhouse	probio	US	ProBio
 greenhouse	protonai	US	Proton.ai
 greenhouse	rapidsos	US	RapidSOS
 greenhouse	remotepeople	-	Remote People
@@ -160,12 +176,14 @@ greenhouse	tripledotstudios	-	Tripledot Studios
 greenhouse	tulip	US	Tulip Interfaces
 greenhouse	twindo	-	Twindo
 greenhouse	vaynermedia	-	VaynerMedia LLC
+greenhouse	vgw-eu	PL	VGW EU
 greenhouse	wolt	-	Wolt - English
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	wrike	-	Wrike
 greenhouse	zencoder	-	Zencoder
 greenhouse	zenrows	-	Zenrows
+jazzhr	trgintelligencerdsrl	-	TRG TECH RESEARCH GROUP Limited
 lever	ajax	UA	Ajax Systems
 lever	kpler	-	Kpler
 lever	tsmg	-	TSMG
@@ -176,6 +194,16 @@ personio	deck13	-	DECK 13 Interactive GmbH
 personio	neurocom-sa	GR	Neurocom Sa
 personio	nvision-quantum-technologies	DE	NVision Quantum Technologies GmbH
 personio	teamative	DE	teamative Germany GmbH
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	dmchealthcare	GB	DMC Healthcare
+pinpoint	meliore	-	Meliore Foundation (FUP)
+pinpoint	oceantg	-	OneOcean Group Limited
+pinpoint	pandadoc	US	PandaDoc
+pinpoint	scandiweb	-	scandiweb
+pinpoint	teaminternet	PL	Team Internet
+pinpoint	upway	DE	Upway
 recruitee	aegirmarine	-	AEGIR-Marine
 recruitee	mrmarinegroup	-	Mr. Marine
 teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
@@ -192,22 +220,24 @@ teamtailor	worksterjobs	-	Workster Jobs
 workable	ai2cyber	GR	AI2CYBER
 workable	assogroup	GR	Asso.subsea
 workable	atleanworld	PT	Atlean World
-workable	carazo-enterprise-sl	-	Carazo Enterprise SL
+workable	careacross	GR	CareAcross
 workable	crossbordertalents	-	Cross Border Talents
 workable	decisal	-	Decisal
 workable	european-dynamics	GR	EUROPEAN DYNAMICS
 workable	exus	-	EXUS
 workable	flexcompute	US	Flexcompute Inc.
 workable	forgotten-empires	-	Forgotten Empires
-workable	fpmarkets	-	FP Markets
 workable	greenvolt	-	Greenvolt
 workable	hack-the-box-ltd	-	Hack The Box
 workable	hustler-marketing	-	Hustler Marketing
+workable	huzzle	-	Huzzle
 workable	icapes	GR	ICAP OUTSOURCING SOLUTIONS
 workable	indice	GR	Indice IT Consulting
+workable	intergotelecom	CY	Intergo Telecom Ltd
 workable	inventyou-ab	GR	InventYOU AB
 workable	justone-gr	GR	JUST ONE | Recruitment & Executive Search agency
 workable	keller-executive-search	US	Keller Executive Search
+workable	keywords-intl1	-	Keywords Studios
 workable	mandynamic	GR	MANDYNAMIC
 workable	mercier-consultancy-group	GR	Mercier Consultancy Group
 workable	metropolitan-college	GR	Μητροπολιτικό Κολλέγιο
@@ -215,7 +245,7 @@ workable	next-job-abroad	-	Next Job Abroad
 workable	niki-mepe	GR	NIKI Digital Engineering
 workable	omilia-natural-language-solutions-ua-ltd	-	Omilia
 workable	pavago	-	Pavago
-workable	power-factors	-	Power Factors
+workable	power-factors	GR	Power Factors
 workable	qquant-master-servicer-sa	GR	Quant Master Servicer S.A.
 workable	qualcogroup	GR	Qualco Group
 workable	salescaptain	-	SalesCaptain
@@ -226,3 +256,5 @@ workable	volga-partners	-	Volga Partners
 workable	welcomepickups	GR	Welcome Pickups
 workable	workmotion	-	WorkMotion
 workable	yodeck	GR	Yodeck
+zoho	crimsonheightsbh.zohorecruit.com	US	Crimson Heights Behavioral Health
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

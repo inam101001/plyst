@@ -47,7 +47,6 @@ ashby	sardine	-	Sardine
 ashby	shield	US	Shield
 ashby	sitecore	-	Sitecore
 ashby	snowflake	US	Snowflake
-ashby	soterinsure	AE	Soter
 ashby	sparta-commodities	-	Sparta
 ashby	supabase	US	Supabase
 ashby	thrill-labs	-	Thrill Labs
@@ -59,13 +58,26 @@ ashby	wand-ai	-	Wand Synthesis AI Inc
 ashby	wetravel	-	WeTravel
 ashby	wjb	AE	WJB
 ashby	ziina	AE	Ziina
+breezy	boxbar-tech	GB	Boxbar Tech
+breezy	coherence-os-inc	-	Coherence OS
+breezy	independent-food-company	AE	Independent Food Company
+breezy	jibble-group	AE	Jibble Group
+breezy	uvation	-	Uvation
+breezy	yallaplay	AE	YallaPlay
+comeet	bridgewise%2FF9.009	-	Bridgewise
+comeet	claroty%2FF2.004	-	Claroty
+comeet	tufin%2FA1.00B	-	Tufin
+comeet	upwind%2F49.004	-	Upwind Security
+comeet	utila%2FD9.00F	IL	Utila
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axios	US	Axios
+greenhouse	beyondtrust	-	BeyondTrust
 greenhouse	bybit	-	Bybit
+greenhouse	canonical	-	Canonical
 greenhouse	coinbase	US	Coinbase
 greenhouse	collibra	US	Collibra
 greenhouse	consensys	US	Consensys
@@ -81,7 +93,7 @@ greenhouse	keyfactorinc	-	Keyfactor, Inc.
 greenhouse	minio	-	MinIO
 greenhouse	okx	-	OKX
 greenhouse	onebullex	AE	OneBullEx
-greenhouse	openfx	-	OpenFX
+greenhouse	openfx	IN	OpenFX
 greenhouse	purestorage	US	Everpure
 greenhouse	realchemistry	US	Real Chemistry
 greenhouse	remotepeople	-	Remote People
@@ -96,6 +108,7 @@ greenhouse	tulip	US	Tulip Interfaces
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	zenrows	-	Zenrows
+keka	paramountassure	-	Paramount Computer Systems
 lever	biocatch	-	BioCatch
 lever	BTSE	TW	BTSE
 lever	certik	US	CertiK
@@ -114,6 +127,8 @@ lever	zeeco	US	Zeeco
 manatal	duncan-ross-management-consultancies	-	Duncan & Ross
 personio	aioo-tech	ES	AiOO
 personio	sammedia	-	Sammedia
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	emumba	US	Emumba
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	allshoretalent	US	Allshore Talent
 recruitee	eworgmbh	-	EWOR GmbH
@@ -138,12 +153,16 @@ teamtailor	spidersilk	AE	spiderSilk
 teamtailor	ssiamrecruitment-1737448169	-	Ssiam Recruitment
 teamtailor	stratosasia-1740739088	-	Stratos Asia
 teamtailor	tribebuilders	-	Tribe Wellness
+workable	alex-staff-agency-careers	-	Alex Staff Agency
 workable	avomind	-	Avomind
+workable	blackstone-eit-2	AE	BlackStone eIT
 workable	capitex	-	Capitex
 workable	cxmdirect	-	CXM Direct LLC
 workable	decentralized-masters	US	Decentralized Masters
 workable	division50	-	division50
 workable	foodics	SA	Foodics
+workable	fpmarkets	-	FP Markets
+workable	fuseenergy	GB	Fuse Energy
 workable	genetec-inc	CA	Genetec
 workable	gomining	-	GoMining
 workable	gramian	-	Gramian Consulting Group
@@ -164,3 +183,8 @@ workable	the-greater-change-1	AE	The Greater Change
 workable	toloka-ai	US	Mindrift
 workable	volga-partners	-	Volga Partners
 workable	we-are-social-1	-	We Are Social
+zoho	business-umbrella.zohorecruit.com	AE	Business Umbrella
+zoho	internalconsulting.zohorecruit.com	AU	Internal Consulting Group
+zoho	menaalliances.zohorecruit.com	-	MENA Alliances
+zoho	redfordrecruiters.zohorecruit.com	AE	Reap HR Consultancy
+zoho	srmtech.zohorecruit.com	IN	SRM Technologies

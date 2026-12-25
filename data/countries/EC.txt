@@ -6,9 +6,16 @@ ashby	clickhouse	-	ClickHouse
 ashby	codex	-	Codex
 ashby	devsavant	-	DevSavant Inc.
 ashby	empirical	-	Empirical
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
 ashby	Stride%20Build	US	Stride Build
+bamboohr	adistec	-	Adistec
+bamboohr	ahkgroup	-	Alfred H Knight Group
+bamboohr	amazonfrontlines	EC	Amazon Frontlines
+bamboohr	edgeuno	-	edgeuno
+bamboohr	globalencounters	PE	Global Encounters
+bamboohr	ilumaalliance	CO	Iluma Alliance
+bamboohr	ioet	EC	ioet
+breezy	topmanage	-	TopManage
 greenhouse	admios	-	Admios Jobs
 greenhouse	aevexaerospace	US	AEVEX
 greenhouse	apiphani	US	apiphani
@@ -16,7 +23,6 @@ greenhouse	arionkoder	-	Arionkoder
 greenhouse	aspenviewtech	AR	Aspenview Technology Partners
 greenhouse	assuresoften	BO	AssureSoft
 greenhouse	autotrader	GB	Autotrader
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	clara	-	Clara
 greenhouse	cleartelligence	US	Cleartelligence
@@ -36,7 +42,6 @@ greenhouse	jdsportspt	PT	JD Portugal
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	liveloveadele	GB	Live, Love, Adele
 greenhouse	lumimeds	US	Lumimeds
-greenhouse	miqdigital	-	MiQ Digital
 greenhouse	monks	-	Monks
 greenhouse	monsterenergylatam	-	Monster Energy LATAM
 greenhouse	ninjaone	US	NinjaOne
@@ -67,6 +72,11 @@ greenhouse	warburgpincusllc	-	Warburg Pincus LLC
 greenhouse	welearn	-	WeLearn
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
+gupy	craft	BR	Craft Group
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	windshieldhub	EC	WindshieldHUB
 lever	ircagroup	-	Irca Group
 lever	tsmg	-	TSMG
 lever	zartis	IE	Zartis
@@ -103,9 +113,38 @@ manatal	true-adventure-travel	US	True Adventure Travel
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
 personio	grupoenhol	ES	Grupoenhol
 personio	wegefinden	EC	WeGefinden Ulrike Heck und Elke Krieg GbR
+phenom	career.electroluxgroup.com%2Fus%2Fen	-	Electrolux Group
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	indrive	-	inDrive
+pinpoint	princesscruises	-	Princess Cruises
 recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	ARCACONTAL	-	Arca Continental, S.A.B. de C.V.  P
+successfactors	asesoradee	-	GRUMA
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.bic.com	-	BIC
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	cargill	-	Cargill, Inc.
+successfactors	carrera.sonda.com	-	SONDA S.A.
+successfactors	euamcareers.minorhotels.com	-	MINOR HOTELS EUROPE & AMERICAS SA.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	Grunenthal	DE	Grünenthal GmbH
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	oportunidadesalicorp	PE	Alicorp S.A.A.
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
 teamtailor	ecomtradinggroup	-	ECOM Trading
 teamtailor	innovamat	-	Innovamat
 teamtailor	periferiait	CO	Periferia IT
@@ -115,4 +154,11 @@ workable	devsu	EC	Devsu
 workable	life-academy	-	Life Academy
 workable	marathon-talent	CO	Marathon Talent
 workable	prosci	-	Prosci
-workable	stackbuilders	EC	Stack Builders
+workable	stackbuilders	-	Stack Builders
+zoho	agileengine.zohorecruit.com	-	AgileEngine
+zoho	digitalstrategy.zohorecruit.com	EC	Digital Strategy
+zoho	engage.zohorecruit.com	EC	Agencia ENGAGE
+zoho	eternia.zohorecruit.com	EC	Eternia Derma Center
+zoho	fransur.zohorecruit.com	EC	Fransur FZC LLC
+zoho	generadorweb.zohorecruit.com	EC	Generador Web
+zoho	petra-group.zohorecruit.com%2FPetra-Oppotunities	-	Petra Group

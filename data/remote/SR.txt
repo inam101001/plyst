@@ -1,7 +1,10 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+breezy	inallmedia-llc	SR	In All Media Inc
+breezy	yiyienglish	-	YiYiEnglish
 lever	bluelightconsulting	-	Bluelight Consulting
 lever	weloglobal	-	Welo Global
+pinpoint	magic	PH	Magic, Inc
 recruitee	leanupgroup	NL	Lean Up Group
 recruitee	rebootmonkey	-	RM Staffing B.V.
 workable	huzzle	-	Huzzle

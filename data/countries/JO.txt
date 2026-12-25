@@ -8,13 +8,29 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	360vuz	AE	360 VUZ
+bamboohr	agbl	AE	agbl
+bamboohr	apgecommerce	JO	APG eCommerce
+bamboohr	childrennotnumbers	PS	Children Not Numbers
+bamboohr	explorance	CA	Explorance
+bamboohr	f6vc	-	F6 Ventures
+bamboohr	ingotbrokers	JO	Ingot
+bamboohr	latro	JO	LATRO
+bamboohr	ligadata	-	LigaData
+bamboohr	neareast	SY	Near East Foundation
+bamboohr	scopemarkets	CY	Scope Markets
+bamboohr	tdmgroup	JO	TDM Group
+bamboohr	thundergroup	-	Thunder
+bamboohr	toyou	-	ToYou
+breezy	advanced-business-solutions	JO	Advanced Business Solutions
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	astspacemobile	US	AST SpaceMobile
+greenhouse	atoms	US	Atoms
 greenhouse	barbaricum	US	Barbaricum
 greenhouse	boomilp	-	Boomi
 greenhouse	brkz	SA	BRKZ
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	careem	-	Careem
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
@@ -46,7 +62,6 @@ greenhouse	onestream	US	OneStream
 greenhouse	opswat	-	OPSWAT
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -59,6 +74,9 @@ greenhouse	webbing	-	Webbing
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wundermanthompson	-	VML
 greenhouse	yellowbrickroad	US	Yellow Brick Road
+jazzhr	pipecaregroup	-	Pipecare Group
+keka	dcx	-	BitOasis
+keka	fenix	-	Skill Up Mena
 lever	Civitta	-	Civitta
 lever	ircagroup	-	Irca Group
 lever	refugeerights	JO	International Refugee Assistance Project
@@ -92,6 +110,17 @@ manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
 manatal	top-notch-consultancy-2	-	Top Notch Consultancy
 manatal	virtucruit	SA	Virtucruit
 personio	war-child-alliance	-	War Child Alliance
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.livanova.com%2Fus%2Fen	US	LivaNova
+phenom	careers.majidalfuttaim.com%2Fglobal%2Fen	-	Majid Al Futtaim
+phenom	careers.straumann.com%2Fglobal%2Fen	-	Straumann Group
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	talents.hikma.com%2Fus%2Fen	-	Hikma
+pinpoint	togethergroup	US	Together Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	waldom	JO	Waldom Electronics
+pinpoint	wearehuman8	-	Human8
 recruitee	azmtalent	SA	Saudi AZM
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	msfmenaamman	-	MSF MENA AMMAN
@@ -99,6 +128,13 @@ recruitee	onejar1	CY	OneJar
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	techbizglobal	-	TechBiz Global GmbH
 recruitee	unifonic	SA	Unifonic
+successfactors	04T2	-	PRICE WATERHOUSECOOPERS
+successfactors	altayyartr	JO	Almosafer
+successfactors	careers	-	Associated British Ports P
+successfactors	cargill	-	Cargill, Inc.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
 teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
 teamtailor	chalhoubgroup	-	Chalhoub Group
 teamtailor	eondental	JO	Eon Dental
@@ -128,3 +164,20 @@ workable	tamatem	-	Tamatem
 workable	the-chefz-1	JO	The Chefz
 workable	vivo-energy	-	Vivo Energy
 workable	zaintech	-	ZainTECH
+zoho	2c2s.zohorecruit.com%2FArabic-Career-page	-	2c2s
+zoho	aspire.zohorecruit.com	JO	Aspire
+zoho	avertra.zohorecruit.com	JO	Avertra Corp
+zoho	businessalliance.zohorecruit.com	PS	Business Alliance
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	doroob.zohorecruit.com	JO	DOROOB HR CONSULTING
+zoho	gravitas-consultants.zohorecruit.com	LB	Gravitas
+zoho	hanini.zohorecruit.com	US	Hanini Group
+zoho	humanresourcesme.zohorecruit.com	JO	Human Resources M.E.
+zoho	jugate.zohorecruit.com	JO	JU Gate Academy
+zoho	matrix.zohorecruit.com	JO	matrix
+zoho	menaalliances.zohorecruit.com	-	MENA Alliances
+zoho	peoplique.zohorecruit.com	-	Holistique Training
+zoho	recodeworld.zohorecruit.com	-	Recode Advertising LLC
+zoho	squareonemea.zohorecruit.com	-	squareonemea
+zoho	weareaugustus.zohorecruit.com	-	weareaugustus
+zoho	zohomea.zohorecruit.in	-	Zoho MEA

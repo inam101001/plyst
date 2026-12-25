@@ -1,6 +1,12 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	column	US	Column
+breezy	superdispatch	US	Super Dispatch
+breezy	vald	-	VALD
+breezy	yiyienglish	-	YiYiEnglish
+comeet	mwdn%2F61.005	-	MWDN
+comeet	resolvglobal%2FBA.006	MX	Resolv.Global
+jazzhr	productiveplayhouse	-	Productive Playhouse
 lever	rws	-	RWS TrainAI
 lever	weloglobal	-	Welo Global
 lever	xm	CY	XM

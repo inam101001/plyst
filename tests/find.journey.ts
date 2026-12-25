@@ -108,7 +108,7 @@ test("nothing is ticked and nothing is asked until the person has chosen", async
     await shot(page, "search-countries");
     // Many are picked one after another: words and Enter, or a tick.
     const find = key(page, "countries:find");
-    for (const words of ["germa", "nether", "reunion"]) {
+    for (const words of ["germa", "nether", "ivoire"]) {
       await find.fill(words);
       await find.press("Enter");
       assert.equal(await find.inputValue(), "");
@@ -123,9 +123,9 @@ test("nothing is ticked and nothing is asked until the person has chosen", async
     const chips = page.locator('[data-key^="countries:"]:not([data-key^="countries:pick:"]):not([data-key="countries:find"])');
     await key(page, "countries:US").waitFor();
     assert.equal(await chips.count(), 5);
-    await key(page, "countries:RE").click();
-    await key(page, "countries:RE").waitFor({ state: "detached" });
-    assert.equal(await key(page, "countries:pick:RE").isChecked(), false);
+    await key(page, "countries:CI").click();
+    await key(page, "countries:CI").waitFor({ state: "detached" });
+    assert.equal(await key(page, "countries:pick:CI").isChecked(), false);
     await shot(page, "search-countries-chosen");
     // From the keyboard the list is one stop, and the arrows move within it.
     const focused = () => page.evaluate(() => (document.activeElement as HTMLElement).dataset.key);
@@ -318,7 +318,7 @@ test("a found job is kept on the Timeline in one press, with its ad, and only on
     await app.close();
   }
   const store = Store.open(join(folder, "data", "plyst.db"), "journey");
-  const jobs = store.list("job", "ad").map((one) => one.fields);
+  const jobs = store.list("job").map((one) => one.fields);
   store.close();
   assert.equal(jobs.length, 1);
   assert.deepEqual([jobs[0]!.company, jobs[0]!.title, jobs[0]!.link], ["GitLab", title, "https://job-boards.greenhouse.io/gitlab/jobs/8985068002"]);

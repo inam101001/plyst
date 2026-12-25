@@ -1,7 +1,11 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	xds	-	XDS
+breezy	a-hiringgroup	US	A Hiring Group
+breezy	yiyienglish	-	YiYiEnglish
+comeet	mwdn%2F61.005	-	MWDN
+jazzhr	bluevoyant	US	BlueVoyant
 lever	weloglobal	-	Welo Global
 lever	xsolla	-	Xsolla
 workable	cxg	-	CXG
-workable	volga-partners	-	Volga Partners
+workable	intetics-2	-	Intetics

@@ -1,5 +1,6 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	globalwater	-	Global Water Solutions
 greenhouse	deepfinresearch	-	DeepFin Research
 greenhouse	pulse	GB	Pulse Healthcare
 greenhouse	squarepointcapital	-	Squarepoint Capital
@@ -10,7 +11,30 @@ manatal	hr-solutions-offshore-limited	JE	HR Solutions Offshore Limited
 manatal	microsourcing-3	PH	MicroSourcing
 manatal	wilcon-depot-inc	PH	Wilcon Depot, Inc,
 personio	avega	LU	AVEGA
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+pinpoint	arrowglobal	GB	Arrow Global Group
+pinpoint	bedellcristin	JE	Bedell Cristin
+pinpoint	c5alliance	JE	The BDO Group
+pinpoint	collascrill	-	Collas Crill
+pinpoint	continuum	JE	Continuum
+pinpoint	digitaljersey	JE	Digital Jersey
+pinpoint	freeda	JE	Freeda
+pinpoint	gtci	-	Grant Thornton Channel Islands
+pinpoint	jec	JE	Jersey Electricity
+pinpoint	jerseypost	JE	Jersey Post Group
+pinpoint	jtglobal	-	JT
+pinpoint	langhamhall	LU	Langham Hall
+pinpoint	lvcaregroup	JE	LV Care Group
+pinpoint	mbhealthcare	JE	MB Healthcare
+pinpoint	mountainwarehouse	-	Mountain Warehouse
+pinpoint	ogier	-	Ogier
+pinpoint	ports	JE	Ports of Jersey
+pinpoint	sandpiperci	-	SandpiperCI
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	trustflight	GB	TrustFlight
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.gov.je	JE	Jersey Public Service Careers
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	directmedics	GB	Direct Medics
 teamtailor	equiomgroup	-	Equiom Group

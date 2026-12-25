@@ -72,7 +72,7 @@ These pages can be read as not allowing what plyst does with a person's subscrip
 - Each computer reads public job sources itself. There is no server in between.
 - Sources are official job services (such as EURES, named as the source), employer systems that publish feeds (such as Greenhouse, Lever, Ashby, Workable, Recruitee, Personio, Teamtailor and Manatal), and employer job pages whose own rules let automatic readers in (such as SuccessFactors, Phenom, Gupy, Zoho Recruit, BambooHR, Breezy, JazzHR, Pinpoint, Keka, Beisen and Comeet). Canada's Job Bank is read through the feed it publishes, when Canada is chosen. Workday pages are read only for employers the person follows.
 - On a job page, plyst asks the site's robots file first and keeps to it, also to a wider spacing it asks for. HERP is not read: its terms forbid automatic collecting. Job Bank forbids automated devices to people who register an account there; plyst registers none and reads only the feed.
-- Beisen pages name no place, so their ads fit a country only where the employer is known to hire there.
+- Beisen lists name no place. No Beisen employer is in a country file, and the on-site ads of a followed one fit no country yet.
 - A found job or a pasted link is kept as an application in one press, with its ad's words, employer, place and link. One that is already there is not added again.
 - In every country a person can also paste a link, follow an employer, open a search on a local job site in their browser, or add their own free key for a job service.
 - LinkedIn, Indeed, StepStone and Xing are never read. A source whose rules shut out automatic readers is not read.

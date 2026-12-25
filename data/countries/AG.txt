@@ -1,6 +1,10 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	apua	AG	apua
+bamboohr	lil	AG	Leeward Island Lifestyles
+bamboohr	suncompanies	BB	Suncompanies
 greenhouse	alveole-partnerships	-	Alveole Field Operations
+keka	ultahost	-	UltaHost
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	affinity-travels	US	Affinity Travels
 manatal	assetara-limited	-	Assetara Limited
@@ -18,3 +22,7 @@ manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	jobs.aecon.com	CA	Aecon Construction Group Inc.
+successfactors	Orior	-	Orior
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe

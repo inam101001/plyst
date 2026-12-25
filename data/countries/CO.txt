@@ -9,12 +9,53 @@ ashby	devsavant	-	DevSavant Inc.
 ashby	doctoralia-colombia	CO	Doctoralia Colombia
 ashby	empirical	-	Empirical
 ashby	engflow	US	EngFlow
-ashby	every-io	US	Every.io
 ashby	oden-technologies	US	Oden Technologies
 ashby	quartermaster	US	Quartermaster
 ashby	Skydropx	BR	Skydropx - Frenet
 ashby	truelogic	-	Truelogic
 ashby	whop	US	Whop
+bamboohr	adistec	-	Adistec
+bamboohr	agenticdream	CO	Agentic Dream
+bamboohr	ajcgroup	-	AJC International
+bamboohr	avidbots	CA	avidbots
+bamboohr	bioforum	IN	bioforum
+bamboohr	birdseyeaccount	-	Birdseye Solutions
+bamboohr	bold	CO	Bold Co.
+bamboohr	bpod	-	bpod
+bamboohr	bringitps	MX	bringitps
+bamboohr	deckard	CO	Deckard
+bamboohr	dfx5hq	-	DFX5
+bamboohr	earthsystems	-	Earth Systems
+bamboohr	edgeuno	-	edgeuno
+bamboohr	glm	-	GomezLee Marketing
+bamboohr	hangar	MU	Hangar Worldwide
+bamboohr	heartlandalliance	US	Heartland Alliance International
+bamboohr	ilumaalliance	CO	Iluma Alliance
+bamboohr	insuco	-	Insuco
+bamboohr	isimarkets	-	ISI
+bamboohr	lyriq	CO	Apollo XCM, LLC
+bamboohr	mustad	-	mustad
+bamboohr	parser	-	Parser Limited
+bamboohr	quantumfbihr	CO	Quantum FBI
+bamboohr	secnewgateco	CO	SEC Newgate Colombia
+bamboohr	tradequo	-	Trade QUO Global Ltd
+breezy	a-hiringgroup	US	A Hiring Group
+breezy	horizon-premier-staffing	CO	Horizon Premier Staffing
+breezy	nortedigital	-	Norte Digital
+breezy	orange-talent-group	GT	ORANGE TALENT GROUP
+breezy	rockcruit	AR	Rockcruit
+breezy	sd-solutions	PL	SD Solutions
+breezy	snappycx	-	SnappyCX
+breezy	wersirius	VE	Wersirius
+breezy	zoe-financial	CO	Zoe Financial
+comeet	cyera%2F17.008	US	Cyera
+comeet	dalbergadvisors%2F2A.001	US	Dalberg Advisors
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	papayaglobal%2F16.005	-	Papaya Global
+comeet	rapyd%2F73.00E	-	Rapyd
+comeet	resolvglobal%2FBA.006	MX	Resolv.Global
+comeet	snapscale%2FC9.006	PH	Snapscale
+comeet	upwind%2F49.004	-	Upwind Security
 greenhouse	admios	-	Admios Jobs
 greenhouse	agency	-	Invisible Agency
 greenhouse	agencywithin	US	WITHIN
@@ -33,15 +74,12 @@ greenhouse	assuresoften	BO	AssureSoft
 greenhouse	atlasxhm	-	Atlas HXM
 greenhouse	atoms	US	Atoms
 greenhouse	authenticbrandsgroup	-	Authentic Brands Group
-greenhouse	auviknetworks	CA	Auvik Networks
-greenhouse	axial	-	Axial
+greenhouse	axial	US	Axial
 greenhouse	betsson	-	Betsson Group
-greenhouse	beyondonelatam	CO	Beyond ONE [Spanish]
 greenhouse	brandtechplus	-	Brandtech+
 greenhouse	btgpactualla	CO	BTG Pactual LA
 greenhouse	bursonglobalcareers	-	Burson
 greenhouse	cabify	-	Cabify
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	clara	-	Clara
@@ -77,7 +115,7 @@ greenhouse	instiglio	-	Instiglio
 greenhouse	invgate	-	InvGate
 greenhouse	ixllearning	US	IXL Learning
 greenhouse	kaseya	-	Kaseya
-greenhouse	kivaorg	CO	Kiva.org
+greenhouse	kivaorg	-	Kiva.org
 greenhouse	lanternstudiosinc	CA	Lantern
 greenhouse	launchpadtechnologiesinc	-	Launchpad Technologies
 greenhouse	linqia	US	Linqia
@@ -105,11 +143,10 @@ greenhouse	plative	CA	Plative
 greenhouse	privateidentity	US	Private Identity
 greenhouse	rebtel	-	Majority
 greenhouse	remotepeople	-	Remote People
-greenhouse	robotsandpencils	US	Robots and Pencils
+greenhouse	robotsandpencils	-	Robots and Pencils
 greenhouse	rubrik	-	Rubrik Job Board
 greenhouse	rushstreetinteractive	-	Rush Street Interactive
 greenhouse	sezzle	-	Sezzle
-greenhouse	sofitechsolutions	-	SoFi Tech Solutions
 greenhouse	sourceability	-	Sourceability
 greenhouse	sourcemeridian	CO	Source Meridian
 greenhouse	sportygroup	-	Sporty Group
@@ -137,6 +174,44 @@ greenhouse	wundermanthompson	-	VML
 greenhouse	xebialatam	-	LATAM
 greenhouse	yalochatinc	MX	Yalo Inc.
 greenhouse	zonecompanysoftwareconsultingllc	-	Zone & Co
+gupy	eurofarma	BR	Eurofarma
+gupy	medsystems	CO	Classys Colombia
+gupy	minervafoods-colombia	CO	Minerva Foods en Colombia
+gupy	phdengenharia	BR	PHD Engenharia
+gupy	solinftec	BR	Solinftec
+gupy	solinfteccol	CO	Solinftec
+gupy	stefaninilatam	-	Stefanini Latam
+gupy	topaz	CO	topazlatam
+gupy	trabajaconnosotrosdecathlonco	CO	Trabaja con nosotros Decathlon Colombia
+gupy	vacanteslogicalislatam	-	Logicalis Latam
+jazzhr	2brothersmoving	US	2 Brothers Moving & Delivery
+jazzhr	angelcityva	-	Angel City VA
+jazzhr	archetypestrategy	US	The Archetype Strategy
+jazzhr	celerityfiber	-	Celerity Fiber LLC
+jazzhr	concordusa	US	Concord USA
+jazzhr	consultsiliconvalley	PH	Consult Silicon Valley
+jazzhr	crossboundary	-	CrossBoundary
+jazzhr	foundationai	-	Foundation AI
+jazzhr	freewayconsulting	-	Freeway Consulting - Summit Partner Salesforce
+jazzhr	gbmcostaricacompanyid3101003252	-	GBM
+jazzhr	hirehoratiocx	DO	Hire Horatio CX
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	internationalemissionstradingassociation	-	International Emissions Trading Association
+jazzhr	mmsholdingsinc	-	MMS
+jazzhr	operatorequity	-	Entrepreneur Cooperative
+jazzhr	osw	-	OneSpaWorld
+jazzhr	pipecaregroup	-	Pipecare Group
+jazzhr	redtracetechnologiesinc	US	RedTrace Technologies Inc
+jazzhr	rulescube	-	Rules Cube
+jazzhr	supportincjobs	US	Support, Inc.
+jazzhr	taptapnetworks	ES	TAPTAP Digital
+jazzhr	toolsgroup	US	ToolsGroup
+jazzhr	veilsun	CO	VeilSun, Inc.
+jazzhr	veryllcfc	-	Very LLC
+jazzhr	viseospain	-	VISEO - Spain
+jazzhr	yourdigitalresource1	-	Digital Resource
+keka	molkem	IN	MOLKEM CHEMICALS PRIVATE LIMITED
+keka	ultahost	-	UltaHost
 lever	aleph	-	Aleph
 lever	anotherco	MX	another
 lever	Aprio	US	Aprio
@@ -196,7 +271,7 @@ manatal	happyagencies	AR	Happy Agencies
 manatal	highflow	MX	High Flow
 manatal	hirescout	-	Hire Scout
 manatal	hiretidal	-	Tidal
-manatal	hireworksio	BR	hireworks.io
+manatal	hireworksio	-	hireworks.io
 manatal	hjbtravels	US	Hjbtravels
 manatal	hypr-service	-	HYPR Service
 manatal	inclusioncloud	-	Inclusion Cloud
@@ -259,8 +334,52 @@ personio	flabelus	-	flabelus.jobs.personio.com
 personio	inconcert	-	Inconcert
 personio	mba-hcm	ES	Trabajos en MBA SURGICAL EMPOWERMENT
 personio	moabits	CO	Moabits
-personio	trina-solar-1	-	Trina Solar
-personio	widergy	AR	Trabajos en Widergy
+personio	widergy	-	Trabajos en Widergy
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.asurion.com%2Fus%2Fen	US	Asurion
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.dupont.com%2Fus%2Fen	US	DuPont
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.fortrea.com%2Fus%2Fen	-	Fortrea
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.lilly.com%2Fus%2Fen	US	Lilly
+phenom	careers.macegroup.com%2Fgb%2Fen	-	Mace
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.mccain.com%2Fus%2Fen	-	McCain Foods
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.skechers.com%2Fus%2Fen	US	Skechers
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.thalesgroup.com%2Fus%2Fen	FR	Thales Group
+phenom	careers.tnc.org%2Fus%2Fen	US	The Nature Conservancy
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.veralto.com%2Fglobal%2Fen	-	Veralto
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	anthesisgroup	-	Anthesis Group
+pinpoint	franklin-electric	US	Franklin Electric
+pinpoint	gig	-	Gaming Innovation Group
+pinpoint	imagemaker	CL	Imagemaker
+pinpoint	indrive	-	inDrive
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	princesscruises	-	Princess Cruises
 recruitee	alliedglobal	-	Allied Global
 recruitee	boldteam	CO	Bold
 recruitee	carbonbetter	US	CarbonBetter
@@ -268,9 +387,53 @@ recruitee	easyapplyrekluti	EC	Kruger NearShore LLC - Rekluti
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	gsbsolutions1	-	GSB Solutions
 recruitee	joinready	-	Join ready
+recruitee	pur	-	PUR
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	samy1	-	SAMY
 recruitee	tgs	-	TransPerfect
+successfactors	Amcor	-	Amcor Group GmbH
+successfactors	apply.mottmac.com	-	Mott MacDonald
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	bbraunprd	-	B. Braun Melsungen AG
+successfactors	bcecareers	US	Baker Concrete
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.hcltech.com	IN	HCL Technologies Limited
+successfactors	careers.idemia.com	-	IDEMIA
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	careers.wipro.com	-	Wipro Limited
+successfactors	cargill	-	Cargill, Inc.
+successfactors	carrera.sonda.com	-	SONDA S.A.
+successfactors	Clariant	-	Clariant International Ltd.
+successfactors	dolcegabba	US	Dolce & Gabbana
+successfactors	euamcareers.minorhotels.com	-	MINOR HOTELS EUROPE & AMERICAS SA.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jeronimomartins	PL	JERÓNIMO MARTINS, S.G.P.S., S.A.
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.bcdtravel.com	-	BCD Travel Services B.V.
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	jobs.iadb.org	US	Inter-American Development Bank
+successfactors	jobs.kellanova.com	-	Kellanova
+successfactors	jobs.newellbrands.com	US	Newell Brands Inc.
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	keraltysas	CO	Keralty S A S
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	novonordisk	-	Novo Nordisk
+successfactors	orona	ES	ORONA, SDAD. COOPERATIVA
+successfactors	RCHLATpr	-	RICOH Latin America
+successfactors	site-3ws21a.biomerieux.com	FR	BIOMERIEUX SA
+successfactors	Tenaris	-	Tenaris
+successfactors	trabajaconnosotros	CO	Colsubsidio- Caja Colombiana de Subsidio
+successfactors	trabajos	CL	Organizacion Terpel S.A.
+successfactors	volkswagenP20	-	Scania
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
 teamtailor	adsmurai	ES	Adsmurai
 teamtailor	applusgroup	-	Applus+ Renewable Energy Unit
 teamtailor	atrevia	-	ATREVIA
@@ -327,3 +490,42 @@ workable	the-recap-group-inc	US	The Recap Group Inc.
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	utopia-life-worth-living	-	Utopia
 workable	workana-premium	-	Workana
+zoho	24hours-group.zohorecruit.com	-	24 Hours Group
+zoho	adamslimitless.zohorecruit.com	-	Adams Limitless Inc
+zoho	advanc.zohorecruit.com	US	Advancio, Inc
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	agileengine.zohorecruit.com	-	AgileEngine
+zoho	alliedbuildings.zohorecruit.com	US	Allied Steel Buildings
+zoho	apolloxcm.zohorecruit.com	CO	Lyriq Health, Inc.
+zoho	aspirerecruitment-mx.zohorecruit.com	MX	Aspire Recruitment Solutions
+zoho	atlas-bench.zohorecruit.com	CO	Atlas Bench
+zoho	bioversityinternational.zohorecruit.eu	-	Alliance Bioversity & CIAT
+zoho	bodytechniques.zohorecruit.com	US	Body Techniques
+zoho	boothandpartners.zohorecruit.com	PH	Booth and Partners Pte Ltd
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	cognacore.zohorecruit.com	-	CognaCore LLC
+zoho	eficacia.zohorecruit.com%2FEficacia	CO	eficacia
+zoho	fenalcoantioquia.zohorecruit.com	CO	fenalcoantioquia
+zoho	gentecompetente.zohorecruit.com	CO	Gente Competente
+zoho	gomvp.zohorecruit.com	CO	gomvp
+zoho	grupocinte.zohorecruit.com	CO	CINTE COLOMBIA SAS
+zoho	interscriptsus.zohorecruit.com	-	Interscripts, Inc.
+zoho	last.zohorecruit.eu	-	Last.app
+zoho	nuva.zohorecruit.com	CO	Nuva sas
+zoho	opensky.zohorecruit.com	CO	OpenSky Consultores
+zoho	osctopsolutionsgroup.zohorecruit.com	CO	OSC Top Solutions Group
+zoho	petra-group.zohorecruit.com%2FPetra-Oppotunities	-	Petra Group
+zoho	rdamobility.zohorecruit.com	AR	RDA Mobility
+zoho	rentingcarz.zohorecruit.com	-	rentingcarz
+zoho	saludmasin.zohorecruit.com	CO	Grupo Masin (Organización Axon360)
+zoho	slangapp.zohorecruit.com	CO	Slang
+zoho	smf360.zohorecruit.com%2FBusiness-Managers	CO	SMF360
+zoho	softwareestrategico.zohorecruit.com	-	Softgic
+zoho	t-match.zohorecruit.com	CO	Talent Match
+zoho	talentop.zohorecruit.com	CO	Talentop
+zoho	techandsolve.zohorecruit.com	CO	Tech And Solve
+zoho	tgocorp.zohorecruit.com	US	Last Mile Support
+zoho	topmanagement.zohorecruit.com	CO	Top Management
+zoho	ventureglobalsolution.zohorecruit.com	CO	Venture Global Solutions
+zoho	viralsolutionss.zohorecruit.com	CO	Viralsolutionss INC
+zoho	virtuealliance.zohorecruit.com	CO	Virtue Health

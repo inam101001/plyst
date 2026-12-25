@@ -10,20 +10,55 @@ ashby	prefect	US	Prefect
 ashby	qed-ai	-	QED.ai
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	aecc	-	aecc
+bamboohr	agbl	AE	agbl
+bamboohr	bhmng	NG	BHM Holdings
+bamboohr	cellulant	-	Cellulant
+bamboohr	chowdeck	NG	Chowdeck
+bamboohr	clickatell	NG	Clickatell
+bamboohr	duplo	NG	Duplo
+bamboohr	flutterwavego	NG	Flutterwave
+bamboohr	helloproducts	NG	Hello Products
+bamboohr	heritageenergy	NG	Heritage Energy Operational Services
+bamboohr	legionhillfacilitatorslimited	NG	Legionhill Facilitators Limited
+bamboohr	lekoil	NG	Lekoil
+bamboohr	livespot360	NG	Livespot Group
+bamboohr	oze	-	oze
+bamboohr	paga	NG	paga
+bamboohr	poaadit	NG	Poa-Adit Nigeria Ltd
+bamboohr	precisiondev	IN	Precision Development
+bamboohr	sesenergy	-	SES Energy
+bamboohr	solon	NG	Solon Capital Partners
+bamboohr	studynow	NG	Study Now
+bamboohr	verodcapitalmanagement	NG	Verod Capital Management
+breezy	busha	NG	Busha
+breezy	buypower	NG	BuyPower
+breezy	cowrywise	NG	Cowrywise
+breezy	gigalayer	NG	GigaLayer
+breezy	gokada	NG	Gokada
+breezy	heirs-technologies	NG	Heirs Technologies
+breezy	new-incentives	NG	New Incentives
+breezy	oando	NG	Oando Plc
+breezy	prospa	NG	Prospa
+breezy	protection-by-defta	NG	Protection by DEFTA
+breezy	suregroup	NG	SureGroup
+breezy	transita	NG	Transita
+breezy	turaco	-	Turaco
+breezy	viamo-inc	NG	Viamo
+comeet	intech%2FB5.008	-	INTECH Process Automation
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	rapyd%2F73.00E	-	Rapyd
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alnylampharmaceuticals	US	Alnylam Pharmaceuticals
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	alxafrica	-	ALX Africa
 greenhouse	beaconpowerservices	GH	Beacon Power Services
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
@@ -50,12 +85,9 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	quilt	-	Quilt
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
-greenhouse	rubrik	-	Rubrik Job Board
 greenhouse	sandtechholdingslimited	-	Sand Tech Holdings Limited
 greenhouse	sentinellabs	-	SentinelOne
 greenhouse	singlestore	US	SingleStore
@@ -65,6 +97,17 @@ greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	acfinternational	NG	Action Against Hunger
+jazzhr	burnmanufacturing	-	BURN MANUFACTURING
+jazzhr	cmccfoundation	IT	CMCC Foundation
+jazzhr	crossboundary	-	CrossBoundary
+jazzhr	learnlightrecruitment	-	Learnlight
+jazzhr	palmpaylimited	NG	PALMPAY LIMITED
+jazzhr	theboroughlagos	NG	The Borough Lagos
+jazzhr	thefactoryng	NG	The Factory Ng
+jazzhr	watu	-	watu
+keka	impronics	IN	IMPRONICS DIGITECH PRIVATE LIMITED
+keka	tolaram	NG	Tolaram
 lever	aleph	-	Aleph
 lever	ircagroup	-	Irca Group
 lever	wahed.com	-	Wahed
@@ -86,7 +129,6 @@ manatal	heckerbella	NG	Rising Tides Africa
 manatal	heunets	US	Heunets
 manatal	hpa-corporate-resourcing	NG	HPA Corporate Resourcing
 manatal	infinion-technologies-limited	NG	INFINION TECHNOLOGIES LIMITED
-manatal	initiate-2	ZA	Initiate International
 manatal	insolation-technology-ltd	US	Insolation Technology LTD
 manatal	itc-worldwide-info	-	ITC WORLDWIDE
 manatal	itproposal	-	Itproposal
@@ -108,9 +150,29 @@ manatal	ultimum-limited	NG	Ultimum Limited
 manatal	uplift-people-consulting	-	Uplift People Consulting
 manatal	worknigeria-2	NG	WorkNigeria
 personio	eidu	NG	EIDU
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.givaudan.com%2Fglobal%2Fen	-	Givaudan
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	jobs.bureauveritas.com%2Fgb%2Fen	-	Bureau Veritas
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	juliusbergerinternationalgmbh	DE	Julius Berger International GmbH
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.bic.com	-	BIC
+successfactors	careers.reckitt.com	-	Reckitt Benckiser Corporate Services Ltd
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	euamcareers.minorhotels.com	-	MINOR HOTELS EUROPE & AMERICAS SA.
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	groupecana	FR	Our jobs - CANAL+ Group
+successfactors	ICRCPROD	-	International Committee of the Red Cross
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	OLAM	NG	Olam International Limited
+successfactors	OLAMP1	-	OLAM INTERNATIONAL LTD
 teamtailor	bamboo	NG	Bamboo
 teamtailor	ecomtradinggroup	-	ECOM Trading
 teamtailor	impactinitiatives	-	IMPACT Initiatives
@@ -134,7 +196,172 @@ workable	multigate	-	Multigate
 workable	nutritionintl	-	Nutrition International
 workable	petroapp	EG	PetroApp
 workable	phillips-consulting	NG	Phillips Consulting
-workable	renmoney	RU	Renmoney
+workable	renmoney	-	Renmoney
 workable	rentokil-initial	-	Rentokil Initial
 workable	streetchildcareers	-	Street Child
-workable	union-maritime	-	Union Maritime
+workable	union-maritime	GB	Union Maritime
+zoho	500.zohorecruit.com	-	500
+zoho	aa-ichr.zohorecruit.jp	JP	【AA-IC】 AAIC Human Capital の職業紹介案件
+zoho	abiastate.zohorecruit.com	NG	Abia State Civil Service Commission
+zoho	acl.zohorecruit.com	NG	acl
+zoho	aewanl.zohorecruit.com	NG	AEWA
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	africanmanagers.zohorecruit.com	KE	africanmanagers
+zoho	alanandgrant.zohorecruit.com	NG	Alan & Grant
+zoho	alerzo.zohorecruit.com	NG	Alerzo Limited
+zoho	allenergywestafrica.zohorecruit.com	NG	All Energy West Africa Ltd
+zoho	anchorbridgeconsulting.zohorecruit.com	NG	Anchor Bridge Consulting
+zoho	appzonegroup.zohorecruit.com	NG	Qore Technologies Limited
+zoho	arnergy.zohorecruit.com	NG	arnergy
+zoho	ashcorpgroup.zohorecruit.com	NG	Ashcorp Group
+zoho	aventaev.zohorecruit.eu	NG	Aventa
+zoho	avetiumconsult.zohorecruit.com	NG	avetiumconsultltd
+zoho	avetiumholdco.zohorecruit.com	NG	Avetium Holdco
+zoho	awadoc.zohorecruit.com	NG	AwaDoc
+zoho	babalakinandco.zohorecruit.com	NG	Babalakin & Co.
+zoho	babbangona.zohorecruit.com	NG	babbangona
+zoho	bagladiators.zohorecruit.com	NG	B A Gladiators Limited
+zoho	bapenergyng.zohorecruit.com	NG	BAP Energy Limited
+zoho	basecodetech.zohorecruit.com	NG	Basecodetech
+zoho	bigbottlingcompany.zohorecruit.com	NG	The Big Bottling Company Limited
+zoho	blackpenrecruitment.zohorecruit.com	ZA	Black Pen Immigration
+zoho	bluepearl.zohorecruit.com	ZA	bluepearl
+zoho	boltcliq.zohorecruit.com	NG	The Boltcliq Company
+zoho	boxandcedar.zohorecruit.com	NG	Box and Cedar
+zoho	brilliantccit.zohorecruit.com	-	Brilliant Computers
+zoho	bytelabs.zohorecruit.com	NG	ByteLabs Technologies Ltd
+zoho	cainergy.zohorecruit.com	NG	Cainergy Group
+zoho	capitalsage.zohorecruit.com	-	capitalsage
+zoho	careersinafrica.zohorecruit.eu	-	Careers in Africa
+zoho	casafinadevelopment.zohorecruit.com	NG	Casafina Development
+zoho	casfod.zohorecruit.com	NG	Unique Care and Support Foundation (CASFOD)
+zoho	castvillesolutions.zohorecruit.com	NG	Castville Solutions
+zoho	cchub.zohorecruit.com	NG	cchub
+zoho	cenglobalservices.zohorecruit.com	NG	Cen Global Services Limited
+zoho	charlesardor.zohorecruit.com	NG	Charles Ardor & Company Ltd
+zoho	chigisoft.zohorecruit.com	NG	Chigisoft Limited
+zoho	cigmotors.zohorecruit.com	NG	cigmotors
+zoho	climateaction.zohorecruit.com	NG	Climate Action Africa
+zoho	cloudplexo.zohorecruit.com	-	CloudPlexo
+zoho	clubconcierge.zohorecruit.com	NG	Club Concierge
+zoho	coronams.zohorecruit.com	NG	Corona Management Systems
+zoho	coure-tech.zohorecruit.com	NG	COURE Software & Systems Ltd
+zoho	creditville.zohorecruit.com	NG	creditville
+zoho	credpal.zohorecruit.com	NG	credpal
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	discoveryhousemontessori.zohorecruit.com	NG	Discovery House Montessori Sch
+zoho	dlight.zohorecruit.in	NG	dlight
+zoho	dunnandbraxton.zohorecruit.com	NG	Dunn and Braxton Limited
+zoho	ecobank.zohorecruit.com	NG	Ecobank
+zoho	edubureau.zohorecruit.com	NG	EdTech Company
+zoho	electragloballogistics.zohorecruit.com	NG	Electra Global Logistics Limited
+zoho	ellasotconsulting.zohorecruit.com	NG	ellasotconsulting
+zoho	excellium.zohorecruit.com	NG	Excellium Business Limited
+zoho	excelmindsjobs.zohorecruit.eu	NG	Excelminds Corporate Services
+zoho	expertiserecruitment.zohorecruit.com	-	Expertise Recruitment
+zoho	fadacresources.zohorecruit.com	NG	Fadac Resources
+zoho	fhsafrica.zohorecruit.com	NG	FHSA
+zoho	flexisaf.zohorecruit.com	NG	flexisaf
+zoho	fosadconsulting.zohorecruit.com	NG	Fosad Consulting
+zoho	funtay-ng.zohorecruit.com	NG	Funtay Group
+zoho	genesisgroupng.zohorecruit.com	-	Genesis Group Nigeria Limited
+zoho	gigmile.zohorecruit.com	NG	Gamma Mobility
+zoho	globalclique.zohorecruit.com	NG	Globalclique HR
+zoho	habaripay.zohorecruit.com	NG	Habaripay Limited
+zoho	hamulegal.zohorecruit.com	NG	hamulegal
+zoho	harvestersng.zohorecruit.com	NG	Harvesters International Christian Centre
+zoho	hbmngplcnigeria.zohorecruit.com	NG	HBM Nigeria Plc.
+zoho	helponcallnigeria.zohorecruit.com	NG	Help On Call Nigeria Limited
+zoho	hfeu.zohorecruit.eu	CY	HFM
+zoho	hillbridgeconsulting.zohorecruit.com	NG	HillBridge Consulting
+zoho	hreade.zohorecruit.com	NG	HReade Limited
+zoho	ifitnesscentre.zohorecruit.com	NG	ifitnesscentre
+zoho	ifs-ng.zohorecruit.com	NG	International Facilities Services Limited
+zoho	inq.zohorecruit.com	NG	inq. Digital Nigeria Limited
+zoho	insightigniters.zohorecruit.com	NG	Insight Igniters Solutions
+zoho	invealthpartnerslimited.zohorecruit.com	NG	invealthpartnerslimited
+zoho	irecruitersafrica.zohorecruit.com	NG	IRECRUITERS AFRICA
+zoho	jobberman.zohorecruit.com	NG	Associate Program Jobberman
+zoho	jomivicconsulting.zohorecruit.eu	IE	Jomivic Recruitment Agency
+zoho	kdsquares.zohorecruit.com	NG	KD Squares
+zoho	knncorporates.zohorecruit.com	NG	KNN CORPORATE SERVICES LIMITED
+zoho	koolboksnigeria-org855252717.zohorecruit.com	NG	Koolboks
+zoho	landrepublic.zohorecruit.com	NG	Land Republic
+zoho	linxnet.zohorecruit.com	NG	linxnet
+zoho	lopterraservices.zohorecruit.com	NG	Lopterra Services
+zoho	marieclaire.zohorecruit.com	NG	Marie Claire Nigeria
+zoho	matrixenergygroup.zohorecruit.com	NG	Matrix Energy Group
+zoho	matta.zohorecruit.com	NG	PeoplePlus
+zoho	mechoautotech.zohorecruit.com	NG	Mecho Autotech Limited
+zoho	migo.zohorecruit.com	NG	migo
+zoho	mimmikasu.zohorecruit.com	NG	mimmikasu
+zoho	mocx.zohorecruit.com	NG	MocX Smart Technologies Ltd
+zoho	mono.zohorecruit.com	NG	mono
+zoho	motomedia-group.zohorecruit.com	CI	Motomedia Reflomax Limited
+zoho	mymdoc.zohorecruit.com	NG	mDoc Healthcare
+zoho	mysourcebank.zohorecruit.com	NG	Source Bank
+zoho	myt40.zohorecruit.eu%2FT40-Technologies	NG	myt40
+zoho	naijatutorskonnect.zohorecruit.com	NG	Naijatutors Konnect
+zoho	netcomafrica.zohorecruit.com	NG	netcomafrica
+zoho	nomba.zohorecruit.com	NG	nomba
+zoho	novellaafrica.zohorecruit.com	NG	Novella Africa Ltd
+zoho	oleroladele.zohorecruit.com	NG	The Money Wit
+zoho	oneacrefund.zohorecruit.com	NG	One Acre Fund
+zoho	optimusbank.zohorecruit.com	NG	optimusbank
+zoho	ourpass.zohorecruit.com%2FCareers-at-OurPass	NG	ourpass
+zoho	oxygenapp.zohorecruit.com	NG	Oxygen
+zoho	paangea.zohorecruit.com	NG	paangea
+zoho	panafricantowers.zohorecruit.com	NG	Pan African Towers
+zoho	parutogroup.zohorecruit.com	NG	Paruto
+zoho	peanuttab.zohorecruit.com	NG	Peanut Technologies Limited
+zoho	pivotageconsulting.zohorecruit.com	NG	Pivotage Consulting
+zoho	platoshealth.zohorecruit.com	NG	platoshealth
+zoho	pmrenaissance.zohorecruit.com	GH	P. M. Renaissance
+zoho	polarisbanklimited.zohorecruit.com	NG	Polaris Bank Limited
+zoho	pradopower.zohorecruit.com	NG	Prado Power Ltd
+zoho	pressone.zohorecruit.com	NG	PressOne Africa
+zoho	pricepally.zohorecruit.com	NG	Pricepally Nigeria Limited
+zoho	primera-africa.zohorecruit.com	NG	Primera Africa Group
+zoho	reelstaffing.zohorecruit.com	NG	Reel Staffing Limited
+zoho	renmoney.zohorecruit.com	NG	renmoney
+zoho	rightadvisors.zohorecruit.in	IN	Right Advisors
+zoho	roam.zohorecruit.com	NG	Jobberman
+zoho	rs-hunter.zohorecruit.com	NG	RS Hunter Limited
+zoho	ruheglobalresources.zohorecruit.com	NG	Ruhe Global Resources
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano
+zoho	sankoreglobal.zohorecruit.com	NG	Sankore Investments
+zoho	sapirprojects.zohorecruit.com	NG	Sapir Projects Limited
+zoho	scaleinafrica.zohorecruit.com	NG	Scalein
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	seismicconsults.zohorecruit.com	NG	SEISMIC CONSULTING GROUP
+zoho	senceworld.zohorecruit.com	NG	SENCE Recruit
+zoho	sfhnigeria.zohorecruit.com	NG	Society for Family Health
+zoho	shekelmobility.zohorecruit.com	NG	Shekel Mobility
+zoho	spacefinish.zohorecruit.com	NG	Spacefinish
+zoho	sproutly.zohorecruit.com	NG	Sproutly Inc
+zoho	sproxil.zohorecruit.com	NG	sproxil
+zoho	stratostaff.zohorecruit.com	KE	Stratostaff East Africa
+zoho	stresertintegrated.zohorecruit.com	NG	StreSERT Integrated Limited
+zoho	synkron-international.zohorecruit.com	KE	synkron-international
+zoho	talenture.zohorecruit.com	NG	OTTS - Applicant Tracking System
+zoho	talenture.zohorecruit.com%2FFMCG-JOBS	NG	OTTS - Applicant Tracking System
+zoho	talenture.zohorecruit.com%2FOSCAR-TEMPLE	NG	OTTS - Applicant Tracking System
+zoho	talenture.zohorecruit.com%2FSpecialist-medics	NG	OTTS - Applicant Tracking System
+zoho	the99edge.zohorecruit.com	NG	The 99Edge Limited
+zoho	thejobmag.zohorecruit.com	NG	JobMag Limited
+zoho	thepush.zohorecruit.com	NG	ThePush Hub
+zoho	thetonictech.zohorecruit.com	NG	The Tonic Technologies Limited
+zoho	tokiyemed.zohorecruit.com	NG	Tokiye Integrated Medical Services
+zoho	toncorporateservices.zohorecruit.com	NG	T.O.N Corporate Services
+zoho	totaldatalimited.zohorecruit.com	NG	TotalDataLimited
+zoho	univacity.zohorecruit.com	NG	Univacity Ltd.
+zoho	useflex.zohorecruit.com	NG	Flex Finance
+zoho	uverus.zohorecruit.com	NG	Uverus Inc.
+zoho	vfdgroup.zohorecruit.com	NG	vfdgroup
+zoho	vinesrealtyng.zohorecruit.com	NG	VINES REALTY
+zoho	vuringroup.zohorecruit.com	NG	VURIN GROUP
+zoho	welcome2africaint.zohorecruit.com	NG	welcome2africaint
+zoho	yinkashonibarefoundation.zohorecruit.eu	NG	Yinka Shonibare Foundation and Guest Artists Space Foundation
+zoho	zapmobility.zohorecruit.com	NG	Zap Mobility
+zoho	zohomea.zohorecruit.in	-	Zoho MEA
+zoho	zonenetwork.zohorecruit.com	NG	zonenetwork

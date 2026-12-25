@@ -30,20 +30,29 @@ ashby	supabase	US	Supabase
 ashby	thndr	-	Thndr
 ashby	vClusterLabs	US	vCluster Labs
 ashby	wetravel	-	WeTravel
+breezy	hudhud	SA	Hudhud Maps
+breezy	takwene	EG	Takwene
+breezy	upskillable	SA	Upskillable
+comeet	algosec%2F71.006	-	AlgoSec
+comeet	biocatch%2F03.00E	IL	BioCatch
+comeet	intech%2FB5.008	-	INTECH Process Automation
+comeet	utila%2FD9.00F	IL	Utila
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	armada	US	Armada
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axios	US	Axios
-greenhouse	beyondtrust	US	BeyondTrust
+greenhouse	beyondtrust	-	BeyondTrust
+greenhouse	canonical	-	Canonical
 greenhouse	consensys	US	Consensys
 greenhouse	customerio	-	Customer.io
 greenhouse	databento	US	Databento
 greenhouse	edb	-	EDB
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fxpro	CY	FxPro
+greenhouse	gitlab	-	GitLab
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	kayzen	-	Kayzen
 greenhouse	minio	-	MinIO
@@ -68,10 +77,11 @@ lever	quadcode	-	Quadcode
 lever	rws	-	RWS TrainAI
 lever	soum	SA	SOUM
 lever	tsmg	-	TSMG
+pinpoint	algomarketing	-	Algomarketing®
 recruitee	career.dbfinancial.ae	-	DB Financial
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	testerwork	-	Tester Work
-recruitee	wordbankllc	US	Wordbank
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	bbi	EG	BBI
 teamtailor	gofluentjobs-1737148459	-	goFLUENT
 teamtailor	jadeer2	EG	Jadeer
@@ -86,9 +96,10 @@ workable	azeus-convene	-	Azeus Convene
 workable	flexxon-1	SG	X-PHY
 workable	hire-resolve-the-top-recruitment-agency	-	Hire Resolve.com
 workable	intellecthq	-	Intellect
-workable	lamdax	EG	Lamdax
+workable	lamdax	-	Lamdax
 workable	lucidya	SA	Lucidya
 workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	remotebase	-	Remotebase
 workable	squadio23	SA	Squadio
 workable	uxbert-labs-1	SA	Uxbert Labs
+zoho	dafatercareers.zohorecruit.com	SA	Dafater

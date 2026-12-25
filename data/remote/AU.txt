@@ -7,7 +7,6 @@ ashby	amplitude	US	Amplitude
 ashby	applied	US	Applied Intuition
 ashby	arketa	US	Arketa
 ashby	Ashby	-	Ashby
-ashby	auror	-	Auror
 ashby	beam-up	GB	Beam
 ashby	bjakcareer	-	Bjak
 ashby	Blackpoint%20Cyber	US	Blackpoint Cyber
@@ -50,7 +49,7 @@ ashby	halter	-	Halter
 ashby	harvey	US	Harvey
 ashby	heidihealth.com.au	-	Heidi
 ashby	HighlightTA	CA	HighlightTA
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	hopper	-	Hopper
 ashby	horizon3ai	US	Horizon3 AI
 ashby	ideals	-	Ideals
@@ -67,7 +66,6 @@ ashby	lemfi	GB	LemFi
 ashby	lightspeedhq	CA	Lightspeed Commerce, Inc.
 ashby	lilt-corporate	US	LILT
 ashby	lilt-production	-	LILT (Production)
-ashby	linear	-	Linear
 ashby	Lorikeet	-	Lorikeet
 ashby	lyrebird-health	AU	Lyrebird Health
 ashby	lyzr	IN	Lyzr Inc.
@@ -98,6 +96,7 @@ ashby	pebl	-	Pebl
 ashby	pergolux	-	Pergolux
 ashby	pluralis-research	US	Pluralis Research
 ashby	point-one-navigation	US	Point One Navigation Inc
+ashby	ProvenirInc	-	Provenir Inc
 ashby	quantexa	-	Quantexa
 ashby	reap	-	Reap
 ashby	red-gate	GB	Redgate
@@ -111,7 +110,8 @@ ashby	shift	AU	Shift
 ashby	Sierra	US	Sierra
 ashby	sigp	-	Sigma Prime
 ashby	sitecore	-	Sitecore
-ashby	Sitemate	AU	Sitemate
+ashby	Sitemate	-	Sitemate
+ashby	SiteMinder	-	SiteMinder
 ashby	skiffra	US	Skiffra
 ashby	skip-loans	AU	Skip Loans
 ashby	snowflake	US	Snowflake
@@ -140,6 +140,37 @@ ashby	xephyr	AU	Xephyr
 ashby	xero	-	Xero
 ashby	zip	US	Zip
 ashby	zoe	-	ZOE
+bamboohr	altis	AU	altis
+bamboohr	employhealth	AU	Employ Health
+breezy	assignar	-	Assignar
+breezy	awakened-ambition	AU	Awakened Ambition
+breezy	boxbar-tech	GB	Boxbar Tech
+breezy	brightside-collective	AU	Brightside Collective
+breezy	climavision	US	Climavision
+breezy	dozuki	US	Dozuki
+breezy	drivepersonnel	AU	Drive Personnel
+breezy	dyflex	AU	DyFlex Solutions
+breezy	elafent	AU	Elafent
+breezy	exf	US	Exit Factor
+breezy	flanco	AU	Flanco
+breezy	immersive-technologies	-	Immersive Technologies
+breezy	law-of-the-jungle	AU	Law of the Jungle
+breezy	mediboost	-	Mediboost
+breezy	mozaic	AU	Mozaic
+breezy	sa-global	-	sa.global
+breezy	tradiedigital	AU	Tradie Digital
+breezy	uuabc	AU	UUabc
+comeet	biocatch%2F03.00E	IL	BioCatch
+comeet	cardosystems%2FF2.003	IL	Cardo Systems
+comeet	cellebrite%2FC3.00F	-	Cellebrite
+comeet	claroty%2FF2.004	-	Claroty
+comeet	cyera%2F17.008	US	Cyera
+comeet	cynet%2F33.00D	-	Cynet
+comeet	fivesigma%2F07.008	-	Five Sigma
+comeet	guesty%2F10.000	-	Guesty
+comeet	infinidat%2FD6.003	-	INFINIDAT
+comeet	papayaglobal%2F16.005	-	Papaya Global
+comeet	upwind%2F49.004	-	Upwind Security
 greenhouse	akuity	US	Akuity
 greenhouse	anteristech	US	Anteris Technologies
 greenhouse	anthropic	US	Anthropic
@@ -147,10 +178,10 @@ greenhouse	appspace	-	Appspace
 greenhouse	armada	US	Armada
 greenhouse	aurosglobal	-	Auros
 greenhouse	axiomtalentplatform	-	Axiom Talent Platform
-greenhouse	beyondtrust	US	BeyondTrust
+greenhouse	beyondtrust	-	BeyondTrust
 greenhouse	bitwarden	US	Bitwarden
 greenhouse	braze	US	Braze
-greenhouse	bugcrowd	-	Bugcrowd
+greenhouse	bugcrowd	US	Bugcrowd
 greenhouse	collibra	US	Collibra
 greenhouse	coveoen	CA	Coveo
 greenhouse	cresta	-	Cresta
@@ -190,6 +221,10 @@ greenhouse	vercel	US	Vercel
 greenhouse	whogivesacrap	-	Who Gives A Crap
 greenhouse	wizinc	-	Wiz, Inc.
 greenhouse	zscaler	-	Zscaler
+jazzhr	cogstate	-	Cogstate
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	oneworldglobalservices	US	One World Global Services
+jazzhr	teamcymru	-	Team Cymru
 lever	actian	-	Actian Corporation
 lever	activecampaign	-	ActiveCampaign
 lever	ajax	UA	Ajax Systems
@@ -219,6 +254,14 @@ lever	wahed.com	-	Wahed
 lever	weloglobal	-	Welo Global
 lever	workwave	-	WorkWave
 lever	Zadara	-	Zadara
+phenom	careers.wexinc.com%2Fus%2Fen	US	WEX
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	akka	AU	Akka
+pinpoint	futuregroup	AU	Future Group
+pinpoint	humankind	NZ	Humankind
+pinpoint	pathify	-	Pathify
+pinpoint	sensiba	US	Sensiba
 recruitee	aegirmarine	-	AEGIR-Marine
 recruitee	aikidosecurity	-	Aikido Security
 recruitee	appetiser	AU	Appetiser
@@ -230,6 +273,7 @@ recruitee	landlifecompany	AU	Land Life
 recruitee	spotzer	AU	Spotzer Digital
 recruitee	tgs	-	TransPerfect
 recruitee	theconfigteamcareers	GB	The Config Team
+successfactors	741838241	US	ZimVie US Corp LLC
 teamtailor	ausloans-1740615016	AU	Ausloans Finance Group
 teamtailor	busuu	-	Busuu
 teamtailor	cambi	-	Cambi
@@ -254,7 +298,7 @@ teamtailor	threadrecuitment	AU	Thread Recruitment
 workable	1kosmos	US	1Kosmos
 workable	action1	-	Action1
 workable	acuity-insights	AU	Acuity Insights
-workable	allucent	-	Allucent
+workable	allucent	US	Allucent
 workable	australian-christian-college	AU	Australian Christian College
 workable	avomind	-	Avomind
 workable	azeus-convene	-	Azeus Convene
@@ -263,6 +307,7 @@ workable	better-impact	US	Better Impact
 workable	bizcover-1	AU	BizCover
 workable	can-i-build	-	Canibuild Au Pty Ltd
 workable	centorrino-technologies	AU	Centorrino Technologies
+workable	cimmyt-1	MX	CIMMYT
 workable	cxg	-	CXG
 workable	d2b-1	PH	D2B
 workable	dentons-europe	-	Dentons
@@ -297,10 +342,14 @@ workable	seeq	US	Seeq
 workable	shiftcare	AU	ShiftCare
 workable	ten-group	-	Ten Group
 workable	the-missing-link	AU	The Missing Link
-workable	three-trader	CN	ThreeTrader
+workable	three-trader	-	ThreeTrader
 workable	umbra-1	US	Umbra
 workable	uptalent-dot-i-o	-	Uptalent.io
 workable	valsoft-corp	-	Valsoft Corporation
 workable	veracross	-	Veracross
 workable	volga-partners	-	Volga Partners
 workable	weekday-1	US	Weekday AI
+zoho	consci.zohorecruit.com	AU	Consci Group Pty Ltd
+zoho	cv2me.zohorecruit.com	AU	CV2ME Pty Ltd
+zoho	internalconsulting.zohorecruit.com	AU	Internal Consulting Group
+zoho	sttrinity.zohorecruit.com	AU	St Trinity | Liviti

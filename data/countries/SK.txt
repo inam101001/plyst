@@ -15,11 +15,17 @@ ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
 ashby	wincent	-	Wincent
+bamboohr	foxnspcee	-	Retailors Poland Sp. z o.o
+bamboohr	onearc	-	BAE Systems OneArc USA, Inc
+bamboohr	titans	CZ	TITANS Freelancers
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	musegroup%2FFA.001	CY	Muse Group
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -29,7 +35,6 @@ greenhouse	bidease	-	Bidease
 greenhouse	bloomreach	-	Bloomreach
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	capco	-	Capco
 greenhouse	castaigroupinc	-	Cast AI
@@ -53,6 +58,7 @@ greenhouse	ewor	-	EWOR GmbH
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
 greenhouse	formlabs	US	Formlabs
@@ -90,7 +96,6 @@ greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	psibufet	PL	PsiBufet
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -113,6 +118,11 @@ greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
 greenhouse	wppmedia	-	WPP Media
 greenhouse	xebiacee	PL	Xebia
+jazzhr	learnlightrecruitment	-	Learnlight
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	soweloconsulting	-	Sowelo Consulting sp. z o.o.
+keka	msclinical	IN	MS Clinical Research Pvt Ltd
+keka	ultahost	-	UltaHost
 lever	aleph	-	Aleph
 lever	cargo-partner	-	cargo-partner
 lever	Civitta	-	Civitta
@@ -161,16 +171,39 @@ personio	benda	-	Benda Motor Europe
 personio	dacon	DE	dacon Germany GmbH
 personio	etops	-	Etops
 personio	hellermanntyton-gmbh	-	Hellermanntyton
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
 personio	ohpen	-	Ohpen
 personio	powerfulmedical	SK	Powerfulmedical
 personio	schwer-fittings-gmbh	-	Schwer Fittings GmbH
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.arrow.com%2Fus%2Fen	-	Arrow Electronics
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.siemens-healthineers.com%2Fglobal%2Fen	-	Siemens Healthineers
+phenom	careers.tateandlyle.com%2Fglobal%2Fen	-	Tate & Lyle
+phenom	careers.tdsynnex.com%2Fus%2Fen	-	TD SYNNEX
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+phenom	jobs.vistra.com%2Fglobal%2Fen	-	Vistra
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	orange.jobs%2Fgb%2Fen	-	Orange
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+phenom	www.spinmastercareers.com%2Fglobal%2Fbe	-	Spin Master
+pinpoint	frasers-group	US	Frasers Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	abbsolutionsslovakia	SK	ABB Solutions Slovakia, s.r.o.
 recruitee	boldergroup	-	Bolder Group
-recruitee	deintraumjobwartet	DE	ANGEHEUERT GmbH
+recruitee	deintraumjobwartet	-	ANGEHEUERT GmbH
 recruitee	erstedigital	SK	Erste Digital GmbH
 recruitee	gpvcablesslovakia	SK	GPV Austria Cable, organizačná zložka Slovensko
 recruitee	gpvslovakia	SK	GPV Slovakia (Nova) s.r.o.
@@ -179,6 +212,40 @@ recruitee	natuvion	DE	Natuvion GmbH
 recruitee	neways1	NL	Neways Electronics International NV
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	vilgain	CZ	Vilgain s.r.o.
+successfactors	Amcor	-	Amcor Group GmbH
+successfactors	amrest	PL	AmRest
+successfactors	andritzag	-	ANDRITZ AG
+successfactors	apply	US	IAV GmbH
+successfactors	assaabloy	-	ASSA ABLOY AB
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	brosefahrz	-	Brose Fahrzeugteile SE & Co.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.bic.com	-	BIC
+successfactors	careers.faurecia.com	-	FORVIA Faurecia
+successfactors	careers.kaercher.com	-	Alfred Kärcher SE & Co. KG
+successfactors	careers.opmobility.com	-	OP Mobility
+successfactors	d-career	RO	DRAEXLMAIER Group
+successfactors	daikineuro	-	Daikin Europe NV
+successfactors	danfossas	-	Danfoss A/S
+successfactors	DENTSPLY	NA	Dentsply Sirona, Inc
+successfactors	erstegroup-careers	-	Erste Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	greatjobs	AT	Gebrüder Weiss GmbH
+successfactors	HOEProd	-	HOERBIGER
+successfactors	jobboard	-	ams OSRAM GmbH
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.bekaert.com	-	Bekaert NV
+successfactors	jobs.feg.eu	-	FORTUNA GAME a.s.
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	mahleinter	-	MAHLE International GmbH
+successfactors	mondiag	-	Mondi AG
+successfactors	omvagPRD	RO	OMV Group
+successfactors	recruiting.claas.com	-	CLAAS KGaA mbH
+successfactors	volkswagenP20	-	Scania
+successfactors	VWAGLPPROD10	-	Volkswagen AG
+successfactors	www.careers.zurich.com	-	Zurich Insurance Company Ltd.
+successfactors	YunexPROD	GB	YunexPROD
 teamtailor	aafdinair	-	AAF/Dinair
 teamtailor	eathappyslovakia	SK	Eat Happy Slovakia
 teamtailor	eworgmbh	-	EWOR GmbH
@@ -202,4 +269,13 @@ workable	goodtime	GR	Goodtime International Entertainment
 workable	innovatrics	SK	Innovatrics
 workable	intertek	-	Intertek
 workable	p3-parks	-	P3 Logistic Parks
-workable	sonalake	-	Sonalake
+zoho	agileengine.zohorecruit.com	-	AgileEngine
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	fndcs.zohorecruit.com	-	FNDCS Immigration
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	pfc-group.zohorecruit.eu	-	PFC Group
+zoho	propertytalents.zohorecruit.com	-	PropertyTalents
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	shijigroup.zohorecruit.com	-	Shiji Group
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

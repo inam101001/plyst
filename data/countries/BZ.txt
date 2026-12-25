@@ -1,8 +1,15 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	aristonmarketing	BZ	Ariston Marketing
+bamboohr	belizewatertaxi	BZ	San Pedro Belize Express Water Taxi
+bamboohr	goanswer	BZ	Go Answer
+bamboohr	itel	JM	itel
+bamboohr	portofbelize	BZ	Port of Belize
+bamboohr	transparentbpo	BZ	Transparent BPO
 greenhouse	agency	-	Invisible Agency
 greenhouse	belize	BZ	Belize
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
+jazzhr	learnlightrecruitment	-	Learnlight
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	affinity-travels	US	Affinity Travels
 manatal	assetara-limited	-	Assetara Limited
@@ -19,5 +26,9 @@ manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 manatal	vacancies	BZ	Talent Management
 manatal	xperiencexscapetravels	-	Xperience Xscape Travels
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+successfactors	634633P	US	Florida Crystals Corporation
 teamtailor	blueventures	BZ	Blue Ventures
 workable	job-bridge-global-1	-	Job Bridge Global
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	growwithfusion.zohorecruit.com	-	growwithfusion

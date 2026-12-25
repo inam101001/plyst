@@ -1,6 +1,7 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
 ashby	Cape	US	Cape
+bamboohr	andglobal	MN	AND Global
 greenhouse	affiliateup	MY	AffiliateUp
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	ceribell	US	Ceribell, Inc
@@ -10,6 +11,14 @@ greenhouse	justmarkets	CY	JustMarkets
 greenhouse	medelitellc	US	MedElite Group, LLC.
 greenhouse	nuitee	-	Nuitée
 greenhouse	unchainedlabs	US	Unchained Labs
+jazzhr	caringtransitionscareers	US	Caring Transitions
+jazzhr	concordusa	US	Concord USA
+jazzhr	essar	US	essar
+jazzhr	healthforce	-	Healthforce
+jazzhr	jdhomehealthcare	US	JD Home Healthcare
+jazzhr	jonnypops	US	JonnyPops
+jazzhr	northstarsystembuilt	US	Northstar Systembuilt
+jazzhr	providenthomehealthcare	US	Provident Home Health Care
 lever	ircagroup	-	Irca Group
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
@@ -18,3 +27,11 @@ manatal	cross-border-talents-7	-	Cross Border Talents
 manatal	msdi	MN	MSDI Consulting Group LLC
 manatal	scc	MN	SCC LLC
 manatal	statera-llc	MN	Statera LLC
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+successfactors	danfossas	-	Danfoss A/S
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.diasorin.com	US	DiaSorin S.p.A.
+successfactors	oricaaus01	-	Orica Australia Pty Ltd
+zoho	aa-ichr.zohorecruit.jp	JP	【AA-IC】 AAIC Human Capital の職業紹介案件
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	harrisonconsultingsolutions.zohorecruit.com	US	Harrison Consulting Solutions

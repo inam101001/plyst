@@ -19,24 +19,62 @@ ashby	toogeza	UA	Toogeza
 ashby	twinprime	-	Twin Prime
 ashby	vinci	US	Vinci
 ashby	wonderful	-	Wonderful
+bamboohr	active	GR	ACTIVE COMPUTER SYSTEMS SA
+bamboohr	altenar	MT	Altenar
+bamboohr	bbenergy	-	B.B. Energy
+bamboohr	boundlesslife	-	Boundless Life
+bamboohr	clearspace	GB	clearspace
+bamboohr	data4	-	data4
+bamboohr	deepsea	GR	DeepSea Technologies
+bamboohr	epikast	GR	Epikast
+bamboohr	exa	IN	Exa
+bamboohr	ferryscanner	GR	ferryscanner
+bamboohr	firstcouk	GB	Firstco
+bamboohr	fxpro	-	fxpro
+bamboohr	hudson	MT	Hudson Holdings Limited
+bamboohr	insurancemarket	GR	Insurancemarket
+bamboohr	interworkscloud	GR	interworkscloud
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	neptunelines	GR	Neptune Lines
+bamboohr	noema	GR	Noema Mykonos
+bamboohr	odyssea	GR	Odyssea
+bamboohr	possolutions	GR	POS Solutions
+bamboohr	resolute	GR	Resolute Asset Management
+bamboohr	santanamykonos	GR	Santana Mykonos
+bamboohr	scorpiogroup	-	Scorpio Group
+bamboohr	scorpios	GR	Scorpios Mykonos
+bamboohr	tdg	GR	tdg
+bamboohr	thenewtons	GR	The Newtons Laboratory
+bamboohr	ubitech	GR	Ubitech
+bamboohr	work4u	GR	Work4u
+bamboohr	xyz	GR	xyz
+breezy	bota-systems-ag	CH	Bota Systems AG
+breezy	census	GR	CENSUS SA
+breezy	ea-gibson	-	EA Gibson Shipbrokers
+breezy	ittude	GR	ITtude
+breezy	signatureaviation	-	Signature Aviation
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
 greenhouse	airbnb	-	Airbnb
-greenhouse	aksia	-	Aksia
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	aksia	US	Aksia
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
-greenhouse	aylo	CA	Aylo Careers
+greenhouse	aylo	-	Aylo Careers
 greenhouse	benjamin	-	Benjamin
 greenhouse	betsson	-	Betsson Group
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	capvision	PH	True North Insights
 greenhouse	castaigroupinc	-	Cast AI
@@ -60,6 +98,7 @@ greenhouse	eqtpartners	-	EQT Group
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	feverup	-	FeverUp
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	finom	-	Finom
@@ -104,7 +143,6 @@ greenhouse	portwest	-	Portwest
 greenhouse	pricefox	GR	Pricefox
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -128,6 +166,11 @@ greenhouse	wolt	-	Wolt - English
 greenhouse	woltglobal2	GR	Wolt
 greenhouse	wpp	-	WPP
 greenhouse	wundermanthompson	-	VML
+jazzhr	rusticpathways	-	Rustic Pathways
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	trgintelligencerdsrl	-	TRG TECH RESEARCH GROUP Limited
+jazzhr	twd	CA	TWD Technologies Ltd.
+keka	ultahost	-	UltaHost
 lever	aleph	-	Aleph
 lever	cargo-partner	-	cargo-partner
 lever	engelvoelkers	DE	Engel & Völkers
@@ -140,7 +183,6 @@ lever	tsmg	-	TSMG
 lever	unisoninfra	-	Unison Infrastructure
 lever	verygoodsecurity	US	VGS
 lever	volta-medical	FR	Volta Medical
-lever	westernacher	-	Westernacher Consulting
 lever	xm	CY	XM
 lever	zartis	IE	Zartis
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
@@ -211,13 +253,44 @@ personio	adragos-pharma	FR	Adragos Pharma
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
 personio	dental21	-	Dental21.de
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
 personio	peakpeak	-	Peak & Peak GmbH
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	sungrow-emea	-	Sungrow Europe
 personio	vivid	-	Vivid
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.akzonobel.com%2Fgb%2Fen	-	AkzoNobel
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.emdgroup.com%2Fus%2Fen	-	EMD Group
+phenom	careers.fourseasons.com%2Fus%2Fen	-	Four Seasons Hotels and Resorts
+phenom	careers.gehealthcare.com%2Fus%2Fen	-	GE HealthCare
+phenom	careers.hpe.com%2Fus%2Fen	-	HPE
+phenom	careers.macegroup.com%2Fgb%2Fen	-	Mace
+phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.merckgroup.com%2Fus%2Fen	-	Merck Group
+phenom	careers.nttdata.com%2Fglobal%2Fen	-	NTT DATA
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	careers.tranetechnologies.com%2Fglobal%2Fes	US	Trane Technologies
+phenom	jobs.ecolab.com%2Fglobal%2Fen	-	Ecolab
+phenom	jobs.kuehne-nagel.com%2Fglobal%2Fen	-	Kuehne+Nagel
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+phenom	people.camparigroup.com%2Fglobal%2Fen	-	Campari Group
+phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
+pinpoint	auroraer	-	Aurora Energy Research
+pinpoint	frasers-group	US	Frasers Group
+pinpoint	instant-impact	-	Instant Impact
+pinpoint	oceantg	-	OneOcean Group Limited
+pinpoint	open-cosmos	-	Open Cosmos
+pinpoint	peninsula360	-	Peninsula
+pinpoint	rlb	GB	Rider Levett Bucknall
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	affideagreece	GR	Affidea Greece
 recruitee	angelicoussisgroup	GR	Angelicoussis Group
 recruitee	avedo	DE	Avedo - Eine Marke der Ströer X GmbH
@@ -242,6 +315,44 @@ recruitee	sirclecollection	-	Sircle Collection
 recruitee	tbibankgr	GR	tbi bank GR
 recruitee	technomar	GR	Technomar Shipping Inc.
 recruitee	tgs	-	TransPerfect
+successfactors	avoltaP	-	Dufry International AG
+successfactors	barilla	-	BarillaGeRFratelliSpA
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	bestseller	-	Bestseller A/S
+successfactors	career.kotsovolos.gr	GR	NEXT GEN RETAIL SERVICES
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.bic.com	-	BIC
+successfactors	careers.capgemini.com	-	CAPGEMINI SERVICE SAS
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	careers.kaercher.com	-	Alfred Kärcher SE & Co. KG
+successfactors	daikineuro	-	Daikin Europe NV
+successfactors	DENTSPLY	NA	Dentsply Sirona, Inc
+successfactors	essilorluxottica	US	EssilorLuxottica Group
+successfactors	eurobanker	GR	EUROBANK ERGASIAS
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	hktservice	HK	HKT Services Limited
+successfactors	ibasa	-	Bank of Cyprus
+successfactors	inglesmark	US	Huntsville Utilities
+successfactors	jobdetails	-	nestleHRprdRMK
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.aegeanair.com	GR	Aegean Airlines
+successfactors	jobs.diasorin.com	US	DiaSorin S.p.A.
+successfactors	jobs.foundever.com	-	Foundever®
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	jobs.kerzner.com	-	Kerzner International Management FZE
+successfactors	jobs.leo-pharma.com	-	LEO Pharma
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	kronesag	-	Krones AG
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	mediclinicP	ZA	Mediclinic
+successfactors	NEXANS	-	NEXANS FRANCE
+successfactors	Orior	-	Orior
+successfactors	sspfinanci	-	SSP- The food travel experts
+successfactors	tekasystemP	GR	Teka Systems S.A.
+successfactors	valentinos	IT	Valentino
+successfactors	vodafone	-	Vodafone Procurement Company S.a.r.l.
 teamtailor	aebr	-	Interreg Volunteer Youth (IVY)
 teamtailor	autohellasgroup	GR	Autohellas Group
 teamtailor	bsm	-	Bernhard Schulte Shipmanagement
@@ -329,7 +440,7 @@ workable	empiria-s-dot-a-hotelsand-resorts	GR	Empiria Group
 workable	enerwave	GR	Enerwave
 workable	eopae	GR	Εθνικός Οργανισμός Πρόληψης & Αντιμετώπισης των Εξαρτήσεων
 workable	epignosis	GR	Epignosis
-workable	eurobank	-	Eurobank Private Bank Luxembourg SA
+workable	eurobank	GR	Eurobank Private Bank Luxembourg SA
 workable	european-dynamics	GR	EUROPEAN DYNAMICS
 workable	everypay-1	GR	EveryPay (Skroutz)
 workable	excelya	FR	Excelya
@@ -424,7 +535,7 @@ workable	phoenix-global-freight-group-sa	GR	PHOENIX GLOBAL FREIGHT GROUP S.A.
 workable	plaisio-careers	GR	Plaisio Computers S.A.
 workable	planet-sa-1	GR	PLANET S.A.
 workable	pnoe-1	GR	PNOE
-workable	power-factors	-	Power Factors
+workable	power-factors	GR	Power Factors
 workable	pricewaterhousecoopers-business-solutions-s-dot-a	GR	PwC Greece
 workable	principia-energy	GR	Principia Energy
 workable	printec	-	Printec
@@ -465,7 +576,6 @@ workable	threenitas	GR	Threenitas S.A.
 workable	toposophy	GR	TOPOSOPHY
 workable	uni-pharma-s-dot-a	GR	UNI-PHARMA S.A.
 workable	uni-systems	GR	Uni Systems
-workable	union-maritime	-	Union Maritime
 workable	up-hellas-1	GR	Up Hellas
 workable	upstream	GR	Upstream
 workable	vesselbot-2	GR	VesselBot
@@ -482,8 +592,26 @@ workable	white-pearl-hospitality	GR	White Pearl Hospitality
 workable	withplum	GB	Plum Fintech
 workable	wurth-hellas	GR	Würth Hellas
 workable	xr	GR	Faliro House Productions
-workable	xtm	CA	XTM International
+workable	xtm	-	XTM International
 workable	yodeck	GR	Yodeck
 workable	yourhero-douleutaras	GR	YourHero/Douleutaras
 workable	zeya	GR	Zeya
 workable	ziyut-al-adaa	-	Ziyut Al Adaa
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	cyfieldgroup.zohorecruit.eu	CY	Cyfield Group
+zoho	darc-advertising.zohorecruit.eu	GR	DARC
+zoho	datanoesis.zohorecruit.eu	GR	datanoesis
+zoho	globalworking.zohorecruit.com	-	GLOBAL WORKING
+zoho	gmsinc.zohorecruit.com	AE	GMS Inc
+zoho	hfeu.zohorecruit.eu	CY	HFM
+zoho	intervalgroup.zohorecruit.eu	-	Interval
+zoho	iwant2helptraining.zohorecruit.com	GR	iwant2help
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	partnernet-ict.zohorecruit.eu	GR	Genco Power AE
+zoho	primestaffer.zohorecruit.in	AE	Primestaffer
+zoho	rmgtalent.zohorecruit.com	-	RMG Talent
+zoho	staff-kingdom.zohorecruit.eu	-	Staff-Kingdom Recruitment Agency Ltd
+zoho	texcycle.zohorecruit.eu	GR	TexCycle
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	voiceland.zohorecruit.com	GR	VOICELAND SA
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

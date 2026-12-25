@@ -17,7 +17,7 @@ ashby	clickhouse	-	ClickHouse
 ashby	cloudbees	-	Cloudbees
 ashby	cribl	US	Cribl
 ashby	dash0	US	Dash0
-ashby	doorloop	-	DoorLoop
+ashby	doorloop	US	DoorLoop
 ashby	drivewealth	US	DriveWealth
 ashby	finout	US	Finout
 ashby	fundamental	US	Fundamental
@@ -26,7 +26,7 @@ ashby	higgsfieldai	KZ	Higgsfield
 ashby	honeybook	IL	HoneyBook
 ashby	HUMAN	US	HUMAN
 ashby	huskeys	IL	Huskeys
-ashby	hypercore	-	Hypercore Inc.
+ashby	hypercore	US	Hypercore Inc.
 ashby	jiga	US	Jiga
 ashby	kimarutalent	US	KIMARU Talent
 ashby	ledge	IL	Ledge
@@ -51,6 +51,7 @@ ashby	OurRitual	-	OurRitual
 ashby	paxos	US	Paxos
 ashby	pencil	-	Pencil
 ashby	percona	-	Percona
+ashby	pinecone	US	Pinecone
 ashby	pointfive	IL	PointFive
 ashby	polygon-labs	US	Polygon Labs
 ashby	Redis	-	Redis
@@ -68,17 +69,40 @@ ashby	surgimate	IL	Surgimate
 ashby	unit	IL	Unit
 ashby	vClusterLabs	US	vCluster Labs
 ashby	Viz.ai	US	Viz.ai
+ashby	voodoo	FR	Voodoo
 ashby	wand-ai	-	Wand Synthesis AI Inc
 ashby	wayve	-	Wayve
 ashby	wetravel	-	WeTravel
 ashby	Windward	-	Windward
+comeet	44ventures%2F18.001	IL	44 ventures
+comeet	activefence%2FD5.005	IL	Alice
+comeet	cellebrite%2FC3.00F	-	Cellebrite
+comeet	classiq%2FF7.008	-	Classiq
+comeet	deloitte%2FF7.00B	IL	Deloitte
+comeet	dotcompliance%2F89.00D	CA	Dot Compliance
+comeet	easysend%2FD5.009	IL	EasySend
+comeet	eteacher%2FE2.002	-	eTeacher Group
+comeet	incredibuild%2F66.00F	IL	Incredibuild
+comeet	jafi%2FC8.008	IL	The Jewish Agency for Israel
+comeet	lumenis%2FA1.00C	IL	Lumenis
+comeet	masterschool%2F57.005	IL	Masterschool
+comeet	metalbear%2F8A.002	-	MetalBear
+comeet	papayaglobal%2F16.005	-	Papaya Global
+comeet	quantummachines%2FD6.000	-	Quantum Machines
+comeet	riverside%2F66.009	-	Riverside
+comeet	scylladb%2FE4.006	-	ScyllaDB
+comeet	talentco%2F36.005	-	Talent.co
+comeet	team8%2F61.003	IL	Team8
+comeet	utila%2FD9.00F	IL	Utila
+comeet	voyantis%2F86.00B	US	Voyantis
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axios	US	Axios
 greenhouse	braze	US	Braze
+greenhouse	canonical	-	Canonical
 greenhouse	coinbase	US	Coinbase
 greenhouse	consensys	US	Consensys
 greenhouse	customerio	-	Customer.io
@@ -91,6 +115,7 @@ greenhouse	gitlab	-	GitLab
 greenhouse	interpetrolsa	CH	Interpetrol Group
 greenhouse	interviewengineering	-	Interview Engineering
 greenhouse	kayzen	-	Kayzen
+greenhouse	lightforceorthodontics	US	LightForce Orthodontics
 greenhouse	minio	-	MinIO
 greenhouse	nebius	-	Nebius
 greenhouse	nift	US	Nift
@@ -101,12 +126,14 @@ greenhouse	saasgroup	-	saas.group
 greenhouse	sharegate	CA	ShareGate
 greenhouse	sharegateen	CA	ShareGate- en
 greenhouse	sportygroup	-	Sporty Group
+greenhouse	spotme	US	SpotMe
 greenhouse	tenableinc	US	Tenable, Inc.
 greenhouse	testlio	-	Testlio
 greenhouse	tulip	US	Tulip Interfaces
 greenhouse	workleap	CA	Workleap - en
 greenhouse	workleapfr	CA	Workleap - fr
 greenhouse	zenrows	-	Zenrows
+jazzhr	angelcityva	-	Angel City VA
 lever	airslate	PL	airSlate
 lever	getwingapp	-	Wing Assistant
 lever	houzz	-	Houzz
@@ -116,13 +143,16 @@ lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 lever	z1tech	IN	Z1 Tech
 personio	depoly	IL	Depoly
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	algomarketing	-	Algomarketing®
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	testerwork	-	Tester Work
 recruitee	tgs	-	TransPerfect
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	onhiresnew	-	OnHires
 teamtailor	operanorway	PL	Opera
 teamtailor	teamblue	-	team.blue Global
-workable	fpm-global	AR	FPM Global
 workable	huzzle	-	Huzzle
 workable	myteam	IL	my team
 workable	oikonomakis-law-firm	-	Oikonomakis Law Firm

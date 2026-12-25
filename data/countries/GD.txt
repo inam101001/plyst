@@ -1,7 +1,9 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
-greenhouse	rti	-	Real-Time Innovations
+bamboohr	nexacreditunion	GD	Nexa Credit Union
+bamboohr	suncompanies	BB	Suncompanies
 greenhouse	sectoralarmportugal	-	Sector Alarm
+jazzhr	hyacinthguyhumanresourcecompany	GD	Hyacinth Guy Human Resource Company
 manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
 manatal	destinytravel	-	Destinytravel
@@ -15,3 +17,9 @@ manatal	manatal-264	-	Prestige Travel Agency by Mich
 manatal	rudybtravel	US	Rudybtravel
 manatal	thehivecareers	-	thehivecareers.co
 personio	rems	GD	rems.jobs.personio.com
+successfactors	careers	-	Associated British Ports P
+successfactors	euamcareers.minorhotels.com	-	MINOR HOTELS EUROPE & AMERICAS SA.
+successfactors	ibasa	-	Bank of Cyprus
+zoho	atalnt.zohorecruit.com	US	ATALNT LLC
+zoho	foodhubcareers.zohorecruit.com	IN	FoodHub
+zoho	laborare-conseil.zohorecruit.eu	FR	LABORARE CONSEIL SAS

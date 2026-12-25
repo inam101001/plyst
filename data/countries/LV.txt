@@ -18,11 +18,24 @@ ashby	toogeza	UA	Toogeza
 ashby	velocity	-	Velocity
 ashby	verda	FI	Verda
 ashby	vinci	US	Vinci
+bamboohr	aepartner	LV	AE Partner
+bamboohr	claritycx	-	CLARITY
+bamboohr	estateguru	-	EstateGuru
+bamboohr	itcap	CY	iTech Capital
+bamboohr	revpanda	LV	Revpanda OU
+bamboohr	trodo	LV	trodo
+breezy	mapon	-	Mapon
+breezy	qwqer-eu	LV	QWQER EU
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	matrix-ifs%2F19.00F	-	Matrix Global
+comeet	medison%2F67.00A	-	Medison Pharma
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
 greenhouse	aidocmedical	IL	Aidoc
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	astspacemobile	US	AST SpaceMobile
@@ -31,7 +44,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	castaigroupinc	-	Cast AI
 greenhouse	catonetworks	-	Cato Networks
@@ -53,6 +65,7 @@ greenhouse	eqtpartners	-	EQT Group
 greenhouse	exeinspa	US	Exein
 greenhouse	failte	US	Failte GH - Main Company
 greenhouse	fairmarkit	US	Fairmarkit
+greenhouse	falconx	-	FalconX
 greenhouse	fgsglobal	-	FGS Global
 greenhouse	firstglobalmanagementservicesinc	-	First Global Management Services, Inc.
 greenhouse	genscript	US	GenScript/ProBio
@@ -89,7 +102,6 @@ greenhouse	pleased	-	Pleased Technologies
 greenhouse	polyai	US	PolyAI
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -109,6 +121,11 @@ greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wolt	-	Wolt - English
 greenhouse	wpp	-	WPP
+jazzhr	happymammoth	-	Happy Koala LLC
+jazzhr	scenicglobal	US	scenicglobal
+jazzhr	soweloconsulting	-	Sowelo Consulting sp. z o.o.
+jazzhr	ubnt	TW	Ubiquiti Inc.
+keka	ultahost	-	UltaHost
 lever	aleph	-	Aleph
 lever	global-cxm	-	Global Commissioning
 lever	ircagroup	-	Irca Group
@@ -154,16 +171,37 @@ personio	asb-berlin	DE	ASB Berlin
 personio	asb-berlin-lv	LV	ASB Landesverband Berlin e.V.
 personio	benda	-	Benda Motor Europe
 personio	hellermanntyton-gmbh	-	Hellermanntyton
-personio	ibec	-	Ibec
 personio	kb1	DE	Konstruktionsgruppe Bauen AG
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
+personio	screeningeagle	-	Screening Eagle Technologies SA
 personio	smarttel-plus-sia	-	SmartTel Plus OU sp z o.o. Oddział w Polsce
-personio	soccagroup	HR	SOCCA GROUP
+personio	soccagroup	-	SOCCA GROUP
 personio	sungrow-emea	-	Sungrow Europe
+phenom	careers.cencora.com%2Fus%2Fen	-	Cencora
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	careers.roche.com%2Fus%2Fen	-	Roche
+phenom	jobs.msd.com%2Fus%2Fen	-	MSD
+phenom	workwithus.circlek.com%2Fus%2Fen	US	Circle K
+pinpoint	emergn	-	Emergn
+pinpoint	frasers-group	US	Frasers Group
+pinpoint	scandiweb	-	scandiweb
+pinpoint	scorpiogroup	PH	Scorpio
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	cvonlinelatvia	LV	CV-Online Recruitment
 recruitee	paynexpay	LT	UAB Nexpay
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	careers.inchcape.com	-	Inchcape Digital Limited
+successfactors	careers.rina.org	-	Rina S.p.A.
+successfactors	danfossas	-	Danfoss A/S
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	jobs.ssi-schaefer.com	AT	Fritz Schäfer GmbH & Co. KG
+successfactors	jobsearch	-	Insight Enterprises, Inc.
+successfactors	volkswagenP20	-	Scania
 teamtailor	adven	-	Adven Group
 teamtailor	aico	SE	Pacera
 teamtailor	delfingroup	LV	DelfinGroup
@@ -199,7 +237,7 @@ teamtailor	scoro-1669049295	GB	Scoro
 teamtailor	siaidtmedia	LV	Magebit
 teamtailor	silverspin	-	Silverspin
 teamtailor	tfbank	-	Avarda Group
-teamtailor	vismacc	LV	Visma
+teamtailor	vismacc	-	Visma
 teamtailor	worksterjobs	-	Workster Jobs
 workable	aerones	LV	Aerones
 workable	alex-staff-agency-careers	-	Alex Staff Agency
@@ -211,3 +249,10 @@ workable	goodtime	GR	Goodtime International Entertainment
 workable	kineticsbeauty	LV	Kinetics Nail Systems
 workable	next-job-abroad	-	Next Job Abroad
 workable	norit	NL	NORIT Activated Carbon
+zoho	atlasadvisors.zohorecruit.com	US	atlasadvisors
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	culturevitale.zohorecruit.eu	-	Culture Vitale
+zoho	edmarinternational.zohorecruit.eu	MC	EDMAR International
+zoho	medicalstafftalent.zohorecruit.com	-	Medical Staff Talent
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group
+zoho	yadimen.zohorecruit.eu	-	Yadimen Consulting Limited

@@ -15,10 +15,25 @@ ashby	rain	US	Rain
 ashby	rescale	US	Rescale
 ashby	toogeza	UA	Toogeza
 ashby	vinci	US	Vinci
+bamboohr	casumo	MK	casumo
+bamboohr	emitknowledge	MK	EMIT KNOWLEDGE
+bamboohr	hmd	-	HMD Trucking Inc.
+bamboohr	iwconnect	MK	IWConnect
+bamboohr	panteleon	MK	Panteleon GS
+bamboohr	synergi	MK	Synergi
+bamboohr	tarmac	-	Tarmac.io
+bamboohr	taskforcebpo	MK	Taskforce Bpo
+bamboohr	tbs	-	tbs
+breezy	ittude	GR	ITtude
+breezy	personal-programmer	MK	Personal Programmer
+comeet	crazylabs%2F32.00E	MK	CrazyLabs
+comeet	kaltura%2FE2.00D	IL	Kaltura
+comeet	musegroup%2FFA.001	CY	Muse Group
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
 greenhouse	agency	-	Invisible Agency
-greenhouse	alemnafora	SA	Naphora Games Group
-greenhouse	alpaca	-	Alpaca
+greenhouse	alemnafora	-	Naphora Games Group
+greenhouse	alpaca	JP	Alpaca
 greenhouse	altamiratechnologies	UA	Altamira.ai
 greenhouse	amperon	-	Amperon
 greenhouse	atariinc	-	Atari, Inc.
@@ -26,7 +41,6 @@ greenhouse	benjamin	-	Benjamin
 greenhouse	bidease	-	Bidease
 greenhouse	boomilp	-	Boomi
 greenhouse	bvnk	-	BVNK
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	cloudbeds	-	Cloudbeds
 greenhouse	cloudbedsthirdpartyboard	-	Third-Party Job Posts
@@ -61,7 +75,7 @@ greenhouse	ireland	IE	Liffey Moher and Blarney Inc.
 greenhouse	justmarkets	CY	JustMarkets
 greenhouse	justmarkets_tech	-	JustMarkets Tech
 greenhouse	jwp	-	JWX
-greenhouse	loganpremiumlogistics	-	Logan Premium Logistics
+greenhouse	loganpremiumlogistics	US	Logan Premium Logistics
 greenhouse	lokainc	US	Loka, Inc
 greenhouse	lokajobs	US	Loka® Inc
 greenhouse	microblink	US	Microblink
@@ -80,7 +94,6 @@ greenhouse	polyai	US	PolyAI
 greenhouse	proton	-	Proton
 greenhouse	protonai	US	Proton.ai
 greenhouse	radianarc	-	Radian Arc
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -97,6 +110,9 @@ greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
 greenhouse	wpp	-	WPP
+jazzhr	myinterview	-	myInterview
+jazzhr	scenicglobal	US	scenicglobal
+keka	ultahost	-	UltaHost
 lever	cargo-partner	-	cargo-partner
 lever	Civitta	-	Civitta
 lever	global-cxm	-	Global Commissioning
@@ -124,13 +140,26 @@ manatal	scale-jet	-	ScaleJet
 manatal	the-headhunter	-	The Headhunter
 personio	amberalerteurope	-	AMBER Alert Europe
 personio	benda	-	Benda Motor Europe
-personio	ibec	-	Ibec
 personio	netpresenter	-	Netpresenter
-personio	screeningeagle	SG	Screening Eagle Technologies SA
-personio	soccagroup	HR	SOCCA GROUP
+personio	screeningeagle	-	Screening Eagle Technologies SA
+personio	soccagroup	-	SOCCA GROUP
 personio	sportec-solutions	DE	Sportec Solutions AG
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
+phenom	join.pmicareers.com%2Fgb%2Fen	-	Philip Morris International
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	sennasearch	NL	Sennasearch Recruitment
+successfactors	bournsinc	-	Bourns
+successfactors	careers	-	Associated British Ports P
+successfactors	d-career	RO	DRAEXLMAIER Group
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	kmgrompetr	-	Bausch + Lomb
+successfactors	lidlstiftuP2	-	Lidl
+successfactors	tekasystemP	GR	Teka Systems S.A.
+successfactors	VWAGLPPROD10	-	Volkswagen AG
 teamtailor	appsfactory	-	Appsfactory
 teamtailor	eworgmbh	-	EWOR GmbH
 teamtailor	silverspin	-	Silverspin
@@ -141,3 +170,11 @@ workable	helpsense	-	Helpsense GmbH
 workable	itecor	MK	Itecor
 workable	mellongroup	GR	Mellon Group of Companies
 workable	netcetera	MK	G+D Netcetera
+zoho	agileprosolutions.zohorecruit.com	MK	Agile Pro Solutions
+zoho	balfin.zohorecruit.eu	AL	Balfin Shpk
+zoho	brightermondaygen-kazi.zohorecruit.com	KE	Brightermonday Kenya
+zoho	causewayconnect.zohorecruit.com	MK	Causeway Connect
+zoho	hrfabrika.zohorecruit.eu	RS	hrfabrika
+zoho	maxbet.zohorecruit.eu	BA	Max Bet
+zoho	pxc.zohorecruit.com	MK	PXC North Macedonia
+zoho	tigerres.zohorecruit.eu%2Fcareers	GB	Tiger Resourcing Group

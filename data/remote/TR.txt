@@ -28,12 +28,19 @@ ashby	supabase	US	Supabase
 ashby	vClusterLabs	US	vCluster Labs
 ashby	wetravel	-	WeTravel
 ashby	xds	-	XDS
+bamboohr	bluecloud	IN	Blue Cloud
+breezy	coherence-os-inc	-	Coherence OS
+breezy	pixery	TR	Pixery
+breezy	yiyienglish	-	YiYiEnglish
+comeet	capslock%2F59.001	-	CapsLock
+comeet	utila%2FD9.00F	IL	Utila
 greenhouse	84674th44metrea9999	US	Metrea
 greenhouse	akuity	US	Akuity
-greenhouse	alpaca	-	Alpaca
+greenhouse	alpaca	JP	Alpaca
 greenhouse	amplemarket	US	Amplemarket
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	axios	US	Axios
+greenhouse	canonical	-	Canonical
 greenhouse	consensys	US	Consensys
 greenhouse	customerio	-	Customer.io
 greenhouse	databento	US	Databento
@@ -66,10 +73,14 @@ lever	jetsupport	US	Jet Support Services, Inc.
 lever	lionbridge	-	Lionbridge
 lever	manaycpa.com	TR	Manay CPA
 lever	picus	US	Picus
-lever	swapcard	-	Swapcard
 lever	tsmg	-	TSMG
 lever	weloglobal	-	Welo Global
 personio	gambit	DE	Gambit Consulting GmbH
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	algomarketing	-	Algomarketing®
+pinpoint	jobs-aligntech	-	Align Technology
+pinpoint	magic	PH	Magic, Inc
+pinpoint	surgohealth	-	Surgo Health
 recruitee	aegirmarine	-	AEGIR-Marine
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	kodland	-	Kodland
@@ -77,6 +88,7 @@ recruitee	obilet	TR	Obilet
 recruitee	saga	NL	Saga
 recruitee	tbibank	BG	tbi bank
 recruitee	tgs	-	TransPerfect
+successfactors	vodafone	-	Vodafone Procurement Company S.a.r.l.
 teamtailor	gofluentjobs-1737148459	-	goFLUENT
 teamtailor	ogretmenbulun	TR	ÖğretmenBulun
 teamtailor	ssiamrecruitment-1737448169	-	Ssiam Recruitment
@@ -95,9 +107,9 @@ workable	fairmoney	-	FairMoney
 workable	homa-games	FR	Homa
 workable	intellecthq	-	Intellect
 workable	laba	-	Laba Group
-workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	pulsegames	TR	Pulse Games
 workable	ratehawk	-	RateHawk
 workable	toloka-ai	US	Mindrift
 workable	valutico-2	-	Valutico
 workable	volga-partners	-	Volga Partners
+zoho	zellatech.zohorecruit.com	TR	Zella Technologies, LLC

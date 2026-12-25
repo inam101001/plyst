@@ -2,9 +2,17 @@
 # system	slug	country it mostly hires in	employer
 ashby	salmon-group	PH	Salmon Group
 ashby	sensor-tower	-	Sensor Tower
+bamboohr	transglobe	KZ	Trans Globe
+breezy	a-hiringgroup	US	A Hiring Group
+breezy	vald	-	VALD
+breezy	yiyienglish	-	YiYiEnglish
+greenhouse	okx	-	OKX
+jazzhr	contactlinksolutions	-	ContactLink Solutions
 lever	creatio	-	Creatio
 lever	weloglobal	-	Welo Global
 lever	xsolla	-	Xsolla
+pinpoint	indrive	-	inDrive
+pinpoint	tabby	-	Tabby
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	finbyte	KZ	finbyte GmbH
 teamtailor	gofluentjobs-1737148459	-	goFLUENT
@@ -16,6 +24,7 @@ workable	intellecthq	-	Intellect
 workable	neo-gg	-	Neo Group
 workable	pixelogicmedia	-	Pixelogic Media Partners, LLC
 workable	progressoft	-	ProgressSoft
+workable	renmoney	-	Renmoney
 workable	supportyourapp	-	SupportYourApp
 workable	toloka-ai	US	Mindrift
 workable	volga-partners	-	Volga Partners

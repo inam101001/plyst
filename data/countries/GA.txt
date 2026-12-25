@@ -8,16 +8,18 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	insuco	-	Insuco
+breezy	gozem	-	Gozem
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	catonetworks	-	Cato Networks
 greenhouse	coherentsolutions	MD	Coherent Solutions
+greenhouse	coreweave	US	CoreWeave
 greenhouse	deliveryassociates	-	Delivery Associates
 greenhouse	e2openllc	-	e2open
 greenhouse	edb	-	EDB
-greenhouse	educate	UG	Educate!
 greenhouse	elementbiosciences	US	Element Biosciences
 greenhouse	ennoblecare	US	Ennoble Care
 greenhouse	exeinspa	US	Exein
@@ -39,7 +41,6 @@ greenhouse	opswat	-	OPSWAT
 greenhouse	pawapay	-	PawaPay
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -55,6 +56,25 @@ greenhouse	transformationalhealthnetworkinc	US	Transformational Health Network, 
 greenhouse	webbing	-	Webbing
 greenhouse	welearn	-	WeLearn
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	arcancapital	US	ARCAN Capital
+jazzhr	blanchardequipment	US	Blanchard Equipment Company, Inc
+jazzhr	caringtransitionscareers	US	Caring Transitions
+jazzhr	compasspalliativecare	US	Compass Palliative Care
+jazzhr	credablegroup	KE	credablegroup
+jazzhr	everblue	US	Everblue
+jazzhr	gabletek	US	GABLETEK
+jazzhr	gammaphibeta	-	Gamma Phi Beta
+jazzhr	healthforce	-	Healthforce
+jazzhr	httpsladgovcomjobopenings	US	Ladgov Corporation
+jazzhr	ladder	US	Ladder
+jazzhr	tidalbasin	US	Tidal Basin Holdco, LLC
+jazzhr	universitypartners	US	University Partners
+jazzhr	wyetech	US	Wyetech
+jazzhr	xtscareers	US	Xcellent Technology Solutions
+keka	impronics	IN	IMPRONICS DIGITECH PRIVATE LIMITED
+keka	inoptra	IN	INOPTRA DIGITAL
+keka	skanai	IN	SkanAI
+keka	softmason	IN	Softmason Technologies Inc
 lever	apexaba	US	Apex ABA Therapy
 lever	ircagroup	-	Irca Group
 lever	zartis	IE	Zartis
@@ -62,9 +82,21 @@ manatal	-black-pen-recruitment	-	Black Pen Recruitment
 manatal	assetara-limited	-	Assetara Limited
 manatal	caliberly	AE	Caliberly
 manatal	itproposal	-	Itproposal
+phenom	careers.dhl.com%2Fus%2Fen	-	DHL
+pinpoint	alcanzaclinical	US	Alcanza Clinical Research
+pinpoint	stonegrovellc	GA	Stonegrove Roofing Partners
+pinpoint	sunking	-	Sun King
+pinpoint	wearehuman8	-	Human8
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	careers	-	Associated British Ports P
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.hr-path.com	FR	HR PATH
 teamtailor	dixstone	-	Dixstone
 teamtailor	groupeadf-1729182026	FR	GROUPE ADF
 workable	assala-energy	GA	Assala Energy
 workable	bw-energy	BR	BW Energy
 workable	inautalent	AU	INAUTALENT
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	harrisonconsultingsolutions.zohorecruit.com	US	Harrison Consulting Solutions
+zoho	salvadorcaetano.zohorecruit.eu	PT	salvadorcaetano

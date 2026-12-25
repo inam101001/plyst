@@ -8,11 +8,17 @@ ashby	percona	-	Percona
 ashby	prefect	US	Prefect
 ashby	rescale	US	Rescale
 ashby	vinci	US	Vinci
+bamboohr	artelia	AE	Artelia
+bamboohr	axiosint	-	Axios International
+bamboohr	issgh	-	ISS Group Holdings Limited
+bamboohr	ofti	-	ofti
+breezy	damas-jewellery	-	Damas Jewellery
+breezy	movandi	OM	Movandi
+comeet	kaltura%2FE2.00D	IL	Kaltura
 greenhouse	a3c41b8b71eff8c4	IN	Ivanti
-greenhouse	alemnafora	SA	Naphora Games Group
+greenhouse	alemnafora	-	Naphora Games Group
 greenhouse	astspacemobile	US	AST SpaceMobile
 greenhouse	boomilp	-	Boomi
-greenhouse	canonical	-	Canonical
 greenhouse	canonical_managed_posts	-	Canonical_managed_posts
 greenhouse	caseinpointconsulting	OM	Case in Point Consulting
 greenhouse	catonetworks	-	Cato Networks
@@ -39,7 +45,6 @@ greenhouse	onestream	US	OneStream
 greenhouse	opswat	-	OPSWAT
 greenhouse	pindropsecurity	US	Pindrop
 greenhouse	polyai	US	PolyAI
-greenhouse	referralsuseonly	-	Referral Board
 greenhouse	remotepeople	-	Remote People
 greenhouse	roller	-	ROLLER
 greenhouse	rubix	GB	Rubix
@@ -50,6 +55,12 @@ greenhouse	sourceability	-	Sourceability
 greenhouse	sportygroup	-	Sporty Group
 greenhouse	webbing	-	Webbing
 greenhouse	wirelesslogic	-	Wireless Logic
+jazzhr	pipecaregroup	-	Pipecare Group
+keka	centena	-	Centena
+keka	erhospitality	MU	ER Hospitality
+keka	fenix	-	Skill Up Mena
+keka	protectol	IN	Protectol Health
+keka	snoonu	QA	Snoonu
 lever	ircagroup	-	Irca Group
 lever	lumotive	-	Lumotive
 lever	zartis	IE	Zartis
@@ -81,16 +92,34 @@ manatal	teccodd	AE	TECCODD
 manatal	top-notch-consultancy-2	-	Top Notch Consultancy
 manatal	unitedyouventures	AE	UnitedYou
 manatal	uplift-people-consulting	-	Uplift People Consulting
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.allianz.com%2Fus%2Fen	-	Allianz
+phenom	careers.majidalfuttaim.com%2Fglobal%2Fen	-	Majid Al Futtaim
+phenom	jobs.bureauveritas.com%2Fgb%2Fen	-	Bureau Veritas
+phenom	jobs.thecignagroup.com%2Fus%2Fen	US	Cigna Group
+pinpoint	kempinski	-	Kempinski Hotels
+pinpoint	togethergroup	US	Together Group
+pinpoint	trainingleadersinternational	-	Training Leaders International
+pinpoint	trowers	GB	Trowers & Hamlins
+pinpoint	wearehuman8	-	Human8
 recruitee	hudsonmanpower	-	Hudson Manpower
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	rwg	-	RW Group
+successfactors	acwapowerc	SA	ACWA Power Co. - Saudi listed Joint
+successfactors	C0004534147P	-	Pictet
+successfactors	careers	-	Associated British Ports P
+successfactors	EYHRISPRD1	-	EY Global Services
+successfactors	jobs	-	Aebi Schmidt Group
+successfactors	jobs.enerflex.com	US	Enerflex Ltd
+successfactors	jobs.inspirededu.com	-	Inspired Education Holdings Limited
+successfactors	kmgrompetr	-	Bausch + Lomb
 teamtailor	abdulrauf1-1741255834	-	Burjline Builders
 teamtailor	advantagemedicalstaffing	CA	Advantage Medical Staffing
 teamtailor	millenniumhotelsandresorts	AE	Millennium Hotels and Resorts MEA
 teamtailor	qureosinc	-	Qureos Inc
 teamtailor	qureosltd	AE	Elevon Core
 teamtailor	sacyr	-	SACYR
-workable	apt-resources	AE	Apt Resources
+teamtailor	savillsmiddleeast	EG	Savills Middle East
 workable	bayutdubizzle	AE	Bayut | dubizzle
 workable	cxg	-	CXG
 workable	experts-plus	AE	Experts Plus Recruitment Services
@@ -98,3 +127,29 @@ workable	mullers-solutions-1	SA	Müller`s Solutions
 workable	platinum-list	-	Platinumlist
 workable	progressoft	-	ProgressSoft
 workable	two95-international-inc-3	MY	Two95 International Inc.
+zoho	2coms.zohorecruit.in	IN	2coms
+zoho	afconrecruitltd.zohorecruit.com	NG	ACR Globe
+zoho	ahlibank.zohorecruit.com	OM	ahlibank SAOG
+zoho	ajyal-hr.zohorecruit.com	OM	Ajyal-HR
+zoho	business-umbrella.zohorecruit.com	AE	Business Umbrella
+zoho	careersinternational.zohorecruit.com	AE	careersinternational
+zoho	cfmeoman.zohorecruit.com	OM	Morison Muscat
+zoho	damasec.zohorecruit.eu	-	damasec
+zoho	dmcdubai.zohorecruit.com	AE	Decision Management Consultants LLC
+zoho	doroob.zohorecruit.com	JO	DOROOB HR CONSULTING
+zoho	fortunaskills.zohorecruit.com	-	Fortuna enterprises
+zoho	galfar.zohorecruit.com	OM	Galfar Engg. & Contracting SAOG
+zoho	humanresourcesme.zohorecruit.com	JO	Human Resources M.E.
+zoho	medisolplacements.zohorecruit.in	OM	Medisol Placements Private Limited
+zoho	modernspectrum.zohorecruit.com	OM	Modern Spectrum Projects LLC
+zoho	omanagencies.zohorecruit.com	OM	Wodehouse Ventures
+zoho	restore-talent.zohorecruit.com	AE	Restore Talent Solutions
+zoho	rightadvisors.zohorecruit.in	IN	Right Advisors
+zoho	seagullhr.zohorecruit.in	-	Seagull International HR
+zoho	siscojobs.zohorecruit.com	-	Sisco Jobs
+zoho	soharportandfreezone.zohorecruit.com	OM	SOHAR Port and Freezone
+zoho	talentone.zohorecruit.com	AE	TALENT ONE EMPLOYMENT SERVICES
+zoho	tawzef.zohorecruit.com	EG	Tawzef for Recruitment & HR Consultancy
+zoho	toco.zohorecruit.com	OM	TOCO The Oman Construction Company LLC
+zoho	wallstreetenglish.zohorecruit.com	OM	Wall Street English - Oman
+zoho	weareaugustus.zohorecruit.com	-	weareaugustus

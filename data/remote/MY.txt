@@ -10,7 +10,7 @@ ashby	finch	-	Finch Care
 ashby	gen-digital	-	Gen Digital Inc.
 ashby	grvt	-	GRVT TECHNOLOGIES
 ashby	hawk	-	Hawk
-ashby	hightouch-inc	-	Hightouch
+ashby	hightouch-inc	GB	Hightouch
 ashby	kraken.com	US	Kraken
 ashby	lilt-production	-	LILT (Production)
 ashby	partsbase	US	PartsBase Inc.
@@ -22,6 +22,18 @@ ashby	snowflake	US	Snowflake
 ashby	The%20Agency%20Fund	IN	The Agency Fund
 ashby	uipath	-	UiPath
 ashby	uptimeai	-	UptimeAI
+bamboohr	inovapharma	-	iNova Pharmaceuticals
+bamboohr	sensorflow	MY	SensorFlow
+breezy	beex	SG	BeeX
+breezy	lever-foundation	-	Lever Foundation
+breezy	netpoleon-nssg	-	Netpoleon
+breezy	pulse-id	-	Pulse iD
+breezy	respond-io	-	Respond.io
+breezy	ruvixx	-	Ruvixx
+breezy	sa-global	-	sa.global
+breezy	uvation	-	Uvation
+breezy	vald	-	VALD
+breezy	yiyienglish	-	YiYiEnglish
 greenhouse	akuity	US	Akuity
 greenhouse	bybit	-	Bybit
 greenhouse	globalizationpartners	-	G-P
@@ -31,6 +43,9 @@ greenhouse	purestorage	US	Everpure
 greenhouse	remotepeople	-	Remote People
 greenhouse	tenableinc	US	Tenable, Inc.
 greenhouse	vaynermedia	-	VaynerMedia LLC
+jazzhr	kreatolanguagegroupllc	-	Kreato Global
+jazzhr	sterry	-	STERRY
+jazzhr	valorx	-	Valorx
 lever	ajax	UA	Ajax Systems
 lever	BTSE	TW	BTSE
 lever	coingecko	MY	CoinGecko
@@ -45,12 +60,20 @@ lever	weloglobal	-	Welo Global
 lever	westernacher	-	Westernacher Consulting
 lever	xsolla	-	Xsolla
 personio	holocene-gmbh	-	Holocene
+phenom	careers.abb%2Fus%2Fen	-	ABB
+phenom	careers.snowflake.com%2Fus%2Fen	US	Snowflake
+phenom	careers.zimmerbiomet.com%2Fus%2Fen	US	Zimmer Biomet
+phenom	jobs.gsk.com%2Fus%2Fen	-	GSK
+phenom	jobs.thermofisher.com%2Fglobal%2Fen	-	Thermo Fisher
+pinpoint	spiralyze	-	Spiralyze
 recruitee	career.dbfinancial.ae	-	DB Financial
 recruitee	eworgmbh	-	EWOR GmbH
 recruitee	happytails	NL	Happy Tails
 recruitee	marcusevanscareers	-	Marcus Evans
 recruitee	rebootmonkey	-	RM Staffing B.V.
 recruitee	tgs	-	TransPerfect
+successfactors	careers-inc	-	NTT DATA, Inc.
+teamtailor	adventus	-	Adventus
 teamtailor	davidkennedyrecruitment	-	David Kennedy Recruitment
 teamtailor	gofluentjobs-1737148459	-	goFLUENT
 teamtailor	knaufgroup	-	Knauf Group
@@ -65,7 +88,7 @@ workable	careers-at-sleek	-	Sleek
 workable	chemin	MY	Chemin
 workable	conjointly	MY	Conjointly
 workable	covergo	-	CoverGo
-workable	crewbloom	PH	CrewBloom
+workable	crewbloom	-	CrewBloom
 workable	ebcfinancialgroup	-	EBC Group
 workable	euromonitor	-	Euromonitor
 workable	fuku	-	Fuku
@@ -83,11 +106,9 @@ workable	peoplecert	GR	PEOPLECERT
 workable	prismplus	MY	PRISM+
 workable	reapra-pte-ltd	-	REAPRA PTE. LTD.
 workable	rolling-arrays-consulting	-	Rolling Arrays - Consulting
-workable	seosherpa	-	SEO Sherpa
 workable	shadow-light-studios	-	Shadow Light Studios
 workable	supportyourapp	-	SupportYourApp
-workable	three-trader	CN	ThreeTrader
+workable	three-trader	-	ThreeTrader
 workable	two95-international-inc-3	MY	Two95 International Inc.
 workable	volga-partners	-	Volga Partners
-workable	workmotion	-	WorkMotion
 workable	xcellink	SG	Xcellink Pte Ltd

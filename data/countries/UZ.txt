@@ -1,10 +1,19 @@
 # Made by scripts/make-country-files.ts from ats-scrapers (CC0) and career-ops (MIT).
 # system	slug	country it mostly hires in	employer
+bamboohr	cxm	-	cxm
+bamboohr	piworks	TR	P.I. Works Inc
+bamboohr	transglobe	KZ	Trans Globe
+comeet	mwdn%2F61.005	-	MWDN
 greenhouse	binance	-	Binance
 greenhouse	dexisconsultinggroup	US	Dexis
 greenhouse	ewor	-	EWOR GmbH
 greenhouse	infuse	-	INFUSE
 greenhouse	memx	US	MEMX
+jazzhr	contactlinksolutions	-	ContactLink Solutions
+jazzhr	dsr	UZ	DSR Corporation
+jazzhr	linkedin48	US	LinkedIn
+jazzhr	mrfusion	US	Mr. Fusion
+keka	ultahost	-	UltaHost
 lever	aleph	-	Aleph
 lever	Civitta	-	Civitta
 lever	visioninvest	UZ	Vision Invest
@@ -22,8 +31,23 @@ manatal	pixelchain	-	PixelChain
 manatal	scale-jet	-	ScaleJet
 manatal	summitnext-technologies-sdn-bhd	-	SummitNext Technologies Sdn Bhd
 manatal	telus-international	-	Telus International
+phenom	careers.bcg.com%2Fus%2Fen	-	BCG
+phenom	careers.cisco.com%2Fus%2Fen	-	Cisco
+phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
+phenom	jobs-cee.pwc.com%2Fce%2Fen	-	PwC CEE
 recruitee	rebootmonkey	-	RM Staffing B.V.
+successfactors	acwapowerc	SA	ACWA Power Co. - Saudi listed Joint
+successfactors	beiersdorfP	-	Bang & Olufsen
+successfactors	careers.idemia.com	-	IDEMIA
+successfactors	careers.intrepidtravel.com	-	Intrepid Group
+successfactors	jobs	-	Aebi Schmidt Group
 teamtailor	abdulrauf1-1741255834	-	Burjline Builders
 teamtailor	knaufgroup	-	Knauf Group
 teamtailor	qureosinc	-	Qureos Inc
 workable	cxg	-	CXG
+workable	neo-gg	-	Neo Group
+zoho	be-exec.zohorecruit.eu	RU	Be Exec.Tech DOO
+zoho	be-exec.zohorecruit.eu%2FInternational	UZ	Be Exec.Tech DOO
+zoho	cquail.zohorecruit.com	ZA	Copper Quail
+zoho	experiorasia.zohorecruit.com	HK	Experior Asia
+zoho	teachingnomad.zohorecruit.com	-	Teaching Nomad
