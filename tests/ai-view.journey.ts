@@ -51,7 +51,7 @@ const FOUR: Job[] = [
 ];
 
 /** A profile with these applications and Claude chosen, and the stand-in ready to answer or to hang. */
-function profile(jobs: Job[] = FOUR, mode: "answer" | "refuse" | "hang" = "answer") {
+function profile(jobs: Job[] = FOUR, mode: "answer" | "refuse" | "hang" | "limit" = "answer") {
   const folder = mkdtempSync(join(tmpdir(), "plyst-ai-view-"));
   folders.push(folder);
   keep(folder, { language: "en" });
@@ -318,6 +318,27 @@ test("a rule holds in the next letter: it is in the request, and a company ruled
     await resize(app, page, 480);
     assert.deepEqual(await faults(page), []);
     await shot(page, "writing-ruled-out-narrow");
+  } finally {
+    await app.close();
+  }
+});
+
+// The public decisions page: after the plan's limit plyst sends the AI nothing until the limit resets or the
+// person presses Try again.
+test("a Claude at its limit gets nothing more until Try again, which answers the kept message", only, async () => {
+  const folder = profile(FOUR, "limit");
+  const { app, page } = await start(folder);
+  const reached = en["trouble.limit"].replace("{name}", "Claude");
+  try {
+    await say(page, "Which should I do first?");
+    await page.getByText(reached).waitFor();
+    writeFileSync(join(folder, "mode.txt"), "answer");
+    await say(page, "Are you there?");
+    await until(() => records(folder, "message").filter((m) => m.state === "failed").length === 2);
+    assert.equal(jobsAsked(folder).length, 1);
+    await page.getByRole("button", { name: en["chat.again"], exact: true }).first().click();
+    await page.locator(".reply", { hasText: "Halden Rail closes first." }).first().waitFor();
+    assert.equal(jobsAsked(folder).length, 2);
   } finally {
     await app.close();
   }

@@ -57,10 +57,11 @@ export function openWork(options: {
     send: (o) => workshop.send(text(o.text), text(o.job)),
     stop: () => workshop.stop(),
     retry: (o) => {
-      // Try again on a refused message ends a pause only where the paused AI is the one now asked.
-      const refused = open().get(text(o.id));
+      // Try again on a refused or limited message ends the pause or wait, only where that AI is the one now asked.
+      const failed = open().get(text(o.id));
       const { main } = options.ai().choice();
-      if (refused?.kind === "message" && refused.fields.trouble === "refused" && refused.fields.ai === main) options.ai().resume(main as AiId);
+      const held = failed?.kind === "message" && (failed.fields.trouble === "refused" || failed.fields.trouble === "limit");
+      if (held && failed.fields.ai === main) options.ai().resume(main as AiId);
       workshop.retry(text(o.id));
     },
     correct: (o) => workshop.correct(text(o.text)),
