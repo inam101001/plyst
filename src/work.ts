@@ -70,7 +70,7 @@ export function request(entries: Entry[], message: Message, language: string, to
         company: job.company, title: job.title, place: job.place, closes: job.closes, sent: job.sent,
         state: state(job), notes: job.notes, ad: job.ad.slice(0, AD),
       },
-      applications: jobs.map((one) => ({ company: one.company, title: one.title, state: state(one) })),
+      applications: jobs.map((one) => ({ company: one.company, title: one.title, closes: one.closes, sent: one.sent, state: state(one) })),
       conversation: said.map((one) => ({ from: one.from === "person" ? "person" : "plyst", text: one.text })),
       message: message.text,
     }),

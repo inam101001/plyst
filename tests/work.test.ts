@@ -143,6 +143,19 @@ test("the person's rules go with the next request, and a company one shuts that 
   assert.equal(shutsOut("Halden Railway"), false);
 });
 
+// A real answer said it saw no closing date when asked which application to do first.
+test("a message about no one application carries each one's closing and sent date", () => {
+  const { store } = data();
+  store.add("job", { company: "Velder Bikes", title: "Design researcher", place: "Hamburg", added: "2027-01-02", sent: "2027-01-04" });
+  const { workshop, asked } = plyst(store);
+  workshop.send("Which should I do first?");
+  const { applications } = JSON.parse(asked[0]!.job.input) as { applications: { company: string; closes: string; sent: string }[] };
+  assert.deepEqual(applications.map((one) => [one.company, one.closes, one.sent]).sort(), [
+    ["Halden Rail", "2027-01-08", ""],
+    ["Velder Bikes", "", "2027-01-04"],
+  ]);
+});
+
 // Text from an ad can never press a button or add a rule.
 test("what an ad says and what the AI answers are only words: no rule is added and no job is marked", async () => {
   const { store, job } = data();
