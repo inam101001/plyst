@@ -1,6 +1,6 @@
 // Public job services whose rules let a program read them. Each is named as it asks.
 import { wantedOf } from "../shared/search.ts";
-import { otherNames, searched } from "../shared/titles.ts";
+import { COUNTRY_LANGUAGES, otherNames, searched, titleWords } from "../shared/titles.ts";
 import { EURES_COUNTRIES } from "../shared/countries.ts";
 import type { Choice, Places } from "../shared/search.ts";
 import type { Raw } from "./job.ts";
@@ -71,6 +71,36 @@ const euresCode = (code: string) => (code === "GR" ? "el" : code.toLowerCase());
 const countryCode = (eures: string) => (eures === "EL" ? "GR" : eures);
 
 const EURES_PAGES = 20;
+const EURES_PER_PAGE = 50;
+
+/**
+ * German ads that welcome English name it in German. Asked anywhere in the ad beside the title's words,
+ * it reaches such ads among those older than the newest ones the title alone brings. EURES finds more
+ * ads where German is not needed for this word than for "Englischkenntnisse" or "English".
+ */
+const ENGLISH_IN_GERMAN = "Englisch";
+// B2, the level judge.ts takes an ad to ask for when it names none: below it such ads are hidden.
+const ENOUGH_GERMAN = 4;
+
+/**
+ * EURES gives many ads' words with the line breaks lost: "von Vorteil- Gute Deutschkenntnisse". Read
+ * so, one point's "a plus" falls on the next. "Deutsch- ODER Englisch" is one point.
+ */
+const withBreaks = (words: string | undefined) => words?.replace(/(?<=[^\s-])(?:- (?!(?:ODER|UND)\b)(?=\p{Lu})|\s?[*✅]\s?(?=\p{Lu}))/gu, "<br>• ");
+
+/** The chosen countries whose ads to ask for English: none unless the person says they speak little German. */
+function littleGerman(choice: Choice, countries: string[]): string[] {
+  const spoken = choice.languages ?? [];
+  if (!spoken.length || spoken.some((one) => one.code === "de" && one.level >= ENOUGH_GERMAN)) return [];
+  return countries.filter((code) => COUNTRY_LANGUAGES[code]?.[0] === "de");
+}
+
+/** The words each title question asks for. Names with the same words are one question. */
+function titleQuestions(choice: Choice): string[][] {
+  if (choice.anyTitle || !choice.titles.length) return [[]];
+  const asked = queries(choice).map(titleWords).filter((words) => words.length);
+  return [...new Map(asked.map((words) => [words.join(" ").toLowerCase(), words])).values()];
+}
 
 /**
  * In six of seven long searches EURES answered 400 to one request among identical ones it accepted,
@@ -96,38 +126,52 @@ const eures: Service = {
     const answer = await passing(() => json<{ preferredLanguage?: string; jvProfiles?: Record<string, { description?: string }> }>(
       net, `https://europa.eu/eures/api/jv-searchengine/public/jv/id/${encodeURIComponent(id)}?requestLang=en`));
     const profiles = answer.jvProfiles ?? {};
-    return (profiles[answer.preferredLanguage ?? ""] ?? Object.values(profiles)[0])?.description ?? null;
+    return withBreaks((profiles[answer.preferredLanguage ?? ""] ?? Object.values(profiles)[0])?.description) ?? null;
   },
   async *read(net, choice, after) {
-    type Vacancy = { id: string; title: string; creationDate?: number; employer?: { name?: string }; locationMap?: Record<string, unknown> };
-    const locationCodes = chosen(choice.countries, EURES_COUNTRIES).map(euresCode);
-    const scopeOf = (keyword: string) => `eures|${locationCodes}|${keyword}`;
-    for (const keyword of from(queries(choice), after, scopeOf)) {
-      const scope = scopeOf(keyword);
-      for (let page = 1; ; page++) {
-        const answer = await passing(() => json<{ numberRecords: number; jvs: unknown }>(net, "https://europa.eu/eures/api/jv-searchengine/public/jv-search/search", {
-          method: "POST",
-          headers: { "content-type": "application/json", accept: "application/json" },
-          body: JSON.stringify({
-            resultsPerPage: 50, page, sortSearch: "MOST_RECENT", locationCodes, requestLanguage: "en", sessionId: "plyst",
-            keywords: keyword ? [{ keyword, specificSearchCode: "EVERYWHERE" }] : [],
-            publicationPeriod: null, occupationUris: [], skillUris: [], requiredExperienceCodes: [], positionScheduleCodes: [], sectorCodes: [],
-            educationAndQualificationLevelCodes: [], positionOfferingCodes: [], euresFlagCodes: [], otherBenefitsCodes: [], requiredLanguages: [], minNumberPost: null,
-          }),
-        }));
-        const vacancies = list<Vacancy>(answer.jvs);
-        const jobs = vacancies.map((vacancy): Raw => {
-          const countries = Object.keys(vacancy.locationMap ?? {}).map(countryCode);
-          return {
-            id: vacancy.id, title: vacancy.title, company: vacancy.employer?.name,
-            url: `https://europa.eu/eures/portal/jv-se/jv-details/${encodeURIComponent(vacancy.id)}?lang=en`,
-            places: countries, countries, mode: "onsite", posted: day(vacancy.creationDate ?? NaN),
-          };
-        });
-        const last = vacancies.length < 50 || page * 50 >= answer.numberRecords;
-        const end = last ? "all" : page === EURES_PAGES ? "newest" : undefined;
-        yield { scope, jobs, end };
-        if (end) break;
+    type Vacancy = { id: string; title: string; description?: string; creationDate?: number; employer?: { name?: string }; locationMap?: Record<string, unknown> };
+    const everywhere = chosen(choice.countries, EURES_COUNTRIES);
+    const little = littleGerman(choice, everywhere);
+    const scopeOf = (words: string[]) => `eures|${everywhere.map(euresCode)}|title|${words.join(" ")}`;
+    // A search that ran out of time after a title's second question goes on after that title.
+    for (const words of from(titleQuestions(choice), after?.replace(/\|english$/, ""), scopeOf)) {
+      // EURES joins the keywords with "and".
+      const title = words.map((keyword) => ({ keyword, specificSearchCode: "TITLE" }));
+      const asks = [{ scope: scopeOf(words), countries: everywhere, keywords: title }];
+      if (little.length && words.length) {
+        asks.push({ scope: `${scopeOf(words)}|english`, countries: little, keywords: [...title, { keyword: ENGLISH_IN_GERMAN, specificSearchCode: "EVERYWHERE" }] });
+      }
+      let unread = false;
+      for (const { scope, countries: asked, keywords } of asks) {
+        for (let page = 1; ; page++) {
+          const answer = await passing(() => json<{ numberRecords: number; jvs: unknown }>(net, "https://europa.eu/eures/api/jv-searchengine/public/jv-search/search", {
+            method: "POST",
+            headers: { "content-type": "application/json", accept: "application/json" },
+            body: JSON.stringify({
+              resultsPerPage: EURES_PER_PAGE, page, sortSearch: "MOST_RECENT", locationCodes: asked.map(euresCode), requestLanguage: "en", sessionId: "plyst", keywords,
+              publicationPeriod: null, occupationUris: [], skillUris: [], requiredExperienceCodes: [], positionScheduleCodes: [], sectorCodes: [],
+              educationAndQualificationLevelCodes: [], positionOfferingCodes: [], euresFlagCodes: [], otherBenefitsCodes: [], requiredLanguages: [], minNumberPost: null,
+            }),
+          }));
+          const vacancies = list<Vacancy>(answer.jvs);
+          const jobs = vacancies.map((vacancy): Raw => {
+            const countries = Object.keys(vacancy.locationMap ?? {}).map(countryCode);
+            return {
+              id: vacancy.id, title: vacancy.title, company: vacancy.employer?.name, ad: withBreaks(vacancy.description),
+              url: `https://europa.eu/eures/portal/jv-se/jv-details/${encodeURIComponent(vacancy.id)}?lang=en`,
+              places: countries, countries, mode: "onsite", posted: day(vacancy.creationDate ?? NaN),
+            };
+          });
+          const last = vacancies.length < EURES_PER_PAGE || page * EURES_PER_PAGE >= answer.numberRecords;
+          const end = last ? "all" : page === EURES_PAGES ? "newest" : undefined;
+          yield { scope, jobs, end };
+          if (end) {
+            unread = end === "newest";
+            break;
+          }
+        }
+        // Where the title's own answer was read to its end, it already holds every ad that names English.
+        if (!unread) break;
       }
     }
   },

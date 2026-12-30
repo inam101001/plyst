@@ -1,7 +1,7 @@
 // Intent (the ask for job sources): plyst searches only where, and for what, the person chose; says
 // when an ad names no country; shows one job once and marks a gone one closed; names each source;
 // never reads LinkedIn, Indeed, StepStone or Xing; and a source that is down never stops the others.
-import { titleMatcher } from "../src/shared/titles.ts";
+import { otherNames, titleMatcher } from "../src/shared/titles.ts";
 import assert from "node:assert/strict";
 import { createServer, request } from "node:http";
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -17,6 +17,7 @@ import { Lister } from "../src/jobs/lister.ts";
 import { listed as judged } from "../src/jobs/list.ts";
 import { BlockedError, Net, transport } from "../src/jobs/net.ts";
 import { readCities, whereIs } from "../src/jobs/places.ts";
+import { SERVICES } from "../src/jobs/public.ts";
 import { search } from "../src/jobs/search.ts";
 import { detect, system } from "../src/jobs/systems.ts";
 import { CODES, countryName } from "../src/shared/countries.ts";
@@ -783,4 +784,91 @@ test("a reason pressed while the list is still being made is asked for again", a
   await slow;
   assert.equal(second.listing, true);
   list.close();
+});
+
+// Intent (the ask for many good jobs in Germany, above all ones where English is enough): EURES is asked
+// for the jobs searched for, not for any ad that mentions a word of them; its ads' words are read for the
+// language; and a person who speaks little German also reaches ads that name English.
+type Keyword = { keyword: string; specificSearchCode: string };
+type Question = { locationCodes: string[]; keywords: Keyword[] };
+const questions = (asked: { ask: { body?: string } }[]) => asked.map((one) => JSON.parse(one.ask.body!) as Question);
+const inTitle = (...words: string[]) => words.map((keyword) => ({ keyword, specificSearchCode: "TITLE" }));
+const namingEnglish = { keyword: "Englisch", specificSearchCode: "EVERYWHERE" };
+const service = SERVICES.find((one) => one.id === "eures")!;
+/** A choice whose titles are asked under no other name. */
+const onlyTyped = (countries: string[], titles: string[], more: Partial<Choice> = {}) =>
+  choose({ onSite: true, countries, titles, names: Object.fromEntries(titles.map((title) => [title, { add: [], drop: otherNames(title, ["de", "fr"]) }])), anyTitle: false, ...more });
+/** An answer of a question with this many ads, as full a page as that gives. */
+const answerOf = (numberRecords: number) => JSON.stringify({ numberRecords, jvs: Array.from({ length: Math.min(numberRecords, 50) }, () => eures().jvs[0]) });
+
+/** Reads every question of a choice. `ads` says how many ads EURES has for one. */
+async function everyQuestion(choice: Choice, ads: (question: Question) => number = () => 4): Promise<Question[]> {
+  const { net, asked } = recorded((_url) => undefined);
+  const answering = new Net(async (url, ask) => {
+    await net.get(url, ask);
+    const body = answerOf(ads(JSON.parse(ask.body!) as Question));
+    return { status: 200, headers: {}, body, bytes: 1 };
+  }, async () => {});
+  for await (const _page of service.read(answering, choice)) void _page;
+  return questions(asked);
+}
+
+test("EURES is asked for the words of each of a title's names in the ad's title", async () => {
+  const asked = await everyQuestion(choose({ onSite: true, countries: ["IE"], titles: ["nurse"], anyTitle: false }));
+  assert.deepEqual(asked.map((one) => one.keywords), [inTitle("nurse"), inTitle("Registered", "Nurse"), inTitle("Staff", "Nurse")]);
+});
+
+test("a name's joining words and its \"(m/w/d)\" are not asked for, and a hyphen stays", async () => {
+  const names = { Gleisbauer: { add: ["Head of E-Commerce (m/w/d)"], drop: otherNames("Gleisbauer", ["de"]) } };
+  const asked = await everyQuestion(choose({ onSite: true, countries: ["DE"], titles: ["Gleisbauer"], names, anyTitle: false }));
+  assert.deepEqual(asked.map((one) => one.keywords), [inTitle("Gleisbauer"), inTitle("Head", "E-Commerce")]);
+});
+
+test("the words of a EURES ad say whether it needs German", async () => {
+  const cache = newCache();
+  const choice = choose({ onSite: true, countries: ["DE"], titles: ["Lagermitarbeiter"], anyTitle: false });
+  const { net } = recorded((url) => (url.includes("europa.eu") ? { body: fixture("eures-words.json") } : undefined));
+  await search({ choice, follows: [], net, files: noFiles, cache });
+  const rows = listed(cache.all(), choice).filter((job) => job.credits.some((credit) => credit.name === "EURES"));
+  assert.deepEqual(rows.map((job) => [job.company, job.asks?.need]), [
+    ["conceptas GmbH", "not-needed"],
+    // Its words lost their line breaks: the "von Vorteil" before the demand belongs to another point.
+    ["SYNERGIE Personal Deutschland GmbH Bruchsal", "must"],
+    ["hebUP GmbH", "must"],
+  ]);
+});
+
+test("for a person who speaks little German, a title with more ads than plyst reads is asked again for ads naming English", async () => {
+  const little = onlyTyped(["DE", "FR"], ["Gleisbauer"], { languages: [{ code: "en", level: 5 }, { code: "de", level: 2 }] });
+  const many = (question: Question) => (question.keywords.length === 1 ? 5000 : 4);
+  const asked = await everyQuestion(little, many);
+  // The newest 1,000 by title, then the ads of the German-speaking country that name English.
+  assert.equal(asked.length, 21);
+  assert.deepEqual([asked[20]!.locationCodes, asked[20]!.keywords], [["de"], [...inTitle("Gleisbauer"), namingEnglish]]);
+  const again = (all: Question[]) => all.filter((one) => one.keywords.length > 1).length;
+  // Every ad of the title was read, so the second question could add none.
+  assert.equal(again(await everyQuestion(little)), 0);
+  assert.equal(again(await everyQuestion({ ...little, languages: [{ code: "de", level: 4 }] }, many)), 0);
+  // Who has not said which languages they speak is not taken to speak little German.
+  assert.equal(again(await everyQuestion({ ...little, languages: [] }, many)), 0);
+});
+
+test("a search cut off after a title's question for English goes on with the next title", async () => {
+  const cache = newCache();
+  const choice = onlyTyped(["DE"], ["Gleisbauer", "Vermessungsingenieur"], { languages: [{ code: "en", level: 5 }] });
+  const night = async () => {
+    const sent: Question[] = [];
+    const counted = new Net(async (url, ask) => {
+      if (!url.includes("europa.eu")) return { status: 404, headers: {}, body: "", bytes: 0 };
+      const question = JSON.parse(ask.body!) as Question;
+      sent.push(question);
+      // The title has more ads than plyst reads; its question for English is read to the end at once.
+      return { status: 200, headers: {}, body: answerOf(question.keywords.length === 1 ? 5000 : 4), bytes: 1 };
+    }, async () => {});
+    // Twenty pages of the title and one of its second question fit into the time.
+    await search({ choice, follows: [], net: counted, files: noFiles, cache, budgetMs: 20_500, now: () => sent.length * 1000 });
+    return sent[0]!.keywords[0]!.keyword;
+  };
+  assert.equal(await night(), "Gleisbauer");
+  assert.equal(await night(), "Vermessungsingenieur");
 });

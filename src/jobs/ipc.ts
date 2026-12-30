@@ -118,8 +118,9 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     if (running || missing(chosen).length) return;
     const stop = new AbortController();
     const follows: Employer[] = records<Follow>("follow").map(({ system, slug, name }) => ({ system, slug, name, country: null }));
+    // The search asks more for a person who speaks little German, so it gets the profile's languages too.
     const done = search({
-      choice: chosen, follows, net, files, cache: ads(), stop: stop.signal,
+      choice: { ...chosen, languages: judgedBy(chosen).languages }, follows, net, files, cache: ads(), stop: stop.signal,
       onProgress: (now) => {
         report = now;
         list.saved();
