@@ -1,8 +1,9 @@
 // Has an AI write the CV and letter of each made-up person in tests/fixtures/writing/letters.ts, through
 // plyst's own request, and puts every sentence beside the facts it names. Someone then reads each file
 // and counts what the facts do not say; a release waits until that count is zero for Claude. A word for
-// how well, such as skilled or proficient, a skill placed at a job and a course said to be completed
-// count when no fact gives them.
+// how well, such as skilled or proficient, a skill placed at a job, and a course, training or school level
+// said to be completed count when no fact gives them. Saying that the person holds a degree, diploma or
+// certificate a fact names does not count, unless the fact shows the studies still go on.
 // It spends the plan of whoever runs it: one write per person and AI.
 //   npx electron scripts/test-letters.ts --out <folder> --ai claude,google [--only 1,2]
 // The AIs are the ones plyst is signed in to in --user-data-dir, or a company's program on this computer.
