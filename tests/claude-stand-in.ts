@@ -1,7 +1,6 @@
 // A scripted program in Claude Code's place for the journeys, answering the way the real one prints.
 // `mode.txt` in its folder says what a job does: "answer", "refuse" the account, or "hang" until it is
-// ended. Every job is
-// written to `jobs.jsonl` with the ids of its processes.
+// ended. Every job is written to `jobs.jsonl` with the ids of its processes.
 import { spawn } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
