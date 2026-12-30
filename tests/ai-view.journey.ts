@@ -155,6 +155,31 @@ test("a card shows the ad's words and the AI's reply as words only, and the coun
   }
 });
 
+// The approved views: no word is cut off, however long an employer's name is.
+test("a long employer name is shown whole on the card, in the lists and over its conversation", only, async () => {
+  const long = "Norddeutsche Gesellschaft für Verkehrsforschung und Fahrgastinformation mbH & Co. KG";
+  const folder = profile([[long, "Researcher", { closes: day(3) }]]);
+  const { app, page } = await start(folder);
+  try {
+    for (const width of [1184, 480]) {
+      await resize(app, page, width);
+      assert.deepEqual(await faults(page), [], `the card, ${width} wide`);
+    }
+    await resize(app, page, 1184);
+    await press(page, "alljobs");
+    assert.deepEqual(await faults(page), [], "All jobs");
+    await press(page, "alljobs");
+    await page.locator('.card [data-act^="chat:"]').click();
+    await page.locator(".card.talk").waitFor();
+    assert.deepEqual(await faults(page), [], "the conversation");
+    for (const name of await page.locator(".list .title, .card.talk .of").all()) {
+      assert.ok(await name.evaluate((e) => e.scrollWidth <= e.clientWidth), "a name ends in dots");
+    }
+  } finally {
+    await app.close();
+  }
+});
+
 // Closing the app during work loses no message, and the work goes on once.
 test("plyst closed during work ends the program, and after the next start the message is answered once", only, async () => {
   const folder = profile(FOUR, "hang");

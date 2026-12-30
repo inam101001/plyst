@@ -261,7 +261,7 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 .card { width: var(--card); max-width: 100%; min-height: 0; flex: 0 1 auto; display: flex; flex-direction: column; container-type: inline-size; background: var(--b2); border: 1px solid var(--l1); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 24px 48px -24px rgba(0, 0, 0, .6); }
 .card > header { flex: none; display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; padding: 14px 12px 0 20px; min-width: 0; }
 .badge { flex: none; padding: 3px 8px; border-radius: 6px; background: var(--ad); color: var(--at); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; }
-.job-link { min-height: 24px; border-radius: 3px; font: 400 11px/1.4 var(--fixed); color: var(--f1); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.job-link { min-height: 24px; border-radius: 3px; font: 400 11px/1.4 var(--fixed); color: var(--f1); text-decoration: underline; text-underline-offset: 3px; min-width: 0; overflow-wrap: anywhere; text-align: start; }
 .by { font: 400 11px/1.4 var(--fixed); color: var(--f3); white-space: nowrap; }
 .tools { display: flex; margin-inline-start: auto; }
 .card h1 { flex: none; padding: 10px 20px 0; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; text-wrap: pretty; }
@@ -318,7 +318,7 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 .card > .body:last-child { border-bottom: 0; }
 .talk > .add { margin-bottom: 16px; }
 .record .state { padding: 6px 20px 0; color: var(--f3); font-size: 12.5px; }
-.of { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.of { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
 .steps-done li { display: flex; gap: 10px; font-size: 13px; }
 .steps-done time { flex: none; color: var(--f3); font: 400 11px/19px var(--fixed); }
 .put, .answered { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 12.5px; }
@@ -358,7 +358,7 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 .list p.row { grid-template-columns: 12px minmax(0, 1fr); }
 .list button.row:hover, .list .row.on { background: var(--b3); }
 .row .key { font: 400 11px/1 var(--fixed); color: var(--f3); white-space: nowrap; }
-.row .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .title { overflow-wrap: anywhere; }
 .row.on .title { color: var(--f1); }
 .row .key:empty { display: none; }
 .row .key:empty + .title { grid-column: 2 / -1; }
