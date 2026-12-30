@@ -10,8 +10,10 @@ export type Ask = {
   timeoutMs?: number;
   /** A refusal ends it: the request is not sent a second time. */
   once?: boolean;
+  /** The answer is not text: it is given as `data`, as received. */
+  binary?: boolean;
 };
-export type Reply = { status: number; headers: Record<string, string>; body: string; bytes: number };
+export type Reply = { status: number; headers: Record<string, string>; body: string; bytes: number; data?: Uint8Array };
 export type Transport = (url: string, ask: Ask) => Promise<Reply>;
 
 /**
@@ -48,6 +50,8 @@ const SPACING: Record<string, number> = {
   // It states no limit. One call is made for each name searched, up to nine for a title, so twenty titles
   // take up to fifteen of a search's thirty minutes, beside the other sources.
   "stellenonline.de": 5_000,
+  // Parts of the job file come from a store made to serve files, a few at a time.
+  "stapply.ai": 0,
 };
 const DEFAULT_SPACING = 200;
 
@@ -106,7 +110,8 @@ export const transport = (send: typeof request = request, most = MOST_UNPACKED):
             if (encoding === "gzip") raw = gunzipSync(raw, limit);
             else if (encoding === "br") raw = brotliDecompressSync(raw, limit);
             else if (encoding === "deflate") raw = inflateSync(raw, limit);
-            resolve({ status: statusCode, headers: headers as Record<string, string>, body: raw.toString("utf8"), bytes: size });
+            const head = { status: statusCode, headers: headers as Record<string, string>, bytes: size };
+            resolve(ask.binary ? { ...head, body: "", data: raw } : { ...head, body: raw.toString("utf8") });
           } catch (error) {
             reject(error);
           }
@@ -163,7 +168,8 @@ export class Net {
   }
 
   slow(url: string, ms: number): void {
-    this.#slow.set(provider(url), ms);
+    const who = provider(url);
+    this.#slow.set(who, Math.max(ms, this.#slow.get(who) ?? 0));
   }
 
   async get(url: string, ask: Ask = {}): Promise<Reply> {

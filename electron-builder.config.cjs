@@ -11,6 +11,7 @@ const SHIPPED = [
   "ajv",
   "fast-deep-equal",
   "fast-uri",
+  "hyparquet",
   "json-schema-traverse",
   "openai",
   "partial-json",

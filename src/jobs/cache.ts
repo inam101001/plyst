@@ -69,6 +69,31 @@ export class Cache {
     }
   }
 
+  /**
+   * Marks closed the ads of this system that the job file listed before and no longer does.
+   * `within` says which ads this look at the file could have held.
+   */
+  closeUnlisted(source: string, listed: Set<string>, within: (job: Job, origin: string) => boolean): void {
+    const close = this.#db.prepare("UPDATE jobs SET closed = 1 WHERE source = ? AND id = ?");
+    for (const row of this.#db.prepare("SELECT id, origin, data FROM jobs WHERE source = ? AND closed = 0").all(source)) {
+      if (!listed.has(row.id as string) && within(JSON.parse(row.data as string) as Job, row.origin as string)) close.run(source, row.id as string);
+    }
+  }
+
+  /** The origins of the open ads that are wanted. */
+  openOrigins(wanted: (job: Job) => boolean): Set<string> {
+    const found = new Set<string>();
+    for (const row of this.#db.prepare("SELECT origin, data FROM jobs WHERE closed = 0").all()) {
+      if (!found.has(row.origin as string) && wanted(JSON.parse(row.data as string) as Job)) found.add(row.origin as string);
+    }
+    return found;
+  }
+
+  /** Marks one ad closed, as when its page is gone. */
+  closeAd(source: string, id: string): void {
+    this.#db.prepare("UPDATE jobs SET closed = 1 WHERE source = ? AND id = ?").run(source, id);
+  }
+
   /** The ads of this origin whose words were read by these rules. */
   readIds(origin: string, rules: number): Set<string> {
     const rows = this.#db.prepare("SELECT id FROM jobs WHERE origin = ? AND data ->> '$.reading.v' = ?").all(origin, rules);

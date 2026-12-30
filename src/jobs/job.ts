@@ -39,6 +39,8 @@ export type Job = {
   posted: string | null;
   /** What the ad's words ask for. */
   reading?: Reading;
+  /** Found in the job file, not in an answer of the employer's own system. */
+  filed?: boolean;
 };
 
 export type Marks = { placeUnclear: boolean; countryUnclear: boolean; notFromHome: boolean };
