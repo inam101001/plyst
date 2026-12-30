@@ -525,6 +525,7 @@ export const en = {
   "find.posted": "Posted {date}",
   "find.employerIn": "Employer hires mostly in {country}",
   "find.ownPage": "From the employer’s own job page ({name}).",
+  "find.from.stellenonline": "Source: stellenonline.de, without the full ad.",
   "find.link": "Keep an ad by its link",
   "find.linkHint": "Paste the address of a job ad",
   "find.unreadLink": "Saved as a link. plyst did not read this page.",

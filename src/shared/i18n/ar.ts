@@ -514,6 +514,7 @@ export const ar: Catalogue = {
   "find.posted": "نُشرت في {date}",
   "find.employerIn": "يوظّف صاحب العمل غالبًا في: {country}",
   "find.ownPage": "من صفحة الوظائف الخاصة بصاحب العمل ({name}).",
+  "find.from.stellenonline": "المصدر: stellenonline.de، من دون نص الإعلان الكامل.",
   "find.link": "احتفظ بإعلان عبر رابطه",
   "find.linkHint": "الصق عنوان إعلان وظيفة",
   "find.unreadLink": "حُفظ كرابط. لم يقرأ plyst هذه الصفحة.",

@@ -330,7 +330,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
           (year === new Date().getFullYear() ? say.dayAndMonth : say.dayMonthAndYear)({ year, month, day });
         const rows = answer!.results.map((job) => {
           const credits = job.credits.map((credit) => make("span", "",
-            open(credit.own ? t("find.ownPage", { name: credit.name }) : credit.credit, credit.link, `credit:${job.url}:${credit.name}`)));
+            open(credit.own ? t("find.ownPage", { name: credit.name }) : credit.key ? t(credit.key) : credit.credit, credit.link, `credit:${job.url}:${credit.name}`)));
           const posted = /^(\d{4})-(\d\d)-(\d\d)/.exec(job.posted ?? "");
           return classed(make("li", "",
             open(job.title, job.url, `job:${job.url}`),
@@ -367,7 +367,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
         chip(one.name, `unfollow:${one.id}`, () => void act("unfollow", one.id)))), "chips")]);
       sources.draw(answer.sources, () => [
         make("h2", t("find.sources")),
-        ...answer!.sources.map((source) => make("p", "", open(source.credit, source.link, `source:${source.name}`))),
+        ...answer!.sources.map((source) => make("p", "", open(source.key ? t(source.key) : source.credit, source.link, `source:${source.name}`))),
         make("p", t("find.lists")),
       ]);
     };

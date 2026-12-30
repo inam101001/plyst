@@ -514,6 +514,7 @@ export const id: Catalogue = {
   "find.posted": "Diposting {date}",
   "find.employerIn": "Pemberi kerja paling banyak merekrut di {country}",
   "find.ownPage": "Dari halaman karier pemberi kerja ({name}).",
+  "find.from.stellenonline": "Sumber: stellenonline.de, tanpa iklan lengkap.",
   "find.link": "Simpan lowongan lewat tautannya",
   "find.linkHint": "Tempel alamat iklan lowongan",
   "find.unreadLink": "Disimpan sebagai tautan. plyst tidak membaca halaman ini.",

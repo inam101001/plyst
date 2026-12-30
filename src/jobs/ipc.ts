@@ -14,7 +14,7 @@ import type { Listed } from "./list.ts";
 import type { ListAsk, ListReply } from "./list-worker.ts";
 import { Lister } from "./lister.ts";
 import { Net } from "./net.ts";
-import { SERVICES } from "./public.ts";
+import { type Service, SERVICES } from "./public.ts";
 import { keyOf, type Report, search } from "./search.ts";
 import { detect, guess, system } from "./systems.ts";
 
@@ -31,7 +31,7 @@ export type SearchAnswer = {
   report: Report | null;
   results: Listed[];
   /** The public job services, each as it asks to be named. */
-  sources: { name: string; credit: string; link: string }[];
+  sources: { name: string; credit: string; key?: Service["key"]; link: string }[];
   /** How many there are; `results` holds the first of them. */
   total: number;
   /** The list is still being made; ask again for it. */
@@ -40,7 +40,7 @@ export type SearchAnswer = {
   problem: SearchProblem | (string & {}) | null;
 };
 
-const SOURCES = SERVICES.map(({ name, credit, link }) => ({ name, credit, link }));
+const SOURCES = SERVICES.map(({ name, credit, key, link }) => ({ name, credit, key, link }));
 
 export function openSearch(windows: () => BrowserWindow[], opened: (writing: boolean) => Store | undefined) {
   const store = (writing: boolean) => {

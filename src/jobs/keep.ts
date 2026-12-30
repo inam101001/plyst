@@ -26,8 +26,8 @@ function source(ad: Ad) {
 async function fromSource(net: Net, ad: Ad): Promise<string | null> {
   const service = SERVICES.find((one) => ad.origin === one.id || ad.origin?.startsWith(`${one.id}|`));
   if (service?.ad && ad.id) return service.ad(net, ad.id);
-  // Job Bank is read through its feed alone, which carries no words of the ad.
-  if (service?.id === "jobbank") return null;
+  // Job Bank and stellenonline.de are read through one answer alone, which carries no words of the ad.
+  if (service?.wordless) return null;
   const from = source(ad);
   if (from?.feed.ad && from.id) return from.feed.ad(net, from.slug, { id: from.id, url: ad.url });
   if (from && !from.feed.adInPage) {

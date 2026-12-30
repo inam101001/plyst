@@ -119,7 +119,7 @@ test("a public service is asked only for a country it covers, and for that count
     return asked;
   };
   const germany = await asks(["DE"]);
-  assert.deepEqual(hosts(germany), ["europa.eu"]);
+  assert.deepEqual(hosts(germany), ["europa.eu", "www.stellenonline.de"]);
   assert.deepEqual(JSON.parse(germany[0]!.ask.body!).locationCodes, ["de"]);
   assert.deepEqual(hosts(await asks(["TW"])), ["free.taiwanjobs.gov.tw"]);
   assert.deepEqual(hosts(await asks(["GB"])), ["teaching-vacancies.service.gov.uk"]);
@@ -158,7 +158,7 @@ test("an on-site choice shows no remote ad, and a changed choice shows the other
   await search({ choice: germany, follows, net, files: noFiles, cache });
   // An ad that only says "Remote" names no country, so only the kind of work keeps it out.
   assert.ok(!listed(cache.all(), germany).some((job) => job.mode === "remote"));
-  assert.deepEqual([...new Set(listed(cache.all(), germany).map((job) => job.place))].filter((place) => place !== "DE").sort(), ["Berlin", "Munich"]);
+  assert.deepEqual([...new Set(listed(cache.all(), germany).map((job) => job.place))].filter((place) => place !== "DE").sort(), ["Alfhausen", "Berlin", "Hamburg", "Munich", "Neukloster", "Radeberg"]);
 
   const canada = choose({ remote: true, remoteFrom: ["CA"], titles: ["backend engineer"], anyTitle: false });
   await search({ choice: canada, follows, net, files: noFiles, cache });
@@ -207,7 +207,7 @@ test("a source that is down does not stop the others, and is named", async () =>
 
   assert.deepEqual(report.failures.map((failure) => [failure.source, failure.message]).sort(), [["EURES", "answered 503"], ["GitLab", "answered 503"]]);
   const sources = [...new Set(cache.all().map((job) => job.source))].sort();
-  assert.deepEqual(sources, ["personio", "teaching-vacancies"]);
+  assert.deepEqual(sources, ["personio", "stellenonline", "teaching-vacancies"]);
 });
 
 test("a search that runs out of time goes on where it stopped", async () => {
@@ -418,7 +418,7 @@ test("what a service answered before it failed is kept", async () => {
   const choice = choose({ onSite: true, countries: ["DE"] });
   const report = await search({ choice, follows: [], net, files: noFiles, cache });
 
-  assert.equal(listed(cache.all(), choice).length, 4);
+  assert.equal(listed(cache.all(), choice).filter((job) => job.credits.some((credit) => credit.name === "EURES")).length, 4);
   assert.deepEqual(report.failures.map((failure) => failure.source), ["EURES"]);
 });
 
@@ -430,7 +430,7 @@ test("with only hybrid work chosen, no service that lists on-site ads alone is a
 
 test("a title the time did not reach is asked first the next time", async () => {
   const cache = newCache();
-  const choice = choose({ onSite: true, countries: ["DE"], titles: ["Gesamtprojektleiter", "Vermessungsingenieur", "Gleisbau"], anyTitle: false });
+  const choice = choose({ onSite: true, countries: ["AT"], titles: ["Gesamtprojektleiter", "Vermessungsingenieur", "Gleisbau"], anyTitle: false });
   const night = async () => {
     const { net, asked } = recorded();
     // Every request takes a second, so the time is up after two titles.
@@ -447,7 +447,8 @@ test("a long refusal is waited out by no later request once it has passed, nor b
   let refuse = true;
   const sent: string[] = [];
   const net = new Net(async (url) => {
-    sent.push(url);
+    // The other source Germany asks is not what is counted here.
+    if (url.includes("europa.eu") || url.includes("ashbyhq")) sent.push(url);
     return { status: refuse ? 429 : 200, headers: { "retry-after": "3600" }, body: fixture("eures.json"), bytes: 1 };
   }, async () => {});
   const cache = newCache();
@@ -649,7 +650,7 @@ test("Stop ends a search's wait for its turn, and the employer it did not reach 
 
 test("Stop ends a public service's wait without naming it as down", async () => {
   const cut = stoppingAtTheFirstWait({ "europa.eu": fixture("eures.json") });
-  const choice = choose({ onSite: true, countries: ["DE"], titles: ["Gesamtprojektleiter", "Gleisbau"], anyTitle: false });
+  const choice = choose({ onSite: true, countries: ["AT"], titles: ["Gesamtprojektleiter", "Gleisbau"], anyTitle: false });
   const report = await search({ choice, follows: [], net: cut.net, files: noFiles, cache: newCache(), stop: cut.stop });
   assert.deepEqual([report.stopped, report.failures, cut.asked.length], ["person", [], 1]);
 });

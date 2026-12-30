@@ -514,6 +514,7 @@ export const es: Catalogue = {
   "find.posted": "Publicado el {date}",
   "find.employerIn": "La empresa contrata sobre todo en: {country}",
   "find.ownPage": "De la propia página de empleo del empleador ({name}).",
+  "find.from.stellenonline": "Fuente: stellenonline.de, sin el anuncio completo.",
   "find.link": "Guardar una oferta por su enlace",
   "find.linkHint": "Pega la dirección de una oferta",
   "find.unreadLink": "Guardado como enlace. plyst no leyó esta página.",

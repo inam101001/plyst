@@ -15,6 +15,7 @@ const ANSWERS: [string, string][] = [
   ["jobs.personio.de/xml", fixture("personio.xml")],
   ["himalayas.app", fixture("himalayas.json")],
   ["chery.zhiye.com/api/Jobad/GetJobAdPageList", fixture("beisen.json")],
+  ["stellenonline.de/mcp", fixture("stellenonline.txt")],
 ];
 
 /** How sources answer: `down` with 503, `busy` asking to be left for ten minutes, `slow` after two seconds. */

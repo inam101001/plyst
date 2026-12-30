@@ -514,6 +514,7 @@ export const hi: Catalogue = {
   "find.posted": "{date} को प्रकाशित",
   "find.employerIn": "नियोक्ता ज़्यादातर यहाँ भर्ती करता है: {country}",
   "find.ownPage": "नियोक्ता के अपने नौकरी पेज से ({name})।",
+  "find.from.stellenonline": "स्रोत: stellenonline.de, पूरे विज्ञापन के बिना।",
   "find.link": "लिंक से विज्ञापन सहेजें",
   "find.linkHint": "नौकरी के विज्ञापन का पता चिपकाएँ",
   "find.unreadLink": "लिंक के रूप में सेव किया गया। plyst ने यह पेज नहीं पढ़ा।",

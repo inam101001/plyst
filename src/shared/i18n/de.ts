@@ -514,6 +514,7 @@ export const de: Catalogue = {
   "find.posted": "Veröffentlicht am {date}",
   "find.employerIn": "Arbeitgeber stellt vor allem in diesem Land ein: {country}",
   "find.ownPage": "Von der eigenen Stellenseite des Arbeitgebers ({name}).",
+  "find.from.stellenonline": "Quelle: stellenonline.de, ohne den vollständigen Anzeigentext.",
   "find.link": "Anzeige per Link merken",
   "find.linkHint": "Adresse einer Stellenanzeige einfügen",
   "find.unreadLink": "Als Link gespeichert. plyst hat diese Seite nicht gelesen.",
