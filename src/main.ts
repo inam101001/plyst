@@ -9,6 +9,7 @@ import { openProfile } from "./profile-ipc.ts";
 import { localDataHome } from "./folders.ts";
 import { readSettings } from "./shared/settings.ts";
 import { openTray } from "./tray.ts";
+import { openWriting } from "./writing-ipc.ts";
 
 const about = JSON.parse(readFileSync(join(app.getAppPath(), "package.json"), "utf8")) as { plystRelease?: boolean };
 const [major, minor] = app.getVersion().split(".");
@@ -23,6 +24,10 @@ if (process.platform === "win32") app.setAppUserModelId("site.applyst.plyst");
 
 /** The page's top bar is this high; Windows draws its own buttons into it, which keeps their names and Snap. */
 const BAR = 52;
+
+// The window PDFs are printed in is hidden and passing, so it is never taken for plyst's own.
+let own: BrowserWindow | undefined;
+const windows = () => (own && !own.isDestroyed() ? [own] : []);
 
 function openWindow(): BrowserWindow {
   const background = nativeTheme.shouldUseDarkColors ? "#05070d" : "#eef1f7";
@@ -45,11 +50,11 @@ function openWindow(): BrowserWindow {
   window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
   window.webContents.on("will-navigate", (event) => event.preventDefault());
   void window.loadFile(join(import.meta.dirname, "ui", "index.html"));
-  return window;
+  return (own = window);
 }
 
 function showWindow(): BrowserWindow {
-  const [window] = BrowserWindow.getAllWindows();
+  const [window] = windows();
   if (!window) return openWindow();
   if (window.isMinimized()) window.restore();
   window.focus();
@@ -88,13 +93,14 @@ if (app.requestSingleInstanceLock()) {
   // macOS keeps its default menu: without one, Cmd+Q and copy and paste stop working.
   if (process.platform !== "darwin") Menu.setApplicationMenu(null);
   void app.whenReady().then(() => {
-    const opened = (data = openBackups(() => BrowserWindow.getAllWindows()));
+    const opened = (data = openBackups(windows));
     nativeTheme.themeSource = opened.settings().side;
     serve(opened);
-    const ai = openAi(() => BrowserWindow.getAllWindows(), opened.store);
-    openProfile({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), ai });
-    openSearch(() => BrowserWindow.getAllWindows(), opened.store);
-    const jobs = openApplications({ store: opened.store, settings: opened.settings, windows: () => BrowserWindow.getAllWindows(), show: showWindow, sent: opened.backUp });
+    const ai = openAi(windows, opened.store);
+    const profile = openProfile({ store: opened.store, settings: opened.settings, windows, ai });
+    openWriting({ store: opened.store, settings: opened.settings, windows, ai, profile });
+    openSearch(windows, opened.store);
+    const jobs = openApplications({ store: opened.store, settings: opened.settings, windows, show: showWindow, sent: opened.backUp });
     openWindow();
     tray = openTray(() => said(opened.settings()).t, showWindow);
     opened.tidy();

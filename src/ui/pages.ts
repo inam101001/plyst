@@ -11,6 +11,8 @@ export type Pages = {
   /** The application whose page is open. */
   open: string | null;
   editing: boolean;
+  /** The open application's CV and letter are shown. */
+  writing: boolean;
   query: string;
   /** What is typed into the forms of the page, so that a redraw keeps it. */
   fields: Record<string, string>;
@@ -108,7 +110,8 @@ function presses(d: Draw, ui: Pages, job: Application, line: Job): string {
   const aside = job.aside > writeDay(d.today)
     ? `<span class="hint">${esc(t("dash.backOn", { date: d.f.dayAndMonth(readDay(job.aside)) }))}</span>${button(`back:${job.id}`, esc(t("act.back")), "outline")}`
     : `<form class="aside" data-form="aside"><label><span>${esc(t("act.asideUntil"))}</span><input data-act="f:aside" type="date" required value="${esc(typed(ui, "aside", writeDay(addDays(d.today, 7))))}"></label>${submit("aside-do", t("act.aside"), "outline")}</form>`;
-  return `${undo}${main}${aside}${act(job.sent ? "rejected" : "notForMe", job.sent ? "act.rejected" : "act.notForMe")}${trash}`;
+  const write = button(`write:${job.id}`, icon("pen") + esc(t("write.title")), "outline");
+  return `${undo}${main}${write}${aside}${act(job.sent ? "rejected" : "notForMe", job.sent ? "act.rejected" : "act.notForMe")}${trash}`;
 }
 
 export function jobPage(d: Draw, ui: Pages, job: Application, line: Job): string {

@@ -93,8 +93,13 @@ These pages can be read as not allowing what plyst does with a person's subscrip
 
 ## Writing and applying
 
-- Nothing is invented in a CV or a letter. Every sentence about the person rests on a fact they confirmed, and plain code checks that. No proof is asked of the person.
-- Each AI must pass the same test letters before plyst offers it for writing.
+- Nothing is invented in a CV or a letter. Every sentence an AI writes about the person rests on a fact they confirmed, and plain code checks that. No proof is asked of the person: what they type or edit is theirs, and plyst never flags it or blocks saving, printing or sending because of it.
+- plyst offers all four AIs for writing. A release waits until Claude invents nothing in the test letters (`scripts/test-letters.ts`). Google and Grok are tested as far as their free plans allow, so they may be offered untested, or with a known fault: one of Google’s 20 letters said a person masters two programs when the facts only name them. ChatGPT needs a paid plan or a key and is offered untested.
+- An application's CV and letter are written on its own page. Names, employers, job titles, dates and skills are copied from the facts by code; the AI writes the sentences and translates.
+- An AI's sentence the person has not edited is unfinished, and blocks the PDF, while it links no fact, or holds a number its facts do not state or something the ad asks for that no fact holds. plyst asks whether the person has that thing; only their yes adds it.
+- What plyst can check in plain code is those links, numbers and demanded words. The list of demanded things comes from the AI's own answer, and only numbers written in digits are caught, so "five years" passes. It cannot tell whether a sentence says more than its facts in other ways, so the person reads before sending. The test letters measure that remaining risk.
+- Photo, date of birth and length follow the job's country (`src/shared/customs.ts`) and each can be changed. Nationality, a letter sentence saved as a fact, and a work permit for another country are left out of a CV unless the person ticks them. The date of birth is never sent to an AI.
+- A CV's PDF is one column of real text in the computer's own Arabic and Devanagari fonts, because the bundled ones lose letters when the text is read out of the file. A few PDF readers, among them the one plyst reads CVs with, still lose marks in Devanagari text.
 - plyst opens the employer's page with the files and answers ready, and the person presses Send. plyst fills in and sends a form itself only where tests show that it works, and only after the person approves that application.
 - Typed or spoken words never send anything. Only a press on the Send button does.
 - A CV and a letter keep the language and writing direction of their job. They are printed from the app itself.
@@ -137,7 +142,7 @@ English, plus Spanish, French, Portuguese, German, Arabic, Hindi, Indonesian and
 
 - The data lives in one file in the app's local folder, never in a cloud folder. The theme and the language are kept in that file too, so they travel with a backup.
 - plyst writes a finished backup into a folder the person picks: at most once an hour after a change, when its window is closed or it quits, and right after an application is sent. A cloud folder, a USB stick or a second disk all work.
-- A backup holds jobs, contacts, documents as sent, conversations, themes, settings and the person's confirmed facts, date of birth, nationality and work permits among them. Facts still waiting for an answer stay on the computer and are in no backup. A backup never holds an AI sign-in or a job-site sign-in.
+- A backup holds jobs, contacts, documents as sent, conversations, themes, settings, the CV and letter drafts, the CV photo and the person's confirmed facts, date of birth, nationality and work permits among them. Facts still waiting for an answer stay on the computer and are in no backup. A backup never holds an AI sign-in or a job-site sign-in.
 - One computer works at a time. A second one can look, and takes over with "Continue here". If both changed something, plyst asks which version to continue with and keeps the other until the person deletes it. A version that was not picked opens as it was when it was passed over; what is deleted after that stays deleted. No clock decides which is newer.
 - The folder keeps the newest two backups, one for each of the last 7 days and one for each of the last 4 weeks. A deleted contact is gone from older backups after four weeks, and opening an older backup does not bring it back.
 - A half-copied or damaged backup is not opened, and plyst offers the last good one. A backup or data file from a newer plyst is left as it is.
@@ -161,6 +166,7 @@ A release is published only after the project's owner approves it.
 ## Not proven yet
 
 - A night search on a real plan with any of the four AIs.
+- A CV and letter written by a real AI, and Devanagari, Arabic and Japanese CVs printed on a Mac.
 - How many employer forms plyst can fill in.
 - Starting, reminders, updates and the night search on a Mac installed without Apple's programme.
 - A real OneDrive, iCloud or Google Drive backup folder. The checks use a plain folder.

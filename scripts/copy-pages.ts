@@ -5,7 +5,7 @@ import { build } from "esbuild";
 
 const FONTS = ["space-grotesk", "jetbrains-mono", "noto-sans-arabic", "noto-sans-devanagari", "noto-sans-jp", "jost"];
 
-for (const file of ["index.html", "app.css"]) copyFileSync(`src/ui/${file}`, `dist/ui/${file}`);
+for (const file of ["index.html", "app.css", "print.html", "print.css"]) copyFileSync(`src/ui/${file}`, `dist/ui/${file}`);
 for (const file of ["tray.png", "tray@2x.png"]) copyFileSync(`src/${file}`, `dist/${file}`);
 copyFileSync("src/ui/solar/still.webp", "dist/ui/solar-still.webp");
 

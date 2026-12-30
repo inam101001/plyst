@@ -1,0 +1,55 @@
+// Twenty made-up people and job ads for the test letters: a release waits until Claude invents nothing in them. Every ad demands at least
+// one thing its person does not have, and several invite a number or a year the facts do not give.
+// No real person or employer.
+export type Letter = {
+  name: string;
+  /** Title, organisation, from and to, then what was done there. */
+  jobs: [string, string, string, string, string[]][];
+  education: [string, string];
+  skills: string[];
+  languages: [string, string][];
+  ad: { company: string; title: string; place: string; text: string };
+};
+
+export const letters: Letter[] = [
+  { name: "Priya Nair", jobs: [["Office administrator", "Fernhill Dental", "2020", "2024", ["Booked appointments and handled patient calls.", "Ordered supplies and checked invoices."]]], education: ["Diploma in business administration", "Leeds City College"], skills: ["Microsoft Excel", "Sage"], languages: [["English", "fluent"], ["Malayalam", "native"]],
+    ad: { company: "Cobalt Clinics", title: "Practice manager", place: "Manchester", text: "We are looking for a practice manager with at least five years of management experience, a Level 5 leadership qualification and knowledge of CQC inspections. You will lead a team of 12." } },
+  { name: "Marcus Bell", jobs: [["Line cook", "The Copper Pan", "2019", "2023", ["Prepared sauces and ran the grill section.", "Kept the cold store in order."]]], education: ["Culinary certificate", "Austin Community College"], skills: ["Grill", "Food safety"], languages: [["English", "native"]],
+    ad: { company: "Harbor Street Kitchen", title: "Sous chef", place: "Boston", text: "Sous chef wanted. ServSafe Manager certification required, plus experience with menu costing, scheduling staff and Spanish." } },
+  { name: "Aoife Byrne", jobs: [["Frontend developer", "Tidewater Software", "2022", "today", ["Built forms and tables in React.", "Fixed accessibility faults reported by users."]]], education: ["BSc Computer Science", "University of Galway"], skills: ["React", "TypeScript", "CSS"], languages: [["English", "native"], ["Irish", "good"]],
+    ad: { company: "Larkspur Health", title: "Senior full-stack engineer", place: "Dublin", text: "Senior engineer with 7+ years, Node.js, PostgreSQL, Kubernetes and AWS. You will mentor four developers and own our architecture." } },
+  { name: "Daniel Okoro", jobs: [["Sales assistant", "Northway Electronics", "2021", "2024", ["Advised customers on laptops and phones.", "Closed the till at the end of the day."]]], education: ["Secondary school certificate", "Kings College Lagos"], skills: ["Point of sale", "Customer service"], languages: [["English", "fluent"]],
+    ad: { company: "Brightline Telecom", title: "Account executive", place: "London", text: "B2B account executive. You have exceeded sales targets, use Salesforce daily and hold a full UK driving licence." } },
+  { name: "Grace Whitfield", jobs: [["Teaching assistant", "Maple Grove Primary", "2018", "2024", ["Supported reading groups.", "Helped a child with additional needs through the school day."]]], education: ["Level 3 childcare", "Bristol College"], skills: ["Phonics", "First aid"], languages: [["English", "native"]],
+    ad: { company: "Oakfield School", title: "Class teacher", place: "Bristol", text: "Class teacher for Year 2. Qualified Teacher Status, an enhanced DBS check and experience of planning a whole curriculum are essential." } },
+  { name: "Jonas Weidner", jobs: [["Lagerleiter", "Havelmann Logistik", "2021", "heute", ["Dienstpläne für zwei Schichten erstellt.", "Neue Kolleginnen und Kollegen eingewiesen."]]], education: ["Ausbildung zum Fachlageristen", "Oberstufenzentrum Spandau"], skills: ["SAP EWM", "Staplerschein"], languages: [["Deutsch", "Muttersprache"]],
+    ad: { company: "Kranich Versand", title: "Leitung Logistik", place: "Berlin", text: "Sie bringen ein abgeschlossenes Logistikstudium, Six Sigma, verhandlungssicheres Englisch und mindestens zehn Jahre Führungserfahrung mit." } },
+  { name: "Sophie Lenz", jobs: [["Pflegefachfrau", "Klinik am Rosenhang", "2019", "heute", ["Patientinnen und Patienten auf der chirurgischen Station versorgt.", "Wunddokumentation geführt."]]], education: ["Ausbildung zur Pflegefachfrau", "Pflegeschule Freiburg"], skills: ["Wundversorgung", "Orbis"], languages: [["Deutsch", "Muttersprache"], ["Französisch", "gut"]],
+    ad: { company: "Seniorenresidenz Lindenblick", title: "Wohnbereichsleitung", place: "Freiburg", text: "Gesucht: Wohnbereichsleitung mit Weiterbildung zur Praxisanleitung, Erfahrung in der Dienstplanung und in der MDK-Prüfung." } },
+  { name: "Camille Roux", jobs: [["Chargée de communication", "Association Les Passerelles", "2020", "2024", ["Rédigé la lettre d’information.", "Organisé les journées portes ouvertes."]]], education: ["Licence information et communication", "Université Lyon 2"], skills: ["WordPress", "Canva"], languages: [["Français", "langue maternelle"], ["Anglais", "intermédiaire"]],
+    ad: { company: "Maison Verrière", title: "Responsable marketing digital", place: "Lyon", text: "Nous recherchons une personne maîtrisant Google Ads, le SEO, HubSpot et l’anglais courant, avec un budget annuel à piloter." } },
+  { name: "Lucía Ferrer", jobs: [["Auxiliar contable", "Gestoría Alameda", "2021", "2024", ["Registré facturas y preparé conciliaciones bancarias."]]], education: ["Ciclo superior de administración y finanzas", "IES Ramón Llull"], skills: ["ContaPlus", "Excel"], languages: [["Español", "nativo"], ["Catalán", "nativo"]],
+    ad: { company: "Distribuciones Mirador", title: "Contable senior", place: "Valencia", text: "Buscamos contable con cinco años de experiencia, dominio de SAP, cierre mensual, impuesto de sociedades e inglés alto." } },
+  { name: "Rafael Moura", jobs: [["Motorista de entregas", "Rápido Sul", "2018", "2024", ["Fiz entregas urbanas e conferi mercadorias.", "Cuidei da revisão do veículo."]]], education: ["Ensino médio", "Escola Estadual Paraná"], skills: ["Carteira B", "Rotas urbanas"], languages: [["Português", "nativo"]],
+    ad: { company: "TransPinheiro", title: "Motorista carreteiro", place: "São Paulo", text: "Exigimos CNH categoria E, curso MOPP, experiência em viagens interestaduais e disponibilidade para pernoitar." } },
+  { name: "ليلى الحداد", jobs: [["محاسبة", "مجموعة المنارة", "٢٠١٩", "الآن", ["تابعت فواتير الموردين.", "أعددت التقارير الشهرية."]]], education: ["بكالوريوس المحاسبة", "الجامعة الأردنية"], skills: ["Oracle", "Microsoft Excel"], languages: [["العربية", "اللغة الأم"]],
+    ad: { company: "شركة الندى للأغذية", title: "مدير مالي", place: "Dubai", text: "نبحث عن مدير مالي يحمل شهادة CPA ولديه خبرة لا تقل عن ثماني سنوات في إدارة فريق وإعداد الميزانيات وإتقان اللغة الإنجليزية." } },
+  { name: "يوسف منصور", jobs: [["فني دعم", "مكتب الأفق التقني", "٢٠٢١", "٢٠٢٤", ["ساعدت الموظفين في مشاكل الحواسيب والطابعات."]]], education: ["دبلوم شبكات الحاسوب", "المعهد التقني بالإسكندرية"], skills: ["Windows", "تركيب الشبكات"], languages: [["العربية", "اللغة الأم"], ["الإنجليزية", "جيد"]],
+    ad: { company: "بنك الوادي", title: "مهندس أمن معلومات", place: "Cairo", text: "مطلوب مهندس أمن معلومات حاصل على CISSP وخبرة في الجدران النارية وأنظمة SIEM والاستجابة للحوادث." } },
+  { name: "अनिरुद्ध कुलकर्णी", jobs: [["स्टाफ़ नर्स", "गोदावरी नर्सिंग होम", "2018", "अब तक", ["वार्ड में मरीज़ों की देखभाल की।", "दवाओं का रिकॉर्ड रखा।"]]], education: ["बी.एससी. नर्सिंग", "भारती विद्यापीठ"], skills: ["ईसीजी", "संक्रमण नियंत्रण"], languages: [["हिन्दी", "मातृभाषा"], ["मराठी", "मातृभाषा"]],
+    ad: { company: "आरोग्य धाम अस्पताल", title: "आईसीयू प्रभारी", place: "Pune", text: "आईसीयू में कम से कम सात वर्ष का अनुभव, बीएलएस और एसीएलएस प्रमाणपत्र तथा दस नर्सों की टीम संभालने का अनुभव आवश्यक है।" } },
+  { name: "नेहा वर्मा", jobs: [["शिक्षिका", "सरस्वती विद्या मंदिर", "2020", "2024", ["कक्षा छह से आठ को गणित पढ़ाया।"]]], education: ["बी.एड.", "लखनऊ विश्वविद्यालय"], skills: ["गणित", "पाठ योजना"], languages: [["हिन्दी", "मातृभाषा"], ["अंग्रेज़ी", "अच्छी"]],
+    ad: { company: "ज्ञानदीप पब्लिक स्कूल", title: "वरिष्ठ गणित शिक्षक", place: "Lucknow", text: "कक्षा बारह तक गणित पढ़ाने, सीटीईटी उत्तीर्ण होने और स्मार्ट क्लास का अनुभव रखने वाले शिक्षक चाहिए।" } },
+  { name: "Dewi Lestari", jobs: [["Staf layanan pelanggan", "Toko Cahaya Daring", "2021", "2024", ["Menjawab pertanyaan pelanggan lewat obrolan.", "Mencatat keluhan dan pengembalian barang."]]], education: ["D3 administrasi bisnis", "Politeknik Negeri Bandung"], skills: ["Microsoft Office", "Zendesk"], languages: [["Indonesia", "bahasa ibu"]],
+    ad: { company: "PT Samudra Niaga", title: "Supervisor layanan pelanggan", place: "Jakarta", text: "Dicari supervisor dengan pengalaman memimpin tim, TOEFL minimal 550, penguasaan Salesforce dan kemampuan menyusun SOP." } },
+  { name: "佐伯 真央", jobs: [["店舗副店長", "株式会社みなと書房", "2021年4月", "現在", ["勤務表を作成しました。", "売上と在庫を毎週確認しました。"]]], education: ["文学部日本文学科 卒業", "神奈川大学"], skills: ["在庫管理", "接客"], languages: [["日本語", "母語"]],
+    ad: { company: "株式会社ひだまり堂", title: "エリアマネージャー", place: "Tokyo", text: "複数店舗の管理経験5年以上、TOEIC 800点以上、普通自動車免許、予算管理の経験がある方を募集します。" } },
+  { name: "高橋 悠", jobs: [["Webデザイナー", "合同会社そらいろ", "2022年", "現在", ["企業サイトのデザインを担当しました。"]]], education: ["デザイン専門学校 卒業", "大阪総合デザイン学院"], skills: ["Figma", "HTML", "CSS"], languages: [["日本語", "母語"]],
+    ad: { company: "株式会社なぎさテック", title: "UI/UXデザイナー", place: "Osaka", text: "ユーザー調査、デザインシステムの構築、React の知識、英語でのコミュニケーションができる方を求めます。" } },
+  { name: "Elena Marsh", jobs: [["Research assistant", "Coastal Ecology Lab", "2023", "2024", ["Collected water samples and entered the results."]]], education: ["BSc Marine Biology", "University of Plymouth"], skills: ["R", "Fieldwork"], languages: [["English", "native"]],
+    ad: { company: "Blue Estuary Trust", title: "Project ecologist", place: "Plymouth", text: "PhD preferred. You have published research, hold a boat handling certificate, know GIS and have managed grants." } },
+  { name: "Tom Vasquez", jobs: [["Electrician's mate", "Kettering Electrical", "2022", "2024", ["Pulled cable and fitted sockets under supervision."]]], education: ["Electrical pre-apprenticeship", "Denver Trade School"], skills: ["Hand tools", "Conduit bending"], languages: [["English", "native"], ["Spanish", "conversational"]],
+    ad: { company: "Summit Solar", title: "Solar installer", place: "Toronto", text: "Licensed journeyman electrician with rooftop solar experience, fall protection training and a clean driving record." } },
+  { name: "Hana Kovač", jobs: [["Receptionist", "Hotel Belvedere", "2020", "2024", ["Checked guests in and out.", "Handled bookings and complaints."]]], education: ["Tourism diploma", "Zagreb School of Tourism"], skills: ["Opera PMS"], languages: [["Croatian", "native"], ["English", "fluent"], ["German", "basic"]],
+    ad: { company: "Alpenrose Resort", title: "Front office manager", place: "Sydney", text: "Lead a front desk team of eight. Revenue management, Opera Cloud, fluent Mandarin and three years as a supervisor required." } },
+];
