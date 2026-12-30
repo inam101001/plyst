@@ -209,6 +209,11 @@ test("a comma sets another requirement apart, which does not decide about German
     ["German language skills are of advantage", "not-needed"],
     ["German is a valuable asset", "not-needed"],
     ["Fluent German (preferably C1)", "must 4"],
+    ["German language skills, ideally B1/B2", "not-needed"],
+    ["Fluent English (C1) and German (B1 preferred)", "not-needed"],
+    ["Fluent German (preferably native)", "must 4"],
+    ["Fluent German (preferably at C1 level)", "must 4"],
+    ["Fluent English and preferably B2 German", "not-needed"],
   ];
   assert.deepEqual(sentences.map(([words]) => [words, read(words)]), sentences);
 });
