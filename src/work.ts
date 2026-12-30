@@ -5,7 +5,8 @@ import type { Answered } from "./ai/engine.ts";
 import type { AiId, Job } from "./ai/types.ts";
 import type { Store } from "./data/store.ts";
 import { en } from "./shared/i18n/en.ts";
-import { applications, type Application, type Entry } from "./shared/applications.ts";
+import { applications, type Application, type Entry, localDate } from "./shared/applications.ts";
+import { localTimeZone } from "./shared/calendar.ts";
 import { type Activity, messages, pending, type Message, rulesFor } from "./shared/chat.ts";
 
 export type Step = { what: "read" | "asked" | "answered" | "stopped" | "failed"; at: string };
@@ -53,7 +54,22 @@ const TALK = 12;
 // A record with a `job` field is part of that application and is deleted with it, so none is written empty.
 const part = (job: string): Record<string, string> => (job ? { job } : {});
 
-const state = (job: Application) => (job.ended ? job.ended : job.sent ? "sent, waiting for an answer" : "not sent yet");
+const state = (job: Application) =>
+  job.ended || (job.replied ? "the employer replied" : job.sent ? "sent, waiting for an answer" : "not sent yet");
+
+// What the window shows of an application, so that an answer cannot disagree with its card.
+function told(job: Application, today: string) {
+  const zone = localTimeZone();
+  return {
+    company: job.company, title: job.title, place: job.place, closes: job.closes, sent: job.sent,
+    followedUp: job.followed, replied: job.replied, setAsideUntil: job.aside > today ? job.aside : "",
+    dates: job.dates.map((date) => {
+      const { day, time } = localDate(date, zone);
+      return { what: date.what, name: date.name, day, time };
+    }),
+    state: state(job),
+  };
+}
 
 export function request(entries: Entry[], message: Message, language: string, today: string): Job {
   const all = messages(entries);
@@ -66,11 +82,8 @@ export function request(entries: Entry[], message: Message, language: string, to
     input: JSON.stringify({
       today,
       rules: rulesFor(entries).lines,
-      application: job && {
-        company: job.company, title: job.title, place: job.place, closes: job.closes, sent: job.sent,
-        state: state(job), notes: job.notes, ad: job.ad.slice(0, AD),
-      },
-      applications: jobs.map((one) => ({ company: one.company, title: one.title, closes: one.closes, sent: one.sent, state: state(one) })),
+      application: job && { ...told(job, today), notes: job.notes, ad: job.ad.slice(0, AD) },
+      applications: jobs.map((one) => told(one, today)),
       conversation: said.map((one) => ({ from: one.from === "person" ? "person" : "plyst", text: one.text })),
       message: message.text,
     }),

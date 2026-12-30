@@ -143,17 +143,35 @@ test("the person's rules go with the next request, and a company one shuts that 
   assert.equal(shutsOut("Halden Railway"), false);
 });
 
-// A real answer said it saw no closing date when asked which application to do first.
-test("a message about no one application carries each one's closing and sent date", () => {
+// The AI is told what the window shows of an application: its days, an employer's reply and its dates.
+// A real answer once saw no closing date when asked which application to do first.
+test("a request carries each application's days, reply and dates, also for the one it is about", async () => {
   const { store } = data();
-  store.add("job", { company: "Velder Bikes", title: "Design researcher", place: "Hamburg", added: "2027-01-02", sent: "2027-01-04" });
+  const velder = store.add("job", {
+    company: "Velder Bikes", title: "Design researcher", place: "Hamburg", added: "2026-12-20",
+    sent: "2026-12-22", followed: "2026-12-29", replied: "2027-01-04", aside: "2027-01-12",
+  });
+  store.add("date", { job: velder, what: "interview", name: "", day: "2027-01-05", time: "14:30", zone: "" });
   const { workshop, asked } = plyst(store);
   workshop.send("Which should I do first?");
-  const { applications } = JSON.parse(asked[0]!.job.input) as { applications: { company: string; closes: string; sent: string }[] };
-  assert.deepEqual(applications.map((one) => [one.company, one.closes, one.sent]).sort(), [
-    ["Halden Rail", "2027-01-08", ""],
-    ["Velder Bikes", "", "2027-01-04"],
-  ]);
+  const shown = {
+    company: "Velder Bikes", title: "Design researcher", place: "Hamburg", closes: "", sent: "2026-12-22",
+    followedUp: "2026-12-29", replied: "2027-01-04", setAsideUntil: "2027-01-12",
+    dates: [{ what: "interview", name: "", day: "2027-01-05", time: "14:30" }],
+    state: "the employer replied",
+  };
+  const { applications } = JSON.parse(asked[0]!.job.input) as { applications: { company: string }[] };
+  assert.deepEqual(applications.find((one) => one.company === "Velder Bikes"), shown);
+  assert.deepEqual(applications.find((one) => one.company === "Halden Rail"), {
+    company: "Halden Rail", title: "Senior UX researcher", place: "Hamburg", closes: "2027-01-08", sent: "",
+    followedUp: "", replied: "", setAsideUntil: "", dates: [], state: "not sent yet",
+  });
+
+  asked[0]!.answer("Velder Bikes: you have an interview.");
+  await settled();
+  workshop.send("And this one?", velder);
+  const { application } = JSON.parse(asked[1]!.job.input) as { application: unknown };
+  assert.deepEqual(application, { ...shown, notes: "", ad: "" });
 });
 
 // Text from an ad can never press a button or add a rule.
