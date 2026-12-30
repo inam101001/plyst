@@ -612,6 +612,43 @@ test("the window draws nothing of its own accord under a date field, and catches
   }
 });
 
+// An interview's time is typed in two parts. Drawn anew between them, the field would take the minutes as
+// hours, and the interview would be saved at the wrong time.
+test("a time being typed on an application's page stays while an answer arrives", only, async () => {
+  const folder = profile(FOUR, "held");
+  const { app, page } = await start(folder);
+  try {
+    await say(page, "Which should I do first?");
+    await until(() => jobsAsked(folder).length === 1);
+    await press(page, "view:dash");
+    await page.locator(".nm", { hasText: "Halden Rail" }).click();
+    await page.getByRole("button", { name: `${en["job.open"]}: Halden Rail` }).click();
+    const field = page.locator('[data-act="f:date-time"]');
+    await field.focus();
+    await page.keyboard.type("10");
+    await field.evaluate((input) => { input.dataset.drawn = "once"; });
+
+    const answered = page.evaluate(() => new Promise<void>((done) =>
+      (window as any).plystHost.onWork((state: { running: boolean }) => !state.running && done())));
+    await page.evaluate(() => 0);
+    writeFileSync(join(folder, "go"), "");
+    await answered;
+    // Answered after the window's own questions, so what they draw has been decided by now.
+    await page.evaluate(async () => {
+      const { applications, ai } = (window as any).plystHost;
+      await applications("view");
+      await ai("choice");
+      await ai("left", "claude");
+    });
+    assert.equal(await field.getAttribute("data-drawn"), "once");
+    // The last letter is for a clock that counts to twelve; one that counts to twenty-four ignores it.
+    await page.keyboard.type("30a");
+    assert.equal(await field.inputValue(), "10:30");
+  } finally {
+    await app.close();
+  }
+});
+
 // The plan: plyst names the AI in use and its remaining limit, as the newest answer reports it, and says
 // when it starts again the way Settings does, without seconds.
 test("the limit line shows what the last answer left of the plan, and when it starts again", only, async () => {

@@ -89,9 +89,9 @@ let ruleWords = "";
 let composing = false;
 let pressed = false;
 let held = false;
-// A redraw nobody asked for empties a half-typed date, so it waits until the field is left.
+// A redraw nobody asked for empties a half-typed date or time, so it waits until the field is left.
 const drawUnasked = () => {
-  if (document.activeElement?.matches('input[type="date"]')) held = true;
+  if (document.activeElement?.matches('input[type="date"], input[type="time"]')) held = true;
   else render();
 };
 
@@ -473,7 +473,7 @@ const writing = writingScreen(window.plystHost.writing, async (type, text, apart
   // Matched as the profile matches, which saves no second fact that differs only in punctuation.
   const fact = reply.profile?.facts.filter((one) => one.type === type && plain(one.text) === plain(text)).at(-1);
   return { fact, error: reply.error ?? null };
-}, () => render());
+}, drawUnasked);
 /** The last step is done: the search starts where the choice is complete. */
 async function finish(): Promise<void> {
   const ready = searchReady();
