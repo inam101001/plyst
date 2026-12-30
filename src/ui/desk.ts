@@ -173,6 +173,7 @@ function searched(d: Draw, { started, report }: SearchState): [number, string][]
   const at = start + report.ms;
   // Nothing to count until the list of employers is read.
   if (report.total) steps.push([at, d.t("find.read", { read: report.read, total: report.total })]);
+  if (report.ads.total) steps.push([at, d.t("find.ads", { read: report.ads.read, total: report.ads.total })]);
   if (report.stopped) steps.push([at, d.t(report.stopped === "person" ? "find.stoppedPerson" : "find.stoppedTime")]);
   return steps;
 }

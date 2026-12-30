@@ -538,7 +538,7 @@ test("a correction that cannot be saved stays in its field", only, async () => {
 test("a running job search leaves the card's fields alone and counts only what there is to count", only, async () => {
   const { app, page } = await start(profile());
   const started = new Date().toISOString();
-  const report = (read: number, total: number) => ({ total, read, remaining: total - read, gone: 0, failures: [], stopped: null, ms: 1000 });
+  const report = (read: number, total: number, ads = { read: 0, total: 0 }) => ({ total, read, remaining: total - read, ads, gone: 0, failures: [], stopped: null, ms: 1000 });
   const counted = (read: number, total: number) => en["find.read"].replace("{read}", String(read)).replace("{total}", String(total));
   const send = async (state: object) => {
     const heard = page.evaluate(() => new Promise<void>((done) => (window as any).plystHost.onSearch(() => done())));
@@ -562,6 +562,9 @@ test("a running job search leaves the card's fields alone and counts only what t
     assert.ok(!(await record.textContent())!.includes(counted(0, 0)));
     await send({ running: true, started, report: report(3, 40) });
     await record.locator("li", { hasText: counted(3, 40) }).waitFor();
+    // The fitting ads are read after the employers, which is the longest part of a search.
+    await send({ running: true, started, report: report(40, 40, { read: 2, total: 9 }) });
+    await record.locator("li", { hasText: en["find.ads"].replace("{read}", "2").replace("{total}", "9") }).waitFor();
   } finally {
     await app.close();
   }
