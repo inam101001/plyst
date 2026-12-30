@@ -44,6 +44,8 @@ export type State = {
   perUse?: boolean;
   /** The program has access that plyst does not use: from a setting or an environment variable. */
   unusable?: boolean;
+  /** Grok only: the person uses the company's own program, not the sign-in plyst holds. */
+  program?: boolean;
 };
 
 /** What a sign-in needs from the person's side. */
@@ -54,8 +56,8 @@ export type SignInSteps = {
   show(code: string): void;
   /** Waits for the code that the company's page gave the person. */
   paste(): Promise<string>;
-  /** Pi's browser or device-code choice; omitted choices use the provider's browser default. */
-  method?: "browser" | "device_code";
+  /** Pi's browser or device-code choice, or the company's own program. Omitted, it is the provider's usual way. */
+  method?: "browser" | "device_code" | "program";
   signal: AbortSignal;
 };
 

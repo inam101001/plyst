@@ -56,7 +56,7 @@ export class AiHost {
       }),
       chatgpt: new ChatGpt(this.#secrets, key("chatgpt")),
       google: new Google(program("google")),
-      grok: new Grok({ ...program("grok"), key: key("grok") }),
+      grok: new Grok(this.#secrets, key("grok"), program("grok")),
     };
     this.#engine = new Engine(this.#connectors, {
       read: () => this.#read(),

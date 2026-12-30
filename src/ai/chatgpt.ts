@@ -1,8 +1,8 @@
 // ChatGPT subscription sign-in uses Pi's Codex provider; a saved API key uses Pi's OpenAI provider.
-import { createModels, type AuthPrompt } from "@earendil-works/pi-ai";
 import { openaiCodexProvider } from "@earendil-works/pi-ai/providers/openai-codex";
 import { openaiProvider } from "@earendil-works/pi-ai/providers/openai";
-import { failure, OFFLINE } from "./connector.ts";
+import { failure } from "./connector.ts";
+import { type Models, piAsk, piModels, piSignIn, record } from "./pi.ts";
 import { PiCredentials } from "./pi-credentials.ts";
 import type { Secrets } from "./secrets.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State, Window } from "./types.ts";
@@ -11,9 +11,6 @@ const MODEL = "gpt-6.1-sol";
 const USAGE_URL = "https://chatgpt.com/backend-api/wham/usage";
 const FIVE_HOURS = 18_000;
 const WEEK = 604_800;
-const emptyAuthContext = { env: async () => undefined, fileExists: async () => false };
-const appIdentity = { userAgent: { custom: "plyst" } } as const;
-
 function accountId(token: string): string | undefined {
   const payload = token.split(".")[1];
   if (!payload) return undefined;
@@ -23,10 +20,6 @@ function accountId(token: string): string | undefined {
   } catch {
     return undefined;
   }
-}
-
-function record(value: unknown): Record<string, unknown> | undefined {
-  return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
 }
 
 function number(...values: unknown[]): number | undefined {
@@ -62,22 +55,12 @@ function usageWindows(body: unknown, now = Date.now()): Left {
   return found.length ? found : null;
 }
 
-function statusFromMessage(message: string): Failure {
-  if (OFFLINE.test(message) || /fetch failed|ECONN|ENOTFOUND|network error/i.test(message)) return failure("offline");
-  if (/cancelled|canceled|aborted/i.test(message)) return failure("stopped");
-  if (/FreeUsageLimitError|GoUsageLimitError|Monthly usage limit reached|insufficient_quota|quota exceeded|usage limit/i.test(message)) return failure("limit");
-  if (/invalid_grant|refresh_token_reused|oauth.*refresh|refresh.*token|\b401\b|unauthori[sz]ed|token expired|no api key for provider|provider is not configured/i.test(message)) return failure("signed-out");
-  if (/not_eligible|scope_not_authorized|\b403\b|forbidden|not eligible/i.test(message)) return failure("refused");
-  if (/\b429\b|rate.?limit|overloaded|unavailable|server_error|\b5\d\d\b/i.test(message)) return failure("busy");
-  return failure("unknown");
-}
-
 export class ChatGpt implements Connector {
   readonly id = "chatgpt";
   #secrets: Secrets;
   #key: () => string | null;
   #credentials: PiCredentials;
-  #models: ReturnType<typeof createModels>;
+  #models: Models;
   #fetch: typeof globalThis.fetch;
   timeoutMs = 240_000;
 
@@ -89,9 +72,7 @@ export class ChatGpt implements Connector {
     this.#secrets = secrets;
     this.#key = key;
     this.#credentials = new PiCredentials(secrets);
-    this.#models = createModels({ credentials: this.#credentials, authContext: emptyAuthContext, identity: appIdentity });
-    this.#models.setProvider(openaiProvider());
-    this.#models.setProvider(openaiCodexProvider());
+    this.#models = piModels(this.#credentials, [openaiProvider(), openaiCodexProvider()]);
     this.#fetch = fetcher;
   }
 
@@ -101,43 +82,10 @@ export class ChatGpt implements Connector {
   }
 
   async signIn(steps: SignInSteps): Promise<{ ok: true } | Failure> {
-    try {
-      await this.#models.login("openai-codex", "oauth", {
-        signal: steps.signal,
-        prompt: async (prompt: AuthPrompt) => this.#prompt(prompt, steps),
-        notify: (event) => {
-          if (event.type === "auth_url") steps.open(event.url);
-          else if (event.type === "device_code") {
-            steps.show(event.userCode);
-            if (event.openBrowserOnConfirm !== false) steps.open(event.verificationUri);
-          }
-        },
-      }, { agentName: "plyst" });
-      this.#secrets.set("chatgpt", null);
-      return { ok: true };
-    } catch (error) {
-      return steps.signal.aborted ? failure("stopped") : statusFromMessage(error instanceof Error ? error.message : String(error));
-    }
-  }
-
-  async #prompt(prompt: AuthPrompt, steps: SignInSteps): Promise<string> {
-    if (prompt.type === "select" && prompt.options.some((option) => option.id === "device_code")) {
-      return steps.method ?? "browser";
-    }
-    const pasted = steps.paste();
-    const promptSignal = prompt.signal;
-    if (!promptSignal) return pasted;
-    if (promptSignal.aborted) throw promptSignal.reason ?? new Error("Sign-in was stopped.");
-    let abort!: () => void;
-    const cancelled = new Promise<never>((_, reject) => {
-      abort = () => reject(promptSignal.reason ?? new Error("Sign-in was stopped."));
-      promptSignal.addEventListener("abort", abort, { once: true });
-    });
-    try {
-      return await Promise.race([pasted, cancelled]);
-    } finally {
-      promptSignal.removeEventListener("abort", abort);
-    }
+    const result = await piSignIn(this.#models, "openai-codex", steps);
+    // A sign-in kept by an earlier plyst must not stay behind.
+    if (result.ok) this.#secrets.set("chatgpt", null);
+    return result;
   }
 
   async run(job: Job, signal: AbortSignal): Promise<Reply> {
@@ -145,63 +93,12 @@ export class ChatGpt implements Connector {
     let left = await this.left();
     const spent = left?.find((window) => window.usedPercent >= 100);
     if (spent) return { ...failure("limit", undefined, spent.resetsAt), left };
-    const provider = this.#key() ? "openai" : "openai-codex";
-    const model = this.#models.getModel(provider, MODEL);
-    if (!model) return { ...failure("needs-update"), left };
-    const timeout = AbortSignal.timeout(this.timeoutMs);
-    const stop = AbortSignal.any([signal, timeout]);
-    try {
-      const stream = this.#models.streamSimple(model, {
-        systemPrompt: job.system,
-        messages: [{ role: "user", content: job.input, timestamp: Date.now() }],
-      }, {
-        signal: stop,
-        fetch: this.#fetch,
-        reasoning: "medium",
-        transport: "sse",
-        maxRetries: 0,
-        onPayload: (payload) => {
-          const body = record(payload);
-          if (!body) throw new Error("Pi did not create an object request.");
-          const text = record(body.text);
-          return {
-            ...body,
-            store: false,
-            text: {
-              ...text,
-              format: { type: "json_schema", name: job.kind, strict: true, schema: job.schema },
-            },
-          };
-        },
-      });
-      for await (const event of stream) {
-        if (event.type === "error") {
-          if (signal.aborted) return { ...failure("stopped"), left };
-          if (timeout.aborted) return { ...failure("no-answer"), left };
-          const issue = statusFromMessage(event.error.errorMessage ?? "");
-          if (issue.trouble === "limit") left = await this.left();
-          return { ...issue, ...(issue.trouble === "limit" ? { resetsAt: left?.find((window) => window.usedPercent >= 100)?.resetsAt } : {}), left };
-        }
-        if (event.type !== "done") continue;
-        const text = event.message.content
-          .flatMap((part) => part.type === "text" ? [part.text] : [])
-          .join("");
-        try {
-          const data = JSON.parse(text);
-          left = await this.left();
-          return { ok: true, data, left };
-        } catch {
-          return { ...failure("bad-answer"), left };
-        }
-      }
-      if (signal.aborted) return { ...failure("stopped"), left };
-      if (timeout.aborted) return { ...failure("no-answer"), left };
-      return { ...failure("offline", "The answer broke off."), left };
-    } catch (error) {
-      if (signal.aborted) return { ...failure("stopped"), left };
-      if (timeout.aborted || (error instanceof Error && error.name === "TimeoutError")) return { ...failure("no-answer"), left };
-      return { ...statusFromMessage(error instanceof Error ? error.message : String(error)), left };
-    }
+    const reply = await piAsk(this.#models, this.#key() ? "openai" : "openai-codex", MODEL, job, {
+      signal, timeoutMs: this.timeoutMs, fetch: this.#fetch, effort: "medium",
+    });
+    if (reply.ok || reply.trouble === "limit") left = await this.left();
+    if (!reply.ok && reply.trouble === "limit") return { ...reply, resetsAt: left?.find((window) => window.usedPercent >= 100)?.resetsAt, left };
+    return { ...reply, left };
   }
 
   async left(): Promise<Left> {

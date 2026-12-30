@@ -5,6 +5,7 @@ type SecretNames = { apiKey?: string; oauth?: string };
 const NAMES: Record<string, SecretNames> = {
   openai: { apiKey: "key-chatgpt" },
   "openai-codex": { oauth: "pi-openai-codex" },
+  xai: { apiKey: "key-grok", oauth: "pi-xai" },
 };
 
 function stopped(signal?: AbortSignal): void {
@@ -38,6 +39,9 @@ export class PiCredentials implements CredentialStore {
     stopped(options?.signal);
     const names = NAMES[providerId];
     if (!names) return undefined;
+    const key = names.apiKey ? this.#secrets.get(names.apiKey) : null;
+    // A paid key was entered on purpose, so it goes before a sign-in of the same provider.
+    if (key) return { type: "api_key", key };
     if (names.oauth) {
       const stored = this.#secrets.get(names.oauth);
       if (stored) {
@@ -46,8 +50,7 @@ export class PiCredentials implements CredentialStore {
         return credential;
       }
     }
-    const key = names.apiKey ? this.#secrets.get(names.apiKey) : null;
-    return key ? { type: "api_key", key } : undefined;
+    return undefined;
   }
 
   async list(options?: AuthOperationOptions): Promise<readonly CredentialInfo[]> {

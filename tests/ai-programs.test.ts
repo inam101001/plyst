@@ -8,6 +8,7 @@ import type { Options, Query } from "@anthropic-ai/claude-agent-sdk";
 import { after, test } from "node:test";
 import { Claude } from "../src/ai/claude.ts";
 import { Google } from "../src/ai/google.ts";
+import { GrokBuild } from "../src/ai/grok-build.ts";
 import { Grok } from "../src/ai/grok.ts";
 import { AiHost } from "../src/ai/host.ts";
 import { locate } from "../src/ai/program.ts";
@@ -105,7 +106,7 @@ test("an AI that starts with tools of its own is not trusted with an answer", as
   const unsafeClaude = await new Claude(claude.options, accepted("2.1.356"), "default", claudeQuery([
     init(["Bash", "StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "strong" } },
   ])).run(job, new AbortController().signal);
-  const unsafeGrok = await new Grok(grok.options).run(job, new AbortController().signal);
+  const unsafeGrok = await new GrokBuild(grok.options).run(job, new AbortController().signal);
   for (const reply of [unsafeClaude, unsafeGrok]) assert.equal(reply.ok === false && reply.trouble, "needs-update");
 });
 
@@ -114,7 +115,7 @@ test("an answer counts only after its program listed the tools it started with",
   for (const events of [[answer], [{ type: "system", subtype: "init" }, answer]]) {
     const stdout = lines(...events);
     const claude = new Claude(standIn([version]).options, accepted("2.1.356"), "default", claudeQuery(events));
-    const grok = new Grok(standIn([{ when: "--json-schema", stdout }]).options);
+    const grok = new GrokBuild(standIn([{ when: "--json-schema", stdout }]).options);
     for (const [provider, reply] of [
       ["Claude", await claude.run(job, new AbortController().signal)],
       ["Grok", await grok.run(job, new AbortController().signal)],
@@ -209,16 +210,15 @@ test("Google's answer counts only when its program did nothing but answer", asyn
   assert.equal(second.ok === false && second.trouble, "bad-answer");
 });
 
-test("Grok has no tools named back on, a time limit of its own, and no reading of its limit", async () => {
+test("Grok Build has no tools named back on and a time limit of its own", async () => {
   // No call is read from this one: a busy computer can end it before the stand-in has noted its start.
-  const grok = new Grok(standIn([{ when: "--json-schema", hang: true }]).options);
+  const grok = new GrokBuild(standIn([{ when: "--json-schema", hang: true }]).options);
   grok.timeoutMs = 1500;
   const reply = await grok.run(job, new AbortController().signal);
   assert.equal(reply.ok === false && reply.trouble, "no-answer");
-  assert.equal(reply.left, null);
 
   const answered = standIn([{ when: "--json-schema", code: 1 }]);
-  await new Grok(answered.options).run(job, new AbortController().signal);
+  await new GrokBuild(answered.options).run(job, new AbortController().signal);
   const run = answered.calls()[0];
   assert.equal(flagValue(run.args, "--tools"), "todo_write");
   assert.equal(flagValue(run.args, "--disallowed-tools"), "todo_write,search_tool,use_tool,Agent");
@@ -228,7 +228,7 @@ test("Grok has no tools named back on, a time limit of its own, and no reading o
   assert.equal(run.stdin, job.input);
 
   const signedOut = standIn([{ when: "--json-schema", stderr: "Error: Not signed in. To authenticate without a browser, run:\n  grok login --device-code", code: 1 }]);
-  const refused = await new Grok(signedOut.options).run(job, new AbortController().signal);
+  const refused = await new GrokBuild(signedOut.options).run(job, new AbortController().signal);
   assert.equal(refused.ok === false && refused.trouble, "signed-out");
 });
 
@@ -396,22 +396,19 @@ test("Claude's figures are asked for again once they are old or their window has
   assert.equal(await five(), 1, "the figures were old");
 });
 
-test("Grok runs on a paid key even where a sign-in is stored, and each job reads its own instructions", async () => {
+test("each Grok Build job reads its own instructions and never a key from the environment", async () => {
   const answer = lines(init([], [{ name: "a-server-of-the-persons" }]), { type: "result", is_error: false, structured_output: { fit: "weak" } });
-  const program = standIn([{ when: "--json-schema", stdout: answer }], { GROK_HOME: "the-persons-own" });
-  const keyed = new Grok({ ...program.options, key: () => "xai-made-up" });
-  const replies = await Promise.all([keyed.run(job, go()), keyed.run({ ...job, system: "Judge another way." }, go())]);
+  const program = standIn([{ when: "--json-schema", stdout: answer }], { GROK_HOME: "the-persons-own", XAI_API_KEY: "made-up-environment-key" });
+  const grok = new GrokBuild(program.options);
+  const replies = await Promise.all([grok.run(job, go()), grok.run({ ...job, system: "Judge another way." }, go())]);
   assert.deepEqual(replies.map((reply) => reply.ok), [true, true]);
-  await new Grok(program.options).run(job, go());
 
-  const [first, second, plain] = program.calls();
-  for (const run of [first, second]) {
-    assert.equal(run.env.XAI_API_KEY, "xai-made-up");
-    assert.equal(run.env.GROK_HOME, join(program.options.work, "grok-key"));
+  const calls = program.calls();
+  for (const run of calls) {
+    assert.equal(run.env.GROK_HOME, "the-persons-own");
+    assert.equal(run.env.XAI_API_KEY, undefined);
   }
-  assert.equal(plain.env.GROK_HOME, "the-persons-own");
-  assert.equal(plain.env.XAI_API_KEY, undefined);
-  const files = [first, second].map((run) => flagValue(run.args, "--system-prompt-file"));
+  const files = calls.map((run) => flagValue(run.args, "--system-prompt-file"));
   assert.notEqual(files[0], files[1]);
   assert.deepEqual(files.map((file) => existsSync(file)), [false, false]);
 });
@@ -423,7 +420,7 @@ test("Grok's limit, refusal and lost network each get their own name", async () 
     ["refused", "Error: 403 Forbidden: your account does not include Grok Build"],
     ["offline", "Error: error sending request for url (https://cli-chat-proxy.grok.com/v1/responses)"],
   ]) {
-    const reply = await new Grok(standIn([{ when: "--json-schema", stderr, code: 1 }]).options).run(job, go());
+    const reply = await new GrokBuild(standIn([{ when: "--json-schema", stderr, code: 1 }]).options).run(job, go());
     assert.equal(reply.ok === false && reply.trouble, trouble);
   }
 });
@@ -483,7 +480,7 @@ test("Claude disconnect signs out and removes only its isolated profile", async 
     init(["StructuredOutput"]), { type: "result", is_error: false, structured_output: { fit: "weak" } },
   ]));
   const google = new Google(program.options);
-  const grok = new Grok(program.options);
+  const grok = new Grok({ get: () => null, set: () => {} } as never, () => null, program.options);
   const host = new AiHost({ folder, env: {}, cipher, open: () => {}, online: () => true, records: null }, { claude, chatgpt: claude, google, grok });
 
   await host.signOut("claude");
