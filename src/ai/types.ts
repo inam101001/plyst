@@ -54,6 +54,8 @@ export type SignInSteps = {
   show(code: string): void;
   /** Waits for the code that the company's page gave the person. */
   paste(): Promise<string>;
+  /** Pi's browser or device-code choice; omitted choices use the provider's browser default. */
+  method?: "browser" | "device_code";
   signal: AbortSignal;
 };
 
