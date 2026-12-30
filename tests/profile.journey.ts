@@ -177,7 +177,8 @@ test("with nothing left to choose, finishing says that it searches, and searches
 });
 
 // From the ask, "closing the app at any step continues there next time": a kept step that cannot be read is
-// left as it is, and the Profile page says why it shows nothing.
+// left as it is, and the Profile page says why it shows nothing. The approved wording plan: it says so in the
+// chosen language, "with the computer's words under 'Details for getting help'".
 test("a profile that cannot be read says so in Settings", { timeout: 90_000 }, async () => {
   const profile = answered();
   // A folder in the file's place is a read that fails with the file there.
@@ -187,7 +188,11 @@ test("a profile that cannot be read says so in Settings", { timeout: 90_000 }, a
     await page.getByRole("button", { name: say("top.settings"), exact: true }).click();
     await page.getByRole("navigation", { name: say("settings.title") }).getByRole("button", { name: say("settings.profile") }).click();
     await page.getByRole("heading", { name: say("settings.profile"), exact: true }).waitFor();
-    await page.getByText(/EISDIR/).waitFor();
+    await page.getByText(say("error.profile")).waitFor();
+    const computers = page.getByText(/EISDIR/);
+    assert.equal(await computers.isVisible(), false);
+    await page.getByText(say("error.details"), { exact: true }).click();
+    await computers.waitFor();
   } finally {
     await app.close();
   }

@@ -260,6 +260,8 @@ test("Stop ends a search that is waiting on a source, and does not call that sou
   try {
     await chooseRemote(page);
     await key(page, "start").click();
+    // The approved wording plan: while a search runs, plyst says it is reading the ads.
+    await page.getByText(en["find.reading"]).waitFor();
     await key(page, "stop").click();
     // The source asked for ten minutes; waiting them out would end this test by its time limit.
     await page.getByText(en["find.stoppedPerson"]).waitFor({ timeout: 10_000 });

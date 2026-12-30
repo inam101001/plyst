@@ -1,5 +1,5 @@
 // Which theme the window wears, and the wish box's answer. Nothing a wish or a slider makes is
-// saved before "Keep it"; Undo steps back through every change of the visit.
+// saved before "Save theme"; Undo steps back through every change of the visit.
 import type { Settings } from "../shared/settings.ts";
 import { READY, readWish, wishRequest, type ReadyId, type Theme } from "../shared/theme.ts";
 

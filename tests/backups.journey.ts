@@ -155,7 +155,7 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
 
     // Locked with a password, through the system's own protected storage.
     await spare.page.getByLabel("Password", { exact: true }).fill("correct horse battery");
-    await spare.page.getByLabel("Type it again").fill("correct horse battery");
+    await spare.page.getByLabel("Repeat the password").fill("correct horse battery");
     await button(spare.page, "Lock backups").click();
     // The half-copied file cannot be rewritten, and the screen names it until it is gone.
     await text(spare.page, "On, but your password does not lock these files in the folder:");
@@ -199,7 +199,7 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     const digest = () => createHash("sha256").update(readFileSync(data)).digest("hex");
     const before = digest();
     const newer = await start("newer");
-    await text(newer.page, /saved by a newer plyst/);
+    await text(newer.page, /saved by a newer version of plyst/);
     await shot(newer.page, "11-newer-data");
     await stop(newer.app);
     assert.equal(digest(), before);

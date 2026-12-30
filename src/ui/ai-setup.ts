@@ -323,7 +323,7 @@ export function aiPage(d: Draw, setup: AiSetup): string {
   const { broken, choice } = setup.state;
   if (broken) return `<h1>${esc(t("settings.ai"))}</h1><p role="alert">${esc(t("setup.damaged", { file: broken }))}</p><p>${button("ai:aside", esc(t("setup.setAside")), "fill")}</p>`;
   const asks = choice?.askSecond ?? true;
-  return `<h1>${esc(t("settings.ai"))}</h1>${aiChoices(d, setup)}${choice?.main === "none" ? "" : `<p>${without(d)}</p>`}<p>${button("ai:asksecond", `${icon(asks ? "ok" : "no")}<span>${esc(t("setup.askSecond"))}</span>`, "outline", `aria-pressed="${asks}"`)}</p>`;
+  return `<h1>${esc(t("settings.ai"))}</h1><p>${esc(t("setup.aiText"))}</p>${aiChoices(d, setup)}${choice?.main === "none" ? "" : `<p>${without(d)}</p>`}<p>${button("ai:asksecond", `${icon(asks ? "ok" : "no")}<span>${esc(t("setup.askSecond"))}</span>`, "outline", `aria-pressed="${asks}"`)}</p><p class="hint">${esc(t("setup.askSecondText"))}</p>`;
 }
 
 /** What OpenAI asks an app to say after the first sign-in with a ChatGPT plan. */

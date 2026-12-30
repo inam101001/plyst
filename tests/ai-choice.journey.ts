@@ -71,6 +71,8 @@ test("a first start offers the four AIs and a way on without one", { timeout: 90
   let { app, page } = await open(profile);
   try {
     await page.getByRole("heading", { name: say("setup.title") }).waitFor();
+    // The approved wording plan: plyst greets above the first question.
+    await page.getByText(say("setup.hello")).waitFor();
     for (const [name, program, company] of [["Claude", "Claude Code", "Anthropic"], ["Google", "Antigravity", "Google"], ["Grok", "Grok Build", "xAI"]] as const) {
       await card(page, name).getByText(say("setup.missing", { program })).waitFor();
       await card(page, name).getByText(say("setup.goesTo", { company })).waitFor();
@@ -243,6 +245,8 @@ test("ChatGPT shows OpenAI's words, and a reached limit keeps the typed words", 
     await pass(page);
     await page.getByText(say("chatgpt.using")).waitFor();
     await page.getByRole("button", { name: say("chatgpt.manage"), exact: true }).waitFor();
+    // The approved wording plan: with no card waiting, the AI view says so where the card pager stands.
+    await page.getByText(say("ai.noCards")).waitFor();
     await shot(page, "chatgpt-view");
 
     await press(page, say("top.settings"));

@@ -344,6 +344,37 @@ test("a named date due today is on the line, and setting the application aside t
   }
 });
 
+// The approved wording plan: a day with nothing to do says so with a friendly end, "On a day an application
+// ended" the headline is plain, and "The mark on a sent application is not cut in narrow windows".
+test("a day with nothing left says time for a coffee, plainly once an application has ended, and a narrow window shows the sent mark whole", async () => {
+  const folder = holding([
+    { kind: "job", fields: { company: "Halden Logistics", title: "Operations analyst", added: day(-6), closes: day(2) } },
+    { kind: "job", fields: { company: "Lindqvist Audio", title: "Support engineer", added: day(-9), sent: day(-4) } },
+  ]);
+  // French's words for the mark do not fit a narrow window without room of their own.
+  keep(folder, { language: "fr" });
+  const t = words("fr", String);
+  const { app, page } = await opened(folder);
+  const headline = page.locator(".hero h1");
+  const mark = async (name: string, what: string) => {
+    await line(page, name).click();
+    await press(page, (await page.locator('.chosen [data-act^="job:"]').getAttribute("data-act"))!);
+    await press(page, `mark:${what}`);
+    await press(page, "today");
+  };
+  try {
+    await mark("Halden Logistics", "sent");
+    assert.equal(await headline.textContent(), t("dash.headlineNone"));
+    await resize(app, page, 480);
+    await shot(page, "sent-narrow");
+    assert.deepEqual(await faults(page), []);
+    await mark("Lindqvist Audio", "rejected");
+    assert.equal(await headline.textContent(), t("dash.headlinePlain"));
+  } finally {
+    await app.close();
+  }
+});
+
 // Check 5, "right to left": names in Latin letters inside an Arabic window.
 test("in an Arabic window the time of a long Latin date name can be read, and the headline's sentence starts with its name", async () => {
   const folder = holding([
