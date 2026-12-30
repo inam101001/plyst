@@ -1,0 +1,17 @@
+{
+ "updated_at": "2026-12-29T20:11:26Z",
+ "by_ats": {
+  "greenhouse": {
+   "parquet": "https://storage.stapply.ai/jobs/v1/greenhouse/jobs.parquet",
+   "parquet_size_bytes": 3356
+  },
+  "softgarden": {
+   "parquet": "https://storage.stapply.ai/jobs/v1/softgarden/jobs.parquet",
+   "parquet_size_bytes": 6185
+  },
+  "cornerstone": {
+   "parquet": "https://storage.stapply.ai/jobs/v1/cornerstone/jobs.parquet",
+   "parquet_size_bytes": 1953
+  }
+ }
+}

@@ -38,15 +38,15 @@ export const fixture = (file: string) => readFileSync(join(import.meta.dirname, 
 export type Asked = { url: string; ask: Ask };
 
 /** `answer` replaces what a source says, for a source that is down or no longer holds an ad. */
-export function recorded(answer: (url: string) => Partial<Reply> | undefined = () => undefined) {
+export function recorded(answer: (url: string, ask: Ask) => Partial<Reply> | undefined = () => undefined) {
   const asked: Asked[] = [];
   const net = new Net(async (url, ask) => {
     asked.push({ url, ask });
-    const other = answer(url);
+    const other = answer(url, ask);
     // No source here has a robots file unless a test gives it one.
     const file = url.endsWith("/robots.txt") ? undefined : FILES.find(([host]) => host.test(new URL(url).hostname))?.[1];
     const body = other?.body ?? (file ? fixture(file) : "");
-    return { status: other?.status ?? (file || other ? 200 : 404), headers: other?.headers ?? {}, body, bytes: body.length };
+    return { status: other?.status ?? (file || other ? 200 : 404), headers: other?.headers ?? {}, body, data: other?.data, bytes: other?.data?.length ?? body.length };
   }, async () => {});
   return { net, asked };
 }

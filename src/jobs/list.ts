@@ -1,6 +1,7 @@
 // What the person sees: the found ads that their choice asks for, each once.
 import type { Choice } from "../shared/search.ts";
 import type { Found } from "./cache.ts";
+import { filedSystem } from "./jobfile.ts";
 import { fits, flat, type Marks, sameKey } from "./job.ts";
 import { judge, type Judged, type Person } from "./judge.ts";
 import { type Hidden, HIDDEN } from "./reasons.ts";
@@ -10,7 +11,7 @@ import { system } from "./systems.ts";
 /** `own`: the employer's own feed, not a public job service. */
 export type Credit = { name: string; credit: string; link: string; own: boolean; key?: Service["key"] };
 
-export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale" | "followed" | "reading"> & Marks & {
+export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale" | "followed" | "reading" | "filed"> & Marks & {
   credits: Credit[];
   asks?: Judged["asks"];
   /** Why it is hidden at first; such a job is listed only when the person asks to see them. */
@@ -21,6 +22,8 @@ export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale" | 
   kept?: boolean;
 };
 
+/** A source that is an employer's own system, not a public job service. */
+const employers = (source: string) => system(source) ?? filedSystem(source);
 const wordless = (job: Found) => SERVICES.some((one) => one.id === job.source && one.wordless);
 
 function creditFor(job: Found): Credit {
@@ -28,7 +31,7 @@ function creditFor(job: Found): Credit {
   // These two link to the ad itself, so that the link to each job is always shown.
   const toTheAd = service?.id === "himalayas" || service?.id === "stellenonline";
   if (service) return { name: service.name, credit: service.credit, key: service.key, link: toTheAd ? job.url : service.link, own: false };
-  const name = system(job.source)?.name ?? job.source;
+  const name = employers(job.source)?.name ?? job.source;
   return { name, credit: `From the employer's own job page (${name}).`, link: job.url, own: true };
 }
 
@@ -54,14 +57,14 @@ export function rowsOf(found: Found[], choice: Choice, person: Person): Listed[]
   for (const ads of [...groups.values()].flat()) {
     // The employer's own feed comes first: it says more, and it knows first that a job is gone. A source
     // without the ad's words comes last, so that keeping the job takes them from another.
-    ads.sort((a, b) => Number(!system(a.source)) - Number(!system(b.source)) || Number(a.closed) - Number(b.closed) || Number(wordless(a)) - Number(wordless(b)));
+    ads.sort((a, b) => Number(!employers(a.source)) - Number(!employers(b.source)) || Number(a.closed) - Number(b.closed) || Number(wordless(a)) - Number(wordless(b)));
     const shown = ads.map((ad) => ({ ad, marks: fits(ad, choice, ad.followed) })).filter((one) => one.marks !== null);
     if (!shown.length) continue;
     const { ad, marks } = shown[0]!;
     const { asks, hidden, rank } = judge(ad, person, choice);
-    const { source: _source, accepts: _accepts, countries: _countries, stale: _stale, followed: _followed, reading: _reading, ...job } = ad;
+    const { source: _source, accepts: _accepts, countries: _countries, stale: _stale, followed: _followed, reading: _reading, filed: _filed, ...job } = ad;
     // While the employer's own feed is being read it alone decides; otherwise every copy has to be gone.
-    const own = ads.filter((one) => system(one.source) && !one.stale);
+    const own = ads.filter((one) => employers(one.source) && !one.stale);
     const closed = (own.length ? own : ads).every((one) => one.closed || one.stale);
     rows.push({ job: { ...job, ...marks!, closed, credits: ads.map(creditFor), ...(asks ? { asks } : {}), ...(hidden ? { hidden } : {}) }, rank });
   }

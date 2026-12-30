@@ -38,7 +38,6 @@
     "electron": "45.8.2",
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
-    "hyparquet": "1.35.3",
     "hyparquet-compressors": "1.1.5",
     "pdfjs-dist": "6.5.438",
     "playwright-core": "1.66.1",
@@ -48,6 +47,7 @@
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "0.3.234",
     "@earendil-works/pi-ai": "1.10.0",
-    "ajv": "8.20.0"
+    "ajv": "8.20.0",
+    "hyparquet": "1.35.3"
   }
 }

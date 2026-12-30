@@ -12,6 +12,7 @@ import { Cache } from "./cache.ts";
 import { CountryFiles, type Employer } from "./files.ts";
 import type { Person } from "./judge.ts";
 import { type Hidden, HIDDEN } from "./reasons.ts";
+import { JobFile } from "./jobfile.ts";
 import { adText, type Named, sameAd } from "./keep.ts";
 import { type Pasted, readLink, webAddress } from "./link.ts";
 import type { Listed } from "./list.ts";
@@ -62,6 +63,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
   };
   const net = new Net();
   const files = new CountryFiles(join(app.getAppPath(), "data"), net);
+  const jobFile = new JobFile(join(app.getPath("userData"), "job-file"), net);
   // The ads are read again from their sources, so they stay outside the person's data and its backups.
   let cache: Cache | null = null;
   const ads = () => (cache ??= new Cache(join(app.getPath("userData"), "ads.db")));
@@ -120,7 +122,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     const follows: Employer[] = records<Follow>("follow").map(({ system, slug, name }) => ({ system, slug, name, country: null }));
     // The search asks more for a person who speaks little German, so it gets the profile's languages too.
     const done = search({
-      choice: { ...chosen, languages: judgedBy(chosen).languages }, follows, net, files, cache: ads(), stop: stop.signal,
+      choice: { ...chosen, languages: judgedBy(chosen).languages }, follows, net, files, jobFile, cache: ads(), stop: stop.signal,
       onProgress: (now) => {
         report = now;
         list.saved();
@@ -156,7 +158,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     if (found) job!.place = found.job.place;
     if (!job?.company || !job.title || isKept(job, applied())) return;
     const data = store(true);
-    const ad = await adText(net.aside(), { url: value, origin: found?.origin, id: found?.job.id });
+    const ad = ads().get<string>(`words/${value}`) ?? await adText(net.aside(), { url: value, origin: found?.origin, id: found?.job.id });
     // A second press may have kept it while the ad was being read.
     if (isKept(job, applied())) return;
     addJob(data, { ...job, closes: "", sent: "", ad: ad.slice(0, 200_000) });

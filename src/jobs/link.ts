@@ -34,6 +34,10 @@ type Posting = {
   "@graph"?: unknown;
   title?: unknown;
   description?: unknown;
+  responsibilities?: unknown;
+  qualifications?: unknown;
+  skills?: unknown;
+  experienceRequirements?: unknown;
   hiringOrganization?: { name?: unknown };
   jobLocation?: unknown;
 };
@@ -56,9 +60,16 @@ function posting(page: string): Posting | undefined {
 
 /** The words of the job a page describes for search engines, as HTML, when it does. */
 export function description(page: string): string | null {
-  const words = posting(page)?.description;
-  // Some pages write the HTML itself as entities.
-  return typeof words === "string" ? (words.includes("<") ? words : text(words)) : null;
+  const job = posting(page);
+  let words = "";
+  // Some pages put what is asked, such as the languages, beside the description and not in it.
+  for (const part of [job?.description, job?.responsibilities, job?.qualifications, job?.skills, job?.experienceRequirements]) {
+    if (typeof part !== "string") continue;
+    // Some pages write the HTML itself as entities.
+    const html = part.includes("<") ? part : text(part);
+    if (!words.includes(html)) words += words ? `<br>${html}` : html;
+  }
+  return words || null;
 }
 
 const string = (value: unknown) => (typeof value === "string" && value.trim() ? text(value) : null);

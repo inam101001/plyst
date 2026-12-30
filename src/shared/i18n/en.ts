@@ -518,6 +518,7 @@ export const en = {
   // fun: a search is running; the friendly part says plyst reads the ads so the person does not have to.
   "find.reading": "plyst is reading job ads, so you do not have to.",
   "find.read": "{read} of {total} employers read.",
+  "find.ads": "{read} of {total} fitting ads read.",
   "find.stoppedTime": "This search stopped after 30 minutes.",
   "find.stoppedPerson": "You stopped this search.",
   "find.left": { one: "{n} employer is left for the next search.", other: "{n} employers are left for the next search." },
@@ -548,7 +549,7 @@ export const en = {
   "find.problem.unread": "That job page could not be read. Check the address and try again.",
   "find.problem.already": "That one is already in the list.",
   "find.sources": "Sources",
-  "find.lists": "Employer lists: ats-scrapers (CC0) and career-ops (MIT).",
+  "find.lists": "Job file: ats-scrapers (CC0). Employer lists: ats-scrapers and career-ops (MIT).",
   "find.esco": "Job names are based on the ESCO classification of the European Commission (https://ec.europa.eu/esco), changed by plyst.",
   "find.morePlaces": { one: "{n} more place", other: "{n} more places" },
   "find.otherNames": "Other names for {title}",
