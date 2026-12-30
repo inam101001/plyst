@@ -134,7 +134,10 @@ const ENGLISH = /engli(?:sh|sch)|anglais|ingl[eéê]s|engels|angielsk|engelsk/i;
  */
 function about(words: string, name: string): string {
   // "Fluent German and ideally English": what follows is no longer about German.
-  const parts = words.split(/[,;](?![^()]*\))|\s(?:and|und)\s(?=[^,;]*\b(?:ideally|idealerweise|preferably|optionally)\b)/);
+  // But "English and German (preferably C1)" wishes a level of both, so it stays one part.
+  const wish = "(?:ideally|idealerweise|preferably|optionally)";
+  const aside = new RegExp(`[,;](?![^()]*\\))|\\s(?:and|und)\\s(?=[^,;]*\\b${wish}\\b)(?!(?:${name})\\w*\\s*\\(?${wish}\\s+(?:at\\s+)?(?:(?:level|niveau)\\s+)?(?:[abc][12]|native))`, "i");
+  const parts = words.split(aside);
   const named = new RegExp(name, "i");
   const at = parts.findIndex((part) => named.test(part));
   if (at < 0) return needed(words, name);
@@ -144,8 +147,8 @@ function about(words: string, name: string): string {
   // A list runs on: "Knowledge of German, French, Italian, or Spanish is a plus".
   const after = parts.slice(at + 1, own ? end : undefined).filter((part) => states(part, name) && !ENGLISH.test(part) && !WAIVES_ANOTHER.test(part));
   // Only the wish word of the sentence's start: a level there belongs to what it names.
-  const wish = at === 0 ? undefined : own ? (OPENS.test(parts[at - 1]!) ? parts[at - 1] : undefined) : parts[0]!.match(WISH_FIRST)?.[0];
-  return needed([...(wish ? [wish] : []), parts[at]!, ...after].join(","), name);
+  const opener = at === 0 ? undefined : own ? (OPENS.test(parts[at - 1]!) ? parts[at - 1] : undefined) : parts[0]!.match(WISH_FIRST)?.[0];
+  return needed([...(opener ? [opener] : []), parts[at]!, ...after].join(","), name);
 }
 
 function levelIn(words: string): number {

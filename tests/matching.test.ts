@@ -214,6 +214,7 @@ test("a comma sets another requirement apart, which does not decide about German
     ["Fluent German (preferably native)", "must 4"],
     ["Fluent German (preferably at C1 level)", "must 4"],
     ["Fluent English and preferably B2 German", "not-needed"],
+    ["Fluent English and German (preferably C1)", "must 4"],
   ];
   assert.deepEqual(sentences.map(([words]) => [words, read(words)]), sentences);
 });
