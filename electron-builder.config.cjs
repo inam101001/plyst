@@ -1,4 +1,27 @@
 const { version } = require("./package.json");
+const { packages } = require("./package-lock.json");
+
+// The packages plyst imports. The AI libraries also list what their other companies and features
+// need, which nothing here loads, so everything else stays out of the installers.
+const SHIPPED = [
+  "@anthropic-ai/claude-agent-sdk",
+  "@earendil-works/pi-ai",
+  "@earendil-works/pi-schema",
+  "@earendil-works/pi-telemetry",
+  "ajv",
+  "fast-deep-equal",
+  "fast-uri",
+  "json-schema-traverse",
+  "openai",
+  "partial-json",
+  "require-from-string",
+];
+// By name, because the installer lifts nested packages to the top.
+const unused = [...new Set(Object.entries(packages)
+  .filter(([path, entry]) => path && !entry.dev)
+  .map(([path]) => path.slice(path.lastIndexOf("node_modules/") + "node_modules/".length))
+  .filter((name) => !SHIPPED.includes(name)))]
+  .map((name) => `!node_modules/${name}/**`);
 
 // Only the release workflow sets this; every other build is named and labelled a test.
 const release = process.env.PLYST_RELEASE === "1";
@@ -13,7 +36,7 @@ module.exports = {
   productName: "plyst",
   copyright: "Copyright (C) 2026 Inam Ul Haq",
   directories: { output: "release" },
-  files: ["dist/**", "data/**", "package.json"],
+  files: ["dist/**", "data/**", "package.json", ...unused],
   extraMetadata: { plystRelease: release },
   extraResources: ["LICENSE", "NOTICE"],
   win: {
