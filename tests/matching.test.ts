@@ -112,6 +112,12 @@ function ad(title: string, set: Partial<Raw> & { words?: string } = {}): Found {
   return { ...job, closed: false, ...(words ? { reading: readAd(title, words, job.countries) } : {}) };
 }
 
+test("a language with too few hand-checked ads is labelled but hides nothing", () => {
+  const found = [ad("Customer Service Representative - Dutch Speaking", { words: "Fluent Dutch is required for this role." })];
+  const list = rows(found, speaking(5));
+  assert.deepEqual([list.hidden, list.jobs[0]!.asks?.code, list.jobs[0]!.asks?.need], [{}, "nl", "must"]);
+});
+
 test("jobs asking more years go down, then unclear remote ones last, and German not needed comes before newer", () => {
   const found = [
     ad("Marketing Manager", { posted: "2026-12-20", words: "Excellent communication skills in both English and German." }),
