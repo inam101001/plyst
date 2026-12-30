@@ -4,8 +4,11 @@ import type { SearchAnswer } from "../jobs/ipc.ts";
 import type { Formats } from "../shared/format.ts";
 import { said } from "../shared/backup-words.ts";
 import { CODES } from "../shared/countries.ts";
+import { HIDDEN } from "../jobs/reasons.ts";
 import type { Key, Words } from "../shared/i18n/index.ts";
-import { type Choice, missing, type Places } from "../shared/search.ts";
+import { LANGUAGES, NATIVE, type Spoken } from "../shared/person.ts";
+import { type Choice, missing, type Places, wantedOf } from "../shared/search.ts";
+import { type NameEdit, otherNames } from "../shared/titles.ts";
 import { classed, make } from "./backups.ts";
 
 type Say = { t: Words } & Formats;
@@ -13,6 +16,8 @@ type Ask = (action: string, value?: string, most?: number) => Promise<SearchAnsw
 
 const PROBLEMS = ["notAnAddress", "notEmployer", "unread", "already"];
 const STEP = 100;
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const LABELS = { "not-needed": "find.lang.notNeeded", "not-mentioned": "find.lang.notMentioned", must: "find.lang.must", unclear: "find.lang.unclear" } as const;
 // An ad can name thousands of places; the rest are one press away.
 const PLACES = 4;
 // What the search says about a source it could not read, and the words for it.
@@ -227,6 +232,51 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
     const titles = part("chips");
     const anyTitle = tick("checkbox", t("find.anyTitle"), "anyTitle", (on) => choose({ anyTitle: on }));
 
+    const languageNames = new Intl.DisplayNames([tag], { type: "language" });
+    const spokenNames = LANGUAGES.map((code) => [code, languageNames.of(code) ?? code] as const).sort((a, b) => a[1].localeCompare(b[1], tag));
+    const levelName = (level: number) => (level === NATIVE ? t("find.native") : LEVELS[level - 1]!);
+
+    /** The other names of each typed title, which the person can remove and add to. */
+    const otherTitles = part("names");
+    const drawNames = () => {
+      const { titles, anyTitle: any, names: edits } = choice!;
+      const { languages } = wantedOf(choice!);
+      otherTitles.draw([any, titles, edits, languages], () => (any ? [] : titles.map((typed) => {
+        const edit: NameEdit = edits?.[typed] ?? { add: [], drop: [] };
+        const change = (next: NameEdit) => choose({ names: { ...choice!.names, [typed]: next } });
+        const shown = [...otherNames(typed, languages).filter((name) => !edit.drop.includes(name)), ...edit.add];
+        const chips = shown.map((name) => chip(name, `name:${typed}:${name}`, () => change(edit.add.includes(name)
+          ? { ...edit, add: edit.add.filter((one) => one !== name) }
+          : { ...edit, drop: [...edit.drop, name] })));
+        const more = entry(t("find.addName", { title: typed }), t("find.addNameHint"), t("find.add"), (value) => {
+          change({ add: [...new Set([...edit.add, value])], drop: edit.drop.filter((one) => one !== value) });
+          return true;
+        });
+        return fold(`names:${typed}`, t("find.otherNames", { title: typed }),
+          make("p", t("find.otherNamesHint")), classed(make("div", "", ...chips), "chips"), more.form);
+      })));
+    };
+
+    const spoken = part("chips");
+    const spokenNote = classed(make("p"), "hint");
+    const language = Object.assign(make("select"), { ariaLabel: t("find.language") });
+    language.dataset.key = "language";
+    language.append(...spokenNames.map(([code, name]) => new Option(name, code)));
+    language.value = "en";
+    const level = Object.assign(make("select"), { ariaLabel: t("find.level") });
+    level.dataset.key = "level";
+    level.append(...[...LEVELS.keys(), NATIVE - 1].map((at) => new Option(levelName(at + 1), String(at + 1))));
+    level.value = "4";
+    const person = (): Spoken[] => choice!.languages ?? answer!.person.languages;
+    const addLanguage = press(t("find.add"), "addLanguage", () =>
+      choose({ languages: [...person().filter((one) => one.code !== language.value), { code: language.value, level: Number(level.value) }] }), "fill");
+    const years = Object.assign(make("input"), { type: "number", min: "0", max: "60", ariaLabel: t("find.years") });
+    years.dataset.key = "years";
+    years.addEventListener("change", () => choose({ years: years.value === "" ? undefined : Number(years.value) }));
+    const about = group(t("find.aboutYou"),
+      make("p", t("find.languages")), spoken.element, classed(make("div", "", language, level, addLanguage), "field"), spokenNote,
+      classed(make("label", "", make("span", t("find.years")), years), "years"));
+
     const run = part("go-row");
     const problem = classed(make("p"), "notice warning");
     problem.role = "alert";
@@ -243,7 +293,8 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
     const asked = [
       group(t("find.kind"), classed(make("div", "", ...modes.map(([, one]) => one.label)), "ticks")),
       again, countries.box, remoteFrom.box, homeGroup,
-      group(t("find.titles"), title.form, titles.element, anyTitle.label),
+      group(t("find.titles"), title.form, titles.element, anyTitle.label, otherTitles.element),
+      about,
     ];
     node.replaceChildren(...(!on ? [...asked, problem] : [
       make("h1", t("find.title")),
@@ -291,6 +342,12 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
       anyTitle.input.checked = choice.anyTitle;
       titles.draw(choice.titles, () => choice!.titles.map((name) =>
         chip(name, `title:${name}`, () => choose({ titles: choice!.titles.filter((one) => one !== name) }))));
+      drawNames();
+      const languages = person();
+      spoken.draw(languages, () => languages.map(({ code, level: known }) =>
+        chip(`${languageNames.of(code) ?? code} ${levelName(known)}`, `spoken:${code}`, () => choose({ languages: person().filter((one) => one.code !== code) }))));
+      spokenNote.textContent = !languages.length ? t("find.noLanguages") : answer.person.fromProfile ? t("find.fromProfile") : "";
+      if (document.activeElement !== years) years.value = String(choice.years ?? answer.person.years ?? "");
 
       const wrong = answer.problem;
       problem.hidden = !wrong;
@@ -321,7 +378,18 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
         ];
       });
 
-      results.draw([needed, answer.total, answer.results, answer.listing], () => {
+      const hiddenJobs = () => {
+        const reasons = HIDDEN.filter((reason) => answer!.hidden[reason]);
+        if (!reasons.length) return null;
+        const count = reasons.reduce((sum, reason) => sum + answer!.hidden[reason]!, 0);
+        return classed(make("div", "", make("p", t("find.hidden", { n: count })), classed(make("div", "", ...reasons.map((reason) => {
+          const button = press(t(`find.hid.${reason}`, { n: answer!.hidden[reason]! }), `show:${reason}`, () => void act("show", reason));
+          button.ariaPressed = String(answer!.show.includes(reason));
+          return button;
+        })), "chips")), "hidden-jobs");
+      };
+
+      results.draw([needed, answer.total, answer.results, answer.listing, answer.hidden, answer.show], () => {
         if (needed.length) return [];
         // Nothing is known yet, which is not the same as nothing found.
         if (answer!.listing && !answer!.total) return [make("p", t("find.listing"))];
@@ -337,7 +405,10 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
             classed(make("div", "", own(job.company), ...(job.place ? placed(job.place, `places:${job.url}`) : []),
               job.hiresIn ? make("span", t("find.employerIn", { country: names.of(job.hiresIn) ?? job.hiresIn })) : null,
               posted ? make("span", t("find.posted", { date: dated(Number(posted[1]), Number(posted[2]), Number(posted[3])) })) : null), "meta"),
+            job.asks?.words && job.asks.need !== "not-mentioned" ? classed(make("p", t("find.adSays", { words: job.asks.words })), "said") : null,
             classed(make("p", "", ...tags(
+              job.asks !== undefined && t(LABELS[job.asks.need], { language: languageNames.of(job.asks.code) ?? job.asks.code }),
+              job.hidden !== undefined && t(`find.tag.${job.hidden}`),
               job.closed && t("find.closed"),
               job.placeUnclear && t("find.placeUnclear"),
               job.countryUnclear && t("find.countryUnclear"),
@@ -348,6 +419,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
         });
         return [
           make("p", answer!.total ? t("find.found", { n: answer!.total }) : t("find.none")),
+          hiddenJobs(),
           make("ul", "", ...rows),
           answer!.total > rows.length ? press(t("find.more"), "more", () => { most += STEP; void act("view"); }) : null,
         ];
@@ -369,6 +441,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
         make("h2", t("find.sources")),
         ...answer!.sources.map((source) => make("p", "", open(source.key ? t(source.key) : source.credit, source.link, `source:${source.name}`))),
         make("p", t("find.lists")),
+        make("p", t("find.esco")),
       ]);
     };
   }

@@ -1,5 +1,5 @@
 // Intent (the ask for stellenonline.de): a person who chose Germany gets its jobs too, by one search
-// for each job title and no further pages; the jobs join the others without doubles, name the site and
+// for each job title, and for each of its other names (the ask that a typed title finds them), and no further pages; the jobs join the others without doubles, name the site and
 // link to the ad; a job it no longer lists is not marked closed; plyst never reads its /job/ pages;
 // and a changed answer or a refusal is named plainly without stopping the other sources.
 import assert from "node:assert/strict";
@@ -12,12 +12,13 @@ import { CountryFiles } from "../src/jobs/files.ts";
 import { jobFrom } from "../src/jobs/job.ts";
 import { adText } from "../src/jobs/keep.ts";
 import { readLink } from "../src/jobs/link.ts";
-import { listed } from "../src/jobs/list.ts";
+import { listed as judged } from "../src/jobs/list.ts";
 import { BlockedError, type Reply } from "../src/jobs/net.ts";
 import { search } from "../src/jobs/search.ts";
 import { type Choice, NO_CHOICE } from "../src/shared/search.ts";
 import { fixture, recorded } from "./recorded.ts";
 
+const listed = (...args: Parameters<typeof judged>) => judged(...args).jobs;
 const work = mkdtempSync(join(tmpdir(), "plyst-stellenonline-"));
 const caches: Cache[] = [];
 after(() => {
@@ -50,20 +51,20 @@ function answerWith(change: (jobs: { title?: string }[]) => object[]): string {
 const answering = (reply: Partial<Reply>) => recorded((url) => (url.includes("stellenonline") ? reply : undefined));
 const toSite = <T extends { url: string }>(asked: T[]) => asked.filter((one) => one.url.includes("stellenonline"));
 
-test("each job title is one search_jobs call for the newest 50, and no further page is asked", async () => {
+test("each job title and other name is one search_jobs call for the newest 50, and no further page is asked", async () => {
   const { net, asked } = answering({ headers: { "mcp-session-id": "a-session" } });
-  await search({ choice: { ...germany, titles: ["Elektriker", "Buchhalter"] }, follows: [], net, files, cache: newCache() });
+  await search({ choice: { ...germany, titles: ["Elektriker", "Gleisbauer"] }, follows: [], net, files, cache: newCache() });
 
   const sent = toSite(asked).map((one) => ({ url: one.url, message: JSON.parse(one.ask.body!) as { method: string; params?: { name?: string; arguments?: object } }, session: one.ask.headers!["mcp-session-id"] }));
   assert.deepEqual([...new Set(sent.map((one) => one.url))], ["https://www.stellenonline.de/mcp"]);
   assert.deepEqual(sent.map((one) => [one.message.method, one.session]), [
-    ["initialize", undefined], ["notifications/initialized", "a-session"], ["tools/call", "a-session"], ["tools/call", "a-session"],
+    ["initialize", undefined], ["notifications/initialized", "a-session"], ...Array(6).fill(["tools/call", "a-session"]),
   ]);
   // The saved answer says there are 129 pages.
-  assert.deepEqual(sent.slice(2).map((one) => [one.message.params!.name, one.message.params!.arguments]), [
-    ["search_jobs", { q: "Elektriker", sort: "date", rows: 50 }],
-    ["search_jobs", { q: "Buchhalter", sort: "date", rows: 50 }],
-  ]);
+  // The typed titles first, then the other names of the first one; the second has none.
+  const names = ["Elektriker", "Gleisbauer", "Elektroniker", "Electrician", "Elektroinstallateur", "Electrical Fitter"];
+  assert.deepEqual(sent.slice(2).map((one) => [one.message.params!.name, one.message.params!.arguments]),
+    names.map((q) => ["search_jobs", { q, sort: "date", rows: 50 }]));
 });
 
 test("the site is asked only for on-site jobs in Germany", async () => {

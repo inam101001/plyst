@@ -1,4 +1,6 @@
 // Public job services whose rules let a program read them. Each is named as it asks.
+import { wantedOf } from "../shared/search.ts";
+import { otherNames, searched } from "../shared/titles.ts";
 import { EURES_COUNTRIES } from "../shared/countries.ts";
 import type { Choice, Places } from "../shared/search.ts";
 import type { Raw } from "./job.ts";
@@ -44,8 +46,23 @@ function from<T>(questions: T[], after: string | undefined, scope: (question: T)
   return [...questions.slice(at), ...questions.slice(0, at)];
 }
 const day = (ms: number) => (Number.isFinite(ms) ? new Date(ms).toISOString() : undefined);
-/** No title to search by means one search for everything. */
-const queries = (choice: Choice) => (choice.anyTitle || !choice.titles.length ? [""] : choice.titles);
+// A service answers one question per name, so only the likeliest other names are asked.
+const OTHER_NAMES = 8;
+/**
+ * No title to search by means one search for everything. Each typed title comes first, then its other
+ * names, those in the countries' languages and in English in turn.
+ */
+function queries(choice: Choice, languages = wantedOf(choice).languages): string[] {
+  if (choice.anyTitle || !choice.titles.length) return [""];
+  const others = choice.titles.flatMap((title) => {
+    const names = searched({ titles: [title], languages, names: choice.names }).slice(1);
+    const english = new Set(otherNames(title, []));
+    const local = names.filter((name) => !english.has(name));
+    const rest = names.filter((name) => english.has(name));
+    return local.flatMap((name, at) => [name, ...rest.slice(at, at + 1)]).concat(rest.slice(local.length)).slice(0, OTHER_NAMES);
+  });
+  return [...new Set([...choice.titles, ...others])];
+}
 
 // EURES names Greece the way the European institutions do.
 const euresCode = (code: string) => (code === "GR" ? "el" : code.toLowerCase());
@@ -124,7 +141,7 @@ const himalayas: Service = {
   serves: (choice) => choice.remote,
   async *read(net, choice, after) {
     type Posting = { guid: string; title: string; companyName: string; applicationLink: string; pubDate?: number; locationRestrictions?: string[] };
-    const questions = choice.remoteFrom.flatMap((country) => queries(choice).map((title) => ({ country, title, scope: `himalayas|${country}|${title}` })));
+    const questions = choice.remoteFrom.flatMap((country) => queries(choice, []).map((title) => ({ country, title, scope: `himalayas|${country}|${title}` })));
     for (const { country, title, scope } of from(questions, after, (question) => question.scope)) {
       for (let page = 1; ; page++) {
         const ask = new URL("https://himalayas.app/jobs/api/search");

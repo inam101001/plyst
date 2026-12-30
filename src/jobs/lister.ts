@@ -1,5 +1,7 @@
 // When the list of found ads is made again, and how long the thread that makes it is kept.
 import type { Choice } from "../shared/search.ts";
+import type { Person } from "./judge.ts";
+import type { Hidden } from "./reasons.ts";
 import type { ListAsk, ListReply } from "./list-worker.ts";
 import type { Listed } from "./list.ts";
 
@@ -13,7 +15,7 @@ const WAIT = 300;
 // ends when nobody asked for this long. The rows already answered are kept.
 const IDLE = 60_000;
 
-export type Results = { results: Listed[]; total: number; listing: boolean };
+export type Results = { results: Listed[]; total: number; listing: boolean; hidden: ListReply["hidden"] };
 type Times = { every: number; wait: number; idle: number };
 
 export class Lister {
@@ -21,7 +23,7 @@ export class Lister {
   #release: () => void;
   #times: Times;
   // The rows last answered, and how long reading the saved ads for them took.
-  #made: (ListReply & { of: string; most: number; at: number; took: number }) | null = null;
+  #made: (ListReply & { of: string; show: string; most: number; at: number; took: number }) | null = null;
   #stale = false;
   // The followed employers the list was last asked for with.
   #follows = "";
@@ -43,25 +45,26 @@ export class Lister {
     this.#stale = true;
   }
 
-  async results(choice: Choice, most: number, running: boolean, follows: string[] = []): Promise<Results> {
+  async results(choice: Choice, most: number, running: boolean, follows: string[] = [], person: Person = { languages: [] }, show: Hidden[] = []): Promise<Results> {
     this.#rest();
     // Made again as after a save, so that the rows shown stay until the new ones are there.
     if (this.#follows !== follows.join()) this.#stale = true;
     this.#follows = follows.join();
-    const of = JSON.stringify(choice);
+    const of = JSON.stringify([choice, person]);
+    const showing = show.join();
     const current = () => (this.#made?.of === of ? this.#made : null);
     const known = current();
-    const more = known !== null && known.most < most && known.jobs.length < known.total;
+    const more = known !== null && (known.show !== showing || (known.most < most && known.jobs.length < known.total));
     const due = known ? known.at + (running ? Math.max(this.#times.every, TIMES_AS_LONG * known.took) : 0) : 0;
     const old = this.#stale && known !== null && Date.now() >= due;
     if (!this.#making && (!known || more || old)) {
       const again = !known || old || this.#empty;
       if (again) this.#stale = false;
       const at = again ? Date.now() : known!.at;
-      this.#making = this.#ask({ choice, follows, most, again })
+      this.#making = this.#ask({ choice, person, show, follows, most, again })
         .then((reply) => {
           this.#empty = false;
-          this.#made = { ...reply, of, most, at, took: again ? Date.now() - at : known!.took };
+          this.#made = { ...reply, of, show: showing, most, at, took: again ? Date.now() - at : known!.took };
           this.broken = null;
         }, (error: unknown) => {
           this.#empty = true;
@@ -78,7 +81,7 @@ export class Lister {
     // While a search runs the window asks again anyway; once it has ended, ads saved since the list
     // was made are still to be listed.
     const listing = !this.broken && (running ? !now : this.#making !== null || this.#stale);
-    return { results: now?.jobs.slice(0, most) ?? [], total: now?.total ?? 0, listing };
+    return { results: now?.jobs.slice(0, most) ?? [], total: now?.total ?? 0, hidden: now?.hidden ?? {}, listing };
   }
 
   /** Ends the thread; the next list that is wanted starts a new one. */

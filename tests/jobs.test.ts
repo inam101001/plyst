@@ -1,6 +1,7 @@
 // Intent (the ask for job sources): plyst searches only where, and for what, the person chose; says
 // when an ad names no country; shows one job once and marks a gone one closed; names each source;
 // never reads LinkedIn, Indeed, StepStone or Xing; and a source that is down never stops the others.
+import { titleMatcher } from "../src/shared/titles.ts";
 import assert from "node:assert/strict";
 import { createServer, request } from "node:http";
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -10,10 +11,10 @@ import { after, test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { Cache } from "../src/jobs/cache.ts";
 import { CountryFiles, readEmployers, REPOSITORY } from "../src/jobs/files.ts";
-import { fits, jobFrom, titleFits } from "../src/jobs/job.ts";
+import { fits, jobFrom } from "../src/jobs/job.ts";
 import { readLink } from "../src/jobs/link.ts";
 import { Lister } from "../src/jobs/lister.ts";
-import { listed } from "../src/jobs/list.ts";
+import { listed as judged } from "../src/jobs/list.ts";
 import { BlockedError, Net, transport } from "../src/jobs/net.ts";
 import { readCities, whereIs } from "../src/jobs/places.ts";
 import { search } from "../src/jobs/search.ts";
@@ -22,6 +23,7 @@ import { CODES, countryName } from "../src/shared/countries.ts";
 import { type Choice, missing, NO_CHOICE, readChoice } from "../src/shared/search.ts";
 import { fixture, recorded } from "./recorded.ts";
 
+const listed = (...args: Parameters<typeof judged>) => judged(...args).jobs;
 const data = join(import.meta.dirname, "..", "data");
 const work = mkdtempSync(join(tmpdir(), "plyst-jobs-"));
 const caches: Cache[] = [];
@@ -141,7 +143,9 @@ test("remote from Portugal and Canada: no ad that takes people only from elsewhe
   for (const elsewhere of ["Remote, Netherlands", "Remote, United Kingdom", "Remote, Poland", "Austria", "France", "United States", "Paris, France"]) {
     assert.ok(!places.includes(elsewhere), `an ad for ${elsewhere} is shown`);
   }
-  assert.equal(jobs.find((job) => job.place === "Remote")?.countryUnclear, true);
+  // A talent pool, so it is hidden at first and listed once its reason is pressed.
+  const pool = judged(cache.all(), choice, undefined, ["pool"]).jobs.find((job) => job.place === "Remote");
+  assert.deepEqual([pool?.hidden, pool?.countryUnclear], ["pool", true]);
   assert.equal(jobs.find((job) => job.place === "Remote, Canada")?.countryUnclear, false);
   // Worded as ads word it: "anywhere" within one country is not the whole world.
   for (const place of ["Anywhere in the US", "Global Remote (US)"]) {
@@ -347,7 +351,7 @@ test("a home-based location is remote, a part of Africa is not all of it, and KS
 
 test("a title word of six letters or more also finds it at the end of a longer word", () => {
   const titles = (JSON.parse(fixture("eures.json")) as { jvs: { title: string }[] }).jvs.map((ad) => ad.title);
-  const found = (wanted: string) => titles.filter((title) => titleFits(title, [wanted])).map((title) => title.split(" ")[0]);
+  const found = (wanted: string) => titles.filter((title) => titleMatcher({ titles: [wanted], languages: [] })(title)).map((title) => title.split(" ")[0]);
   assert.deepEqual(found("Projektleiter"), ["Gesamtprojektleiter", "Gesamtprojektleiter"]);
   assert.deepEqual(found("Leiter"), ["Gesamtprojektleiter", "Gesamtprojektleiter"]);
   assert.deepEqual(found("Techniker"), ["Servicetechniker"]);
@@ -679,7 +683,7 @@ test("a list that could not be made is told, and is made when asked again", asyn
   let fails = true;
   const list = new Lister(async () => {
     if (fails) throw new Error("database is locked");
-    return { jobs: [], total: 0 };
+    return { jobs: [], total: 0, hidden: {} };
   }, () => {});
   assert.deepEqual([(await list.results(germany, 100, true)).listing, list.broken], [false, "database is locked"]);
   fails = false;
@@ -694,7 +698,7 @@ test("while a search runs, a list that took long to make is made again less ofte
     made++;
     // As long as a list for many countries takes.
     context.mock.timers.tick(9_000);
-    return { jobs: [], total: 0 };
+    return { jobs: [], total: 0, hidden: {} };
   }, () => {});
   await list.results(germany, 100, true);
   list.saved();
@@ -716,7 +720,7 @@ test("a list nobody asked for loses its thread, not the rows shown, and never wh
   const list = new Lister(async (ask) => {
     asks.push(ask.again);
     await turn(120);
-    return { jobs: jobs.slice(0, ask.most), total: jobs.length };
+    return { jobs: jobs.slice(0, ask.most), total: jobs.length, hidden: {} };
   }, () => released++, { wait: 1, idle: 40 });
   await list.results(germany, 1, false);
   await turn(80);
@@ -724,7 +728,7 @@ test("a list nobody asked for loses its thread, not the rows shown, and never wh
   await turn(150);
   assert.equal(released, 1);
   // Opening an ad asks for the same rows: they are there, and no thread is started for them.
-  assert.deepEqual(await list.results(germany, 1, false), { results: jobs.slice(0, 1), total: jobs.length, listing: false });
+  assert.deepEqual(await list.results(germany, 1, false), { results: jobs.slice(0, 1), total: jobs.length, hidden: {}, listing: false });
   assert.deepEqual(asks, [true]);
   // "Show more" needs the new thread, which holds no list yet and so reads the saved ads.
   await list.results(germany, 2, false);

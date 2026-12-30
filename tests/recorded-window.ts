@@ -12,6 +12,8 @@ const ANSWERS: [string, string][] = [
   // Before the board's list, which its address also lies under: one job's own words.
   ["boards-api.greenhouse.io/v1/boards/gitlab/jobs/8985068002", JSON.stringify({ content: "&lt;p&gt;Sell to the public sector in the Netherlands.&lt;/p&gt;" })],
   ["boards-api.greenhouse.io/v1/boards/gitlab/", fixture("greenhouse.json")],
+  // A German employer's feed with two of its ads: one that needs German and one that does not.
+  ["1komma5grad.jobs.personio.de/xml", fixture("personio-de.xml")],
   ["jobs.personio.de/xml", fixture("personio.xml")],
   ["himalayas.app", fixture("himalayas.json")],
   ["chery.zhiye.com/api/Jobad/GetJobAdPageList", fixture("beisen.json")],

@@ -111,8 +111,9 @@ test("Canada's Job Bank is asked only when Canada is chosen, through its feed", 
   const { net, asked } = recorded();
   const cache = newCache();
   await search({ choice, follows: [], net, files: new CountryFiles(work), cache });
-  assert.deepEqual(asked.map((one) => new URL(one.url).pathname), ["/jobsearch/feed/jobSearchRSSfeed"]);
-  assert.equal(new URL(asked[0]!.url).searchParams.get("searchstring"), "nurse");
+  assert.deepEqual([...new Set(asked.map((one) => new URL(one.url).pathname))], ["/jobsearch/feed/jobSearchRSSfeed"]);
+  // The typed title, then its other names.
+  assert.deepEqual(asked.map((one) => new URL(one.url).searchParams.get("searchstring")), ["nurse", "Registered Nurse", "Staff Nurse"]);
   const [first] = cache.all().filter((job) => job.source === "jobbank");
   assert.deepEqual([first!.company !== "", first!.countries, first!.url.startsWith("https://www.jobbank.gc.ca/jobsearch/jobposting/")], [true, ["CA"], true]);
 });
