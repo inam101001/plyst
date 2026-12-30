@@ -499,7 +499,6 @@ export const pt: Catalogue = {
   "find.need.countries": "Escolha onde podem ficar as vagas presenciais e híbridas.",
   "find.need.remoteFrom": "Escolha de onde as vagas remotas devem aceitar pessoas.",
   "find.need.titles": "Adicione um cargo ou marque “Qualquer cargo”.",
-  "find.searching": "Procurando.",
   "find.reading": "O plyst lê os anúncios para você não precisar ler.",
   "find.read": "{read} de {total} empregadores lidos.",
   "find.stoppedTime": "Esta busca parou após 30 minutos.",

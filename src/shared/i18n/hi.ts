@@ -499,7 +499,6 @@ export const hi: Catalogue = {
   "find.need.countries": "चुनें कि दफ़्तर और हाइब्रिड नौकरियाँ कहाँ हों।",
   "find.need.remoteFrom": "चुनें कि रिमोट नौकरियाँ कहाँ के लोगों को लें।",
   "find.need.titles": "कोई पद जोड़ें या “कोई भी पद” चुनें।",
-  "find.searching": "खोज जारी है।",
   "find.reading": "plyst नौकरी के विज्ञापन पढ़ रहा है, ताकि आपको न पढ़ने पड़ें।",
   "find.read": "{total} में से {read} नियोक्ता पढ़े गए।",
   "find.stoppedTime": "यह खोज 30 मिनट बाद रुक गई।",

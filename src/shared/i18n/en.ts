@@ -507,7 +507,6 @@ export const en = {
   "find.need.countries": "Choose where on-site and hybrid jobs may be.",
   "find.need.remoteFrom": "Choose where remote jobs must take people from.",
   "find.need.titles": "Add a job title, or tick Any title.",
-  "find.searching": "Searching.",
   // fun: a search is running; the friendly part says plyst reads the ads so the person does not have to.
   "find.reading": "plyst is reading job ads, so you do not have to.",
   "find.read": "{read} of {total} employers read.",

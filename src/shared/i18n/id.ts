@@ -499,7 +499,6 @@ export const id: Catalogue = {
   "find.need.countries": "Pilih lokasi lowongan di kantor dan hibrida.",
   "find.need.remoteFrom": "Pilih negara asal yang harus diterima lowongan jarak jauh.",
   "find.need.titles": "Tambahkan nama jabatan atau centang “Jabatan apa pun”.",
-  "find.searching": "Sedang mencari.",
   "find.reading": "plyst membaca lowongan supaya Anda tidak perlu.",
   "find.read": "{read} dari {total} pemberi kerja dibaca.",
   "find.stoppedTime": "Pencarian ini berhenti setelah 30 menit.",

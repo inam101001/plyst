@@ -499,7 +499,6 @@ export const ar: Catalogue = {
   "find.need.countries": "اختر أين يمكن أن تكون الوظائف في مقر العمل والهجينة.",
   "find.need.remoteFrom": "اختر البلدان التي يجب أن تقبل الوظائف عن بُعد أشخاصًا منها.",
   "find.need.titles": "أضف مسمى وظيفيًا أو اختر «أي مسمى».",
-  "find.searching": "جارٍ البحث.",
   "find.reading": "plyst يقرأ الإعلانات بدلًا منك.",
   "find.read": "قُرئ {read} من {total} من أصحاب العمل.",
   "find.stoppedTime": "توقف هذا البحث بعد 30 دقيقة.",

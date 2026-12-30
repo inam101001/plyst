@@ -499,7 +499,6 @@ export const es: Catalogue = {
   "find.need.countries": "Elige dónde pueden estar los empleos presenciales e híbridos.",
   "find.need.remoteFrom": "Elige de dónde deben aceptar personas los empleos en remoto.",
   "find.need.titles": "Añade un puesto o marca «Cualquier puesto».",
-  "find.searching": "Buscando.",
   "find.reading": "plyst lee los anuncios para que tú no tengas que hacerlo.",
   "find.read": "{read} de {total} empleadores leídos.",
   "find.stoppedTime": "Esta búsqueda se detuvo tras 30 minutos.",

@@ -351,9 +351,9 @@ test("a day with nothing left says time for a coffee, plainly once an applicatio
     { kind: "job", fields: { company: "Halden Logistics", title: "Operations analyst", added: day(-6), closes: day(2) } },
     { kind: "job", fields: { company: "Lindqvist Audio", title: "Support engineer", added: day(-9), sent: day(-4) } },
   ]);
-  // German's words for the mark are the longest to fit.
-  keep(folder, { language: "de" });
-  const t = words("de", String);
+  // French's words for the mark do not fit a narrow window without room of their own.
+  keep(folder, { language: "fr" });
+  const t = words("fr", String);
   const { app, page } = await opened(folder);
   const headline = page.locator(".hero h1");
   const mark = async (name: string, what: string) => {

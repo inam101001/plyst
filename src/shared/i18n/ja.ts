@@ -499,7 +499,6 @@ export const ja: Catalogue = {
   "find.need.countries": "出社とハイブリッドの勤務地を選んでください。",
   "find.need.remoteFrom": "リモート求人の応募可能な国を選んでください。",
   "find.need.titles": "職種名を追加するか、「職種を問わない」を選んでください。",
-  "find.searching": "検索しています。",
   "find.reading": "求人はplystが読んでいます。どうぞひと休みを。",
   "find.read": "{total}社中{read}社を読みました。",
   "find.stoppedTime": "この検索は30分で終了しました。",

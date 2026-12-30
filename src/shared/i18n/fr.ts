@@ -499,7 +499,6 @@ export const fr: Catalogue = {
   "find.need.countries": "Choisissez où peuvent se trouver les postes sur site et hybrides.",
   "find.need.remoteFrom": "Choisissez d’où les postes à distance doivent accepter des personnes.",
   "find.need.titles": "Ajoutez un intitulé ou cochez « Tous les intitulés ».",
-  "find.searching": "Recherche en cours.",
   "find.reading": "plyst lit les annonces pour que vous n’ayez pas à le faire.",
   "find.read": "{read} employeurs lus sur {total}.",
   "find.stoppedTime": "Cette recherche s’est arrêtée après 30 minutes.",
