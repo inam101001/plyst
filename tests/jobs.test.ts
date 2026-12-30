@@ -298,6 +298,17 @@ test("an ad whose place cannot be read stays only for an employer of a chosen co
   assert.equal(unread("US"), null);
 });
 
+// From the ask for followed employers whose lists name no place, as Beisen's do.
+test("a followed employer's job that names no place is listed and marked, for as long as they are followed", async () => {
+  const cache = newCache();
+  // No public service covers China, and no country file does either.
+  const choice = choose({ onSite: true, countries: ["CN"] });
+  await search({ choice, follows: [follow("beisen", "chery", "Chery")], net: recorded().net, files: noFiles, cache });
+  const shown = (follows: string[]) => listed(cache.all(new Set(follows)), choice).map((job) => [job.title, job.placeUnclear]).sort();
+  assert.deepEqual(shown(["beisen/chery"]), [["主管设备工程师(J28615)", true], ["人力资源助理（奇瑞汽车本部）(J33949)", true]]);
+  assert.deepEqual(shown([]), []);
+});
+
 test("a state, a province or a longer name is not read as the country inside it", () => {
   const cities = readCities(fixtureData("places.txt"));
   const places: [string, string[]][] = [

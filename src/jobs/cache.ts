@@ -3,8 +3,11 @@
 import { DatabaseSync } from "node:sqlite";
 import type { Job } from "./job.ts";
 
-/** `stale`: no source has listed the ad for so long that it cannot be called open. */
-export type Found = Job & { closed: boolean; stale?: boolean };
+/**
+ * `stale`: no source has listed the ad for so long that it cannot be called open. `followed`: the
+ * person follows its employer.
+ */
+export type Found = Job & { closed: boolean; stale?: boolean; followed?: boolean };
 
 const STALE_MS = 30 * 24 * 60 * 60_000;
 
@@ -69,10 +72,13 @@ export class Cache {
     return row ? { origin: row.origin as string, job: JSON.parse(row.data as string) as Job } : undefined;
   }
 
-  all(): Found[] {
+  /** `follows`: the origins of the employers the person follows now. */
+  all(follows: ReadonlySet<string> = new Set()): Found[] {
     const old = this.#now() - STALE_MS;
-    return this.#db.prepare("SELECT data, closed, seen FROM jobs").all()
-      .map((row) => ({ ...(JSON.parse(row.data as string) as Job), closed: row.closed === 1, stale: (row.seen as number) < old }));
+    return this.#db.prepare("SELECT origin, data, closed, seen FROM jobs").all()
+      .map((row) => ({
+        ...(JSON.parse(row.data as string) as Job), closed: row.closed === 1, stale: (row.seen as number) < old, followed: follows.has(row.origin as string),
+      }));
   }
 
   get<T>(key: string): T | undefined {

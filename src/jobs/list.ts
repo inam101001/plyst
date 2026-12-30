@@ -8,7 +8,7 @@ import { system } from "./systems.ts";
 /** `own`: the employer's own feed, not a public job service. */
 export type Credit = { name: string; credit: string; link: string; own: boolean };
 
-export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale"> & Marks & {
+export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale" | "followed"> & Marks & {
   credits: Credit[];
   /** Already an application of the person's. */
   kept?: boolean;
@@ -36,10 +36,10 @@ export function listed(found: Found[], choice: Choice): Listed[] {
   for (const ads of [...groups.values()].flat()) {
     // The employer's own feed comes first: it says more, and it knows first that a job is gone.
     ads.sort((a, b) => Number(!system(a.source)) - Number(!system(b.source)) || Number(a.closed) - Number(b.closed));
-    const shown = ads.map((ad) => ({ ad, marks: fits(ad, choice) })).filter((one) => one.marks !== null);
+    const shown = ads.map((ad) => ({ ad, marks: fits(ad, choice, ad.followed) })).filter((one) => one.marks !== null);
     if (!shown.length) continue;
     const { ad, marks } = shown[0]!;
-    const { source: _source, accepts: _accepts, countries: _countries, stale: _stale, ...job } = ad;
+    const { source: _source, accepts: _accepts, countries: _countries, stale: _stale, followed: _followed, ...job } = ad;
     // While the employer's own feed is being read it alone decides; otherwise every copy has to be gone.
     const own = ads.filter((one) => system(one.source) && !one.stale);
     const closed = (own.length ? own : ads).every((one) => one.closed || one.stale);

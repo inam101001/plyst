@@ -194,6 +194,29 @@ test("an ad from a country's own employers says where the employer hires", async
   }
 });
 
+// From the ask for followed employers whose lists name no place: their jobs are "listed and marked".
+test("a followed employer's jobs that name no place are marked, and leave the list with the employer", async () => {
+  const { app, page } = await open();
+  try {
+    await key(page, "mode:onSite").check();
+    await key(page, "countries:pick:CN").check();
+    await key(page, "countries:pick:US").check();
+    await key(page, "anyTitle").check();
+    await follow(page, "https://chery.zhiye.com/");
+    await page.locator('[data-key^="unfollow:"]').waitFor();
+    await searchNow(page);
+    const engineer = results(page).filter({ hasText: "主管设备工程师" });
+    await engineer.getByText(en["find.placeUnclear"]).waitFor();
+    await engineer.scrollIntoViewIfNeeded();
+    await shot(page, "search-place-unclear");
+    await page.locator('[data-key^="unfollow:"]').click();
+    await engineer.waitFor({ state: "detached" });
+    await results(page).filter({ hasText: "Backend Software Engineer - Defense" }).waitFor();
+  } finally {
+    await app.close();
+  }
+});
+
 test("a source that is down is named and the others are still shown", async () => {
   const { app, page } = await open(profile("de"), { down: ["himalayas.app"] });
   try {
