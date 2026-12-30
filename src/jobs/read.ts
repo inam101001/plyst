@@ -112,11 +112,13 @@ const LEVEL_ALONE = /^\s*(?:(?:mind(?:estens|\.)?|min\.?|at least|minimum|level|
 const WISH_FIRST = /^\W*(?:ideally|optionally|preferably|idealerweise|gerne?|nice to have|bonus(?: points)?)\b/i;
 const OPENS = new RegExp(`${WISH_FIRST.source}\\W*$`, "i");
 // "no experience required" beside a language waives the experience, not the language.
-const WAIVES_ANOTHER = /(?=.*\b(?:no|not|kein\w*|nicht|ohne)\b).*(?:experience|erfahrung|degree|studium|english|englisch)/i;
+const WAIVES_ANOTHER = /(?=.*\b(?:no|not|kein\w*|nicht|ohne)\b).*(?:experience|erfahrung|degree|studium)/i;
+// What is said about English never says how much of another language is wanted.
+const ENGLISH = /engli(?:sh|sch)|anglais|ingl[eéê]s|engels|angielsk|engelsk/i;
 
 /**
  * The words of a clause that decide about this language: its own part where that says how much is
- * wanted, and otherwise also those parts beside it that say so.
+ * wanted, and otherwise also the opening wish and every later part that says so.
  */
 function about(words: string, name: string): string {
   // "Fluent German and ideally English": what follows is no longer about German.
@@ -127,9 +129,11 @@ function about(words: string, name: string): string {
   const own = states(parts[at]!, name);
   let end = at + 1;
   if (own) while (end < parts.length && LEVEL_ALONE.test(parts[end]!)) end++;
-  const after = parts.slice(at + 1, own ? end : at + 3).filter((part) => states(part, name) && !WAIVES_ANOTHER.test(part));
-  const opened = at > 0 && (own ? OPENS : WISH_FIRST).test(parts[at - 1]!);
-  return [...parts.slice(opened ? at - 1 : at, at + 1), ...after].join(",");
+  // A list runs on: "Knowledge of German, French, Italian, or Spanish is a plus".
+  const after = parts.slice(at + 1, own ? end : undefined).filter((part) => states(part, name) && !ENGLISH.test(part) && !WAIVES_ANOTHER.test(part));
+  // Only the wish word of the sentence's start: a level there belongs to what it names.
+  const wish = at === 0 ? undefined : own ? (OPENS.test(parts[at - 1]!) ? parts[at - 1] : undefined) : parts[0]!.match(WISH_FIRST)?.[0];
+  return [...(wish ? [wish] : []), parts[at]!, ...after].join(",");
 }
 
 function levelIn(words: string): number {
