@@ -82,6 +82,12 @@ const ENGLISH_IN_GERMAN = "Englisch";
 // B2, the level judge.ts takes an ad to ask for when it names none: below it such ads are hidden.
 const ENOUGH_GERMAN = 4;
 
+/**
+ * EURES gives many ads' words with the line breaks lost: "von Vorteil- Gute Deutschkenntnisse". Read
+ * so, one point's "a plus" falls on the next. "Deutsch- ODER Englisch" is one point.
+ */
+const withBreaks = (words: string | undefined) => words?.replace(/(?<=[^\s-])(?:- (?!(?:ODER|UND)\b)(?=\p{Lu})|\s?[*✅]\s?(?=\p{Lu}))/gu, "<br>• ");
+
 /** The chosen countries whose ads to ask for English: none unless the person says they speak little German. */
 function littleGerman(choice: Choice, countries: string[]): string[] {
   const spoken = choice.languages ?? [];
@@ -120,7 +126,7 @@ const eures: Service = {
     const answer = await passing(() => json<{ preferredLanguage?: string; jvProfiles?: Record<string, { description?: string }> }>(
       net, `https://europa.eu/eures/api/jv-searchengine/public/jv/id/${encodeURIComponent(id)}?requestLang=en`));
     const profiles = answer.jvProfiles ?? {};
-    return (profiles[answer.preferredLanguage ?? ""] ?? Object.values(profiles)[0])?.description ?? null;
+    return withBreaks((profiles[answer.preferredLanguage ?? ""] ?? Object.values(profiles)[0])?.description) ?? null;
   },
   async *read(net, choice, after) {
     type Vacancy = { id: string; title: string; description?: string; creationDate?: number; employer?: { name?: string }; locationMap?: Record<string, unknown> };
@@ -151,7 +157,7 @@ const eures: Service = {
           const jobs = vacancies.map((vacancy): Raw => {
             const countries = Object.keys(vacancy.locationMap ?? {}).map(countryCode);
             return {
-              id: vacancy.id, title: vacancy.title, company: vacancy.employer?.name, ad: vacancy.description,
+              id: vacancy.id, title: vacancy.title, company: vacancy.employer?.name, ad: withBreaks(vacancy.description),
               url: `https://europa.eu/eures/portal/jv-se/jv-details/${encodeURIComponent(vacancy.id)}?lang=en`,
               places: countries, countries, mode: "onsite", posted: day(vacancy.creationDate ?? NaN),
             };

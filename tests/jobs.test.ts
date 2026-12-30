@@ -830,7 +830,12 @@ test("the words of a EURES ad say whether it needs German", async () => {
   const { net } = recorded((url) => (url.includes("europa.eu") ? { body: fixture("eures-words.json") } : undefined));
   await search({ choice, follows: [], net, files: noFiles, cache });
   const rows = listed(cache.all(), choice).filter((job) => job.credits.some((credit) => credit.name === "EURES"));
-  assert.deepEqual(rows.map((job) => [job.company, job.asks?.need]), [["conceptas GmbH", "not-needed"], ["hebUP GmbH", "must"]]);
+  assert.deepEqual(rows.map((job) => [job.company, job.asks?.need]), [
+    ["conceptas GmbH", "not-needed"],
+    // Its words lost their line breaks: the "von Vorteil" before the demand belongs to another point.
+    ["SYNERGIE Personal Deutschland GmbH Bruchsal", "must"],
+    ["hebUP GmbH", "must"],
+  ]);
 });
 
 test("for a person who speaks little German, a title with more ads than plyst reads is asked again for ads naming English", async () => {

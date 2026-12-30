@@ -1,6 +1,20 @@
 {
- "numberRecords": 2,
+ "numberRecords": 3,
  "jvs": [
+  {
+   "id": "MTI3MDQtMUtKRjQ1MDEwTkZFVjdORy1TIDE",
+   "title": "Lagermitarbeiter Produktionsversorgung (m/w/d) – Stutensee (Helfer/in - Elektro)",
+   "description": "Kenntnisse sind von Vorteil- Gute Deutschkenntnisse in Wort und Schrift-",
+   "creationDate": 1798585416137,
+   "employer": {
+    "name": "SYNERGIE Personal Deutschland GmbH Bruchsal"
+   },
+   "locationMap": {
+    "DE": [
+     "DE123"
+    ]
+   }
+  },
   {
    "id": "MjA0NjUtWUowM0dIWEE1QlRUV1hNTS1TIDE",
    "title": "Lagermitarbeiter mit Staplerschein (m/w/d) - 16€/Std. (Helfer/in - Lagerwirtschaft, Transport)",
