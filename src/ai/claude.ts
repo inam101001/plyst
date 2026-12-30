@@ -223,6 +223,8 @@ export class Claude implements Connector {
     let timedOut = false;
     let query: Query;
     let child: ChildProcess | undefined;
+    // The end of what it says goes wrong, where an exit without a result names its reason.
+    let complaint = "";
     try {
       query = this.#query({
         prompt: job.input,
@@ -244,8 +246,10 @@ export class Claude implements Connector {
           // Started here, since the SDK ends only the program itself, seconds late, and nothing it started.
           spawnClaudeCodeProcess: ({ command: file, args, cwd, env }) => {
             child = start({ file }, args, { cwd: cwd!, env });
-            // Read and dropped: a full pipe would hold the program.
-            child.stderr!.resume();
+            // Also read so that a full pipe does not hold the program.
+            child.stderr!.setEncoding("utf8").on("data", (text: string) => {
+              complaint = (complaint + text).slice(-4000);
+            });
             return child as SpawnedProcess;
           },
         },
@@ -268,14 +272,17 @@ export class Claude implements Connector {
       for await (const event of query) {
         events.push(event as Record<string, any>);
         // Closed before it can use anything it should not have.
-        if (unsafe(event)) break;
+        if (unsafe(event)) {
+          stop();
+          break;
+        }
       }
     } catch (caught) {
       // Claude Code exits with an error after handing over an error result, which names what went wrong.
       if (!events.some((event) => event.type === "result")) {
         if (signal.aborted) return { ...failure("stopped"), left: this.#current() };
         if (timedOut) return { ...failure("no-answer"), left: this.#current() };
-        return { ...failure(OFFLINE.test(String(caught)) ? "offline" : "unknown"), left: this.#current() };
+        return { ...failure(OFFLINE.test(`${caught}\n${complaint}`) ? "offline" : "unknown"), left: this.#current() };
       }
     } finally {
       clearTimeout(timer);
@@ -299,7 +306,7 @@ export class Claude implements Connector {
     const result: Run = {
       code: 0,
       stdout: events.map((event) => JSON.stringify(event)).join("\n"),
-      stderr: "",
+      stderr: complaint,
       missing: false,
       timedOut,
       stopped: signal.aborted,

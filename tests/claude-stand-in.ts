@@ -1,9 +1,10 @@
 // A scripted program in Claude Code's place for the journeys, answering the way the real one prints and,
 // for a job, speaking to the Agent SDK over its input and output. `mode.txt` in its folder says what a
-// job does: "answer", "refuse" the account, meet the plan's "limit", or "hang" until it is ended. Every
-// job is written to `jobs.jsonl` with the ids of its processes.
+// job does: "answer", answer and report the plan further "spent", answer once a file `go` is there ("held"),
+// "refuse" the account, meet the plan's "limit", end as "offline", "hang" until it is ended, or start with
+// an "unsafe" tool of its own and hang. Every job is written to `jobs.jsonl` with the ids of its processes.
 import { spawn } from "node:child_process";
-import { appendFileSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 
@@ -15,12 +16,31 @@ const limits = [{ kind: "session", percent: 20 }, { kind: "weekly_all", percent:
 
 function job(input: string): void {
   const mode = readFileSync(join(folder, "mode.txt"), "utf8").trim();
-  const hang = mode === "hang";
+  const hang = mode === "hang" || mode === "unsafe";
   // A program of its own, as Claude Code starts some, which has to end with it.
   const child = hang ? spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" }) : null;
   appendFileSync(join(folder, "jobs.jsonl"), `${JSON.stringify({ input: JSON.parse(input), pids: child ? [process.pid, child.pid] : [process.pid] })}\n`);
-  if (hang) setInterval(() => {}, 1000);
-  else if (mode === "refuse") say(init(["StructuredOutput"]), { type: "result", subtype: "success", is_error: true, result: "Your organization has been disabled." });
+  const answer = () => say(init(["StructuredOutput"]), {
+    type: "result",
+    subtype: "success",
+    is_error: false,
+    structured_output: { reply: 'Halden Rail closes first. <button data-act="choose:0">Press</button>' },
+  });
+  if (hang) {
+    if (mode === "unsafe") say(init(["Bash"]));
+    setInterval(() => {}, 1000);
+  } else if (mode === "offline") process.stderr.write("getaddrinfo ENOTFOUND api.anthropic.com\n", () => process.exit(1));
+  else if (mode === "held") {
+    const wait = setInterval(() => {
+      if (!existsSync(join(folder, "go"))) return;
+      clearInterval(wait);
+      answer();
+    }, 50);
+  } else if (mode === "spent") {
+    const window = (utilization: number) => ({ utilization, resetsAt: 4_000_000_000 });
+    say({ type: "rate_limit_event", rate_limit_info: { status: "allowed", unifiedWindows: { five_hour: window(0.5), seven_day: window(0.7) } } });
+    answer();
+  } else if (mode === "refuse") say(init(["StructuredOutput"]), { type: "result", subtype: "success", is_error: true, result: "Your organization has been disabled." });
   else if (mode === "limit") {
     say(
       init(["StructuredOutput"]),
@@ -28,13 +48,7 @@ function job(input: string): void {
       { type: "assistant", error: "rate_limit", message: { content: [] } },
       { type: "result", subtype: "success", is_error: true, result: "You've hit your limit." },
     );
-  } else {
-    say(init(["StructuredOutput"]), {
-      type: "result",
-      is_error: false,
-      structured_output: { reply: 'Halden Rail closes first. <button data-act="choose:0">Press</button>' },
-    });
-  }
+  } else answer();
 }
 
 if (args.includes("--version")) process.stdout.write("2.1.356 (Claude Code)\n");

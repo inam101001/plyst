@@ -142,7 +142,8 @@ async function ask(action: string, value?: Record<string, string>): Promise<bool
     if (!loaded) ai.seen = activity(entries).length;
     loaded = true;
   }
-  if (!same) render();
+  // A look is also what a helper's news asks for.
+  if (!same) (action === "view" ? drawUnasked : render)();
   if (reply.show) ACTIONS.job!(reply.show);
   return !reply.error;
 }
@@ -446,7 +447,7 @@ const choosingSearch = findScreen(window.plystHost.find, () => {
   if (composing || pressed) held = true;
   // The work permit questions and the line about searching follow the choices made above them. The
   // rest of the window is left alone otherwise, so that an open list is not closed by the search's own polling.
-  else if (searchShows() !== shownBySearch) render();
+  else if (searchShows() !== shownBySearch) drawUnasked();
   else drawChoice();
 });
 function drawChoice(): void {
@@ -886,7 +887,7 @@ document.addEventListener("focusout", () => setTimeout(() => {
 document.addEventListener("compositionstart", () => { composing = true; });
 document.addEventListener("compositionend", () => {
   composing = false;
-  if (held) render();
+  if (held) drawUnasked();
 });
 
 const pressable = (target: EventTarget | null) =>
@@ -894,7 +895,7 @@ const pressable = (target: EventTarget | null) =>
 // A click follows its release in the same turn, so what waited is drawn in a later one.
 const release = () => setTimeout(() => {
   pressed = false;
-  if (held) render();
+  if (held) drawUnasked();
 });
 document.addEventListener("pointerdown", (event) => {
   if (event.button === 0 && pressable(event.target)) pressed = true;
@@ -1008,16 +1009,16 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-darkness.addEventListener("change", render);
-still.addEventListener("change", render);
+darkness.addEventListener("change", drawUnasked);
+still.addEventListener("change", drawUnasked);
 let resizing = 0;
 addEventListener("resize", () => {
   cancelAnimationFrame(resizing);
-  resizing = requestAnimationFrame(render);
+  resizing = requestAnimationFrame(drawUnasked);
 });
 
 /** Draws what was handed over, with the chosen AI in it. */
-function take(): void {
+function take(draw: () => void = render): void {
   const tag = language();
   const f = formats(tag, host.locale);
   const own = chosenAi(words(tag, f.number), f.moment, setup);
@@ -1036,7 +1037,7 @@ function take(): void {
   if (before.ai && !next.ai) view = "dash";
   if (view === "dash") changed = false;
   else if (before.jobs.length && JSON.stringify(before.jobs) !== JSON.stringify(next.jobs)) changed = true;
-  render();
+  draw();
 }
 
 let chose: string | null | undefined;
@@ -1047,7 +1048,8 @@ const setup = aiSetup(window.plystHost.ai, () => {
   if (main !== undefined) chose = main;
   take();
   if (answered && profile.state.view?.step === "ai") void profile.go("cv");
-}, () => drawUnasked());
+}, () => drawArrived());
+const drawArrived = () => take(drawUnasked);
 window.plystHost.onAi((message) => setup.heard(message));
 window.plyst = {
   show(next, ask) {
@@ -1062,15 +1064,14 @@ window.plystHost.onSearch((state) => {
   const turned = state.running !== search.running;
   search = state;
   if (page || view !== "ai" || (!turned && ai.helper !== "search")) return;
-  if (composing || pressed) held = true;
-  else render();
+  drawUnasked();
 });
 
 window.plystHost.onWork((state) => {
   const ended = work?.running && !state?.running;
   work = state;
   // What is left of the plan is read again after each piece of work, and whether it paused Claude.
-  if (ended) void setup.reread().then(setup.readLeft);
+  if (ended) void setup.reread(drawArrived).then(setup.readLeft);
   void ask("view").then(drawUnasked);
 });
 
@@ -1114,5 +1115,5 @@ setInterval(() => {
   if (dayOf(today()) !== drawnDay || view === "ai") drawUnasked();
 }, 60_000);
 // The fonts decide how wide a label is, so the Timeline is measured again once they are in.
-void document.fonts.ready.then(render);
-document.fonts.addEventListener("loadingdone", render);
+void document.fonts.ready.then(drawUnasked);
+document.fonts.addEventListener("loadingdone", drawUnasked);

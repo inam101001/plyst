@@ -51,7 +51,7 @@ const FOUR: Job[] = [
 ];
 
 /** A profile with these applications and Claude chosen, and the stand-in ready to answer or to hang. */
-function profile(jobs: Job[] = FOUR, mode: "answer" | "refuse" | "hang" | "limit" = "answer") {
+function profile(jobs: Job[] = FOUR, mode: "answer" | "spent" | "held" | "refuse" | "limit" | "offline" | "hang" | "unsafe" = "answer") {
   const folder = mkdtempSync(join(tmpdir(), "plyst-ai-view-"));
   folders.push(folder);
   keep(folder, { language: "en" });
@@ -565,24 +565,90 @@ test("a running job search leaves the card's fields alone and counts only what t
   }
 });
 
-// A date being typed is not emptied by what arrives on its own, such as a helper's news.
+// A date being typed is not emptied by what arrives on its own: an answer, a job search starting, a click
+// in the field or a switch to another window.
 test("the window draws nothing of its own accord under a date field, and catches up when it is left", only, async () => {
-  const { app, page } = await start(profile());
+  const folder = profile(FOUR, "held");
+  const { app, page } = await start(folder);
+  const heard = (event: "onWork" | "onSearch") => page.evaluate((on) => new Promise<void>((done) =>
+    (window as any).plystHost[on]((state: { running?: boolean }) => (on === "onSearch" || !state.running) && done())), event);
+  const send = (state: object) => app.evaluate(({ BrowserWindow }, sent) =>
+    BrowserWindow.getAllWindows()[0]!.webContents.send("search-event", sent), state);
   try {
     await page.locator(".list .using", { hasText: /left/ }).waitFor();
+    await say(page, "Which should I do first?");
+    await until(() => jobsAsked(folder).length === 1);
     await page.locator('.card [data-act^="putting:"]').click();
     const field = page.locator('[data-act="aside-day"]');
     await field.focus();
     await field.evaluate((input) => { input.dataset.drawn = "once"; });
-    const heard = page.evaluate(() => new Promise<void>((done) => (window as any).plystHost.onWork(() => done())));
+
+    const searched = heard("onSearch");
     await page.evaluate(() => 0);
-    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.webContents.send("work-event", { running: false }));
-    await heard;
-    // Answered after the window's own question, so its drawing has been decided by now.
-    await page.evaluate(() => (window as any).plystHost.applications("view"));
+    await send({ running: true, started: new Date().toISOString(), report: null });
+    await searched;
+    await field.click({ position: { x: 4, y: 4 } });
+    await page.evaluate(() => dispatchEvent(new Event("blur")));
+
+    const answered = heard("onWork");
+    await page.evaluate(() => 0);
+    writeFileSync(join(folder, "go"), "");
+    await answered;
+    // Answered after the window's own questions, so what they draw has been decided by now.
+    await page.evaluate(async () => {
+      const { applications, ai } = (window as any).plystHost;
+      await applications("view");
+      await ai("choice");
+      await ai("left", "claude");
+    });
     assert.equal(await field.getAttribute("data-drawn"), "once");
+    assert.ok(await field.evaluate((input) => input === document.activeElement));
+
     await field.blur();
-    await until(async () => (await field.getAttribute("data-drawn")) === null);
+    await page.locator(".reply", { hasText: "Halden Rail closes first." }).first().waitFor();
+    assert.equal(await field.getAttribute("data-drawn"), null);
+  } finally {
+    await app.close();
+  }
+});
+
+// The plan: plyst names the AI in use and its remaining limit, as the newest answer reports it, and says
+// when it starts again the way Settings does, without seconds.
+test("the limit line shows what the last answer left of the plan, and when it starts again", only, async () => {
+  const { app, page } = await start(profile(FOUR, "spent"));
+  try {
+    await page.locator(".list .using", { hasText: /80% left.*60% left/ }).waitFor();
+    await say(page, "Which should I do first?");
+    await page.locator(".list .using", { hasText: /50% left.*30% left/ }).waitFor();
+    await page.locator(".list .using").click();
+    const opened = (await page.locator(".list .limit").textContent())!;
+    assert.match(opened, /Resets .*\d:\d\d/);
+    assert.doesNotMatch(opened, /\d:\d\d:\d\d/);
+  } finally {
+    await app.close();
+  }
+});
+
+// The plan: Claude gets no tools. One that starts with its own is ended at once, with what it started.
+test("a Claude Code that starts with tools of its own is ended within two seconds, with what it started", only, async () => {
+  const folder = profile(FOUR, "unsafe");
+  const { app, page } = await start(folder);
+  try {
+    await say(page, "Which should I do first?");
+    await until(() => jobsAsked(folder).length === 1);
+    await until(() => jobsAsked(folder)[0]!.pids.every((pid) => !alive(pid)), 2000);
+    await until(() => records(folder, "message").some((m) => m.trouble === "needs-update"));
+  } finally {
+    await app.close();
+  }
+});
+
+// The plan: a failure says what is wrong. Claude Code that cannot reach the network names it as it ends.
+test("a Claude Code that ends for want of a connection is reported as no connection", only, async () => {
+  const { app, page } = await start(profile(FOUR, "offline"));
+  try {
+    await say(page, "Which should I do first?");
+    await page.getByText(en["trouble.offline"]).waitFor();
   } finally {
     await app.close();
   }

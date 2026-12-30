@@ -34,7 +34,7 @@ export function aiSetup(call: Ai, redraw: () => void, arrived: () => void = redr
 
   const main = (): AiId | null => (s.choice && s.choice.main !== "none" ? s.choice.main : null);
 
-  async function reread(): Promise<void> {
+  async function reread(draw: () => void = redraw): Promise<void> {
     try {
       const answer = (await call("choice")) as Choice & { damaged?: string[] };
       s.broken = answer.damaged?.join(", ") ?? null;
@@ -43,7 +43,7 @@ export function aiSetup(call: Ai, redraw: () => void, arrived: () => void = redr
       s.choice = null;
       s.broken = "ai.json";
     }
-    redraw();
+    draw();
   }
 
   async function look(ai: AiId): Promise<void> {
@@ -223,8 +223,11 @@ export function aiSetup(call: Ai, redraw: () => void, arrived: () => void = redr
     },
     heard(message: unknown): void {
       const { ai, left, ...step } = message as { ai: AiId; left?: Left; code?: string; paste?: boolean; page?: boolean; site?: string };
-      if (left !== undefined) s.left[ai] = left;
-      else if (s.signing?.ai === ai) Object.assign(s.signing, step);
+      if (left !== undefined) {
+        s.left[ai] = left;
+        return arrived();
+      }
+      if (s.signing?.ai === ai) Object.assign(s.signing, step);
       redraw();
     },
     /** The chosen AI, while plyst has paused it. */
@@ -242,12 +245,12 @@ export function limitText(t: Words, left: Left | undefined): string | undefined 
 }
 
 /** What the views draw for the chosen AI. */
-export function chosenAi(t: Words, moment: (at: number) => string, setup: AiSetup): Model["ai"] {
+export function chosenAi(t: Words, moment: (at: number, seconds?: boolean) => string, setup: AiSetup): Model["ai"] {
   const ai = setup.main();
   if (!ai) return null;
   const left = setup.state.left[ai]?.map((window) => ({
     text: t(window.name === "week" ? "usage.leftWeek" : "usage.leftFive", { n: Math.max(0, Math.round(100 - window.usedPercent)) }),
-    again: window.resetsAt ? t("usage.resets", { time: moment(Date.parse(window.resetsAt)) }) : undefined,
+    again: window.resetsAt ? t("usage.resets", { time: apart(moment(Date.parse(window.resetsAt), false)) }) : undefined,
   }));
   // Only these two companies have a page that shows the plan's limit.
   const manage = ai === "claude" || ai === "chatgpt" ? ai : undefined;
