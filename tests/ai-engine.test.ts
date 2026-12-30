@@ -80,12 +80,69 @@ test("after Claude refuses the account, nothing more is sent until the person sa
   assert.deepEqual(asked, ["claude", "claude"]);
 });
 
-test("another AI's refusal pauses nothing", async () => {
-  const { engine: plyst, asked } = engine(() => ({ ok: false, trouble: "refused", left: null }));
-  plyst.choose("google");
-  await plyst.run(job);
-  await plyst.run(job);
-  assert.deepEqual(asked, ["google", "google"]);
+// Intent: APPL-113's approved plan: "save the wait with its end in ai.json. It ends at the reset, when a
+// reading shows more left, or on Try again … A refusal pauses that AI until Try again, a new sign-in or
+// another program version."
+test("a refusal by any of the four pauses that one, and no other", async () => {
+  for (const ai of AIS) {
+    const { engine: plyst, asked } = engine((each) => (each === ai ? { ok: false, trouble: "refused", left: null } : good));
+    plyst.choose(ai);
+    for (const other of AIS) plyst.agree(other);
+    assert.equal(await trouble(plyst.run(job)), "refused");
+    assert.equal(await trouble(plyst.run(job)), "refused");
+    const other = AIS.find((each) => each !== ai)!;
+    assert.equal(await trouble(plyst.run(job, other)), "ok");
+    assert.deepEqual(asked, [ai, other]);
+  }
+});
+
+/** An engine over one saved choice, so that a second one is the app started again. */
+function restartable(connector: Partial<Connector>, now: () => number) {
+  let choice: Choice = { main: null, agreed: [] };
+  const connectors = Object.fromEntries(AIS.map((id) => [id, { id, ...connector } as unknown as Connector])) as Record<AiId, Connector>;
+  return () => new Engine(connectors, { read: () => JSON.parse(JSON.stringify(choice)) as Choice, write: (next) => (choice = next) }, null, now);
+}
+const half = (usedPercent: number) => [{ name: "week" as const, usedPercent }];
+
+test("a wait at a limit is kept over a restart and ends at its reset, or when more is left", async () => {
+  let time = Date.parse("2026-12-24T10:00:00Z");
+  let reply: Reply = { ok: false, trouble: "limit", left: half(100), resetsAt: "2026-12-24T15:00:00Z" };
+  let reading = half(100);
+  let sent = 0;
+  const start = restartable({ run: async () => (sent++, reply), left: async () => reading }, () => time);
+  start().choose("grok");
+  await start().run(job);
+  reply = good;
+
+  assert.equal(await trouble(start().run(job)), "limit");
+  assert.equal(start().waiting("grok")?.resetsAt, "2026-12-24T15:00:00Z");
+  assert.equal(sent, 1);
+  time = Date.parse("2026-12-24T15:00:00Z");
+  assert.equal(await trouble(start().run(job)), "ok");
+  assert.equal(sent, 2);
+
+  reply = { ok: false, trouble: "limit", left: half(100), resetsAt: "2026-12-30T15:00:00Z" };
+  await start().run(job);
+  reply = good;
+  await start().left("grok");
+  assert.ok(start().waiting("grok"), "a reading with nothing more left ended the wait");
+  reading = half(20);
+  await start().left("grok");
+  assert.equal(await trouble(start().run(job)), "ok");
+});
+
+test("a refusal ends with another version of the program", async () => {
+  let version = "1.0.0";
+  let reply: Reply = { ok: false, trouble: "refused", left: null };
+  let sent = 0;
+  const start = restartable({ run: async () => (sent++, reply), state: async () => ({ installed: true, signedIn: true, version }) }, Date.now);
+  start().choose("google");
+  await start().run(job);
+  reply = good;
+  assert.equal(await trouble(start().run(job)), "refused");
+  version = "1.0.1";
+  assert.equal(await trouble(start().run(job)), "ok");
+  assert.equal(sent, 2);
 });
 
 test("an answer in another shape is refused, whatever the company promised", async () => {

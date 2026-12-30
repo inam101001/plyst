@@ -10,13 +10,24 @@ export type Choice = {
   agreed: AiId[];
   /** AIs the person signed out of. plyst does not use one until they pick it or sign in again. */
   off?: AiId[];
-  /** AIs that refused the person's account. Nothing is sent to one until the person asks plyst to try again. */
+  /**
+   * AIs that refused the person's account. Nothing is sent to one until the person asks plyst to try
+   * again or signs in anew, or its program has another version than the one refused.
+   */
   paused?: AiId[];
+  refusedVersion?: Partial<Record<AiId, string>>;
+  /** AIs that said their limit is reached. Saved, so that a restart does not ask them again. */
+  waits?: Partial<Record<AiId, Wait>>;
+  /** AIs whose saved sign-in the company no longer takes. */
+  lapsed?: AiId[];
   /** Whether plyst asks before a second company gets the CV. Asked until the person turns it off. */
   askSecond?: boolean;
   /** The person saw the note OpenAI asks for after the first sign-in with a ChatGPT plan. */
   welcomed?: boolean;
 };
+
+/** `used`: the fullest window's share when the wait began, where one could be read. */
+export type Wait = { until: number; resetsAt?: string; used?: number };
 
 /** Where the choice is kept. */
 export type ChoiceStore = { read(): Choice; write(choice: Choice): void };
@@ -34,13 +45,15 @@ export type Answered = Reply & { ai: AiId | null };
 // For a limit message that names no reset time. Longer than one night, so a night stops at the first one.
 const BLOCK_WITHOUT_RESET_MS = 12 * 60 * 60_000;
 
+function fullest(left: Left): number | undefined {
+  return left?.length ? Math.max(...left.map((window) => window.usedPercent)) : undefined;
+}
+
 export class Engine {
   #connectors: Record<AiId, Connector>;
   #choice: ChoiceStore;
   #records: Records | null;
   #running = new Set<AbortController>();
-  /** An AI that said its limit is reached is not asked again before the limit opens. */
-  #blocked = new Map<AiId, { until: number; resetsAt?: string }>();
   #check = new Ajv({ strict: false });
   #now: () => number;
 
@@ -83,12 +96,9 @@ export class Engine {
     if (!picked) return { ...failure("signed-out"), left: null, ai: null };
     if (choice.off?.includes(picked)) return { ...failure("signed-out"), left: null, ai: picked };
     if (!choice.agreed.includes(picked)) return { ...failure("needs-agreement"), left: null, ai: picked };
-    if (choice.paused?.includes(picked)) return { ...failure("refused"), left: null, ai: picked };
-    const blocked = this.#blocked.get(picked);
-    if (blocked) {
-      if (blocked.until > this.#now()) return { ...failure("limit", undefined, blocked.resetsAt), left: null, ai: picked };
-      this.#blocked.delete(picked);
-    }
+    if (choice.paused?.includes(picked) && !(await this.#updated(picked))) return { ...failure("refused"), left: null, ai: picked };
+    const wait = this.waiting(picked);
+    if (wait) return { ...failure("limit", undefined, wait.resetsAt), left: null, ai: picked };
     const stop = new AbortController();
     this.#running.add(stop);
     try {
@@ -96,14 +106,13 @@ export class Engine {
       // A stopped job fails in whatever way the stop left it, and none of that is news.
       if (stop.signal.aborted) return { ...failure("stopped"), left: reply.left, ai: picked };
       if (!reply.ok) {
-        if (reply.trouble === "limit") {
-          const until = reply.resetsAt ? Date.parse(reply.resetsAt) : this.#now() + BLOCK_WITHOUT_RESET_MS;
-          this.#blocked.set(picked, { until, resetsAt: reply.resetsAt });
-        }
-        // Going on to ask after Anthropic refused the account risks a longer block.
-        if (reply.trouble === "refused" && picked === "claude") this.#pause(picked);
+        if (reply.trouble === "limit") this.#wait(picked, reply.left, reply.resetsAt);
+        // Going on to ask after a company refused the account risks a longer block.
+        if (reply.trouble === "refused") await this.#pause(picked);
+        if (reply.trouble === "signed-out") this.#list("lapsed", picked, true);
         return { ...reply, ai: picked };
       }
+      this.#list("lapsed", picked, false);
       // No company's promise about the shape is taken on trust.
       if (!this.#check.validate(job.schema, reply.data)) {
         return { ...failure("bad-answer", this.#check.errorsText()), left: reply.left, ai: picked };
@@ -134,27 +143,76 @@ export class Engine {
   }
 
   async left(ai: AiId): Promise<Left> {
-    return this.#choice.read().off?.includes(ai) ? null : this.#connectors[ai].left();
+    if (this.#choice.read().off?.includes(ai)) return null;
+    const left = await this.#connectors[ai].left();
+    const before = this.#choice.read().waits?.[ai]?.used;
+    const now = fullest(left);
+    // More is left than when the limit was met: the company reset it early or added to it.
+    if (before !== undefined && now !== undefined && now < before) this.#endWait(ai);
+    return left;
   }
 
   stop(): void {
     for (const running of this.#running) running.abort();
   }
 
-  #pause(ai: AiId): void {
-    const choice = this.#choice.read();
-    if (!choice.paused?.includes(ai)) this.#choice.write({ ...choice, paused: [...(choice.paused ?? []), ai] });
+  /** The limit an AI still waits for. A wait ends at its reset time. */
+  waiting(ai: AiId): Wait | null {
+    const wait = this.#choice.read().waits?.[ai];
+    return wait && wait.until > this.#now() ? wait : null;
   }
 
-  /** The person asks plyst to try a paused AI again. */
-  resume(ai: AiId): void {
+  #wait(ai: AiId, left: Left, resetsAt?: string): void {
+    const named = resetsAt ? Date.parse(resetsAt) : NaN;
+    const until = Number.isFinite(named) ? named : this.#now() + BLOCK_WITHOUT_RESET_MS;
     const choice = this.#choice.read();
-    if (choice.paused?.includes(ai)) this.#choice.write({ ...choice, paused: choice.paused.filter((other) => other !== ai) });
+    this.#choice.write({ ...choice, waits: { ...choice.waits, [ai]: { until, resetsAt, used: fullest(left) } } });
+  }
+
+  #endWait(ai: AiId): void {
+    const choice = this.#choice.read();
+    if (!choice.waits?.[ai]) return;
+    const { [ai]: _ended, ...waits } = choice.waits;
+    this.#choice.write({ ...choice, waits });
+  }
+
+  #list(name: "paused" | "lapsed", ai: AiId, holds: boolean): void {
+    const choice = this.#choice.read();
+    const held = choice[name] ?? [];
+    if (held.includes(ai) === holds) return;
+    this.#choice.write({ ...choice, [name]: holds ? [...held, ai] : held.filter((other) => other !== ai) });
+  }
+
+  async #version(ai: AiId): Promise<string | undefined> {
+    return (await this.#connectors[ai].state?.())?.version;
+  }
+
+  async #pause(ai: AiId): Promise<void> {
+    this.#list("paused", ai, true);
+    const version = await this.#version(ai);
+    const choice = this.#choice.read();
+    this.#choice.write({ ...choice, refusedVersion: { ...choice.refusedVersion, [ai]: version } });
+  }
+
+  /** Whether a paused AI's program has another version than the refused one, which ends the pause. */
+  async #updated(ai: AiId): Promise<boolean> {
+    const refused = this.#choice.read().refusedVersion?.[ai];
+    if (refused === undefined) return false;
+    const version = await this.#version(ai);
+    if (version === undefined || version === refused) return false;
+    this.#list("paused", ai, false);
+    return true;
+  }
+
+  /** The person asks plyst to try a paused or waiting AI again. */
+  resume(ai: AiId): void {
+    this.#list("paused", ai, false);
+    this.#endWait(ai);
   }
 
   /** A new sign-in may be another account, with limits and a standing of its own. */
   unblock(ai: AiId): void {
-    this.#blocked.delete(ai);
+    this.#list("lapsed", ai, false);
     this.resume(ai);
   }
 

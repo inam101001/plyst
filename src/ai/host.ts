@@ -133,11 +133,22 @@ export class AiHost {
   }
 
   /** `off`: the person signed out of it in plyst, whatever its program still says. */
-  async status(ai: AiId): Promise<State & { usesKey: boolean; off: boolean; paused: boolean }> {
+  async status(ai: AiId): Promise<State & { usesKey: boolean; off: boolean; paused: boolean; wait: { resetsAt?: string } | null }> {
     const usesKey = ai !== "google" && this.#secrets.get(`key-${ai}`) !== null;
     const off = this.#read().off?.includes(ai) ?? false;
     const state = await this.#connectors[ai].state();
-    return { ...state, usesKey, off, paused: this.#read().paused?.includes(ai) ?? false };
+    // ChatGPT's and Grok's sign-ins are plyst's own; a company's program says itself whether it is signed in.
+    const own = ai === "chatgpt" || (ai === "grok" && !state.program);
+    const lapsed = own && !usesKey && (this.#read().lapsed?.includes(ai) ?? false);
+    const wait = this.#engine.waiting(ai);
+    return {
+      ...state,
+      signedIn: lapsed ? false : state.signedIn,
+      usesKey,
+      off,
+      paused: this.#read().paused?.includes(ai) ?? false,
+      wait: wait ? { resetsAt: wait.resetsAt } : null,
+    };
   }
 
   /** One sign-in at a time: a new one ends the one before. */
