@@ -604,7 +604,7 @@ export const de: Catalogue = {
   "write.closing": "Grußformel",
   "write.noFact": "Nicht fertig: keine Angabe dahinter.",
   "write.number": "Nicht fertig: eine Zahl, die in den Angaben nicht steht.",
-  "write.notInFacts": "Nicht fertig: Sie nennt eine Anforderung der Anzeige, die in keiner Angabe steht.",
+  "write.notInFacts": "Nicht fertig: Er nennt eine Anforderung der Anzeige, die in keiner Angabe steht.",
   "write.unfinished": { one: "{n} Satz ist nicht fertig, daher noch keine PDF.", other: "{n} Sätze sind nicht fertig, daher noch keine PDF." },
   "write.unfinishedCannot": "Ein Satz ist nicht fertig, daher wurde keine PDF erstellt. Schreib den markierten Satz fertig oder lösche ihn.",
   "write.savePdf": "Als PDF speichern",
