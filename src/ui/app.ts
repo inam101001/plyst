@@ -89,6 +89,11 @@ let ruleWords = "";
 let composing = false;
 let pressed = false;
 let held = false;
+// A redraw nobody asked for empties a half-typed date, so it waits until the field is left.
+const drawUnasked = () => {
+  if (document.activeElement?.matches('input[type="date"]')) held = true;
+  else render();
+};
 
 // An answer about backups carries the settings as they were when it was asked for.
 let saves = 0;
@@ -873,6 +878,11 @@ document.addEventListener("submit", (event) => {
   }
 });
 
+// Drawn in a later turn, once the keyboard has arrived where it was going.
+document.addEventListener("focusout", () => setTimeout(() => {
+  if (held) drawUnasked();
+}));
+
 document.addEventListener("compositionstart", () => { composing = true; });
 document.addEventListener("compositionend", () => {
   composing = false;
@@ -1037,7 +1047,7 @@ const setup = aiSetup(window.plystHost.ai, () => {
   if (main !== undefined) chose = main;
   take();
   if (answered && profile.state.view?.step === "ai") void profile.go("cv");
-});
+}, () => drawUnasked());
 window.plystHost.onAi((message) => setup.heard(message));
 window.plyst = {
   show(next, ask) {
@@ -1061,7 +1071,7 @@ window.plystHost.onWork((state) => {
   work = state;
   // What is left of the plan is read again after each piece of work, and whether it paused Claude.
   if (ended) void setup.reread().then(setup.readLeft);
-  void ask("view").then(() => render());
+  void ask("view").then(drawUnasked);
 });
 
 /** Marks the words being looked for in the card's text. */
@@ -1101,7 +1111,7 @@ void watchBackups();
 // Looked at every minute: one timer set for midnight stands still while a Mac sleeps.
 setInterval(() => {
   // Also for the ages in Activity.
-  if (dayOf(today()) !== drawnDay || view === "ai") render();
+  if (dayOf(today()) !== drawnDay || view === "ai") drawUnasked();
 }, 60_000);
 // The fonts decide how wide a label is, so the Timeline is measured again once they are in.
 void document.fonts.ready.then(render);

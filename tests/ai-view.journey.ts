@@ -547,6 +547,7 @@ test("a running job search leaves the card's fields alone and counts only what t
     await heard;
   };
   try {
+    await page.locator(".list .using", { hasText: /left/ }).waitFor();
     await send({ running: true, started, report: null });
     await page.locator('.card [data-act^="putting:"]').click();
     const field = page.locator('[data-act="aside-day"]');
@@ -559,6 +560,29 @@ test("a running job search leaves the card's fields alone and counts only what t
     assert.ok(!(await record.textContent())!.includes(counted(0, 0)));
     await send({ running: true, started, report: report(3, 40) });
     await record.locator("li", { hasText: counted(3, 40) }).waitFor();
+  } finally {
+    await app.close();
+  }
+});
+
+// A date being typed is not emptied by what arrives on its own, such as a helper's news.
+test("the window draws nothing of its own accord under a date field, and catches up when it is left", only, async () => {
+  const { app, page } = await start(profile());
+  try {
+    await page.locator(".list .using", { hasText: /left/ }).waitFor();
+    await page.locator('.card [data-act^="putting:"]').click();
+    const field = page.locator('[data-act="aside-day"]');
+    await field.focus();
+    await field.evaluate((input) => { input.dataset.drawn = "once"; });
+    const heard = page.evaluate(() => new Promise<void>((done) => (window as any).plystHost.onWork(() => done())));
+    await page.evaluate(() => 0);
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.webContents.send("work-event", { running: false }));
+    await heard;
+    // Answered after the window's own question, so its drawing has been decided by now.
+    await page.evaluate(() => (window as any).plystHost.applications("view"));
+    assert.equal(await field.getAttribute("data-drawn"), "once");
+    await field.blur();
+    await until(async () => (await field.getAttribute("data-drawn")) === null);
   } finally {
     await app.close();
   }

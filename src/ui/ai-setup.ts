@@ -14,7 +14,8 @@ type Result = { ok: true } | { ok: false; trouble: Trouble };
 export const NAME: Record<AiId, string> = { claude: "Claude", chatgpt: "ChatGPT", google: "Google", grok: "Grok" };
 const PROGRAM: Record<Exclude<AiId, "chatgpt">, string> = { claude: "Claude Code", google: "Antigravity", grok: "Grok Build" };
 
-export function aiSetup(call: Ai, redraw: () => void) {
+/** `arrived` draws what came without the person asking for it. */
+export function aiSetup(call: Ai, redraw: () => void, arrived: () => void = redraw) {
   const s = {
     choice: null as Choice | null,
     /** The AI files that cannot be read. They are left as they are, and no AI is used. */
@@ -58,7 +59,7 @@ export function aiSetup(call: Ai, redraw: () => void) {
     const ai = main();
     if (!ai) return;
     s.left[ai] = (await call("left", ai)) as Left;
-    redraw();
+    arrived();
   }
 
   /** Asks each AI how it stands. A company's program can take a while to answer. */
