@@ -9,6 +9,7 @@ import { en } from "./shared/i18n/en.ts";
 
 /** Google says here what it may do with what a person sends, and that the settings switch it off. */
 const GOOGLE_TERMS = "https://antigravity.google/terms";
+const GOOGLE_FAQ = "https://antigravity.google/docs/faq";
 
 const wishJob = (request: string): Job => ({
   kind: "judge",
@@ -94,6 +95,7 @@ export function openAi(windows: () => BrowserWindow[], store: () => Store | unde
       if (found !== "chatgpt") host().openInstallPage(found);
     },
     googleTerms: () => shell.openExternal(GOOGLE_TERMS),
+    googleFaq: () => shell.openExternal(GOOGLE_FAQ),
     askSecond: (_ai, value) => host().prefer({ askSecond: value === true }),
     wish: (_ai, value) => host().run(wishJob(text(value))),
   };

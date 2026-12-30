@@ -104,15 +104,27 @@ export function aiSetup(call: Ai, redraw: () => void) {
     if (result.ok) await use(ai);
   }
 
+  /** Google's screen says what is allowed and what a company's staff may read, so nothing starts before it. */
+  async function ask(ai: AiId, method?: "program"): Promise<unknown> {
+    if (ai !== "google" || s.choice?.agreed.includes(ai)) return signIn(ai, method);
+    s.confirm = ai;
+    s.failed = null;
+    redraw();
+  }
+
   const actions: Record<string, (ai: AiId) => unknown> = {
     use,
     none: () => choose("none"),
     confirm: async (ai) => {
       await call("agree", ai);
-      await choose(ai);
+      // A sign-in Antigravity already holds is used as it is.
+      if (ai !== "google" || s.status[ai]?.signedIn === true) return choose(ai);
+      s.confirm = null;
+      await reread();
+      await signIn(ai);
     },
     back: () => { s.confirm = null; redraw(); },
-    signin: (ai) => signIn(ai),
+    signin: (ai) => ask(ai),
     withcode: (ai) => signIn(ai, "device_code"),
     program: (ai) => signIn(ai, "program"),
     copyaddress: () => call("copyAddress"),
@@ -175,6 +187,7 @@ export function aiSetup(call: Ai, redraw: () => void) {
       await look(ai);
     },
     terms: () => call("googleTerms"),
+    faq: () => call("googleFaq"),
     asksecond: async () => {
       await call("askSecond", undefined, !s.choice!.askSecond);
       await reread();
@@ -321,10 +334,13 @@ export function aiChoices(d: Draw, setup: AiSetup): string {
   if (!ai) return `<div class="ai-cards">${AIS.map((each) => card(d, setup, each)).join("")}</div>`;
   const company = COMPANY[ai];
   const google = ai === "google"
-    ? `<p>${esc(t("setup.confirmGoogle"))}</p><p>${button("ai:terms", esc(t("setup.googleTerms")), "outline")}</p>`
+    ? (["setup.googleRuns", "setup.googleSignIn", "setup.googleAllowed", "setup.googleSuspend", "setup.googleFaqSays", "setup.confirmGoogle"] as const)
+      .map((key) => `<p>${esc(t(key))}</p>`).join("")
+      + `<p class="actions">${button("ai:terms", esc(t("setup.googleTerms")), "outline")}${button("ai:faq", esc(t("setup.googleFaq")), "outline")}</p>`
     : "";
+  const label = ai === "google" && setup.state.status[ai]?.signedIn !== true ? "setup.signIn" : "setup.use";
   const second = setup.state.choice!.agreed.length > 0 ? `<p>${esc(t("setup.confirmSecond", { company }))}</p>` : "";
-  return `<div class="ai-confirm"><h2>${esc(t("setup.confirmTitle", { company }))}</h2>${second}${google}<p class="actions">${button(`ai:confirm:${ai}`, esc(t("setup.use", { name: NAME[ai] })), "fill")}${button("ai:back", esc(t("setup.back")), "outline")}</p></div>`;
+  return `<div class="ai-confirm"><h2>${esc(t("setup.confirmTitle", { company }))}</h2>${second}${google}<p class="actions">${button(`ai:confirm:${ai}`, esc(t(label, { name: NAME[ai] })), "fill")}${button("ai:back", esc(t("setup.back")), "outline")}</p></div>`;
 }
 
 export const without = (d: Draw): string => button("ai:none", esc(d.t("setup.none")), "outline");

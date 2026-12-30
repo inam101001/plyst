@@ -35,15 +35,16 @@ Claude, ChatGPT, Google and Grok, all four from version 1.0. "Start without an A
 | Claude | Anthropic's Agent SDK starts the person's installed Claude Code in an account-specific profile | The person's plan limits, see below |
 | ChatGPT | Codex's sign-in, run through the Pi library (MIT), with the five-hour and weekly limits read from ChatGPT | A weekly share the person sets in ChatGPT; 40% is suggested |
 | Google | Starts Google's own Antigravity program | 6% of the week for one night. Judging starts after the person opens plyst, until it is clear that Google allows planned runs |
-| Grok | Starts Grok Build | At most 10 ads a night, and it stops at the first limit message |
+| Grok | A device-code sign-in or a paid key, run through the Pi library; an account that xAI refuses there can use the person's Grok Build instead | At most 10 ads a night, and it stops at the first limit message |
 
 - People sign in on the company's own page. plyst never sees a password.
-- Before the first use, plyst names the company that will receive the CV. For Google it says that staff may read what people send, and how to switch that off.
+- Before the first use, plyst names the company that will receive the CV. For Google it first says what Google's terms allow and what a breach costs, with links to the terms and the FAQ, and that staff may read what people send, and how to switch that off. Nothing is signed in before that.
 - One AI is the main one. plyst asks before a second company gets the CV; a setting can change that.
-- Disconnecting Claude runs Claude Code's sign-out in its dedicated `~/.claude-plyst-<account>` folder and removes only that folder; the terminal's own sign-in stays untouched. Antigravity and Grok Build keep their own sign-ins. The ChatGPT sign-in belongs to plyst alone, so it is removed.
+- Disconnecting Claude runs Claude Code's sign-out in its dedicated `~/.claude-plyst-<account>` folder and removes only that folder; the terminal's own sign-in stays untouched. Antigravity and Grok Build keep their own sign-ins. The ChatGPT and Grok sign-ins that plyst made belong to it alone, so they are removed.
 - On a Mac, the key that locks plyst's own sign-in and paid keys is kept in the Keychain through Apple's `security` program, which does not ask for the Mac password after each update. Other programs of the same person can read that key without asking.
 - Screens say "your AI" wherever any of the four can be meant, and a document says which AI wrote it.
 - plyst never shows a limit it cannot read.
+- When an AI says its limit is reached, plyst keeps that over a restart and sends it nothing until the limit resets, a reading shows more left or the person presses Try again. An AI that refuses the account is paused until Try again, a new sign-in or another version of its program. plyst never changes to another AI by itself.
 - ChatGPT is reached as Codex reaches it. OpenAI's documentation tells open-source apps to use their own sign-in instead, so OpenAI can end this way without notice. plyst names itself in each request.
 - The Claude Agent SDK is used at the fixed version 0.3.234 under the narrow AGPL section 7 permission in `NOTICE`; its optional bundled Claude Code executables are pruned on install. OpenAI's Sign in with ChatGPT DevKit (noncommercial licence) stays refused.
 - These companies can change their rules without notice. An AI that stops being allowed is removed; the person's data and everything that needs no AI keep working.

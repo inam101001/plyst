@@ -231,9 +231,11 @@ test("a sign-in shows the page and the code, a failure has its own words, and Go
     await scripted(app, page, profile, { signedIn: [], signIn: { ok: true } });
     await press(card(page, "Google"), say("setup.signIn", { name: "Google" }));
     await page.getByRole("heading", { name: say("setup.confirmTitle", { company: "Google" }) }).waitFor();
-    await page.getByText(say("setup.confirmGoogle")).waitFor();
+    for (const key of ["setup.googleRuns", "setup.googleAllowed", "setup.confirmGoogle"] as const) await page.getByText(say(key)).waitFor();
     await shot(page, "google-note");
-    await press(page, say("setup.use", { name: "Google" }));
+    // Nothing starts until the person has seen that screen.
+    assert.ok(!(await sent(app)).includes("signIn google"));
+    await press(page, say("setup.signIn", { name: "Google" }));
     await pass(page);
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
     await settingsAi(page);
