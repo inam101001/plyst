@@ -104,21 +104,32 @@ function clause(text: string, at: number, length: number): string {
   return (before.split(BREAK).at(-1)! + text.slice(at, at + length) + after.split(BREAK)[0]!).trim().slice(0, 220);
 }
 
-// Words after a comma that still speak of the language before it: "German, French or Italian is a plus".
-const GOES_ON = new RegExp(`^\\s*(?:(?:(?:and|or|und|oder)\\s+)?(?:${Object.values(NAMES).join("|")})|(?:but|aber|though|although|while)\\s+(?:not|nicht)\\s+(?:required|necessary|mandatory|erforderlich|notwendig|nötig)|is|are|would|sind|ist|wäre\\w*|von vorteil|wünschenswert|ein (?:großes )?(?:plus|vorteil)|an? (?:plus|advantage|asset|bonus)|nice to have|not (?:required|necessary|mandatory|needed)|nicht (?:erforderlich|notwendig|nötig|zwingend))(?![\\p{L}])`, "iu");
-const OPENS = /^\W*(?:ideally|optionally|preferably|idealerweise|gerne?|nice to have|bonus(?: points)?)\W*$/i;
+// What makes a part of a sentence say for itself how much of a language is wanted.
+const DEGREE = /\b(?:good|gute\w*|strong|solid|very|sehr|advanced|intermediate|proficien\w*|fluen\w*|b1|needed|necessary|notwendig|nötig)\b/i;
+const states = (part: string, name: string) => [DEGREE, FIRM, BASIC, OPTIONAL, WAIVED_DE, waived(name)].some((words) => words.test(part));
+// "Sehr gute Deutschkenntnisse, mindestens C1": the level stands after the comma.
+const LEVEL_ALONE = /^\s*(?:(?:mind(?:estens|\.)?|min\.?|at least|minimum|level|niveau)\s*)?\(?[abc][12]\b/i;
+const WISH_FIRST = /^\W*(?:ideally|optionally|preferably|idealerweise|gerne?|nice to have|bonus(?: points)?)\b/i;
+const OPENS = new RegExp(`${WISH_FIRST.source}\\W*$`, "i");
+// "no experience required" beside a language waives the experience, not the language.
+const WAIVES_ANOTHER = /(?=.*\b(?:no|not|kein\w*|nicht|ohne)\b).*(?:experience|erfahrung|degree|studium|english|englisch)/i;
 
-/** The part of a clause that is about this language, not about what a comma sets beside it. */
+/**
+ * The words of a clause that decide about this language: its own part where that says how much is
+ * wanted, and otherwise also those parts beside it that say so.
+ */
 function about(words: string, name: string): string {
   // "Fluent German and ideally English": what follows is no longer about German.
   const parts = words.split(/[,;](?![^()]*\))|\s(?:and|und)\s(?=[^,;]*\b(?:ideally|idealerweise)\b)/);
   const named = new RegExp(name, "i");
-  let from = parts.findIndex((part) => named.test(part));
-  if (from < 0) return words;
-  let to = from + 1;
-  while (to < parts.length && GOES_ON.test(parts[to]!)) to++;
-  if (from > 0 && OPENS.test(parts[from - 1]!)) from--;
-  return parts.slice(from, to).join(",");
+  const at = parts.findIndex((part) => named.test(part));
+  if (at < 0) return words;
+  const own = states(parts[at]!, name);
+  let end = at + 1;
+  if (own) while (end < parts.length && LEVEL_ALONE.test(parts[end]!)) end++;
+  const after = parts.slice(at + 1, own ? end : at + 3).filter((part) => states(part, name) && !WAIVES_ANOTHER.test(part));
+  const opened = at > 0 && (own ? OPENS : WISH_FIRST).test(parts[at - 1]!);
+  return [...parts.slice(opened ? at - 1 : at, at + 1), ...after].join(",");
 }
 
 function levelIn(words: string): number {
@@ -232,7 +243,7 @@ export type Kind = "student" | "training" | "lead" | "pool";
 
 const KINDS: [Kind, RegExp][] = [
   ["pool", /initiativ(?:bewerbung)?\b|initiativ-|speculative|spontaneous|spontanée|spontanea|talent[- ]?(?:pool|network|community)|unsolicited|open application|general application/i],
-  ["student", /werk(?:s)?student|working student|studentische|student assistant|\bschüler(?:in|innen)?\b|\bschüler(?:job|aushilf|praktik)|\bstudent job|job étudiant|\bbijbaan/i],
+  ["student", /werk(?:s)?student|working student|studentische|student assistant|(?<!f[üu]r (?:schüler\w* (?:und|&|\/) )?)\bschüler(?:in|innen)?\b|(?:ferien|neben|mini)job\w* (?:\S+ )?für schüler|\bschüler(?:job|aushilf|praktik)|\bstudent job|job étudiant|\bbijbaan/i],
   ["training", /\bintern(?:ship)?\b|praktik(?:um|ant)|\bausbildung (?!im|in der)|\bausbildungs?platz|auszubild|\bazubi|dual(?:es|er)? stud|\bdual master|\b(?:bachelor|master|abschluss)?thesis\b|abschlussarbeit|masterarbeit|bachelorarbeit|apprentic|\btrainee\b|\bFSJ\b|umschulung|^training as|\bstagiaire\b|^stage\b(?! (?:manager|hand|technician|director|crew))|\balternance\b|prácticas|\bbecari|estágio|tirocinio|praktyki|\bstaż/i],
   ["lead", /\b(?:head of|director|directeur|vp|vice president|chief|cto|cfo|cmo|principal|teamleit\w*|abteilungsleit\w*|bereichsleit\w*|stationsleit\w*|schichtleit\w*|leiter(?:in)?|leitung|geschäftsführ(?:er(?:in)?|ung)|supervisor)\b|\bstaff (?=(?:software|engineer|developer|designer|scientist|product|data|machine|backend|frontend|security|research|program|technical|site)\b)|\b(?:team )?lead\b(?! gen)/i],
 ];
@@ -241,7 +252,7 @@ const KINDS: [Kind, RegExp][] = [
 export function kindOf(title: string): Kind | null {
   const found = KINDS.find(([, words]) => words.test(title))?.[0] ?? null;
   // Whoever assists a leader does not lead.
-  if (found === "lead" && /\bassist(?:ant|ent)\w*\b.*\b(?:to|of|der|des)\b|\bassistenz\b|sekretär|\bsecretary\b/i.test(title)) return null;
+  if (found === "lead" && /assist[ae]nt|assistenz|sekretär|\bsecretary\b/i.test(title)) return null;
   // "Senior / Lead" and "with a view to leading" are not leading roles yet.
   return found === "lead" && /senior\s?[/|]|option|perspektive/i.test(title) ? null : found;
 }

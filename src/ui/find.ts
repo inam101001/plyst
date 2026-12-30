@@ -1,7 +1,7 @@
 // The Find jobs page: what to look for, what was found, pasted links and followed employers. Like the
 // Backups page its element outlives the window's redraws, so what is half typed stays typed.
 import type { SearchAnswer } from "../jobs/ipc.ts";
-import type { Formats } from "../shared/format.ts";
+import { apart, type Formats } from "../shared/format.ts";
 import { said } from "../shared/backup-words.ts";
 import { CODES } from "../shared/countries.ts";
 import { HIDDEN } from "../jobs/reasons.ts";
@@ -248,11 +248,11 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
         const chips = shown.map((name) => chip(name, `name:${typed}:${name}`, () => change(edit.add.includes(name)
           ? { ...edit, add: edit.add.filter((one) => one !== name) }
           : { ...edit, drop: [...edit.drop, name] })));
-        const more = entry(t("find.addName", { title: typed }), t("find.addNameHint"), t("find.add"), (value) => {
+        const more = entry(t("find.addName", { title: apart(typed) }), t("find.addNameHint"), t("find.add"), (value) => {
           change({ add: [...new Set([...edit.add, value])], drop: edit.drop.filter((one) => one !== value) });
           return true;
         });
-        return fold(`names:${typed}`, t("find.otherNames", { title: typed }),
+        return fold(`names:${typed}`, t("find.otherNames", { title: apart(typed) }),
           make("p", t("find.otherNamesHint")), classed(make("div", "", ...chips), "chips"), more.form);
       })));
     };
@@ -413,7 +413,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
             classed(make("div", "", own(job.company), ...(job.place && !job.cities ? placed(job.place, `places:${job.url}`) : []),
               job.hiresIn ? make("span", t("find.employerIn", { country: names.of(job.hiresIn) ?? job.hiresIn })) : null,
               posted ? make("span", t("find.posted", { date: dated(Number(posted[1]), Number(posted[2]), Number(posted[3])) })) : null), "meta"),
-            job.asks?.words && job.asks.need !== "not-mentioned" ? classed(make("p", t("find.adSays", { words: job.asks.words })), "ad-says") : null,
+            job.asks?.words && job.asks.need !== "not-mentioned" ? classed(make("p", t("find.adSays", { words: apart(job.asks.words) })), "ad-says") : null,
             job.cities ? cities(job) : null,
             classed(make("p", "", ...tags(
               job.asks !== undefined && t(LABELS[job.asks.need], { language: languageNames.of(job.asks.code) ?? job.asks.code }),

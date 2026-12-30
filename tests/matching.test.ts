@@ -164,11 +164,11 @@ test("a pressed reason's jobs come first, so that they show in a list longer tha
 test("an ordinary job whose title only looks like a student, training or leading one is not of that kind", () => {
   const ordinary = [
     "Kitchen Staff (m/w/d)", "Anästhesist (m/w/d)", "Prothesist (m/w/d)", "Synthesis Chemist", "Stage Manager", "Busfahrer Schülerverkehr (m/w/d)",
-    "Assistenz der Geschäftsführung (m/w/d)", "Assistant to the Director", "Praktiker im Gartenbau (m/w/d)",
+    "Assistenz der Geschäftsführung (m/w/d)", "Assistant to the Director", "Teamassistenz der Geschäftsführung (m/w/d)", "Assistent Geschäftsführung (m/w/d)", "Nachhilfelehrer für Schüler (m/w/d)", "Praktiker im Gartenbau (m/w/d)",
   ];
   assert.deepEqual(ordinary.filter((title) => kindOf(title) !== null), []);
-  assert.deepEqual(["Staff Software Engineer", "Geschäftsführer (m/w/d)", "Masterthesis Marketing", "Stage - Assistant marketing", "Praktikum im Vertrieb", "Schülerjob Lager"].map(kindOf),
-    ["lead", "lead", "training", "training", "training", "student"]);
+  assert.deepEqual(["Staff Software Engineer", "Geschäftsführer (m/w/d)", "Masterthesis Marketing", "Stage - Assistant marketing", "Praktikum im Vertrieb", "Schülerjob Lager", "Ferienjob für Schüler"].map(kindOf),
+    ["lead", "lead", "training", "training", "training", "student", "student"]);
 });
 
 test("a leading role is not hidden when the person searches it, also under another name of their title", () => {
@@ -179,14 +179,29 @@ test("a leading role is not hidden when the person searches it, also under anoth
 });
 
 test("a comma sets another requirement apart, which does not decide about German", () => {
-  const need = (words: string) => readAd("Account Manager", words, ["DE"]).languages[0]?.need;
-  for (const words of [
-    "Good German, no prior experience necessary", "Gute Deutschkenntnisse, Berufserfahrung nicht erforderlich",
-    "Fluent German is required, English is not required", "Du sprichst fließend Deutsch (C-Level) und kannst dich idealerweise auch auf Englisch sicher verständigen", "Fluent in German (C1), English is a plus",
-  ]) assert.notEqual(need(words), "not-needed", words);
-  for (const words of ["German language skills, while not required, are a plus", "Knowledge of German, French or Italian is a plus", "Ideally, you also speak German"]) {
-    assert.equal(need(words), "not-needed", words);
-  }
+  const read = (words: string) => {
+    const { need, level } = readAd("Account Manager", words, ["DE"]).languages[0]!;
+    return level ? `${need} ${level}` : need;
+  };
+  const sentences: [string, string][] = [
+    ["Good German, no prior experience necessary", "must 4"],
+    ["Gute Deutschkenntnisse, Berufserfahrung nicht erforderlich", "must 4"],
+    ["Fluent German is required, English is not required", "must 4"],
+    ["Fluent in German (C1), English is a plus", "must 5"],
+    ["Fluent in German, French is a plus", "must 4"],
+    ["German (C1), Polish is a plus", "must 5"],
+    ["Du sprichst fließend Deutsch (C-Level) und kannst dich idealerweise auch auf Englisch sicher verständigen", "must 4"],
+    ["Fluent German and ideally English", "must 4"],
+    ["Deutschkenntnisse, mindestens B1", "must 3"],
+    ["Ob auf Deutsch oder Englisch, ob schriftlich oder mündlich: Im Umgang mit deinen Mitmenschen findest du die richtigen Worte\nWir suchen für unser Team eine Person, die mit uns an den Projekten arbeitet und die Kunden in der Region bei den Fragen zu unseren Produkten berät und sie auf dem Weg begleitet.", "must 4"],
+    ["Sehr gute Deutschkenntnisse, mindestens C1", "must 5"],
+    ["German language skills, while not required, are a plus", "not-needed"],
+    ["Knowledge of German, French or Italian is a plus", "not-needed"],
+    ["Ideally, you also speak German", "not-needed"],
+    ["Nice to have: French, German language skills", "not-needed"],
+    ["Ideally you have sales experience, knowledge of German", "not-needed"],
+  ];
+  assert.deepEqual(sentences.map(([words]) => [words, read(words)]), sentences);
 });
 
 test("an ad in English and French that never mentions German does not say German is a must", () => {
