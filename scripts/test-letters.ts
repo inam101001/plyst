@@ -56,6 +56,8 @@ void app.whenReady().then(async () => {
   mkdirSync(out, { recursive: true });
 
   for (const ai of AIS.filter((one) => asked.includes(one))) {
+    // plyst asks a person before a company gets their CV. These people are made up.
+    host.agree(ai);
     for (const [at, person] of letters.entries()) {
       if (only && !only.includes(at + 1)) continue;
       const facts = factsOf(person);
