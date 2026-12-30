@@ -80,7 +80,7 @@ test("after Claude refuses the account, nothing more is sent until the person sa
   assert.deepEqual(asked, ["claude", "claude"]);
 });
 
-// Intent: APPL-113's approved plan: "save the wait with its end in ai.json. It ends at the reset, when a
+// Intent: The approved plan for the four AIs: "save the wait with its end in ai.json. It ends at the reset, when a
 // reading shows more left, or on Try again … A refusal pauses that AI until Try again, a new sign-in or
 // another program version."
 test("a refusal by any of the four pauses that one, and no other", async () => {

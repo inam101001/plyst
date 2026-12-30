@@ -1,4 +1,4 @@
-// Intent: APPL-114's narrow Claude SDK exception must not open the licence check to other closed or noncommercial packages.
+// Intent: The approved plan's narrow Claude SDK exception must not open the licence check to other closed or noncommercial packages.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { problems } from "../scripts/check-licences.ts";

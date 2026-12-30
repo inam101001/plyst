@@ -1,4 +1,4 @@
-// Intent: APPL-114 stores Pi OAuth credentials and existing OpenAI keys only through plyst's encrypted Secrets store.
+// Intent: The approved plan stores Pi OAuth credentials and existing OpenAI keys only through plyst's encrypted Secrets store.
 import assert from "node:assert/strict";
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";

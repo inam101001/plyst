@@ -1,4 +1,4 @@
-// Intent: APPL-114's accepted Codex choice uses Pi's openai-codex flow, encrypted plyst credentials, strict JSON, and readable ChatGPT quota windows.
+// Intent: The approved choice of Codex's sign-in uses Pi's openai-codex flow, encrypted plyst credentials, strict JSON, and readable ChatGPT quota windows.
 import assert from "node:assert/strict";
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";

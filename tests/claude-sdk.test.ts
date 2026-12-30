@@ -1,4 +1,4 @@
-// Intent: APPL-114 permits one fixed Agent SDK version and leaves its bundled Claude Code binaries out of plyst.
+// Intent: The approved plan permits one fixed Agent SDK version and leaves its bundled Claude Code binaries out of plyst.
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";

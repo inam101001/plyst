@@ -1,4 +1,4 @@
-// Intent: APPL-114's approved Claude isolation, Agent SDK and error-handling requirements, plus the
+// Intent: The approved Claude isolation, Agent SDK and error-handling requirements, plus the
 // existing Google and Grok process-boundary behavior. Fake executables and SDK messages use invented data.
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
