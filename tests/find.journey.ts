@@ -1,7 +1,9 @@
 // Drives the built window's Find jobs page as a person would. Intent, from the ask for job sources:
 // "plyst searches only where, and for what, the person chose", "plyst shows the employer's country", "nothing is chosen for them, and they
 // can change it any time", it "follows single employers; takes a pasted link", "each source is named
-// as it asks" and "a source that is down never stops the others". Run `npm run build` first.
+// as it asks" and "a source that is down never stops the others"; and from the ask to show only the jobs
+// that fit: a typed title finds its other names, which the person can remove, and a job needing a
+// language they do not speak is hidden with its reason and one press to show it. Run `npm run build` first.
 // PLYST_SHOTS names a folder to keep pictures of what each test saw.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
@@ -44,7 +46,8 @@ async function shot(page: Page, name: string): Promise<void> {
 }
 
 async function follow(page: Page, address: string): Promise<void> {
-  const form = page.locator(".find form").nth(2);
+  // The page's own forms are the pasted link's and then the employers', in every language.
+  const form = page.locator(".find > form").nth(1);
   await form.locator("input").fill(address);
   await form.locator("button").click();
 }
@@ -236,6 +239,82 @@ test("with Germany chosen, stellenonline.de's ads are listed, credited to it in 
     await page.locator('[data-act="today"]').first().click();
     await page.locator(".scroll .nm", { hasText: "Stadtreinigung Hamburg" }).waitFor();
     await shot(page, "stellenonline-timeline");
+  } finally {
+    await app.close();
+  }
+});
+
+test("a job that needs German is hidden from a person who barely speaks it, with its reason, and one press shows it", async () => {
+  const { app, page } = await open();
+  try {
+    await key(page, "mode:onSite").check();
+    await key(page, "countries:pick:DE").check();
+    // The engineer's ad also offers to work from home.
+    await key(page, "mode:remote").check();
+    await key(page, "remoteFrom:pick:DE").check();
+    await key(page, "anyTitle").check();
+    await follow(page, "https://1komma5grad.jobs.personio.de");
+    await page.locator('[data-key^="unfollow:"]').waitFor();
+    await key(page, "start").click();
+    const engineer = results(page).filter({ hasText: "Software Engineer - Device Connectivity" });
+    const manager = results(page).filter({ hasText: "Warehouse Process" });
+    await engineer.waitFor();
+    await manager.waitFor();
+    await key(page, "start").waitFor();
+    // Both are listed, each labelled, while no language is given.
+    await engineer.getByText("German not needed").waitFor();
+    await engineer.getByText("German is a plus").waitFor();
+    await manager.getByText("German is a must").waitFor();
+    // The ad's sentence stands inside its row.
+    const row = (await manager.boundingBox())!;
+    const sentence = (await manager.getByText("The ad says").boundingBox())!;
+    assert.ok(sentence.y >= row.y && sentence.y + sentence.height <= row.y + row.height, "the ad's sentence left its row");
+    await shot(page, "languages-none-given");
+    await key(page, "years").fill("3");
+    await key(page, "years").press("Tab");
+    await key(page, "years").fill("");
+    await key(page, "years").press("Tab");
+
+    for (const [code, level] of [["en", "5"], ["de", "2"]]) {
+      await key(page, "language").selectOption(code!);
+      await key(page, "level").selectOption(level!);
+      await key(page, "addLanguage").click();
+      await key(page, `spoken:${code}`).waitFor();
+    }
+    await manager.waitFor({ state: "hidden" });
+    await engineer.waitFor();
+    const reason = key(page, "show:language");
+    assert.equal(await reason.innerText(), "1 needs more of a language than you speak");
+    await shot(page, "languages-hidden");
+    await reason.click();
+    await manager.getByText("Needs more of a language than you speak").waitFor();
+    assert.equal(await key(page, "years").inputValue(), "");
+    await reason.click();
+    await manager.waitFor({ state: "hidden" });
+  } finally {
+    await app.close();
+  }
+});
+
+test("a typed title shows its other names, and a removed one stays removed", async () => {
+  const { app, page } = await open();
+  try {
+    await key(page, "mode:onSite").check();
+    await key(page, "countries:pick:DE").check();
+    const title = page.locator(".find form").filter({ has: page.locator(`[data-key="entry:${en["find.titles"]}"]`) });
+    await title.locator("input").fill("Warehouse Worker");
+    await title.locator("button").click();
+    await key(page, "names:Warehouse Worker").click();
+    const german = key(page, "name:Warehouse Worker:Lagerarbeiter");
+    await german.waitFor();
+    await shot(page, "other-names");
+    await german.click();
+    await german.waitFor({ state: "hidden" });
+    // Kept after plyst is opened again.
+    await page.locator('[data-act="today"]').first().click();
+    await page.locator('[data-act="find-jobs"]').click();
+    await key(page, "name:Warehouse Worker:Lagerhelfer").waitFor();
+    assert.equal(await german.count(), 0);
   } finally {
     await app.close();
   }

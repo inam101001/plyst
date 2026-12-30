@@ -5,9 +5,13 @@ import { Worker } from "node:worker_threads";
 import { addJob } from "../applications-ipc.ts";
 import type { Store } from "../data/store.ts";
 import { en } from "../shared/i18n/en.ts";
+import type { Fact } from "../shared/facts.ts";
+import { languagesFrom, yearsFrom } from "../shared/person.ts";
 import { type Choice, missing, readChoice } from "../shared/search.ts";
 import { Cache } from "./cache.ts";
 import { CountryFiles, type Employer } from "./files.ts";
+import type { Person } from "./judge.ts";
+import { type Hidden, HIDDEN } from "./reasons.ts";
 import { adText, type Named, sameAd } from "./keep.ts";
 import { type Pasted, readLink, webAddress } from "./link.ts";
 import type { Listed } from "./list.ts";
@@ -30,6 +34,11 @@ export type SearchAnswer = {
   /** Of the search that runs now or ran last since plyst was opened. */
   report: Report | null;
   results: Listed[];
+  /** How many jobs each reason hid, and the reasons whose jobs are shown all the same. */
+  hidden: Partial<Record<Hidden, number>>;
+  show: Hidden[];
+  /** What the ads are judged by; `fromProfile`: the person has not changed it here. */
+  person: Person & { fromProfile: boolean };
   /** The public job services, each as it asks to be named. */
   sources: { name: string; credit: string; key?: Service["key"]; link: string }[];
   /** How many there are; `results` holds the first of them. */
@@ -41,6 +50,9 @@ export type SearchAnswer = {
 };
 
 const SOURCES = SERVICES.map(({ name, credit, key, link }) => ({ name, credit, key, link }));
+
+/** What the search itself goes by. */
+const searched = ({ languages: _languages, years: _years, ...choice }: Choice) => JSON.stringify(choice);
 
 export function openSearch(windows: () => BrowserWindow[], opened: (writing: boolean) => Store | undefined) {
   const store = (writing: boolean) => {
@@ -56,6 +68,8 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
   let running: { stop: AbortController; done: Promise<void> } | null = null;
   let report: Report | null = null;
   let lister: Worker | null = null;
+  // Opened again, plyst hides them again.
+  const show = new Set<Hidden>();
 
   const records = <T>(kind: string): (T & { id: string })[] =>
     store(false).list(kind).map((item) => ({ ...(item.fields as unknown as T), id: item.id }));
@@ -63,6 +77,15 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     const [saved] = store(false).list("choice");
     return readChoice(saved && JSON.parse(String(saved.fields.json)));
   };
+
+  function judgedBy(chosen: Choice): SearchAnswer["person"] {
+    const facts = store(false).list("fact").map((record) => record.fields as unknown as Fact);
+    return {
+      languages: chosen.languages ?? languagesFrom(facts),
+      years: chosen.years === undefined ? yearsFrom(facts) : (chosen.years ?? undefined),
+      fromProfile: !chosen.languages && chosen.years === undefined,
+    };
+  }
 
   function askThread(ask: ListAsk): Promise<ListReply> {
     if (!lister) {
@@ -149,12 +172,18 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       const fields = { json: JSON.stringify(next) };
       if (saved) data.set(saved.id, fields);
       else data.add("choice", fields);
+      // Who the person is changes only how the found ads are judged.
+      if (searched(before) === searched(next)) return;
       // A search under way still looks for what was chosen before.
       await halt();
       report = null;
     },
     start,
     stop: halt,
+    show: (value) => {
+      const reason = HIDDEN.find((one) => one === value);
+      if (reason && !show.delete(reason)) show.add(reason);
+    },
     follow: async (value) => {
       const address = webAddress(value);
       const known = detect(address);
@@ -212,17 +241,25 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
       // the list from before its end, and the window would not ask again.
       const searching = running !== null;
       const follows = records<Follow>("follow");
-      const found = missing(chosen).length ? { results: [], total: 0, listing: false }
-        : await list.results(chosen, typeof most === "number" ? most : 100, searching, follows.map(keyOf));
+      const person = judgedBy(chosen);
+      const found = missing(chosen).length ? { results: [], total: 0, hidden: {}, listing: false }
+        : await list.results(chosen, typeof most === "number" ? most : 100, searching, follows.map(keyOf), person, [...show]);
       const among = applied();
       return {
         choice: chosen, follows, running: searching, report,
         links: records<Link>("link").map((one) => ({ ...one, kept: isKept(named(one), among) })),
-        ...found, results: found.results.map((job) => ({ ...job, kept: isKept(named(job), among) })),
+        ...found, person, show: [...show],
+        results: found.results.map((job) => ({
+          ...job, kept: isKept(named(job), among),
+          ...(job.cities ? { cities: job.cities.map((city) => ({ ...city, kept: isKept(named({ ...job, ...city }), among) })) } : {}),
+        })),
         sources: SOURCES, problem: failed ?? problem ?? list.broken,
       };
     } catch (caught) {
-      return { choice: readChoice(undefined), follows: [], links: [], running: false, report: null, results: [], sources: SOURCES, total: 0, listing: false, problem: said(caught) };
+      return {
+        choice: readChoice(undefined), follows: [], links: [], running: false, report: null, results: [], hidden: {}, show: [],
+        person: { languages: [], fromProfile: true }, sources: SOURCES, total: 0, listing: false, problem: said(caught),
+      };
     }
   });
 

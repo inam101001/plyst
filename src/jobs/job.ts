@@ -1,7 +1,9 @@
 // One job ad, and whether it is one the person asked for.
 import { isCode } from "../shared/countries.ts";
-import type { Choice, Places } from "../shared/search.ts";
+import { type Choice, type Places, wantedOf } from "../shared/search.ts";
+import { titleMatcher } from "../shared/titles.ts";
 import { type Cities, type Mode, modeOf, plain, whereIs } from "./places.ts";
+import type { Reading } from "./read.ts";
 
 /** An ad as a source gave it. */
 export type Raw = {
@@ -35,6 +37,8 @@ export type Job = {
   /** Null when a remote ad names no country. */
   accepts: string[] | "anywhere" | null;
   posted: string | null;
+  /** What the ad's words ask for. */
+  reading?: Reading;
 };
 
 export type Marks = { placeUnclear: boolean; countryUnclear: boolean; notFromHome: boolean };
@@ -71,29 +75,19 @@ export function jobFrom(raw: Raw, source: string, company: string, hiresIn: stri
   };
 }
 
-// Written without spaces between words, so a title is matched anywhere inside.
-const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
-const BETWEEN_WORDS = /[^\p{L}\p{M}\p{N}+#]+/u;
-
-export function titleFits(title: string, wanted: string[]): boolean {
-  const have = plain(title);
-  const words = have.split(BETWEEN_WORDS);
-  return wanted.some((phrase) => {
-    const want = plain(phrase);
-    if (UNSPACED.test(want)) return have.includes(want);
-    const parts = want.split(BETWEEN_WORDS).filter(Boolean);
-    // Short words must be whole, so that "IT" does not fit "Italian"; longer ones may go on, as plurals do.
-    // From six letters a word may also end a longer one, since German, Dutch and others write a title as one word.
-    const has = (part: string) => words.some((word) => (part.length < 4 ? word === part : word.startsWith(part) || (part.length >= 6 && word.endsWith(part))));
-    return parts.length > 0 && parts.every(has);
-  });
+// Making a matcher reads every name plyst knows, so each choice makes its own once.
+const matchers = new WeakMap<Choice, (title: string) => boolean>();
+function titleFor(choice: Choice): (title: string) => boolean {
+  let matches = matchers.get(choice);
+  if (!matches) matchers.set(choice, (matches = titleMatcher(wantedOf(choice))));
+  return matches;
 }
 
 const meets = (countries: string[], chosen: Places) => countries.some((country) => chosen.includes(country));
 
 /** The marks to show beside a job, or null when it is not one the person asked for. `followed`: they follow its employer. */
 export function fits(job: Job, choice: Choice, followed = false): Marks | null {
-  if (!choice.anyTitle && !titleFits(job.title, choice.titles)) return null;
+  if (!choice.anyTitle && !titleFor(choice)(job.title)) return null;
   const marks: Marks = { placeUnclear: false, countryUnclear: false, notFromHome: false };
   if (job.mode === "remote") {
     if (!choice.remote) return null;
@@ -113,7 +107,8 @@ export function fits(job: Job, choice: Choice, followed = false): Marks | null {
 }
 
 const LEGAL = /\b(gmbh|mbh|inc|ltd|llc|limited|plc|ag|se|sa|sas|srl|spa|bv|nv|ab|as|oy|aps|co|corp|kg|sl|ltda|pty|pvt|private)\b/g;
-const flat = (text: string) => plain(text).replace(/\([^)]*\b[mwfdx]\b[^)]*\)/g, " ").replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+/** A name or title as it is compared: lower case, without accents, "(m/w/d)" and punctuation. */
+export const flat = (text: string) => plain(text).replace(/\([^)]*\b[mwfdx]\b[^)]*\)/g, " ").replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 
 /** Two sources that carry the same ad give it the same key. */
 export function sameKey(job: Job): string {

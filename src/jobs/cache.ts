@@ -37,10 +37,13 @@ export class Cache {
    */
   save(origin: string, jobs: Job[], wanted: (job: Job) => boolean = () => true): void {
     if (!jobs.length) return;
+    // A list without the ad's words keeps what was read from them before.
+    const data = (next: string) => `CASE WHEN ${next} -> '$.reading' IS NULL AND jobs.data -> '$.reading' IS NOT NULL
+      THEN json_set(${next}, '$.reading', json(jobs.data -> '$.reading')) ELSE ${next} END`;
     const put = this.#db.prepare(
-      "INSERT INTO jobs (source, id, origin, data, seen) VALUES (?, ?, ?, ?, ?) ON CONFLICT (source, id) DO UPDATE SET origin = excluded.origin, data = excluded.data, seen = excluded.seen, closed = 0",
+      `INSERT INTO jobs (source, id, origin, data, seen) VALUES (?, ?, ?, ?, ?) ON CONFLICT (source, id) DO UPDATE SET origin = excluded.origin, data = ${data("excluded.data")}, seen = excluded.seen, closed = 0`,
     );
-    const update = this.#db.prepare("UPDATE jobs SET origin = ?, data = ?, seen = ?, closed = 0 WHERE source = ? AND id = ?");
+    const update = this.#db.prepare(`UPDATE jobs SET origin = ?1, data = ${data("?2")}, seen = ?3, closed = 0 WHERE source = ?4 AND id = ?5`);
     const at = this.#now();
     this.#db.exec("BEGIN");
     try {
@@ -64,6 +67,12 @@ export class Cache {
     for (const row of this.#db.prepare("SELECT source, id, data FROM jobs WHERE origin = ? AND closed = 0").all(origin)) {
       if (!seen.has(row.id as string) && within(JSON.parse(row.data as string) as Job)) close.run(row.source as string, row.id as string);
     }
+  }
+
+  /** The ads of this origin whose words were read by these rules. */
+  readIds(origin: string, rules: number): Set<string> {
+    const rows = this.#db.prepare("SELECT id FROM jobs WHERE origin = ? AND data ->> '$.reading.v' = ?").all(origin, rules);
+    return new Set(rows.map((row) => row.id as string));
   }
 
   /** The saved ad at this address, and where it was found. */

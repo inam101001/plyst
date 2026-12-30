@@ -4,10 +4,13 @@ import { createHash } from "node:crypto";
 import { type Choice, missing } from "../shared/search.ts";
 import type { Cache } from "./cache.ts";
 import { type CountryFiles, type Employer } from "./files.ts";
-import { fits, type Job, jobFrom } from "./job.ts";
+import { fits, type Job, jobFrom, type Raw } from "./job.ts";
+import { adText } from "./keep.ts";
 import type { Net } from "./net.ts";
 import type { Cities } from "./places.ts";
 import { serving } from "./public.ts";
+import { plainText } from "./xml.ts";
+import { readAd, RULES } from "./read.ts";
 import { FeedError, system } from "./systems.ts";
 
 /** A search stops asking after this long; employers it did not reach come first the next time. */
@@ -16,6 +19,8 @@ export const NIGHT_MS = 30 * 60_000;
 // Once it has answered, employers that also failed last time no longer count.
 const GIVE_UP = 5;
 const AT_ONCE = 4;
+// One employer's ads whose words are fetched in one night; the rest follow on later nights.
+const WORDS_AT_ONCE = 40;
 
 export type Failure = { source: string; message: string; count: number };
 
@@ -54,11 +59,45 @@ export const keyOf = (employer: Pick<Employer, "system" | "slug">) => `${employe
 const said = (error: unknown) =>
   error instanceof FeedError ? error.message : error instanceof Error && error.name === "TimeoutError" ? "took too long" : "did not answer";
 
-async function readEmployer(run: Run, employer: Employer, cities: Cities, followed = false): Promise<void> {
+/** Reads what the words say where the list carries them. */
+function read(jobs: Job[], raws: Raw[], wanted: ReadonlySet<Job>): void {
+  jobs.forEach((job, at) => {
+    const text = raws[at]!.ad;
+    // An empty text is all the list has for this ad, so there is nothing more to fetch.
+    if (text !== undefined && wanted.has(job)) job.reading = readAd(job.title, plainText(text), job.countries);
+  });
+}
+
+/** Fetches the words of the wanted ads that none were read from, one after another. */
+async function readWords(run: Run, employer: Employer, wanted: Job[], over: () => unknown): Promise<void> {
+  const origin = keyOf(employer);
+  const known = run.cache.readIds(origin, RULES);
+  const unread = wanted.filter((one) => !one.reading && !known.has(one.id));
+  if (!unread.length || over()) return;
+  // An ad whose words cannot be had stays unread and is asked for again another night.
+  const save = (job: Job, text: string) => {
+    if (text) run.cache.save(origin, [{ ...job, reading: readAd(job.title, text, job.countries) }]);
+  };
+  const all = system(employer.system)!.ads;
+  if (all) {
+    const words = await all(run.net, employer.slug).catch(() => new Map<string, string>());
+    for (const job of unread) save(job, plainText(words.get(job.id) ?? ""));
+    return;
+  }
+  for (const job of unread.slice(0, WORDS_AT_ONCE)) {
+    if (over()) return;
+    save(job, await adText(run.net, { url: job.url, origin, id: job.id }));
+  }
+}
+
+async function readEmployer(run: Run, employer: Employer, cities: Cities, over: () => unknown, followed = false): Promise<void> {
   const feed = system(employer.system)!;
   const raws = await feed.read(run.net, employer.slug);
   const jobs = raws.map((raw) => jobFrom(raw, feed.id, employer.name, employer.country, cities));
-  run.cache.save(keyOf(employer), jobs, (job) => fits(job, run.choice, followed) !== null);
+  const wanted = new Set(jobs.filter((job) => fits(job, run.choice, followed) !== null));
+  read(jobs, raws, wanted);
+  run.cache.save(keyOf(employer), jobs, (job) => wanted.has(job));
+  await readWords(run, employer, [...wanted], over);
   if (!raws.partial) run.cache.closeMissing(keyOf(employer), new Set(raws.map((raw) => raw.id)));
 }
 
@@ -120,7 +159,9 @@ async function searching(run: Run): Promise<Report> {
         const { scope, jobs: raws, end } = step.value;
         if (end) reached = scope;
         const jobs = raws.map((raw) => jobFrom(raw, service.id, "", null, cities));
-        run.cache.save(scope, jobs, (job) => fits(job, run.choice) !== null);
+        const wanted = new Set(jobs.filter((job) => fits(job, run.choice) !== null));
+        read(jobs, raws, wanted);
+        run.cache.save(scope, jobs, (job) => wanted.has(job));
         const answer = asked.get(scope) ?? { seen: new Set<string>(), oldest: null };
         asked.set(scope, answer);
         for (const job of jobs) {
@@ -152,7 +193,7 @@ async function searching(run: Run): Promise<Report> {
       }
       const employer = run.follows[following++]!;
       try {
-        await readEmployer(run, employer, cities, true);
+        await readEmployer(run, employer, cities, over, true);
       } catch (error) {
         if (run.stop?.aborted) {
           report.stopped ??= "person";
@@ -169,7 +210,8 @@ async function searching(run: Run): Promise<Report> {
     const followed = new Set(run.follows.map(keyOf));
     const employers = (await run.files.employers(run.choice)).filter((employer) => !followed.has(keyOf(employer)));
     // The same choice goes on where the last search stopped; a new one starts at the beginning.
-    const of = createHash("sha256").update(JSON.stringify(run.choice)).digest("hex");
+    const { languages: _languages, years: _years, ...sought } = run.choice;
+    const of = createHash("sha256").update(JSON.stringify(sought)).digest("hex");
     const saved = run.cache.get<Cursor>("cursor");
     const done = new Set(saved?.of === of ? saved.done : []);
     const failing = new Set(saved?.of === of ? saved.failed : []);
@@ -195,7 +237,7 @@ async function searching(run: Run): Promise<Report> {
           const employer = queue[next++]!;
           const key = keyOf(employer);
           try {
-            await readEmployer(run, employer, cities);
+            await readEmployer(run, employer, cities, over);
             inARow = 0;
             answered = true;
             failing.delete(key);
