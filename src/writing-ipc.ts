@@ -11,6 +11,7 @@ import { readCities, whereIs } from "./jobs/places.ts";
 import { pdfPages } from "./profile/pdf.ts";
 import type { Profile } from "./profile/profile.ts";
 import { type Application, applications } from "./shared/applications.ts";
+import { rulesFor } from "./shared/chat.ts";
 import { LETTER_PAPER } from "./shared/customs.ts";
 import { guessLanguage } from "./shared/document-words.ts";
 import type { Fact } from "./shared/facts.ts";
@@ -136,9 +137,9 @@ export function openWriting(options: {
       const facts = options.profile.view().facts;
       const draft = draftOf(job, facts);
       const words = typeof o.reply === "string" ? o.reply.trim().slice(0, 2000) : undefined;
-      // The person's writing rules enter the request here, one line each.
-      const rules: string[] = [];
-      const request = writeJob({ facts, job, draft, ui: said(options.settings()).tag, rules, reply: words || undefined });
+      const rules = rulesFor(open().list("rule"));
+      if (rules.shutsOut(job.company)) throw new Error(t()("write.never"));
+      const request = writeJob({ facts, job, draft, ui: said(options.settings()).tag, rules: rules.lines, reply: words || undefined });
       const answered = await options.ai().run(request, ai);
       if (!answered.ok) {
         reply.trouble = { ai: answered.ai, trouble: answered.trouble };

@@ -1,5 +1,6 @@
 // A scripted program in Claude Code's place for the journeys, answering the way the real one prints.
-// `mode.txt` in its folder says what a job does: "answer", or "hang" until it is ended. Every job is
+// `mode.txt` in its folder says what a job does: "answer", "refuse" the account, or "hang" until it is
+// ended. Every job is
 // written to `jobs.jsonl` with the ids of its processes.
 import { spawn } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
@@ -16,11 +17,13 @@ else if (args[0] === "auth") say({ loggedIn: true });
 else if (args.includes("/usage")) say(init([]), { type: "result", is_error: false, usage_report: { rate_limits: { limits } } });
 else if (args.includes("--system-prompt")) {
   const input = readFileSync(0, "utf8");
-  const hang = readFileSync(join(folder, "mode.txt"), "utf8").trim() === "hang";
+  const mode = readFileSync(join(folder, "mode.txt"), "utf8").trim();
+  const hang = mode === "hang";
   // A program of its own, as Claude Code starts some, which has to end with it.
   const child = hang ? spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" }) : null;
   appendFileSync(join(folder, "jobs.jsonl"), `${JSON.stringify({ input: JSON.parse(input), pids: child ? [process.pid, child.pid] : [process.pid] })}\n`);
   if (hang) setInterval(() => {}, 1000);
+  else if (mode === "refuse") say(init(["StructuredOutput"]), { type: "result", is_error: true, result: "Your organization has been disabled." });
   else {
     say(init(["StructuredOutput"]), {
       type: "result",

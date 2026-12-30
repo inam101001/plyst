@@ -51,7 +51,7 @@ const FOUR: Job[] = [
 ];
 
 /** A profile with these applications and Claude chosen, and the stand-in ready to answer or to hang. */
-function profile(jobs: Job[] = FOUR, mode: "answer" | "hang" = "answer") {
+function profile(jobs: Job[] = FOUR, mode: "answer" | "refuse" | "hang" = "answer") {
   const folder = mkdtempSync(join(tmpdir(), "plyst-ai-view-"));
   folders.push(folder);
   keep(folder, { language: "en" });
@@ -72,7 +72,7 @@ const start = async (folder: string) => {
     // Nothing of the computer's own is found: only the stand-in.
     ...env, PATH: bin, HOME: folder, USERPROFILE: folder, LOCALAPPDATA: folder,
     PLYST_STAND_NODE: process.execPath, PLYST_STAND_SCRIPT: join(import.meta.dirname, "claude-stand-in.ts"), PLYST_STAND_DIR: folder,
-  });
+  }, false);
   await press(opened.page, "view:ai");
   await opened.page.locator(".card, .home").first().waitFor();
   return opened;
@@ -277,6 +277,75 @@ test("a rule added in Settings goes with the next request, and a forgotten one d
     await say(page, "And second?");
     await until(() => jobsAsked(folder).length === 2);
     assert.deepEqual(jobsAsked(folder)[1]!.input.rules, ["No unpaid trial days"]);
+  } finally {
+    await app.close();
+  }
+});
+
+// The approved check: "a rule holds in the next search and the next letter". This is the letter half.
+test("a rule holds in the next letter: it is in the request, and a company ruled out gets no AI letter", only, async () => {
+  const folder = profile();
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  // Spelled apart from the application's "Halden Rail", as a person types a name.
+  store.add("rule", { type: "company", text: "halden rail GmbH", at: new Date().toISOString() });
+  store.add("rule", { type: "other", text: "No exclamation marks", at: new Date().toISOString() });
+  const job = (name: string) => store.list("job").find((one) => one.fields.company === name)!.id;
+  const [shut, open_] = [job("Halden Rail"), job("Velder Bikes")];
+  store.close();
+  const { app, page } = await start(folder);
+  const writeLetter = async (id: string) => {
+    await press(page, "view:dash");
+    await press(page, `select:${id}`);
+    await press(page, `job:${id}`);
+    await press(page, `write:${id}`);
+    await page.locator(".writing .paper").waitFor();
+    await press(page, "w:ai");
+  };
+  try {
+    await writeLetter(open_);
+    await until(() => jobsAsked(folder).length === 1);
+    assert.deepEqual([...jobsAsked(folder)[0]!.input.rules].sort(), ["Never this company: halden rail GmbH", "No exclamation marks"]);
+    await page.locator('[data-act="w:ai"]:enabled').waitFor();
+
+    // Back out of the first letter to the Timeline.
+    await press(page, `job:${open_}`);
+    await press(page, "today");
+    await writeLetter(shut);
+    await page.locator(".writer .failed", { hasText: en["write.never"] }).waitFor();
+    assert.equal(jobsAsked(folder).length, 1);
+    await shot(page, "writing-ruled-out");
+    await resize(app, page, 480);
+    assert.deepEqual(await faults(page), []);
+    await shot(page, "writing-ruled-out-narrow");
+  } finally {
+    await app.close();
+  }
+});
+
+// The public decisions page: after Anthropic refuses an account plyst sends nothing more until the person
+// asks it to try again, and keeps the messages.
+test("a refused Claude gets nothing more until Try again, which answers the kept message", only, async () => {
+  const folder = profile(FOUR, "refuse");
+  const { app, page } = await start(folder);
+  const paused = en["setup.paused"].replace("{company}", "Anthropic").replace("{name}", "Claude");
+  try {
+    await say(page, "Which should I do first?");
+    await page.getByText(paused).waitFor();
+    writeFileSync(join(folder, "mode.txt"), "answer");
+    await say(page, "Are you there?");
+    await until(async () => (await page.getByText(paused).count()) > 0 && records(folder, "message").filter((m) => m.state === "failed").length === 2);
+    assert.equal(jobsAsked(folder).length, 1);
+    for (const width of [1184, 480]) {
+      await resize(app, page, width);
+      assert.deepEqual(await faults(page), [], `paused, ${width} wide`);
+      // Words past a button's own edge are inside the window, so faults() does not see them.
+      assert.ok(await page.locator(".turn .reply .outline").evaluate((e) => e.scrollWidth <= e.clientWidth), `Try again, ${width} wide`);
+      await shot(page, `ai-view-paused-${width}`);
+    }
+    await resize(app, page, 1184);
+    await page.getByRole("button", { name: en["chat.again"], exact: true }).first().click();
+    await until(() => jobsAsked(folder).length === 2);
+    await page.locator(".reply", { hasText: "Halden Rail closes first." }).first().waitFor();
   } finally {
     await app.close();
   }

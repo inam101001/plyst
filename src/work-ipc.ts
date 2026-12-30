@@ -1,6 +1,7 @@
 // The window's requests about messages and rules, and the one Workshop that does the messages.
 import { app, type BrowserWindow, ipcMain } from "electron";
 import type { AiHost } from "./ai/host.ts";
+import type { AiId } from "./ai/types.ts";
 import { said } from "./applications-ipc.ts";
 import type { Store } from "./data/store.ts";
 import type { SearchState } from "./jobs/ipc.ts";
@@ -55,7 +56,12 @@ export function openWork(options: {
     state: () => {},
     send: (o) => workshop.send(text(o.text), text(o.job)),
     stop: () => workshop.stop(),
-    retry: (o) => workshop.retry(text(o.id)),
+    retry: (o) => {
+      // Try again on a refused message is the person asking plyst to ask a paused AI once more.
+      const refused = open().get(text(o.id));
+      if (refused?.kind === "message" && refused.fields.trouble === "refused") options.ai().resume(refused.fields.ai as AiId);
+      workshop.retry(text(o.id));
+    },
     correct: (o) => workshop.correct(text(o.text)),
     addRule: (o) => {
       const type = o.type === "company" ? "company" : "words";

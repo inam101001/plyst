@@ -609,6 +609,7 @@ export const en = {
   "write.again": "Write again with {ai}",
   "write.busy": "Writing. This takes a minute or two.",
   "write.byHand": "Without an AI, write here by hand. Your facts are already in the CV.",
+  "write.never": "Your rules shut out this company, so no AI wrote for it. Your draft is as it was. To have it written, remove the rule in Settings, under Your rules.",
   "write.writtenBy": "Written by {ai} from your facts.",
   "write.agree": "Let {ai} get my CV",
   "write.replyLabel": "Ask for a change",
@@ -673,7 +674,8 @@ export const en = {
   "card.attach": "Add a file to this application",
   "chat.title": "Conversation",
   "chat.close": "Close",
-  "chat.empty": "No messages yet",
+  // fun: no message has been sent yet; the friendly part says to greet the sun.
+  "chat.empty": "No messages yet. Say hello to the sun.",
   "chat.write": "Write a message",
   "chat.working": "Working on it",
   "chat.stop": "Stop",

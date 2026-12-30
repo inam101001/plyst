@@ -313,6 +313,8 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 .thread .note { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--f3); font-size: 12px; }
 .thread .day { justify-content: center; color: var(--f3); font: 400 11px/1.4 var(--fixed); }
 .note .outline, .turn .reply .outline { min-height: 24px; padding: 0 10px; font-size: 12px; }
+/* A long line, such as why Claude is paused, wraps beside the button and never squeezes it. */
+.turn .reply .outline { flex: none; white-space: nowrap; }
 .card.talk, .card.record { flex: 1 1 auto; max-width: min(100%, 720px); }
 .talk .body, .record .body { flex: 1; margin-top: 12px; }
 .card > .body:last-child { border-bottom: 0; }

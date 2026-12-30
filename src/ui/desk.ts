@@ -1,7 +1,7 @@
 // What the AI view shows of the person's own data: a card for each job that needs them, the talk
 // under it, what happened, and the rules. Plain code makes all of it, so no words from an ad or from
 // an AI can add a button or a rule.
-import type { AiId, Trouble } from "../ai/types.ts";
+import { type AiId, COMPANY, type Trouble } from "../ai/types.ts";
 import type { Application, Entry } from "../shared/applications.ts";
 import { activity, messages, type Message, type Rule, rules } from "../shared/chat.ts";
 import { apart } from "../shared/format.ts";
@@ -32,7 +32,9 @@ function lines(all: Message[], t: Words, desk: Desk): Line[] {
     if (message.state === "failed") {
       const why = message.trouble === "signed-out" && !message.ai
         ? t("ai.messageOff")
-        : troubleText(t, message.ai as AiId, message.trouble as Trouble);
+        // Try again here ends the pause.
+        : message.trouble === "refused" && message.ai ? t("setup.paused", { company: COMPANY[message.ai as AiId], name: aiName(message.ai) })
+          : troubleText(t, message.ai as AiId, message.trouble as Trouble);
       return { ...line, note: why, retry: true };
     }
     if (message.state === "stopped") return { ...line, note: t("chat.stopped"), retry: true };
