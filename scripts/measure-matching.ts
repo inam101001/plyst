@@ -9,6 +9,7 @@ import { adText } from "../src/jobs/keep.ts";
 import { jobFrom } from "../src/jobs/job.ts";
 import { Net } from "../src/jobs/net.ts";
 import { readAd } from "../src/jobs/read.ts";
+import { allowed } from "../src/jobs/robots.ts";
 import { plainText } from "../src/jobs/xml.ts";
 import { NO_CHOICE } from "../src/shared/search.ts";
 import { titleMatcher } from "../src/shared/titles.ts";
@@ -27,7 +28,7 @@ async function words(net: Net, url: string): Promise<string> {
   const known = await adText(net, { url });
   if (known.length > 200) return known;
   try {
-    const reply = await net.get(url);
+    const reply = await allowed(net, url);
     if (reply.status !== 200) return "";
     const html = reply.body.replace(/<(script(?![^>]*ld\+json)|style|nav|header|footer)\b[\s\S]*?<\/\1>/gi, " ");
     const posting = /"description"\s*:\s*("(?:[^"\\]|\\.){300,}")/.exec(html)?.[1];

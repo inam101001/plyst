@@ -69,24 +69,35 @@ function read(jobs: Job[], raws: Raw[], wanted: ReadonlySet<Job>): void {
 }
 
 /** Fetches the words of the wanted ads that none were read from, one after another. */
-async function readWords(run: Run, origin: string, wanted: Job[]): Promise<void> {
+async function readWords(run: Run, employer: Employer, wanted: Job[], over: () => unknown): Promise<void> {
+  const origin = keyOf(employer);
   const known = run.cache.readIds(origin, RULES);
-  for (const job of wanted.filter((one) => !one.reading && !known.has(one.id)).slice(0, WORDS_AT_ONCE)) {
-    if (run.stop?.aborted) return;
-    const text = await adText(run.net, { url: job.url, origin, id: job.id });
-    // An ad whose words cannot be had stays unread and is asked for again another night.
+  const unread = wanted.filter((one) => !one.reading && !known.has(one.id));
+  if (!unread.length || over()) return;
+  // An ad whose words cannot be had stays unread and is asked for again another night.
+  const save = (job: Job, text: string) => {
     if (text) run.cache.save(origin, [{ ...job, reading: readAd(job.title, text, job.countries) }]);
+  };
+  const all = system(employer.system)!.ads;
+  if (all) {
+    const words = await all(run.net, employer.slug).catch(() => new Map<string, string>());
+    for (const job of unread) save(job, plainText(words.get(job.id) ?? ""));
+    return;
+  }
+  for (const job of unread.slice(0, WORDS_AT_ONCE)) {
+    if (over()) return;
+    save(job, await adText(run.net, { url: job.url, origin, id: job.id }));
   }
 }
 
-async function readEmployer(run: Run, employer: Employer, cities: Cities, followed = false): Promise<void> {
+async function readEmployer(run: Run, employer: Employer, cities: Cities, over: () => unknown, followed = false): Promise<void> {
   const feed = system(employer.system)!;
   const raws = await feed.read(run.net, employer.slug);
   const jobs = raws.map((raw) => jobFrom(raw, feed.id, employer.name, employer.country, cities));
   const wanted = new Set(jobs.filter((job) => fits(job, run.choice, followed) !== null));
   read(jobs, raws, wanted);
   run.cache.save(keyOf(employer), jobs, (job) => wanted.has(job));
-  await readWords(run, keyOf(employer), [...wanted]);
+  await readWords(run, employer, [...wanted], over);
   if (!raws.partial) run.cache.closeMissing(keyOf(employer), new Set(raws.map((raw) => raw.id)));
 }
 
@@ -182,7 +193,7 @@ async function searching(run: Run): Promise<Report> {
       }
       const employer = run.follows[following++]!;
       try {
-        await readEmployer(run, employer, cities, true);
+        await readEmployer(run, employer, cities, over, true);
       } catch (error) {
         if (run.stop?.aborted) {
           report.stopped ??= "person";
@@ -226,7 +237,7 @@ async function searching(run: Run): Promise<Report> {
           const employer = queue[next++]!;
           const key = keyOf(employer);
           try {
-            await readEmployer(run, employer, cities);
+            await readEmployer(run, employer, cities, over);
             inARow = 0;
             answered = true;
             failing.delete(key);

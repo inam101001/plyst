@@ -45,7 +45,8 @@ const SPACING: Record<string, number> = {
   "gc.ca": 5_000, // Job Bank's robots file asks for this
   // About 800 requests at five a second were refused; over a thousand at one a second were not.
   "personio.de": 1_000,
-  // It states no limit. One call is made for each job title, so twenty titles take under two minutes.
+  // It states no limit. One call is made for each name searched, up to nine for a title, so twenty titles
+  // take up to fifteen of a search's thirty minutes, beside the other sources.
   "stellenonline.de": 5_000,
 };
 const DEFAULT_SPACING = 200;

@@ -15,8 +15,8 @@ export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale" | 
   asks?: Judged["asks"];
   /** Why it is hidden at first; such a job is listed only when the person asks to see them. */
   hidden?: Hidden;
-  /** The addresses of the same ad's other cities, which this row also stands for. */
-  also?: string[];
+  /** Each city and its own ad, where one row stands for the same ad in several. */
+  cities?: { place: string; url: string; kept?: boolean }[];
   /** Already an application of the person's. */
   kept?: boolean;
 };
@@ -32,10 +32,14 @@ function creditFor(job: Found): Credit {
   return { name, credit: `From the employer's own job page (${name}).`, link: job.url, own: true };
 }
 
-/** `hidden`: how many jobs each reason hid; `jobs` holds those only for the reasons in `show`, at the end. */
+/** `hidden`: how many jobs each reason hid; `jobs` holds those only for the reasons in `show`, first. */
 export type List = { jobs: Listed[]; hidden: Partial<Record<Hidden, number>> };
 
-export function listed(found: Found[], choice: Choice, person: Person = { languages: [] }, show: Hidden[] = []): List {
+export const listed = (found: Found[], choice: Choice, person: Person = { languages: [] }, show: Hidden[] = []): List =>
+  pick(rowsOf(found, choice, person), show);
+
+/** Every row, the hidden ones among them, judged and in order. */
+export function rowsOf(found: Found[], choice: Choice, person: Person): Listed[] {
   // Ads of different sources with the same employer, title and place are one job. Two ads of the
   // same source stay two, since that employer posted two.
   const groups = new Map<string, Found[][]>();
@@ -63,11 +67,15 @@ export function listed(found: Found[], choice: Choice, person: Person = { langua
   }
   rows.sort((a, b) => Number(a.job.closed) - Number(b.job.closed) || a.rank[0]! - b.rank[0]! || a.rank[1]! - b.rank[1]! || a.rank[2]! - b.rank[2]!
     || (b.job.posted ?? "").localeCompare(a.job.posted ?? "") || a.job.title.localeCompare(b.job.title));
-  const jobs = oneForManyCities(rows.map((row) => row.job));
+  return oneForManyCities(rows.map((row) => row.job));
+}
+
+/** The shown hidden jobs come first, so that a press shows them in a list of any length. */
+export function pick(jobs: Listed[], show: Hidden[]): List {
   const hidden: List["hidden"] = {};
   for (const job of jobs) if (job.hidden) hidden[job.hidden] = (hidden[job.hidden] ?? 0) + 1;
   const asked = HIDDEN.filter((reason) => show.includes(reason));
-  return { jobs: [...jobs.filter((job) => !job.hidden), ...asked.flatMap((reason) => jobs.filter((job) => job.hidden === reason))], hidden };
+  return { jobs: [...asked.flatMap((reason) => jobs.filter((job) => job.hidden === reason)), ...jobs.filter((job) => !job.hidden)], hidden };
 }
 
 /** A title without the city it was posted for, as in "Warehouse Worker (Berlin)". */
@@ -85,14 +93,15 @@ function oneForManyCities(jobs: Listed[]): Listed[] {
     const first = groups.get(key);
     const places = first?.place.split("; ") ?? [];
     // The same place again is a second opening, not another city.
-    if (!first || !job.place || !first.place || job.place.split("; ").some((place) => places.includes(place))) {
+    // Ads that name no employer may be anyone's.
+    if (!flat(job.company) || !first || !job.place || !first.place || job.place.split("; ").some((place) => places.includes(place))) {
       const row = { ...job };
       rows.push(row);
       if (!first) groups.set(key, row);
       continue;
     }
+    first.cities = [...(first.cities ?? [{ place: first.place, url: first.url }]), { place: job.place, url: job.url }];
     first.place = [...places, ...job.place.split("; ")].join("; ");
-    first.also = [...(first.also ?? []), job.url];
   }
   return rows;
 }

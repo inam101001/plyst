@@ -23,7 +23,8 @@ export type Choice = {
   names?: Record<string, NameEdit>;
   /** Absent until the person changes them; until then they come from their profile. */
   languages?: Spoken[];
-  years?: number;
+  /** Null when they emptied it, so that the profile's years are not used. */
+  years?: number | null;
   /** Set for a person who had chosen the whole world, which plyst once offered, so that they are asked to choose countries. */
   hadWorld?: boolean;
 };
@@ -79,7 +80,7 @@ export function readChoice(value: unknown): Choice {
     anyTitle: from.anyTitle === true,
     ...(names ? { names } : {}),
     ...(Array.isArray(from.languages) ? { languages: spoken(from.languages) } : {}),
-    ...(Number.isInteger(from.years) && (from.years as number) >= 0 && (from.years as number) <= 60 ? { years: from.years as number } : {}),
+    ...(from.years === null || (Number.isInteger(from.years) && (from.years as number) >= 0 && (from.years as number) <= 60) ? { years: from.years as number | null } : {}),
     ...(from.hadWorld === true || from.countries === "world" || from.remoteFrom === "world" ? { hadWorld: true } : {}),
   };
 }

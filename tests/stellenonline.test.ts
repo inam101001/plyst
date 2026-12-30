@@ -128,3 +128,16 @@ test("the pages its robots file shuts are never read, neither to keep a job nor 
   await assert.rejects(net.get("https://stellenonline.de/api/jobs"), BlockedError);
   assert.deepEqual(asked, []);
 });
+
+// Intent (the page's "plyst searches these names too"): a name the person added is asked, whatever the
+// title's own names are.
+test("an added name is the first other name asked, also for a title with many", async () => {
+  const { net, asked } = answering({ headers: { "mcp-session-id": "a-session" } });
+  const choice = { ...germany, titles: ["Warehouse Worker"], names: { "Warehouse Worker": { add: ["Regalbefüller"], drop: [] } } };
+  await search({ choice, follows: [], net, files, cache: newCache() });
+  const queries = toSite(asked).flatMap((one) => {
+    const q = (JSON.parse(String(one.ask.body ?? "{}")) as { params?: { arguments?: { q?: string } } }).params?.arguments?.q;
+    return q ? [q] : [];
+  });
+  assert.deepEqual(queries.slice(0, 2), ["Warehouse Worker", "Regalbefüller"]);
+});

@@ -272,7 +272,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
       choose({ languages: [...person().filter((one) => one.code !== language.value), { code: language.value, level: Number(level.value) }] }), "fill");
     const years = Object.assign(make("input"), { type: "number", min: "0", max: "60", ariaLabel: t("find.years") });
     years.dataset.key = "years";
-    years.addEventListener("change", () => choose({ years: years.value === "" ? undefined : Number(years.value) }));
+    years.addEventListener("change", () => choose({ years: years.value === "" ? null : Number(years.value) }));
     const about = group(t("find.aboutYou"),
       make("p", t("find.languages")), spoken.element, classed(make("div", "", language, level, addLanguage), "field"), spokenNote,
       classed(make("label", "", make("span", t("find.years")), years), "years"));
@@ -328,6 +328,14 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
       button.ariaLabel = t("find.keepNamed", { name });
       return button;
     };
+    /** One press for each city's own ad and one to keep it. */
+    const cities = (job: SearchAnswer["results"][number]) => {
+      const all = job.cities!.map((city) => classed(make("div", "",
+        open(city.place, city.url, `city:${city.url}`), keep(city.url, city.kept, `${job.title} (${city.place})`)), "city"));
+      return classed(make("div", "", ...(all.length <= PLACES + 1 ? all : [
+        ...all.slice(0, PLACES), fold(`places:${job.url}`, t("find.morePlaces", { n: all.length - PLACES }), ...all.slice(PLACES)),
+      ])), "cities");
+    };
     const tags = (...words: (string | false)[]) => words.filter(Boolean).map((word) => classed(make("span", word as string), "tag"));
 
     return (say) => {
@@ -347,7 +355,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
       spoken.draw(languages, () => languages.map(({ code, level: known }) =>
         chip(`${languageNames.of(code) ?? code} ${levelName(known)}`, `spoken:${code}`, () => choose({ languages: person().filter((one) => one.code !== code) }))));
       spokenNote.textContent = !languages.length ? t("find.noLanguages") : answer.person.fromProfile ? t("find.fromProfile") : "";
-      if (document.activeElement !== years) years.value = String(choice.years ?? answer.person.years ?? "");
+      if (document.activeElement !== years) years.value = String((choice.years === undefined ? answer.person.years : choice.years) ?? "");
 
       const wrong = answer.problem;
       problem.hidden = !wrong;
@@ -402,10 +410,11 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
           const posted = /^(\d{4})-(\d\d)-(\d\d)/.exec(job.posted ?? "");
           return classed(make("li", "",
             open(job.title, job.url, `job:${job.url}`),
-            classed(make("div", "", own(job.company), ...(job.place ? placed(job.place, `places:${job.url}`) : []),
+            classed(make("div", "", own(job.company), ...(job.place && !job.cities ? placed(job.place, `places:${job.url}`) : []),
               job.hiresIn ? make("span", t("find.employerIn", { country: names.of(job.hiresIn) ?? job.hiresIn })) : null,
               posted ? make("span", t("find.posted", { date: dated(Number(posted[1]), Number(posted[2]), Number(posted[3])) })) : null), "meta"),
-            job.asks?.words && job.asks.need !== "not-mentioned" ? classed(make("p", t("find.adSays", { words: job.asks.words })), "said") : null,
+            job.asks?.words && job.asks.need !== "not-mentioned" ? classed(make("p", t("find.adSays", { words: job.asks.words })), "ad-says") : null,
+            job.cities ? cities(job) : null,
             classed(make("p", "", ...tags(
               job.asks !== undefined && t(LABELS[job.asks.need], { language: languageNames.of(job.asks.code) ?? job.asks.code }),
               job.hidden !== undefined && t(`find.tag.${job.hidden}`),
@@ -415,7 +424,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
               job.notFromHome && t("find.notFromHome", { country: names.of(choice!.home!) ?? choice!.home! }),
             )), "tags"),
             classed(make("p", "", ...credits), "credits"),
-            keep(job.url, job.kept, job.title)), job.closed ? "closed" : "");
+            job.cities ? null : keep(job.url, job.kept, job.title)), job.closed ? "closed" : "");
         });
         return [
           make("p", answer!.total ? t("find.found", { n: answer!.total }) : t("find.none")),

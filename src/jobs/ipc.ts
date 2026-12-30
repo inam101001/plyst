@@ -82,7 +82,7 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     const facts = store(false).list("fact").map((record) => record.fields as unknown as Fact);
     return {
       languages: chosen.languages ?? languagesFrom(facts),
-      years: chosen.years ?? yearsFrom(facts),
+      years: chosen.years === undefined ? yearsFrom(facts) : (chosen.years ?? undefined),
       fromProfile: !chosen.languages && chosen.years === undefined,
     };
   }
@@ -249,7 +249,10 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
         choice: chosen, follows, running: searching, report,
         links: records<Link>("link").map((one) => ({ ...one, kept: isKept(named(one), among) })),
         ...found, person, show: [...show],
-        results: found.results.map((job) => ({ ...job, kept: [job.url, ...(job.also ?? [])].some((url) => isKept(named({ ...job, url }), among)) })),
+        results: found.results.map((job) => ({
+          ...job, kept: isKept(named(job), among),
+          ...(job.cities ? { cities: job.cities.map((city) => ({ ...city, kept: isKept(named({ ...job, ...city }), among) })) } : {}),
+        })),
         sources: SOURCES, problem: failed ?? problem ?? list.broken,
       };
     } catch (caught) {

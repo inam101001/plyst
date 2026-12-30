@@ -16,7 +16,7 @@ import { system } from "../src/jobs/systems.ts";
 import { plainText } from "../src/jobs/xml.ts";
 import type { Fact } from "../src/shared/facts.ts";
 import { languagesFrom, yearsFrom } from "../src/shared/person.ts";
-import { type Choice, NO_CHOICE } from "../src/shared/search.ts";
+import { type Choice, NO_CHOICE, readChoice } from "../src/shared/search.ts";
 import { titleMatcher } from "../src/shared/titles.ts";
 import { fixture, recorded } from "./recorded.ts";
 import rated from "./rated-ads.json" with { type: "json" };
@@ -101,7 +101,7 @@ test("a needed language hides an ad only from a person who gave languages and do
   assert.deepEqual(seen(speaking(2)), [["engineer"], { language: 1 }]);
   assert.deepEqual(seen(speaking(5)), [["engineer", "manager"], {}]);
   const shown = listed(found, germany, speaking(2), ["language"]).jobs;
-  assert.deepEqual(shown.map((job) => [shortly(job.title), job.hidden, job.asks?.need]), [["engineer", undefined, "not-needed"], ["manager", "language", "must"]]);
+  assert.deepEqual(shown.map((job) => [shortly(job.title), job.hidden, job.asks?.need]), [["manager", "language", "must"], ["engineer", undefined, "not-needed"]]);
 });
 
 // Titles as their ads wrote them; only the day and the words read from them are set here.
@@ -135,7 +135,9 @@ test("one ad for many cities is one row that names them all; two openings in one
   const title = (city: string) => `Inditex Mitarbeiter (m/w/d) Store Logistik im Fashion-Bereich ${city} & Umgebung`;
   const cities = ["Konstanz", "Berlin"].map((city) => ad(title(city), { places: [city] }));
   const merged = rows(cities, speaking()).jobs;
-  assert.deepEqual([merged.length, merged[0]!.place.split("; ").sort(), merged[0]!.also?.length], [1, ["Berlin", "Konstanz"], 1]);
+  assert.deepEqual([merged.length, merged[0]!.place.split("; ").sort(), merged[0]!.cities?.map((city) => city.url).sort()], [1, ["Berlin", "Konstanz"], cities.map((job) => job.url).sort()]);
+  // Ads that name no employer may be two employers', so they stay two.
+  assert.equal(rows(cities.map((job) => ({ ...job, company: "" })), speaking()).jobs.length, 2);
   const openings = ["1", "2"].map((id) => ad(title("Berlin"), { id, url: `https://example.org/${id}` }));
   assert.equal(rows(openings, speaking()).jobs.length, 2);
 });
@@ -151,6 +153,64 @@ test("student jobs, internships and ads without an opening are hidden unless sea
   assert.deepEqual(hidden(12), { student: 1, training: 1, pool: 1 });
   assert.deepEqual(hidden(undefined), { student: 1, training: 1, pool: 1 });
   assert.deepEqual(hidden(3, { ...germany, titles: ["Werkstudent"] }), { training: 1, lead: 1, pool: 1 });
+});
+
+test("a pressed reason's jobs come first, so that they show in a list longer than one page", () => {
+  const many = Array.from({ length: 101 }, (_, at) => ad("Marketing Manager", { id: String(at), url: `https://example.org/${at}` }));
+  const list = listed([...many, ad("Software Engineer Internship for HPI Students")], germany, speaking(), ["training"]);
+  assert.equal(list.jobs[0]!.hidden, "training");
+});
+
+test("an ordinary job whose title only looks like a student, training or leading one is not of that kind", () => {
+  const ordinary = [
+    "Kitchen Staff (m/w/d)", "Anästhesist (m/w/d)", "Prothesist (m/w/d)", "Synthesis Chemist", "Stage Manager", "Busfahrer Schülerverkehr (m/w/d)",
+    "Assistenz der Geschäftsführung (m/w/d)", "Assistant to the Director", "Praktiker im Gartenbau (m/w/d)",
+  ];
+  assert.deepEqual(ordinary.filter((title) => kindOf(title) !== null), []);
+  assert.deepEqual(["Staff Software Engineer", "Geschäftsführer (m/w/d)", "Masterthesis Marketing", "Stage - Assistant marketing", "Praktikum im Vertrieb", "Schülerjob Lager"].map(kindOf),
+    ["lead", "lead", "training", "training", "training", "student"]);
+});
+
+test("a leading role is not hidden when the person searches it, also under another name of their title", () => {
+  const found = [ad("Teamleiter Lager (m/w/d)")];
+  const hidden = (titles: string[]) => rows(found, { languages: [], years: 3 }, { ...germany, anyTitle: false, titles }).hidden;
+  assert.deepEqual(hidden(["Warehouse Manager"]), {});
+  assert.deepEqual(rows(found, { languages: [], years: 3 }).hidden, { lead: 1 });
+});
+
+test("a comma sets another requirement apart, which does not decide about German", () => {
+  const need = (words: string) => readAd("Account Manager", words, ["DE"]).languages[0]?.need;
+  for (const words of [
+    "Good German, no prior experience necessary", "Gute Deutschkenntnisse, Berufserfahrung nicht erforderlich",
+    "Fluent German is required, English is not required", "Du sprichst fließend Deutsch (C-Level) und kannst dich idealerweise auch auf Englisch sicher verständigen", "Fluent in German (C1), English is a plus",
+  ]) assert.notEqual(need(words), "not-needed", words);
+  for (const words of ["German language skills, while not required, are a plus", "Knowledge of German, French or Italian is a plus", "Ideally, you also speak German"]) {
+    assert.equal(need(words), "not-needed", words);
+  }
+});
+
+test("an ad in English and French that never mentions German does not say German is a must", () => {
+  const words = "We are looking for you to join our team and work with our clients. " +
+    "Nous recherchons une personne pour notre équipe et vous serez dans les bureaux avec des clients.";
+  assert.notEqual(readAd("Account Manager", words, ["CH"]).languages.find((one) => one.code === "de")?.need, "must");
+});
+
+test("ads that say German is not needed stand above ads with no label, also newer ones", () => {
+  const found = [
+    ad("Growth Manager", { posted: "2026-12-02", words: "German language skills are advantageous." }),
+    ad("Brand Manager", { posted: "2026-12-28", places: ["Remote"], countries: ["DE", "US", "FR", "ES", "NL"] }),
+  ];
+  assert.deepEqual(rows(found, speaking(2)).jobs.map((job) => [job.title, job.asks?.need]), [["Growth Manager", "not-needed"], ["Brand Manager", undefined]]);
+});
+
+test("years the person emptied stay empty, and levels are read as LinkedIn and each language write them", () => {
+  assert.equal(readChoice({ ...germany, years: null }).years, null);
+  const level = (words: string) => languagesFrom([{ id: "1", type: "language", source: "cv", file: "cv.pdf", quote: "", at: "2026-12-01", text: "German", title: "", organisation: "", place: "", from: "", to: "", level: words }])[0]!.level;
+  // LinkedIn's five levels, then words whose marks are dropped before they are compared.
+  assert.deepEqual([
+    "Native or bilingual proficiency", "Full professional proficiency", "Professional working proficiency", "Limited working proficiency", "Elementary proficiency",
+    "मातृभाषा", "धाराप्रवाह", "اللغة الأم", "ネイティブ",
+  ].map(level), [7, 5, 4, 3, 2, 7, 5, 7, 7]);
 });
 
 test("languages and years are filled in from the profile", () => {

@@ -736,3 +736,51 @@ test("a list nobody asked for loses its thread, not the rows shown, and never wh
   await turn(200);
   list.close();
 });
+
+// Intent (the ask to show only the jobs that fit, and the decided limit of 30 minutes for a search): an
+// ad's words are read once, at most 40 for each employer in one search, and not after its time is up.
+test("ads' words are fetched at most 40 an employer a search, once each, and not past the search's time", async () => {
+  const posting = (JSON.parse(fixture("greenhouse.json")) as { jobs: object[] }).jobs[0]!;
+  const jobs = Array.from({ length: 45 }, (_, at) => ({ ...posting, id: at + 1 }));
+  const answer = (url: string) => ({ body: JSON.stringify(/\/jobs\/\d+/.test(url) ? { content: "German is a plus" } : { jobs }) });
+  const wordsAsked = (asked: { url: string }[]) => asked.filter((one) => /\/jobs\/\d+/.test(one.url)).length;
+  const choice = choose({ remote: true, remoteFrom: ["NL"] });
+  const followed = [follow("greenhouse", "gitlab", "GitLab")];
+  const late = recorded(answer);
+  await search({ choice, follows: followed, net: late.net, files: noFiles, cache: newCache(), budgetMs: 10_000, now: () => late.asked.length * 4000 });
+  assert.ok(wordsAsked(late.asked) < 5, `${wordsAsked(late.asked)} fetched after the time was up`);
+  const cache = newCache();
+  const counts: number[] = [];
+  for (let night = 0; night < 3; night++) {
+    const { net, asked } = recorded(answer);
+    await search({ choice, follows: followed, net, files: noFiles, cache });
+    counts.push(wordsAsked(asked));
+  }
+  assert.deepEqual(counts, [40, 5, 0]);
+});
+
+// Intent (read what an ad asks without asking a source more than needed): Workable gives the words of
+// all an employer's ads in one answer.
+test("Workable's detailed list is asked once for all of an employer's ads", async () => {
+  const { net, asked } = recorded();
+  const choice = choose({ onSite: true, hybrid: true, remote: true, countries: ["GR", "US", "GB", "DE"], remoteFrom: ["GR", "US", "GB", "DE"] });
+  const cache = newCache();
+  await search({ choice, follows: [follow("workable", "workable", "Workable")], net, files: noFiles, cache });
+  assert.ok(cache.all().length > 1);
+  assert.equal(asked.filter((one) => one.url.includes("details=true")).length, 1);
+});
+
+// Intent (the plan's "one press shows them"): a press made while the list is being made is not lost.
+test("a reason pressed while the list is still being made is asked for again", async () => {
+  const germany = choose({ onSite: true, countries: ["DE"] });
+  const list = new Lister(async () => {
+    await new Promise((done) => setTimeout(done, 50));
+    return { jobs: [], total: 0, hidden: {} };
+  }, () => {}, { wait: 200 });
+  await list.results(germany, 100, false);
+  const slow = list.results(germany, 100, false, [], undefined, ["student"]);
+  const second = await list.results(germany, 100, false, [], undefined, ["student", "lead"]);
+  await slow;
+  assert.equal(second.listing, true);
+  list.close();
+});

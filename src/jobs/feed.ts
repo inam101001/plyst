@@ -50,6 +50,8 @@ export type System = {
   read(net: Net, slug: string, unlisted?: boolean): Promise<Listing>;
   /** The words of one ad, for a system whose list does not carry them. */
   ad?(net: Net, slug: string, job: { id: string; url: string }): Promise<string | null>;
+  /** Every ad's words at once, by its id, where that is one request. */
+  ads?(net: Net, slug: string): Promise<Map<string, string>>;
   /** The employer, and the job if the address is one job's, when the address belongs to this system. */
   match(url: URL): { slug: string; job?: string } | null;
   /** The list is long to read and carries no words of an ad, so those come from the ad's page. */

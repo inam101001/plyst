@@ -80,7 +80,8 @@ export class Lister {
     const now = current();
     // While a search runs the window asks again anyway; once it has ended, ads saved since the list
     // was made are still to be listed.
-    const listing = !this.broken && (running ? !now : this.#making !== null || this.#stale);
+    // Rows made before the last press of a reason are asked for once more.
+    const listing = !this.broken && ((now !== null && now.show !== showing) || (running ? !now : this.#making !== null || this.#stale));
     return { results: now?.jobs.slice(0, most) ?? [], total: now?.total ?? 0, hidden: now?.hidden ?? {}, listing };
   }
 

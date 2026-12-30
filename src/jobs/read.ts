@@ -57,14 +57,14 @@ const SCRIPTS: [string, RegExp][] = [
   ["hi", /\p{Script=Devanagari}/gu], ["he", /\p{Script=Hebrew}/gu],
 ];
 
-/** The language the text is written in; "short" when there is too little to tell, "both" when two are close. */
+/** The language the text is written in; "short" when there is too little to tell, "en+fr" when two are close. */
 export function writtenIn(text: string): string {
   const start = text.slice(0, 6000);
   const script = SCRIPTS.find(([, letters]) => (start.match(letters)?.length ?? 0) > 80);
   if (script) return script[0];
   const [first, second] = COUNTED.map(([code, words]) => [code, start.match(words)?.length ?? 0] as const).sort((a, b) => b[1] - a[1]);
   if (first![1] + (second?.[1] ?? 0) < 12) return "short";
-  return first![1] > (second?.[1] ?? 0) * 1.4 ? first![0] : "both";
+  return first![1] > (second?.[1] ?? 0) * 1.4 ? first![0] : `${first![0]}+${second![0]}`;
 }
 
 // A mention of German as a language, not "Deutsche Bahn" or "German market".
@@ -104,6 +104,23 @@ function clause(text: string, at: number, length: number): string {
   return (before.split(BREAK).at(-1)! + text.slice(at, at + length) + after.split(BREAK)[0]!).trim().slice(0, 220);
 }
 
+// Words after a comma that still speak of the language before it: "German, French or Italian is a plus".
+const GOES_ON = new RegExp(`^\\s*(?:(?:(?:and|or|und|oder)\\s+)?(?:${Object.values(NAMES).join("|")})|(?:but|aber|though|although|while)\\s+(?:not|nicht)\\s+(?:required|necessary|mandatory|erforderlich|notwendig|nötig)|is|are|would|sind|ist|wäre\\w*|von vorteil|wünschenswert|ein (?:großes )?(?:plus|vorteil)|an? (?:plus|advantage|asset|bonus)|nice to have|not (?:required|necessary|mandatory|needed)|nicht (?:erforderlich|notwendig|nötig|zwingend))(?![\\p{L}])`, "iu");
+const OPENS = /^\W*(?:ideally|optionally|preferably|idealerweise|gerne?|nice to have|bonus(?: points)?)\W*$/i;
+
+/** The part of a clause that is about this language, not about what a comma sets beside it. */
+function about(words: string, name: string): string {
+  // "Fluent German and ideally English": what follows is no longer about German.
+  const parts = words.split(/[,;](?![^()]*\))|\s(?:and|und)\s(?=[^,;]*\b(?:ideally|idealerweise)\b)/);
+  const named = new RegExp(name, "i");
+  let from = parts.findIndex((part) => named.test(part));
+  if (from < 0) return words;
+  let to = from + 1;
+  while (to < parts.length && GOES_ON.test(parts[to]!)) to++;
+  if (from > 0 && OPENS.test(parts[from - 1]!)) from--;
+  return parts.slice(from, to).join(",");
+}
+
 function levelIn(words: string): number {
   if (/\bc2\b|muttersprach|native|mother tongue/i.test(words)) return 6;
   if (/\bc1\b|verhandlungssicher|business[- ]fluent/i.test(words)) return 5;
@@ -116,36 +133,38 @@ const asked = (need: Need, words?: string, level?: number): Asked => ({ code: "d
 
 function german(title: string, text: string, written: string): Asked {
   const whole = `${title}\n${text}`;
-  const said: { kind: "waived" | "required" | "either" | "optional" | "basic"; words: string }[] = [];
+  const said: { kind: "waived" | "required" | "either" | "optional" | "basic"; words: string; part: string }[] = [];
+  const languages = written.split("+");
   const no = waived("german|deutsch");
   for (const found of whole.matchAll(GERMAN)) {
     const words = clause(whole, found.index, found[0].length);
     if (BENEFIT.test(words) && !FIRM.test(words)) continue;
-    const optional = written === "de" ? PLUS_DE.test(words) : OPTIONAL.test(words) && !/\b(?:fluent|fluency|fließend\w*)\b[^.,;\n]{0,25}\bgerman\b\s?[,;.]/i.test(words);
-    const kind = no.test(words) || WAIVED_DE.test(words) ? "waived" : BOTH.test(words) ? "required" : EITHER.test(words) ? "either"
-      : optional ? "optional" : BASIC.test(words) && !FIRM.test(words.replace(BASIC, "")) ? "basic" : "required";
-    said.push({ kind, words });
+    const part = about(words, "german|deutsch");
+    const optional = written === "de" ? PLUS_DE.test(part) : OPTIONAL.test(part);
+    const kind = no.test(part) || WAIVED_DE.test(part) ? "waived" : BOTH.test(part) ? "required" : EITHER.test(part) ? "either"
+      : optional ? "optional" : BASIC.test(part) && !FIRM.test(part.replace(BASIC, "")) ? "basic" : "required";
+    said.push({ kind, words, part });
   }
   const first = (kind: (typeof said)[number]["kind"]) => said.find((one) => one.kind === kind);
   const waivedSaid = first("waived");
   if (waivedSaid) return asked("not-needed", waivedSaid.words);
   const required = first("required");
-  if (required) return asked("must", required.words, levelIn(required.words));
+  if (required) return asked("must", required.words, levelIn(required.part));
   const basic = first("basic");
   if (basic) return asked("must", basic.words, 2);
   const either = first("either");
   const optional = first("optional");
   // A snippet too short to tell its language still says that German is optional.
-  if (written === "en" || (written === "short" && (either ?? optional))) {
+  if ((languages.includes("en") && !languages.includes("de")) || (written === "short" && (either ?? optional))) {
     if (either ?? optional) return asked("not-needed", (either ?? optional)!.words);
     const germanTitle = /(?:ausbildung|werkstudent|mitarbeiter|leiter\b|sachbearbeiter|fachkraft|kaufmann|kauffrau|bediener|techniker|verkäufer|entwickler|ingenieur|berater|helfer|lehrkraft|freiberufler|praktikum|\b(?:für|und|im|als)\b)/i.test(title);
     return asked(germanTitle ? "unclear" : "not-mentioned");
   }
-  if (either && /sprech|sprich|kenntnis|sprache|verständig|unterhalten|fließend|wort/i.test(either.words)) return asked("not-needed", either.words);
-  const plus = said.find((one) => one.kind === "optional" && PLUS_TIGHT.test(one.words) && !/fließend|sehr gut|verhandlungssicher/i.test(one.words));
+  if (either && /sprech|sprich|kenntnis|sprache|verständig|unterhalten|fließend|wort/i.test(either.part)) return asked("not-needed", either.words);
+  const plus = said.find((one) => one.kind === "optional" && PLUS_TIGHT.test(one.part) && !/fließend|sehr gut|verhandlungssicher/i.test(one.part));
   if (plus) return asked("not-needed", plus.words);
   if (optional) return asked("unclear", optional.words);
-  return written === "de" || written === "both" ? asked("must", undefined, 4) : asked("unclear");
+  return languages.includes("de") ? asked("must", undefined, 4) : asked("unclear");
 }
 
 const DEMAND = "fluen\\w*|native|proficien\\w*|business[- ]level|courant|maîtrise|fluido|nivel|ottima|fluente|vloeiend|biegł\\w*|flytande";
@@ -158,8 +177,9 @@ function other(code: string, title: string, text: string, written: string): Aske
   const said = [...whole.matchAll(mention)].map((found) => clause(whole, found.index, found[0].length));
   const no = waived(name);
   const firm = new RegExp(`(?<![\\p{L}])(?:${DEMAND}|c1|c2|b2)(?![\\p{L}])|\\b(?:required|mandatory|must|[- ]speak\\w+)\\b`, "iu");
-  const free = said.find((words) => no.test(words) || OPTIONAL.test(words));
-  const must = said.find((words) => firm.test(words) && !no.test(words) && !OPTIONAL.test(words));
+  const freed = (words: string) => no.test(about(words, name)) || OPTIONAL.test(about(words, name));
+  const free = said.find(freed);
+  const must = said.find((words) => firm.test(about(words, name)) && !freed(words));
   if (must) return { code, need: "must", level: levelIn(must), words: must };
   if (free) return { code, need: "not-needed", words: free };
   if (written === code) return { code, need: "must", level: 4 };
@@ -212,14 +232,16 @@ export type Kind = "student" | "training" | "lead" | "pool";
 
 const KINDS: [Kind, RegExp][] = [
   ["pool", /initiativ(?:bewerbung)?\b|initiativ-|speculative|spontaneous|spontanée|spontanea|talent[- ]?(?:pool|network|community)|unsolicited|open application|general application/i],
-  ["student", /werk(?:s)?student|working student|studentische|student assistant|\bschüler|\bstudent job|job étudiant|\bbijbaan/i],
-  ["training", /\bintern(?:ship)?\b|praktik|\bausbildung (?!im|in der)|\bausbildungs?platz|auszubild|\bazubi|dual(?:es|er)? stud|\bdual master|thesis|abschlussarbeit|masterarbeit|bachelorarbeit|apprentic|\btrainee\b|\bFSJ\b|umschulung|^training as|\bstagiaire\b|^stage\b|\balternance\b|prácticas|\bbecari|estágio|tirocinio|praktyki|\bstaż/i],
-  ["lead", /\b(?:head of|director|directeur|vp|vice president|chief|cto|cfo|cmo|principal|teamleit\w*|abteilungsleit\w*|bereichsleit\w*|stationsleit\w*|schichtleit\w*|leiter(?:in)?|leitung|geschäftsführ\w*|supervisor)\b|\bstaff(?! (?:nurse|accountant))\b|\b(?:team )?lead\b(?! gen)/i],
+  ["student", /werk(?:s)?student|working student|studentische|student assistant|\bschüler(?:in|innen)?\b|\bschüler(?:job|aushilf|praktik)|\bstudent job|job étudiant|\bbijbaan/i],
+  ["training", /\bintern(?:ship)?\b|praktik(?:um|ant)|\bausbildung (?!im|in der)|\bausbildungs?platz|auszubild|\bazubi|dual(?:es|er)? stud|\bdual master|\b(?:bachelor|master|abschluss)?thesis\b|abschlussarbeit|masterarbeit|bachelorarbeit|apprentic|\btrainee\b|\bFSJ\b|umschulung|^training as|\bstagiaire\b|^stage\b(?! (?:manager|hand|technician|director|crew))|\balternance\b|prácticas|\bbecari|estágio|tirocinio|praktyki|\bstaż/i],
+  ["lead", /\b(?:head of|director|directeur|vp|vice president|chief|cto|cfo|cmo|principal|teamleit\w*|abteilungsleit\w*|bereichsleit\w*|stationsleit\w*|schichtleit\w*|leiter(?:in)?|leitung|geschäftsführ(?:er(?:in)?|ung)|supervisor)\b|\bstaff (?=(?:software|engineer|developer|designer|scientist|product|data|machine|backend|frontend|security|research|program|technical|site)\b)|\b(?:team )?lead\b(?! gen)/i],
 ];
 
 /** A kind of job that is hidden unless the person searches for it, or null. */
 export function kindOf(title: string): Kind | null {
   const found = KINDS.find(([, words]) => words.test(title))?.[0] ?? null;
+  // Whoever assists a leader does not lead.
+  if (found === "lead" && /\bassist(?:ant|ent)\w*\b.*\b(?:to|of|der|des)\b|\bassistenz\b|sekretär|\bsecretary\b/i.test(title)) return null;
   // "Senior / Lead" and "with a view to leading" are not leading roles yet.
   return found === "lead" && /senior\s?[/|]|option|perspektive/i.test(title) ? null : found;
 }

@@ -50,16 +50,18 @@ const day = (ms: number) => (Number.isFinite(ms) ? new Date(ms).toISOString() : 
 const OTHER_NAMES = 8;
 /**
  * No title to search by means one search for everything. Each typed title comes first, then its other
- * names, those in the countries' languages and in English in turn.
+ * names: those the person added, then those in the countries' languages and in English in turn.
  */
 function queries(choice: Choice, languages = wantedOf(choice).languages): string[] {
   if (choice.anyTitle || !choice.titles.length) return [""];
   const others = choice.titles.flatMap((title) => {
-    const names = searched({ titles: [title], languages, names: choice.names }).slice(1);
+    const added = choice.names?.[title]?.add ?? [];
+    const names = searched({ titles: [title], languages, names: choice.names }).slice(1).filter((name) => !added.includes(name));
     const english = new Set(otherNames(title, []));
     const local = names.filter((name) => !english.has(name));
     const rest = names.filter((name) => english.has(name));
-    return local.flatMap((name, at) => [name, ...rest.slice(at, at + 1)]).concat(rest.slice(local.length)).slice(0, OTHER_NAMES);
+    const listed = local.flatMap((name, at) => [name, ...rest.slice(at, at + 1)]).concat(rest.slice(local.length));
+    return [...added, ...listed].slice(0, OTHER_NAMES);
   });
   return [...new Set([...choice.titles, ...others])];
 }

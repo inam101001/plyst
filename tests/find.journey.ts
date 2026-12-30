@@ -265,7 +265,15 @@ test("a job that needs German is hidden from a person who barely speaks it, with
     await engineer.getByText("German not needed").waitFor();
     await engineer.getByText("German is a plus").waitFor();
     await manager.getByText("German is a must").waitFor();
+    // The ad's sentence stands inside its row.
+    const row = (await manager.boundingBox())!;
+    const sentence = (await manager.getByText("The ad says").boundingBox())!;
+    assert.ok(sentence.y >= row.y && sentence.y + sentence.height <= row.y + row.height, "the ad's sentence left its row");
     await shot(page, "languages-none-given");
+    await key(page, "years").fill("3");
+    await key(page, "years").press("Tab");
+    await key(page, "years").fill("");
+    await key(page, "years").press("Tab");
 
     for (const [code, level] of [["en", "5"], ["de", "2"]]) {
       await key(page, "language").selectOption(code!);
@@ -276,10 +284,11 @@ test("a job that needs German is hidden from a person who barely speaks it, with
     await manager.waitFor({ state: "hidden" });
     await engineer.waitFor();
     const reason = key(page, "show:language");
-    assert.equal(await reason.innerText(), "1 needs a language you do not speak");
+    assert.equal(await reason.innerText(), "1 needs more of a language than you speak");
     await shot(page, "languages-hidden");
     await reason.click();
-    await manager.getByText("Needs a language you do not speak").waitFor();
+    await manager.getByText("Needs more of a language than you speak").waitFor();
+    assert.equal(await key(page, "years").inputValue(), "");
     await reason.click();
     await manager.waitFor({ state: "hidden" });
   } finally {

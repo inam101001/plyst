@@ -20,6 +20,12 @@ const greenhouseByPath = byPath(/^(job-boards|boards)(\.eu)?\.greenhouse\.io$/, 
 const workableByPath = byPath(/^apply\.workable\.com$/, /\/j\/(\w+)/);
 const workableBySubdomain = bySubdomain(/^([\w-]+)\.workable\.com$/, /\/jobs\/(\w+)/);
 
+/** Workable gives one ad's words only as part of the whole detailed list. */
+async function workableWords(net: Net, slug: string): Promise<Map<string, string>> {
+  const { jobs } = await json<{ jobs: unknown }>(net, `https://apply.workable.com/api/v1/widget/accounts/${slug}?details=true`);
+  return new Map(list<{ shortcode: string; description?: string }>(jobs).map((job) => [job.shortcode, job.description ?? ""]));
+}
+
 const FEED_SYSTEMS: System[] = [
   {
     id: "greenhouse",
@@ -114,9 +120,9 @@ const FEED_SYSTEMS: System[] = [
         };
       });
     },
+    ads: workableWords,
     async ad(net, slug, job) {
-      const { jobs } = await json<{ jobs: unknown }>(net, `https://apply.workable.com/api/v1/widget/accounts/${slug}?details=true`);
-      return list<{ shortcode: string; description?: string }>(jobs).find((one) => one.shortcode === job.id)?.description ?? null;
+      return (await workableWords(net, slug)).get(job.id) ?? null;
     },
   },
   {

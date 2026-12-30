@@ -26,6 +26,10 @@ function languageNames(): [string, string][] {
 
 const LEVELS: [number, RegExp][] = [
   [NATIVE, /native|mother|muttersprach|natif|maternel|nativ[oa]|materna|bilingu|母語|ネイティブ|मातृ|الأم|ibu/],
+  // LinkedIn's export names its levels in these words.
+  [5, /full professional/],
+  [3, /limited working/],
+  [4, /professional working/],
   [6, /\bc2\b|proficient|verhandlungssicher/],
   [5, /\bc1\b|advanced|fluent|fliessend|fließend|courant|fluido|fluente|lancar|流暢|طلاق|धाराप्रवाह/],
   [4, /\bb2\b|upper|good|very good|gut|professional|business|working|bon|bueno|bom/],
@@ -40,7 +44,8 @@ function spokenIn(text: string, level: string): Spoken | null {
   const code = languageNames().find(([name]) => said.startsWith(name))?.[1];
   if (!code) return null;
   const about = fold(`${level} ${text}`);
-  return { code, level: LEVELS.find(([, words]) => words.test(about))?.[0] ?? 4 };
+  // The words are folded as the text is, which drops the marks of Hindi, Arabic and Japanese.
+  return { code, level: LEVELS.find(([, words]) => new RegExp(fold(words.source)).test(about))?.[0] ?? 4 };
 }
 
 export function languagesFrom(facts: Fact[]): Spoken[] {
