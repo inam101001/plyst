@@ -9,12 +9,12 @@ import { Google } from "./google.ts";
 import { Grok } from "./grok.ts";
 import { INSTALL_PAGE, locate } from "./program.ts";
 import { type Cipher, Secrets } from "./secrets.ts";
-import type { AiId, Connector, Failure, Job, Left, State } from "./types.ts";
+import type { AiId, Connector, Failure, Job, Left, SignInSteps, State } from "./types.ts";
 
 /** Google's program signs in with a Google account only. */
 export type KeyedAi = Exclude<AiId, "google">;
 
-export type SignInEvent = { code: string } | { paste: true };
+export type SignInEvent = { code: string } | { paste: true } | { page: true };
 
 export type HostParts = {
   /** plyst's own folder for the AIs, outside the data file and its backups. */
@@ -31,7 +31,10 @@ export type HostParts = {
 
 type Saved = Choice & { claudeVersion: string | null };
 
-type Pending = { stop: AbortController; paste?: (code: string) => void };
+type Pending = { stop: AbortController; paste?: (code: string) => void; address?: string; code?: string };
+
+// A sign-in that nobody finishes ends by itself.
+const SIGN_IN_MS = 15 * 60_000;
 
 export class AiHost {
   #parts: HostParts;
@@ -106,12 +109,11 @@ export class AiHost {
     return { main, agreed };
   }
 
-  preferences(): { askSecond: boolean; welcomed: boolean } {
-    const { askSecond, welcomed } = this.#read();
-    return { askSecond: askSecond !== false, welcomed: welcomed === true };
+  preferences(): { askSecond: boolean } {
+    return { askSecond: this.#read().askSecond !== false };
   }
 
-  prefer(change: { askSecond?: boolean; welcomed?: boolean }): void {
+  prefer(change: { askSecond?: boolean }): void {
     this.#write({ ...this.#read(), ...change });
   }
 
@@ -152,15 +154,28 @@ export class AiHost {
   }
 
   /** One sign-in at a time: a new one ends the one before. */
-  async signIn(ai: AiId, tell: (event: SignInEvent) => void): Promise<{ ok: true } | Failure> {
+  async signIn(ai: AiId, tell: (event: SignInEvent) => void, method?: SignInSteps["method"]): Promise<{ ok: true } | Failure> {
     this.cancelSignIn();
     const signIn: Pending = { stop: new AbortController() };
     this.#signIn = signIn;
     let result: { ok: true } | Failure;
+    let late = false;
+    const limit = setTimeout(() => {
+      late = true;
+      signIn.stop.abort();
+    }, SIGN_IN_MS);
     try {
       result = await this.#connectors[ai].signIn({
-        open: (url) => this.#parts.open(url),
-        show: (code) => tell({ code }),
+        method,
+        open: (url) => {
+          signIn.address = url;
+          this.#parts.open(url);
+          tell({ page: true });
+        },
+        show: (code) => {
+          signIn.code = code;
+          tell({ code });
+        },
         paste: () => new Promise((resolve, reject) => {
           signIn.paste = resolve;
           signIn.stop.signal.addEventListener("abort", () => reject(new Error("The sign-in was stopped.")));
@@ -169,13 +184,25 @@ export class AiHost {
         signal: signIn.stop.signal,
       });
     } finally {
+      clearTimeout(limit);
       if (this.#signIn === signIn) this.#signIn = null;
     }
+    if (late && !result.ok) result = { ok: false, trouble: "no-answer" };
     if (result.ok) {
       this.#engine.unblock(ai);
       this.#engine.use(ai);
     }
     return result.ok ? result : this.#offline(result);
+  }
+
+  /** The running sign-in's own page and code. The window names neither, so it can open no other address. */
+  signInPage(): { address?: string; code?: string } {
+    return { address: this.#signIn?.address, code: this.#signIn?.code };
+  }
+
+  openSignInPage(): void {
+    const address = this.#signIn?.address;
+    if (address) this.#parts.open(address);
   }
 
   paste(code: string): void {
@@ -202,11 +229,6 @@ export class AiHost {
 
   openInstallPage(ai: Exclude<AiId, "chatgpt">): void {
     this.#parts.open(INSTALL_PAGE[ai]);
-  }
-
-  /** The page OpenAI asks apps to send people to from "Manage usage". */
-  openChatGptUsage(): void {
-    this.#parts.open("https://chatgpt.com/settings/usage");
   }
 
   async run(job: Job, ai?: AiId): Promise<Answered> {

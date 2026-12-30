@@ -17,7 +17,7 @@ const BASE = {
   CLAUDE_CODE_DISABLE_TERMINAL_TITLE: "1",
   CLAUDE_CODE_ENTRYPOINT: "plyst",
 };
-type SignIn = { loggedIn: boolean; authMethod?: string };
+type SignIn = { loggedIn: boolean; authMethod?: string; email?: string };
 // The one tool a run may start with: it only hands the answer back in the asked shape.
 const ALLOWED_TOOL = "StructuredOutput";
 
@@ -141,6 +141,7 @@ export class Claude implements Connector {
       installed: true,
       signedIn: signIn.loggedIn,
       version,
+      ...(signIn.loggedIn && signIn.email ? { account: signIn.email } : {}),
       ...(signIn.loggedIn && signIn.authMethod === "api_key" ? { perUse: true } : {}),
     };
   }
@@ -150,7 +151,7 @@ export class Claude implements Connector {
     const status = await this.#program.ask(["auth", "status", "--json"], 45_000, this.#env(), signal);
     try {
       const said = JSON.parse(status!.stdout);
-      return { loggedIn: said.loggedIn === true, authMethod: said.authMethod };
+      return { loggedIn: said.loggedIn === true, authMethod: said.authMethod, email: typeof said.email === "string" ? said.email : undefined };
     } catch {
       // Nothing that can be read, so plyst does not guess.
       return null;

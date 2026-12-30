@@ -22,8 +22,6 @@ export type Choice = {
   lapsed?: AiId[];
   /** Whether plyst asks before a second company gets the CV. Asked until the person turns it off. */
   askSecond?: boolean;
-  /** The person saw the note OpenAI asks for after the first sign-in with a ChatGPT plan. */
-  welcomed?: boolean;
 };
 
 /** `used`: the fullest window's share when the wait began, where one could be read. */

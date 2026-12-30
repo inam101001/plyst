@@ -11,15 +11,17 @@ const MODEL = "gpt-6.1-sol";
 const USAGE_URL = "https://chatgpt.com/backend-api/wham/usage";
 const FIVE_HOURS = 18_000;
 const WEEK = 604_800;
-function accountId(token: string): string | undefined {
-  const payload = token.split(".")[1];
-  if (!payload) return undefined;
+function claims(token: string): Record<string, unknown> {
   try {
-    const claim = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"))?.["https://api.openai.com/auth"]?.chatgpt_account_id;
-    return typeof claim === "string" && claim ? claim : undefined;
+    return record(JSON.parse(Buffer.from(token.split(".")[1]!, "base64url").toString("utf8"))) ?? {};
   } catch {
-    return undefined;
+    return {};
   }
+}
+
+function accountId(token: string): string | undefined {
+  const id = record(claims(token)["https://api.openai.com/auth"])?.chatgpt_account_id;
+  return typeof id === "string" && id ? id : undefined;
 }
 
 function number(...values: unknown[]): number | undefined {
@@ -78,7 +80,8 @@ export class ChatGpt implements Connector {
 
   async state(): Promise<State> {
     const saved = await this.#credentials.read("openai-codex");
-    return { installed: true, signedIn: this.#key() !== null || saved?.type === "oauth" };
+    const email = saved?.type === "oauth" ? record(claims(saved.access)["https://api.openai.com/profile"])?.email : undefined;
+    return { installed: true, signedIn: this.#key() !== null || saved?.type === "oauth", ...(typeof email === "string" ? { account: email } : {}) };
   }
 
   async signIn(steps: SignInSteps): Promise<{ ok: true } | Failure> {

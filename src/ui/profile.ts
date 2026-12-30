@@ -127,7 +127,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
     const result = s.result;
     if (s.error) return s.error;
     if (!result) return "";
-    if (result.problem === "ai") return troubleText(d.t, result.ai as AiId, result.trouble!, setup.plan());
+    if (result.problem === "ai") return troubleText(d.t, result.ai as AiId, result.trouble!);
     if (result.problem) return d.t(`profile.problem.${result.problem}` as Key);
     return result.found ? d.t("profile.found", { n: result.found }) : d.t("profile.nothingNew");
   };

@@ -2,12 +2,13 @@
 // No company's logo is drawn; a company is named only as text.
 import { AIS, COMPANY, type AiId, type Left, type State, type Trouble } from "../ai/types.ts";
 import type { Key, Words } from "../shared/i18n/index.ts";
+import { apart } from "../shared/format.ts";
 import { button, esc, icon, type Draw } from "./html.ts";
 import type { Model } from "./model.ts";
 
 export type Ai = (action: string, ai?: string, value?: unknown) => Promise<unknown>;
-export type Status = State & { usesKey: boolean; off: boolean; paused?: boolean };
-type Choice = { main: AiId | "none" | null; agreed: AiId[]; askSecond: boolean; welcomed: boolean };
+export type Status = State & { usesKey: boolean; off: boolean; paused?: boolean; wait?: { resetsAt?: string } | null };
+type Choice = { main: AiId | "none" | null; agreed: AiId[]; askSecond: boolean };
 type Result = { ok: true } | { ok: false; trouble: Trouble };
 
 export const NAME: Record<AiId, string> = { claude: "Claude", chatgpt: "ChatGPT", google: "Google", grok: "Grok" };
@@ -20,13 +21,14 @@ export function aiSetup(call: Ai, redraw: () => void) {
     broken: null as string | null,
     status: {} as Partial<Record<AiId, Status>>,
     left: {} as Partial<Record<AiId, Left>>,
-    signing: null as { ai: AiId; code?: string; paste?: boolean } | null,
+    signing: null as { ai: AiId; code?: string; paste?: boolean; page?: boolean } | null,
     /** The AI waiting for a yes before its company gets the CV. */
     confirm: null as AiId | null,
     keyOpen: null as AiId | null,
     key: "",
     code: "",
-    failed: null as { ai: AiId; trouble: Trouble } | null,
+    /** `coded`: the sign-in showed a code, so another try brings a new one. */
+    failed: null as { ai: AiId; trouble: Trouble; coded?: boolean } | null,
   };
 
   const main = (): AiId | null => (s.choice && s.choice.main !== "none" ? s.choice.main : null);
@@ -87,17 +89,17 @@ export function aiSetup(call: Ai, redraw: () => void) {
     await choose(ai);
   }
 
-  async function signIn(ai: AiId): Promise<void> {
+  async function signIn(ai: AiId, method?: "device_code" | "program"): Promise<void> {
     s.signing = { ai };
     s.failed = null;
     s.code = "";
     redraw();
     const attempt = s.signing;
-    const result = (await call("signIn", ai)) as Result;
+    const result = (await call("signIn", ai, method)) as Result;
     // Cancelled, or another sign-in was started meanwhile: its end is not news.
     if (s.signing !== attempt) return;
     s.signing = null;
-    if (!result.ok) s.failed = { ai, trouble: result.trouble };
+    if (!result.ok) s.failed = { ai, trouble: result.trouble, coded: Boolean(attempt.code) };
     await look(ai);
     if (result.ok) await use(ai);
   }
@@ -110,7 +112,12 @@ export function aiSetup(call: Ai, redraw: () => void) {
       await choose(ai);
     },
     back: () => { s.confirm = null; redraw(); },
-    signin: signIn,
+    signin: (ai) => signIn(ai),
+    withcode: (ai) => signIn(ai, "device_code"),
+    program: (ai) => signIn(ai, "program"),
+    copyaddress: () => call("copyAddress"),
+    openpage: () => call("openPage"),
+    copycode: () => call("copyCode"),
     cancel: async () => {
       const ai = s.signing?.ai;
       s.signing = null;
@@ -167,14 +174,9 @@ export function aiSetup(call: Ai, redraw: () => void) {
       redraw();
       await look(ai);
     },
-    usage: () => call("usage"),
     terms: () => call("googleTerms"),
     asksecond: async () => {
       await call("askSecond", undefined, !s.choice!.askSecond);
-      await reread();
-    },
-    welcomed: async () => {
-      await call("welcomed");
       await reread();
     },
   };
@@ -205,13 +207,11 @@ export function aiSetup(call: Ai, redraw: () => void) {
       else if (name === "aicode") s.code = value;
     },
     heard(message: unknown): void {
-      const m = message as { ai: AiId; code?: string; paste?: boolean; left?: Left };
-      if (m.left !== undefined) s.left[m.ai] = m.left;
-      else if (s.signing?.ai === m.ai) Object.assign(s.signing, m.code ? { code: m.code } : { paste: true });
+      const { ai, left, ...step } = message as { ai: AiId; left?: Left; code?: string; paste?: boolean; page?: boolean };
+      if (left !== undefined) s.left[ai] = left;
+      else if (s.signing?.ai === ai) Object.assign(s.signing, step);
       redraw();
     },
-    plan: () => main() === "chatgpt" && s.status.chatgpt?.usesKey === false,
-    welcome: () => main() === "chatgpt" && !s.choice!.welcomed && s.status.chatgpt?.usesKey === false,
   };
 }
 
@@ -225,14 +225,11 @@ export function limitText(t: Words, left: Left | undefined): string | undefined 
 export function chosenAi(t: Words, setup: AiSetup): Model["ai"] {
   const ai = setup.main();
   if (!ai) return null;
-  return { name: NAME[ai], limit: limitText(t, setup.state.left[ai]), plan: setup.plan() };
+  return { name: NAME[ai], limit: limitText(t, setup.state.left[ai]) };
 }
 
-/** `plan`: the request used the person's ChatGPT plan, which has words of its own. */
-export const troubleText = (t: Words, ai: AiId, trouble: Trouble, plan: boolean): string =>
-  plan && trouble === "refused" ? t("chatgpt.needsPlan")
-    : plan && trouble === "limit" ? t("chatgpt.limit")
-      : t(`trouble.${trouble}` as Key, { name: NAME[ai] });
+export const troubleText = (t: Words, ai: AiId, trouble: Trouble): string =>
+  t(`trouble.${trouble}` as Key, { name: NAME[ai] });
 
 function card(d: Draw, setup: AiSetup, ai: AiId): string {
   const { t } = d;
@@ -247,41 +244,58 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
   const ready = status && !status.off && status.installed && (status.usesKey || status.signedIn === true);
   const inUse = setup.main() === ai && ready;
 
+  // Claude Code is signed out with plyst, which holds its own profile; another company's program keeps its sign-in.
+  const programStays = ai === "google" || status?.program === true;
+  const reset = (at: string | undefined) => (at ? line(t("usage.resets", { time: apart(d.f.moment(Date.parse(at), false)) }), "muted") : "");
+
   let said = "";
   let actions = "";
   if (signingHere) {
+    const signing = s.signing!;
     said = line(t("setup.waiting"))
-      + (s.signing!.code ? line(t("setup.code", { code: s.signing!.code }), "code") : "")
-      + (s.signing!.paste
+      + (signing.code ? `<p>${esc(t("setup.code", { code: signing.code })).replace(esc(signing.code), `<span class="code">${esc(signing.code)}</span>`)}</p>` : "")
+      + (signing.paste
         ? `<div class="field"><input data-act="aicode" aria-label="${esc(t("setup.paste"))}" placeholder="${esc(t("setup.paste"))}" value="${esc(s.code)}">${act("send", t("setup.send"), "fill")}</div>`
         : "");
-    actions = act("cancel", t("setup.cancel"));
+    actions = (signing.code ? act("copycode", t("setup.copyCode"), "fill") : "")
+      + (signing.page ? act("openpage", t("setup.openPage")) + act("copyaddress", t("setup.copyAddress")) : "")
+      + act("cancel", t("setup.cancel"));
   } else if (!status) {
     said = line(t("setup.checking"), "muted");
   } else if (ready) {
-    said = line(status.usesKey ? t("setup.usesKey") : t("setup.ready"))
+    const account = status.account && !status.usesKey ? line(apart(status.account), "muted") : "";
+    said = line(status.usesKey ? t("setup.usesKey") : t("setup.ready")) + account
       + (status.paused ? line(t("setup.paused", { company: COMPANY[ai], name })) : "")
+      + (status.wait ? line(t("setup.waits", { name })) + reset(status.wait.resetsAt) : "")
       + (inUse ? line(t("setup.inUse"), "muted") + usage(d, setup, ai) : "")
-      + (status.usesKey || ai === "chatgpt" ? "" : line(t("setup.stays", { program }), "muted"));
-    actions = (status.paused ? act("resume", t("setup.tryAgain"), "fill") : "")
+      + (status.usesKey || !programStays ? "" : line(t("setup.stays", { program }), "muted"));
+    actions = (status.paused || status.wait ? act("resume", t("setup.tryAgain"), "fill") : "")
       + (inUse ? "" : act("use", t("setup.use", { name }), "fill"))
-      + (status.usesKey ? act("keyremove", t("setup.keyRemove")) : act("signout", t("setup.signOut"), "ghost"));
+      + (status.usesKey ? act("keyremove", t("setup.keyRemove"))
+        : (ai === "google" ? "" : act(status.program ? "program" : "signin", t("setup.signInAgain"))) + act("signout", t("setup.signOut"), "ghost"));
   } else if (!status.installed) {
     said = line(t("setup.missing", { program }));
     actions = act("get", t("setup.get", { program }), "fill") + act("again", t("setup.again"))
-      + (status.usesKey ? act("keyremove", t("setup.keyRemove")) : "");
+      + (status.usesKey ? act("keyremove", t("setup.keyRemove")) : "")
+      + (status.program ? act("signout", t("setup.signOut"), "ghost") : "");
   } else {
-    const signIn = ai === "chatgpt" ? button(`ai:signin:${ai}`, esc(t("chatgpt.continue")), "continue") : act("signin", t("setup.signIn", { name }), "fill");
     // A company program that stayed signed in after a sign-out in plyst needs no new sign-in.
     said = line(status.off && status.signedIn ? t("setup.off") : status.signedIn === null ? t("setup.unknown") : t("setup.signedOut"))
       + (status.unusable ? line(t("setup.unusable", { program })) : "");
-    actions = (status.off && status.signedIn ? act("use", t("setup.use", { name }), "fill") : signIn) + act("again", t("setup.again"));
+    const coded = s.failed?.ai === ai && s.failed.coded;
+    actions = (status.off && status.signedIn ? act("use", t("setup.use", { name }), "fill")
+      : act(status.program ? "program" : "signin", coded ? t("setup.newCode") : t("setup.signIn", { name }), "fill")
+        + (ai === "chatgpt" ? act("withcode", t("setup.useCode")) : ""))
+      + act("again", t("setup.again"));
   }
+  // xAI refuses some accounts that its own program takes.
+  const refused = status?.paused || (s.failed?.ai === ai && s.failed.trouble === "refused");
+  if (ai === "grok" && refused && !signingHere && !status?.program && !status?.usesKey) actions += act("program", t("setup.useProgram"));
 
   if (ai === "claude" && status && !ready && !signingHere) said += line(t("setup.claudeAccount"), "muted");
 
   const failed = s.failed?.ai === ai
-    ? `<p class="failed" role="alert">${esc(troubleText(t, ai, s.failed.trouble, ai === "chatgpt" && !status?.usesKey))}</p>`
+    ? `<p class="failed" role="alert">${esc(troubleText(t, ai, s.failed.trouble))}</p>`
     : "";
   const key = ai === "google" || signingHere ? ""
     : `${button(`ai:key:${ai}`, esc(t("setup.key")) + icon(s.keyOpen === ai ? "up" : "down"), "text", `aria-expanded="${s.keyOpen === ai}"`)}${s.keyOpen === ai
@@ -294,13 +308,10 @@ function usage(d: Draw, setup: AiSetup, ai: AiId): string {
   const left = setup.state.left[ai];
   // A paid key has no plan to run out of.
   if (left === undefined || setup.state.status[ai]?.usesKey || setup.state.status[ai]?.perUse) return "";
-  // Only Grok's plan can be read by nobody. ChatGPT's is read on OpenAI's page, linked below.
-  const none = ai === "grok" ? d.t("usage.unreadable") : ai === "chatgpt" ? undefined : d.t("usage.notRead");
-  const text = limitText(d.t, left) ?? none;
-  const manage = ai === "chatgpt"
-    ? `<p>${esc(d.t("chatgpt.using"))} · ${button("ai:usage", esc(d.t("chatgpt.manage")), "text")}</p>`
-    : "";
-  return `${text ? `<p class="muted">${esc(text)}</p>` : ""}${manage}`;
+  // Grok Build shows nobody what is left of a plan.
+  const none = setup.state.status[ai]?.program ? d.t("usage.unreadable") : d.t("usage.notRead");
+  const windows = left?.map((window) => `${d.t(window.name === "week" ? "usage.week" : "usage.five", { n: window.usedPercent })}${window.resetsAt ? ` · ${d.t("usage.resets", { time: apart(d.f.moment(Date.parse(window.resetsAt), false)) })}` : ""}`);
+  return (windows ?? [none]).map((text) => `<p class="muted">${esc(text)}</p>`).join("");
 }
 
 /** The four AIs, or the one question that stands before a company gets the CV. */
@@ -324,10 +335,4 @@ export function aiPage(d: Draw, setup: AiSetup): string {
   if (broken) return `<h1>${esc(t("settings.ai"))}</h1><p role="alert">${esc(t("setup.damaged", { file: broken }))}</p><p>${button("ai:aside", esc(t("setup.setAside")), "fill")}</p>`;
   const asks = choice?.askSecond ?? true;
   return `<h1>${esc(t("settings.ai"))}</h1><p>${esc(t("setup.aiText"))}</p>${aiChoices(d, setup)}${choice?.main === "none" ? "" : `<p>${without(d)}</p>`}<p>${button("ai:asksecond", `${icon(asks ? "ok" : "no")}<span>${esc(t("setup.askSecond"))}</span>`, "outline", `aria-pressed="${asks}"`)}</p><p class="hint">${esc(t("setup.askSecondText"))}</p>`;
-}
-
-/** What OpenAI asks an app to say after the first sign-in with a ChatGPT plan. */
-export function welcome(d: Draw): string {
-  const { t } = d;
-  return `<div class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title"><div><h2 id="welcome-title">${esc(t("chatgpt.welcomeTitle"))}</h2><p>${esc(t("chatgpt.welcomeText"))}</p><p class="actions">${button("ai:welcomed", esc(t("chatgpt.gotIt")), "fill")}</p></div></div>`;
 }

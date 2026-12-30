@@ -52,8 +52,7 @@ export type Card = {
 export type Helper = { id: "search" | "writer" | "checker" | "builder"; live: boolean; waiting?: boolean };
 
 export type Model = {
-  /** `plan`: its requests use the person's ChatGPT plan, which the window then says. */
-  ai: { name: string; limit?: string; plan?: boolean } | null;
+  ai: { name: string; limit?: string } | null;
   jobs: Job[];
   cards: Card[];
   activity: { age: string; text: string }[];

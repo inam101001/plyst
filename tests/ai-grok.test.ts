@@ -1,5 +1,5 @@
-// Intent: APPL-113's approved plan, Grok: "device-code sign-in or paid key; weekly use read as Infinitary
-// reads it; unreadable means words and no number; 402 means the limit is reached. When xAI refuses an
+// Intent: the approved plan for Grok: a device-code sign-in or a paid key; the weekly use read where it
+// can be; "unreadable means words and no number; 402 means the limit is reached. When xAI refuses an
 // account without a paid plan, offer Grok Build." The service is made up; nothing leaves the computer.
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
