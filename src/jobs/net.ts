@@ -3,13 +3,25 @@
 import { request } from "node:https";
 import { brotliDecompressSync, gunzipSync, inflateSync } from "node:zlib";
 
-export type Ask = { method?: "GET" | "POST"; body?: string; headers?: Record<string, string>; timeoutMs?: number };
+export type Ask = {
+  method?: "GET" | "POST";
+  body?: string;
+  headers?: Record<string, string>;
+  timeoutMs?: number;
+  /** A refusal ends it: the request is not sent a second time. */
+  once?: boolean;
+};
 export type Reply = { status: number; headers: Record<string, string>; body: string; bytes: number };
 export type Transport = (url: string, ask: Ask) => Promise<Reply>;
 
-/** LinkedIn, Indeed, StepStone and Xing are never read, under any of their country addresses. */
+/**
+ * LinkedIn, Indeed, StepStone and Xing are never read, under any of their country addresses. Nor are
+ * the pages stellenonline.de's robots file shuts, although its search for programs links to them.
+ */
 export function isBlocked(url: string): boolean {
-  const host = new URL(url).hostname.toLowerCase().replace(/\.$/, "");
+  const { hostname, pathname } = new URL(url);
+  const host = hostname.toLowerCase().replace(/\.$/, "");
+  if (/(^|\.)stellenonline\.de$/.test(host) && /^\/(job|api)\//.test(pathname)) return true;
   return /(^|\.)(linkedin|indeed|stepstone|xing)(\.[a-z]{2,3}){1,2}$/.test(host) || /(^|\.)lnkd\.in$/.test(host);
 }
 
@@ -33,6 +45,8 @@ const SPACING: Record<string, number> = {
   "gc.ca": 5_000, // Job Bank's robots file asks for this
   // About 800 requests at five a second were refused; over a thousand at one a second were not.
   "personio.de": 1_000,
+  // It states no limit. One call is made for each job title, so twenty titles take under two minutes.
+  "stellenonline.de": 5_000,
 };
 const DEFAULT_SPACING = 200;
 
@@ -164,7 +178,7 @@ export class Net {
       if (reply.status !== 429) return reply;
       const after = Number(reply.headers["retry-after"]);
       this.#held.set(who, Date.now() + (after > 0 ? after * 1000 : 10_000));
-      if (attempt > 0) return reply;
+      if (attempt > 0 || ask.once) return reply;
     }
   }
 

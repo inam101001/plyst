@@ -30,6 +30,7 @@ const FILES: [RegExp, string][] = [
   [/www\.comeet\.com/, "comeet.html"],
   [/\.myworkdayjobs\.com/, "workday.json"],
   [/jobbank\.gc\.ca/, "jobbank.xml"],
+  [/stellenonline\.de/, "stellenonline.txt"],
 ];
 
 export const fixture = (file: string) => readFileSync(join(import.meta.dirname, "fixtures", file), "utf8");
@@ -45,7 +46,7 @@ export function recorded(answer: (url: string) => Partial<Reply> | undefined = (
     // No source here has a robots file unless a test gives it one.
     const file = url.endsWith("/robots.txt") ? undefined : FILES.find(([host]) => host.test(new URL(url).hostname))?.[1];
     const body = other?.body ?? (file ? fixture(file) : "");
-    return { status: other?.status ?? (file || other ? 200 : 404), headers: {}, body, bytes: body.length };
+    return { status: other?.status ?? (file || other ? 200 : 404), headers: other?.headers ?? {}, body, bytes: body.length };
   }, async () => {});
   return { net, asked };
 }

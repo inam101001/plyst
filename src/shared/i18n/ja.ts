@@ -504,6 +504,7 @@ export const ja: Catalogue = {
   "find.posted": "{date}掲載",
   "find.employerIn": "雇用主の主な採用国: {country}",
   "find.ownPage": "雇用主の採用ページより（{name}）。",
+  "find.from.stellenonline": "出典：stellenonline.de（求人広告の全文はありません）。",
   "find.link": "リンクで求人を保存",
   "find.linkHint": "求人広告のアドレスを貼り付け",
   "find.unreadLink": "未読のまま保存しました。plystはこのページを読んでいません。",

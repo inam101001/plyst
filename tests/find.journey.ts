@@ -10,6 +10,7 @@ import { test } from "node:test";
 import electron from "electron";
 import { _electron, type ElectronApplication, type Page } from "playwright-core";
 import { CODES } from "../src/shared/countries.ts";
+import { de } from "../src/shared/i18n/de.ts";
 import { en } from "../src/shared/i18n/en.ts";
 import { Store } from "../src/data/store.ts";
 import { keep, profile as answered } from "./journey-app.ts";
@@ -212,6 +213,29 @@ test("a followed employer's jobs that name no place are marked, and leave the li
     await page.locator('[data-key^="unfollow:"]').click();
     await engineer.waitFor({ state: "detached" });
     await results(page).filter({ hasText: "Backend Software Engineer - Defense" }).waitFor();
+  } finally {
+    await app.close();
+  }
+});
+
+test("with Germany chosen, stellenonline.de's ads are listed, credited to it in the person's language, and kept without their words", async () => {
+  const folder = profile("de");
+  const { app, page } = await open(folder);
+  try {
+    await key(page, "mode:onSite").check();
+    await key(page, "countries:pick:DE").check();
+    await key(page, "anyTitle").check();
+    await searchNow(page);
+    const hamburg = results(page).filter({ hasText: "Stilbruch Altona" });
+    await hamburg.getByText(String(de["find.from.stellenonline"])).waitFor();
+    await shot(page, "stellenonline-results");
+    await hamburg.getByRole("button", { name: String(de["find.keepNamed"]).replace("{name}", "Elektriker (all genders) - Stilbruch Altona & Wandsbek") }).click();
+    await hamburg.getByText(String(de["find.kept"])).waitFor();
+    // Keeping the job asked nothing of the pages the site shuts.
+    assert.deepEqual((await asked(app)).filter((url) => url.includes("stellenonline.de/") && !url.endsWith("/mcp")), []);
+    await page.locator('[data-act="today"]').first().click();
+    await page.locator(".scroll .nm", { hasText: "Stadtreinigung Hamburg" }).waitFor();
+    await shot(page, "stellenonline-timeline");
   } finally {
     await app.close();
   }

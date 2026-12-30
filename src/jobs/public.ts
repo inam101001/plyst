@@ -3,7 +3,7 @@ import { EURES_COUNTRIES } from "../shared/countries.ts";
 import type { Choice, Places } from "../shared/search.ts";
 import type { Raw } from "./job.ts";
 import type { Net } from "./net.ts";
-import { FeedError, json, list, UNREADABLE } from "./feed.ts";
+import { FeedError, iso, json, list, UNREADABLE } from "./feed.ts";
 import { all, first, text } from "./xml.ts";
 
 export type Service = {
@@ -12,6 +12,10 @@ export type Service = {
   /** The words this source is credited with, and the address they link to. */
   credit: string;
   link: string;
+  /** The text that credits it in the person's language, where the source asks for no words of its own. */
+  key?: "find.from.stellenonline";
+  /** Its ads come without their words, so another source's copy of a job is shown before this one. */
+  wordless?: boolean;
   /** Whether it can hold anything the person chose. A service of another country is never asked. */
   serves(choice: Choice): boolean;
   /** Page by page, so that what was read is kept when a later request fails or the time is up. */
@@ -219,6 +223,7 @@ const jobBank: Service = {
   name: "Job Bank",
   credit: "Source: Job Bank, Government of Canada.",
   link: "https://www.jobbank.gc.ca",
+  wordless: true,
   serves: (choice) => choice.onSite && chosen(choice.countries, ["CA"]).length > 0,
   async *read(net, choice, after) {
     const scopeOf = (title: string) => `jobbank|${title}`;
@@ -248,6 +253,75 @@ const jobBank: Service = {
   },
 };
 
-export const SERVICES: Service[] = [eures, himalayas, teachingVacancies, taiwanJobs, jobBank];
+const STELLENONLINE = "https://www.stellenonline.de/mcp";
+const MCP_VERSION = "2025-06-18";
+
+/** One message to its MCP server. A refusal or any other error status ends the search there. */
+async function mcp(net: Net, message: object, session: string | undefined) {
+  const reply = await net.get(STELLENONLINE, {
+    method: "POST",
+    once: true,
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+      ...(session ? { "mcp-session-id": session, "mcp-protocol-version": MCP_VERSION } : {}),
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", ...message }),
+  });
+  if (reply.status !== 200 && reply.status !== 202) throw new FeedError(reply.status);
+  return reply;
+}
+
+/** The jobs in the answer to one search_jobs call, which comes as JSON or as an event of a stream. */
+function jobsIn(body: string): unknown {
+  try {
+    const data = body.startsWith("{") ? [body] : body.split(/\r?\n/).filter((line) => line.startsWith("data:")).map((line) => line.slice(5));
+    const answer = data.map((one) => JSON.parse(one) as { result?: { isError?: boolean; content?: { text?: string }[] } }).find((one) => one.result);
+    if (answer?.result?.isError) return undefined;
+    return (JSON.parse(answer?.result?.content?.[0]?.text ?? "") as { jobs?: unknown }).jobs;
+  } catch {
+    return undefined;
+  }
+}
+
+// The search stellenonline.de offers to programs. Its instructions: one search_jobs call for each
+// request, never further pages by itself, always show the link. It has no words of an ad, and its
+// robots file shuts the pages that have them.
+const stellenonline: Service = {
+  id: "stellenonline",
+  name: "stellenonline.de",
+  credit: "Source: stellenonline.de, without the full ad.",
+  key: "find.from.stellenonline",
+  link: "https://www.stellenonline.de",
+  wordless: true,
+  serves: (choice) => choice.onSite && chosen(choice.countries, ["DE"]).length > 0,
+  async *read(net, choice, after) {
+    type Posting = { id?: unknown; title?: unknown; company_name?: unknown; location?: unknown; date?: unknown; url?: unknown };
+    const string = (value: unknown) => (typeof value === "string" ? value : "");
+    const scopeOf = (title: string) => `stellenonline|${title}`;
+    const hello = await mcp(net, { id: 1, method: "initialize", params: { protocolVersion: MCP_VERSION, capabilities: {}, clientInfo: { name: "plyst", version: "0.1" } } }, undefined);
+    const session = hello.headers["mcp-session-id"];
+    await mcp(net, { method: "notifications/initialized" }, session);
+    let id = 1;
+    for (const title of from(queries(choice), after, scopeOf)) {
+      const reply = await mcp(net, { id: ++id, method: "tools/call", params: { name: "search_jobs", arguments: { ...(title ? { q: title } : {}), sort: "date", rows: 50 } } }, session);
+      const postings = list<Posting | null>(jobsIn(reply.body));
+      const jobs = postings.flatMap((job): Raw[] => {
+        const url = string(job?.url);
+        return job && string(job.id) && string(job.title) && url.startsWith("https://www.stellenonline.de/")
+          ? [{
+              id: string(job.id), title: string(job.title), url, company: string(job.company_name),
+              places: [string(job.location)], otherwise: "DE", posted: iso(string(job.date) || undefined),
+            }]
+          : [];
+      });
+      // Jobs that all miss what plyst needs mean the answer changed its shape.
+      if (postings.length && !jobs.length) throw new FeedError(reply.status, UNREADABLE);
+      yield { scope: scopeOf(title), jobs, end: "some" };
+    }
+  },
+};
+
+export const SERVICES: Service[] = [eures, himalayas, teachingVacancies, taiwanJobs, jobBank, stellenonline];
 
 export const serving = (choice: Choice) => SERVICES.filter((service) => service.serves(choice));
