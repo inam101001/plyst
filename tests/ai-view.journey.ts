@@ -175,6 +175,22 @@ test("a long employer name is shown whole on the card, in the lists and over its
     for (const name of await page.locator(".list .title, .card.talk .of").all()) {
       assert.ok(await name.evaluate((e) => e.scrollWidth <= e.clientWidth), "a name ends in dots");
     }
+    await page.locator('[data-act="chat:close"]').click();
+    await resize(app, page, 480);
+    await press(page, "alljobs");
+    assert.deepEqual(await faults(page), [], "All jobs, 480 wide");
+    await shot(page, "ai-view-long-name-all-jobs");
+    await press(page, "alljobs");
+    await page.locator(".card .actions button", { hasText: en["act.notForMe"] }).click();
+    const never = page.locator('.answered [data-act="never"]');
+    await never.waitFor();
+    for (const width of [1184, 1012, 480]) {
+      await resize(app, page, width);
+      assert.deepEqual(await faults(page), [], `answered, ${width} wide`);
+      // Words that run past a button's own edge are inside the window, so faults() does not see them.
+      assert.ok(await never.evaluate((e) => e.scrollWidth <= e.clientWidth), `the Never button, ${width} wide`);
+    }
+    await shot(page, "ai-view-long-name-answered");
   } finally {
     await app.close();
   }
