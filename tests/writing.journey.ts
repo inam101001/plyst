@@ -124,6 +124,10 @@ test("by hand, without an AI: the person's own words need no proof, the country'
     assert.equal(await box(page, "w:birth").isChecked(), true);
     assert.equal(await box(page, "w:pages").inputValue(), "2");
     await page.getByText(say("write.needPhoto")).waitFor();
+    // Every word can be edited, so no field may hide the end of what it holds.
+    const cut = await page.locator(".used input[type=text]").evaluateAll((all: HTMLInputElement[]) =>
+      all.filter((input) => input.scrollWidth > input.clientWidth).map((input) => input.value));
+    assert.deepEqual(cut, []);
     await shot(page, "writing-by-hand");
 
     await press(page, "w:add:summary");

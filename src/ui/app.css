@@ -658,7 +658,7 @@ div.told details { font-weight: 400; overflow-wrap: anywhere; }
 .used { display: flex; align-items: flex-start; gap: 8px; }
 .used > input { margin-top: 10px; }
 .used > div { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.used > div input { flex: 1; min-width: 130px; }
+.used > div input { flex: 1 1 auto; field-sizing: content; min-width: 130px; }
 .used.out > div { opacity: 0.55; }
 .one-job { margin-bottom: 10px; }
 .printing { display: flex; flex-direction: column; gap: 6px; }
