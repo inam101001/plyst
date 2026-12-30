@@ -59,6 +59,13 @@ function nameWords(name: string): Name {
   return words;
 }
 
+/**
+ * The words of a name, spelled as they are, for a source that searches titles word by word. A hyphen
+ * stays inside its word: EURES finds more for "E-Commerce" than for "E" and "Commerce".
+ */
+export const titleWords = (name: string): string[] =>
+  name.replace(/\([^)]*\)/g, " ").split(/[\s,/|]+/).filter((word) => /[\p{L}\p{N}]/u.test(word) && !word.startsWith("-") && !FILLERS.has(fold(word)));
+
 /** Where the name stands in the title: its words in order, each right before the next. */
 function spans(parts: string[][], name: Name): Span[] {
   const found: Span[] = [];
