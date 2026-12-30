@@ -86,7 +86,7 @@ const GERMAN = new RegExp([
 ].join("|"), "gi");
 const WAIVED_DE = /(?:keine|ohne) deutsch|deutsch[^.\n;]{0,40}\b(?:nicht|kein)\s(?:\w+\s){0,2}(?:erforderlich|notwendig|nötig|zwingend|voraussetzung|muss|benötigt)|english[- ]only/i;
 const waived = (name: string) => new RegExp(`\\b(?:no|without|not? need(?:ed)?|zero)\\s(?:\\w+\\s){0,3}(?:${name})|(?:${name})[^.\\n;]{0,45}\\b(?:not|isn['’]t|no)\\s(?:\\w+\\s){0,2}(?:required|necessary|needed|mandatory|a must|requirement|prerequisite|essential|expected)|(?:do not|don['’]t) (?:need|have) to (?:speak|know) (?:${name})|(?:not|n['’]t) (?:require|expect)[^.\\n]{0,25}(?:${name})`, "i");
-const OPTIONAL = /\b(?:a plus|is plus|an? (?:big |strong |huge |real |definite |great |clear |added )?(?:plus|bonus|advantage|asset|benefit)|nice[- ]to[- ]have|beneficial|advantageous|bonus|optional|desirable|desired|preferred|preferable|ideally|helpful|welcome|appreciated|considered|would be|good to have|vorteil\w*|wünschenswert|wäre\w*|pluspunkt|idealerweise|gern(?:e)? gesehen|von nutzen|hilfreich|schön|willkommen|bonuspunkt\w*|plus|un atout|souhaité\w*|apprécié\w*|valorable|deseable|se valorará|gradito|preferibile|diferencial|desejável|een pré|mile widzian\w*|meriterande|en fordel)(?![\p{L}])/iu;
+const OPTIONAL = /\b(?:a plus|is plus|an? (?:\w+ )?(?:plus|bonus|advantage|asset|benefit)|of advantage|(?:nice|great)[- ]to[- ]have|useful|preferably|optionally|beneficial|advantageous|bonus|optional|desirable|desired|preferred|preferable|ideally|helpful|welcome|appreciated|considered|would be|good to have|vorteil\w*|wünschenswert|wäre\w*|pluspunkt|idealerweise|gern(?:e)? gesehen|von nutzen|hilfreich|schön|willkommen|bonuspunkt\w*|plus|un atout|souhaité\w*|apprécié\w*|valorable|deseable|se valorará|gradito|preferibile|diferencial|desejável|een pré|mile widzian\w*|meriterande|en fordel)(?![\p{L}])/iu;
 const BENEFIT = /\b(?:german|deutsch|language)\w*[- ]?(?:language )?(?:course|class|lesson|kurs|training|tuition|support|learning)\w*|\b(?:learn|improve)\w* (?:your )?german|sprachkurs\w*/i;
 const EITHER = /(?:german|deutsch)\w*-?\s?(?:and\/or|und\/oder|or|oder|bzw\.?|\/ ?or)\s?(?:\w+\s){0,3}(?:english|englisch)|(?:english|englisch)\w*-?\s?(?:and\/or|und\/oder|or|oder|bzw\.?)\s?(?:\w+\s){0,3}(?:german|deutsch)|deutschkenntnisseoder ?englisch/i;
 const PLUS_DE = /deutsch\w*[^,;.\n]{0,40}(?:von vorteil|wünschenswert|ein plus|hilfreich|kein muss|nice)|(?:von vorteil|wünschenswert|idealerweise|gerne auch)[^,;.\n]{0,25}deutsch/i;
@@ -107,6 +107,13 @@ function clause(text: string, at: number, length: number): string {
 // What makes a part of a sentence say for itself how much of a language is wanted.
 const DEGREE = /\b(?:good|gute\w*|strong|solid|very|sehr|advanced|intermediate|proficien\w*|fluen\w*|b1|needed|necessary|notwendig|nötig)\b/i;
 const states = (part: string, name: string) => [DEGREE, FIRM, BASIC, OPTIONAL, WAIVED_DE, waived(name)].some((words) => words.test(part));
+// "Fluent German (preferably C1)": the wish is for the level, not for the language.
+const WISHED_LEVEL = /\b(?:preferably|optionally|ideally|idealerweise)\s+(?:at\s+least\s+)?(?:(?:level|niveau)\s+)?[abc][12](?:[- ]level)?\b|\b[abc][12](?:[- ]level)?\s+(?:preferred|preferably)\b/gi;
+/** Without a wished level, where what is left still says how much of the language is needed. */
+function needed(words: string): string {
+  const rest = words.replace(WISHED_LEVEL, "");
+  return [DEGREE, FIRM, BASIC, /\b[abc][12]\b/i].some((demand) => demand.test(rest)) ? rest : words;
+}
 // "Sehr gute Deutschkenntnisse, mindestens C1": the level stands after the comma.
 const LEVEL_ALONE = /^\s*(?:(?:mind(?:estens|\.)?|min\.?|at least|minimum|level|niveau)\s*)?\(?[abc][12]\b/i;
 const WISH_FIRST = /^\W*(?:ideally|optionally|preferably|idealerweise|gerne?|nice to have|bonus(?: points)?)\b/i;
@@ -125,7 +132,7 @@ function about(words: string, name: string): string {
   const parts = words.split(/[,;](?![^()]*\))|\s(?:and|und)\s(?=[^,;]*\b(?:ideally|idealerweise)\b)/);
   const named = new RegExp(name, "i");
   const at = parts.findIndex((part) => named.test(part));
-  if (at < 0) return words;
+  if (at < 0) return needed(words);
   const own = states(parts[at]!, name);
   let end = at + 1;
   if (own) while (end < parts.length && LEVEL_ALONE.test(parts[end]!)) end++;
@@ -133,7 +140,7 @@ function about(words: string, name: string): string {
   const after = parts.slice(at + 1, own ? end : undefined).filter((part) => states(part, name) && !ENGLISH.test(part) && !WAIVES_ANOTHER.test(part));
   // Only the wish word of the sentence's start: a level there belongs to what it names.
   const wish = at === 0 ? undefined : own ? (OPENS.test(parts[at - 1]!) ? parts[at - 1] : undefined) : parts[0]!.match(WISH_FIRST)?.[0];
-  return [...(wish ? [wish] : []), parts[at]!, ...after].join(",");
+  return needed([...(wish ? [wish] : []), parts[at]!, ...after].join(","));
 }
 
 function levelIn(words: string): number {
