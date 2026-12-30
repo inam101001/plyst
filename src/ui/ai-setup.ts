@@ -21,7 +21,7 @@ export function aiSetup(call: Ai, redraw: () => void) {
     broken: null as string | null,
     status: {} as Partial<Record<AiId, Status>>,
     left: {} as Partial<Record<AiId, Left>>,
-    signing: null as { ai: AiId; code?: string; paste?: boolean; page?: boolean } | null,
+    signing: null as { ai: AiId; code?: string; paste?: boolean; page?: boolean; site?: string } | null,
     /** The AI waiting for a yes before its company gets the CV. */
     confirm: null as AiId | null,
     keyOpen: null as AiId | null,
@@ -220,7 +220,7 @@ export function aiSetup(call: Ai, redraw: () => void) {
       else if (name === "aicode") s.code = value;
     },
     heard(message: unknown): void {
-      const { ai, left, ...step } = message as { ai: AiId; left?: Left; code?: string; paste?: boolean; page?: boolean };
+      const { ai, left, ...step } = message as { ai: AiId; left?: Left; code?: string; paste?: boolean; page?: boolean; site?: string };
       if (left !== undefined) s.left[ai] = left;
       else if (s.signing?.ai === ai) Object.assign(s.signing, step);
       redraw();
@@ -259,14 +259,13 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
 
   // Claude Code is signed out with plyst, which holds its own profile; another company's program keeps its sign-in.
   const programStays = ai === "google" || status?.program === true;
-  const reset = (at: string | undefined) => (at ? line(t("usage.resets", { time: apart(d.f.moment(Date.parse(at), false)) }), "muted") : "");
 
   let said = "";
   let actions = "";
   if (signingHere) {
     const signing = s.signing!;
     said = line(t("setup.waiting"))
-      + (signing.code ? `<p>${esc(t("setup.code", { code: signing.code })).replace(esc(signing.code), `<span class="code">${esc(signing.code)}</span>`)}</p>` : "")
+      + (signing.code ? line(t("setup.code", { site: signing.site ?? COMPANY[ai] })) + `<p><span class="code">${esc(signing.code)}</span></p>` : "")
       + (signing.paste
         ? `<div class="field"><input data-act="aicode" aria-label="${esc(t("setup.paste"))}" placeholder="${esc(t("setup.paste"))}" value="${esc(s.code)}">${act("send", t("setup.send"), "fill")}</div>`
         : "");
@@ -279,11 +278,14 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
     const account = status.account && !status.usesKey ? line(apart(status.account), "muted") : "";
     said = line(status.usesKey ? t("setup.usesKey") : t("setup.ready")) + account
       + (status.paused ? line(t("setup.paused", { company: COMPANY[ai], name })) : "")
-      + (status.wait ? line(t("setup.waits", { name })) + reset(status.wait.resetsAt) : "")
+      + (status.wait ? line(status.wait.resetsAt
+        ? t("setup.waitsUntil", { name, time: apart(d.f.moment(Date.parse(status.wait.resetsAt), false)) })
+        : t("setup.waits", { name })) : "")
       + (inUse ? line(t("setup.inUse"), "muted") + usage(d, setup, ai) : "")
       + (status.usesKey || !programStays ? "" : line(t("setup.stays", { program }), "muted"));
     actions = (status.paused || status.wait ? act("resume", t("setup.tryAgain"), "fill") : "")
-      + (inUse ? "" : act("use", t("setup.use", { name }), "fill"))
+      // One filled button: Try again, where it is there.
+      + (inUse ? "" : act("use", t("setup.use", { name }), status.paused || status.wait ? "outline" : "fill"))
       + (status.usesKey ? act("keyremove", t("setup.keyRemove"))
         : (ai === "google" ? "" : act(status.program ? "program" : "signin", t("setup.signInAgain"))) + act("signout", t("setup.signOut"), "ghost"));
   } else if (!status.installed) {
@@ -294,12 +296,14 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
   } else {
     // A company program that stayed signed in after a sign-out in plyst needs no new sign-in.
     said = line(status.off && status.signedIn ? t("setup.off") : status.signedIn === null ? t("setup.unknown") : t("setup.signedOut"))
-      + (status.unusable ? line(t("setup.unusable", { program })) : "");
+      // plyst's own Claude folder stays signed in only when signing out did not work.
+      + (ai === "claude" && status.off && status.signedIn ? line(t("setup.stillSignedIn", { program })) : "");
     const coded = s.failed?.ai === ai && s.failed.coded;
     actions = (status.off && status.signedIn ? act("use", t("setup.use", { name }), "fill")
       : act(status.program ? "program" : "signin", coded ? t("setup.newCode") : t("setup.signIn", { name }), "fill")
         + (ai === "chatgpt" ? act("withcode", t("setup.useCode")) : ""))
-      + act("again", t("setup.again"));
+      + act("again", t("setup.again"))
+      + (ai === "claude" && status.off && status.signedIn ? act("signout", t("setup.signOut"), "ghost") : "");
   }
   // xAI refuses some accounts that its own program takes.
   const refused = status?.paused || (s.failed?.ai === ai && s.failed.trouble === "refused");
@@ -319,11 +323,16 @@ function card(d: Draw, setup: AiSetup, ai: AiId): string {
 
 function usage(d: Draw, setup: AiSetup, ai: AiId): string {
   const left = setup.state.left[ai];
+  const status = setup.state.status[ai];
   // A paid key has no plan to run out of.
-  if (left === undefined || setup.state.status[ai]?.usesKey || setup.state.status[ai]?.perUse) return "";
+  if (left === undefined || status?.usesKey || status?.perUse) return "";
   // Grok Build shows nobody what is left of a plan.
-  const none = setup.state.status[ai]?.program ? d.t("usage.unreadable") : d.t("usage.notRead");
-  const windows = left?.map((window) => `${d.t(window.name === "week" ? "usage.week" : "usage.five", { n: window.usedPercent })}${window.resetsAt ? ` · ${d.t("usage.resets", { time: apart(d.f.moment(Date.parse(window.resetsAt), false)) })}` : ""}`);
+  const none = status?.program ? d.t("usage.unreadable") : d.t("usage.notRead");
+  const windows = left?.flatMap((window) => [
+    d.t(window.name === "week" ? "usage.week" : "usage.five", { n: window.usedPercent }),
+    // The wait's own sentence has already named its end.
+    ...(window.resetsAt && window.resetsAt !== status?.wait?.resetsAt ? [d.t("usage.resets", { time: apart(d.f.moment(Date.parse(window.resetsAt), false)) })] : []),
+  ]);
   return (windows ?? [none]).map((text) => `<p class="muted">${esc(text)}</p>`).join("");
 }
 

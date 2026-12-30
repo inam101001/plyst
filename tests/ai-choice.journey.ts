@@ -162,7 +162,7 @@ test("a paid key connects an AI, stays encrypted, and a second company is asked 
 async function scripted(app: ElectronApplication, page: Page, profile: string, state: Record<string, unknown>): Promise<void> {
   await app.evaluate(({ ipcMain }, first) => {
     const held = { main: null as string | null, agreed: [] as string[], askSecond: true };
-    const now = first as { signedIn: string[]; signIn: { ok: boolean; trouble?: string }; wish?: unknown; program?: boolean; wait?: object | null };
+    const now = first as { signedIn: string[]; signIn: { ok: boolean; trouble?: string }; wish?: unknown; program?: boolean; wait?: object | null; off?: string[] };
     const asked: string[] = [];
     Object.assign(globalThis, { asked });
     ipcMain.removeHandler("ai");
@@ -171,7 +171,7 @@ async function scripted(app: ElectronApplication, page: Page, profile: string, s
       if (action === "choice") return { ...held };
       if (action === "status") {
         const signedIn = now.signedIn.includes(ai);
-        return { installed: true, signedIn, usesKey: false, off: false, ...(signedIn ? { account: "jana@example.org", wait: now.wait } : {}), ...(now.program ? { program: true } : {}) };
+        return { installed: true, signedIn, usesKey: false, off: now.off?.includes(ai) ?? false, ...(signedIn ? { account: "jana@example.org", wait: now.wait } : {}), ...(now.program ? { program: true } : {}) };
       }
       if (action === "left") return ai === "claude" ? [{ name: "week", usedPercent: 56 }] : null;
       if (action === "choose") { held.main = ai; if (!held.agreed.length && ai !== "none") held.agreed = [ai]; }
@@ -179,7 +179,7 @@ async function scripted(app: ElectronApplication, page: Page, profile: string, s
       if (action === "resume") now.wait = null;
       if (action === "signIn") {
         const byProgram = value === "program";
-        event.sender.send("ai-event", { ai, page: true });
+        event.sender.send("ai-event", { ai, page: true, site: "accounts.x.ai" });
         event.sender.send("ai-event", { ai, code: "WXYZ-1234" });
         await new Promise((done) => setTimeout(done, 1500));
         const result = byProgram ? { ok: true } : now.signIn;
@@ -210,7 +210,8 @@ test("a sign-in shows the page and the code, a failure has its own words, and Go
   try {
     await scripted(app, page, profile, { signedIn: [], signIn: { ok: false, trouble: "offline" } });
     await press(card(page, "Grok"), say("setup.signIn", { name: "Grok" }));
-    await card(page, "Grok").getByText(say("setup.code", { code: "WXYZ-1234" })).waitFor();
+    await card(page, "Grok").getByText(say("setup.code", { site: "accounts.x.ai" })).waitFor();
+    await card(page, "Grok").getByText("WXYZ-1234", { exact: true }).waitFor();
     for (const key of ["setup.openPage", "setup.copyAddress", "setup.copyCode"] as const) await press(card(page, "Grok"), say(key));
     await shot(page, "signing-in");
     await card(page, "Grok").getByRole("alert").getByText(say("trouble.offline")).waitFor();
@@ -260,12 +261,14 @@ test("a connected row names the account, a wait has Try again, and a reached lim
     await settingsAi(page);
     const row = card(page, "ChatGPT");
     await row.getByText("jana@example.org").waitFor();
-    await row.getByText(say("setup.waits", { name: "ChatGPT" })).waitFor();
+    // One sentence with the time.
+    const waits = row.getByText(say("setup.waitsUntil", { name: "ChatGPT", time: "" }).split(".")[0]!);
+    await waits.waitFor();
     await row.getByRole("button", { name: say("setup.signInAgain"), exact: true }).waitFor();
     await row.getByRole("button", { name: say("setup.signOut"), exact: true }).waitFor();
     await shot(page, "connected");
     await press(row, say("setup.tryAgain"));
-    await row.getByText(say("setup.waits", { name: "ChatGPT" })).waitFor({ state: "detached" });
+    await waits.waitFor({ state: "detached" });
 
     await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.look"));
     const box = page.getByRole("textbox", { name: say("look.wish") });
@@ -274,6 +277,14 @@ test("a connected row names the account, a wait has Try again, and a reached lim
     await page.getByText(say("trouble.limit", { name: "ChatGPT" }), { exact: false }).waitFor();
     assert.equal(await box.inputValue(), "a calm harbour at dusk");
     await shot(page, "limit");
+
+    // A sign-out that left plyst's Claude Code signed in says so and can be tried again.
+    await scripted(app, page, profile, { signedIn: ["claude", "chatgpt"], off: ["claude"], signIn: { ok: true }, wait: { resetsAt: "2027-01-02T10:00:00Z" } });
+    // A waiting AI that is not the one in use keeps one filled button, its Try again.
+    await card(page, "ChatGPT").getByRole("button", { name: say("setup.tryAgain"), exact: true }).waitFor();
+    assert.equal(await card(page, "ChatGPT").locator("button.fill").count(), 1);
+    await card(page, "Claude").getByText(say("setup.stillSignedIn", { program: "Claude Code" })).waitFor();
+    await card(page, "Claude").getByRole("button", { name: say("setup.signOut"), exact: true }).waitFor();
   } finally {
     await app.close();
   }

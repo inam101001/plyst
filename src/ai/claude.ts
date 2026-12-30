@@ -234,7 +234,9 @@ export class Claude implements Connector {
           model: MODEL,
           effort: "medium",
           outputFormat: { type: "json_schema", schema: job.schema },
-          maxTurns: 1,
+          // The answer comes back through a tool call, which one turn does not always hold.
+          maxTurns: 4,
+          extraArgs: { "disable-slash-commands": null, "permission-prompts": "none" },
           persistSession: false,
           pathToClaudeCodeExecutable: command.file,
           stderr: () => {},
@@ -252,14 +254,18 @@ export class Claude implements Connector {
     if (signal.aborted) stop();
     const events: Record<string, any>[] = [];
     try {
-      for await (const event of query) events.push(event as Record<string, any>);
-    } catch (caught) {
-      if (!signal.aborted && !timedOut && OFFLINE.test(String(caught))) {
-        return { ...failure("offline"), left: this.#current() };
+      for await (const event of query) {
+        events.push(event as Record<string, any>);
+        // Closed before it can use anything it should not have.
+        if (unsafe(event)) break;
       }
-      if (signal.aborted) return { ...failure("stopped"), left: this.#current() };
-      if (timedOut) return { ...failure("no-answer"), left: this.#current() };
-      return { ...failure("unknown"), left: this.#current() };
+    } catch (caught) {
+      // Claude Code exits with an error after handing over an error result, which names what went wrong.
+      if (!events.some((event) => event.type === "result")) {
+        if (signal.aborted) return { ...failure("stopped"), left: this.#current() };
+        if (timedOut) return { ...failure("no-answer"), left: this.#current() };
+        return { ...failure(OFFLINE.test(String(caught)) ? "offline" : "unknown"), left: this.#current() };
+      }
     } finally {
       clearTimeout(timer);
       signal.removeEventListener("abort", stop);
@@ -295,7 +301,12 @@ export class Claude implements Connector {
     if (command) await this.#program.ask(["auth", "logout"], 45_000, this.#env());
     this.#left = null;
     this.#leftAt = 0;
-    rmSync(this.#configDir, { recursive: true, force: true });
+    try {
+      // Windows holds a file a moment after its program ends.
+      rmSync(this.#configDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    } catch {
+      // The sign-out stands. Where a sign-in is left, state() reports it and the screen says so.
+    }
   }
 
   #remember(left: Left): void {

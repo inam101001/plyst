@@ -98,6 +98,16 @@ export class PiCredentials implements CredentialStore {
     }
   }
 
+  /** Removes a sign-in and keeps the paid key, in turn with a renewal that would save it again. */
+  async forgetSignIn(providerId: string): Promise<void> {
+    const name = NAMES[providerId]?.oauth;
+    if (!name) return;
+    await this.modify(providerId, async () => {
+      this.#secrets.set(name, null);
+      return undefined;
+    });
+  }
+
   async delete(providerId: string, options?: AuthOperationOptions): Promise<void> {
     const names = NAMES[providerId];
     if (!names) return;

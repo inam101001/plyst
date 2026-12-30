@@ -14,7 +14,7 @@ import type { AiId, Connector, Failure, Job, Left, SignInSteps, State } from "./
 /** Google's program signs in with a Google account only. */
 export type KeyedAi = Exclude<AiId, "google">;
 
-export type SignInEvent = { code: string } | { paste: true } | { page: true };
+export type SignInEvent = { code: string } | { paste: true } | { page: true; site: string };
 
 export type HostParts = {
   /** plyst's own folder for the AIs, outside the data file and its backups. */
@@ -170,7 +170,7 @@ export class AiHost {
         open: (url) => {
           signIn.address = url;
           this.#parts.open(url);
-          tell({ page: true });
+          tell({ page: true, site: new URL(url).hostname });
         },
         show: (code) => {
           signIn.code = code;

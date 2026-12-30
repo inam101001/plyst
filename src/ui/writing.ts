@@ -340,7 +340,7 @@ ${tick("photo", t("write.photo"), photoWanted(draft))}${tick("birth", t("write.b
       : `<p class="hint">${esc(t("write.byHand"))}</p>`;
     const by = draft.ai && AIS.includes(draft.ai as AiId) ? `<p class="hint">${esc(t("write.writtenBy", { ai: NAMES[draft.ai as AiId] }))}</p>` : "";
     const failed = s.trouble?.ai
-      ? `<p class="failed" role="alert">${esc(troubleText(t, s.trouble.ai, s.trouble.trouble, false))}</p>${s.trouble.trouble === "needs-agreement" ? button(`w:agree:${s.trouble.ai}`, esc(t("write.agree", { ai: NAMES[s.trouble.ai] })), "outline") : ""}` : "";
+      ? `<p class="failed" role="alert">${esc(troubleText(t, s.trouble.ai, s.trouble.trouble))}</p>${s.trouble.trouble === "needs-agreement" ? button(`w:agree:${s.trouble.ai}`, esc(t("write.agree", { ai: NAMES[s.trouble.ai] })), "outline") : ""}` : "";
     const change = draft.change
       ? `<div class="changes" role="status"><p>${esc(draft.change.marked.length || draft.change.removed.length ? t("write.marked") : t("write.noChange"))}</p>${
         draft.change.removed.length ? `<p>${esc(t("write.removed"))}</p><ul>${draft.change.removed.map((words) => `<li><del dir="auto">${esc(words)}</del></li>`).join("")}</ul>` : ""}<p class="presses">${button("w:undo", icon("undo") + esc(t("look.undo")), "outline")}${button("w:seen", esc(t("write.seen")), "text")}</p></div>` : "";

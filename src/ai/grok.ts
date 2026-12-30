@@ -4,7 +4,7 @@ import { xaiProvider } from "@earendil-works/pi-ai/providers/xai";
 import { failure, type ProgramOptions } from "./connector.ts";
 import { GrokBuild } from "./grok-build.ts";
 import { GROK_USAGE_URL, grokWeek } from "./grok-usage.ts";
-import { type Models, piAsk, piModels, piSignIn } from "./pi.ts";
+import { liveFetch, type Models, piAsk, piJob, piModels, piSignIn } from "./pi.ts";
 import { PiCredentials } from "./pi-credentials.ts";
 import type { Secrets } from "./secrets.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State } from "./types.ts";
@@ -20,6 +20,7 @@ export class Grok implements Connector {
   #secrets: Secrets;
   #key: () => string | null;
   #build: GrokBuild;
+  #credentials: PiCredentials;
   #models: Models;
   #fetch: typeof globalThis.fetch;
   // Longer than the slowest real answer seen, which took 128 seconds.
@@ -29,12 +30,13 @@ export class Grok implements Connector {
     secrets: Secrets,
     key: () => string | null,
     program: ProgramOptions,
-    fetcher: typeof globalThis.fetch = globalThis.fetch,
+    fetcher: typeof globalThis.fetch = liveFetch,
   ) {
     this.#secrets = secrets;
     this.#key = key;
     this.#build = new GrokBuild(program);
-    this.#models = piModels(new PiCredentials(secrets), [xaiProvider()]);
+    this.#credentials = new PiCredentials(secrets);
+    this.#models = piModels(this.#credentials, [xaiProvider()]);
     this.#fetch = fetcher;
   }
 
@@ -55,7 +57,7 @@ export class Grok implements Connector {
     const result = program ? await this.#build.signIn(steps) : await piSignIn(this.#models, "xai", steps);
     if (result.ok) {
       this.#secrets.set(BUILD, program ? "1" : null);
-      if (program) this.#secrets.set(SIGN_IN, null);
+      if (program) await this.#credentials.forgetSignIn("xai");
     }
     return result;
   }
@@ -65,15 +67,9 @@ export class Grok implements Connector {
     if (way === "build") return this.#build.run(job, signal);
     if (way === null) return { ...failure("signed-out"), left: null };
     if (signal.aborted) return { ...failure("stopped"), left: null };
-    let left = await this.left();
-    const spent = left?.find((window) => window.usedPercent >= 100);
-    if (spent) return { ...failure("limit", undefined, spent.resetsAt), left };
-    const reply = await piAsk(this.#models, "xai", MODEL, job, {
+    return piJob(() => this.left(), () => piAsk(this.#models, "xai", MODEL, job, {
       signal, timeoutMs: this.timeoutMs, fetch: this.#fetch, effort: EFFORT[job.kind],
-    });
-    if (reply.ok || reply.trouble === "limit") left = await this.left();
-    if (!reply.ok && reply.trouble === "limit") return { ...reply, resetsAt: left?.find((window) => window.usedPercent >= 100)?.resetsAt, left };
-    return { ...reply, left };
+    }));
   }
 
   async left(): Promise<Left> {
@@ -101,7 +97,7 @@ export class Grok implements Connector {
   }
 
   async signOut(): Promise<void> {
-    this.#secrets.set(SIGN_IN, null);
+    await this.#credentials.forgetSignIn("xai");
     this.#secrets.set(BUILD, null);
   }
 }

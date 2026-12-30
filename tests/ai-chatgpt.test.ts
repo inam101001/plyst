@@ -39,6 +39,8 @@ let usageBody: unknown = {
   },
 };
 let usageQueue: unknown[] = [];
+// What the renewal of a sign-in meets: an answer of the token service, or a request that never gets one.
+let renewal: { status: number; body: string } | Error | null = null;
 
 const token = (id = "fabricated-account-id") => {
   const claim = { "https://api.openai.com/auth": { chatgpt_account_id: id } };
@@ -75,6 +77,8 @@ const fakeFetch: typeof fetch = async (input, init) => {
     return new Response(JSON.stringify({ authorization_code: "fabricated-device-auth-code", code_verifier: "fabricated-verifier" }), { status: 200 });
   }
   if (url.hostname === "auth.openai.com" && url.pathname.endsWith("/oauth/token")) {
+    if (renewal instanceof Error) throw renewal;
+    if (renewal) return new Response(renewal.body, { status: renewal.status, headers: { "content-type": "application/json" } });
     return new Response(JSON.stringify({ access_token: token(), refresh_token: "fabricated-refresh-token", expires_in: 3_600 }), { status: 200 });
   }
   if ((url.hostname === "chatgpt.com" && url.pathname.endsWith("/codex/responses")) ||
@@ -93,6 +97,7 @@ beforeEach(() => {
   requests = [];
   usageQueue = [];
   streamStatus = 200;
+  renewal = null;
   streamBody = responseEvents();
   usageBody = {
     rate_limit: {
@@ -113,13 +118,13 @@ function client(name: string, withKey = false) {
   return { secrets, chatgpt };
 }
 
-async function saveCodex(secrets: Secrets) {
+async function saveCodex(secrets: Secrets, expires = Date.now() + 3_600_000) {
   const store = new PiCredentials(secrets);
   await store.modify("openai-codex", async () => ({
     type: "oauth",
     access: token(),
     refresh: "fabricated-refresh-token",
-    expires: Date.now() + 3_600_000,
+    expires,
     accountId: "fabricated-account-id",
   }));
 }
@@ -244,6 +249,51 @@ test("a Codex usage-limit response carries the service's reset reading", async (
   assert.ok(!reply.ok && reply.resetsAt);
   assert.ok(Date.parse(reply.resetsAt!) >= before + 600_000);
   assert.ok(Date.parse(reply.resetsAt!) <= Date.now() + 600_000);
+});
+
+// Bug: Pi's words for a failed request leave the status out, so each of these was "unknown".
+test("ChatGPT's status names a refused request, whatever words come with it", async () => {
+  const { secrets, chatgpt } = client("statuses");
+  await saveCodex(secrets);
+  streamBody = JSON.stringify({ error: { message: "Something on our side went differently." } });
+  for (const [status, trouble] of [[401, "signed-out"], [403, "refused"], [500, "busy"], [503, "busy"]] as const) {
+    streamStatus = status;
+    const reply = await chatgpt.run(job, new AbortController().signal);
+    assert.equal(reply.ok ? "ok" : reply.trouble, trouble, String(status));
+  }
+});
+
+// Bug: a short burst's 429 was kept as a reached limit, which stops the AI for hours.
+test("a 429 is a reached limit only when the reading is full or cannot be read", async () => {
+  const { secrets, chatgpt } = client("burst");
+  await saveCodex(secrets);
+  streamStatus = 429;
+  streamBody = JSON.stringify({ error: { code: "rate_limit_exceeded", message: "Slow down." } });
+  const roomLeft = await chatgpt.run(job, new AbortController().signal);
+  assert.equal(roomLeft.ok ? "ok" : roomLeft.trouble, "busy");
+  usageBody = {};
+  const unread = await chatgpt.run(job, new AbortController().signal);
+  assert.equal(unread.ok ? "ok" : unread.trouble, "limit");
+});
+
+// Intent: a new sign-in is asked for only on proof that the old one ended.
+test("a renewal that fails ends the sign-in only when the company refuses it", async () => {
+  const { secrets, chatgpt } = client("renewal");
+  const cases = [
+    [{ status: 400, body: JSON.stringify({ error: "invalid_grant" }) }, "signed-out"],
+    [{ status: 401, body: JSON.stringify({ error: { code: "refresh_token_expired" } }) }, "signed-out"],
+    [{ status: 503, body: "Service Unavailable" }, "busy"],
+    [{ status: 429, body: "Too Many Requests" }, "busy"],
+    [new DOMException("The operation was aborted due to timeout", "TimeoutError"), "no-answer"],
+    [new TypeError("fetch failed"), "offline"],
+  ] as const;
+  for (const [answer, trouble] of cases) {
+    await saveCodex(secrets, Date.now() - 1_000);
+    renewal = answer;
+    const reply = await chatgpt.run(job, new AbortController().signal);
+    assert.equal(reply.ok ? "ok" : reply.trouble, trouble, "status" in answer ? String(answer.status) : answer.name);
+  }
+  assert.equal(requests.some((request) => request.url.pathname.endsWith("/codex/responses")), false);
 });
 
 test("disconnect removes only the Codex credential and does not call a provider", async () => {

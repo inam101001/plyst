@@ -535,7 +535,7 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 .first-run > .hello { font-size: 17px; line-height: 1.4; color: var(--ink); }
 .first-run > p, .first-run > .hint { text-align: center; }
 .first-run .find-choice, .first-run .find { max-width: none; padding: 0; }
-.first-run section, .first-run .find, .first-run .fact-form, .first-run .facts ul { text-align: start; }
+.first-run section, .first-run .ai-confirm, .first-run .find, .first-run .fact-form, .first-run .facts ul { text-align: start; }
 .first-run .actions { justify-content: center; }
 .first-run section .actions, .first-run .fact-form .actions { justify-content: flex-start; }
 .steps-on { padding-top: 8px; }
@@ -571,8 +571,6 @@ div.told details { font-weight: 400; overflow-wrap: anywhere; }
 .ai-confirm, .without { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .without { align-items: center; text-align: center; }
 .ai-confirm .actions { justify-content: flex-start; }
-/* OpenAI's button: its own words on plain black or white, and no logo. */
-/* Under the message box, in the room the view leaves below it. */
 @media (max-width: 620px) { .ai-cards { grid-template-columns: minmax(0, 1fr); } }
 .find { width: 100%; max-width: 792px; padding: 18px 16px 28px; overflow-wrap: anywhere; }
 .find [hidden] { display: none; }

@@ -47,8 +47,11 @@ function claudeQuery(events: object[], calls: { prompt: string; options: Options
     let closed = false;
     return {
       async *[Symbol.asyncIterator]() {
+        for (const event of events) {
+          if (closed) return;
+          yield event;
+        }
         if (error) throw error;
-        if (!closed) for (const event of events) yield event;
       },
       close() { closed = true; },
     } as unknown as Query;
@@ -87,6 +90,8 @@ test("Claude's Agent SDK starts the installed client with an isolated account an
   assert.deepEqual(run.options.settingSources, []);
   assert.equal(run.options.strictMcpConfig, true);
   assert.equal(run.options.persistSession, false);
+  assert.deepEqual(run.options.extraArgs, { "disable-slash-commands": null, "permission-prompts": "none" });
+  assert.ok(run.options.maxTurns! > 1, "the answer's own tool call needs a turn");
   assert.equal(run.options.pathToClaudeCodeExecutable, program.options.command()!.file);
   assert.equal(run.options.env?.CLAUDE_CONFIG_DIR, join(program.options.env.USERPROFILE!, ".claude-plyst-account-1"));
   assert.equal(run.options.env?.CLAUDE_CODE_MAX_RETRIES, "2");
@@ -108,6 +113,20 @@ test("an AI that starts with tools of its own is not trusted with an answer", as
   ])).run(job, new AbortController().signal);
   const unsafeGrok = await new GrokBuild(grok.options).run(job, new AbortController().signal);
   for (const reply of [unsafeClaude, unsafeGrok]) assert.equal(reply.ok === false && reply.trouble, "needs-update");
+
+  // Closed at the first message, before the program can do anything with what it should not have.
+  let taken = 0;
+  const events = [init(["Bash"]), { type: "assistant" }, { type: "result", is_error: false }];
+  await new Claude(claude.options, accepted("2.1.356"), "default", () => ({
+    async *[Symbol.asyncIterator]() {
+      for (const event of events) {
+        taken += 1;
+        yield event;
+      }
+    },
+    close() {},
+  }) as unknown as Query).run(job, new AbortController().signal);
+  assert.equal(taken, 1);
 });
 
 test("an answer counts only after its program listed the tools it started with", async () => {
@@ -152,7 +171,9 @@ test("Claude's refusals each get their own name", async () => {
     ["busy", failed("server_error", 529, "API Error: 529 Overloaded.")],
   ];
   for (const [trouble, events] of readings) {
-    const reply = await new Claude(standIn([version]).options, accepted("2.1.356"), "default", claudeQuery(events)).run(job, new AbortController().signal);
+    // Claude Code ends with an error after an error result, and the SDK throws once it has handed it over.
+    const query = claudeQuery(events, [], new Error("Claude Code process exited with code 1"));
+    const reply = await new Claude(standIn([version]).options, accepted("2.1.356"), "default", query).run(job, new AbortController().signal);
     assert.equal(reply.ok === false && reply.trouble, trouble);
     if (trouble === "limit") assert.equal(reply.ok === false && reply.resetsAt, new Date(1798092668000).toISOString());
   }
@@ -483,6 +504,15 @@ test("Claude disconnect signs out and removes only its isolated profile", async 
   const grok = new Grok({ get: () => null, set: () => {} } as never, () => null, program.options);
   const host = new AiHost({ folder, env: {}, cipher, open: () => {}, online: () => true, records: null }, { claude, chatgpt: claude, google, grok });
 
+  // Windows does not remove a folder that a program works in, so the sign-out meets a held folder there.
+  const back = process.cwd();
+  process.chdir(ownProfile);
+  try {
+    await host.signOut("claude");
+  } finally {
+    process.chdir(back);
+  }
+  assert.equal((await host.status("claude")).off, true);
   await host.signOut("claude");
   await host.signOut("google");
   await host.signOut("grok");

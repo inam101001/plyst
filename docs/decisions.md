@@ -33,7 +33,7 @@ Claude, ChatGPT, Google and Grok, all four from version 1.0. "Start without an A
 | AI | How plyst reaches it | What limits a night search |
 |---|---|---|
 | Claude | Anthropic's Agent SDK starts the person's installed Claude Code in an account-specific profile | The person's plan limits, see below |
-| ChatGPT | Codex's sign-in, run through the Pi library (MIT), with the five-hour and weekly limits read from ChatGPT | A weekly share the person sets in ChatGPT; 40% is suggested |
+| ChatGPT | Codex's sign-in, run through the Pi library (MIT), with the five-hour and weekly limits read from ChatGPT | Codex's sign-in has no weekly share to set, so the limit for a night is still to be set with the night search |
 | Google | Starts Google's own Antigravity program | 6% of the week for one night. Judging starts after the person opens plyst, until it is clear that Google allows planned runs |
 | Grok | A device-code sign-in or a paid key, run through the Pi library; an account that xAI refuses there can use the person's Grok Build instead | At most 10 ads a night, and it stops at the first limit message |
 
@@ -45,7 +45,7 @@ Claude, ChatGPT, Google and Grok, all four from version 1.0. "Start without an A
 - Screens say "your AI" wherever any of the four can be meant, and a document says which AI wrote it.
 - plyst never shows a limit it cannot read.
 - When an AI says its limit is reached, plyst keeps that over a restart and sends it nothing until the limit resets, a reading shows more left or the person presses Try again. An AI that refuses the account is paused until Try again, a new sign-in or another version of its program. plyst never changes to another AI by itself.
-- ChatGPT is reached as Codex reaches it. OpenAI's documentation tells open-source apps to use their own sign-in instead, so OpenAI can end this way without notice. plyst names itself in each request.
+- ChatGPT is reached as Codex reaches it. OpenAI's documentation tells open-source apps to use their own sign-in instead, so OpenAI can end this way without notice. plyst names itself in each request. The library also marks job requests to ChatGPT with the originator `pi`, and the Grok sign-in with the referrer `pi`.
 - The Claude Agent SDK is used at the fixed version 0.3.234 under the narrow AGPL section 7 permission in `NOTICE`; its optional bundled Claude Code executables are pruned on install. OpenAI's Sign in with ChatGPT DevKit (noncommercial licence) stays refused.
 - These companies can change their rules without notice. An AI that stops being allowed is removed; the person's data and everything that needs no AI keep working.
 

@@ -2,7 +2,7 @@
 import { openaiCodexProvider } from "@earendil-works/pi-ai/providers/openai-codex";
 import { openaiProvider } from "@earendil-works/pi-ai/providers/openai";
 import { failure } from "./connector.ts";
-import { type Models, piAsk, piModels, piSignIn, record } from "./pi.ts";
+import { liveFetch, type Models, piAsk, piJob, piModels, piSignIn, record } from "./pi.ts";
 import { PiCredentials } from "./pi-credentials.ts";
 import type { Secrets } from "./secrets.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State, Window } from "./types.ts";
@@ -28,6 +28,7 @@ function number(...values: unknown[]): number | undefined {
   return values.find((value): value is number => typeof value === "number" && Number.isFinite(value));
 }
 
+// Adapted from Infinitary's Codex quota reader, Copyright (c) 2026 Infinitary Labs, Inc. (MIT, see NOTICE).
 function usageWindows(body: unknown, now = Date.now()): Left {
   const root = record(body);
   const rate = record(root?.rate_limit) ?? record(root?.rateLimit) ?? root;
@@ -69,7 +70,7 @@ export class ChatGpt implements Connector {
   constructor(
     secrets: Secrets,
     key: () => string | null = () => null,
-    fetcher: typeof globalThis.fetch = globalThis.fetch,
+    fetcher: typeof globalThis.fetch = liveFetch,
   ) {
     this.#secrets = secrets;
     this.#key = key;
@@ -93,15 +94,9 @@ export class ChatGpt implements Connector {
 
   async run(job: Job, signal: AbortSignal): Promise<Reply> {
     if (signal.aborted) return { ...failure("stopped"), left: null };
-    let left = await this.left();
-    const spent = left?.find((window) => window.usedPercent >= 100);
-    if (spent) return { ...failure("limit", undefined, spent.resetsAt), left };
-    const reply = await piAsk(this.#models, this.#key() ? "openai" : "openai-codex", MODEL, job, {
+    return piJob(() => this.left(), () => piAsk(this.#models, this.#key() ? "openai" : "openai-codex", MODEL, job, {
       signal, timeoutMs: this.timeoutMs, fetch: this.#fetch, effort: "medium",
-    });
-    if (reply.ok || reply.trouble === "limit") left = await this.left();
-    if (!reply.ok && reply.trouble === "limit") return { ...reply, resetsAt: left?.find((window) => window.usedPercent >= 100)?.resetsAt, left };
-    return { ...reply, left };
+    }));
   }
 
   async left(): Promise<Left> {

@@ -1,4 +1,4 @@
-// The ChatGPT sign-in and the person's paid keys, encrypted by the system. They stay out of the data
+// The ChatGPT and Grok sign-ins and the person's paid keys, encrypted by the system. They stay out of the data
 // file, so that no backup holds them.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";

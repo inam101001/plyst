@@ -44,8 +44,6 @@ export type State = {
   account?: string;
   /** The program's own sign-in bills each request, so there is no plan limit to read. */
   perUse?: boolean;
-  /** The program has access that plyst does not use: from a setting or an environment variable. */
-  unusable?: boolean;
   /** Grok only: the person uses the company's own program, not the sign-in plyst holds. */
   program?: boolean;
 };

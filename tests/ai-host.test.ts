@@ -61,7 +61,9 @@ test("the code the person pastes reaches the company's sign-in, and a new sign-i
   assert.equal((await second).ok, true);
   assert.deepEqual(received, ["the-code"]);
   assert.deepEqual(opened, ["https://claude.ai/oauth/authorize", "https://claude.ai/oauth/authorize"]);
-  assert.deepEqual(events, [{ page: true }, { paste: true }, { page: true }, { paste: true }]);
+  // The window learns which site is open, never its whole address.
+  const page = { page: true, site: "claude.ai" };
+  assert.deepEqual(events, [page, { paste: true }, page, { paste: true }]);
 });
 
 test("a paid key is not readable on disk, and the choice is there after a restart", async () => {

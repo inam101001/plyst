@@ -51,6 +51,8 @@ let requests: { url: string; headers: Headers; body: string }[] = [];
 let answer: { status: number; body: string };
 let meter: Uint8Array<ArrayBuffer>;
 let tokenRefused = false;
+// A test holds the token service's answer back with this.
+let tokenWaits: Promise<void> | null = null;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 const service: typeof fetch = async (input, init) => {
   const url = String(input instanceof Request ? input.url : input);
@@ -61,6 +63,7 @@ const service: typeof fetch = async (input, init) => {
     return json({ device_code: "made-up-device", user_code: "WXYZ-1234", verification_uri: "https://accounts.x.ai/device", interval: 0.01, expires_in: 60 });
   }
   if (url === "https://auth.x.ai/oauth2/token") {
+    await tokenWaits;
     return tokenRefused
       ? json({ error: "access_denied" }, 403)
       : json({ access_token: "made-up-access", refresh_token: "made-up-refresh", expires_in: 3_600 });
@@ -80,6 +83,7 @@ beforeEach(() => {
   answer = { status: 200, body: events };
   meter = credits(36.4);
   tokenRefused = false;
+  tokenWaits = null;
 });
 
 function client(name: string) {
@@ -189,6 +193,20 @@ test("a paid key goes before a sign-in, stays after disconnecting, and the envir
     if (prior === undefined) delete process.env.XAI_API_KEY;
     else process.env.XAI_API_KEY = prior;
   }
+});
+
+// Bug: a renewal under way saved the sign-in again after the person signed out.
+test("signing out while a sign-in renews leaves no sign-in behind", async () => {
+  const { secrets, grok } = client("renewing");
+  secrets.set("pi-xai", JSON.stringify({ type: "oauth", access: "made-up-old", refresh: "made-up-refresh", expires: Date.now() - 1_000 }));
+  let answered!: () => void;
+  tokenWaits = new Promise((resolve) => { answered = resolve; });
+  const reading = grok.left();
+  while (!requests.some((request) => request.url === "https://auth.x.ai/oauth2/token")) await new Promise((resolve) => setImmediate(resolve));
+  const leaving = grok.signOut();
+  answered();
+  await Promise.all([reading, leaving]);
+  assert.equal(secrets.get("pi-xai"), null);
 });
 
 test("Grok Build is used only after the person picks it, and says it is missing where it is", async () => {
