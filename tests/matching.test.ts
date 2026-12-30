@@ -3,8 +3,8 @@
 // the person does not speak, student jobs, internships, leading roles for people with few years and ads
 // without a real opening are hidden at first; asked years only move a job down; one ad for many cities is
 // one row; unclear remote jobs come last, then "German not needed", then newer; without given languages
-// nothing is hidden for one; and a change that loses good ads of the rated set fails. The titles and
-// sentences here are from real ads.
+// nothing is hidden for one, and a language with too few checked ads is only labelled; and a change that
+// loses good ads of the rated set fails. Titles and sentences are as ads write them.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Found } from "../src/jobs/cache.ts";
