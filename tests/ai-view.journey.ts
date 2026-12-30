@@ -562,7 +562,6 @@ test("a running job search leaves the card's fields alone and counts only what t
     assert.ok(!(await record.textContent())!.includes(counted(0, 0)));
     await send({ running: true, started, report: report(3, 40) });
     await record.locator("li", { hasText: counted(3, 40) }).waitFor();
-    // The fitting ads are read after the employers, which is the longest part of a search.
     await send({ running: true, started, report: report(40, 40, { read: 2, total: 9 }) });
     await record.locator("li", { hasText: en["find.ads"].replace("{read}", "2").replace("{total}", "9") }).waitFor();
   } finally {
