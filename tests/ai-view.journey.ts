@@ -548,6 +548,8 @@ test("a running job search leaves the card's fields alone and counts only what t
   };
   try {
     await page.locator(".list .using", { hasText: /left/ }).waitFor();
+    // How the AI stands is asked at the start too, and its answer draws the window again.
+    await page.evaluate(() => (window as any).plystHost.ai("status", "claude"));
     await send({ running: true, started, report: null });
     await page.locator('.card [data-act^="putting:"]').click();
     const field = page.locator('[data-act="aside-day"]');
@@ -607,6 +609,25 @@ test("the window draws nothing of its own accord under a date field, and catches
     await field.blur();
     await page.locator(".reply", { hasText: "Halden Rail closes first." }).first().waitFor();
     assert.equal(await field.getAttribute("data-drawn"), null);
+  } finally {
+    await app.close();
+  }
+});
+
+// How the AI stands is answered seconds after the window opens, on its own.
+test("a date being typed stays when the AI's sign-in is answered late", only, async () => {
+  const folder = profile();
+  writeFileSync(join(folder, "status-held"), "");
+  const { app, page } = await start(folder);
+  try {
+    await page.locator(".list .using", { hasText: /left/ }).waitFor();
+    await page.locator('.card [data-act^="putting:"]').click();
+    const field = page.locator('[data-act="aside-day"]');
+    await field.focus();
+    await field.evaluate((input) => { input.dataset.drawn = "once"; });
+    rmSync(join(folder, "status-held"));
+    await page.evaluate(() => (window as any).plystHost.ai("status", "claude"));
+    assert.equal(await field.getAttribute("data-drawn"), "once");
   } finally {
     await app.close();
   }

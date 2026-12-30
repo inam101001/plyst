@@ -2,7 +2,8 @@
 // for a job, speaking to the Agent SDK over its input and output. `mode.txt` in its folder says what a
 // job does: "answer", answer and report the plan further "spent", answer once a file `go` is there ("held"),
 // "refuse" the account, meet the plan's "limit", end as "offline", "hang" until it is ended, or start with
-// an "unsafe" tool of its own and hang. Every job is written to `jobs.jsonl` with the ids of its processes.
+// an "unsafe" tool of its own and hang. Every job is written to `jobs.jsonl` with the ids of its processes. Who is
+// signed in is not answered while a file `status-held` is there.
 import { spawn } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -53,7 +54,13 @@ function job(input: string): void {
 
 if (args.includes("--version")) process.stdout.write("2.1.356 (Claude Code)\n");
 // plyst puts options of its own ahead of the question.
-else if (args.includes("auth")) say({ loggedIn: true });
+else if (args.includes("auth")) {
+  const wait = setInterval(() => {
+    if (existsSync(join(folder, "status-held"))) return;
+    clearInterval(wait);
+    say({ loggedIn: true });
+  }, 50);
+}
 else if (args.includes("/usage")) say(init([]), { type: "result", subtype: "success", is_error: false, usage_report: { rate_limits: { limits } } });
 else if (args.includes("--input-format")) {
   createInterface({ input: process.stdin }).on("line", (line) => {

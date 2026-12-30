@@ -52,7 +52,7 @@ export function aiSetup(call: Ai, redraw: () => void, arrived: () => void = redr
     } catch {
       s.status[ai] = { installed: true, signedIn: null, usesKey: false, off: false };
     }
-    redraw();
+    arrived();
   }
 
   async function readLeft(): Promise<void> {
