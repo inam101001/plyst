@@ -127,7 +127,8 @@ test("a card shows the ad's words and the AI's reply as words only, and the coun
     assert.match((await page.locator(".pager").textContent())!, /1 \/ 3/);
     assert.match((await page.locator(".all .count").textContent())!, /3$/);
     assert.equal(await page.locator(".list button.row[data-act^='open:']").count(), 3);
-    assert.match((await page.locator(".list .using").textContent())!, /Claude.*80% left.*60% left/);
+    // The figures come from asking Claude Code, which answers after the window is drawn.
+    await page.locator(".list .using", { hasText: /Claude.*80% left.*60% left/ }).waitFor();
     await shot(page, "ai-view-card");
 
     const reply = card.locator('input[data-act="add"]');
@@ -364,7 +365,7 @@ test("a refused Claude gets nothing more until Try again, which answers the kept
     await page.getByText(paused).waitFor();
     choose("grok");
     await page.locator(".turn .reply").getByRole("button", { name: en["chat.again"], exact: true }).click();
-    await until(() => troubles().includes("grok not-installed"));
+    await until(() => troubles().includes("grok signed-out"));
     assert.deepEqual(chosen().paused, ["claude"]);
     assert.equal(jobsAsked(folder).length, 3);
 

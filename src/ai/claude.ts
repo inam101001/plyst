@@ -1,10 +1,11 @@
 // The Agent SDK starts the installed Claude Code with a separate profile for each account.
+import type { ChildProcess } from "node:child_process";
 import { rmSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { query as sdkQuery, type Options, type Query } from "@anthropic-ai/claude-agent-sdk";
+import { query as sdkQuery, type Options, type Query, type SpawnedProcess } from "@anthropic-ai/claude-agent-sdk";
 import { companyAddress, failure, listsTools, missing, OFFLINE, Program, type ProgramOptions } from "./connector.ts";
-import { jsonLines, type Run } from "./program.ts";
+import { jsonLines, kill, type Run, start } from "./program.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State, Window } from "./types.ts";
 
 const MODEL = "claude-opus-5-6";
@@ -221,6 +222,7 @@ export class Claude implements Connector {
 
     let timedOut = false;
     let query: Query;
+    let child: ChildProcess | undefined;
     try {
       query = this.#query({
         prompt: job.input,
@@ -239,13 +241,22 @@ export class Claude implements Connector {
           extraArgs: { "disable-slash-commands": null, "permission-prompts": "none" },
           persistSession: false,
           pathToClaudeCodeExecutable: command.file,
-          stderr: () => {},
+          // Started here, since the SDK ends only the program itself, seconds late, and nothing it started.
+          spawnClaudeCodeProcess: ({ command: file, args, cwd, env }) => {
+            child = start({ file }, args, { cwd: cwd!, env });
+            // Read and dropped: a full pipe would hold the program.
+            child.stderr!.resume();
+            return child as SpawnedProcess;
+          },
         },
       });
     } catch {
       return { ...failure("unknown"), left: this.#current() };
     }
-    const stop = () => query.close();
+    const stop = () => {
+      if (child) kill(child);
+      query.close();
+    };
     const timer = setTimeout(() => {
       timedOut = true;
       stop();
