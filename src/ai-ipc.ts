@@ -1,5 +1,5 @@
 // The window's requests about the four AIs. A key or a pasted code goes in; neither ever comes back.
-import { app, type BrowserWindow, ipcMain, net, safeStorage, shell } from "electron";
+import { app, type BrowserWindow, clipboard, ipcMain, net, safeStorage, shell } from "electron";
 import { join } from "node:path";
 import { AiHost, type KeyedAi } from "./ai/host.ts";
 import { macCipher } from "./ai/mac-keys.ts";
@@ -9,6 +9,7 @@ import { en } from "./shared/i18n/en.ts";
 
 /** Google says here what it may do with what a person sends, and that the settings switch it off. */
 const GOOGLE_TERMS = "https://antigravity.google/terms";
+const GOOGLE_FAQ = "https://antigravity.google/docs/faq";
 
 const wishJob = (request: string): Job => ({
   kind: "judge",
@@ -78,7 +79,13 @@ export function openAi(windows: () => BrowserWindow[], store: () => Store | unde
     choose: (ai) => host().choose(ai === "none" ? "none" : which(ai)),
     agree: (ai) => host().agree(which(ai)),
     resume: (ai) => host().resume(which(ai)),
-    signIn: (ai) => host().signIn(which(ai), (event) => send({ ai, ...event })),
+    signIn: (ai, value) => host().signIn(which(ai), (event) => send({ ai, ...event }), value === "device_code" || value === "program" ? value : undefined),
+    copyAddress: () => clipboard.writeText(host().signInPage().address ?? ""),
+    openPage: () => host().openSignInPage(),
+    copyCode: () => {
+      clipboard.writeText(host().signInPage().code ?? "");
+      host().openSignInPage();
+    },
     paste: (_ai, value) => host().paste(text(value)),
     cancel: () => host().cancelSignIn(),
     signOut: (ai) => host().signOut(which(ai)),
@@ -87,10 +94,9 @@ export function openAi(windows: () => BrowserWindow[], store: () => Store | unde
       const found = which(ai);
       if (found !== "chatgpt") host().openInstallPage(found);
     },
-    usage: () => host().openChatGptUsage(),
     googleTerms: () => shell.openExternal(GOOGLE_TERMS),
+    googleFaq: () => shell.openExternal(GOOGLE_FAQ),
     askSecond: (_ai, value) => host().prefer({ askSecond: value === true }),
-    welcomed: () => host().prefer({ welcomed: true }),
     wish: (_ai, value) => host().run(wishJob(text(value))),
   };
 

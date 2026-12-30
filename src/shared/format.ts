@@ -40,9 +40,10 @@ export function formats(language: string, computer: string) {
     // A moment on this computer's own clock, such as when a backup was written.
     // The month in words: in figures, the order of day and month would be the language's, not the
     // country's.
-    moment: (at: number) =>
+    moment: (at: number, seconds = true) =>
       new Intl.DateTimeFormat(words, {
-        day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", calendar: "gregory",
+        day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", second: seconds ? "2-digit" : undefined,
+        calendar: "gregory",
       }).format(at),
     list: (parts: string[]) => new Intl.ListFormat(words, { type: "unit", style: "short" }).format(parts),
   };

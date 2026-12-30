@@ -246,8 +246,15 @@ test("a skill the ad demands and the person lacks is asked about and kept out, a
       state.answers = [];
       globalThis.fetch = async (_url, init) => {
         state.sent.push(String(init!.body));
-        const events = [{ type: "response.output_text.delta", delta: JSON.stringify(state.answers.shift()) }, { type: "response.completed" }];
-        return new Response(events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join(""));
+        const text = JSON.stringify(state.answers.shift());
+        const message = { type: "message", id: "made-up", role: "assistant", content: [{ type: "output_text", text }] };
+        const events = [
+          { type: "response.created", response: { id: "made-up" } },
+          { type: "response.output_item.added", output_index: 0, item: { ...message, content: [] } },
+          { type: "response.output_text.delta", output_index: 0, content_index: 0, delta: text },
+          { type: "response.completed", response: { id: "made-up", status: "completed", output: [message] } },
+        ];
+        return new Response(events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } });
       };
     });
     const reason = "The job at Lumen Freight appeals to me.";
@@ -299,7 +306,7 @@ test("a skill the ad demands and the person lacks is asked about and kept out, a
     assert.equal(await page.locator(".changes del").textContent(), lead);
     await shot(page, "writing-changed");
     const sent = await app.evaluate(() => (globalThis as unknown as { sent: string[] }).sent);
-    const asked = JSON.parse((JSON.parse(sent.at(-1)!) as { input: { content: string }[] }).input[0]!.content) as { reply: string; not_in_facts: string[] };
+    const asked = JSON.parse((JSON.parse(sent.at(-1)!) as { input: { content: { text: string }[] }[] }).input.at(-1)!.content[0]!.text) as { reply: string; not_in_facts: string[] };
     assert.equal(asked.reply, "Shorter, please");
     assert.deepEqual(asked.not_in_facts, ["Six Sigma"]);
     assert.ok(!sent.at(-1)!.includes(latin.birth));

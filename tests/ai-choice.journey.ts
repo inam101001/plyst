@@ -7,7 +7,7 @@
 // out" once an AI is connected. Run `npm run build` first.
 // PLYST_SHOTS names a folder to keep pictures of what each test saw.
 import assert from "node:assert/strict";
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -26,16 +26,9 @@ const folder = () => {
 const say = (key: keyof typeof en, values: Record<string, string> = {}) =>
   (en[key] as string).replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
 
-/**
- * An app that opens no browser and whose user has none of the companies' programs, except a stand-in
- * for Grok Build when asked for: Node under its name, which answers `--version` as a program does.
- */
-async function open(profile: string, grok = false): Promise<{ app: ElectronApplication; page: Page }> {
+/** An app that opens no browser and whose user has none of the companies' programs. */
+async function open(profile: string): Promise<{ app: ElectronApplication; page: Page }> {
   const nobody = folder();
-  if (grok) {
-    mkdirSync(join(nobody, ".grok", "bin"), { recursive: true });
-    copyFileSync(process.execPath, join(nobody, ".grok", "bin", process.platform === "win32" ? "grok.exe" : "grok"));
-  }
   const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => name.toUpperCase() !== "PATH")) as Record<string, string>;
   const app = await _electron.launch({
     executablePath: electron as unknown as string,
@@ -73,11 +66,13 @@ test("a first start offers the four AIs and a way on without one", { timeout: 90
     await page.getByRole("heading", { name: say("setup.title") }).waitFor();
     // The approved wording plan: plyst greets above the first question.
     await page.getByText(say("setup.hello")).waitFor();
-    for (const [name, program, company] of [["Claude", "Claude Code", "Anthropic"], ["Google", "Antigravity", "Google"], ["Grok", "Grok Build", "xAI"]] as const) {
+    for (const [name, program, company] of [["Claude", "Claude Code", "Anthropic"], ["Google", "Antigravity", "Google"]] as const) {
       await card(page, name).getByText(say("setup.missing", { program })).waitFor();
       await card(page, name).getByText(say("setup.goesTo", { company })).waitFor();
     }
-    await card(page, "ChatGPT").getByRole("button", { name: say("chatgpt.continue"), exact: true }).waitFor();
+    // ChatGPT and Grok need no program.
+    for (const name of ["ChatGPT", "Grok"]) await card(page, name).getByRole("button", { name: say("setup.signIn", { name }), exact: true }).waitFor();
+    await card(page, "ChatGPT").getByRole("button", { name: say("setup.useCode"), exact: true }).waitFor();
     assert.equal(await page.locator(".toggle").count(), 0);
     await shot(page, "first-start");
 
@@ -102,11 +97,11 @@ test("a first start offers the four AIs and a way on without one", { timeout: 90
   }
 });
 
-// Claude Code is missing and Grok Build is the stand-in; ChatGPT needs no program.
+// Claude Code is missing; ChatGPT and Grok need no program.
 test("a paid key connects an AI, stays encrypted, and a second company is asked about", { timeout: 90_000 }, async () => {
   const profile = folder();
   const keys = { Claude: "not-a-real-claude-key-1111", ChatGPT: "not-a-real-openai-key-3333", Grok: "not-a-real-grok-key-2222" };
-  const { app, page } = await open(profile, true);
+  const { app, page } = await open(profile);
   const enter = async (name: keyof typeof keys, company: string) => {
     await press(card(page, name), say("setup.key"));
     const box = card(page, name).getByLabel(say("setup.keyLabel", { company }));
@@ -166,21 +161,32 @@ test("a paid key connects an AI, stays encrypted, and a second company is asked 
 // The companies cannot be called from a test, so the app's side of the window is answered here.
 async function scripted(app: ElectronApplication, page: Page, profile: string, state: Record<string, unknown>): Promise<void> {
   await app.evaluate(({ ipcMain }, first) => {
-    const held = { main: null as string | null, agreed: [] as string[], askSecond: true, welcomed: false };
-    const now = first as { signedIn: string[]; signIn: unknown; wish?: unknown };
+    const held = { main: null as string | null, agreed: [] as string[], askSecond: true };
+    const now = first as { signedIn: string[]; signIn: { ok: boolean; trouble?: string }; wish?: unknown; program?: boolean; wait?: object | null; off?: string[] };
+    const asked: string[] = [];
+    Object.assign(globalThis, { asked });
     ipcMain.removeHandler("ai");
-    ipcMain.handle("ai", async (event, action: string, ai: string) => {
+    ipcMain.handle("ai", async (event, action: string, ai: string, value: unknown) => {
+      asked.push([action, ai, value].filter(Boolean).join(" "));
       if (action === "choice") return { ...held };
-      if (action === "status") return { installed: true, signedIn: now.signedIn.includes(ai), usesKey: false, off: false };
+      if (action === "status") {
+        const signedIn = now.signedIn.includes(ai);
+        return { installed: true, signedIn, usesKey: false, off: now.off?.includes(ai) ?? false, ...(signedIn ? { account: "jana@example.org", wait: now.wait } : {}), ...(now.program ? { program: true } : {}) };
+      }
       if (action === "left") return ai === "claude" ? [{ name: "week", usedPercent: 56 }] : null;
       if (action === "choose") { held.main = ai; if (!held.agreed.length && ai !== "none") held.agreed = [ai]; }
       if (action === "agree") held.agreed.push(ai);
-      if (action === "welcomed") held.welcomed = true;
+      if (action === "resume") now.wait = null;
       if (action === "signIn") {
+        const byProgram = value === "program";
+        event.sender.send("ai-event", { ai, page: true, site: "accounts.x.ai" });
         event.sender.send("ai-event", { ai, code: "WXYZ-1234" });
-        const result = now.signIn as { ok: boolean };
         await new Promise((done) => setTimeout(done, 1500));
-        if (result.ok) now.signedIn.push(ai);
+        const result = byProgram ? { ok: true } : now.signIn;
+        if (result.ok) {
+          now.signedIn.push(ai);
+          now.program = byProgram;
+        }
         return result;
       }
       if (action === "wish") return now.wish;
@@ -192,38 +198,48 @@ async function scripted(app: ElectronApplication, page: Page, profile: string, s
   await page.reload();
   await page.getByRole("heading", { name: say("setup.title") }).waitFor();
 }
+const sent = (app: ElectronApplication) => app.evaluate(() => (globalThis as unknown as { asked: string[] }).asked);
+const settingsAi = async (page: Page) => {
+  await press(page, say("top.settings"));
+  await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
+};
 
-test("a sign-in shows the code, a failure has its own words, and Google's note comes before the first CV", { timeout: 90_000 }, async () => {
+test("a sign-in shows the page and the code, a failure has its own words, and Google's note comes before the first CV", { timeout: 90_000 }, async () => {
   const profile = folder();
   const { app, page } = await open(profile);
   try {
     await scripted(app, page, profile, { signedIn: [], signIn: { ok: false, trouble: "offline" } });
     await press(card(page, "Grok"), say("setup.signIn", { name: "Grok" }));
-    await card(page, "Grok").getByText(say("setup.code", { code: "WXYZ-1234" })).waitFor();
+    await card(page, "Grok").getByText(say("setup.code", { site: "accounts.x.ai" })).waitFor();
+    await card(page, "Grok").getByText("WXYZ-1234", { exact: true }).waitFor();
+    for (const key of ["setup.openPage", "setup.copyAddress", "setup.copyCode"] as const) await press(card(page, "Grok"), say(key));
     await shot(page, "signing-in");
     await card(page, "Grok").getByRole("alert").getByText(say("trouble.offline")).waitFor();
+    await card(page, "Grok").getByRole("button", { name: say("setup.newCode"), exact: true }).waitFor();
     await shot(page, "sign-in-failed");
+    for (const action of ["openPage", "copyAddress", "copyCode"]) assert.ok((await sent(app)).some((line) => line.startsWith(action)), action);
 
-    // Nobody can read Grok's plan; a reading that failed for another says only that.
-    await scripted(app, page, profile, { signedIn: [], signIn: { ok: true } });
+    // An account that xAI refuses is offered Grok Build, which shows nobody what is left.
+    await scripted(app, page, profile, { signedIn: [], signIn: { ok: false, trouble: "refused" } });
     await press(card(page, "Grok"), say("setup.signIn", { name: "Grok" }));
+    await press(card(page, "Grok"), say("setup.useProgram"));
     await pass(page);
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
-    await press(page, say("top.settings"));
-    await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
+    await settingsAi(page);
     await card(page, "Grok").getByText(say("usage.unreadable")).waitFor();
     await press(page, say("settings.done"));
 
     await scripted(app, page, profile, { signedIn: [], signIn: { ok: true } });
     await press(card(page, "Google"), say("setup.signIn", { name: "Google" }));
     await page.getByRole("heading", { name: say("setup.confirmTitle", { company: "Google" }) }).waitFor();
-    await page.getByText(say("setup.confirmGoogle")).waitFor();
+    for (const key of ["setup.googleRuns", "setup.googleAllowed", "setup.confirmGoogle"] as const) await page.getByText(say(key)).waitFor();
     await shot(page, "google-note");
-    await press(page, say("setup.use", { name: "Google" }));
+    // Nothing starts until the person has seen that screen.
+    assert.ok(!(await sent(app)).includes("signIn google"));
+    await press(page, say("setup.signIn", { name: "Google" }));
     await pass(page);
     await page.locator('[data-act="view:ai"][aria-pressed="true"]').waitFor();
-    await press(page, say("top.settings"));
-    await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
+    await settingsAi(page);
     await card(page, "Google").getByText(say("usage.notRead")).waitFor();
     assert.equal(await page.getByText(say("usage.unreadable")).count(), 0);
   } finally {
@@ -231,36 +247,44 @@ test("a sign-in shows the code, a failure has its own words, and Google's note c
   }
 });
 
-test("ChatGPT shows OpenAI's words, and a reached limit keeps the typed words", { timeout: 90_000 }, async () => {
+test("a connected row names the account, a wait has Try again, and a reached limit keeps the typed words", { timeout: 90_000 }, async () => {
   const profile = folder();
   const { app, page } = await open(profile);
   try {
-    await scripted(app, page, profile, { signedIn: [], signIn: { ok: true }, wish: { ok: false, trouble: "limit" } });
-    await press(card(page, "ChatGPT"), say("chatgpt.continue"));
-    const welcome = page.getByRole("dialog", { name: say("chatgpt.welcomeTitle") });
-    await welcome.getByText(say("chatgpt.welcomeText")).waitFor();
-    await shot(page, "chatgpt-welcome");
-    await press(page, say("chatgpt.gotIt"));
-    await welcome.waitFor({ state: "detached" });
+    await scripted(app, page, profile, { signedIn: [], signIn: { ok: true }, wish: { ok: false, trouble: "limit" }, wait: { resetsAt: "2027-01-02T10:00:00Z" } });
+    await press(card(page, "ChatGPT"), say("setup.useCode"));
     await pass(page);
-    await page.getByText(say("chatgpt.using")).waitFor();
-    await page.getByRole("button", { name: say("chatgpt.manage"), exact: true }).waitFor();
     // The approved wording plan: with no card waiting, the AI view says so where the card pager stands.
     await page.getByText(say("ai.noCards")).waitFor();
     await shot(page, "chatgpt-view");
+    assert.ok((await sent(app)).includes("signIn chatgpt device_code"));
+    await settingsAi(page);
+    const row = card(page, "ChatGPT");
+    await row.getByText("jana@example.org").waitFor();
+    // One sentence with the time.
+    const waits = row.getByText(say("setup.waitsUntil", { name: "ChatGPT", time: "" }).split(".")[0]!);
+    await waits.waitFor();
+    await row.getByRole("button", { name: say("setup.signInAgain"), exact: true }).waitFor();
+    await row.getByRole("button", { name: say("setup.signOut"), exact: true }).waitFor();
+    await shot(page, "connected");
+    await press(row, say("setup.tryAgain"));
+    await waits.waitFor({ state: "detached" });
 
-    await press(page, say("top.settings"));
-    await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.ai"));
-    await card(page, "ChatGPT").getByText(say("chatgpt.using")).waitFor();
-    assert.equal(await page.getByText(say("usage.unreadable")).count() + await page.getByText(say("usage.notRead")).count(), 0);
-    await shot(page, "chatgpt-settings");
     await press(page.getByRole("navigation", { name: say("settings.title") }), say("settings.look"));
     const box = page.getByRole("textbox", { name: say("look.wish") });
     await box.fill("a calm harbour at dusk");
     await box.press("Enter");
-    await page.getByText(say("chatgpt.limit"), { exact: false }).waitFor();
+    await page.getByText(say("trouble.limit", { name: "ChatGPT" }), { exact: false }).waitFor();
     assert.equal(await box.inputValue(), "a calm harbour at dusk");
-    await shot(page, "chatgpt-limit");
+    await shot(page, "limit");
+
+    // A sign-out that left plyst's Claude Code signed in says so and can be tried again.
+    await scripted(app, page, profile, { signedIn: ["claude", "chatgpt"], off: ["claude"], signIn: { ok: true }, wait: { resetsAt: "2027-01-02T10:00:00Z" } });
+    // A waiting AI that is not the one in use keeps one filled button, its Try again.
+    await card(page, "ChatGPT").getByRole("button", { name: say("setup.tryAgain"), exact: true }).waitFor();
+    assert.equal(await card(page, "ChatGPT").locator("button.fill").count(), 1);
+    await card(page, "Claude").getByText(say("setup.stillSignedIn", { program: "Claude Code" })).waitFor();
+    await card(page, "Claude").getByRole("button", { name: say("setup.signOut"), exact: true }).waitFor();
   } finally {
     await app.close();
   }

@@ -72,7 +72,7 @@ function measure(): void {
     ref: radius / 0.17596,
     clear: !wanted!.dark,
     // A planet's name hides where words lie on top of it.
-    avoid: [...view.querySelectorAll(".panel, .turn, .box, .pager .text, .plate, :scope > .plan")].map((words) => {
+    avoid: [...view.querySelectorAll(".panel, .turn, .box, .pager .text, .plate")].map((words) => {
       const r = words.getBoundingClientRect();
       return { left: r.left - all.left, right: r.right - all.left, top: r.top - all.top, bottom: r.bottom - all.top };
     }),

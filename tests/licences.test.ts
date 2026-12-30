@@ -1,11 +1,10 @@
-// Intent (the ask for plyst's first build): "a build fails when a dependency has no open
-// licence or one that does not fit, the Claude Agent SDK and OpenAI's DevKit included."
+// Intent: The approved plan's narrow Claude SDK exception must not open the licence check to other closed or noncommercial packages.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { problems } from "../scripts/check-licences.ts";
 
 // Licence fields as the npm registry and the DevKit's own repository state them, read in December 2026.
-const lock = (entries: Record<string, { license?: string; link?: boolean }>) => ({
+const lock = (entries: Record<string, { license?: string; link?: boolean; optional?: boolean; version?: string }>) => ({
   packages: { "": { license: "AGPL-3.0-only" }, ...entries },
 });
 
@@ -19,16 +18,12 @@ test("open licences that fit pass", () => {
   })), []);
 });
 
-test("the Claude Agent SDK and the DevKit are refused", () => {
+test("only the pinned Claude SDK and its pruned binary are excepted; the DevKit stays refused", () => {
   assert.deepEqual(problems(lock({
-    "node_modules/@anthropic-ai/claude-agent-sdk": { license: "SEE LICENSE IN README.md" },
-    "node_modules/@anthropic-ai/claude-agent-sdk-win32-x64": { license: "SEE LICENSE IN README.md" },
+    "node_modules/@anthropic-ai/claude-agent-sdk": { version: "0.3.234", license: "SEE LICENSE IN README.md" },
+    "node_modules/@anthropic-ai/claude-agent-sdk-win32-x64": { version: "0.3.234", license: "SEE LICENSE IN LICENSE.md", optional: true },
     "node_modules/@siwc/local": {},
-  })), [
-    "@anthropic-ai/claude-agent-sdk: not allowed in plyst",
-    "@anthropic-ai/claude-agent-sdk-win32-x64: not allowed in plyst",
-    "@siwc/local: not allowed in plyst",
-  ]);
+  })), ["@siwc/local: not allowed in plyst"]);
 });
 
 test("a missing, closed or noncommercial licence is refused", () => {

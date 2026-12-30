@@ -14,11 +14,23 @@ const FITTING = new Set([
   "(MIT OR CC0-1.0)", "(WTFPL OR MIT)", "WTFPL OR ISC",
 ]);
 
-// Refused by name, whatever licence they declare: the Claude Agent SDK is closed source
-// and OpenAI's Sign in with ChatGPT DevKit is licensed for noncommercial use only.
-const REFUSED = [/^@anthropic-ai\/claude-agent-sdk/, /^@siwc\//];
+// The 0.3.234 SDK exception is recorded in NOTICE; its optional bundled clients are pruned on install.
+const CLAUDE_SDK_VERSION = "0.3.234";
+const CLAUDE_SDK_BINARIES = new Set([
+  "@anthropic-ai/claude-agent-sdk-linux-x64",
+  "@anthropic-ai/claude-agent-sdk-linux-arm64",
+  "@anthropic-ai/claude-agent-sdk-linux-x64-musl",
+  "@anthropic-ai/claude-agent-sdk-linux-arm64-musl",
+  "@anthropic-ai/claude-agent-sdk-darwin-x64",
+  "@anthropic-ai/claude-agent-sdk-darwin-arm64",
+  "@anthropic-ai/claude-agent-sdk-win32-x64",
+  "@anthropic-ai/claude-agent-sdk-win32-arm64",
+]);
 
-type Entry = { name?: string; license?: unknown; link?: boolean };
+// Refused by name, whatever licence they declare: OpenAI's DevKit is licensed for noncommercial use only.
+const REFUSED = [/^@siwc\//];
+
+type Entry = { name?: string; license?: unknown; link?: boolean; optional?: boolean; version?: string };
 
 export function problems(lock: { packages: Record<string, Entry> }): string[] {
   const found: string[] = [];
@@ -26,6 +38,8 @@ export function problems(lock: { packages: Record<string, Entry> }): string[] {
     // "" is plyst itself; a link's target has its own entry.
     if (path === "" || entry.link) continue;
     const name = entry.name ?? path.slice(path.lastIndexOf("node_modules/") + "node_modules/".length);
+    if (name === "@anthropic-ai/claude-agent-sdk" && entry.version === CLAUDE_SDK_VERSION) continue;
+    if (CLAUDE_SDK_BINARIES.has(name) && entry.version === CLAUDE_SDK_VERSION && entry.optional === true) continue;
     if (REFUSED.some((pattern) => pattern.test(name))) found.push(`${name}: not allowed in plyst`);
     else if (typeof entry.license !== "string") found.push(`${name}: declares no licence`);
     else if (!FITTING.has(entry.license)) found.push(`${name}: licence "${entry.license}" is not on the allowed list`);

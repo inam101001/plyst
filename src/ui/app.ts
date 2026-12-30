@@ -10,7 +10,7 @@ import { LANGUAGES, words } from "../shared/i18n/index.ts";
 import { resolveLanguage, textDirection } from "../shared/languages.ts";
 import type { Settings } from "../shared/settings.ts";
 import { colours, type Dial, type ReadyId } from "../shared/theme.ts";
-import { aiPage, aiSetup, chosenAi, troubleText, welcome, type Ai } from "./ai-setup.ts";
+import { aiPage, aiSetup, chosenAi, troubleText, type Ai } from "./ai-setup.ts";
 import { aiBar, aiView, cardPlace, helperName, helperState, type AiState } from "./ai-view.ts";
 import { dashboard, dashboardBar } from "./dashboard.ts";
 import { backupsScreen } from "./backups.ts";
@@ -280,7 +280,7 @@ function render(): void {
     : "";
   // The wish box says why in the AI's own words for it, such as a limit reached.
   const chosen = setup.main();
-  const why = page === "look" && look.wish === "failed" && chosen && look.why ? troubleText(d.t, chosen, look.why as Trouble, setup.plan()) : "";
+  const why = page === "look" && look.wish === "failed" && chosen && look.why ? troubleText(d.t, chosen, look.why as Trouble) : "";
   const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), page === "ai" ? aiPage(d, setup) : page === "profile" ? profile.page(d, setup) : "", exported)
     : choosing ? profile.firstRun(d, setup, tag, permitCountries(), searchReady())
     : view === "ai" ? aiView(d, ai)
@@ -298,13 +298,10 @@ function render(): void {
   const undo = last && !page && !choosing && view === "dash"
     ? `<div class="trying" role="status"><span>${esc(d.t("job.deleted", { name: last.name }))}</span>${button(`unbin:${last.id}`, esc(d.t("look.undo")), "outline")}${button("keep-deleted", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
-  const greet = setup.welcome();
-  const off = greet ? "inert" : "";
-  document.body.innerHTML = `<header class="bar" ${off}>${choosing ? "" : toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}${failed}${undo}<main class="${page || choosing ? "in-settings" : `view-${view}`}" ${off}>${main}</main>${greet ? welcome(d) : ""}`;
+  document.body.innerHTML = `<header class="bar">${choosing ? "" : toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}${failed}${undo}<main class="${page || choosing ? "in-settings" : `view-${view}`}">${main}</main>`;
   if (why) {
     const line = document.querySelector(".wish .answer");
     if (line) line.textContent = `${why} ${d.t("look.wishFailed")}`;
-    if (look.why === "limit" && setup.plan()) line?.insertAdjacentHTML("afterend", button("ai:usage", esc(d.t("chatgpt.manage")), "fill"));
   }
   const header = document.querySelector(".bar")!;
   // Measured against the padding, which is the window buttons' room; scrollWidth does not count it.
@@ -360,7 +357,6 @@ function render(): void {
     if (focused!.isConnected) focused!.focus({ preventScroll: true });
     else backups.focus(focused!.dataset.key);
   }
-  if (greet) document.querySelector<HTMLElement>(".welcome button")?.focus();
   sun.show({
     // The sun wakes to greet a new person. Planets fly out only with an AI.
     helpers: model.ai ? model.helpers : [],

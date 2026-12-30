@@ -61,7 +61,9 @@ test("the code the person pastes reaches the company's sign-in, and a new sign-i
   assert.equal((await second).ok, true);
   assert.deepEqual(received, ["the-code"]);
   assert.deepEqual(opened, ["https://claude.ai/oauth/authorize", "https://claude.ai/oauth/authorize"]);
-  assert.deepEqual(events, [{ paste: true }, { paste: true }]);
+  // The window learns which site is open, never its whole address.
+  const page = { page: true, site: "claude.ai" };
+  assert.deepEqual(events, [page, { paste: true }, page, { paste: true }]);
 });
 
 test("a paid key is not readable on disk, and the choice is there after a restart", async () => {
@@ -147,10 +149,9 @@ test("a key entered after a sign-out, or taking the AI back, lets it be used aga
 test("what the person chose about questions and notes survives a sign-out and a restart", async () => {
   const { parts: given } = parts();
   const host = new AiHost(given, connectors({}));
-  assert.deepEqual(host.preferences(), { askSecond: true, welcomed: false });
+  assert.deepEqual(host.preferences(), { askSecond: true });
   host.prefer({ askSecond: false });
-  host.prefer({ welcomed: true });
   host.choose("grok");
   await host.signOut("grok");
-  assert.deepEqual(new AiHost(given, connectors({})).preferences(), { askSecond: false, welcomed: true });
+  assert.deepEqual(new AiHost(given, connectors({})).preferences(), { askSecond: false });
 });

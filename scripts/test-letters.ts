@@ -6,7 +6,8 @@
 // certificate a fact names does not count, unless the fact shows the studies still go on.
 // It spends the plan of whoever runs it: one write per person and AI.
 //   npx electron scripts/test-letters.ts --out <folder> --ai claude,google [--only 1,2]
-// The AIs are the ones plyst is signed in to in --user-data-dir, or a company's program on this computer.
+// ChatGPT and Grok are the sign-ins and keys plyst keeps in --user-data-dir. Claude is the one in plyst's own
+// Claude Code folder, or a key kept there too. Google and Grok Build are the company's program on this computer.
 import { app, net, safeStorage, shell } from "electron";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";

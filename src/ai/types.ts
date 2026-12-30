@@ -40,10 +40,12 @@ export type State = {
   /** `null` when the program could not say. */
   signedIn: boolean | null;
   version?: string;
+  /** The signed-in account's address, where it says one. */
+  account?: string;
   /** The program's own sign-in bills each request, so there is no plan limit to read. */
   perUse?: boolean;
-  /** The program has access that plyst does not use: from a setting or an environment variable. */
-  unusable?: boolean;
+  /** Grok only: the person uses the company's own program, not the sign-in plyst holds. */
+  program?: boolean;
 };
 
 /** What a sign-in needs from the person's side. */
@@ -54,6 +56,8 @@ export type SignInSteps = {
   show(code: string): void;
   /** Waits for the code that the company's page gave the person. */
   paste(): Promise<string>;
+  /** Pi's browser or device-code choice, or the company's own program. Omitted, it is the provider's usual way. */
+  method?: "browser" | "device_code" | "program";
   signal: AbortSignal;
 };
 
@@ -66,8 +70,8 @@ export interface Connector {
   run(job: Job, signal: AbortSignal): Promise<Reply>;
   left(): Promise<Left>;
   /**
-   * Only where the sign-in is plyst's own. A company program's sign-in is the person's: they use it
-   * outside plyst too, so signing out in plyst leaves it alone.
+   * Disconnect only this connector's account store. A program's external profile stays untouched;
+   * Claude's dedicated account profile is the exception.
    */
   signOut?(): Promise<void>;
 }

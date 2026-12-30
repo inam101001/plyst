@@ -1,236 +1,309 @@
-// Intent: the ask for ChatGPT: "ChatGPT is asked directly"; "a refused sign-in gets one retry with the
-// kept client ID, then a new registration, and a clear message that ChatGPT needs a paid plan"; "the
-// ChatGPT one is encrypted". The stand-in answers as OpenAI's guide for open-source apps says, and
-// refuses the last step with the 400 invalid_grant that the test night met twice.
+// Intent: The approved choice of Codex's sign-in uses Pi's openai-codex flow, encrypted plyst credentials, strict JSON, and readable ChatGPT quota windows.
 import assert from "node:assert/strict";
-import { createCipheriv, createDecipheriv, generateKeyPairSync, randomBytes, sign } from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { createServer, get } from "node:http";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { after, before, test } from "node:test";
+import { after, before, beforeEach, test } from "node:test";
 import { ChatGpt } from "../src/ai/chatgpt.ts";
+import { PiCredentials } from "../src/ai/pi-credentials.ts";
 import { Secrets } from "../src/ai/secrets.ts";
 
-const folder = mkdtempSync(join(tmpdir(), "plyst-chatgpt-"));
-const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
-const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
-let refuse = true;
-let nonce = "";
-let at = "";
-// What the stand-in answers next, and every request it got.
-let expires = 3600;
-const PLAN = "chatgpt.tokens.use.direct email offline_access openid profile resource.invoke";
-let scope = PLAN;
-let dead = false;
-let responses: { status: number; body: string } = { status: 200, body: "" };
-const asked: { url: string; body: string }[] = [];
-const server = createServer((request, response) => {
-  const reply = (status: number, body: object) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(body));
-  if (request.url === "/discovery") return reply(200, { issuer: at, jwks_uri: `${at}/keys`, revocation_endpoint: `${at}/revoke` });
-  if (request.url === "/keys") return reply(200, { keys: [{ ...publicKey.export({ format: "jwk" }), kid: "one" }] });
-  let body = "";
-  request.on("data", (chunk) => (body += chunk)).on("end", () => {
-    asked.push({ url: request.url!, body });
-    if (request.url === "/models") return reply(200, { models: [{ slug: "made-up-hidden", visibility: "hide" }, { slug: "made-up-model", visibility: "list" }] });
-    if (request.url === "/responses") return response.writeHead(responses.status).end(responses.body);
-    if (request.url === "/revoke") return reply(200, {});
-    if (dead && body.includes("grant_type=refresh_token")) return reply(400, { error: "refresh_token_reused" });
-    if (refuse) return reply(400, { error: "invalid_grant" });
-    const signed = `${encode({ alg: "RS256", kid: "one" })}.${encode({ iss: at, aud: new URLSearchParams(body).get("client_id"), exp: Date.now() / 1000 + 600, nonce })}`;
-    reply(200, {
-      id_token: `${signed}.${sign("sha256", Buffer.from(signed), privateKey).toString("base64url")}`,
-      access_token: "made-up-access-token",
-      refresh_token: "made-up-refresh-token",
-      expires_in: expires,
-      scope,
-    });
-  });
-});
-before(async () => {
-  await new Promise<void>((listening) => server.listen(0, "127.0.0.1", listening));
-  at = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
-});
-after(() => {
-  server.close();
-  rmSync(folder, { recursive: true, force: true });
-});
-
-const key = randomBytes(32);
+const folder = mkdtempSync(join(tmpdir(), "plyst-chatgpt-pi-"));
+const secretKey = randomBytes(32);
 const cipher = {
   available: () => true,
   encrypt: (text: string) => {
     const iv = randomBytes(16);
-    const made = createCipheriv("aes-256-cbc", key, iv);
+    const made = createCipheriv("aes-256-cbc", secretKey, iv);
     return Buffer.concat([iv, made.update(text), made.final()]);
   },
   decrypt: (data: Buffer) => {
-    const made = createDecipheriv("aes-256-cbc", key, data.subarray(0, 16));
+    const made = createDecipheriv("aes-256-cbc", secretKey, data.subarray(0, 16));
     return Buffer.concat([made.update(data.subarray(16)), made.final()]).toString();
   },
 };
+const require = createRequire(import.meta.url);
+const zstdDecompress = require("node:zlib").zstdDecompressSync as ((data: Uint8Array) => Buffer) | undefined;
+const originalFetch = globalThis.fetch;
 
-// Plays the person: notes the address plyst opens and comes back to it as OpenAI's page would.
-async function press(chatGpt: ChatGpt) {
-  let asked = new URLSearchParams();
-  const result = await chatGpt.signIn({
-    signal: new AbortController().signal,
-    show: () => {},
-    paste: async () => "",
-    open: (address) => {
-      asked = new URL(address).searchParams;
-      nonce = asked.get("nonce")!;
-      const back = new URL(asked.get("redirect_uri")!);
-      back.search = String(new URLSearchParams({ code: "made-up-code", state: asked.get("state")!, ...(asked.get("client_id") === "dynamic_agent_client" ? { client_id: "oaiapp_first" } : {}) }));
-      void fetch(back);
-    },
-  });
-  return { result, asked };
+type SeenRequest = { url: URL; headers: Headers; body: string };
+let requests: SeenRequest[] = [];
+let streamStatus = 200;
+let streamBody = "";
+let usageBody: unknown = {
+  rate_limit: {
+    primary_window: { used_percent: 36, limit_window_seconds: 18_000, reset_after_seconds: 300 },
+    secondary_window: { used_percent: 42, limit_window_seconds: 604_800, reset_after_seconds: 1_800 },
+  },
+};
+let usageQueue: unknown[] = [];
+// What the renewal of a sign-in meets: an answer of the token service, or a request that never gets one.
+let renewal: { status: number; body: string } | Error | null = null;
+
+const token = (id = "fabricated-account-id") => {
+  const claim = { "https://api.openai.com/auth": { chatgpt_account_id: id } };
+  return `header.${Buffer.from(JSON.stringify(claim)).toString("base64")}.signature`;
+};
+const responseEvents = (text = '{"fit":"weak"}') => [
+  { type: "response.created", response: { id: "fabricated-response" } },
+  { type: "response.output_item.added", output_index: 0, item: { type: "message", id: "fabricated-message", role: "assistant", content: [] } },
+  { type: "response.output_text.delta", output_index: 0, content_index: 0, delta: text },
+  { type: "response.completed", response: { id: "fabricated-response", status: "completed", output: [{ type: "message", id: "fabricated-message", role: "assistant", content: [{ type: "output_text", text }] }] } },
+].map((event) => `data: ${JSON.stringify(event)}\n\n`).join("");
+
+function bodyText(body: BodyInit | null | undefined, headers: Headers): string {
+  if (typeof body === "string") return body;
+  if (body instanceof URLSearchParams) return body.toString();
+  if (body instanceof Uint8Array) {
+    const bytes = Buffer.from(body);
+    const decoded = headers.get("content-encoding") === "zstd" && zstdDecompress ? zstdDecompress(bytes) : bytes;
+    return decoded.toString("utf8");
+  }
+  return "";
 }
 
-test("a refused sign-in keeps its client ID for one more press, then registers anew", async () => {
-  const secrets = new Secrets(join(folder, "secrets.json"), cipher);
-  const chatGpt = new ChatGpt(secrets, () => null, { auth: at, discovery: `${at}/discovery`, api: at });
+const fakeFetch: typeof fetch = async (input, init) => {
+  const url = new URL(input instanceof Request ? input.url : String(input));
+  const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
+  const body = bodyText(init?.body, headers);
+  requests.push({ url, headers, body });
 
-  const first = await press(chatGpt);
-  const second = await press(chatGpt);
-  const third = await press(chatGpt);
-  for (const { result } of [first, second, third]) assert.equal(result.ok === false && result.trouble, "refused");
-  assert.deepEqual([first, second, third].map(({ asked }) => asked.get("client_id")), ["dynamic_agent_client", "oaiapp_first", "dynamic_agent_client"]);
-  // Fresh secret values for every press, and the same computer each time.
-  for (const name of ["state", "nonce", "code_challenge"]) assert.equal(new Set([first, second, third].map(({ asked }) => asked.get(name))).size, 3, name);
-  assert.equal(new Set([first, second, third].map(({ asked }) => asked.get("ext_agent_host_id"))).size, 1);
-  assert.equal((await chatGpt.state()).signedIn, false);
-
-  refuse = false;
-  assert.deepEqual((await press(chatGpt)).result, { ok: true });
-  assert.equal((await chatGpt.state()).signedIn, true);
-  const stored = readFileSync(join(folder, "secrets.json"), "utf8");
-  for (const secret of ["made-up-access-token", "made-up-refresh-token"]) {
-    assert.ok(!stored.includes(secret) && !stored.includes(Buffer.from(secret).toString("base64")), "a token is readable on disk");
+  if (url.hostname === "auth.openai.com" && url.pathname.endsWith("/api/accounts/deviceauth/usercode")) {
+    return new Response(JSON.stringify({ device_auth_id: "fabricated-device-id", user_code: "ABCD-EFGH", interval: 0 }), { status: 200 });
   }
-});
-
-const job = { kind: "judge" as const, system: "Judge one ad.", input: "<ad>Data analyst in Berlin</ad>", schema: { type: "object" } };
-const events = (...all: object[]) => all.map((event) => `event: x\ndata: ${JSON.stringify(event)}\n\n`).join("");
-const signedIn = (name: string) => {
-  const secrets = new Secrets(join(folder, name), cipher);
-  return { secrets, chatGpt: new ChatGpt(secrets, () => null, { auth: at, discovery: `${at}/discovery`, api: at }) };
-};
-const trouble = async (chatGpt: ChatGpt) => {
-  const reply = await chatGpt.run(job, new AbortController().signal);
-  return reply.ok ? "ok" : reply.trouble;
+  if (url.hostname === "auth.openai.com" && url.pathname.endsWith("/api/accounts/deviceauth/token")) {
+    return new Response(JSON.stringify({ authorization_code: "fabricated-device-auth-code", code_verifier: "fabricated-verifier" }), { status: 200 });
+  }
+  if (url.hostname === "auth.openai.com" && url.pathname.endsWith("/oauth/token")) {
+    if (renewal instanceof Error) throw renewal;
+    if (renewal) return new Response(renewal.body, { status: renewal.status, headers: { "content-type": "application/json" } });
+    return new Response(JSON.stringify({ access_token: token(), refresh_token: "fabricated-refresh-token", expires_in: 3_600 }), { status: 200 });
+  }
+  if ((url.hostname === "chatgpt.com" && url.pathname.endsWith("/codex/responses")) ||
+      (url.hostname === "api.openai.com" && url.pathname.endsWith("/responses"))) {
+    return new Response(streamBody, { status: streamStatus, headers: { "content-type": "text/event-stream" } });
+  }
+  if (url.hostname === "chatgpt.com" && url.pathname.endsWith("/wham/usage")) {
+    const next = usageQueue.length ? usageQueue.shift() : usageBody;
+    return new Response(JSON.stringify(next), { status: 200, headers: { "content-type": "application/json" } });
+  }
+  return new Response("Unexpected request in fabricated-account test.", { status: 404 });
 };
 
-// The error names are those of OpenAI's guide for open-source apps, "Errors and recovery".
-test("a ChatGPT job streams its answer, and each refusal gets its own name", async () => {
-  refuse = false;
-  const { chatGpt } = signedIn("job.json");
-  await press(chatGpt);
-  responses = { status: 200, body: events({ type: "response.output_text.delta", delta: '{"fit":' }, { type: "response.output_text.delta", delta: '"weak"}' }, { type: "response.completed" }) };
-  const reply = await chatGpt.run(job, new AbortController().signal);
-  assert.deepEqual(reply.ok && reply.data, { fit: "weak" });
-  const sent = JSON.parse(asked.findLast((request) => request.url === "/responses")!.body);
-  assert.deepEqual([sent.model, sent.store, sent.stream, sent.text.format.strict], ["made-up-model", false, true, true]);
-
-  for (const [name, status, code] of [
-    ["limit", 429, "subscription_sharing_usage_limit_exceeded"],
-    ["limit", 429, "insufficient_quota"],
-    ["busy", 429, "rate_limit_exceeded"],
-    ["refused", 403, "subscription_sharing_user_not_eligible"],
-    ["busy", 503, "subscription_sharing_usage_unavailable"],
-  ] as const) {
-    responses = { status, body: JSON.stringify({ error: { code } }) };
-    assert.equal(await trouble(chatGpt), name, code);
-  }
-  responses = { status: 200, body: events({ type: "response.failed", response: { error: { code: "subscription_sharing_usage_limit_exceeded" } } }) };
-  assert.equal(await trouble(chatGpt), "limit");
-});
-
-test("jobs at the same moment refresh the sign-in once, and the registration outlasts it", async () => {
-  refuse = false;
-  expires = 0;
-  const { chatGpt } = signedIn("refresh.json");
-  await press(chatGpt);
-  responses = { status: 200, body: events({ type: "response.output_text.delta", delta: "{}" }, { type: "response.completed" }) };
-  asked.length = 0;
-  assert.deepEqual(await Promise.all([trouble(chatGpt), trouble(chatGpt)]), ["ok", "ok"]);
-  assert.equal(asked.filter((request) => request.body.includes("grant_type=refresh_token")).length, 1);
-
-  dead = true;
-  assert.deepEqual(await Promise.all([trouble(chatGpt), trouble(chatGpt)]), ["signed-out", "signed-out"]);
-  assert.equal((await chatGpt.state()).signedIn, false);
-  dead = false;
-  expires = 3600;
-  await chatGpt.signOut();
-  assert.equal((await press(chatGpt)).asked.get("client_id"), "oaiapp_first");
-});
-
-// Plays a page that does not finish the sign-in: it comes back with the given words instead of a code.
-async function pressAndGet(chatGpt: ChatGpt, words: Record<string, string>) {
-  let asked = new URLSearchParams();
-  const result = await chatGpt.signIn({
-    signal: new AbortController().signal,
-    show: () => {},
-    paste: async () => "",
-    open: (address) => {
-      asked = new URL(address).searchParams;
-      const back = new URL(asked.get("redirect_uri")!);
-      back.search = String(new URLSearchParams({ state: asked.get("state")!, ...words }));
-      void fetch(back);
+before(() => { globalThis.fetch = fakeFetch; });
+beforeEach(() => {
+  requests = [];
+  usageQueue = [];
+  streamStatus = 200;
+  renewal = null;
+  streamBody = responseEvents();
+  usageBody = {
+    rate_limit: {
+      primary_window: { used_percent: 36, limit_window_seconds: 18_000, reset_after_seconds: 300 },
+      secondary_window: { used_percent: 42, limit_window_seconds: 604_800, reset_after_seconds: 1_800 },
     },
-  });
-  return { result, asked };
+  };
+});
+after(() => {
+  globalThis.fetch = originalFetch;
+  rmSync(folder, { recursive: true, force: true });
+});
+
+function client(name: string, withKey = false) {
+  const secrets = new Secrets(join(folder, `${name}.json`), cipher);
+  if (withKey) secrets.set("key-chatgpt", "fabricated-saved-api-key");
+  const chatgpt = new ChatGpt(secrets, () => secrets.get("key-chatgpt"));
+  return { secrets, chatgpt };
 }
 
-test("a registration that gets nowhere is dropped, and one whose plan is not allowed is kept", async () => {
-  refuse = false;
-  const { chatGpt } = signedIn("account.json");
-  const used = async () => (await press(chatGpt)).asked.get("client_id");
-  const failures: Record<string, string>[] = [{ error: "access_denied" }, { code: "made-up-code", client_id: "oaiapp_other" }];
-  for (const words of failures) {
-    await press(chatGpt);
-    assert.equal((await pressAndGet(chatGpt, words)).asked.get("client_id"), "oaiapp_first");
-    assert.equal(await used(), "dynamic_agent_client");
-  }
+async function saveCodex(secrets: Secrets, expires = Date.now() + 3_600_000) {
+  const store = new PiCredentials(secrets);
+  await store.modify("openai-codex", async () => ({
+    type: "oauth",
+    access: token(),
+    refresh: "fabricated-refresh-token",
+    expires,
+    accountId: "fabricated-account-id",
+  }));
+}
 
-  const without = signedIn("no-plan.json").chatGpt;
-  scope = "openid";
-  assert.equal((await press(without)).result.ok, false);
-  scope = PLAN;
-  assert.equal((await press(without)).asked.get("client_id"), "oaiapp_first");
-});
+const job = {
+  kind: "judge" as const,
+  system: "Judge one invented ad.",
+  input: "<ad>Fabricated analyst role</ad>",
+  schema: { type: "object", properties: { fit: { enum: ["weak"] } }, required: ["fit"], additionalProperties: false },
+};
 
-test("a stray request to the sign-in's address is turned away", async () => {
-  refuse = false;
-  const { chatGpt } = signedIn("stray.json");
-  let stray = 0;
-  const result = await chatGpt.signIn({
+test("Pi browser sign-in uses plyst as originator and encrypts the fabricated Codex credential", async () => {
+  const { secrets, chatgpt } = client("browser-sign-in");
+  let address = "";
+  const result = await chatgpt.signIn({
+    method: "browser",
     signal: new AbortController().signal,
-    show: () => {},
-    paste: async () => "",
-    open: (address) => {
-      const asked = new URL(address).searchParams;
-      nonce = asked.get("nonce")!;
-      const back = new URL(asked.get("redirect_uri")!);
-      void new Promise<number>((done) => get({ host: back.hostname, port: back.port, path: "//" }, (answer) => done(answer.statusCode!))).then((status) => {
-        stray = status;
-        back.search = String(new URLSearchParams({ code: "made-up-code", state: asked.get("state")!, client_id: "oaiapp_first" }));
-        void fetch(back);
-      });
-    },
+    open: (url) => { address = url; },
+    show: () => assert.fail("browser sign-in should not show a device code"),
+    paste: async () => "fabricated-authorization-code",
   });
-  assert.equal(stray, 404);
+  const authorization = new URL(address);
+  assert.equal(authorization.hostname, "auth.openai.com");
+  assert.equal(authorization.searchParams.get("originator"), "plyst");
   assert.deepEqual(result, { ok: true });
+  assert.equal((await chatgpt.state()).signedIn, true);
+  assert.ok(requests.some((request) => request.url.pathname.endsWith("/oauth/token") && request.body.includes("fabricated-authorization-code")));
+  const stored = readFileSync(join(folder, "browser-sign-in.json"), "utf8");
+  for (const secret of [token(), "fabricated-refresh-token", "fabricated-account-id"]) {
+    assert.ok(!stored.includes(secret) && !stored.includes(Buffer.from(secret).toString("base64")), "a fabricated credential is readable on disk");
+  }
 });
 
-test("a sign-in that cannot be saved ends in a failure, not an exception", async () => {
-  const chatGpt = new ChatGpt(new Secrets(join(folder, "cannot.json"), { ...cipher, available: () => false }), () => null, { auth: at, discovery: `${at}/discovery`, api: at });
-  const { result } = await press(chatGpt);
-  assert.equal(result.ok, false);
+test("Pi device-code sign-in shows and opens the returned code page", async () => {
+  const { chatgpt } = client("device-sign-in");
+  let shown = "";
+  let opened = "";
+  const result = await chatgpt.signIn({
+    method: "device_code",
+    signal: new AbortController().signal,
+    open: (url) => { opened = url; },
+    show: (code) => { shown = code; },
+    paste: async () => { throw new Error("device-code flow must not ask for a pasted code"); },
+  });
+  assert.deepEqual(result, { ok: true });
+  assert.equal(shown, "ABCD-EFGH");
+  assert.equal(opened, "https://auth.openai.com/codex/device");
+  assert.ok(requests.some((request) => request.url.pathname.endsWith("/api/accounts/deviceauth/usercode")));
+  assert.ok(requests.some((request) => request.url.pathname.endsWith("/api/accounts/deviceauth/token")));
+  assert.ok(requests.some((request) => request.url.pathname.endsWith("/oauth/token")));
 });
 
-test("without encryption nothing is saved", () => {
-  const secrets = new Secrets(join(folder, "none.json"), { ...cipher, available: () => false });
-  assert.throws(() => secrets.set("chatgpt", "made-up"), /cannot encrypt/);
+test("Codex requests use plyst identity, strict JSON, no storage, and the same model and thinking level", async () => {
+  const { secrets, chatgpt } = client("codex-run");
+  await saveCodex(secrets);
+  const reply = await chatgpt.run(job, new AbortController().signal);
+  assert.deepEqual(reply.ok && reply.data, { fit: "weak" });
+  const sent = requests.find((request) => request.url.hostname === "chatgpt.com" && request.url.pathname.endsWith("/codex/responses"));
+  assert.ok(sent);
+  const payload = JSON.parse(sent.body);
+  assert.equal(payload.model, "gpt-6.1-sol");
+  assert.equal(payload.reasoning.effort, "medium");
+  assert.equal(payload.store, false);
+  assert.deepEqual(payload.text.format, { type: "json_schema", name: "judge", strict: true, schema: job.schema });
+  assert.equal(sent.headers.get("user-agent"), "plyst");
+  assert.equal(sent.headers.get("chatgpt-account-id"), "fabricated-account-id");
+  assert.equal(sent.headers.get("authorization"), `Bearer ${token()}`);
+});
+
+test("ChatGPT reads five-hour and weekly counters and never fills a missing number with zero", async () => {
+  const { secrets, chatgpt } = client("usage");
+  await saveCodex(secrets);
+  const full = await chatgpt.left();
+  assert.deepEqual(full?.map(({ name, usedPercent }) => [name, usedPercent]), [["five-hours", 36], ["week", 42]]);
+  const usageRequest = requests.find((request) => request.url.pathname.endsWith("/wham/usage"));
+  assert.ok(usageRequest);
+  assert.equal(usageRequest.headers.get("authorization"), `Bearer ${token()}`);
+  assert.equal(usageRequest.headers.get("chatgpt-account-id"), "fabricated-account-id");
+  assert.equal(usageRequest.headers.get("user-agent"), "plyst");
+
+  usageBody = { rate_limit: { primary_window: { limit_window_seconds: 18_000 }, secondary_window: { used_percent: 67, limit_window_seconds: 604_800 } } };
+  assert.deepEqual(await chatgpt.left(), [{ name: "week", usedPercent: 67 }]);
+  usageBody = {};
+  assert.equal(await chatgpt.left(), null);
+});
+
+test("a saved ChatGPT key is used while an environment key is ignored", async () => {
+  const prior = process.env.OPENAI_API_KEY;
+  process.env.OPENAI_API_KEY = "fabricated-environment-key";
+  try {
+    const withoutSavedKey = client("environment-only");
+    const refused = await withoutSavedKey.chatgpt.run(job, new AbortController().signal);
+    assert.equal(refused.ok ? "ok" : refused.trouble, "signed-out");
+    assert.equal(requests.some((request) => request.url.hostname === "api.openai.com"), false);
+
+    requests = [];
+    const saved = client("saved-key", true);
+    const reply = await saved.chatgpt.run(job, new AbortController().signal);
+    assert.deepEqual(reply.ok && reply.data, { fit: "weak" });
+    const sent = requests.find((request) => request.url.hostname === "api.openai.com" && request.url.pathname.endsWith("/responses"));
+    assert.ok(sent);
+    assert.equal(sent.headers.get("authorization"), "Bearer fabricated-saved-api-key");
+    assert.notEqual(sent.headers.get("authorization"), "Bearer fabricated-environment-key");
+  } finally {
+    if (prior === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = prior;
+  }
+});
+
+test("a Codex usage-limit response carries the service's reset reading", async () => {
+  const { secrets, chatgpt } = client("limit");
+  await saveCodex(secrets);
+  streamStatus = 429;
+  streamBody = JSON.stringify({ error: { code: "FreeUsageLimitError", message: "Monthly usage limit reached" } });
+  usageQueue = [
+    { rate_limit: { primary_window: { used_percent: 68, limit_window_seconds: 18_000, reset_after_seconds: 600 } } },
+    { rate_limit: { primary_window: { used_percent: 100, limit_window_seconds: 18_000, reset_after_seconds: 600 } } },
+  ];
+  const before = Date.now();
+  const reply = await chatgpt.run(job, new AbortController().signal);
+  assert.equal(reply.ok ? "ok" : reply.trouble, "limit");
+  assert.ok(!reply.ok && reply.resetsAt);
+  assert.ok(Date.parse(reply.resetsAt!) >= before + 600_000);
+  assert.ok(Date.parse(reply.resetsAt!) <= Date.now() + 600_000);
+});
+
+// Bug: Pi's words for a failed request leave the status out, so each of these was "unknown".
+test("ChatGPT's status names a refused request, whatever words come with it", async () => {
+  const { secrets, chatgpt } = client("statuses");
+  await saveCodex(secrets);
+  streamBody = JSON.stringify({ error: { message: "Something on our side went differently." } });
+  for (const [status, trouble] of [[401, "signed-out"], [403, "refused"], [500, "busy"], [503, "busy"]] as const) {
+    streamStatus = status;
+    const reply = await chatgpt.run(job, new AbortController().signal);
+    assert.equal(reply.ok ? "ok" : reply.trouble, trouble, String(status));
+  }
+});
+
+// Bug: a short burst's 429 was kept as a reached limit, which stops the AI for hours.
+test("a 429 is a reached limit only when the reading is full or cannot be read", async () => {
+  const { secrets, chatgpt } = client("burst");
+  await saveCodex(secrets);
+  streamStatus = 429;
+  streamBody = JSON.stringify({ error: { code: "rate_limit_exceeded", message: "Slow down." } });
+  const roomLeft = await chatgpt.run(job, new AbortController().signal);
+  assert.equal(roomLeft.ok ? "ok" : roomLeft.trouble, "busy");
+  usageBody = {};
+  const unread = await chatgpt.run(job, new AbortController().signal);
+  assert.equal(unread.ok ? "ok" : unread.trouble, "limit");
+});
+
+// Intent: a new sign-in is asked for only on proof that the old one ended.
+test("a renewal that fails ends the sign-in only when the company refuses it", async () => {
+  const { secrets, chatgpt } = client("renewal");
+  const cases = [
+    [{ status: 400, body: JSON.stringify({ error: "invalid_grant" }) }, "signed-out"],
+    [{ status: 401, body: JSON.stringify({ error: { code: "refresh_token_expired" } }) }, "signed-out"],
+    [{ status: 503, body: "Service Unavailable" }, "busy"],
+    [{ status: 429, body: "Too Many Requests" }, "busy"],
+    [new DOMException("The operation was aborted due to timeout", "TimeoutError"), "no-answer"],
+    [new TypeError("fetch failed"), "offline"],
+  ] as const;
+  for (const [answer, trouble] of cases) {
+    await saveCodex(secrets, Date.now() - 1_000);
+    renewal = answer;
+    const reply = await chatgpt.run(job, new AbortController().signal);
+    assert.equal(reply.ok ? "ok" : reply.trouble, trouble, "status" in answer ? String(answer.status) : answer.name);
+  }
+  assert.equal(requests.some((request) => request.url.pathname.endsWith("/codex/responses")), false);
+});
+
+test("disconnect removes only the Codex credential and does not call a provider", async () => {
+  const { secrets, chatgpt } = client("disconnect", true);
+  await saveCodex(secrets);
+  secrets.set("chatgpt", "fabricated-legacy-token");
+  requests = [];
+  await chatgpt.signOut();
+  assert.equal((await new PiCredentials(secrets).read("openai-codex")), undefined);
+  assert.equal(secrets.get("key-chatgpt"), "fabricated-saved-api-key");
+  assert.equal(secrets.get("chatgpt"), null);
+  assert.equal(requests.length, 0);
 });
