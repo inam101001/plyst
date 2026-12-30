@@ -83,6 +83,9 @@ export type Model = {
   working?: string;
 };
 
+/** An application ended today, so no screen says anything for fun. */
+export const endedToday = (jobs: Job[]): boolean => jobs.some((job) => job.group === "done" && job.done?.no);
+
 // The helpers are plyst's own; an AI connected in plyst hands over none of its own.
 export const EMPTY: Model = {
   ai: null, jobs: [], cards: [], activity: [],

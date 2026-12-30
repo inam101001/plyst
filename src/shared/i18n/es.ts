@@ -666,6 +666,7 @@ export const es: Catalogue = {
   "chat.title": "Conversación",
   "chat.close": "Cerrar",
   "chat.empty": "Aún no hay mensajes. Saluda al sol.",
+  "chat.emptyPlain": "Aún no hay mensajes.",
   "chat.write": "Escribir un mensaje",
   "chat.working": "En curso",
   "chat.stop": "Detener",

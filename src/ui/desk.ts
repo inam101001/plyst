@@ -10,13 +10,15 @@ import type { SearchState } from "../jobs/ipc.ts";
 import type { WorkState } from "../work.ts";
 import { NAME, troubleText } from "./ai-setup.ts";
 import { button, esc, icon, named, own, type Draw } from "./html.ts";
-import { EMPTY, type Card, type Helper, type Line, type Model } from "./model.ts";
+import { EMPTY, endedToday, type Card, type Helper, type Line, type Model } from "./model.ts";
 
 export type Desk = {
   entries: Entry[];
   applications: Application[];
   work: WorkState;
   search: SearchState;
+  /** The chosen AI, while plyst has paused it. */
+  paused: AiId | null;
   now: number;
 };
 
@@ -32,8 +34,8 @@ function lines(all: Message[], t: Words, desk: Desk): Line[] {
     if (message.state === "failed") {
       const why = message.trouble === "signed-out" && !message.ai
         ? t("ai.messageOff")
-        // Try again here ends the pause.
-        : message.trouble === "refused" && message.ai ? t("setup.paused", { company: COMPANY[message.ai as AiId], name: aiName(message.ai) })
+        // Only while it is true: a pause can have ended since this message was refused.
+        : message.trouble === "refused" && message.ai && message.ai === desk.paused ? t("setup.paused", { company: COMPANY[desk.paused], name: NAME[desk.paused] })
           : troubleText(t, message.ai as AiId, message.trouble as Trouble);
       return { ...line, note: why, retry: true };
     }
@@ -136,7 +138,7 @@ export function talkView(d: Draw, desk: Desk, job: string, typed: string): strin
     const title = date === day ? "" : `<li class="day">${esc((day = date))}</li>`;
     return `${title}${replyLine(d, line).replace("<li ", `<li title="${esc(on)}" `)}`;
   }).join("");
-  const body = list.length ? `<ul class="thread">${days}</ul>` : `<p class="muted">${esc(d.t("chat.empty"))}</p>`;
+  const body = list.length ? `<ul class="thread">${days}</ul>` : `<p class="muted">${esc(d.t(endedToday(d.model.jobs) ? "chat.emptyPlain" : "chat.empty"))}</p>`;
   const reply = job
     ? `<div class="add"><input data-act="add" data-job="${esc(job)}" maxlength="4000" aria-label="${esc(d.t("chat.write"))}" placeholder="${esc(d.t("chat.write"))}" value="${esc(typed)}"></div>`
     : "";

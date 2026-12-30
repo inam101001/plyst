@@ -105,8 +105,8 @@ export class AiHost {
   }
 
   choice(): Choice {
-    const { main, agreed } = this.#read();
-    return { main, agreed };
+    const { main, agreed, paused } = this.#read();
+    return { main, agreed, ...(paused?.length ? { paused } : {}) };
   }
 
   preferences(): { askSecond: boolean } {

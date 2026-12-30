@@ -323,7 +323,7 @@ test("a rule holds in the next letter: it is in the request, and a company ruled
 });
 
 // The public decisions page: after Anthropic refuses an account plyst sends nothing more until the person
-// asks it to try again, and keeps the messages.
+// asks it to try again, keeps the messages, and never changes to another AI by itself.
 test("a refused Claude gets nothing more until Try again, which answers the kept message", only, async () => {
   const folder = profile(FOUR, "refuse");
   const { app, page } = await start(folder);
@@ -346,6 +346,60 @@ test("a refused Claude gets nothing more until Try again, which answers the kept
     await page.getByRole("button", { name: en["chat.again"], exact: true }).first().click();
     await until(() => jobsAsked(folder).length === 2);
     await page.locator(".reply", { hasText: "Halden Rail closes first." }).first().waitFor();
+
+    // The first message was refused too, and its line must not still say Claude is paused.
+    const refused = en["trouble.refused"].replace("{name}", "Claude");
+    await press(page, "chat:");
+    await page.getByText(refused).waitFor();
+    assert.equal(await page.getByText(paused).count(), 0);
+    await press(page, "chat:close");
+
+    // Try again with another AI chosen asks that one, and leaves Claude paused.
+    const choice = join(folder, "ai", "ai.json");
+    const chosen = () => JSON.parse(readFileSync(choice, "utf8")) as { paused?: string[] };
+    const choose = (main: string) => writeFileSync(choice, JSON.stringify({ ...chosen(), main, agreed: ["claude", "grok"] }));
+    const troubles = () => records(folder, "message").filter((m) => m.state === "failed").map((m) => `${m.ai} ${m.trouble}`);
+    writeFileSync(join(folder, "mode.txt"), "refuse");
+    await say(page, "And second?");
+    await page.getByText(paused).waitFor();
+    choose("grok");
+    await page.locator(".turn .reply").getByRole("button", { name: en["chat.again"], exact: true }).click();
+    await until(() => troubles().includes("grok not-installed"));
+    assert.deepEqual(chosen().paused, ["claude"]);
+    assert.equal(jobsAsked(folder).length, 3);
+
+    // Ended in Settings, the pause is no longer on the message it stopped.
+    choose("claude");
+    await say(page, "Still paused?");
+    await page.getByText(paused).waitFor();
+    await press(page, "settings");
+    await press(page, "page-of:ai");
+    await press(page, "ai:resume:claude");
+    await until(() => !chosen().paused?.includes("claude"));
+    await press(page, "done");
+    await page.locator(".turn .reply", { hasText: refused }).waitFor();
+    assert.equal(await page.getByText(paused).count(), 0);
+  } finally {
+    await app.close();
+  }
+});
+
+// AGENTS.md, Writing: no fun line on a day an application ended.
+test("after a rejection, the empty card pile and an empty conversation say only the plain fact", only, async () => {
+  const folder = profile([["Lindqvist Audio", "UX researcher", { sent: day(-12) }]]);
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  const id = store.list("job")[0]!.id;
+  store.close();
+  const { app, page } = await start(folder);
+  try {
+    await page.locator(".card .actions button", { hasText: en["act.rejected"] }).click();
+    await page.locator(".pager .nothing").waitFor();
+    assert.equal(await page.locator(".pager .nothing").textContent(), en["dash.headlinePlain"]);
+    await press(page, "view:dash");
+    await press(page, `select:${id}`);
+    await press(page, `talk:${id}`);
+    assert.equal(await page.locator(".card.talk .muted").textContent(), en["chat.emptyPlain"]);
+    await shot(page, "ai-view-rejected-day");
   } finally {
     await app.close();
   }

@@ -82,7 +82,7 @@ let exported = false;
 let drawn: Model = EMPTY;
 let work: WorkState = null;
 let search: SearchState = { running: false, started: null, report: null };
-let desk: Desk = { entries: [], applications: [], work: null, search, now: 0 };
+let desk: Desk = { entries: [], applications: [], work: null, search, paused: null, now: 0 };
 let ruleWords = "";
 // A redraw replaces the box an input method is writing into, so it waits for the word to be done.
 // It also replaces the button under a press, whose click then never comes, so it waits for that too.
@@ -270,7 +270,7 @@ function render(): void {
   const now = today();
   drawnDay = dayOf(now);
   const t = words(tag, f.number);
-  desk = { entries, applications: jobs, work, search, now: Date.now() };
+  desk = { entries, applications: jobs, work, search, paused: setup.paused(), now: Date.now() };
   // Gone once what it says is no longer so: a later mark, an Undo elsewhere or another day. Its Undo
   // would otherwise take back something else.
   const done = ai.answered && jobs.find((one) => one.id === ai.answered!.job)?.done;
@@ -1059,8 +1059,8 @@ window.plystHost.onSearch((state) => {
 window.plystHost.onWork((state) => {
   const ended = work?.running && !state?.running;
   work = state;
-  // What is left of the plan is read again after each piece of work.
-  if (ended) void setup.readLeft();
+  // What is left of the plan is read again after each piece of work, and whether it paused Claude.
+  if (ended) void setup.reread().then(setup.readLeft);
   void ask("view").then(() => render());
 });
 

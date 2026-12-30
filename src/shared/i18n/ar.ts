@@ -666,6 +666,7 @@ export const ar: Catalogue = {
   "chat.title": "المحادثة",
   "chat.close": "إغلاق",
   "chat.empty": "لا رسائل بعد. ألقِ التحية على الشمس.",
+  "chat.emptyPlain": "لا رسائل بعد.",
   "chat.write": "اكتب رسالة",
   "chat.working": "جارٍ العمل عليها",
   "chat.stop": "إيقاف",

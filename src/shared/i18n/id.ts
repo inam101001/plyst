@@ -666,6 +666,7 @@ export const id: Catalogue = {
   "chat.title": "Percakapan",
   "chat.close": "Tutup",
   "chat.empty": "Belum ada pesan. Sapa mataharinya.",
+  "chat.emptyPlain": "Belum ada pesan.",
   "chat.write": "Tulis pesan",
   "chat.working": "Sedang dikerjakan",
   "chat.stop": "Hentikan",

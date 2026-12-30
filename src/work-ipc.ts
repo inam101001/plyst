@@ -57,9 +57,10 @@ export function openWork(options: {
     send: (o) => workshop.send(text(o.text), text(o.job)),
     stop: () => workshop.stop(),
     retry: (o) => {
-      // Try again on a refused message is the person asking plyst to ask a paused AI once more.
+      // Try again on a refused message ends a pause only where the paused AI is the one now asked.
       const refused = open().get(text(o.id));
-      if (refused?.kind === "message" && refused.fields.trouble === "refused") options.ai().resume(refused.fields.ai as AiId);
+      const { main } = options.ai().choice();
+      if (refused?.kind === "message" && refused.fields.trouble === "refused" && refused.fields.ai === main) options.ai().resume(main as AiId);
       workshop.retry(text(o.id));
     },
     correct: (o) => workshop.correct(text(o.text)),

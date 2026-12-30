@@ -666,6 +666,7 @@ export const ja: Catalogue = {
   "chat.title": "会話",
   "chat.close": "閉じる",
   "chat.empty": "まだメッセージはありません。太陽にあいさつしてみましょう。",
+  "chat.emptyPlain": "まだメッセージはありません。",
   "chat.write": "メッセージを入力",
   "chat.working": "対応中です",
   "chat.stop": "停止",

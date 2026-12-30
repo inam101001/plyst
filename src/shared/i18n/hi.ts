@@ -666,6 +666,7 @@ export const hi: Catalogue = {
   "chat.title": "बातचीत",
   "chat.close": "बंद करें",
   "chat.empty": "अभी कोई संदेश नहीं। सूरज को नमस्ते कहें।",
+  "chat.emptyPlain": "अभी कोई संदेश नहीं।",
   "chat.write": "संदेश लिखें",
   "chat.working": "इस पर काम हो रहा है",
   "chat.stop": "रोकें",

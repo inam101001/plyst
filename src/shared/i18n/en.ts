@@ -676,6 +676,7 @@ export const en = {
   "chat.close": "Close",
   // fun: no message has been sent yet; the friendly part says to greet the sun.
   "chat.empty": "No messages yet. Say hello to the sun.",
+  "chat.emptyPlain": "No messages yet.",
   "chat.write": "Write a message",
   "chat.working": "Working on it",
   "chat.stop": "Stop",

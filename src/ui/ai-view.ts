@@ -5,7 +5,7 @@ import { addDays, apart, daysFrom } from "../shared/format.ts";
 import { colour, layout, track } from "./dashboard.ts";
 import { thread } from "./desk.ts";
 import { button, esc, icon, named, own, type Draw } from "./html.ts";
-import type { Card, Helper, Job } from "./model.ts";
+import { type Card, endedToday, type Helper, type Job } from "./model.ts";
 
 export type AiState = {
   /** The job in front, in both views; empty until one is chosen. */
@@ -98,7 +98,7 @@ function answered(d: Draw, state: AiState): string {
 function pager(d: Draw, state: AiState): string {
   const n = d.model.cards.length;
   const at = cardPlace(d.model.cards, state);
-  if (!n) return `<div class="pager"><span class="nothing">${esc(d.t("ai.noCards"))}</span></div>`;
+  if (!n) return `<div class="pager"><span class="nothing">${esc(d.t(endedToday(d.model.jobs) ? "dash.headlinePlain" : "ai.noCards"))}</span></div>`;
   if (state.cardsDown) return `<div class="pager">${button("cards:up", icon("pile") + esc(d.t("ai.cardsWaiting", { n })), "text")}</div>`;
   if (n < 2) return "";
   return `<div class="pager">${button("cards:down", icon("pile"), "round", named(d.t("ai.cardsDown")))}${button("page:-1", icon("prev"), "round", named(d.t("ai.cardBefore")))}<span dir="ltr">${esc(d.f.number(at + 1))} / ${esc(d.f.number(n))}</span>${button("page:1", icon("next"), "round", named(d.t("ai.cardNext")))}</div>`;

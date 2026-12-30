@@ -8,7 +8,7 @@ import type { Model } from "./model.ts";
 
 export type Ai = (action: string, ai?: string, value?: unknown) => Promise<unknown>;
 export type Status = State & { usesKey: boolean; off: boolean; paused?: boolean; wait?: { resetsAt?: string } | null };
-type Choice = { main: AiId | "none" | null; agreed: AiId[]; askSecond: boolean };
+type Choice = { main: AiId | "none" | null; agreed: AiId[]; askSecond: boolean; paused?: AiId[] };
 type Result = { ok: true } | { ok: false; trouble: Trouble };
 
 export const NAME: Record<AiId, string> = { claude: "Claude", chatgpt: "ChatGPT", google: "Google", grok: "Grok" };
@@ -146,6 +146,7 @@ export function aiSetup(call: Ai, redraw: () => void) {
     resume: async (ai) => {
       await call("resume", ai);
       s.failed = null;
+      await reread();
       await look(ai);
     },
     signout: async (ai) => {
@@ -224,6 +225,11 @@ export function aiSetup(call: Ai, redraw: () => void) {
       if (left !== undefined) s.left[ai] = left;
       else if (s.signing?.ai === ai) Object.assign(s.signing, step);
       redraw();
+    },
+    /** The chosen AI, while plyst has paused it. */
+    paused: (): AiId | null => {
+      const ai = main();
+      return ai && s.choice!.paused?.includes(ai) ? ai : null;
     },
   };
 }

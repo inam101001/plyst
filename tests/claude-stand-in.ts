@@ -12,7 +12,8 @@ const init = (tools: string[]) => ({ type: "system", subtype: "init", tools, mcp
 const limits = [{ kind: "session", percent: 20 }, { kind: "weekly_all", percent: 40 }];
 
 if (args.includes("--version")) process.stdout.write("2.1.356 (Claude Code)\n");
-else if (args[0] === "auth") say({ loggedIn: true });
+// plyst puts options of its own ahead of the question.
+else if (args.includes("auth")) say({ loggedIn: true });
 else if (args.includes("/usage")) say(init([]), { type: "result", is_error: false, usage_report: { rate_limits: { limits } } });
 else if (args.includes("--system-prompt")) {
   const input = readFileSync(0, "utf8");
