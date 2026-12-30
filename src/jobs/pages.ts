@@ -95,6 +95,14 @@ const successfactors: System = {
   },
 };
 
+/** Where a Phenom page says its site is, when that is elsewhere on the same host. */
+function movedTo(body: string, site: string): string | null {
+  const { baseUrl } = assigned<{ baseUrl?: string }>(body, /var phApp\s*=\s*phApp\s*\|\|\s*/);
+  const found = baseUrl?.replace(/\/$/, "");
+  const [, , host] = site.split("/");
+  return found && found !== site && new RegExp(`^https://${host!.replaceAll(".", "\\.")}/[\\w-]+/[\\w-]+$`, "i").test(found) ? found : null;
+}
+
 const phenom: System = {
   id: "phenom",
   name: "Phenom",
@@ -102,7 +110,7 @@ const phenom: System = {
   match: () => null,
   async read(net, slug) {
     const [host, country, language] = parts(slug, HOST, PART, PART) as [string, string, string];
-    const site = `https://${host}/${country}/${language}`;
+    let site = `https://${host}/${country}/${language}`;
     type Posting = {
       jobId?: string; title: string; city?: string; state?: string; country?: string; location?: string; multi_location?: string[];
       postedDate?: string; remote?: string; workplaceType?: string; descriptionTeaser?: string;
@@ -111,8 +119,17 @@ const phenom: System = {
     const found: Listing = [];
     let read = 0;
     for (let count = 0; count < MOST_PAGES; count++) {
-      const body = await page(net, `${site}/search-results?from=${read}&s=1`);
-      const answer = assigned<Ddo>(body, /phApp\.ddo\s*=\s*/).eagerLoadRefineSearch;
+      const search = () => page(net, `${site}/search-results?from=${read}&s=1`);
+      let body = await search();
+      let answer = assigned<Ddo>(body, /phApp\.ddo\s*=\s*/).eagerLoadRefineSearch;
+      // A site that no longer searches under this country and language answers with its home page,
+      // which says where it does.
+      const moved = answer ? null : movedTo(body, site);
+      if (moved) {
+        site = moved;
+        body = await search();
+        answer = assigned<Ddo>(body, /phApp\.ddo\s*=\s*/).eagerLoadRefineSearch;
+      }
       const jobs = list<Posting>(answer?.data?.jobs);
       found.push(...jobs.filter((job) => job.jobId).map((job) => {
         const several = (job.multi_location?.length ?? 0) > 1;

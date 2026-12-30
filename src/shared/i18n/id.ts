@@ -573,7 +573,6 @@ export const id: Catalogue = {
   "find.why.noAnswer": "tidak menjawab",
   "find.why.slow": "terlalu lama",
   "find.why.unreadable": "mengirim jawaban yang tidak dapat dibaca plyst",
-  "find.why.tooMany": "punya lebih banyak lowongan daripada yang dibaca plyst",
   "find.why.disallowed": "tidak mengizinkan program membaca halaman ini",
   "kind.choice": "pilihan pencarian",
   "kind.follow": "pemberi kerja yang diikuti",

@@ -573,7 +573,6 @@ export const ar: Catalogue = {
   "find.why.noAnswer": "لم يُجب",
   "find.why.slow": "استغرق وقتًا طويلًا",
   "find.why.unreadable": "أرسل ردًا لا يستطيع plyst قراءته",
-  "find.why.tooMany": "لديه وظائف أكثر مما يقرأه plyst",
   "find.why.disallowed": "لا يسمح للبرامج بقراءة هذه الصفحة",
   "kind.choice": "اختيار البحث",
   "kind.follow": "صاحب عمل متابَع",

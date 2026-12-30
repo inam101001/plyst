@@ -573,7 +573,6 @@ export const ja: Catalogue = {
   "find.why.noAnswer": "応答がありませんでした",
   "find.why.slow": "時間がかかりすぎました",
   "find.why.unreadable": "plystが読めない応答を返しました",
-  "find.why.tooMany": "plystが読む件数より多くの求人があります",
   "find.why.disallowed": "プログラムによる読み取りを許可していません",
   "kind.choice": "検索条件",
   "kind.follow": "フォロー中の企業",
