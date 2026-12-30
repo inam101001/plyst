@@ -1,4 +1,5 @@
 // One job ad, and whether it is one the person asked for.
+import { bareName } from "../shared/company.ts";
 import { isCode } from "../shared/countries.ts";
 import { type Choice, type Places, wantedOf } from "../shared/search.ts";
 import { titleMatcher } from "../shared/titles.ts";
@@ -108,12 +109,10 @@ export function fits(job: Job, choice: Choice, followed = false): Marks | null {
   return marks;
 }
 
-const LEGAL = /\b(gmbh|mbh|inc|ltd|llc|limited|plc|ag|se|sa|sas|srl|spa|bv|nv|ab|as|oy|aps|co|corp|kg|sl|ltda|pty|pvt|private)\b/g;
 /** A name or title as it is compared: lower case, without accents, "(m/w/d)" and punctuation. */
 export const flat = (text: string) => plain(text).replace(/\([^)]*\b[mwfdx]\b[^)]*\)/g, " ").replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 
 /** Two sources that carry the same ad give it the same key. */
 export function sameKey(job: Job): string {
-  const company = flat(job.company).replace(LEGAL, "").replace(/\s+/g, " ").trim();
-  return `${company}|${flat(job.title)}|${job.countries.length ? job.countries.join(" ") : flat(job.place)}`;
+  return `${bareName(job.company)}|${flat(job.title)}|${job.countries.length ? job.countries.join(" ") : flat(job.place)}`;
 }

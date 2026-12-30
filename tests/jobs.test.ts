@@ -11,7 +11,7 @@ import { after, test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { Cache } from "../src/jobs/cache.ts";
 import { CountryFiles, readEmployers, REPOSITORY } from "../src/jobs/files.ts";
-import { fits, jobFrom } from "../src/jobs/job.ts";
+import { fits, jobFrom, sameKey } from "../src/jobs/job.ts";
 import { readLink } from "../src/jobs/link.ts";
 import { Lister } from "../src/jobs/lister.ts";
 import { listed as judged } from "../src/jobs/list.ts";
@@ -20,6 +20,7 @@ import { readCities, whereIs } from "../src/jobs/places.ts";
 import { SERVICES } from "../src/jobs/public.ts";
 import { search } from "../src/jobs/search.ts";
 import { detect, system } from "../src/jobs/systems.ts";
+import { rulesFor } from "../src/shared/chat.ts";
 import { CODES, countryName } from "../src/shared/countries.ts";
 import { type Choice, missing, NO_CHOICE, readChoice } from "../src/shared/search.ts";
 import { fixture, recorded } from "./recorded.ts";
@@ -101,15 +102,33 @@ test("an employer the person never wants is not listed, from any source", async 
   const { net } = recorded();
   const [posting] = await system("personio")!.read(net, "personio");
   const cities = readCities(fixtureData("places.txt"));
-  const own = jobFrom(posting!, "personio", "Personio", "DE", cities);
-  const other = jobFrom({ id: "eures-1", title: posting!.title, url: "https://europa.eu/eures/portal/jv-se/jv-details/eures-1", company: "Personio SE & Co. KG", places: ["DE"], countries: ["DE"] }, "eures", "", null, cities);
+  // A working student job is hidden at first, so that it is counted unless the rule comes before the count.
+  const title = `Working Student ${posting!.title}`;
+  const own = jobFrom({ ...posting!, title }, "personio", "Personio", "DE", cities);
+  const other = jobFrom({ id: "eures-1", title, url: "https://europa.eu/eures/portal/jv-se/jv-details/eures-1", company: "Personio SE & Co. KG", places: ["DE"], countries: ["DE"] }, "eures", "", null, cities);
   const found = [{ ...own, closed: false }, { ...other, closed: false }];
   const never = (text: string) => [{ id: "r1", kind: "rule", fields: { type: "company", text } }];
   const germany = choose({ onSite: true, countries: ["DE"] });
 
   const kept = (rules: ReturnType<typeof never>) => judged(found, germany, undefined, [], rules);
-  assert.equal(kept(never("Halden Rail")).jobs.length, 1);
+  assert.deepEqual(kept(never("Halden Rail")).hidden, { student: 1 });
   assert.deepEqual(kept(never("personio")), { jobs: [], hidden: {} });
+});
+
+// docs/decisions.md: "Never this company" leaves that employer's ads out. The rule is what a person would
+// type; the names are written with the legal forms employers in the shipped country files end in.
+test("a rule finds an employer whatever legal form its name ends in", () => {
+  const written = [
+    ["Danfoss", "Danfoss A/S"], ["Parent", "Parent ApS"], ["Prodensa Group", "Prodensa Group s.r.o."],
+    ["Food Brands", "Food Brands, Lda"], ["Boltcargo India", "Boltcargo India Pvt Ltd"],
+    ["Acme", "Acme Pty Ltd"], ["Acme", "Acme Private Limited"], ["Acme", "Acme, S.L."], ["Acme", "Acme Sp. z o.o."],
+    ["Acme", "Acme S. r. o."], ["Acme", "Acme Ltda."], ["Acme", "Acme GmbH & Co.KG"], ["SAS", "SAS"],
+  ];
+  for (const [typed, name] of written) {
+    assert.ok(rulesFor([{ id: "r1", kind: "rule", fields: { type: "company", text: typed! } }]).shutsOut(name!), `${typed} against ${name}`);
+    const ad = (company: string) => sameKey({ company, title: "Clerk", place: "Berlin", countries: ["DE"] } as unknown as Parameters<typeof sameKey>[0]);
+    assert.equal(ad(name!), ad(typed!), `one employer: ${typed} and ${name}`);
+  }
 });
 
 test("with one country chosen, only the sources of that country are asked", async () => {

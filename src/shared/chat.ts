@@ -1,4 +1,5 @@
 // What was said, what happened and the person's rules, as records of the data file.
+import { bareName } from "./company.ts";
 import type { Entry } from "./applications.ts";
 
 export type Message = {
@@ -63,9 +64,7 @@ export function rules(entries: Entry[]): Rule[] {
 }
 
 // Legal forms are left out, so that "Halden Rail GmbH" is the company "Halden Rail".
-const FORMS = /(?<![\p{L}\p{N}])(gmbh|mbh|ag|kg|kgaa|se|co|ev|eg|ltd|limited|llc|inc|corp|plc|bv|nv|sa|sas|sarl|srl|spa|ab|as|oy)(?![\p{L}\p{N}])/gu;
-const company = (name: string) =>
-  name.normalize("NFKD").replace(/\p{Mn}/gu, "").toLocaleLowerCase().replaceAll(".", "").replace(FORMS, "").replace(/[^\p{L}\p{N}]+/gu, "");
+const company = (name: string) => bareName(name).replaceAll(" ", "");
 
 /**
  * The person's rules, as everything that asks an AI or looks for jobs has to follow them.
