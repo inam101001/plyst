@@ -203,7 +203,7 @@ export function dashboard(d: Draw, selected: string, link = ""): string {
   const waiting = jobs.filter((job) => job.group === "waiting");
   const due = needs.filter((job) => job.step);
   const minutes = due.reduce((sum, job) => sum + job.step!.minutes, 0);
-  const title = due.length ? d.t("dash.headline", { n: due.length, m: minutes }) : d.t("dash.headlineNone");
+  const title = due.length ? d.t("dash.headline", { n: due.length, m: minutes }) : d.t(jobs.some((job) => job.group === "done" && job.done?.no) ? "dash.headlinePlain" : "dash.headlineNone");
   const lastNight = night ? `<p class="night">${icon("moon")}${esc(d.t("dash.lastNight", { read: night.read, kept: night.kept }))}</p>` : "";
   const chosen = jobs.find((job) => job.id === selected) ?? needs[0] ?? waiting[0] ?? jobs[0]!;
   const dots = g.past ? `<span>${esc(d.t("dash.oneDot"))}</span>` : "";

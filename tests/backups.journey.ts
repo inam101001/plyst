@@ -199,7 +199,7 @@ test("backups between computers, in the packaged app", { timeout: 180_000 }, asy
     const digest = () => createHash("sha256").update(readFileSync(data)).digest("hex");
     const before = digest();
     const newer = await start("newer");
-    await text(newer.page, /saved by a newer plyst/);
+    await text(newer.page, /saved by a newer version of plyst/);
     await shot(newer.page, "11-newer-data");
     await stop(newer.app);
     assert.equal(digest(), before);

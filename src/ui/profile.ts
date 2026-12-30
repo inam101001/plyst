@@ -134,6 +134,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
 
   function status(d: Draw, setup: AiSetup): string {
     const text = s.reading ? d.t("profile.reading") : problemText(d, setup);
+    if (!s.view && s.error) return `<div class="told" role="status"><p>${esc(d.t("error.profile"))}</p><details><summary>${esc(d.t("error.details"))}</summary><p dir="ltr">${esc(s.error)}</p></details></div>`;
     return `<p class="told" role="status">${esc(text)}</p>`;
   }
 
@@ -234,7 +235,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
     if (step === "ai") {
       // The AI's own choices are the step; this button appears once one of them stands.
       const chosen = setup.state.choice?.main && !setup.state.confirm;
-      body = `${head("setup.title")}<p>${esc(t("setup.text"))}</p>${aiChoices(d, setup)}<div class="without">${without(d)}<p>${esc(t("ai.without"))}</p></div>${chosen ? foot(null, "cv", "profile.continue") : ""}`;
+      body = `<p class="hello">${esc(t("setup.hello"))}</p>${head("setup.title")}<p>${esc(t("setup.text"))}</p>${aiChoices(d, setup)}<div class="without">${without(d)}<p>${esc(t("ai.without"))}</p></div>${chosen ? foot(null, "cv", "profile.continue") : ""}`;
     } else if (step === "cv") {
       body = `${head("profile.cvTitle")}<p>${esc(t("profile.cvText"))}</p>${files(d, setup)}${status(d, setup)}<p>${button("p:go:facts", esc(t("profile.byHandInstead")), "outline")}</p>${foot("ai", "search", "profile.skip", "outline")}`;
     } else if (step === "facts") {

@@ -305,9 +305,9 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
       ]);
 
       status.draw([running, report && [report.read, report.total, report.remaining, report.stopped, report.failures]], () => {
-        if (!report) return [running ? make("p", t("find.searching")) : null];
+        if (!report) return [running ? make("p", t("find.reading")) : null];
         const counted = report.total ? t("find.read", { read: report.read, total: report.total }) : "";
-        const lines = running ? [t("find.searching"), counted]
+        const lines = running ? [t("find.reading"), counted]
           : [counted, report.stopped === "time" ? t("find.stoppedTime") : report.stopped === "person" ? t("find.stoppedPerson") : "",
               report.remaining ? t("find.left", { n: report.remaining }) : ""];
         const why = (message: string) => {

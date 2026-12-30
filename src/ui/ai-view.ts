@@ -58,7 +58,8 @@ function card(d: Draw, state: AiState, item: Card, width: number): string {
 function pager(d: Draw, state: AiState): string {
   const n = d.model.cards.length;
   const at = cardPlace(d.model.cards, state);
-  if (state.cardsDown) return n ? `<div class="pager">${button("cards:up", icon("pile") + esc(d.t("ai.cardsWaiting", { n })), "text")}</div>` : "";
+  if (!n) return `<div class="pager"><span class="nothing">${esc(d.t("ai.noCards"))}</span></div>`;
+  if (state.cardsDown) return `<div class="pager">${button("cards:up", icon("pile") + esc(d.t("ai.cardsWaiting", { n })), "text")}</div>`;
   if (n < 2) return "";
   return `<div class="pager">${button("cards:down", icon("pile"), "round", named(d.t("ai.cardsDown")))}${button("page:-1", icon("prev"), "round", named(d.t("ai.cardBefore")))}<span dir="ltr">${esc(d.f.number(at + 1))} / ${esc(d.f.number(n))}</span>${button("page:1", icon("next"), "round", named(d.t("ai.cardNext")))}</div>`;
 }
