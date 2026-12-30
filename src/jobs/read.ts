@@ -110,15 +110,6 @@ const states = (part: string, name: string) => [DEGREE, FIRM, BASIC, OPTIONAL, W
 // "Fluent German (preferably C1)": the wish is for the level, not for the language. It runs to the end of its bracket or part.
 const WISHED_LEVEL = /\b(?:preferably|optionally|ideally|idealerweise)\b[^),;]*|\b(?:[abc][12](?:\s?[/–-]\s?[abc][12])?|native)(?:[- ]level)?\s+(?:preferred|preferably)\b/gi;
 const LEVEL_NAMED = /\b(?:[abc][12]|native|muttersprach\w*)\b/i;
-/** Without a wished level, where what is left still says how much of this language is needed. */
-function needed(words: string, name: string): string {
-  const named = new RegExp(name, "i");
-  const rest = words.replace(WISHED_LEVEL, (wish) => (LEVEL_NAMED.test(wish) && !named.test(wish) ? "" : wish));
-  // "Fluent English (C1) and German": the demand is English's, unlike in "fluent English and German".
-  const together = new RegExp(`(?:${ENGLISH.source})\\w*\\s*(?:and|und|&|/)\\s*(?:${name})|(?:${name})\\w*\\s*(?:and|und|&|/)\\s*(?:${ENGLISH.source})`, "i");
-  const ours = together.test(rest) ? rest : rest.split(/\band\b|\bund\b|[&,;]/).filter((part) => named.test(part) || !ENGLISH.test(part)).join(" ");
-  return [DEGREE, FIRM, BASIC].some((demand) => demand.test(ours)) ? rest : words;
-}
 // "Sehr gute Deutschkenntnisse, mindestens C1": the level stands after the comma.
 const LEVEL_ALONE = /^\s*(?:(?:mind(?:estens|\.)?|min\.?|at least|minimum|level|niveau)\s*)?\(?[abc][12]\b/i;
 const WISH_FIRST = /^\W*(?:ideally|optionally|preferably|idealerweise|gerne?|nice to have|bonus(?: points)?)\b/i;
@@ -128,19 +119,35 @@ const WAIVES_ANOTHER = /(?=.*\b(?:no|not|kein\w*|nicht|ohne)\b).*(?:experience|e
 // What is said about English never says how much of another language is wanted.
 const ENGLISH = /engli(?:sh|sch)|anglais|ingl[eéê]s|engels|angielsk|engelsk/i;
 
+/** The clause without what is said about English alone: "Fluent English (C1) and German" asks nothing of German. */
+function besideEnglish(words: string, name: string): string {
+  const named = new RegExp(name, "i");
+  const together = new RegExp(`(?:${ENGLISH.source})\\w*\\s*(?:and|und|&|/)\\s*(?:${name})|(?:${name})\\w*\\s*(?:and|und|&|/)\\s*(?:${ENGLISH.source})`, "i");
+  return together.test(words) ? words : words.split(/\band\b|\bund\b|[&,;]/).filter((part) => named.test(part) || !ENGLISH.test(part)).join(",");
+}
+
+/**
+ * The words that decide about this language. A wished level is cut before the clause is split, so that
+ * a demand made for two languages stays with both; where only the wish says how much, it decides.
+ */
+function about(words: string, name: string): string {
+  const named = new RegExp(name, "i");
+  const cut = words.replace(WISHED_LEVEL, (wish) => (LEVEL_NAMED.test(wish) && !named.test(wish) ? "" : wish)).replace(/\s*\(\s*\)/g, "");
+  if (cut === words) return partsAbout(words, name);
+  const left = partsAbout(cut, name);
+  return [DEGREE, FIRM, BASIC].some((demand) => demand.test(besideEnglish(left, name))) ? left : besideEnglish(partsAbout(words, name), name);
+}
+
 /**
  * The words of a clause that decide about this language: its own part where that says how much is
  * wanted, and otherwise also the opening wish and every later part that says so.
  */
-function about(words: string, name: string): string {
+function partsAbout(words: string, name: string): string {
   // "Fluent German and ideally English": what follows is no longer about German.
-  // But "English and German (preferably C1)" wishes a level of both, so it stays one part.
-  const wish = "(?:ideally|idealerweise|preferably|optionally)";
-  const aside = new RegExp(`[,;](?![^()]*\\))|\\s(?:and|und)\\s(?=[^,;]*\\b${wish}\\b)(?!(?:${name})\\w*\\s*\\(?${wish}\\s+(?:at\\s+)?(?:(?:level|niveau)\\s+)?(?:[abc][12]|native))`, "i");
-  const parts = words.split(aside);
+  const parts = words.split(/[,;](?![^()]*\))|\s(?:and|und)\s(?=[^,;]*\b(?:ideally|idealerweise|preferably|optionally)\b)/);
   const named = new RegExp(name, "i");
   const at = parts.findIndex((part) => named.test(part));
-  if (at < 0) return needed(words, name);
+  if (at < 0) return words;
   const own = states(parts[at]!, name);
   let end = at + 1;
   if (own) while (end < parts.length && LEVEL_ALONE.test(parts[end]!)) end++;
@@ -148,7 +155,7 @@ function about(words: string, name: string): string {
   const after = parts.slice(at + 1, own ? end : undefined).filter((part) => states(part, name) && !ENGLISH.test(part) && !WAIVES_ANOTHER.test(part));
   // Only the wish word of the sentence's start: a level there belongs to what it names.
   const opener = at === 0 ? undefined : own ? (OPENS.test(parts[at - 1]!) ? parts[at - 1] : undefined) : parts[0]!.match(WISH_FIRST)?.[0];
-  return needed([...(opener ? [opener] : []), parts[at]!, ...after].join(","), name);
+  return [...(opener ? [opener] : []), parts[at]!, ...after].join(",");
 }
 
 function levelIn(words: string): number {
