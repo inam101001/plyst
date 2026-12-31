@@ -23,7 +23,7 @@ const home = localDataHome(process.platform, process.env.LOCALAPPDATA, app.comma
 if (home) app.setPath("userData", home);
 
 // Windows shows messages only for a program it can name; the installer's shortcut carries the same id.
-if (process.platform === "win32") app.setAppUserModelId("site.applyst.plyst");
+if (process.platform === "win32") app.setAppUserModelId("io.github.inam101001.plyst");
 
 /** The page's top bar is this high; Windows draws its own buttons into it, which keeps their names and Snap. */
 const BAR = 52;
