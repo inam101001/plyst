@@ -62,7 +62,7 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
         heading: "Your AI company",
         blocks: [
           "If you use an AI, your CV, job ads, applications, notes, rules and messages go from your computer to the company you chose: Anthropic (Claude), OpenAI (ChatGPT), Google or xAI (Grok). That company handles them under your own account and its privacy policy. It may be outside the European Union, for example in the United States.",
-          "plyst asks before a second company receives your CV. When your AI reads a CV file, it gets the whole text of that file. When it writes a CV or a letter, plyst leaves out your date of birth and nationality. You can use plyst without any AI.",
+          "plyst asks before a second company receives your CV. When your AI reads a CV file, it gets the text of that file. When it writes a CV or a letter, plyst leaves out your date of birth and nationality. You can use plyst without any AI.",
         ],
       },
       {
