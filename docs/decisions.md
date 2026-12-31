@@ -10,7 +10,7 @@ A desktop app that helps one person with their job search: it finds open jobs, s
 
 - Each person uses their own AI subscription. There is no plyst account and no plyst server, and the people who make plyst receive no data.
 - Everyone can use it, in any country. There is no limit by region.
-- It is free and open source (AGPL 3.0). Money comes only from gifts and grants: a link to Ko-fi and to GitHub Sponsors, never a pop-up.
+- It is free and open source (AGPL 3.0). plyst takes no gifts: no donation links, no sponsor pages and no pop-ups.
 
 ## Platforms and installing
 

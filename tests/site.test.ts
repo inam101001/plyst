@@ -1,6 +1,6 @@
 // Intent (the ask for the download website): both installers side by side with links that reach the
 // release's files, no cookies, tracking or outside fonts, right to left where the language runs so,
-// gift links only once the accounts exist, and no page online without the Impressum's details.
+// and no page online without the Impressum's details.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
@@ -89,11 +89,4 @@ test("the site is not built for publishing without the Impressum's details", () 
   }
   const published = readFileSync(join(build("published", all), "impressum", "index.html"), "utf8");
   for (const value of ["Ada Example", "1 Example Street", "ada@example.org"]) assert.ok(published.includes(value), value);
-});
-
-test("a gift link shows only once its account's address is set", () => {
-  const gifts = (html: string) => addresses(html, "a", "href").filter((address) => /ko-fi|sponsors/.test(address));
-  assert.deepEqual(gifts(read("index.html")), []);
-  const given = readFileSync(join(build("given", { SITE_KOFI: "https://ko-fi.com/example" }), "index.html"), "utf8");
-  assert.deepEqual(gifts(given), ["https://ko-fi.com/example"]);
 });

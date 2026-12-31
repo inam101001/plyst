@@ -98,12 +98,6 @@ export const en = {
     mac: "Mac: drag plyst from Applications to the Bin. To delete your job search too, delete the folder ~/Library/Application Support/plyst, and the item plyst in Keychain Access if you connected an AI.",
     backups: "Backups stay in the folder you chose until you delete them.",
   },
-  give: {
-    heading: "Support plyst",
-    text: "plyst is free. If you want to give something, you can do it here.",
-    kofi: "Give on Ko-fi",
-    sponsors: "Give on GitHub Sponsors",
-  },
   open: {
     heading: "Open source",
     text: "plyst is free software under the GNU AGPL 3.0. Anyone can read how it works.",

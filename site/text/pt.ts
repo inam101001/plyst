@@ -97,12 +97,6 @@ export const pt: Text = {
     mac: "Mac: arraste o plyst de Aplicativos para o Lixo. Para apagar também a sua busca, apague a pasta ~/Library/Application Support/plyst e, se você conectou uma IA, o item plyst no Acesso às Chaves.",
     backups: "As cópias de segurança ficam na pasta escolhida até você apagá-las.",
   },
-  give: {
-    heading: "Apoie o plyst",
-    text: "O plyst é gratuito. Se quiser dar algo, pode ser aqui.",
-    kofi: "Doar no Ko-fi",
-    sponsors: "Doar no GitHub Sponsors",
-  },
   open: {
     heading: "Código aberto",
     text: "O plyst é software livre sob a GNU AGPL 3.0. Qualquer pessoa pode ler como funciona.",

@@ -97,12 +97,6 @@ export const de: Text = {
     mac: "Mac: Zieh plyst aus „Programme“ in den Papierkorb. Um auch deine Jobsuche zu löschen, lösche den Ordner ~/Library/Application Support/plyst und, falls du eine KI verbunden hast, den Eintrag plyst in der Schlüsselbundverwaltung.",
     backups: "Sicherungen bleiben in deinem Ordner, bis du sie löschst.",
   },
-  give: {
-    heading: "plyst unterstützen",
-    text: "plyst ist kostenlos. Wenn du etwas geben möchtest, geht das hier.",
-    kofi: "Auf Ko-fi spenden",
-    sponsors: "Auf GitHub Sponsors spenden",
-  },
   open: {
     heading: "Quelloffen",
     text: "plyst ist freie Software unter der GNU AGPL 3.0. Alle können nachlesen, wie es funktioniert.",

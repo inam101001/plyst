@@ -97,12 +97,6 @@ export const ja: Text = {
     mac: "Mac: plystを「アプリケーション」からゴミ箱にドラッグします。仕事探しのデータも消すには、フォルダー ~/Library/Application Support/plyst を削除します。AIを接続した場合は「キーチェーンアクセス」の項目plystも削除します。",
     backups: "バックアップは、削除するまで選んだフォルダーに残ります。",
   },
-  give: {
-    heading: "plystを支援する",
-    text: "plystは無料です。ご支援いただける場合はこちらからお願いします。",
-    kofi: "Ko-fiで支援する",
-    sponsors: "GitHub Sponsorsで支援する",
-  },
   open: {
     heading: "オープンソース",
     text: "plystはGNU AGPL 3.0のもとで公開された自由ソフトウェアです。仕組みは誰でも確認できます。",
