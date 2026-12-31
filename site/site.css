@@ -33,11 +33,11 @@ h3 { font-size: 1.1rem; margin-block: 1.75rem .5rem; }
 .lead { font-size: 1.2rem; }
 
 /* Always two columns: the two installers stand side by side on a phone too. */
-.downloads { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-block: 0; }
-.downloads li { display: flex; flex-direction: column; gap: .375rem; text-align: center; min-width: 0; }
+/* Both cards share the two rows, so the buttons stay equally tall when one file note wraps further. */
+.downloads { display: grid; grid-template-columns: 1fr 1fr; gap: .375rem .75rem; margin-block: 0; }
+.downloads li { display: grid; grid-row: span 2; grid-template-rows: subgrid; text-align: center; min-width: 0; }
 .button {
   display: flex;
-  flex: 1;
   align-items: center;
   justify-content: center;
   min-height: 3.5rem;
