@@ -84,7 +84,7 @@ let jobs: Application[] = [];
 let revision = "";
 // What a press could not do, what was deleted and can come back, latest last, and whether the export is written.
 let problem: string | null = null;
-let deleted: { id: string; name: string }[] = [];
+let deleted: { id: string; name: string; view?: true }[] = [];
 let exported = false;
 // The model of the last drawing, with the person's own applications in it.
 let drawn: Model = EMPTY;
@@ -360,7 +360,7 @@ function render(): void {
     ? `<div class="trying" role="alert"><div class="fault">${fault(d.t, problem)}</div>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
   const last = deleted.at(-1);
-  const undo = last && !choosing && (page ? page === "views" : view === "dash")
+  const undo = last && !choosing && (page ? page === "views" : view === "dash" || last.view)
     ? `<div class="trying" role="status"><span>${esc(d.t("job.deleted", { name: last.name }))}</span>${button(`unbin:${last.id}`, esc(d.t("look.undo")), "outline")}${button("keep-deleted", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
   document.body.innerHTML = `<header class="bar">${choosing ? "" : toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}${failed}${undo}<main class="${page || choosing ? "in-settings" : `view-${view}`}">${main}</main>`;
@@ -732,7 +732,7 @@ const ACTIONS: Record<string, (argument: string) => void> = {
       ...job.contacts.map((contact) => ({ id: contact.id, name: contact.name })),
       ...job.documents.map((document) => ({ id: document.id, name: document.name })),
       ...job.dates.map((date) => ({ id: date.id, name: date.name || date.day })),
-    ]).concat(peopleIn(entries), views(entries)).find((one) => one.id === id);
+    ]).concat(peopleIn(entries), views(entries).map(({ id, name }) => ({ id, name, view: true as const }))).find((one) => one.id === id);
     if (!found) return;
     void saveNotes().then(async () => {
       if (!(await ask("bin", { id }))) return;

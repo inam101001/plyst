@@ -1,7 +1,9 @@
-// What plyst asks an AI for to get a view's code. It carries what the person asked for and what the
-// fields mean, and none of their data: the code meets the data only inside the closed engine.
+// What plyst asks an AI for to get a view's code. It carries a description of the view and what the
+// fields mean; plyst adds none of the person's data, which the code meets only inside the closed engine.
+// The description comes from the AI that answered the message and has read the applications, so only
+// its instruction keeps them out of it.
 import type { Job } from "../ai/types.ts";
-import { API, type Field, FIELDS } from "../shared/views.ts";
+import { API, type Field, FIELDS, ROWS } from "../shared/views.ts";
 
 const MEANS: Record<Field, string> = {
   company: "the employer's name",
@@ -21,9 +23,11 @@ const INSTRUCTIONS = [
   "You write one small view for plyst, an app that helps one person with their job search. You get what they asked for, the fields a view can read and the person's language.",
   "Give `name`: at most 30 characters, in {language}. Give `reads`: the fields your code reads, and no others. Give `code`.",
   "`code` is plain JavaScript that defines `function view(input)`. `input.today` is today as YYYY-MM-DD. `input.rows` is one object for each application, holding only the fields you named in `reads`. Days are YYYY-MM-DD or empty. There may be no rows.",
-  'An employer has answered when the status is "replied" or "turned down".',
+  // The status says "not for me" for every application the person closed, whatever had happened to it.
+  'An application was sent when `sent` is not empty. An employer has answered when `replied` is not empty or the status is "turned down". Do not tell either from the other statuses.',
   "`view` returns {blocks: [...]}, at most 40 blocks, each one of:",
   '{type:"heading", text}; {type:"text", text}; {type:"numbers", items:[{label, value}]} with at most 12; {type:"bars", items:[{label, value: a number of 0 or more}]}; {type:"table", columns:[text, at most 8], rows:[[cell]]}; {type:"list", items:[cell]}.',
+  `Bars, table rows and a list hold at most ${ROWS} items each; where there is more, group it or show the newest.`,
   'A cell is text, a number or {day: "YYYY-MM-DD"}. Give days and numbers that way: plyst writes them in the person\'s format.',
   "The code runs with no network, files, window, timers, imports or Intl. plyst draws the blocks and chooses the colours; give no HTML.",
   "Write every word the person reads in {language}, plain and short.",

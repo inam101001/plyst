@@ -90,9 +90,9 @@ export function viewsPage(d: Draw, list: View[], renaming: string, typed: string
   return `<h1>${esc(d.t("settings.views"))}</h1>${rows}`;
 }
 
-/** The dashboard's line for a view whose card still asks whether to keep it. */
-export function waitingView(d: Draw): string {
-  const card = d.model.cards.find((one) => one.view);
-  if (!card) return "";
+/** The line for the newest view whose card still asks whether to keep it; `shown` is the card on screen. */
+export function waitingView(d: Draw, shown?: string): string {
+  const card = d.model.cards.filter((one) => one.view).at(-1);
+  if (!card || card.job === shown) return "";
   return `<p class="v-ready">${esc(d.t("view.waiting"))} ${own(card.view!.name)} ${button(`open:${card.job}`, esc(d.t("view.look")), "outline")}</p>`;
 }

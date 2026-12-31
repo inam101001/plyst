@@ -73,7 +73,7 @@ const WORDS = 300;
 const BLOCKS = 40;
 const NUMBERS = 12;
 const COLUMNS = 8;
-const ROWS = 500;
+export const ROWS = 500;
 
 class Unfit extends Error {}
 const record = (value: unknown): Record<string, unknown> => {

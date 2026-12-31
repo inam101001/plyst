@@ -52,9 +52,8 @@ test("a view that tries the network or a file is stopped, and nothing leaves the
   for (const code of [
     `function view(input) { fetch("${url}" + JSON.stringify(input.rows)); return { blocks: [] }; }`,
     `function view() { const fs = require("node:fs"); return { blocks: [{ type: "text", text: fs.readFileSync("package.json", "utf8") }] }; }`,
+    `import fs from "node:fs"; function view() { return { blocks: [] }; }`,
   ]) assert.deepEqual(await show(code), { ok: false, why: "broke" });
-  // An import is only ever a promise, which the engine never settles into a module.
-  assert.equal(await text(says(`(import("node:fs").then((fs) => fs.readFileSync("package.json")), "asked")`)), "asked");
   assert.equal(asked, 0);
 });
 

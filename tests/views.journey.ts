@@ -55,6 +55,23 @@ function profile(views: Fields[] = [], language = "en") {
 
 const saved = (name: string, code = CODE, api = 1): Fields => ({ name, code, api, reads: ANSWER.reads, state: "kept", at: new Date().toISOString() });
 
+// The longest name a person can type, and more rows than a window holds.
+const LONG_NAME = "Answers by country and by kind of work";
+const LONG = `function view() {
+  var label = "Consumer and design research in the north of the country, part ";
+  var numbers = [], bars = [], table = [], list = [];
+  for (var i = 1; i <= 60; i++) {
+    if (i <= 12) numbers.push({ label: label + i, value: 1000000 + i });
+    bars.push({ label: label + i, value: i });
+    table.push([label + i, i, { day: "2026-03-20" }]);
+    list.push(label + i);
+  }
+  return { blocks: [
+    { type: "numbers", items: numbers }, { type: "bars", items: bars },
+    { type: "table", columns: ["Kind of work", "Sent", "Last answer"], rows: table }, { type: "list", items: list }
+  ] };
+}`;
+
 const tab = (page: Page, name: string) => page.locator(".view-tab", { hasText: name });
 const rows = (page: Page) => page.locator(".v-table tbody tr").allInnerTexts().then((all) => all.map((row) => row.split(/\s*\t\s*/).join(" ")));
 
@@ -65,7 +82,9 @@ test("a view asked for in the message box is offered on a card and, once kept, i
   const { app, page } = await start(folder);
   try {
     await say(page, "Show me answers by country");
-    await page.locator(".list button.row", { hasText: "Answers by country" }).click();
+    const ready = page.locator(".turn .v-ready", { hasText: "Answers by country" });
+    const look = ready.getByRole("button", { name: en["view.look"] });
+    await look.click();
     const card = page.locator(".card");
     await card.locator(".v-table").waitFor();
     assert.equal(await card.locator("h1").textContent(), en["view.card"].replace("{name}", "\u2068Answers by country\u2069"));
@@ -84,6 +103,11 @@ test("a view asked for in the message box is offered on a card and, once kept, i
     await page.locator(".v-ready", { hasText: "Answers by country" }).waitFor();
     await press(page, "view:ai");
     await shot(page, "views-card");
+    assert.equal(await ready.count(), 0);
+    await card.getByRole("button", { name: en["view.drop"] }).click();
+    await page.locator(".trying").getByRole("button", { name: en["look.undo"] }).click();
+    await until(() => records(folder, "view").length === 1);
+    await look.click();
     await card.getByRole("button", { name: en["view.keep"] }).click();
     await until(() => records(folder, "view")[0]!.state === "kept");
     await press(page, "view:dash");
@@ -108,6 +132,11 @@ test("a kept view can be renamed, hidden, shown again, deleted and brought back,
     await page.locator('[data-act="f:view-name"]').fill("Countries");
     await page.locator('[data-act="f:view-name"]').press("Enter");
     await tab(page, "Countries").waitFor();
+    await page.getByRole("button", { name: en["view.rename"] }).click();
+    await page.locator('[data-act="f:view-name"]').fill("  ");
+    await page.locator('[data-act="f:view-name"]').press("Enter");
+    await page.locator(".v-page h1.v-name", { hasText: "Countries" }).waitFor();
+    assert.equal(records(folder, "view")[0]!.name, "Countries");
 
     await page.getByRole("button", { name: en["view.hide"] }).click();
     await until(async () => (await page.locator(".view-tab").count()) === 0);
@@ -154,6 +183,7 @@ test("a view that loops or cannot run says so, and the window goes on working", 
     saved("Loops", `function view() { /^(a+)+$/.test("a".repeat(40) + "!"); return { blocks: [] }; }`),
     saved("Newer", CODE, 2),
     saved("Broken", "function view() { return fetch('https://example.org'); }"),
+    { name: "Damaged", code: 42, api: "one", reads: "everything", state: "kept" },
   ]);
   const { app, page } = await start(folder);
   try {
@@ -173,6 +203,10 @@ test("a view that loops or cannot run says so, and the window goes on working", 
     await tab(page, "Broken").click();
     await page.getByText(en["view.broke"]).waitFor();
     await shot(page, "views-broke");
+    await tab(page, "Damaged").click();
+    await page.locator(".v-page", { hasText: "Damaged" }).getByText(en["view.broke"]).waitFor();
+    await page.getByRole("button", { name: en["view.delete"] }).click();
+    await until(async () => (await tab(page, "Damaged").count()) === 0);
   } finally {
     await app.close();
   }
@@ -181,11 +215,11 @@ test("a view that loops or cannot run says so, and the window goes on working", 
 // The ask: "each view is readable, light and dark, and right to left".
 test("a view reads in light and dark, right to left and in a narrow window, with nothing cut or covered", only, async () => {
   for (const language of ["en", "de", "ar"]) {
-    const folder = profile([saved("Answers by country")], language);
+    const folder = profile([saved("Answers by country"), saved(LONG_NAME, LONG)], language);
     const { app, page } = await start(folder);
     try {
       await press(page, "view:dash");
-      await page.locator(".view-tab").click();
+      await tab(page, "Answers by country").first().click();
       await page.locator(".v-page .v-table").waitFor();
       assert.equal(await page.locator("html").getAttribute("dir"), language === "ar" ? "rtl" : "ltr");
       for (const scheme of ["dark", "light"] as const) {
@@ -212,6 +246,11 @@ test("a view reads in light and dark, right to left and in a narrow window, with
           }).map((element) => element.textContent));
           assert.deepEqual(faint, [], `faint words, ${language} ${scheme} ${width}`);
           await shot(page, `views-${language}-${scheme}-${width}`);
+          await tab(page, LONG_NAME).click();
+          await page.locator(".v-page .v-table tbody tr").nth(59).waitFor();
+          assert.deepEqual(await faults(page), [], `long, ${language} ${scheme} ${width}`);
+          await shot(page, `views-long-${language}-${scheme}-${width}`);
+          await tab(page, "Answers by country").first().click();
         }
       }
     } finally {

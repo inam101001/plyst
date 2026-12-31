@@ -10,6 +10,7 @@ import type { Job } from "../src/ai/types.ts";
 import { Store } from "../src/data/store.ts";
 import { messages, rules, rulesFor } from "../src/shared/chat.ts";
 import { LANGUAGES, words } from "../src/shared/i18n/index.ts";
+import type { Drawn } from "../src/shared/views.ts";
 import { onlySends, Workshop } from "../src/work.ts";
 
 const folder = mkdtempSync(join(tmpdir(), "plyst-work-"));
@@ -37,8 +38,8 @@ function data(path = join(folder, `${++files}.db`)) {
 }
 
 /** A plyst over one data file, with every job it hands to the AI waiting for the test's answer. */
-function plyst(store: Store) {
-  const asked: { job: Job; signal: AbortSignal; answer: (reply: string) => void; fail: () => void }[] = [];
+function plyst(store: Store, tried: Drawn = { ok: true, blocks: [] }) {
+  const asked: { job: Job; signal: AbortSignal; answer: (reply: string) => void; give: (data: object) => void; fail: () => void }[] = [];
   const workshop = new Workshop({
     store: () => store,
     ai: () => "claude",
@@ -47,12 +48,13 @@ function plyst(store: Store) {
         job,
         signal,
         answer: (reply) => resolve({ ok: true, data: { reply }, left: null, ai: "claude" }),
+        give: (data) => resolve({ ok: true, data, left: null, ai: "claude" }),
         fail: () => resolve({ ok: false, trouble: "offline", left: null, ai: "claude" }),
       });
       // As the engine does: a stopped job comes back as stopped.
       signal.addEventListener("abort", () => resolve({ ok: false, trouble: "stopped", left: null, ai: "claude" }));
     }),
-    view: () => Promise.resolve({ ok: true, blocks: [] }),
+    view: () => Promise.resolve(tried),
     language: () => "English",
     onlySend: (text) => (onlySends(text, "send it") ? "Only your own press sends." : null),
     today: () => "2027-01-05",
@@ -238,3 +240,20 @@ test("an answer or a Stop that cannot be saved is not asked for again until the 
   store.set = set;
 });
 
+
+// The ask: a person asks for a view and gets it beside their own data. One whose code does not run is
+// never offered: the message stays, with why and Try again, and nothing of the view is kept.
+test("a view whose code does not run is not offered, and the message can be tried again", async () => {
+  const { store } = data();
+  const { workshop, asked } = plyst(store, { ok: false, why: "broke" });
+  workshop.send("Show me answers by country");
+  asked[0]!.give({ reply: "Its card shows the view.", view: "Answers by country." });
+  await settled();
+  asked[1]!.give({ name: "Answers by country", reads: ["country"], code: "function view() { return 1; }" });
+  await settled();
+  const [message, ...rest] = messages(store.list(undefined, "data"));
+  assert.deepEqual([message!.state, message!.trouble, rest.length], ["failed", "bad-answer", 0]);
+  assert.deepEqual(store.list("view"), []);
+  workshop.retry(message!.id);
+  assert.equal(asked.length, 3);
+});

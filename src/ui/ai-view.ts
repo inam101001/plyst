@@ -5,7 +5,7 @@ import { addDays, apart, daysFrom } from "../shared/format.ts";
 import { colour, layout, track } from "./dashboard.ts";
 import { thread } from "./desk.ts";
 import { button, esc, icon, named, own, type Draw } from "./html.ts";
-import { reads } from "./views.ts";
+import { reads, waitingView } from "./views.ts";
 import { type Card, endedToday, type Helper, type Job } from "./model.ts";
 
 export type AiState = {
@@ -169,7 +169,7 @@ export function aiView(d: Draw, state: AiState, over = "", shown = ""): string {
   const activity = `<ol class="feed">${model.activity.slice(-7).map((a) => `<li><i aria-hidden="true"></i><span>${own(a.text)}</span><time>${own(a.age)}</time></li>`).join("")}</ol>`;
   // An open conversation already shows the last message.
   const turn = model.turn && !(over && state.talk !== null)
-    ? `<div class="turn">${button("chat:", own(model.turn.you), "you")}<div class="reply" role="status">${icon("gem")}<span>${own(model.turn.reply)}</span>${model.turn.working ? button("work:stop", esc(t("chat.stop")), "outline") : ""}${model.turn.retry ? button(`work:retry:${model.turn.id}`, esc(t("chat.again")), "outline") : ""}</div></div>`
+    ? `<div class="turn">${button("chat:", own(model.turn.you), "you")}<div class="reply" role="status">${icon("gem")}<span>${own(model.turn.reply)}</span>${model.turn.working ? button("work:stop", esc(t("chat.stop")), "outline") : ""}${model.turn.retry ? button(`work:retry:${model.turn.id}`, esc(t("chat.again")), "outline") : ""}</div>${waitingView(d, current?.job)}</div>`
     : "";
   if (open.activity && state.seen !== null) state.seen = model.activity.length;
   const fresh = Math.max(0, model.activity.length - (state.seen ?? 0));
