@@ -160,7 +160,11 @@ These pages can be read as not allowing what plyst does with a person's subscrip
 - A theme made from a wish needs an AI. Every other part of Settings works without one. Nothing a wish or a slider makes is saved before "Save theme".
 - The first start takes four steps: which AI, your CV or LinkedIn export, a yes, change or no to each fact found, and what to search for. Each step can be skipped, and closing plyst keeps the place.
 - Of a CV, plyst reads the first 30 pages of a PDF and the first 60,000 characters of any file, and says so when it left something out. The person can stop the reading, which keeps nothing. A scanned page and an old Word file (.doc) are not read; plyst says what to do instead.
-- People can ask for small extra views. They run closed off: a copy of job names, places and pay, no CV, letter, mail or contact, and no internet.
+- People can ask for small extra views in the message box, such as answers by country. The AI writes the view's code. A card shows the result, names what the view reads and offers to keep it; a kept view is a tab beside Search, and can be renamed, hidden and deleted there or in Settings.
+- A view runs closed off, in a second JavaScript engine (QuickJS) in a thread of its own, with a limit on its time and memory. It has no network, files or window, changes nothing and cannot reach another view. It gets one row for each application with only the fields it names, out of: employer, job title, place, country, status, the days it was saved, sent, written again and answered, the closing day and the interview days. Never the ad, notes, CV, letter, mail or contacts.
+- The AI that writes the code is sent what was asked for, the field names and the language, and nothing from the person's applications.
+- A view gives words and numbers only: headings, text, figures, bars, tables and lists, which plyst draws itself. So every view reads in light, dark and right to left, and none can draw a map or a chart of its own.
+- A saved view carries the version of the shape it was written for. A later plyst keeps drawing it, or says that it stopped working.
 - People can connect mail and a calendar. plyst never sends or deletes a mail on its own.
 
 ## Languages

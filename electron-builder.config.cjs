@@ -8,6 +8,8 @@ const SHIPPED = [
   "@earendil-works/pi-ai",
   "@earendil-works/pi-schema",
   "@earendil-works/pi-telemetry",
+  "@jitl/quickjs-ffi-types",
+  "@jitl/quickjs-singlefile-mjs-release-sync",
   "ajv",
   "fast-deep-equal",
   "fast-uri",
@@ -15,6 +17,7 @@ const SHIPPED = [
   "json-schema-traverse",
   "openai",
   "partial-json",
+  "quickjs-emscripten-core",
   "require-from-string",
 ];
 // By name, because the installer lifts nested packages to the top.

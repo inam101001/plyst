@@ -5,6 +5,7 @@ import { addDays, apart, daysFrom } from "../shared/format.ts";
 import { colour, layout, track } from "./dashboard.ts";
 import { thread } from "./desk.ts";
 import { button, esc, icon, named, own, type Draw } from "./html.ts";
+import { reads } from "./views.ts";
 import { type Card, endedToday, type Helper, type Job } from "./model.ts";
 
 export type AiState = {
@@ -59,6 +60,15 @@ function strip(d: Draw, job: Job, width: number): string {
   const days = Math.max(3, Math.min(14, Math.floor((room - past) / 30)));
   const g = { ...full, width, narrow: false, names: 0, start: 8, band: width < 480 ? 192 : 204, past, days, day: Math.max(0, (room - past) / days) };
   return `<button type="button" data-act="line:${esc(job.id)}" class="strip" style="${colour(job)}" aria-label="${esc(d.t("ai.showLine"))}"><span class="band" style="inset-inline-start:${g.start + g.past}px;width:${g.band}px"></span><span class="track" aria-hidden="true">${track(d, g, job)}</span></button>`;
+}
+
+/** A small view waiting to be kept: what it shows, what it reads and what it cannot do. */
+function viewCard(d: Draw, state: AiState, item: Card, shown: string): string {
+  const view = item.view!;
+  const actions = item.actions
+    .map((label, i) => button(`choose:${i}`, `${esc(label)}<kbd dir="ltr">Ctrl+${i + 1}</kbd>`, i ? "outline" : "fill"))
+    .reverse().join("");
+  return `<article class="card" data-scroll="whole:card:${esc(view.id)}" aria-labelledby="card-title"><header><span class="badge">${esc(d.t("ai.decision"))}</span><span class="by">· ${esc(d.t("helper.builder"))}</span><span class="tools">${button("bigger", icon(state.bigger ? "less" : "more"), "round", named(d.t(state.bigger ? "ai.smaller" : "ai.bigger")))}${button("cards:down", icon("min"), "round", named(d.t("ai.putDown")))}</span></header><h1 id="card-title">${own(item.title)}</h1><div class="body" data-scroll="card:${esc(view.id)}" tabindex="0" role="group" aria-labelledby="card-title"><p class="muted">${esc(reads(d, view))} ${esc(d.t("view.limits"))}</p>${shown}</div><footer><div class="actions">${actions}</div></footer></article>`;
 }
 
 function card(d: Draw, state: AiState, item: Card, width: number): string {
@@ -127,6 +137,7 @@ function jobsList(d: Draw, current: string, opened: boolean): string {
   const row = (act: string, kind: string, key: string, name: string, chosen = false) =>
     button(act, `<i class="sig ${kind}" aria-hidden="true"></i><span class="key">${esc(key)}</span><span class="title">${own(name)}</span>`, `row${chosen ? " on" : ""}`);
   const due = d.model.cards.map((c) => {
+    if (c.view) return row(`open:${c.job}`, "ask", "", c.view.name, c.job === current);
     const job = jobs.find((j) => j.id === c.job)!;
     const date = job.next && job.next.icon !== "none" ? d.f.dayAndMonth(job.next.day) : "";
     return row(`open:${job.id}`, "ask", date, job.name, job.id === current);
@@ -141,7 +152,8 @@ function jobsList(d: Draw, current: string, opened: boolean): string {
 }
 
 /** `over`: a conversation or a helper's record, which stands in the card's place. */
-export function aiView(d: Draw, state: AiState, over = ""): string {
+/** `shown`: what the view on the card in front has drawn, when that card offers one. */
+export function aiView(d: Draw, state: AiState, over = "", shown = ""): string {
   const { model, width, t } = d;
   if (!model.ai) {
     return `<div class="ai gate"><div class="gate-in" data-scroll="gate"><div class="solar-spot"></div><div class="plate"><h1>${esc(t("ai.needsTitle"))}</h1><ul class="fits one"><li>${icon("ok")}<span>${esc(t("ai.without"))}</span></li><li>${icon("no")}<span>${esc(t("ai.needs"))}</span></li></ul><p class="actions">${button("ai:open", esc(t("ai.choose")), "fill")}${button("view:dash", esc(t("ai.back")), "outline")}</p></div></div><div class="box off"><input disabled aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.messageOff"))}"></div></div>`;
@@ -161,7 +173,7 @@ export function aiView(d: Draw, state: AiState, over = ""): string {
     : "";
   if (open.activity && state.seen !== null) state.seen = model.activity.length;
   const fresh = Math.max(0, model.activity.length - (state.seen ?? 0));
-  return `<div class="ai${folded ? " folded" : ""}" style="--rail:${rail}px;--card:${cardWidth}px"><div class="stage">${over || (current ? card(d, state, current, cardWidth) : home(d))}${answered(d, state)}${over ? "" : pager(d, state)}</div>${turn}<div class="box">${current ? button(`add-doc:${current.job}`, icon("clip"), "round", named(t("card.attach"))) : ""}<input data-act="message" maxlength="4000" aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.message"))}" value="${esc(state.message)}"></div>${panel("activity", t("ai.activity"), t("ai.new", { n: fresh }), open.activity, activity)}${panel("jobs", t("ai.jobs"), t("ai.count", { n: model.cards.length }), open.jobs, jobsList(d, current?.job ?? "", state.usage))}</div>`;
+  return `<div class="ai${folded ? " folded" : ""}" style="--rail:${rail}px;--card:${cardWidth}px"><div class="stage">${over || (current ? current.view ? viewCard(d, state, current, shown) : card(d, state, current, cardWidth) : home(d))}${answered(d, state)}${over ? "" : pager(d, state)}</div>${turn}<div class="box">${current && !current.view ? button(`add-doc:${current.job}`, icon("clip"), "round", named(t("card.attach"))) : ""}<input data-act="message" maxlength="4000" aria-label="${esc(t("ai.messageLabel"))}" placeholder="${esc(t("ai.message"))}" value="${esc(state.message)}"></div>${panel("activity", t("ai.activity"), t("ai.new", { n: fresh }), open.activity, activity)}${panel("jobs", t("ai.jobs"), t("ai.count", { n: model.cards.length }), open.jobs, jobsList(d, current?.job ?? "", state.usage))}</div>`;
 }
 
 export function aiBar(d: Draw, state: AiState): string {

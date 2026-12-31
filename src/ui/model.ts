@@ -1,6 +1,7 @@
 // What the two views draw. The window starts with EMPTY; the parts that keep jobs and connect an
 // AI fill it. It holds calendar dates, so a window left open past midnight still counts them right.
 import type { Day } from "../shared/format.ts";
+import type { View } from "../shared/views.ts";
 
 export type Icon =
   | "ok" | "ask" | "send" | "flag" | "talk" | "mail" | "moon" | "back" | "go" | "plus" | "link" | "pen" | "no"
@@ -49,7 +50,9 @@ export type Line = {
 };
 
 export type Card = {
+  /** The application the card is about; for a small view waiting to be kept, the view. */
   job: string;
+  view?: View;
   /** The helper that made the card; plyst itself made one without. */
   by?: Helper["id"];
   title: string;

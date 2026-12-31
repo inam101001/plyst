@@ -6,6 +6,7 @@ import type { Application, Entry } from "../shared/applications.ts";
 import { activity, messages, type Message, type Rule, rules } from "../shared/chat.ts";
 import { apart } from "../shared/format.ts";
 import type { Words } from "../shared/i18n/index.ts";
+import { views } from "../shared/views.ts";
 import type { SearchState } from "../jobs/ipc.ts";
 import type { WorkState } from "../work.ts";
 import { NAME, troubleText } from "./ai-setup.ts";
@@ -21,6 +22,8 @@ export type Desk = {
   paused: AiId | null;
   now: number;
 };
+
+const isBuilding = (work: WorkState) => work?.steps.some((step) => step.what === "building") === true;
 
 const aiName = (ai: string) => NAME[ai as AiId] ?? "plyst";
 
@@ -85,6 +88,19 @@ function age(t: Words, desk: Desk, f: Draw["f"], at: string): string {
   return f.shortDays(Math.floor(minutes / (24 * 60)));
 }
 
+/** A view the AI wrote waits on a card until the person keeps it or throws it away. */
+function proposals(t: Words, desk: Desk): Card[] {
+  return views(desk.entries).filter((view) => view.state === "proposed").map((view) => ({
+    job: view.id,
+    view,
+    by: "builder",
+    title: t("view.card", { name: apart(view.name) }),
+    fits: [],
+    actions: [t("view.keep"), t("view.drop")],
+    acts: [`keepView:${view.id}`, `dropView:${view.id}`],
+  }));
+}
+
 /** The model the AI view draws, with its cards, activity, helpers and last message from the data. */
 export function atDesk(model: Model, t: Words, f: Draw["f"], desk: Desk): Model {
   const all = messages(desk.entries);
@@ -93,10 +109,12 @@ export function atDesk(model: Model, t: Words, f: Draw["f"], desk: Desk): Model 
   const last = said.findLast((line) => line.from === "person");
   const answer = last && said.find((_, i) => all[i]!.reply === last.id);
   const writing = desk.work?.running === true;
-  const helpers: Helper[] = EMPTY.helpers.map((helper) => ({ id: helper.id, live: helper.id === "writer" ? writing : helper.id === "search" && desk.search.running }));
+  const building = writing && isBuilding(desk.work);
+  const live: Record<Helper["id"], boolean> = { search: desk.search.running, writer: writing && !building, checker: false, builder: building };
+  const helpers: Helper[] = EMPTY.helpers.map((helper) => ({ id: helper.id, live: live[helper.id] }));
   return {
     ...model,
-    cards: model.ai ? cards(model, t, desk, of) : [],
+    cards: model.ai ? [...cards(model, t, desk, of), ...proposals(t, desk)] : [],
     activity: activity(desk.entries).map((one) => ({
       age: age(t, desk, f, one.at),
       text: t(`did.${one.what}`, { name: apart(one.what === "answered" || one.what === "stopped" ? aiName(one.name) : one.name) }),
@@ -147,7 +165,7 @@ export function talkView(d: Draw, desk: Desk, job: string, typed: string): strin
 
 /** A helper's record: what it did, what it may do, and the two ways to steer it. */
 export function recordView(d: Draw, desk: Desk, helper: Helper, name: string, state: string, typed: string): string {
-  const work = helper.id === "writer" ? desk.work : null;
+  const work = helper.id === "writer" || (helper.id === "builder" && isBuilding(desk.work)) ? desk.work : null;
   const time = new Intl.DateTimeFormat(document.documentElement.lang, { timeStyle: "medium" });
   const done: [number, string][] = work
     ? work.steps.map((step) => [Date.parse(step.at), d.t(`record.${step.what}`, { name: apart(aiName(work.ai)) })])
@@ -157,7 +175,7 @@ export function recordView(d: Draw, desk: Desk, helper: Helper, name: string, st
     : `<p class="muted">${esc(d.t("record.none"))}</p>`;
   const stop = (act: string) => `<footer><div class="actions">${button(act, esc(d.t("chat.stop")), "fill")}</div></footer>`;
   // A correction that could not be saved stays in its field after the answer it was for has stopped.
-  const field = work && (work.running || typed)
+  const field = helper.id === "writer" && work && (work.running || typed)
     ? `<div class="add"><input data-act="correct" maxlength="4000" aria-label="${esc(d.t("record.correct"))}" placeholder="${esc(d.t("record.correct"))}" value="${esc(typed)}"></div>`
     : "";
   const steer = field + (work?.running ? stop("work:stop") : helper.id === "search" && desk.search.running ? stop("stop-search:") : "");

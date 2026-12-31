@@ -52,6 +52,7 @@ function plyst(store: Store) {
       // As the engine does: a stopped job comes back as stopped.
       signal.addEventListener("abort", () => resolve({ ok: false, trouble: "stopped", left: null, ai: "claude" }));
     }),
+    view: () => Promise.resolve({ ok: true, blocks: [] }),
     language: () => "English",
     onlySend: (text) => (onlySends(text, "send it") ? "Only your own press sends." : null),
     today: () => "2027-01-05",

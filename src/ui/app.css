@@ -718,3 +718,30 @@ div.told { display: grid; gap: 10px; }
 .tick { display: flex; align-items: baseline; gap: 8px; overflow-wrap: anywhere; }
 .rows .presses { flex: none; justify-content: flex-end; }
 .kinds [aria-pressed="true"] { background: var(--b3); }
+
+/* Small views. Their words come from an AI's code, so every part wraps or cuts what is too long. */
+.view-tab { display: block; max-width: 160px; overflow: hidden; text-overflow: ellipsis; line-height: 24px; }
+.bar.tall .tabs { flex-wrap: wrap; }
+.v-page { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 12px; padding: 18px 16px 24px; }
+.v-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.v-name { min-width: 0; overflow-wrap: anywhere; }
+h1.v-name { font-size: 22px; line-height: 28px; font-weight: 640; }
+.v-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.v-rename { flex: 1 1 100%; }
+.v-out { display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+.v-out h2 { font-size: 15px; font-weight: 620; }
+.v-numbers { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.v-numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; flex: 1 0 110px; max-width: 220px; padding: 8px 12px; border: 1px solid var(--l1); border-radius: 10px; }
+.v-numbers dd { margin: 0; font-size: 22px; line-height: 28px; font-weight: 640; }
+.v-numbers dt { font-size: 12.5px; }
+.v-bars li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 10px; padding: 3px 0; }
+.v-bars li > i { height: 10px; border-radius: 5px; background: var(--l1); overflow: hidden; }
+.v-bars li > i > i { display: block; height: 100%; border-radius: 5px; background: var(--a); }
+.v-table { max-width: 100%; overflow-x: auto; }
+.v-table table { width: 100%; border-collapse: collapse; }
+.v-table th, .v-table td { padding: 6px 10px; border-bottom: 1px solid var(--l1); text-align: start; vertical-align: top; overflow-wrap: normal; }
+.v-table th { font-weight: 620; }
+.v-list { display: flex; flex-direction: column; gap: 4px; }
+.v-all { display: flex; flex-direction: column; gap: 14px; }
+.v-all li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.v-ready { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }

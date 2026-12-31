@@ -9,6 +9,7 @@ import { writeDay } from "./shared/applications.ts";
 import { localTimeZone, wallAt } from "./shared/calendar.ts";
 import { rules } from "./shared/chat.ts";
 import { LANGUAGES } from "./shared/i18n/index.ts";
+import type { Drawn, View } from "./shared/views.ts";
 import { resolveLanguage } from "./shared/languages.ts";
 import type { Settings } from "./shared/settings.ts";
 import { onlySends, sameWords, Workshop, type WorkState } from "./work.ts";
@@ -22,6 +23,8 @@ export function openWork(options: {
   ai: () => AiHost;
   /** The job search, which the Search helper shows. */
   search: () => SearchState;
+  /** Runs a view's code on the person's applications. */
+  view: (view: Pick<View, "code" | "api" | "reads">) => Promise<Drawn>;
 }) {
   const language = () => {
     const { language } = options.settings();
@@ -35,6 +38,7 @@ export function openWork(options: {
       return main === "none" ? null : main;
     },
     run: (job, signal) => options.ai().run(job, undefined, signal),
+    view: options.view,
     language,
     onlySend: (text) => {
       const { t } = said(options.settings());
