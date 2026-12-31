@@ -771,3 +771,46 @@ test("a mark taken back on the dashboard takes the line under the card with it",
   }
 });
 
+// Intent, from the ask for People: "a short message ready from their own profile", with its checks 1,
+// "a draft with a claim missing from the profile is refused", and 4, "the person's AI gets only the
+// contact it writes to".
+test("the AI writes a message to one person from the profile, and one with a claim of its own is refused", only, async () => {
+  const folder = profile();
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  const fact = (type: string, given: Record<string, string>) => store.add("fact", {
+    type, text: "", title: "", organisation: "", place: "", from: "", to: "", level: "", source: "hand", file: "", quote: "", at: "2026-12-01T09:00:00.000Z", ...given,
+  });
+  fact("name", { text: "Jonas Weidner" });
+  fact("job", { title: "Warehouse lead", organisation: "Havelmann Logistik", from: "2021", to: "today" });
+  store.add("contact", { name: "Priya Nair", company: "Halden Rail", reach: "priya@example.com" });
+  store.add("contact", { name: "Tom Baker", company: "Velder Bikes", reach: "tom@example.com" });
+  store.close();
+  writeFileSync(join(folder, "mode.txt"), "invented");
+  const { app, page } = await start(folder);
+  try {
+    await press(page, "view:dash");
+    await press(page, "people");
+    await page.getByRole("button", { name: `${en["job.open"]}: Priya Nair` }).first().click();
+    const write = page.locator('[data-act="h:draft"]');
+    const text = page.locator('[data-act="h:text"]');
+    await write.click();
+    await page.getByRole("alert").filter({ hasText: en["people.refused.claim"].replace("{words}", "led a team") }).waitFor();
+    assert.equal(await text.inputValue(), "");
+    assert.equal(records(folder, "contact")[0]!.drafts, undefined);
+
+    writeFileSync(join(folder, "mode.txt"), "message");
+    await write.click();
+    await until(async () => (await text.inputValue()) !== "");
+    assert.equal(await text.inputValue(), "Hello Priya Nair,\n\nI was Warehouse lead at Havelmann Logistik. Could you introduce me?\n\nThank you!\nJonas Weidner");
+    await write.scrollIntoViewIfNeeded();
+    assert.deepEqual(await faults(page), []);
+    await shot(page, "person-drafted");
+    for (const { input } of jobsAsked(folder) as unknown as { input: { contact: { name: string } } }[]) {
+      assert.equal(input.contact.name, "Priya Nair");
+      assert.ok(!/Tom Baker|Velder|@example\.com/.test(JSON.stringify(input)));
+    }
+    assert.equal(jobsAsked(folder).length, 2);
+  } finally {
+    await app.close();
+  }
+});

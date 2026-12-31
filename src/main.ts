@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { openAi } from "./ai-ipc.ts";
 import { openApplications, said } from "./applications-ipc.ts";
 import { openBackups } from "./backups-ipc.ts";
+import { openPeople } from "./people-ipc.ts";
 import { openSearch } from "./jobs/ipc.ts";
 import { openProfile } from "./profile-ipc.ts";
 import { localDataHome } from "./folders.ts";
@@ -100,6 +101,7 @@ if (app.requestSingleInstanceLock()) {
     const ai = openAi(windows, opened.store);
     const profile = openProfile({ store: opened.store, settings: opened.settings, windows, ai });
     openWriting({ store: opened.store, settings: opened.settings, windows, ai, profile });
+    openPeople({ store: opened.store, settings: opened.settings, windows, ai, profile });
     const search = openSearch(windows, opened.store);
     const jobs = openApplications({ store: opened.store, settings: opened.settings, windows, show: showWindow, sent: opened.backUp });
     const work = openWork({ store: opened.store, settings: opened.settings, windows, ai, search: search.state });

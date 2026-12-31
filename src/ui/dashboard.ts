@@ -217,9 +217,9 @@ export function dashboard(d: Draw, selected: string, link = ""): string {
   return `<div class="scroll" data-scroll="dash">${hero(title, due.length ? due[0]!.why ?? "" : upcoming(d, jobs), lastNight)}${sheet(lines)}</div>${chosenPanel(d, chosen)}`;
 }
 
-export function dashboardBar(d: Draw, on: "today" | "search" | "find" | "add" | "job"): string {
-  const tab = (id: "today" | "search" | "find-jobs", key: "top.today" | "top.search" | "top.find") =>
-    button(id, esc(d.t(key)), "pill", on === (id === "find-jobs" ? "find" : id) ? 'aria-current="page"' : "");
+export function dashboardBar(d: Draw, on: "today" | "search" | "find" | "add" | "job" | "people", owed = 0): string {
+  const tab = (id: "today" | "search" | "find-jobs" | "people", key: "top.today" | "top.search" | "top.find" | "top.people", count = "") =>
+    button(id, esc(d.t(key)) + count, "pill", on === (id === "find-jobs" ? "find" : id) ? 'aria-current="page"' : "");
   const add = button("add", `${icon("plus")}<span>${esc(d.t("top.addRole"))}</span>`, "add-role", `${named(d.t("top.addRole"))} ${on === "add" ? 'aria-current="page"' : ""}`);
-  return `<span class="tabs">${tab("today", "top.today")}${tab("search", "top.search")}${tab("find-jobs", "top.find")}</span><span class="end">${add}</span>`;
+  return `<span class="tabs">${tab("today", "top.today")}${tab("search", "top.search")}${tab("find-jobs", "top.find")}${tab("people", "top.people", owed ? `<em><i class="sig ask" aria-hidden="true"></i>${esc(d.f.number(owed))}</em>` : "")}</span><span class="end">${add}</span>`;
 }

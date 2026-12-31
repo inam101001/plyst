@@ -76,9 +76,15 @@ export function applications(entries: Entry[]): Application[] {
     });
   }
   for (const { id, kind, fields: f } of live) {
+    if (kind === "contact") {
+      // A person can be on several applications and stays when one of them is deleted.
+      for (const on of Array.isArray(f.jobs) ? f.jobs : [f.job]) {
+        jobs.get(text(on))?.contacts.push({ id, name: text(f.name), role: text(f.role), reach: text(f.reach) });
+      }
+      continue;
+    }
     const job = jobs.get(text(f.job));
     if (!job) continue;
-    if (kind === "contact") job.contacts.push({ id, name: text(f.name), role: text(f.role), reach: text(f.reach) });
     if (kind === "document") job.documents.push({ id, name: text(f.name), size: Number(f.size) || 0 });
     if (kind === "date" && day(f.day)) {
       const time = isTime(text(f.time)) ? text(f.time) : "";

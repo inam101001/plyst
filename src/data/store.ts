@@ -101,6 +101,19 @@ export class Store {
     return id;
   }
 
+  /** Many records in one save, so that a long file is taken in at once or not at all. */
+  addAll(kind: string, all: Record<string, Value>[]): void {
+    if (!all.length) return;
+    this.#write(() => {
+      const insert = this.#db.prepare("INSERT INTO records (id, kind) VALUES (?, ?)");
+      for (const fields of all) {
+        const id = randomUUID();
+        insert.run(id, kind);
+        this.#put(id, fields);
+      }
+    });
+  }
+
   set(id: string, fields: Record<string, Value>): void {
     this.#write(() => {
       if (!this.#db.prepare("SELECT 1 FROM records WHERE id = ? AND deleted = 0").get(id)) throw new Error(`No record ${id}`);

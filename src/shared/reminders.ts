@@ -4,7 +4,9 @@ import { applications, type Application, type Entry, lastHeard, localDate, readD
 import { wallAt, zonedInstant } from "./calendar.ts";
 import { addDays, daysFrom, type Formats } from "./format.ts";
 import type { Words } from "./i18n/index.ts";
+import { due as owed, people } from "./people.ts";
 
+/** `job`: the application a press opens, or "people" for the People page. */
 export type Reminder = { key: string; job: string; title: string; body: string };
 
 const HOUR = 3_600_000;
@@ -48,6 +50,19 @@ function ofJob(job: Application, t: Words, f: Formats, now: number, zone: string
   return due;
 }
 
+// Thank-yous and the one reminder of a request, from nine in the morning of their day.
+function ofPeople(entries: Entry[], jobs: Application[], t: Words, now: number, zone: string): Reminder[] {
+  return owed(people(entries), jobs, writeDay(wallAt(now, zone)), zone)
+    .filter((one) => now >= zonedInstant(readDay(one.from), 9, 0, zone))
+    .map((one) => ({
+      key: `${one.person.id}:${one.what}:${one.key}:${one.since}`,
+      job: "people",
+      title: t(one.what === "thanks" ? "remind.thank" : "remind.nudge", { name: one.person.name }),
+      body: t(one.what === "thanks" ? "remind.thankBody" : "remind.nudgeBody"),
+    }));
+}
+
 export function dueReminders(entries: Entry[], t: Words, f: Formats, now: number, zone: string, shown: ReadonlySet<string>): Reminder[] {
-  return applications(entries).flatMap((job) => ofJob(job, t, f, now, zone)).filter((reminder) => !shown.has(reminder.key));
+  const jobs = applications(entries);
+  return [...jobs.flatMap((job) => ofJob(job, t, f, now, zone)), ...ofPeople(entries, jobs, t, now, zone)].filter((reminder) => !shown.has(reminder.key));
 }

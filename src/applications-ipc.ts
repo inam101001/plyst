@@ -33,7 +33,7 @@ const read = (store: Store): Entry[] => store.list(undefined, "data").filter((en
 /** Deleted by the person, or a part of an application that was. */
 const gone = (entries: Entry[]) => {
   const jobs = new Set(entries.filter((entry) => entry.kind === "job" && entry.fields.binned !== true).map((entry) => entry.id));
-  return entries.filter((entry) => entry.fields.binned === true || (typeof entry.fields.job === "string" && !jobs.has(entry.fields.job)));
+  return entries.filter((entry) => entry.fields.binned === true || (entry.kind !== "contact" && typeof entry.fields.job === "string" && !jobs.has(entry.fields.job)));
 };
 
 /** The words and formats of the language the person reads, for what the main process says itself. */
@@ -127,7 +127,7 @@ export function openApplications(options: {
     addContact: (store, o) => {
       const name = text(o.name, 200);
       if (!name) throw new Error(said(options.settings()).t("error.name"));
-      store.add("contact", { job: jobOf(store, o.job).id, name, role: text(o.role, 200), reach: text(o.reach, 200) });
+      store.add("contact", { jobs: [jobOf(store, o.job).id], name, role: text(o.role, 200), reach: text(o.reach, 200), source: "typed" });
     },
     addDate: (store, o) => {
       const day = dayOrNone(o.day);

@@ -84,8 +84,8 @@ kbd { font: 400 11px/1 var(--fixed); opacity: .7; white-space: nowrap; }
   direction: inherit;
 }
 /* Where the window's buttons leave too little room for one row, the tabs or "All jobs" drop to a
-   second one, under the buttons. */
-.bar.tall { flex-wrap: wrap; height: auto; padding-block: 10px; row-gap: 6px; }
+   second one. The gap puts that row wholly below them: they are as tall as the one-row bar, 52px. */
+.bar.tall { flex-wrap: wrap; height: auto; padding-block: 10px; row-gap: 10px; }
 /* "All jobs" stands in the row in a narrow window, and wherever centring would lay it on a neighbour. */
 .bar.inline .all { position: static; transform: none; }
 .bar.inline .menu { left: auto; right: 10px; transform: none; top: 100%; }
@@ -710,3 +710,11 @@ div.told { display: grid; gap: 10px; }
 .said-only.helpers:focus-within { position: static; width: auto; height: auto; overflow: visible; clip-path: none; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; align-self: flex-end; gap: 6px; }
 .has-solar .home .helpers:focus-within { pointer-events: auto; }
 .has-solar .helpers:focus-within button { background: var(--b0); }
+
+/* People: the sections of one column, and a tick beside a name from an invitation. */
+.people section { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.people h2, .parts h3 { font-size: 15px; font-weight: 620; }
+.parts h3 { margin-block: 14px 4px; }
+.tick { display: flex; align-items: baseline; gap: 8px; overflow-wrap: anywhere; }
+.rows .presses { flex: none; justify-content: flex-end; }
+.kinds [aria-pressed="true"] { background: var(--b3); }
