@@ -17,11 +17,7 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
       },
       {
         heading: "Responsible for the content",
-        blocks: ["Responsible for the content of this website under § 18 (2) MStV: {operator}, at the address above."],
-      },
-      {
-        heading: "Consumer disputes",
-        blocks: ["We are neither obliged nor willing to take part in dispute proceedings before a consumer arbitration board."],
+        blocks: ["Responsible for the content of this website under § 18 (2) MStV: {operator}, {address}."],
       },
       {
         heading: "Links",
@@ -33,6 +29,17 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
     title: "Privacy policy",
     updated,
     sections: [
+      {
+        heading: "The short version",
+        blocks: [
+          [
+            "Your CV and applications are stored on your own computer. The people who make plyst have no server and get no data from the app.",
+            "If you use an AI, your CV and your work go straight to the AI company you chose, under your own account.",
+            "A job search goes from your computer to job services and employers' websites, which see your IP address.",
+            "This website sets no cookies and does no tracking. GitHub, which hosts it, gets your IP address.",
+          ],
+        ],
+      },
       {
         heading: "Who is responsible",
         blocks: ["{operator}, {address}. Email: {email}.", "This policy covers this website and the plyst app."],
@@ -69,11 +76,12 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
         blocks: [
           "Under the GDPR you can ask what data we hold about you, have it corrected or deleted, have its use limited, object to its use and receive a copy. Write to {email}.",
           "You can also complain to a data protection authority, for example the one where you live.",
+          "German data protection law applies too, and you keep the rights the law of your own country gives you.",
         ],
       },
       {
         heading: "If you write to us",
-        blocks: ["If you send an email or open a public report on GitHub, we use what you send to answer you. The legal basis is our legitimate interest in answering you (Art. 6(1)(f) GDPR). We keep an email as long as we need it to deal with your request, and longer only where the law requires it. A report on GitHub can be read by everyone."],
+        blocks: ["If you send an email or open a public report on GitHub, we use what you send only to answer you. The legal basis is our legitimate interest in answering you (Art. 6(1)(f) GDPR). We keep your email until your request is dealt with, and longer only where the law requires it. A report on GitHub can be read by everyone."],
       },
     ],
   },
@@ -83,7 +91,7 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
     sections: [
       {
         heading: "What these terms cover",
-        blocks: ["These terms apply to the plyst app and to this website, which are run by {operator}. By installing or using plyst you agree to them."],
+        blocks: ["These terms apply to the plyst app and to this website, which are run by {operator}. If you install or use plyst, you agree to these terms. If you do not agree, do not use it."],
       },
       {
         heading: "plyst",
@@ -95,14 +103,14 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
       {
         heading: "Your AI account",
         blocks: [
-          "plyst works through an account you hold with an AI company. You are responsible for that account: for having the right to use it this way, for following that company's terms and usage rules, and for any charges and limits it applies.",
+          "plyst works through your own account with an AI company. You are responsible for that account: make sure you may use it this way, follow that company's terms and rules, and pay what it charges. Its limits apply to you.",
           "These companies can change their rules, limit or close access without notice. Then plyst may stop working with them.",
         ],
       },
       {
         heading: "AI output can be wrong",
         blocks: [
-          "What an AI writes or says can be wrong or made up. Check every fact before you rely on it or send it.",
+          "An AI can make mistakes. What it writes or says can be wrong or made up, so check every fact before you rely on it or send it.",
           "You are responsible for what you send to an employer and for how you use the results. plyst does not promise interviews or job offers.",
         ],
       },
@@ -112,12 +120,12 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
       },
       {
         heading: "Acceptable use",
-        blocks: ["Do not use plyst or this website to:", ["break the law or infringe anyone's rights;", "send spam or messages people did not ask for;", "break the terms of the services plyst connects to."]],
+        blocks: ["Do not use plyst or this website to:", ["break the law or infringe anyone's rights;", "send spam or messages people did not ask for;", "spread harmful software or attack computers, networks or services;", "harass or disturb other people;", "break the terms of the services plyst connects to."]],
       },
       {
         heading: "Warranty and liability",
         blocks: [
-          "plyst is free and provided as it is, without any warranty, as far as the law allows.",
+          "plyst is free and comes as it is. We do not promise that it always works or has no faults, and we give no warranty, as far as the law allows.",
           "We are liable for harm caused on purpose or by gross negligence, for injury to life, body or health, and wherever the law does not allow liability to be excluded. Otherwise we are not liable. Your rights as a consumer under mandatory law remain.",
         ],
       },
