@@ -56,7 +56,7 @@ function profile(views: Fields[] = [], language = "en") {
 const saved = (name: string, code = CODE, api = 1): Fields => ({ name, code, api, reads: ANSWER.reads, state: "kept", at: new Date().toISOString() });
 
 // The longest name a person can type, and more rows than a window holds.
-const LONG_NAME = "Answers by country and by kind of work";
+const LONG_NAME = "Answers by country and also kind of work";
 const LONG = `function view() {
   var label = "Consumer and design research in the north of the country, part ";
   var numbers = [], bars = [], table = [], list = [];
