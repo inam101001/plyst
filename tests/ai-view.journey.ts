@@ -202,7 +202,7 @@ test("a long employer name is shown whole on the card, in the lists and over its
     const card = page.locator(".card");
     const scrolled = await card.evaluate((e) => (e.scrollTop = e.scrollHeight, e.dataset.drawn = "once", e.scrollTop));
     assert.ok(scrolled > 0, "the card does not scroll");
-    await resize(app, page, 481);
+    await resize(app, page, 500);
     assert.equal(await card.getAttribute("data-drawn"), null);
     assert.ok(await card.evaluate((e) => e.scrollTop) > 0, "a redraw put the card back to its top");
     await shot(page, "ai-view-long-name-set-aside");
