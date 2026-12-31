@@ -9,6 +9,8 @@ import { after, before, beforeEach, test } from "node:test";
 import { ChatGpt } from "../src/ai/chatgpt.ts";
 import { PiCredentials } from "../src/ai/pi-credentials.ts";
 import { Secrets } from "../src/ai/secrets.ts";
+import { borneOut, extractJob } from "../src/profile/extract.ts";
+import { factsOfIt, longestText } from "./made-cvs.ts";
 
 const folder = mkdtempSync(join(tmpdir(), "plyst-chatgpt-pi-"));
 const secretKey = randomBytes(32);
@@ -39,6 +41,8 @@ let usageBody: unknown = {
   },
 };
 let usageQueue: unknown[] = [];
+// The reading of the plan gets no answer until its request is ended.
+let usageHangs = false;
 // What the renewal of a sign-in meets: an answer of the token service, or a request that never gets one.
 let renewal: { status: number; body: string } | Error | null = null;
 
@@ -86,6 +90,7 @@ const fakeFetch: typeof fetch = async (input, init) => {
     return new Response(streamBody, { status: streamStatus, headers: { "content-type": "text/event-stream" } });
   }
   if (url.hostname === "chatgpt.com" && url.pathname.endsWith("/wham/usage")) {
+    if (usageHangs) return new Promise((_, reject) => init!.signal!.addEventListener("abort", () => reject(init!.signal!.reason)));
     const next = usageQueue.length ? usageQueue.shift() : usageBody;
     return new Response(JSON.stringify(next), { status: 200, headers: { "content-type": "application/json" } });
   }
@@ -96,6 +101,7 @@ before(() => { globalThis.fetch = fakeFetch; });
 beforeEach(() => {
   requests = [];
   usageQueue = [];
+  usageHangs = false;
   streamStatus = 200;
   renewal = null;
   streamBody = responseEvents();
@@ -277,6 +283,32 @@ test("a 429 is a reached limit only when the reading is full or cannot be read",
 });
 
 // Intent: a new sign-in is asked for only on proof that the old one ended.
+// The ask: "reading a CV with an AI cannot be cancelled, so add a stop". The plan is read before a CV is sent.
+// Without the stop that reading holds the job for 45 seconds.
+test("a stop while ChatGPT's plan is read ends the job at once and sends nothing", { timeout: 10_000 }, async () => {
+  const { secrets, chatgpt } = client("stopped");
+  await saveCodex(secrets);
+  usageHangs = true;
+  const stop = new AbortController();
+  const running = chatgpt.run(job, stop.signal);
+  while (!requests.some((request) => request.url.pathname.endsWith("/wham/usage"))) await new Promise((resolve) => setImmediate(resolve));
+  stop.abort();
+  const reply = await running;
+  assert.equal(reply.ok ? "ok" : reply.trouble, "stopped");
+  assert.equal(requests.filter((request) => request.url.pathname.endsWith("/codex/responses")).length, 0);
+});
+
+// The ask: ChatGPT, Google and Grok have read no CV yet, "so prove this with stand-ins".
+test("the longest CV reaches ChatGPT whole, and the facts it states come back", async () => {
+  const { secrets, chatgpt } = client("cv");
+  await saveCodex(secrets);
+  streamBody = responseEvents(JSON.stringify(factsOfIt));
+  const reply = await chatgpt.run(extractJob(longestText), new AbortController().signal);
+  const sent = requests.find((request) => request.url.pathname.endsWith("/codex/responses"))!;
+  assert.ok(JSON.parse(sent.body).input.at(-1).content[0].text === longestText);
+  assert.deepEqual(borneOut(reply.ok && reply.data, longestText).map((one) => one.text), ["Ingrid Solheim"]);
+});
+
 test("a renewal that fails ends the sign-in only when the company refuses it", async () => {
   const { secrets, chatgpt } = client("renewal");
   const cases = [

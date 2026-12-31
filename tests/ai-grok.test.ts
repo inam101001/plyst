@@ -10,6 +10,8 @@ import { Grok } from "../src/ai/grok.ts";
 import { GROK_USAGE_URL } from "../src/ai/grok-usage.ts";
 import { Secrets } from "../src/ai/secrets.ts";
 import type { Job } from "../src/ai/types.ts";
+import { borneOut, extractJob } from "../src/profile/extract.ts";
+import { factsOfIt, longestText } from "./made-cvs.ts";
 
 const folder = mkdtempSync(join(tmpdir(), "plyst-grok-pi-"));
 // Reversed bytes are enough to show that a sign-in is never written as it came.
@@ -40,11 +42,11 @@ function credits(used: number | null, period = 2) {
   return new Uint8Array([0, 0, 0, 0, message.length, ...message]);
 }
 
-const events = [
+const answering = (text: string) => [
   { type: "response.created", response: { id: "made-up" } },
   { type: "response.output_item.added", output_index: 0, item: { type: "message", id: "m", role: "assistant", content: [] } },
-  { type: "response.output_text.delta", output_index: 0, content_index: 0, delta: '{"fit":"weak"}' },
-  { type: "response.completed", response: { id: "made-up", status: "completed", output: [{ type: "message", id: "m", role: "assistant", content: [{ type: "output_text", text: '{"fit":"weak"}' }] }] } },
+  { type: "response.output_text.delta", output_index: 0, content_index: 0, delta: text },
+  { type: "response.completed", response: { id: "made-up", status: "completed", output: [{ type: "message", id: "m", role: "assistant", content: [{ type: "output_text", text }] }] } },
 ].map((event) => `data: ${JSON.stringify(event)}\n\n`).join("");
 
 let requests: { url: string; headers: Headers; body: string }[] = [];
@@ -53,6 +55,8 @@ let meter: Uint8Array<ArrayBuffer>;
 let tokenRefused = false;
 // A test holds the token service's answer back with this.
 let tokenWaits: Promise<void> | null = null;
+// The reading of the week gets no answer until its request is ended.
+let meterHangs = false;
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 const service: typeof fetch = async (input, init) => {
   const url = String(input instanceof Request ? input.url : input);
@@ -69,7 +73,10 @@ const service: typeof fetch = async (input, init) => {
       : json({ access_token: "made-up-access", refresh_token: "made-up-refresh", expires_in: 3_600 });
   }
   if (url === "https://api.x.ai/v1/responses") return new Response(answer.body, { status: answer.status, headers: { "content-type": "text/event-stream" } });
-  if (url === GROK_USAGE_URL) return new Response(meter);
+  if (url === GROK_USAGE_URL) {
+    if (meterHangs) return new Promise((_, reject) => init!.signal!.addEventListener("abort", () => reject(init!.signal!.reason)));
+    return new Response(meter);
+  }
   return new Response("Unexpected request.", { status: 404 });
 };
 const originalFetch = globalThis.fetch;
@@ -80,10 +87,11 @@ after(() => {
 });
 beforeEach(() => {
   requests = [];
-  answer = { status: 200, body: events };
+  answer = { status: 200, body: answering('{"fit":"weak"}') };
   meter = credits(36.4);
   tokenRefused = false;
   tokenWaits = null;
+  meterHangs = false;
 });
 
 function client(name: string) {
@@ -152,6 +160,31 @@ test("a used-up week sends nothing, and a 402 is the limit", async () => {
   answer = { status: 402, body: JSON.stringify({ error: "Payment required" }) };
   const refused = await grok.run(job, go());
   assert.equal(refused.ok ? "ok" : refused.trouble, "limit");
+});
+
+// The ask: "reading a CV with an AI cannot be cancelled, so add a stop". The week is read before a CV is sent.
+// Without the stop that reading holds the job for 45 seconds.
+test("a stop while Grok's week is read ends the job at once and sends nothing", { timeout: 10_000 }, async () => {
+  const { grok } = client("stopped");
+  await signIn(grok);
+  meterHangs = true;
+  const stop = new AbortController();
+  const running = grok.run(job, stop.signal);
+  while (!requests.some((request) => request.url === GROK_USAGE_URL)) await new Promise((resolve) => setImmediate(resolve));
+  stop.abort();
+  const reply = await running;
+  assert.equal(reply.ok ? "ok" : reply.trouble, "stopped");
+  assert.equal(asked().length, 0);
+});
+
+// The ask: ChatGPT, Google and Grok have read no CV yet, "so prove this with stand-ins".
+test("the longest CV reaches Grok whole, and the facts it states come back", async () => {
+  const { grok } = client("cv");
+  await signIn(grok);
+  answer.body = answering(JSON.stringify(factsOfIt));
+  const reply = await grok.run(extractJob(longestText), go());
+  assert.ok(JSON.parse(asked()[0]!.body).input.at(-1).content[0].text === longestText);
+  assert.deepEqual(borneOut(reply.ok && reply.data, longestText).map((one) => one.text), ["Ingrid Solheim"]);
 });
 
 test("an account that xAI refuses is named refused, at sign-in and at a job", async () => {

@@ -572,7 +572,7 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 .first .plate.first-run { width: 100%; align-items: stretch; margin-bottom: auto; padding: 14px 20px 24px; gap: 13px; }
 .first-run h1:focus { outline: none; }
 .first-run > .hello { font-size: 17px; line-height: 1.4; color: var(--ink); }
-.first-run > p, .first-run > .hint { text-align: center; }
+.first-run > p, .first-run > .hint, .first-run > .told > p { text-align: center; }
 .first-run .find-choice, .first-run .find { max-width: none; padding: 0; }
 .first-run section, .first-run .ai-confirm, .first-run .find, .first-run .fact-form, .first-run .facts ul { text-align: start; }
 .first-run .actions { justify-content: center; }
@@ -580,6 +580,9 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 .steps-on { padding-top: 8px; }
 .told { font-weight: 600; }
 .told:empty { display: none; }
+/* What a file gave and what was left out of it, or the reading of one with its Stop. */
+div.told { display: grid; gap: 10px; }
+.told p button { margin-inline-start: 12px; }
 /* An error with the computer's own words folded under it. */
 .fault:not([hidden]) { display: grid; gap: 10px; min-width: 0; }
 .fault summary { cursor: pointer; color: var(--mu); }

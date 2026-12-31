@@ -1,7 +1,7 @@
 // The first start after the choice of AI, and the Profile page of Settings: the person's facts, each
 // with where it came from. A fact a file offered counts only after their yes.
 import type { ProfileReply } from "../profile-ipc.ts";
-import type { ProfileView, ReadResult, Step } from "../profile/profile.ts";
+import type { Cut, ProfileView, ReadResult, Step } from "../profile/profile.ts";
 import { COMPANY, type AiId } from "../ai/types.ts";
 import { FACT_TYPES, FIELDS, type Fact, type FactType, type Part, type Proposal, values } from "../shared/facts.ts";
 import type { Key } from "../shared/i18n/index.ts";
@@ -27,8 +27,10 @@ function lines(fact: Proposal): string {
 export function profileScreen(call: ProfileCall, redraw: () => void) {
   const s = {
     view: null as ProfileView | null,
-    reading: false,
+    reading: null as "cv" | "linkedin" | null,
     result: null as ReadResult | null,
+    /** Set where the last CV was read only in part, also on the step its facts are checked in. */
+    cut: null as Cut | null,
     error: null as string | null,
     /** The offer or fact being corrected. */
     editing: null as string | null,
@@ -50,26 +52,44 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
 
   async function go(step: Step): Promise<void> {
     s.editing = s.removing = s.unnamed = null;
-    s.result = null;
+    s.result = s.cut = null;
     await send("go", { step });
     document.querySelector<HTMLElement>(".first-run h1")?.focus();
   }
 
   async function pick(kind: "cv" | "linkedin"): Promise<void> {
     if (s.reading) return;
-    s.reading = true;
-    s.result = null;
+    s.reading = kind;
+    s.result = s.cut = null;
     s.error = null;
     redraw();
     try {
       const reply = await send("pick", { kind });
       s.result = reply.result ?? null;
+      s.cut = s.result?.cut ?? null;
     } finally {
-      s.reading = false;
+      s.reading = null;
       redraw();
     }
+    if (s.result?.trouble === "stopped") focusPick();
     // Only from the step that asked: the person may have gone on while the AI was reading.
-    if (s.view?.step === "cv" && s.result?.found) void go("facts");
+    if (s.view?.step === "cv" && s.result?.found) {
+      const { cut } = s;
+      void go("facts");
+      s.cut = cut;
+    }
+  }
+
+  /** Stop is gone once it was pressed, so whoever pressed it with the keyboard goes on from the button before it. */
+  const focusPick = () => document.querySelector<HTMLElement>('[data-act="p:pick:cv"]')?.focus();
+
+  async function stop(): Promise<void> {
+    const reply = await send("stop");
+    // A window opened while the file was being read did not ask for it, so nothing else tells it of the end.
+    if (s.reading) return;
+    s.result = reply.result ?? null;
+    redraw();
+    focusPick();
   }
 
   /** The parts typed into a form whose boxes are named `p:<form>.<part>`. */
@@ -100,6 +120,7 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
   const actions: Record<string, (argument: string) => unknown> = {
     go: (step) => go(step as Step),
     pick: (kind) => pick(kind as "cv" | "linkedin"),
+    stop: () => stop(),
     yes: (id) => send("accept", { id }),
     no: (id) => send("reject", { id }),
     all: (type) => send("acceptAll", { ids: s.view!.proposals.filter((one) => one.type === type).map((one) => one.id) }),
@@ -126,15 +147,21 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
   const problemText = (d: Draw, setup: AiSetup): string => {
     const result = s.result;
     if (!result) return "";
+    if (result.trouble === "stopped") return d.t("chat.stopped");
     if (result.problem === "ai") return troubleText(d.t, result.ai as AiId, result.trouble!);
     if (result.problem) return d.t(`profile.problem.${result.problem}` as Key);
     return result.found ? d.t("profile.found", { n: result.found }) : d.t("profile.nothingNew");
   };
 
   function status(d: Draw, setup: AiSetup): string {
-    if (s.error) return `<div class="told fault" role="status">${s.view ? fault(d.t, s.error) : folded(d.t, d.t("error.profile"), s.error)}</div>`;
+    const failed = s.error ? `<div class="told fault" role="status">${s.view ? fault(d.t, s.error) : folded(d.t, d.t("error.profile"), s.error)}</div>` : "";
+    // A file still being read keeps its Stop when another step fails meanwhile.
+    if (failed && !s.reading) return failed;
     const text = s.reading ? d.t("profile.reading") : problemText(d, setup);
-    return `<p class="told" role="status">${esc(text)}</p>`;
+    // A LinkedIn export is read at once, so only a CV leaves time to stop.
+    const stop = s.reading === "cv" || s.result?.problem === "busy" ? button("p:stop", esc(d.t("chat.stop")), "outline") : "";
+    const cut = !s.cut ? "" : "of" in s.cut ? d.t("profile.cutPages", { n: s.cut.pages, of: s.cut.of }) : d.t("profile.cutText", { n: s.cut.characters });
+    return `${failed}<div class="told" role="status">${text ? `<p>${esc(text)}${stop}</p>` : ""}${cut ? `<p>${esc(cut)}</p>` : ""}</div>`;
   }
 
   /** The two files plyst reads. A CV is read by the AI, so it is offered only with one. */

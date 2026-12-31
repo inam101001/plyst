@@ -12,7 +12,9 @@ import { GrokBuild } from "../src/ai/grok-build.ts";
 import { Grok } from "../src/ai/grok.ts";
 import { AiHost } from "../src/ai/host.ts";
 import { locate } from "../src/ai/program.ts";
-import type { Job } from "../src/ai/types.ts";
+import type { Job, Reply } from "../src/ai/types.ts";
+import { borneOut, extractJob } from "../src/profile/extract.ts";
+import { factsOfIt, longestText } from "./made-cvs.ts";
 
 const made: string[] = [];
 after(() => made.forEach((folder) => rmSync(folder, { recursive: true, force: true })));
@@ -229,6 +231,19 @@ test("Google's answer counts only when its program did nothing but answer", asyn
   const acted = googleRun(answered("user_input", "tool", "finish"), { stdout: usage(0.4) });
   const second = await new Google(acted.options).run(job, new AbortController().signal);
   assert.equal(second.ok === false && second.trouble, "bad-answer");
+});
+
+// The ask: ChatGPT, Google and Grok have read no CV yet, "so prove this with stand-ins".
+test("the longest CV reaches Google's and xAI's programs whole, and the facts it states come back", async () => {
+  const names = (reply: Reply) => borneOut(reply.ok && reply.data, longestText).map((one) => one.text);
+  const google = googleRun({ stdout: lines({ event: "result", result: { status: "SUCCESS", structured_output: factsOfIt } }) }, { stdout: usage(0.5) });
+  assert.deepEqual(names(await new Google(google.options).run(extractJob(longestText), go())), ["Ingrid Solheim"]);
+  const { stdin } = google.calls().find((call) => call.args.includes("--input-format"))!;
+  assert.ok(JSON.parse(stdin).message.content.endsWith(`\n\n${longestText}`));
+
+  const grok = standIn([{ when: "--json-schema", stdout: lines(init([]), { type: "result", is_error: false, structured_output: factsOfIt }) }]);
+  assert.deepEqual(names(await new GrokBuild(grok.options).run(extractJob(longestText), go())), ["Ingrid Solheim"]);
+  assert.ok(grok.calls()[0]!.stdin === longestText);
 });
 
 test("Grok Build has no tools named back on and a time limit of its own", async () => {

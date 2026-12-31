@@ -2,7 +2,7 @@
 import { openaiCodexProvider } from "@earendil-works/pi-ai/providers/openai-codex";
 import { openaiProvider } from "@earendil-works/pi-ai/providers/openai";
 import { failure } from "./connector.ts";
-import { liveFetch, type Models, piAsk, piJob, piModels, piSignIn, record } from "./pi.ts";
+import { briefly, liveFetch, type Models, piAsk, piJob, piModels, piSignIn, record } from "./pi.ts";
 import { PiCredentials } from "./pi-credentials.ts";
 import type { Secrets } from "./secrets.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State, Window } from "./types.ts";
@@ -94,15 +94,15 @@ export class ChatGpt implements Connector {
 
   async run(job: Job, signal: AbortSignal): Promise<Reply> {
     if (signal.aborted) return { ...failure("stopped"), left: null };
-    return piJob(() => this.left(), () => piAsk(this.#models, this.#key() ? "openai" : "openai-codex", MODEL, job, {
+    return piJob(() => this.left(signal), () => piAsk(this.#models, this.#key() ? "openai" : "openai-codex", MODEL, job, {
       signal, timeoutMs: this.timeoutMs, fetch: this.#fetch, effort: "medium",
     }));
   }
 
-  async left(): Promise<Left> {
+  async left(signal?: AbortSignal): Promise<Left> {
     if (this.#key()) return null;
     try {
-      const auth = await this.#models.getAuth("openai-codex", { signal: AbortSignal.timeout(45_000) });
+      const auth = await this.#models.getAuth("openai-codex", { signal: briefly() });
       if (!auth?.auth.apiKey) return null;
       const account = accountId(auth.auth.apiKey);
       const answer = await this.#fetch(USAGE_URL, {
@@ -111,7 +111,7 @@ export class ChatGpt implements Connector {
           ...(account ? { "chatgpt-account-id": account } : {}),
           "user-agent": "plyst",
         },
-        signal: AbortSignal.timeout(45_000),
+        signal: briefly(signal),
       });
       if (!answer.ok) return null;
       return usageWindows(await answer.json());

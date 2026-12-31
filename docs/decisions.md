@@ -148,6 +148,7 @@ These pages can be read as not allowing what plyst does with a person's subscrip
 - The smallest window is 480 pixels wide.
 - A theme made from a wish needs an AI. Every other part of Settings works without one. Nothing a wish or a slider makes is saved before "Save theme".
 - The first start takes four steps: which AI, your CV or LinkedIn export, a yes, change or no to each fact found, and what to search for. Each step can be skipped, and closing plyst keeps the place.
+- Of a CV, plyst reads the first 30 pages of a PDF and the first 60,000 characters of any file, and says so when it left something out. The person can stop the reading, which keeps nothing. A scanned page and an old Word file (.doc) are not read; plyst says what to do instead.
 - People can ask for small extra views. They run closed off: a copy of job names, places and pay, no CV, letter, mail or contact, and no internet.
 - People can connect mail and a calendar. plyst never sends or deletes a mail on its own.
 - "People who can help" holds only contacts the person adds. They stay on the person's computer.

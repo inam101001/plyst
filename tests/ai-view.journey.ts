@@ -1,39 +1,18 @@
 // The AI view over the person's own data, in the built window, with a scripted program in Claude
 // Code's place: plyst starts it, reads it and ends it as it would the real one. Windows only, as the
-// stand-in is a claude.exe compiled here. Run `npm run build` first.
+// stand-in is a claude.exe compiled for Windows. Run `npm run build` first.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { after, before, test } from "node:test";
+import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import type { Page } from "playwright-core";
 import { Store } from "../src/data/store.ts";
 import { en } from "../src/shared/i18n/en.ts";
 import { CATALOGUES, LANGUAGES } from "../src/shared/i18n/index.ts";
+import { claudeOnly, windowsOnly as only } from "./claude-program.ts";
 import { faults, folders, keep, open, press, resize, shot } from "./journey-app.ts";
-
-const only = { skip: process.platform !== "win32" && "the stand-in program is compiled for Windows" };
-const bin = mkdtempSync(join(tmpdir(), "plyst-claude-"));
-after(() => rmSync(bin, { recursive: true, force: true, maxRetries: 5 }));
-
-// The launcher hands its arguments on as they came, so none is quoted a second time.
-const LAUNCHER = `using System; using System.Diagnostics;
-class Launcher { static int Main() {
-  string line = Environment.CommandLine;
-  int end = line.StartsWith("\\"") ? line.IndexOf('"', 1) + 1 : line.IndexOf(' ');
-  var start = new ProcessStartInfo(Environment.GetEnvironmentVariable("PLYST_STAND_NODE"),
-    "\\"" + Environment.GetEnvironmentVariable("PLYST_STAND_SCRIPT") + "\\" " + line.Substring(end)) { UseShellExecute = false };
-  var child = Process.Start(start); child.WaitForExit(); return child.ExitCode;
-} }`;
-
-before(() => {
-  if (process.platform !== "win32") return;
-  writeFileSync(join(bin, "claude.cs"), LAUNCHER);
-  const compiler = join(process.env.WINDIR!, "Microsoft.NET", "Framework64", "v4.0.30319", "csc.exe");
-  execFileSync(compiler, ["/nologo", `/out:${join(bin, "claude.exe")}`, join(bin, "claude.cs")]);
-});
 
 const day = (days: number) => {
   const d = new Date(Date.now() + days * 86_400_000);
@@ -68,12 +47,7 @@ function profile(jobs: Job[] = FOUR, mode: "answer" | "spent" | "held" | "refuse
 }
 
 const start = async (folder: string) => {
-  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => name.toUpperCase() !== "PATH")) as Record<string, string>;
-  const opened = await open(folder, [], null, {
-    // Nothing of the computer's own is found: only the stand-in.
-    ...env, PATH: bin, HOME: folder, USERPROFILE: folder, LOCALAPPDATA: folder,
-    PLYST_STAND_NODE: process.execPath, PLYST_STAND_SCRIPT: join(import.meta.dirname, "claude-stand-in.ts"), PLYST_STAND_DIR: folder,
-  }, false);
+  const opened = await open(folder, [], null, claudeOnly(folder), false);
   await press(opened.page, "view:ai");
   await opened.page.locator(".card, .home").first().waitFor();
   return opened;

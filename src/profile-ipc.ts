@@ -26,7 +26,7 @@ export function openProfile(options: { store: () => Store | undefined; settings:
     },
     isNew: () => options.ai().choice().main === null,
     pdf: (bytes) => pdfText(bytes, join(import.meta.dirname, "profile", "cmaps")),
-    ai: { main, run: (job) => options.ai().run(job) },
+    ai: { main, run: (job, signal) => options.ai().run(job, undefined, signal) },
   });
 
   type Given = Record<string, unknown>;
@@ -36,10 +36,13 @@ export function openProfile(options: { store: () => Store | undefined; settings:
     pick: async (o) => {
       const [window] = options.windows();
       const types = o.kind === "linkedin" ? ["zip"] : ["pdf", "docx"];
-      const picked = await dialog.showOpenDialog(window!, { properties: ["openFile"], filters: [{ name: types.join(", "), extensions: types }] });
+      // An old Word file can be picked too, so that plyst can say what to do with it.
+      const extensions = o.kind === "linkedin" ? types : [...types, "doc"];
+      const picked = await dialog.showOpenDialog(window!, { properties: ["openFile"], filters: [{ name: types.join(", "), extensions }] });
       const path = picked.filePaths[0];
       return picked.canceled || !path ? undefined : profile.read(path);
     },
+    stop: () => profile.stop(),
     add: (o) => void profile.add(o.type, o, o.apart === true),
     accept: (o) => profile.accept(o.id, o.changed as Given | undefined),
     acceptAll: (o) => profile.acceptAll(o.ids),
