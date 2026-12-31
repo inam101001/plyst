@@ -88,8 +88,9 @@ export async function readLink(net: Net, address: string): Promise<Pasted> {
       if (!job && !jobs.partial) return { ...link, closed: true };
       if (job) return { ...link, title: job.title.trim(), company: job.company ?? feed.slug, place: job.places.join("; ") || null };
     } catch (error) {
-      // The employer's feed is closed to us or has moved; the page itself may still answer.
       if (!(error instanceof FeedError)) throw error;
+      if (error.status === 410) return { ...link, closed: true };
+      // The employer's feed is closed to us or has moved; the page itself may still answer.
     }
   }
   let reply;

@@ -13,7 +13,8 @@ export type Ask = {
   /** The answer is not text: it is given as `data`, as received. */
   binary?: boolean;
 };
-export type Reply = { status: number; headers: Record<string, string>; body: string; bytes: number; data?: Uint8Array };
+/** `url`: the address that answered, after any redirects. */
+export type Reply = { status: number; headers: Record<string, string>; body: string; bytes: number; data?: Uint8Array; url?: string };
 export type Transport = (url: string, ask: Ask) => Promise<Reply>;
 
 /**
@@ -110,7 +111,7 @@ export const transport = (send: typeof request = request, most = MOST_UNPACKED):
             if (encoding === "gzip") raw = gunzipSync(raw, limit);
             else if (encoding === "br") raw = brotliDecompressSync(raw, limit);
             else if (encoding === "deflate") raw = inflateSync(raw, limit);
-            const head = { status: statusCode, headers: headers as Record<string, string>, bytes: size };
+            const head = { status: statusCode, headers: headers as Record<string, string>, bytes: size, url: address };
             resolve(ask.binary ? { ...head, body: "", data: raw } : { ...head, body: raw.toString("utf8") });
           } catch (error) {
             reject(error);

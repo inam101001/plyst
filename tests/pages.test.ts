@@ -91,18 +91,67 @@ test("robots rules: the longest match decides, and rules for plyst replace those
   assert.deepEqual([own.allows("/postings.json"), own.allows("/postings.json?page=2"), own.delayMs], [false, true, 5000]);
 });
 
-test("a list read only in part calls no ad gone", async () => {
-  // Phenom answers ten at a time; this employer says it holds far more than plyst reads.
-  const many = fixture("phenom.html").replace('"totalHits": 2', '"totalHits": 9000');
-  const { net, asked } = recorded((url) => (url.includes("search-results") ? { status: 200, body: many } : undefined));
-  const jobs = await system("phenom")!.read(net, "jobs.bell.ca%2Fca%2Fen");
-  assert.equal(jobs.partial, true);
-  assert.equal(asked.length, 31);
-  // A pasted link to an ad past that depth is read from its own page instead of being called closed.
-  const link = await readLink(recorded((url) => ({ status: 200, body: url.endsWith("robots.txt") ? "" : url.includes("search-results") ? many : "<title>Night porter</title>" })).net,
-    "https://acme.wd1.myworkdayjobs.com/Careers/job/Leeds/Night-porter_R1");
-  assert.equal(link.closed, false);
+/**
+ * A Phenom site with this many jobs, which answers as careers.cisco.com and careers.dollartree.com do:
+ * its page holds the first jobs, one answer at most 500, and none reaches the 10,000th job. Its first
+ * two ads share one address, as some of careers.snowflake.com do.
+ */
+function phenomSite(total: number) {
+  const page = fixture("phenom-moved.html").replace('"totalHits":2', `"totalHits":${total}`);
+  const [job] = JSON.parse(/phApp\.ddo = (.*);<\/script>/.exec(page)![1]!).eagerLoadRefineSearch.data.jobs;
+  const jobs = Array.from({ length: total }, (_, at) => ({ ...job, jobSeqNo: `S${at}`, jobId: `R${at || 1}` }));
+  let shift = 0;
+  return recorded((url, ask) => {
+    if (url.includes("/search-results")) return { status: 200, body: page };
+    if (!url.endsWith("/widgets")) return undefined;
+    const { from, size, sort } = JSON.parse(ask.body!) as { from: number; size: number; sort?: { field: string } };
+    // In the site's own order the jobs change places from one request to the next.
+    const order = sort?.field === "postedDate" ? jobs : [...jobs.slice(++shift), ...jobs.slice(0, shift)];
+    const answer = from + size < 10_000 ? { totalHits: total, data: { jobs: order.slice(from, from + Math.min(size, 500)) } } : { totalHits: 0, data: {} };
+    return { status: 200, body: JSON.stringify({ refineSearch: answer }) };
+  });
+}
+
+// Intent, from the ask for the jobs of large employers on Phenom past the first 300.
+test("a Phenom employer's whole list is read, 500 jobs at a time", async () => {
+  const { net, asked } = phenomSite(1227);
+  const jobs = await system("phenom")!.read(net, "careers.cisco.com%2Fglobal%2Fen");
+  assert.equal(new Set(jobs.map((job) => job.url)).size, 1226);
+  assert.equal(jobs.partial, undefined);
+  assert.deepEqual(paths(asked), ["/robots.txt", "/global/en/search-results", "/widgets", "/widgets", "/widgets"]);
+  // Another language of the site has other jobs, and their pages do not open under this one's address.
+  assert.equal(JSON.parse(asked.at(-1)!.ask.body!).lang, "en_global");
 });
+
+test("a list read only in part calls no ad gone", async () => {
+  const jobs = await system("phenom")!.read(phenomSite(17_835).net, "careers.cisco.com%2Fglobal%2Fen");
+  assert.deepEqual([jobs.length, jobs.partial], [9_499, true]);
+  // A pasted link to an ad past what is read is read from its own page instead of being called closed.
+  const [posting] = JSON.parse(fixture("workday.json")).jobPostings;
+  const list = JSON.stringify({ total: 9000, jobPostings: Array(20).fill(posting) });
+  const link = await readLink(recorded((url) => ({ status: 200, body: url.endsWith("robots.txt") ? "" : url.endsWith("/jobs") ? list : "<title>Night porter</title>" })).net,
+    "https://acme.wd1.myworkdayjobs.com/Careers/job/Leeds/Night-porter_R1");
+  assert.deepEqual([link.closed, link.title], [false, "Night porter"]);
+});
+
+// Intent, from the ask to show a BambooHR board that no longer exists as gone. Where three boards led
+// on 31 December 2026: to BambooHR's own site, or to the employer's sign-in page.
+for (const url of ["https://www.bamboohr.com/", "https://10squared.bamboohr.com/login.php"]) {
+  test(`a BambooHR board that leads to ${url} is gone, and so are its ads`, async () => {
+    const cache = newCache();
+    const choice = { ...NO_CHOICE, onSite: true, countries: ["GB"], anyTitle: true };
+    const follows = [{ system: "bamboohr", slug: "10squared", name: "10 Squared", country: null }];
+    const ads = () => cache.all().filter((job) => job.source === "bamboohr").map((job) => job.closed);
+    await search({ choice, follows, net: recorded().net, files: new CountryFiles(work), cache });
+    assert.ok(ads().length > 0 && !ads().includes(true));
+
+    const closed = recorded((asked) => (asked.includes("10squared.bamboohr.com/careers") ? { status: 200, url, body: "<!DOCTYPE html><title>BambooHR</title>" } : undefined));
+    const report = await search({ choice, follows, net: closed.net, files: new CountryFiles(work), cache });
+    assert.deepEqual(report.failures.filter((one) => one.source === "10 Squared").map((one) => one.message), ["has closed this job page"]);
+    assert.ok(!ads().includes(false));
+    assert.equal((await readLink(closed.net, "https://10squared.bamboohr.com/careers/26")).closed, true);
+  });
+}
 
 // A Phenom site that no longer searches under the listed language answers its home page there.
 const movedPhenom = (home = fixture("phenom-home.html")) =>

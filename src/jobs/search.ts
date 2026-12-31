@@ -375,7 +375,7 @@ async function searching(run: Run): Promise<Report> {
           break;
         }
         if (gone(error)) run.cache.closeMissing(keyOf(employer), new Set());
-        failed(employer.name, said(error));
+        failed(employer.name, gone(error) ? "has closed this job page" : said(error));
       }
       update();
     }
