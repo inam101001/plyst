@@ -13,7 +13,7 @@ import { CountryFiles, type Employer } from "./files.ts";
 import type { Person } from "./judge.ts";
 import { type Hidden, HIDDEN } from "./reasons.ts";
 import { JobFile } from "./jobfile.ts";
-import { adText, type Named, sameAd } from "./keep.ts";
+import { adText, appliedIn, isKept } from "./keep.ts";
 import { type Pasted, readLink, webAddress } from "./link.ts";
 import type { Listed } from "./list.ts";
 import type { ListAsk, ListReply } from "./list-worker.ts";
@@ -157,13 +157,9 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
   const said = (caught: unknown) => (caught instanceof Error ? caught.message : String(caught));
   let problem: SearchAnswer["problem"] = null;
 
-  /** The person's applications, as far as telling an ad among them needs. */
-  const applied = (): Named[] => store(false).list("job", "ad").filter((one) => one.fields.binned !== true).map(({ fields }) => ({
-    company: String(fields.company ?? ""), title: String(fields.title ?? ""), place: String(fields.place ?? ""), link: String(fields.link ?? ""),
-  }));
-  const isKept = (job: Named, among: Named[]) => among.some((one) => sameAd(job, one));
-  const named = (ad: { company: string | null; title: string | null; place: string | null; url: string }): Named =>
-    ({ company: ad.company ?? "", title: ad.title ?? "", place: ad.place ?? "", link: ad.url });
+  const applied = () => appliedIn(store(false));
+  const named = (ad: { company: string | null; title: string | null; place: string | null; url: string; also?: string[] }) =>
+    ({ company: ad.company ?? "", title: ad.title ?? "", place: ad.place ?? "", link: ad.url, also: ad.also });
 
   /** Makes a found job or a pasted link an application, once; `value` is its address. */
   async function keep(value: string): Promise<void> {
@@ -176,7 +172,8 @@ export function openSearch(windows: () => BrowserWindow[], opened: (writing: boo
     const ad = ads().get<string>(`words/${value}`) ?? await adText(net.aside(), { url: value, origin: found?.origin, id: found?.job.id });
     // A second press may have kept it while the ad was being read.
     if (isKept(job, applied())) return;
-    addJob(data, { ...job, closes: "", sent: "", ad: ad.slice(0, 200_000) });
+    const { company, title, place } = job;
+    addJob(data, { company, title, place, link: job.link, closes: "", sent: "", ad: ad.slice(0, 200_000) });
   }
 
   const actions: Record<string, (value: string) => void | Promise<void>> = {

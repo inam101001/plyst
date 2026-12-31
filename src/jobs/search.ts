@@ -6,7 +6,7 @@ import { type Choice, missing } from "../shared/search.ts";
 import type { Cache } from "./cache.ts";
 import { iso, modeNamed } from "./feed.ts";
 import { type CountryFiles, type Employer, isSampleBoard } from "./files.ts";
-import { fits, type Job, jobFrom, type Raw } from "./job.ts";
+import { adKey, fits, type Job, jobFrom, type Raw } from "./job.ts";
 import { FILED, type Findings, type Hit, type JobFile } from "./jobfile.ts";
 import { adText } from "./keep.ts";
 import { description } from "./link.ts";
@@ -85,8 +85,8 @@ function read(jobs: Job[], raws: Raw[], wanted: ReadonlySet<Job>): void {
 /** Fetches the words of the wanted ads that none were read from, one after another. */
 async function readWords(run: Run, employer: Employer, wanted: Job[], over: () => unknown, every: boolean): Promise<void> {
   const origin = keyOf(employer);
-  const known = run.cache.readIds(origin, RULES);
-  const unread = wanted.filter((one) => !one.reading && !known.has(one.id));
+  const known = run.cache.readKeys(origin, RULES);
+  const unread = wanted.filter((one) => !one.reading && !known.has(adKey(one)));
   if (!unread.length || over()) return;
   // An ad whose words cannot be had stays unread and is asked for again another night.
   const save = (job: Job, text: string) => {
@@ -117,7 +117,7 @@ async function readEmployer(
   read(jobs, raws, wanted);
   run.cache.save(keyOf(employer), jobs, (job) => wanted.has(job));
   await readWords(run, employer, [...wanted], over, filed !== undefined);
-  if (!raws.partial) run.cache.closeMissing(keyOf(employer), new Set(raws.map((raw) => raw.id)));
+  if (!raws.partial) run.cache.closeMissing(keyOf(employer), new Set(jobs.map(adKey)));
 }
 
 /** An ad of the job file as plyst reads it from there, and the employer it is saved under. */
@@ -133,8 +133,11 @@ type Plan = {
   countries: Map<string, string>;
 };
 
+// These systems' addresses call an ad by its title or by a second number; the file holds the one their lists give.
+const NUMBER_NOT_IN_ADDRESS = new Set(["recruitee", "pinpoint"]);
+
 function adOf(hit: Hit, employer: Employer | undefined, cities: Cities): Job {
-  const found = detect(hit.url);
+  const found = NUMBER_NOT_IN_ADDRESS.has(hit.system.id) ? null : detect(hit.url);
   // The same number the employer's own system gives the ad, so that both are one saved ad.
   const id = (found?.system === hit.system.id && found.job) || (system(hit.system.id) ? hit.atsId.split(/[/:]/).at(-1)! : hit.atsId);
   const raw: Raw = {
@@ -190,7 +193,7 @@ function closeRemoved(run: Run, found: Findings, cities: Cities): void {
   const hits = Map.groupBy(found.hits, (hit) => hit.system.id);
   for (const system of FILED) {
     if (system.words === "live" || !found.read.has(system.id)) continue;
-    const listed = new Set((hits.get(system.id) ?? []).map((hit) => adOf(hit, undefined, cities).id));
+    const listed = new Set((hits.get(system.id) ?? []).map((hit) => adKey(adOf(hit, undefined, cities))));
     run.cache.closeUnlisted(system.id, listed, (job, origin) => job.filed === true && !followed.has(origin) && fits(job, run.choice) !== null);
   }
 }
@@ -207,12 +210,12 @@ async function readAds(
   const known = new Map<string, Set<string>>();
   const unread = ads.filter((ad) => {
     if (run.cache.get(`gone/${ad.job.url}`)) {
-      run.cache.closeAd(ad.job.source, ad.job.id);
+      run.cache.closeAd(ad.job);
       return false;
     }
     let read = known.get(ad.origin);
-    if (!read) known.set(ad.origin, (read = run.cache.readIds(ad.origin, RULES)));
-    return !read.has(ad.job.id);
+    if (!read) known.set(ad.origin, (read = run.cache.readKeys(ad.origin, RULES)));
+    return !read.has(adKey(ad.job));
   });
   report.ads.total += unread.length;
   update();
@@ -254,7 +257,7 @@ async function readAds(
           const reply = await allowed(run.net, ad.job.url);
           if (reply.status === 404 || reply.status === 410) {
             run.cache.set(`gone/${ad.job.url}`, true);
-            run.cache.closeAd(ad.job.source, ad.job.id);
+            run.cache.closeAd(ad.job);
             done();
           } else if (reply.status === 200) {
             const words = plainText(description(reply.body) ?? "");
@@ -340,7 +343,7 @@ async function searching(run: Run): Promise<Report> {
         const answer = asked.get(scope) ?? { seen: new Set<string>(), oldest: null };
         asked.set(scope, answer);
         for (const job of jobs) {
-          answer.seen.add(job.id);
+          answer.seen.add(adKey(job));
           if (job.posted && (!answer.oldest || job.posted < answer.oldest)) answer.oldest = job.posted;
         }
         const { oldest } = answer;

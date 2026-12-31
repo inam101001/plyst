@@ -1,0 +1,39 @@
+{
+ "meta": {
+  "totalCount": 2
+ },
+ "result": [
+  {
+   "id": "227",
+   "jobOpeningName": "CSV Consultant ",
+   "location": {
+    "city": "Dusseldorf",
+    "state": "North Rhine-Westphalia"
+   },
+   "atsLocation": {
+    "country": null,
+    "state": null,
+    "province": null,
+    "city": null
+   },
+   "isRemote": null,
+   "locationType": "2"
+  },
+  {
+   "id": "232",
+   "jobOpeningName": "HR & Recruitment Coordinator",
+   "location": {
+    "city": null,
+    "state": null
+   },
+   "atsLocation": {
+    "country": "United Kingdom",
+    "state": "Greater London",
+    "province": null,
+    "city": "London"
+   },
+   "isRemote": null,
+   "locationType": "1"
+  }
+ ]
+}
