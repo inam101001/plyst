@@ -37,7 +37,7 @@ const named = (rest) => (release ? `plyst-${rest}` : `plyst-${version}-test-${re
 process.env.CSC_FOR_PULL_REQUEST = "true";
 
 module.exports = {
-  appId: "site.applyst.plyst",
+  appId: "io.github.inam101001.plyst",
   productName: "plyst",
   copyright: "Copyright (C) 2026 Inam Ul Haq",
   directories: { output: "release" },
@@ -51,6 +51,9 @@ module.exports = {
     // Installs for the signed-in person only, so Windows never asks for an administrator.
     oneClick: true,
     perMachine: false,
+    // Test versions built on the old id registered their uninstall entry under this GUID. Keeping it lets a
+    // new installer replace them in place instead of installing beside them.
+    guid: "8e26c0ec-e7fa-5408-8b7a-a748d444fce7",
     packElevateHelper: false,
     include: "build/installer.nsh",
     artifactName: named("windows-\${arch}.\${ext}"),
