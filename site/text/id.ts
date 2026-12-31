@@ -50,7 +50,7 @@ export const id: Text = {
   },
   privacy: {
     heading: "Ke mana CV Anda dikirim",
-    text: "Jika Anda memakai AI, CV, iklan lowongan, lamaran, catatan, aturan, dan pesan Anda dikirim ke perusahaan yang Anda pilih. plyst bertanya dulu sebelum perusahaan kedua menerima CV Anda. Pembuat plyst tidak menerima data apa pun.",
+    text: "Jika Anda memakai AI, CV, iklan lowongan, lamaran, catatan, aturan, dan pesan Anda dikirim ke perusahaan yang Anda pilih. Jika Anda meminta AI menulis kepada sebuah kontak, AI juga menerima nama, jabatan, dan tempat kerja orang tersebut. plyst bertanya dulu sebelum perusahaan kedua menerima CV Anda. Pembuat plyst tidak menerima data apa pun.",
     more: "Kebijakan privasi",
   },
   windows: {

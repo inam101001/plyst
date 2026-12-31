@@ -50,7 +50,7 @@ export const es: Text = {
   },
   privacy: {
     heading: "Adónde va tu CV",
-    text: "Si usas una IA, tu CV, los anuncios, las candidaturas, las notas, las reglas y los mensajes van a la empresa que elegiste. plyst pregunta antes de que una segunda empresa reciba tu CV. Quienes hacen plyst no reciben ningún dato.",
+    text: "Si usas una IA, tu CV, los anuncios, las candidaturas, las notas, las reglas y los mensajes van a la empresa que elegiste. Si pides a tu IA que escriba a un contacto, también recibe su nombre, su puesto y su empresa. plyst pregunta antes de que una segunda empresa reciba tu CV. Quienes hacen plyst no reciben ningún dato.",
     more: "Política de privacidad",
   },
   windows: {

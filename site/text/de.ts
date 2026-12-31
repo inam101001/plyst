@@ -50,7 +50,7 @@ export const de: Text = {
   },
   privacy: {
     heading: "Wohin dein Lebenslauf geht",
-    text: "Wenn du eine KI nutzt, gehen dein Lebenslauf, Stellenanzeigen, Bewerbungen, Notizen, Regeln und Nachrichten an die Firma, die du gewählt hast. Bevor eine zweite Firma deinen Lebenslauf bekommt, fragt plyst. Die Macher von plyst bekommen keine Daten.",
+    text: "Wenn du eine KI nutzt, gehen dein Lebenslauf, Stellenanzeigen, Bewerbungen, Notizen, Regeln und Nachrichten an die Firma, die du gewählt hast. Wenn du deine KI an einen Kontakt schreiben lässt, erhält sie auch Name, Funktion und Arbeitgeber dieser Person. Bevor eine zweite Firma deinen Lebenslauf bekommt, fragt plyst. Die Macher von plyst bekommen keine Daten.",
     more: "Datenschutzerklärung",
   },
   windows: {

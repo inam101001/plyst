@@ -50,7 +50,7 @@ export const pt: Text = {
   },
   privacy: {
     heading: "Para onde vai o seu currículo",
-    text: "Se você usa uma IA, o seu currículo, os anúncios, as candidaturas, as notas, as regras e as mensagens vão para a empresa que você escolheu. O plyst pergunta antes que uma segunda empresa receba o seu currículo. Quem faz o plyst não recebe nenhum dado.",
+    text: "Se você usa uma IA, o seu currículo, os anúncios, as candidaturas, as notas, as regras e as mensagens vão para a empresa que você escolheu. Se você pedir à sua IA que escreva a um contato, ela também recebe o nome, o cargo e o empregador dessa pessoa. O plyst pergunta antes que uma segunda empresa receba o seu currículo. Quem faz o plyst não recebe nenhum dado.",
     more: "Política de privacidade",
   },
   windows: {
