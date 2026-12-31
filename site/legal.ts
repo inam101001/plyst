@@ -81,7 +81,7 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
       },
       {
         heading: "If you write to us",
-        blocks: ["If you send an email or open a public report on GitHub, we use what you send only to answer you. The legal basis is our legitimate interest in answering you (Art. 6(1)(f) GDPR). We keep your email until your request is dealt with, and longer only where the law requires it. A report on GitHub can be read by everyone."],
+        blocks: ["If you send an email or open a public report on GitHub, we use what you send only to answer you and to fix or improve plyst. The legal basis is our legitimate interest in answering you and improving plyst (Art. 6(1)(f) GDPR). We keep your email until your request is dealt with, and longer only where the law requires it. A report on GitHub can be read by everyone."],
       },
     ],
   },
