@@ -184,7 +184,8 @@ A release is published only after the project's owner approves it.
 ## Not proven yet
 
 - A night search on a real plan with any of the four AIs.
-- A CV and letter written by a real AI, and Devanagari, Arabic and Japanese CVs printed on a Mac.
+- A CV and letter written by ChatGPT or Grok, and writing with any real AI in plyst's own window. Claude and Google wrote 20 each outside it.
+- Devanagari, Arabic and Japanese CVs printed on a Mac.
 - How many employer forms plyst can fill in.
 - Starting, reminders, updates and the night search on a Mac installed without Apple's programme.
 - A real OneDrive, iCloud or Google Drive backup folder. The checks use a plain folder.
