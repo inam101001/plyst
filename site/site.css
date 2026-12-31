@@ -1,0 +1,63 @@
+:root {
+  --words: "Space Grotesk Variable", system-ui, sans-serif;
+}
+:root:lang(ar) { --words: "Noto Sans Arabic Variable", "Space Grotesk Variable", sans-serif; }
+:root:lang(hi) { --words: "Noto Sans Devanagari Variable", "Space Grotesk Variable", sans-serif; }
+:root:lang(ja) { --words: "Noto Sans JP Variable", "Space Grotesk Variable", sans-serif; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--words);
+  overflow-wrap: break-word;
+}
+header, main, footer { max-width: 46rem; margin-inline: auto; padding-inline: 1rem; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+main:focus { outline: none; }
+.skip { position: absolute; inset-inline-start: 1rem; top: -10rem; background: var(--surface); padding: .5rem 1rem; }
+.skip:focus { top: .5rem; }
+
+header { padding-block: 1rem; }
+header ul, footer ul, .downloads, .jumps { list-style: none; padding: 0; }
+header ul, footer ul, .jumps { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; }
+.name { font-size: 1.5rem; font-weight: 700; margin: 0 0 .5rem; }
+.name a { color: inherit; text-decoration: none; }
+header small, .quiet { color: var(--quiet); }
+
+h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.4rem; line-height: 1.3; margin-block: 2.5rem .75rem; }
+h3 { font-size: 1.1rem; margin-block: 1.75rem .5rem; }
+.lead { font-size: 1.2rem; }
+
+/* Always two columns: the two installers stand side by side on a phone too. */
+/* Both cards share the two rows, so the buttons stay equally tall when one file note wraps further. */
+.downloads { display: grid; grid-template-columns: 1fr 1fr; gap: .375rem .75rem; margin-block: 0; }
+.downloads li { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); text-align: center; min-width: 0; }
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: .625rem .75rem;
+  border-radius: .75rem;
+  background: var(--button);
+  color: var(--on-button);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.downloads small { color: var(--quiet); line-height: 1.4; }
+
+figure { margin: 1.5rem 0; }
+img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: .5rem; }
+dl div { border-block-start: 1px solid var(--line); padding-block: .75rem; }
+dt { font-weight: 700; text-align: start; }
+html[dir="rtl"] dt { text-align: right; }
+dd { margin: 0; }
+.steps li { margin-block-end: 1.5rem; }
+.steps p { margin-block: 0 .5rem; }
+
+footer { border-block-start: 1px solid var(--line); margin-block-start: 3rem; padding-block: 1.5rem; }

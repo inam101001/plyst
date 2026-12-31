@@ -6,5 +6,5 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["src", "scripts", "tests"]
+  "include": ["src", "scripts", "site", "tests"]
 }

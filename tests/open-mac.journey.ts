@@ -11,7 +11,7 @@ import { mark, openAndCheck } from "./installed-app.ts";
 test("the disk image opens and plyst starts from a copy", { timeout: 180_000 }, async () => {
   const images = readdirSync("release").filter((name) => name.endsWith(".dmg"));
   assert.equal(images.length, 1, `expected one disk image, found ${images.join(", ")}`);
-  assert.match(images[0], new RegExp(`^plyst-[0-9.]+${mark && `-${mark}`}-mac-universal\\.dmg$`));
+  assert.match(images[0], mark ? new RegExp(`^plyst-[0-9.]+-${mark}-mac-universal\\.dmg$`) : /^plyst-mac-universal\.dmg$/);
 
   const work = mkdtempSync(join(tmpdir(), "plyst-"));
   const mounted = join(work, "mounted");

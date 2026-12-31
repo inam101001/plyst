@@ -29,7 +29,8 @@ const unused = [...new Set(Object.entries(packages)
 
 // Only the release workflow sets this; every other build is named and labelled a test.
 const release = process.env.PLYST_RELEASE === "1";
-const mark = release ? "" : "-test";
+// A release carries no version in its file names: the website links to the newest release by name.
+const named = (rest) => (release ? `plyst-${rest}` : `plyst-${version}-test-${rest}`);
 
 // Without this, electron-builder leaves a pull request's Mac build unsigned. The switch exists to
 // keep certificates away from strangers' changes; the ad hoc signature below uses none.
@@ -52,7 +53,7 @@ module.exports = {
     perMachine: false,
     packElevateHelper: false,
     include: "build/installer.nsh",
-    artifactName: `plyst-${version}${mark}-windows-\${arch}.\${ext}`,
+    artifactName: named("windows-\${arch}.\${ext}"),
   },
   mac: {
     target: "dmg",
@@ -63,6 +64,6 @@ module.exports = {
     gatekeeperAssess: false,
   },
   dmg: {
-    artifactName: `plyst-${version}${mark}-mac-\${arch}.\${ext}`,
+    artifactName: named("mac-\${arch}.\${ext}"),
   },
 };

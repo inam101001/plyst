@@ -15,16 +15,16 @@ A desktop app that helps one person with their job search: it finds open jobs, s
 ## Platforms and installing
 
 - Windows and macOS, from one code base (Electron and TypeScript). No Linux version.
-- Installers are offered only on plyst's own website, applyst.site. No Microsoft Store and no Apple developer programme.
+- Installers are offered only on plyst's own website, [inam101001.github.io/plyst](https://inam101001.github.io/plyst/), hosted on GitHub Pages. No Microsoft Store and no Apple developer programme.
 - The download page shows both installers side by side and does not guess the visitor's system.
 - Both systems get version 1.0 on the same day.
 
 Without a paid signature, installing takes extra steps, and the website has to show them:
 
 - **Windows** says it protected the computer: "More info", then "Run anyway". The warning can return with each new version. Where Smart App Control is on, Windows blocks plyst completely; the only way in is to turn that protection off.
-- **macOS** refuses the first start: System Settings, Privacy & Security, "Open Anyway", then the login password. Macs with Apple processors start no unsigned program at all, so plyst is signed with a signature of its own.
+- **macOS** refuses the first start: System Settings, Privacy & Security, "Open Anyway" twice, then an administrator's name and password. Macs with Apple processors start no unsigned program at all, so plyst is signed with a signature of its own.
 
-Updates and reminders on a Mac may work worse without Apple's signature. That is to be tested before anything relies on them. If automatic updating does not work there, plyst says that a new version is ready and opens the website.
+A test of empty test copies without Apple's signature, not yet of plyst itself, showed that a Mac copy can replace itself with a new version after checking that version's own signature, and go back if it does not start; a new version downloaded by hand is refused again. Reminders appeared after one Allow, also after an update, on Apple processors; on Intel not every kind was seen. Where an account may not change Applications, plyst says that a new version is ready and opens the website.
 
 ## The four AIs
 

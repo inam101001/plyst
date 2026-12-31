@@ -31,6 +31,19 @@ jobs:
           pattern: plyst-*
           path: installers
           merge-multiple: true
+      # The website links to this file, so that a download can be checked.
+      - name: Write the checksums
+        run: cd installers && sha256sum * > ../SHA256SUMS && mv ../SHA256SUMS .
       - run: gh release create "$GITHUB_REF_NAME" installers/* --verify-tag --title "plyst $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
+
+  # After the release, so that the page never offers a download that does not exist.
+  website:
+    name: Publish the website
+    needs: publish
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml
