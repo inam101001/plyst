@@ -8,13 +8,14 @@ import type { Model } from "./model.ts";
 
 export type Ai = (action: string, ai?: string, value?: unknown) => Promise<unknown>;
 export type Status = State & { usesKey: boolean; off: boolean; paused?: boolean; wait?: { resetsAt?: string } | null };
-type Choice = { main: AiId | "none" | null; agreed: AiId[]; askSecond: boolean };
+type Choice = { main: AiId | "none" | null; agreed: AiId[]; askSecond: boolean; paused?: AiId[] };
 type Result = { ok: true } | { ok: false; trouble: Trouble };
 
 export const NAME: Record<AiId, string> = { claude: "Claude", chatgpt: "ChatGPT", google: "Google", grok: "Grok" };
 const PROGRAM: Record<Exclude<AiId, "chatgpt">, string> = { claude: "Claude Code", google: "Antigravity", grok: "Grok Build" };
 
-export function aiSetup(call: Ai, redraw: () => void) {
+/** `arrived` draws what came without the person asking for it. */
+export function aiSetup(call: Ai, redraw: () => void, arrived: () => void = redraw) {
   const s = {
     choice: null as Choice | null,
     /** The AI files that cannot be read. They are left as they are, and no AI is used. */
@@ -33,7 +34,7 @@ export function aiSetup(call: Ai, redraw: () => void) {
 
   const main = (): AiId | null => (s.choice && s.choice.main !== "none" ? s.choice.main : null);
 
-  async function reread(): Promise<void> {
+  async function reread(draw: () => void = redraw): Promise<void> {
     try {
       const answer = (await call("choice")) as Choice & { damaged?: string[] };
       s.broken = answer.damaged?.join(", ") ?? null;
@@ -42,7 +43,7 @@ export function aiSetup(call: Ai, redraw: () => void) {
       s.choice = null;
       s.broken = "ai.json";
     }
-    redraw();
+    draw();
   }
 
   async function look(ai: AiId): Promise<void> {
@@ -51,14 +52,14 @@ export function aiSetup(call: Ai, redraw: () => void) {
     } catch {
       s.status[ai] = { installed: true, signedIn: null, usesKey: false, off: false };
     }
-    redraw();
+    arrived();
   }
 
   async function readLeft(): Promise<void> {
     const ai = main();
     if (!ai) return;
     s.left[ai] = (await call("left", ai)) as Left;
-    redraw();
+    arrived();
   }
 
   /** Asks each AI how it stands. A company's program can take a while to answer. */
@@ -146,6 +147,7 @@ export function aiSetup(call: Ai, redraw: () => void) {
     resume: async (ai) => {
       await call("resume", ai);
       s.failed = null;
+      await reread();
       await look(ai);
     },
     signout: async (ai) => {
@@ -221,9 +223,17 @@ export function aiSetup(call: Ai, redraw: () => void) {
     },
     heard(message: unknown): void {
       const { ai, left, ...step } = message as { ai: AiId; left?: Left; code?: string; paste?: boolean; page?: boolean; site?: string };
-      if (left !== undefined) s.left[ai] = left;
-      else if (s.signing?.ai === ai) Object.assign(s.signing, step);
+      if (left !== undefined) {
+        s.left[ai] = left;
+        return arrived();
+      }
+      if (s.signing?.ai === ai) Object.assign(s.signing, step);
       redraw();
+    },
+    /** The chosen AI, while plyst has paused it. */
+    paused: (): AiId | null => {
+      const ai = main();
+      return ai && s.choice!.paused?.includes(ai) ? ai : null;
     },
   };
 }
@@ -235,10 +245,16 @@ export function limitText(t: Words, left: Left | undefined): string | undefined 
 }
 
 /** What the views draw for the chosen AI. */
-export function chosenAi(t: Words, setup: AiSetup): Model["ai"] {
+export function chosenAi(t: Words, moment: (at: number, seconds?: boolean) => string, setup: AiSetup): Model["ai"] {
   const ai = setup.main();
   if (!ai) return null;
-  return { name: NAME[ai], limit: limitText(t, setup.state.left[ai]) };
+  const left = setup.state.left[ai]?.map((window) => ({
+    text: t(window.name === "week" ? "usage.leftWeek" : "usage.leftFive", { n: Math.max(0, Math.round(100 - window.usedPercent)) }),
+    again: window.resetsAt ? t("usage.resets", { time: apart(moment(Date.parse(window.resetsAt), false)) }) : undefined,
+  }));
+  // Only these two companies have a page that shows the plan's limit.
+  const manage = ai === "claude" || ai === "chatgpt" ? ai : undefined;
+  return { name: NAME[ai], limit: left?.map((window) => window.text).join(" · "), windows: left, manage };
 }
 
 export const troubleText = (t: Words, ai: AiId, trouble: Trouble): string =>

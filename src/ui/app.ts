@@ -1,5 +1,9 @@
 // The window: one view at a time behind the switch at the top left, and Settings over either.
 import type { Reply } from "../applications-ipc.ts";
+import type { WorkReply } from "../work-ipc.ts";
+import type { WorkState } from "../work.ts";
+import type { SearchState } from "../jobs/ipc.ts";
+import { activity } from "../shared/chat.ts";
 import type { Answer } from "../backups-ipc.ts";
 import { plain } from "../shared/facts.ts";
 import { applications, type Application, type Entry, timeline, writeDay } from "../shared/applications.ts";
@@ -13,6 +17,7 @@ import { colours, type Dial, type ReadyId } from "../shared/theme.ts";
 import { aiPage, aiSetup, chosenAi, troubleText, type Ai } from "./ai-setup.ts";
 import { aiBar, aiView, cardPlace, helperName, helperState, type AiState } from "./ai-view.ts";
 import { dashboard, dashboardBar } from "./dashboard.ts";
+import { atDesk, recordView, rulesPage, talkView, type Desk } from "./desk.ts";
 import { backupsScreen } from "./backups.ts";
 import { formFields, formPage, jobPage, type Pages, results, searchPage } from "./pages.ts";
 import { findScreen } from "./find.ts";
@@ -40,6 +45,9 @@ declare global {
       find(action: string, value?: string, most?: number): Promise<SearchAnswer>;
       profile: ProfileCall;
       writing: WritingCall;
+      work(action: string, value?: Record<string, string>): Promise<WorkReply>;
+      onWork(listener: (state: WorkState) => void): void;
+      onSearch(listener: (state: SearchState) => void): void;
     };
     /** Where the parts that keep jobs and connect an AI hand the window what to draw. */
     plyst: { show(model: Model, askAi?: AskAi): void };
@@ -60,7 +68,7 @@ let askAi: AskAi | undefined;
 let view: "ai" | "dash" = "dash";
 let page: SettingsPage | null = null;
 let changed = false;
-const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {} };
+const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {}, talk: null, helper: null, putting: "", asideDay: null, finding: false, find: "", pointing: false, correct: "", answered: null, seen: null, usage: false };
 const look = newLook();
 const pages: Pages = { sheet: "today", open: null, editing: false, writing: false, query: "", fields: {}, notes: new Map() };
 let entries: Entry[] = [];
@@ -72,11 +80,20 @@ let deleted: { id: string; name: string }[] = [];
 let exported = false;
 // The model of the last drawing, with the person's own applications in it.
 let drawn: Model = EMPTY;
+let work: WorkState = null;
+let search: SearchState = { running: false, started: null, report: null };
+let desk: Desk = { entries: [], applications: [], work: null, search, paused: null, now: 0 };
+let ruleWords = "";
 // A redraw replaces the box an input method is writing into, so it waits for the word to be done.
 // It also replaces the button under a press, whose click then never comes, so it waits for that too.
 let composing = false;
 let pressed = false;
 let held = false;
+// A redraw nobody asked for empties a half-typed date or time, so it waits until the field is left.
+const drawUnasked = () => {
+  if (document.activeElement?.matches('input[type="date"], input[type="time"]')) held = true;
+  else render();
+};
 
 // An answer about backups carries the settings as they were when it was asked for.
 let saves = 0;
@@ -90,7 +107,7 @@ const language = () =>
 const computerSide = (): 0 | 1 => (darkness.matches ? 1 : 0);
 const shownSide = (): 0 | 1 =>
   look.side ?? (settings.side === "system" ? computerSide() : settings.side === "dark" ? 1 : 0);
-const cardInFront = () => model.cards[cardPlace(model.cards, ai)];
+const cardInFront = () => drawn.cards[cardPlace(drawn.cards, ai)];
 const today = () => wallAt(Date.now(), localTimeZone());
 const dayOf = ({ year, month, day }: ReturnType<typeof today>) => `${year}-${month}-${day}`;
 let drawnDay = "";
@@ -100,18 +117,33 @@ let answer: Answer | null = null;
 let actionError: string | null = null;
 let needed: string | null = null;
 
+// One press answers one card: a second one while the first is being saved would mark it twice, and
+// Undo would then take back nothing.
+let marking = false;
+// Whether the applications have been read once, so that what was there before is not taken as new.
+let loaded = false;
+
 /** Sends one thing to the data and draws what came back. False when it could not be done. */
 async function ask(action: string, value?: Record<string, string>): Promise<boolean> {
-  const reply = await window.plystHost.applications(action, value);
+  const mark = action === "mark";
+  if (mark && marking) return false;
+  marking ||= mark;
+  const reply = await window.plystHost.applications(action, value).finally(() => { if (mark) marking = false; });
   if (action !== "view") problem = reply.error;
   if (reply.exported !== undefined) exported ||= reply.exported;
   // A look that finds nothing new leaves the page alone: drawing it again empties a half-typed date.
   const same = action === "view" && JSON.stringify(reply.entries ?? entries) === JSON.stringify(entries) && !reply.show;
   if (reply.entries) {
+    const before = JSON.stringify(jobs);
     entries = reply.entries;
     jobs = applications(entries);
+    // The dot on the Dashboard half: something changed there while the person was in the AI view.
+    if (loaded && view === "ai" && JSON.stringify(jobs) !== before) changed = true;
+    if (!loaded) ai.seen = activity(entries).length;
+    loaded = true;
   }
-  if (!same) render();
+  // A look is also what a helper's news asks for.
+  if (!same) (action === "view" ? drawUnasked : render)();
   if (reply.show) ACTIONS.job!(reply.show);
   return !reply.error;
 }
@@ -219,7 +251,7 @@ function paint(): 0 | 1 {
 }
 
 function toggle(d: Draw): string {
-  const waiting = model.ai ? model.cards.length : 0;
+  const waiting = drawn.ai ? drawn.cards.length : 0;
   const aiName = !model.ai ? d.t("view.aiOff") : waiting ? d.t("view.aiWaiting", { n: waiting }) : d.t("view.ai");
   const aiSign = !model.ai ? `<em>${esc(d.t("view.off"))}</em>`
     : waiting ? `<em><i class="sig ask" aria-hidden="true"></i>${esc(d.f.number(waiting))}</em>` : "";
@@ -243,14 +275,22 @@ function render(): void {
   const f = formats(tag, host.locale);
   const now = today();
   drawnDay = dayOf(now);
+  const t = words(tag, f.number);
+  desk = { entries, applications: jobs, work, search, paused: setup.paused(), now: Date.now() };
+  // Gone once what it says is no longer so: a later mark, an Undo elsewhere or another day. Its Undo
+  // would otherwise take back something else.
+  const done = ai.answered && jobs.find((one) => one.id === ai.answered!.job)?.done;
+  if (ai.answered && (done?.day !== writeDay(now) || JSON.stringify(done) !== ai.answered.mark)) ai.answered = null;
+  // A model handed over with cards of its own is drawn as it is until there is data.
+  drawn = search.started || entries.some((entry) => entry.kind === "job" || entry.kind === "message" || entry.kind === "activity")
+    ? atDesk({ ...model, jobs: timeline(jobs, t, f, writeDay(now), localTimeZone()) }, t, f, desk)
+    : model;
   // The card in front makes its job the chosen one, so a card put before it cannot take its place.
   const front = view === "ai" && !ai.cardsDown ? cardInFront() : undefined;
   if (front) {
     ai.job = front.job;
-    ai.at = model.cards.indexOf(front);
+    ai.at = drawn.cards.indexOf(front);
   }
-  const t = words(tag, f.number);
-  drawn = jobs.length ? { ...model, jobs: timeline(jobs, t, f, writeDay(now), localTimeZone()) } : model;
   const d: Draw = { t, f, model: drawn, today: now, width: document.body.clientWidth };
   const step = profile.state.view?.step ?? "done";
   // The first start takes the whole window until it is finished, whatever step plyst was closed at.
@@ -281,9 +321,9 @@ function render(): void {
   // The wish box says why in the AI's own words for it, such as a limit reached.
   const chosen = setup.main();
   const why = page === "look" && look.wish === "failed" && chosen && look.why ? troubleText(d.t, chosen, look.why as Trouble) : "";
-  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), page === "ai" ? aiPage(d, setup) : page === "profile" ? profile.page(d, setup) : "", exported)
+  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), page === "ai" ? aiPage(d, setup) : page === "profile" ? profile.page(d, setup) : "", exported, page === "rules" ? rulesPage(d, entries, ruleWords) : "")
     : choosing ? profile.firstRun(d, setup, tag, permitCountries(), searchReady())
-    : view === "ai" ? aiView(d, ai)
+    : view === "ai" ? aiView(d, ai, over(d))
       : job && pages.editing ? formPage(d, pages, job)
         : job && pages.writing ? writing.page(d)
         : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!)
@@ -291,7 +331,7 @@ function render(): void {
             : pages.sheet === "add" ? formPage(d, pages, undefined)
               : pages.sheet === "find" ? `<div class="scroll" data-scroll="find"><div data-find></div></div>`
               : dashboard(d, ai.job, pages.fields["start-link"]);
-  const failed = problem && (view === "dash" || page)
+  const failed = problem
     ? `<div class="trying" role="alert"><span>${esc(problem)}</span>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
   const last = deleted.at(-1);
@@ -342,7 +382,9 @@ function render(): void {
   document.querySelectorAll<HTMLElement>("[data-scroll]").forEach((e) => { e.scrollTop = scrolled.get(e.dataset.scroll) ?? 0; });
   if (reading) document.querySelector<HTMLElement>(`[data-scroll="${CSS.escape(reading)}"]`)?.focus({ preventScroll: true });
   if (key) {
+    // In the AI view a button that went away leaves the focus in the message box, where a second press answers no card.
     let same = document.querySelector<HTMLElement>(`[data-act="${CSS.escape(key)}"]:not(div)`)
+      ?? (view === "ai" && !page ? document.querySelector<HTMLElement>('[data-act="message"]:not(:disabled)') : null)
       ?? document.querySelector<HTMLElement>('.toggle [aria-pressed="true"]');
     if (same?.matches(":disabled")) {
       const controls = [...document.querySelectorAll<HTMLElement>("button, input")];
@@ -359,13 +401,34 @@ function render(): void {
   }
   sun.show({
     // The sun wakes to greet a new person. Planets fly out only with an AI.
-    helpers: model.ai ? model.helpers : [],
+    helpers: model.ai ? drawn.helpers : [],
+    pick: (helper) => ACTIONS.helper!(helper),
     awake: Boolean(model.ai) || (choosing && step === "ai"),
     dark: dark === 1,
     name: (helper) => helperName(d, helper),
     state: (helper) => helperState(d, helper),
   });
   sun.setMusic(settings.music);
+  if (ai.finding) markFound();
+}
+
+/** What stands in the card's place: a helper's record or a conversation. */
+function over(d: Draw): string {
+  if (!drawn.ai) return "";
+  const helper = drawn.helpers.find((one) => one.id === ai.helper);
+  if (helper) return recordView(d, desk, helper, helperName(d, helper), helperState(d, helper), ai.correct);
+  return ai.talk === null ? "" : talkView(d, desk, ai.talk, ai.added[ai.talk] ?? "");
+}
+
+/** Sends one thing to the messages and rules, and draws what came back. False when it could not be done. */
+async function tell(action: string, value?: Record<string, string>): Promise<boolean> {
+  const reply = await window.plystHost.work(action, value);
+  work = reply.state;
+  search = reply.search;
+  problem = reply.error;
+  await ask("view");
+  render();
+  return !reply.error;
 }
 
 const finding = findScreen(window.plystHost.find, () => {
@@ -384,7 +447,7 @@ const choosingSearch = findScreen(window.plystHost.find, () => {
   if (composing || pressed) held = true;
   // The work permit questions and the line about searching follow the choices made above them. The
   // rest of the window is left alone otherwise, so that an open list is not closed by the search's own polling.
-  else if (searchShows() !== shownBySearch) render();
+  else if (searchShows() !== shownBySearch) drawUnasked();
   else drawChoice();
 });
 function drawChoice(): void {
@@ -410,7 +473,7 @@ const writing = writingScreen(window.plystHost.writing, async (type, text, apart
   // Matched as the profile matches, which saves no second fact that differs only in punctuation.
   const fact = reply.profile?.facts.filter((one) => one.type === type && plain(one.text) === plain(text)).at(-1);
   return { fact, error: reply.error ?? null };
-}, () => render());
+}, drawUnasked);
 /** The last step is done: the search starts where the choice is complete. */
 async function finish(): Promise<void> {
   const ready = searchReady();
@@ -442,11 +505,36 @@ function show(next: "ai" | "dash"): void {
   if (next === "dash") document.querySelector(".ln.on")?.scrollIntoView({ block: "nearest" });
 }
 
+/** Closes what was opened over or on the card. */
+function closeOver(): void {
+  Object.assign(ai, { talk: null, helper: null, putting: "", asideDay: null, finding: false, find: "", pointing: false });
+}
+
 function step(by: number): void {
-  const n = model.cards.length;
+  const n = drawn.cards.length;
   if (!n) return;
-  ai.at = (cardPlace(model.cards, ai) + by + n) % n;
-  ai.job = model.cards[ai.at]!.job;
+  closeOver();
+  ai.at = (cardPlace(drawn.cards, ai) + by + n) % n;
+  ai.job = drawn.cards[ai.at]!.job;
+}
+
+/** The answer on a card. The next card takes its place and its first button the focus. */
+async function choose(index: number): Promise<void> {
+  const card = cardInFront();
+  const act = card?.acts?.[index];
+  if (!card || !act) return;
+  const [verb, what] = act.split(":") as [string, string];
+  if (verb === "job") return ACTIONS.job!(what);
+  if (verb === "open-link") return ACTIONS["open-link"]!(what);
+  const name = jobs.find((job) => job.id === card.job)!.company;
+  const next = drawn.cards[index < 0 ? 0 : (drawn.cards.indexOf(card) + 1) % drawn.cards.length]!.job;
+  if (!(await ask("mark", { id: card.job, what }))) return;
+  closeOver();
+  const left = JSON.stringify(jobs.find((job) => job.id === card.job)?.done);
+  ai.answered = { job: card.job, name, company: what === "notForMe", done: words(language(), String)(`done.${what}` as "done.sent"), mark: left };
+  ai.job = next;
+  render();
+  focusOn('[data-act="choose:0"], [data-act="message"]');
 }
 
 function keep(): void {
@@ -481,6 +569,72 @@ const ACTIONS: Record<string, (argument: string) => void> = {
     } else setup.act(argument);
   },
   settings: () => { page = "look"; ai.allJobs = false; exported = false; render(); },
+  choose: (index) => void choose(Number(index)),
+  // "Talk about it" on the dashboard: the application's card, or its conversation when it has none.
+  talk: (id) => ACTIONS[drawn.cards.some((card) => card.job === id) ? "open" : "chat"]!(id),
+  chat: (of) => {
+    if (of === "close") {
+      ai.talk = null;
+      render();
+      return;
+    }
+    closeOver();
+    ai.talk = of;
+    if (of) ai.job = of;
+    ai.front = null;
+    show("ai");
+    focusOn(of ? '.card.talk input' : '[data-act="message"]');
+  },
+  helper: (id) => {
+    closeOver();
+    ai.helper = id === "close" ? null : (id as AiState["helper"]);
+    ai.front = null;
+    show("ai");
+    if (ai.helper) focusOn('[data-act="correct"], [data-act="helper:close"]');
+  },
+  work: (argument) => {
+    const [action, id] = argument.split(":") as [string, string?];
+    void tell(action, id ? { id } : undefined);
+  },
+  never: () => void tell("addRule", { type: "company", text: ai.answered!.name }).then((done) => {
+    if (!done) return;
+    ai.answered!.company = false;
+    render();
+  }),
+  rule: (type) => void tell("addRule", { type, text: ruleWords }).then((done) => {
+    if (!done) return;
+    ruleWords = "";
+    render();
+  }),
+  forget: (id) => void tell("forgetRule", { id }),
+  "stop-search": () => void window.plystHost.find("stop"),
+  putting: (id) => {
+    ai.putting = ai.putting === id ? "" : id;
+    ai.asideDay = null;
+    render();
+    focusOn('[data-act="aside-day"]');
+  },
+  aside: (id) => {
+    const day = document.querySelector<HTMLInputElement>('[data-act="aside-day"]')?.value ?? "";
+    void ask("aside", { id, day }).then((done) => {
+      if (!done) return;
+      closeOver();
+      render();
+      focusOn('[data-act="choose:0"], [data-act="message"]');
+    });
+  },
+  find: () => {
+    ai.finding = !ai.finding;
+    ai.find = "";
+    ai.pointing = false;
+    render();
+    focusOn('[data-act="find-text"]');
+  },
+  point: () => {
+    ai.pointing = !ai.pointing;
+    ai.finding = false;
+    render();
+  },
   "page-of": (to) => {
     page = to as SettingsPage;
     if (to === "ai") setup.lookAll();
@@ -513,7 +667,15 @@ const ACTIONS: Record<string, (argument: string) => void> = {
     focusOn('[data-act="f:company"]');
   },
   mark: (what) => void ask("mark", { id: pages.open!, what }),
-  "undo-mark": (id) => void ask("undo", { id }),
+  "undo-mark": (id) => {
+    // Read before the answer, which already takes the line away.
+    const fromCard = ai.answered?.job === id;
+    void ask("undo", { id }).then((done) => {
+      if (!done || !fromCard) return;
+      ai.job = id;
+      render();
+    });
+  },
   back: (id) => void ask("back", { id }),
   reopen: (id) => void ask("reopen", { id }),
   bin: (id) => {
@@ -543,16 +705,18 @@ const ACTIONS: Record<string, (argument: string) => void> = {
   "open-link": (id) => void ask("openLink", { id }),
   export: () => { exported = false; void ask("export"); },
   dismiss: () => { problem = null; render(); },
-  talk: (id) => { ACTIONS.open!(id); },
   open: (id) => {
+    closeOver();
     ai.job = id;
     ai.cardsDown = false;
     ai.front = null;
     show("ai");
   },
+  limit: () => { ai.usage = !ai.usage; render(); },
+  manage: (of) => void window.plystHost.ai("usage", of),
   alljobs: () => { ai.allJobs = !ai.allJobs; render(); },
   page: (by) => { step(Number(by)); ai.front = null; render(); },
-  cards: (to) => { ai.cardsDown = to === "down"; ai.front = null; render(); },
+  cards: (to) => { closeOver(); ai.cardsDown = to === "down"; ai.front = null; render(); },
   bigger: () => { ai.bigger = !ai.bigger; render(); },
   panel: (id) => {
     const name = id as "activity" | "jobs";
@@ -610,6 +774,17 @@ function press(target: EventTarget | null): void {
 document.addEventListener("click", () => { pressed = false; }, true);
 document.addEventListener("click", (event) => {
   if (ai.allJobs && !(event.target as Element).closest(".all")) { ai.allJobs = false; render(); return; }
+  // Pointing at a part of the card quotes it into the line under the card.
+  const part = ai.pointing ? (event.target as Element).closest(".card .body p, .card .body li") : null;
+  const card = part && cardInFront();
+  if (part && card) {
+    const quoted = part.textContent!.replace(/\s+/g, " ").trim().slice(0, 500);
+    ai.added[card.job] = [ai.added[card.job], `“${quoted}” `].filter(Boolean).join(" ");
+    ai.pointing = false;
+    render();
+    focusOn('.card .add input[data-act="add"]');
+    return;
+  }
   press(event.target);
 });
 
@@ -635,7 +810,14 @@ document.addEventListener("input", (event) => {
   else if (act === "message") ai.message = input.value;
   else if (act === "aikey" || act === "aicode") setup.input(act, input.value);
   else if (act.startsWith("p:")) profile.input(act.slice(2), input.value);
-  else if (act === "add") ai.added[cardInFront()!.job] = input.value;
+  else if (act === "add") ai.added[input.dataset.job!] = input.value;
+  else if (act === "correct") ai.correct = input.value;
+  else if (act === "aside-day") ai.asideDay = input.value;
+  else if (act === "rule") ruleWords = input.value;
+  else if (act === "find-text") {
+    ai.find = input.value;
+    markFound();
+  }
   else if (act === "name" && look.trial) look.trial = { ...look.trial, name: input.value };
   else if (act.startsWith("dial:")) {
     const dial = act.slice(5) as Dial;
@@ -697,10 +879,15 @@ document.addEventListener("submit", (event) => {
   }
 });
 
+// Drawn in a later turn, once the keyboard has arrived where it was going.
+document.addEventListener("focusout", () => setTimeout(() => {
+  if (held) drawUnasked();
+}));
+
 document.addEventListener("compositionstart", () => { composing = true; });
 document.addEventListener("compositionend", () => {
   composing = false;
-  if (held) render();
+  if (held) drawUnasked();
 });
 
 const pressable = (target: EventTarget | null) =>
@@ -708,7 +895,7 @@ const pressable = (target: EventTarget | null) =>
 // A click follows its release in the same turn, so what waited is drawn in a later one.
 const release = () => setTimeout(() => {
   pressed = false;
-  if (held) render();
+  if (held) drawUnasked();
 });
 document.addEventListener("pointerdown", (event) => {
   if (event.button === 0 && pressable(event.target)) pressed = true;
@@ -728,6 +915,11 @@ document.addEventListener("keydown", (event) => {
   // Enter and Escape belong to the input method while it is writing a word.
   if (event.isComposing) return;
   const target = event.target as HTMLElement;
+  // A held key presses once: held on, it would answer card after card.
+  if (event.repeat && (event.key === "Enter" || (event.ctrlKey && (event.key === "1" || event.key === "2"))) && !(target instanceof HTMLTextAreaElement)) {
+    event.preventDefault();
+    return;
+  }
   if (event.key === "Enter" && (target.dataset.act === "aikey" || target.dataset.act === "aicode")) {
     event.preventDefault();
     setup.act(target.dataset.act === "aicode" ? "send" : `keysave:${target.closest<HTMLElement>("[data-ai]")!.dataset.ai}`);
@@ -741,10 +933,47 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (event.key === "Enter" && target.dataset.act === "message") {
-    if (sun.send(ai.message)) {
-      ai.message = "";
-      (target as HTMLInputElement).value = "";
-    }
+    const text = ai.message;
+    if (!text.trim() || !drawn.ai) return;
+    sun.send(text);
+    ai.message = "";
+    (target as HTMLInputElement).value = "";
+    // Kept until it is saved: a message that could not be saved goes back into the box.
+    void tell("send", { text }).then((done) => {
+      if (done) return;
+      ai.message ||= text;
+      render();
+    });
+    return;
+  }
+  if (event.key === "Enter" && target.dataset.act === "add") {
+    const job = target.dataset.job!;
+    const text = ai.added[job] ?? "";
+    if (!text.trim()) return;
+    ai.added[job] = "";
+    (target as HTMLInputElement).value = "";
+    void tell("send", { text, job }).then((done) => {
+      if (done) return;
+      ai.added[job] ||= text;
+      render();
+    });
+    return;
+  }
+  if (event.key === "Enter" && target.dataset.act === "correct") {
+    const text = ai.correct;
+    if (!text.trim()) return;
+    ai.correct = "";
+    (target as HTMLInputElement).value = "";
+    void tell("correct", { text }).then((done) => {
+      if (done) return;
+      ai.correct ||= text;
+      render();
+      focusOn('[data-act="correct"]');
+    });
+    return;
+  }
+  if (event.key === "Enter" && target.dataset.act === "rule") {
+    ACTIONS.rule!("words");
     return;
   }
   if (event.key === "Enter" && target.dataset.act === "wish") {
@@ -754,6 +983,7 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "Escape") {
     if (ai.allJobs) { ai.allJobs = false; render(); }
+    else if (!page && view === "ai" && (ai.talk !== null || ai.helper || ai.putting || ai.finding || ai.pointing)) { closeOver(); render(); }
     else if (page) { page = null; render(); }
     else if (view === "dash" && pages.writing) ACTIONS.job!(pages.open!);
     else if (view === "dash" && (pages.open || pages.sheet !== "today")) ACTIONS[pages.editing ? "form-cancel" : "today"]!("");
@@ -779,18 +1009,19 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-darkness.addEventListener("change", render);
-still.addEventListener("change", render);
+darkness.addEventListener("change", drawUnasked);
+still.addEventListener("change", drawUnasked);
 let resizing = 0;
 addEventListener("resize", () => {
   cancelAnimationFrame(resizing);
-  resizing = requestAnimationFrame(render);
+  resizing = requestAnimationFrame(drawUnasked);
 });
 
 /** Draws what was handed over, with the chosen AI in it. */
-function take(): void {
+function take(draw: () => void = render): void {
   const tag = language();
-  const own = chosenAi(words(tag, formats(tag, host.locale).number), setup);
+  const f = formats(tag, host.locale);
+  const own = chosenAi(words(tag, f.number), f.moment, setup);
   const next = own ? { ...given, ai: own } : given;
   const first = !model.ai && next.ai;
   const before = model;
@@ -806,7 +1037,7 @@ function take(): void {
   if (before.ai && !next.ai) view = "dash";
   if (view === "dash") changed = false;
   else if (before.jobs.length && JSON.stringify(before.jobs) !== JSON.stringify(next.jobs)) changed = true;
-  render();
+  draw();
 }
 
 let chose: string | null | undefined;
@@ -817,7 +1048,8 @@ const setup = aiSetup(window.plystHost.ai, () => {
   if (main !== undefined) chose = main;
   take();
   if (answered && profile.state.view?.step === "ai") void profile.go("cv");
-});
+}, () => drawArrived());
+const drawArrived = () => take(drawUnasked);
 window.plystHost.onAi((message) => setup.heard(message));
 window.plyst = {
   show(next, ask) {
@@ -826,6 +1058,44 @@ window.plyst = {
     take();
   },
 };
+
+window.plystHost.onSearch((state) => {
+  // Progress comes every second; a redraw empties a half-typed date, so only what shows it is drawn again.
+  const turned = state.running !== search.running;
+  search = state;
+  if (page || view !== "ai" || (!turned && ai.helper !== "search")) return;
+  drawUnasked();
+});
+
+window.plystHost.onWork((state) => {
+  const ended = work?.running && !state?.running;
+  work = state;
+  // What is left of the plan is read again after each piece of work, and whether it paused Claude.
+  if (ended) void setup.reread(drawArrived).then(setup.readLeft);
+  void ask("view").then(drawUnasked);
+});
+
+/** Marks the words being looked for in the card's text. */
+function markFound(): void {
+  CSS.highlights.delete("found");
+  const body = document.querySelector(".card .body");
+  const wanted = ai.find.trim().toLocaleLowerCase();
+  if (!body || !wanted) return;
+  const ranges: Range[] = [];
+  const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+    const text = node.textContent!.toLocaleLowerCase();
+    for (let at = text.indexOf(wanted); at >= 0; at = text.indexOf(wanted, at + wanted.length)) {
+      const range = document.createRange();
+      range.setStart(node, at);
+      range.setEnd(node, Math.min(at + wanted.length, node.textContent!.length));
+      ranges.push(range);
+    }
+  }
+  if (!ranges.length) return;
+  CSS.highlights.set("found", new Highlight(...ranges));
+  ranges[0]!.startContainer.parentElement!.scrollIntoView({ block: "nearest" });
+}
 
 window.plystHost.onShowJob((id) => { if (jobs.some((job) => job.id === id)) ACTIONS.job!(id); });
 addEventListener("pagehide", () => void saveNotes());
@@ -837,12 +1107,13 @@ if (profile.state.view?.step === "ai") setup.lookAll();
 else setup.lookMain();
 void setup.readLeft();
 render();
-void ask("view");
+void ask("view").then(() => tell("state"));
 void watchBackups();
 // Looked at every minute: one timer set for midnight stands still while a Mac sleeps.
 setInterval(() => {
-  if (dayOf(today()) !== drawnDay) render();
+  // Also for the ages in Activity.
+  if (dayOf(today()) !== drawnDay || view === "ai") drawUnasked();
 }, 60_000);
 // The fonts decide how wide a label is, so the Timeline is measured again once they are in.
-void document.fonts.ready.then(render);
-document.fonts.addEventListener("loadingdone", render);
+void document.fonts.ready.then(drawUnasked);
+document.fonts.addEventListener("loadingdone", drawUnasked);

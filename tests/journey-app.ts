@@ -48,9 +48,9 @@ export function nobody(): Record<string, string> {
   return { ...env, PATH: "", HOME: home, USERPROFILE: home, LOCALAPPDATA: home };
 }
 
-/** `newcomer` is such an environment, for a folder whose window opens on the first start and not on its views. */
-export async function open(folder = profile(), args: string[] = [], at?: string | null, newcomer?: Record<string, string>): Promise<{ app: ElectronApplication; page: Page }> {
-  const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`, ...args], env: newcomer });
+/** `env` is such an environment or another stand-in one. With it the window is taken for a first start, unless `newcomer` says otherwise. */
+export async function open(folder = profile(), args: string[] = [], at?: string | null, env?: Record<string, string>, newcomer = env !== undefined): Promise<{ app: ElectronApplication; page: Page }> {
+  const app = await _electron.launch({ executablePath: electron as unknown as string, args: [".", `--user-data-dir=${folder}`, ...args], env });
   // A plyst left open by a failed start would keep the test run from ever ending.
   const page = await started(app, () => app.firstWindow());
   // A time given runs on from there; without one the clock stands still on the drawings' morning.

@@ -258,8 +258,8 @@ test("with reduced motion from the start the still picture is drawn again once t
 });
 
 // Check 6: "reduced motion is respected"; for the sun, "one still picture with eyes open, redrawn
-// only on a change".
-test("with reduced motion the sun is one still picture, words stay typed and a new theme cuts in", async () => {
+// only on a change". A typed message is sent whether or not the sun can act it out.
+test("with reduced motion the sun is one still picture, words are still sent and a new theme cuts in", async () => {
   const { app, page } = await openDrawn();
   try {
     await fill(page, home);
@@ -292,7 +292,8 @@ test("with reduced motion the sun is one still picture, words stay typed and a n
     const box = page.locator('input[data-act="message"]');
     await box.fill("Find rail jobs");
     await box.press("Enter");
-    assert.equal(await box.inputValue(), "Find rail jobs");
+    await page.locator(".turn .you", { hasText: "Find rail jobs" }).waitFor();
+    assert.equal(await box.inputValue(), "");
     assert.equal(await fades("slate"), false);
   } finally {
     await app.close();

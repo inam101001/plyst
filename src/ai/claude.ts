@@ -1,10 +1,11 @@
 // The Agent SDK starts the installed Claude Code with a separate profile for each account.
+import type { ChildProcess } from "node:child_process";
 import { rmSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { query as sdkQuery, type Options, type Query } from "@anthropic-ai/claude-agent-sdk";
+import { query as sdkQuery, type Options, type Query, type SpawnedProcess } from "@anthropic-ai/claude-agent-sdk";
 import { companyAddress, failure, listsTools, missing, OFFLINE, Program, type ProgramOptions } from "./connector.ts";
-import { jsonLines, type Run } from "./program.ts";
+import { jsonLines, kill, type Run, start } from "./program.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State, Window } from "./types.ts";
 
 const MODEL = "claude-opus-5-6";
@@ -221,6 +222,9 @@ export class Claude implements Connector {
 
     let timedOut = false;
     let query: Query;
+    let child: ChildProcess | undefined;
+    // The end of what it says goes wrong, where an exit without a result names its reason.
+    let complaint = "";
     try {
       query = this.#query({
         prompt: job.input,
@@ -239,13 +243,24 @@ export class Claude implements Connector {
           extraArgs: { "disable-slash-commands": null, "permission-prompts": "none" },
           persistSession: false,
           pathToClaudeCodeExecutable: command.file,
-          stderr: () => {},
+          // Started here, since the SDK ends only the program itself, seconds late, and nothing it started.
+          spawnClaudeCodeProcess: ({ command: file, args, cwd, env }) => {
+            child = start({ file }, args, { cwd: cwd!, env });
+            // Also read so that a full pipe does not hold the program.
+            child.stderr!.setEncoding("utf8").on("data", (text: string) => {
+              complaint = (complaint + text).slice(-4000);
+            });
+            return child as SpawnedProcess;
+          },
         },
       });
     } catch {
       return { ...failure("unknown"), left: this.#current() };
     }
-    const stop = () => query.close();
+    const stop = () => {
+      if (child) kill(child);
+      query.close();
+    };
     const timer = setTimeout(() => {
       timedOut = true;
       stop();
@@ -257,14 +272,17 @@ export class Claude implements Connector {
       for await (const event of query) {
         events.push(event as Record<string, any>);
         // Closed before it can use anything it should not have.
-        if (unsafe(event)) break;
+        if (unsafe(event)) {
+          stop();
+          break;
+        }
       }
     } catch (caught) {
       // Claude Code exits with an error after handing over an error result, which names what went wrong.
       if (!events.some((event) => event.type === "result")) {
         if (signal.aborted) return { ...failure("stopped"), left: this.#current() };
         if (timedOut) return { ...failure("no-answer"), left: this.#current() };
-        return { ...failure(OFFLINE.test(String(caught)) ? "offline" : "unknown"), left: this.#current() };
+        return { ...failure(OFFLINE.test(`${caught}\n${complaint}`) ? "offline" : "unknown"), left: this.#current() };
       }
     } finally {
       clearTimeout(timer);
@@ -288,7 +306,7 @@ export class Claude implements Connector {
     const result: Run = {
       code: 0,
       stdout: events.map((event) => JSON.stringify(event)).join("\n"),
-      stderr: "",
+      stderr: complaint,
       missing: false,
       timedOut,
       stopped: signal.aborted,

@@ -88,7 +88,8 @@ export class Engine {
     if (!choice.agreed.includes(ai)) this.#choice.write({ ...choice, agreed: [...choice.agreed, ai] });
   }
 
-  async run(job: Job, ai?: AiId): Promise<Answered> {
+  /** `signal` stops this one job, such as on the person's Stop. */
+  async run(job: Job, ai?: AiId, signal?: AbortSignal): Promise<Answered> {
     const choice = this.#choice.read();
     const picked = ai ?? (choice.main === "none" ? null : choice.main);
     if (!picked) return { ...failure("signed-out"), left: null, ai: null };
@@ -99,6 +100,8 @@ export class Engine {
     if (wait) return { ...failure("limit", undefined, wait.resetsAt), left: null, ai: picked };
     const stop = new AbortController();
     this.#running.add(stop);
+    if (signal?.aborted) stop.abort();
+    signal?.addEventListener("abort", () => stop.abort(), { once: true });
     try {
       const reply = await this.#connectors[picked].run(job, stop.signal);
       // A stopped job fails in whatever way the stop left it, and none of that is news.

@@ -416,7 +416,7 @@ function spawn({ id, tier }) {
   label.className = "label";
   label.innerHTML = `<span class="name"></span><span class="more"></span>`;
   label.querySelector(".name").textContent = agent.name;
-  label.addEventListener("click", () => select(selected === agent.id ? null : agent.id));
+  label.addEventListener("click", () => select(agent.id));
   labels.append(label);
 
   // It leaves from the sun's edge as you see it, so the flare is always in view.
@@ -1025,9 +1025,15 @@ canvas.addEventListener("wheel", () => (zoomed = true), { passive: true });
 canvas.addEventListener("touchstart", (e) => (zoomed ||= e.touches.length > 1), { passive: true });
 canvas.addEventListener("dblclick", () => (zoomed = false));
 
+let picked = null;
+/** Who hears that a person pressed a planet or its name. */
+export function onPick(heard) {
+  picked = heard;
+}
 function select(id) {
   selected = id;
   refresh();
+  if (id) picked?.(id);
 }
 function nearest(x, y) {
   let best = null, dist = Infinity;

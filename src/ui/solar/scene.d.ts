@@ -23,5 +23,6 @@ export function quiet(): boolean;
 export function calmFace(): boolean;
 export function playing(): string;
 export function wake(on: boolean): void;
+export function onPick(heard: (id: string) => void): void;
 export function hear(text: string): void;
 export function words(say: () => HTMLInputElement | null, dock: () => HTMLElement | null): void;
