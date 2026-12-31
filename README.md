@@ -10,7 +10,7 @@ Closing the window keeps plyst running as a small icon by the clock, so that rem
 
 ## Download
 
-plyst is downloaded from its website only: [inam101001.github.io/plyst](https://inam101001.github.io/plyst/), which later moves to applyst.site. The website goes online with the first release, and there is no released version yet. It also says how to install and remove plyst.
+plyst is downloaded from its website only: [inam101001.github.io/plyst](https://inam101001.github.io/plyst/). The website goes online with the first release, and there is no released version yet. It also says how to install and remove plyst.
 
 ## Build it yourself
 

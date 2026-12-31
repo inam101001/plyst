@@ -68,6 +68,8 @@ test("every link and file the pages name is in the built site", () => {
     const html = read(page);
     const named = [...addresses(html, "a", "href"), ...addresses(html, "link", "href"), ...addresses(html, "img", "src"), ...addresses(html, "source", "srcset")];
     for (const address of named.filter((one) => !/^(https:|#)/.test(one))) {
+      // The site stands in a folder of its host, where an address from the root misses it.
+      assert.doesNotMatch(address, /^\//, `${page} names ${address}`);
       const file = join(site, dirname(page), address);
       assert.ok(existsSync(address.endsWith("/") ? join(file, "index.html") : file), `${page} names ${address}`);
     }
