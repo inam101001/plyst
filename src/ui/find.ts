@@ -25,7 +25,6 @@ const WHY: Record<string, Key> = {
   "did not answer": "find.why.noAnswer",
   "took too long": "find.why.slow",
   "sent an answer plyst cannot read": "find.why.unreadable",
-  "has more jobs than plyst reads": "find.why.tooMany",
   "does not let programs read this page": "find.why.disallowed",
 };
 

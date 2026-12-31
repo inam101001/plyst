@@ -8,6 +8,7 @@ import { after, test } from "node:test";
 import { Cache } from "../src/jobs/cache.ts";
 import { CountryFiles } from "../src/jobs/files.ts";
 import { jobFrom } from "../src/jobs/job.ts";
+import { UNREADABLE } from "../src/jobs/feed.ts";
 import { adText, sameAd } from "../src/jobs/keep.ts";
 import { readLink } from "../src/jobs/link.ts";
 import { Net } from "../src/jobs/net.ts";
@@ -101,6 +102,23 @@ test("a list read only in part calls no ad gone", async () => {
   const link = await readLink(recorded((url) => ({ status: 200, body: url.endsWith("robots.txt") ? "" : url.includes("search-results") ? many : "<title>Night porter</title>" })).net,
     "https://acme.wd1.myworkdayjobs.com/Careers/job/Leeds/Night-porter_R1");
   assert.equal(link.closed, false);
+});
+
+// A Phenom site that no longer searches under the listed language answers its home page there.
+const movedPhenom = (home = fixture("phenom-home.html")) =>
+  recorded((url) => (url.includes("search-results") ? { status: 200, body: url.includes("/global/en/") ? fixture("phenom-moved.html") : home } : undefined));
+
+test("a Phenom site whose search moved is read where its home page says", async () => {
+  const { net, asked } = movedPhenom();
+  const jobs = await system("phenom")!.read(net, "careers.cisco.com%2Fus%2Fen");
+  assert.deepEqual(jobs.map((job) => job.url), ["https://careers.cisco.com/global/en/job/2030597", "https://careers.cisco.com/global/en/job/2027453"]);
+  assert.deepEqual(paths(asked), ["/robots.txt", "/us/en/search-results", "/global/en/search-results"]);
+});
+
+test("a Phenom home page cannot send plyst to another host", async () => {
+  const { net, asked } = movedPhenom(fixture("phenom-home.html").replace("https://careers.cisco.com/global/en/", "https://elsewhere.example/global/en/"));
+  await assert.rejects(system("phenom")!.read(net, "careers.cisco.com%2Fus%2Fen"), { message: UNREADABLE });
+  assert.deepEqual([...new Set(asked.map((one) => new URL(one.url).host))], ["careers.cisco.com"]);
 });
 
 test("Canada's Job Bank is asked only when Canada is chosen, through its feed", async () => {

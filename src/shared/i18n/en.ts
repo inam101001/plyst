@@ -584,7 +584,6 @@ export const en = {
   "find.why.noAnswer": "did not answer",
   "find.why.slow": "took too long",
   "find.why.unreadable": "sent an answer plyst cannot read",
-  "find.why.tooMany": "has more jobs than plyst reads",
   "find.why.disallowed": "does not let programs read this page",
   "kind.choice": "search choice",
   "kind.follow": "followed employer",

@@ -46,6 +46,28 @@ copyFileSync(join(data, "places.txt"), join(work, "places.txt"));
 const noFiles = new CountryFiles(work);
 const hosts = (asked: { url: string }[]) => [...new Set(asked.map((one) => new URL(one.url).hostname))].sort();
 
+/** Manatal as it answers: 10 jobs a page unless more are asked for, and never more than 100. */
+const manatal = (total: number) => recorded((url) => {
+  const asked = new URL(url).searchParams;
+  const size = Math.min(Number(asked.get("page_size") ?? 10), 100);
+  const before = (Number(asked.get("page")) - 1) * size;
+  const [job] = (JSON.parse(fixture("manatal.json")) as { results: object[] }).results;
+  const results = Array.from({ length: Math.min(size, total - before) }, (_, at) => ({ ...job, hash: `J${before + at}` }));
+  return { status: 200, body: JSON.stringify({ count: total, next: before + size < total ? "more" : null, results }) };
+});
+
+test("a Manatal employer with thousands of jobs is read to the end of its list", async () => {
+  // The largest of the listed employers had 5,551 jobs on 31 December 2026.
+  const { net, asked } = manatal(5551);
+  const jobs = await system("manatal")!.read(net, "cross-border-talents-23");
+  assert.deepEqual([jobs.length, new Set(jobs.map((job) => job.id)).size, jobs.partial, asked.length], [5551, 5551, undefined, 56]);
+});
+
+test("a Manatal list longer than plyst reads keeps what was read and calls nothing gone", async () => {
+  const jobs = await system("manatal")!.read(manatal(20_000).net, "cross-border-talents-23");
+  assert.deepEqual([jobs.length, jobs.partial], [10_000, true]);
+});
+
 test("before the person chose, nothing is asked", async () => {
   const half: Choice[] = [
     NO_CHOICE,

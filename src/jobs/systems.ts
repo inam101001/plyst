@@ -1,6 +1,6 @@
 // The employer systems whose jobs plyst reads: first those that publish a feed of an employer's open
 // jobs, then those in pages.ts.
-import { byPath, bySubdomain, FeedError, iso, json, list, modeNamed, parse, SLUG, type System, UNREADABLE, words } from "./feed.ts";
+import { byPath, bySubdomain, FeedError, iso, json, list, type Listing, modeNamed, parse, SLUG, type System, UNREADABLE, words } from "./feed.ts";
 import type { Raw } from "./job.ts";
 import type { Net } from "./net.ts";
 import { guesses, PAGE_SYSTEMS } from "./pages.ts";
@@ -187,9 +187,10 @@ const FEED_SYSTEMS: System[] = [
     match: byPath(/^(www\.)?careers-page\.com$/, /\/job\/(\w+)/),
     async read(net, slug) {
       type Posting = { hash: string; position_name: string; city?: string; state?: string; country?: string; location_display?: string; is_remote?: boolean | null; description?: string };
-      const found: Raw[] = [];
-      for (let page = 1; page <= 40; page++) {
-        const answer = await json<{ results: unknown; next: unknown }>(net, `https://api.manatal.com/open/v3/career-page/${slug}/jobs/?page=${page}`);
+      const found: Listing = [];
+      for (let page = 1; page <= 100; page++) {
+        // Without a size a page holds 10 jobs; 100 is the most it gives.
+        const answer = await json<{ results: unknown; next: unknown }>(net, `https://api.manatal.com/open/v3/career-page/${slug}/jobs/?page=${page}&page_size=100`);
         found.push(...list<Posting>(answer.results).map((job) => ({
           id: job.hash, title: job.position_name, url: `https://www.careers-page.com/${slug}/job/${job.hash}`,
           places: [job.location_display || words(job.city, job.state, job.country)],
@@ -197,8 +198,8 @@ const FEED_SYSTEMS: System[] = [
         })));
         if (!answer.next) return found;
       }
-      // Reading part of a list would mark the rest as gone.
-      throw new FeedError(200, "has more jobs than plyst reads");
+      found.partial = true;
+      return found;
     },
   },
 ];
