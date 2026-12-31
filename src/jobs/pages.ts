@@ -1,6 +1,7 @@
 // Employer systems without a documented open feed, read from what their job pages load. Each host's
 // robots file is asked first.
 import { bySubdomain, FeedError, iso, list, type Listing, modeNamed, parse, SLUG, type System, UNREADABLE, words } from "./feed.ts";
+import type { Raw } from "./job.ts";
 import type { Ask, Net } from "./net.ts";
 import { allowed } from "./robots.ts";
 import { all, first, text } from "./xml.ts";
@@ -95,13 +96,20 @@ const successfactors: System = {
   },
 };
 
+/** What a Phenom page says of its site. */
+const phenomApp = (body: string) => assigned<{ baseUrl?: string; locale?: string }>(body, /var phApp\s*=\s*phApp\s*\|\|\s*/);
+
 /** Where a Phenom page says its site is, when that is elsewhere on the same host. */
 function movedTo(body: string, site: string): string | null {
-  const { baseUrl } = assigned<{ baseUrl?: string }>(body, /var phApp\s*=\s*phApp\s*\|\|\s*/);
-  const found = baseUrl?.replace(/\/$/, "");
+  const found = phenomApp(body).baseUrl?.replace(/\/$/, "");
   const [, , host] = site.split("/");
   return found && found !== site && new RegExp(`^https://${host!.replaceAll(".", "\\.")}/[\\w-]+/[\\w-]+$`, "i").test(found) ? found : null;
 }
+
+// The most jobs a Phenom site gives in one answer, whatever size is asked for.
+const PHENOM_SIZE = 500;
+// It gives none in an answer that would reach its 10,000th job.
+const PHENOM_DEPTH = 9_500;
 
 const phenom: System = {
   id: "phenom",
@@ -112,39 +120,54 @@ const phenom: System = {
     const [host, country, language] = parts(slug, HOST, PART, PART) as [string, string, string];
     let site = `https://${host}/${country}/${language}`;
     type Posting = {
-      jobId?: string; title: string; city?: string; state?: string; country?: string; location?: string; multi_location?: string[];
+      jobId?: string; jobSeqNo?: string; title: string; city?: string; state?: string; country?: string; location?: string; multi_location?: string[];
       postedDate?: string; remote?: string; workplaceType?: string; descriptionTeaser?: string;
     };
-    type Ddo = { eagerLoadRefineSearch?: { totalHits?: number; data?: { jobs?: unknown } } };
-    const found: Listing = [];
-    let read = 0;
-    for (let count = 0; count < MOST_PAGES; count++) {
-      const search = () => page(net, `${site}/search-results?from=${read}&s=1`);
-      let body = await search();
-      let answer = assigned<Ddo>(body, /phApp\.ddo\s*=\s*/).eagerLoadRefineSearch;
-      // A site that no longer searches under this country and language answers with its home page,
-      // which says where it does.
-      const moved = answer ? null : movedTo(body, site);
-      if (moved) {
-        site = moved;
-        body = await search();
-        answer = assigned<Ddo>(body, /phApp\.ddo\s*=\s*/).eagerLoadRefineSearch;
-      }
-      const jobs = list<Posting>(answer?.data?.jobs);
-      found.push(...jobs.filter((job) => job.jobId).map((job) => {
-        const several = (job.multi_location?.length ?? 0) > 1;
-        return {
-          id: String(job.jobId), title: job.title, url: `${site}/job/${encodeURIComponent(String(job.jobId))}`,
-          places: several ? job.multi_location! : [job.location || words(job.city, job.state, job.country)],
-          countries: job.country && !several ? [job.country] : undefined,
-          mode: modeNamed(job.workplaceType ?? job.remote), posted: iso(job.postedDate),
-        };
-      }));
-      read += jobs.length;
-      if (!jobs.length || read >= (answer?.totalHits ?? 0)) return found;
+    type Answer = { totalHits?: number; data?: { jobs?: unknown } };
+    const search = async () => {
+      const body = await page(net, `${site}/search-results?from=0&s=1`);
+      return { body, answer: assigned<{ eagerLoadRefineSearch?: Answer }>(body, /phApp\.ddo\s*=\s*/).eagerLoadRefineSearch };
+    };
+    let { body, answer } = await search();
+    // A site that no longer searches under this country and language answers with its home page,
+    // which says where it does.
+    const moved = answer ? null : movedTo(body, site);
+    if (moved) {
+      site = moved;
+      ({ body, answer } = await search());
     }
-    found.partial = true;
-    return found;
+    let jobs = list<Posting>(answer?.data?.jobs);
+    const total = answer?.totalHits ?? 0;
+    if (jobs.length < total) {
+      // The page holds ten jobs and asks for more this way. The list is not narrowed to the countries
+      // searched: sites name them in their own language, and some jobs name none.
+      const lang = phenomApp(body).locale;
+      jobs = [];
+      for (let from = 0; from < Math.min(total, PHENOM_DEPTH); from += PHENOM_SIZE) {
+        const { refineSearch } = await data<{ refineSearch?: Answer }>(net, `https://${host}/widgets`, posting({
+          ddoKey: "refineSearch", lang, from, size: PHENOM_SIZE, jobs: true,
+          // In the site's own order the jobs change places between two requests, so that some come
+          // twice and others not at all.
+          sort: { order: "desc", field: "postedDate" },
+        }));
+        // Past the end of a list that has just become shorter, the answer names no jobs.
+        jobs.push(...list<Posting>(refineSearch?.data?.jobs ?? (from ? [] : undefined)));
+      }
+    }
+    const found = new Map(jobs.filter((job) => job.jobId).map((job): [string, Raw] => {
+      const id = String(job.jobId);
+      const several = (job.multi_location?.length ?? 0) > 1;
+      return [id, {
+        id, title: job.title, url: `${site}/job/${encodeURIComponent(id)}`,
+        places: several ? job.multi_location! : [job.location || words(job.city, job.state, job.country)],
+        countries: job.country && !several ? [job.country] : undefined,
+        mode: modeNamed(job.workplaceType ?? job.remote), posted: iso(job.postedDate),
+      }];
+    }));
+    const listing: Listing = [...found.values()];
+    // Two ads can share the number their address is made of; this one is each ad's own.
+    if (new Set(jobs.map((job) => job.jobSeqNo ?? job.jobId)).size < total) listing.partial = true;
+    return listing;
   },
 };
 
@@ -226,7 +249,10 @@ const bamboohr: System = {
       location?: { city?: string | null; state?: string | null }; atsLocation?: { city?: string | null; state?: string | null; country?: string | null };
     };
     const [name] = parts(slug, PART) as [string];
-    const { result } = await data<{ result: unknown }>(net, `https://${name}.bamboohr.com/careers/list`);
+    const reply = await allowed(net, `https://${name}.bamboohr.com/careers/list`);
+    // A board that is closed leads to BambooHR's own site, or to the employer's sign-in page.
+    if (/^https:\/\/(www\.bamboohr\.com\/|[\w-]+\.bamboohr\.com\/login\.php)/i.test(reply.url ?? "")) throw new FeedError(410);
+    const { result } = parse<{ result: unknown }>(reply);
     return list<Posting>(result).map((job) => {
       const at = job.atsLocation?.country ? job.atsLocation : job.location;
       const country = job.atsLocation?.country;

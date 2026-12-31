@@ -574,6 +574,7 @@ export const hi: Catalogue = {
   "find.why.slow": "ने बहुत समय लिया",
   "find.why.unreadable": "ने ऐसा जवाब भेजा जिसे plyst पढ़ नहीं सकता",
   "find.why.disallowed": "प्रोग्रामों को यह पेज पढ़ने की अनुमति नहीं देता",
+  "find.why.gone": "ने नौकरियों का यह पेज बंद कर दिया है",
   "kind.choice": "खोज का चुनाव",
   "kind.follow": "फ़ॉलो किया नियोक्ता",
   "kind.link": "चिपकाया गया लिंक",

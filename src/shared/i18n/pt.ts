@@ -574,6 +574,7 @@ export const pt: Catalogue = {
   "find.why.slow": "demorou demais",
   "find.why.unreadable": "enviou uma resposta que o plyst não consegue ler",
   "find.why.disallowed": "não permite que programas leiam esta página",
+  "find.why.gone": "fechou esta página de vagas",
   "kind.choice": "escolha de busca",
   "kind.follow": "empregador seguido",
   "kind.link": "link colado",

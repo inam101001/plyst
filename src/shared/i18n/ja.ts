@@ -574,6 +574,7 @@ export const ja: Catalogue = {
   "find.why.slow": "時間がかかりすぎました",
   "find.why.unreadable": "plystが読めない応答を返しました",
   "find.why.disallowed": "プログラムによる読み取りを許可していません",
+  "find.why.gone": "この求人ページを閉じました",
   "kind.choice": "検索条件",
   "kind.follow": "フォロー中の企業",
   "kind.link": "貼り付けたリンク",

@@ -46,7 +46,7 @@ export function recorded(answer: (url: string, ask: Ask) => Partial<Reply> | und
     // No source here has a robots file unless a test gives it one.
     const file = url.endsWith("/robots.txt") ? undefined : FILES.find(([host]) => host.test(new URL(url).hostname))?.[1];
     const body = other?.body ?? (file ? fixture(file) : "");
-    return { status: other?.status ?? (file || other ? 200 : 404), headers: other?.headers ?? {}, body, data: other?.data, bytes: other?.data?.length ?? body.length };
+    return { status: other?.status ?? (file || other ? 200 : 404), headers: other?.headers ?? {}, url: other?.url ?? url, body, data: other?.data, bytes: other?.data?.length ?? body.length };
   }, async () => {});
   return { net, asked };
 }

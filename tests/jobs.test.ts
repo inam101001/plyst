@@ -616,6 +616,7 @@ test("redirects are followed, one to a board plyst never reads is not, and a hug
   const net = new Net(transport(send, 1_000_000), async () => {});
 
   assert.equal((await readLink(net, "https://moved.example/a")).title, "Night nurse");
+  assert.equal((await net.get("https://moved.example/a")).url, "https://moved.example/b");
   assert.equal((await readLink(net, "https://short.example/x")).unread, true);
   await assert.rejects(net.get("https://short.example/x"), BlockedError);
   await assert.rejects(net.get("https://broken.example/"), /Invalid URL/);

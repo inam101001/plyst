@@ -574,6 +574,7 @@ export const id: Catalogue = {
   "find.why.slow": "terlalu lama",
   "find.why.unreadable": "mengirim jawaban yang tidak dapat dibaca plyst",
   "find.why.disallowed": "tidak mengizinkan program membaca halaman ini",
+  "find.why.gone": "sudah menutup halaman lowongan ini",
   "kind.choice": "pilihan pencarian",
   "kind.follow": "pemberi kerja yang diikuti",
   "kind.link": "tautan yang ditempel",

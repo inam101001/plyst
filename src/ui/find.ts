@@ -26,6 +26,7 @@ const WHY: Record<string, Key> = {
   "took too long": "find.why.slow",
   "sent an answer plyst cannot read": "find.why.unreadable",
   "does not let programs read this page": "find.why.disallowed",
+  "has closed this job page": "find.why.gone",
 };
 
 /** Without `on` it is the first start's search step: the choice alone. */
