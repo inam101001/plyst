@@ -30,7 +30,7 @@ test("install, open and uninstall for one person", { timeout: 180_000 }, async (
   assert.ok(!existsSync(folder) && !registered("HKCU"), "plyst is already installed here");
   const installers = readdirSync("release").filter((name) => name.endsWith(".exe"));
   assert.equal(installers.length, 1, `expected one installer, found ${installers.join(", ")}`);
-  assert.match(installers[0], new RegExp(`^plyst-[0-9.]+${mark && `-${mark}`}-windows-x64\\.exe$`));
+  assert.match(installers[0], mark ? new RegExp(`^plyst-[0-9.]+-${mark}-windows-x64\\.exe$`) : /^plyst-windows-x64\.exe$/);
 
   execFileSync(resolve("release", installers[0]), ["/S"], { env });
   try {

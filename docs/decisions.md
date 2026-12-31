@@ -15,7 +15,7 @@ A desktop app that helps one person with their job search: it finds open jobs, s
 ## Platforms and installing
 
 - Windows and macOS, from one code base (Electron and TypeScript). No Linux version.
-- Installers are offered only on plyst's own website, applyst.site. No Microsoft Store and no Apple developer programme.
+- Installers are offered only on plyst's own website, applyst.site, which stands at its GitHub Pages address at first. No Microsoft Store and no Apple developer programme.
 - The download page shows both installers side by side and does not guess the visitor's system.
 - Both systems get version 1.0 on the same day.
 
