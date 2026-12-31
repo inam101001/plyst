@@ -734,7 +734,8 @@ h1.v-name { font-size: 22px; line-height: 28px; font-weight: 640; }
 .v-out h2 { font-size: 15px; font-weight: 620; }
 .v-numbers { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .v-numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; flex: 1 0 110px; max-width: 220px; padding: 8px 12px; border: 1px solid var(--l1); border-radius: 10px; }
-.v-numbers dd { margin: 0; font-size: 22px; line-height: 28px; font-weight: 640; }
+/* `break-word`, unlike `anywhere`, lets the box grow to hold a figure before it breaks one. */
+.v-numbers dd { margin: 0; font-size: 22px; line-height: 28px; font-weight: 640; overflow-wrap: break-word; }
 .v-numbers dt { font-size: 12.5px; }
 .v-bars li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 10px; padding: 3px 0; }
 .v-bars li > i { height: 10px; border-radius: 5px; background: var(--l1); overflow: hidden; }

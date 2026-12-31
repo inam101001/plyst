@@ -105,8 +105,12 @@ test("a view asked for in the message box is offered on a card and, once kept, i
     await shot(page, "views-card");
     assert.equal(await ready.count(), 0);
     await card.getByRole("button", { name: en["view.drop"] }).click();
-    await page.locator(".trying").getByRole("button", { name: en["look.undo"] }).click();
-    await until(() => records(folder, "view").length === 1);
+    const undo = page.locator(".trying").getByRole("button", { name: en["look.undo"] });
+    await undo.waitFor();
+    await shot(page, "views-thrown-away");
+    await undo.click();
+    await ready.waitFor();
+    await shot(page, "views-ready");
     await look.click();
     await card.getByRole("button", { name: en["view.keep"] }).click();
     await until(() => records(folder, "view")[0]!.state === "kept");
@@ -249,6 +253,9 @@ test("a view reads in light and dark, right to left and in a narrow window, with
           await tab(page, LONG_NAME).click();
           await page.locator(".v-page .v-table tbody tr").nth(59).waitFor();
           assert.deepEqual(await faults(page), [], `long, ${language} ${scheme} ${width}`);
+          const split = await page.locator(".v-numbers dd").evaluateAll((all) => all
+            .filter((figure) => figure.clientHeight > 1.5 * parseFloat(getComputedStyle(figure).lineHeight)).map((figure) => figure.textContent));
+          assert.deepEqual(split, [], `figures broken in two, ${language} ${scheme} ${width}`);
           await shot(page, `views-long-${language}-${scheme}-${width}`);
           await tab(page, "Answers by country").first().click();
         }
