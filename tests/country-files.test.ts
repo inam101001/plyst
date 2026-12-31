@@ -19,6 +19,17 @@ test("no file names an embedded page or a trial board as an employer", () => {
   assert.deepEqual(boards.filter((one) => one.slug === "embed" || isSampleBoard(one.system, one.slug)).map((one) => one.slug), []);
 });
 
+// Intent, from the ask to correct the listed address of Philips and of others that led to one region's
+// site: on 31 December 2026 Philips had 22 jobs in Germany and Mars 34, none of them on those sites.
+test("an employer with a site for each region is listed with the one that holds all its jobs", () => {
+  const boards = made.flatMap((file) => readEmployers(read(`data/${file}.txt`)));
+  for (const host of ["careers.mars.com", "jobs.bmo.com", "www.careers.philips.com", "www.jobs-ups.com", "www.vcacareers.com"]) {
+    assert.deepEqual([...new Set(boards.filter((one) => one.slug.startsWith(host)).map((one) => one.slug))], [`${host}%2Fglobal%2Fen`]);
+  }
+  const germany = readEmployers(read("data/countries/DE.txt")).map((one) => one.name);
+  assert.deepEqual(["Mars", "Philips", "UPS"].filter((name) => !germany.includes(name)), []);
+});
+
 test("the index names exactly the files there are, and none is for China", () => {
   assert.deepEqual(read("data/index.txt").split("\n").filter(Boolean).sort(), [...made].sort());
   assert.deepEqual(made.filter((file) => file.endsWith("/CN")), []);

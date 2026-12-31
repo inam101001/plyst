@@ -1,0 +1,23 @@
+{
+ "meta": {
+  "totalCount": 1
+ },
+ "result": [
+  {
+   "id": "227",
+   "jobOpeningName": "Finance Manager (m/w/d) ",
+   "location": {
+    "city": "Cologne",
+    "state": "Nordrhein-Westfalen"
+   },
+   "atsLocation": {
+    "country": null,
+    "state": null,
+    "province": null,
+    "city": null
+   },
+   "isRemote": null,
+   "locationType": "2"
+  }
+ ]
+}

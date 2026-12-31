@@ -112,6 +112,28 @@ export function fits(job: Job, choice: Choice, followed = false): Marks | null {
 /** A name or title as it is compared: lower case, without accents, "(m/w/d)" and punctuation. */
 export const flat = (text: string) => plain(text).replace(/\([^)]*\b[mwfdx]\b[^)]*\)/g, " ").replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 
+// Here each employer's own system numbers the ads, so two employers use the same numbers. Elsewhere one
+// number is one ad, also where the companies of a group each show it on a board of their own.
+const NUMBERED_BY_EMPLOYER = new Set(["bamboohr", "cornerstone", "eightfold", "keka", "phenom", "successfactors", "workday"]);
+
+/** What tells an ad from every other one of its source, whichever list it was read from. */
+export function adKey({ source, id, url }: Pick<Job, "source" | "id" | "url">): string {
+  if (!NUMBERED_BY_EMPLOYER.has(source)) return id;
+  const site = URL.parse(url);
+  // SuccessFactors shows many employers on one host of its own, and names them in the address.
+  return [site?.hostname, site?.searchParams.get("company"), id].filter(Boolean).join("/");
+}
+
+/**
+ * The same for the copies of one ad that a group shows on the sites of several of its companies, as
+ * EnBW and Netze BW do. Two employers can both have a "General Application" for "Remote" under one
+ * low number, so a remote ad needs the same day too.
+ */
+export function copyKey({ source, id, title, place, mode, posted }: Job): string | null {
+  if (!NUMBERED_BY_EMPLOYER.has(source) || !place || (mode === "remote" && !posted)) return null;
+  return JSON.stringify([source, id, flat(title), flat(place), mode === "remote" ? posted!.slice(0, 10) : ""]);
+}
+
 /** Two sources that carry the same ad give it the same key. */
 export function sameKey(job: Job): string {
   return `${bareName(job.company)}|${flat(job.title)}|${job.countries.length ? job.countries.join(" ") : flat(job.place)}`;

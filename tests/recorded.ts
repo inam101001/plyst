@@ -35,6 +35,10 @@ const FILES: [RegExp, string][] = [
 
 export const fixture = (file: string) => readFileSync(join(import.meta.dirname, "fixtures", file), "utf8");
 
+/** What a Phenom site answers when its page asks for the whole list: here, the jobs of the recorded page. */
+export const phenomList = (page: string) =>
+  JSON.stringify({ refineSearch: JSON.parse(/phApp\.ddo = (\{[\s\S]*?\n?\});?\s*(?:phApp\.|<\/script>)/.exec(page)![1]!).eagerLoadRefineSearch });
+
 export type Asked = { url: string; ask: Ask };
 
 /** `answer` replaces what a source says, for a source that is down or no longer holds an ad. */
@@ -45,7 +49,7 @@ export function recorded(answer: (url: string, ask: Ask) => Partial<Reply> | und
     const other = answer(url, ask);
     // No source here has a robots file unless a test gives it one.
     const file = url.endsWith("/robots.txt") ? undefined : FILES.find(([host]) => host.test(new URL(url).hostname))?.[1];
-    const body = other?.body ?? (file ? fixture(file) : "");
+    const body = other?.body ?? (!file ? "" : url.endsWith("/widgets") ? phenomList(fixture(file)) : fixture(file));
     return { status: other?.status ?? (file || other ? 200 : 404), headers: other?.headers ?? {}, url: other?.url ?? url, body, data: other?.data, bytes: other?.data?.length ?? body.length };
   }, async () => {});
   return { net, asked };

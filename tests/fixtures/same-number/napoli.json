@@ -1,0 +1,31 @@
+{
+ "offers": [
+  {
+   "id": 2775352,
+   "title": "Finanzbuchhalter (m/w/d)",
+   "careers_url": "https://60secondstonapoli.recruitee.com/o/finanzbuchhalter-mwd",
+   "location": "Dortmund, Nordrhein-Westfalen, Deutschland",
+   "remote": false,
+   "hybrid": false,
+   "published_at": "2026-12-16 06:10:43 UTC",
+   "company_name": "60 seconds to napoli Holding GmbH",
+   "locations": [
+    {
+     "city": "Dortmund",
+     "country": "Deutschland",
+     "country_code": "DE"
+    },
+    {
+     "city": "Essen",
+     "country": "Deutschland",
+     "country_code": "DE"
+    },
+    {
+     "city": "München",
+     "country": "Deutschland",
+     "country_code": "DE"
+    }
+   ]
+  }
+ ]
+}

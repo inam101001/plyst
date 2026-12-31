@@ -4,7 +4,7 @@ import type { Entry } from "../shared/applications.ts";
 import type { Choice } from "../shared/search.ts";
 import type { Found } from "./cache.ts";
 import { filedSystem } from "./jobfile.ts";
-import { fits, flat, type Marks, sameKey } from "./job.ts";
+import { copyKey, fits, flat, type Marks, sameKey } from "./job.ts";
 import { judge, type Judged, type Person } from "./judge.ts";
 import { type Hidden, HIDDEN } from "./reasons.ts";
 import { type Service, SERVICES } from "./public.ts";
@@ -19,7 +19,9 @@ export type Listed = Omit<Found, "source" | "accepts" | "countries" | "stale" | 
   /** Why it is hidden at first; such a job is listed only when the person asks to see them. */
   hidden?: Hidden;
   /** Each city and its own ad, where one row stands for the same ad in several. */
-  cities?: { place: string; url: string; kept?: boolean }[];
+  cities?: { place: string; url: string; also?: string[]; kept?: boolean }[];
+  /** Where companies of the same group show the same ad. */
+  also?: string[];
   /** Already an application of the person's. */
   kept?: boolean;
 };
@@ -50,18 +52,25 @@ export const listed = (found: Found[], choice: Choice, person: Person = { langua
 export function rowsOf(found: Found[], choice: Choice, person: Person, rules: Entry[] = []): Listed[] {
   const { shutsOut } = rulesFor(rules);
   // Ads of different sources with the same employer, title and place are one job. Two ads of the
-  // same source stay two, since that employer posted two.
-  const groups = new Map<string, Found[][]>();
-  for (const job of found) {
-    if (shutsOut(job.company)) continue;
-    const group = groups.get(sameKey(job)) ?? [];
-    const open = group.find((ads) => !ads.some((ad) => ad.source === job.source));
-    if (open) open.push(job);
-    else group.push([job]);
-    groups.set(sameKey(job), group);
-  }
+  // same source stay two, since that employer posted two, unless they are copies of one.
+  const groups = new Map<string, Set<Found[]>>();
+  const copies = new Map<string, Found[]>();
+  const place = (job: Found) => {
+    const key = sameKey(job);
+    const group = groups.get(key) ?? new Set();
+    const copy = copyKey(job);
+    const ads = (copy && copies.get(copy)) || [...group].find((ads) => !ads.some((ad) => ad.source === job.source)) || [];
+    ads.push(job);
+    groups.set(key, group.add(ads));
+    if (copy) copies.set(copy, ads);
+  };
+  // A service's copy names one company of a group, so the group's own copies are put together first.
+  for (const job of found) if (employers(job.source)) place(job);
+  for (const job of found) if (!employers(job.source)) place(job);
   const rows: { job: Listed; rank: number[] }[] = [];
-  for (const ads of [...groups.values()].flat()) {
+  for (const ads of new Set([...groups.values()].flatMap((group) => [...group]))) {
+    // Asked of the copies together, or a group's ad would come back under the name of its other company.
+    if (ads.some((ad) => shutsOut(ad.company))) continue;
     // The employer's own feed comes first: it says more, and it knows first that a job is gone. A source
     // without the ad's words comes last, so that keeping the job takes them from another.
     ads.sort((a, b) => Number(!employers(a.source)) - Number(!employers(b.source)) || Number(a.closed) - Number(b.closed) || Number(wordless(a)) - Number(wordless(b)));
@@ -73,7 +82,11 @@ export function rowsOf(found: Found[], choice: Choice, person: Person, rules: En
     // While the employer's own feed is being read it alone decides; otherwise every copy has to be gone.
     const own = ads.filter((one) => employers(one.source) && !one.stale);
     const closed = (own.length ? own : ads).every((one) => one.closed || one.stale);
-    rows.push({ job: { ...job, ...marks!, closed, credits: ads.map(creditFor), ...(asks ? { asks } : {}), ...(hidden ? { hidden } : {}) }, rank });
+    const also = ads.filter((one) => one !== ad && one.source === ad.source).map((one) => one.url);
+    const credited = ads.filter((one, at) => one === ad || (one.source !== ad.source && ads.findIndex((other) => other.source === one.source) === at));
+    rows.push({
+      job: { ...job, ...marks!, closed, credits: credited.map(creditFor), ...(also.length ? { also } : {}), ...(asks ? { asks } : {}), ...(hidden ? { hidden } : {}) }, rank,
+    });
   }
   rows.sort((a, b) => Number(a.job.closed) - Number(b.job.closed) || a.rank[0]! - b.rank[0]! || a.rank[1]! - b.rank[1]! || a.rank[2]! - b.rank[2]!
     || (b.job.posted ?? "").localeCompare(a.job.posted ?? "") || a.job.title.localeCompare(b.job.title));
@@ -110,7 +123,7 @@ function oneForManyCities(jobs: Listed[]): Listed[] {
       if (!first) groups.set(key, row);
       continue;
     }
-    first.cities = [...(first.cities ?? [{ place: first.place, url: first.url }]), { place: job.place, url: job.url }];
+    first.cities = [...(first.cities ?? [{ place: first.place, url: first.url, also: first.also }]), { place: job.place, url: job.url, also: job.also }];
     first.place = [...places, ...job.place.split("; ")].join("; ");
   }
   return rows;
