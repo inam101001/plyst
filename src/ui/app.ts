@@ -24,7 +24,7 @@ import { findScreen } from "./find.ts";
 import { profileScreen, type ProfileCall } from "./profile.ts";
 import { missing } from "../shared/search.ts";
 import type { SearchAnswer } from "../jobs/ipc.ts";
-import { button, esc, icon, named, type Draw } from "./html.ts";
+import { button, esc, fault, icon, named, type Draw } from "./html.ts";
 import { asTheme, chosen, makeWish, newLook, remember, worn, type AskAi } from "./look.ts";
 import { EMPTY, type Model } from "./model.ts";
 import { settingsView, type SettingsPage } from "./settings.ts";
@@ -325,14 +325,14 @@ function render(): void {
     : choosing ? profile.firstRun(d, setup, tag, permitCountries(), searchReady())
     : view === "ai" ? aiView(d, ai, over(d))
       : job && pages.editing ? formPage(d, pages, job)
-        : job && pages.writing ? writing.page(d)
+        : job && pages.writing ? writing.page(d, setup.paused())
         : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!)
           : pages.sheet === "search" ? searchPage(d, pages, jobs)
             : pages.sheet === "add" ? formPage(d, pages, undefined)
               : pages.sheet === "find" ? `<div class="scroll" data-scroll="find"><div data-find></div></div>`
               : dashboard(d, ai.job, pages.fields["start-link"]);
   const failed = problem
-    ? `<div class="trying" role="alert"><span>${esc(problem)}</span>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
+    ? `<div class="trying" role="alert"><div class="fault">${fault(d.t, problem)}</div>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
   const last = deleted.at(-1);
   const undo = last && !page && !choosing && view === "dash"
@@ -467,7 +467,12 @@ function searchReady(): boolean {
 /** What the search step shows outside the choices themselves. */
 const searchShows = () => JSON.stringify([permitCountries(), searchReady()]);
 const profile = profileScreen(window.plystHost.profile, () => render());
-const writing = writingScreen(window.plystHost.writing, async (type, text, apart) => {
+const writing = writingScreen(async (action, value) => {
+  const reply = await window.plystHost.writing(action, value);
+  // A refused letter pauses the AI, and one written after Try again ends the pause.
+  if (action === "write") await setup.reread(() => {});
+  return reply;
+}, async (type, text, apart) => {
   const reply = await window.plystHost.profile("add", { type, text, apart });
   await profile.load();
   // Matched as the profile matches, which saves no second fact that differs only in punctuation.

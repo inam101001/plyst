@@ -13,7 +13,7 @@ import { en } from "../src/shared/i18n/en.ts";
 import { CATALOGUES, LANGUAGES } from "../src/shared/i18n/index.ts";
 import { Session } from "../src/data/session.ts";
 import type { Model } from "../src/ui/model.ts";
-import { faults, fill, folders, keep, open, press, profile, resize, shared, shot, view } from "./journey-app.ts";
+import { faults, fill, folders, open, press, profile, resize, shared, shot, view } from "./journey-app.ts";
 import { on, sample } from "./sample-jobs.ts";
 
 function saved(folder: string) {
@@ -24,20 +24,24 @@ function saved(folder: string) {
 }
 
 
-/** The bar's controls that stand under the window's own buttons, which Windows draws over the page. */
+/** The bar's controls and its open menu, where the window's own buttons cover them: Windows draws those over the page. */
 const underButtons = (page: Page) =>
   page.evaluate(() => {
     const overlay = (navigator as Navigator & { windowControlsOverlay: { visible: boolean; getTitlebarAreaRect(): DOMRect } }).windowControlsOverlay;
     if (!overlay.visible) return ["the window reports no buttons of its own"];
     const room = overlay.getTitlebarAreaRect();
-    return [...document.querySelectorAll<HTMLElement>(".bar button")]
-      .filter((e) => !e.closest(".menu") && e.getClientRects().length)
+    return [...document.querySelectorAll<HTMLElement>(".bar button, .menu")]
+      .filter((e) => !e.parentElement!.closest(".menu") && e.getClientRects().length)
       .filter((e) => {
         const box = e.getBoundingClientRect();
         return box.top < room.bottom && (box.left < room.left - 1 || box.right > room.right + 1);
       })
-      .map((e) => e.dataset.act);
+      .map((e) => e.dataset.act ?? e.className);
   });
+
+async function speak(page: Page, language: string): Promise<void> {
+  for (const act of ["settings", "page-of:language", `language:${language}`, "done"]) await press(page, act);
+}
 
 /** Pairs of the bar's controls that lie on each other. */
 const onEachOther = (page: Page) =>
@@ -140,25 +144,29 @@ test("only the first step due today is filled", async () => {
 });
 
 // Check 1's "no cut or covered word" at 480 pixels, where Windows draws its buttons over the bar:
-// at the right, or at the left when its own language reads right to left (the --lang run).
-test("the bar stays clear of the window's buttons in every language, on either side", async () => {
+// at the right, or at the left when its own language reads right to left (the --lang run). The open
+// "All jobs" menu is held to it too, after "no corner of the All jobs menu is covered".
+test("the bar and its menu stay clear of the window's buttons in every language, on either side", async () => {
   const bad: string[] = [];
-  for (const [language, args] of [...LANGUAGES.map((tag) => [tag, []] as const), ["en", ["--lang=ar"]] as const]) {
-    const folder = profile();
-    keep(folder, { language });
-    const { app, page } = await open(folder, [...args]);
+  for (const [args, languages] of [[[], LANGUAGES], [["--lang=ar"], ["en", "ar"]]] as [string[], readonly string[]][]) {
+    const { app, page } = await open(profile(), args);
     try {
       await fill(page);
-      // At 640, "All jobs" centred on the window would lie on the switch of a mirrored bar.
-      for (const width of [480, 600, 640, 1012]) {
-        await resize(app, page, width);
-        for (const half of ["ai", "dash"]) {
-          await press(page, `view:${half}`);
-          const name = `bar-${language}${args.join("")}-${half}-${width}`;
-          bad.push(...(await underButtons(page)).map((act) => `${name}: ${act}`));
-          bad.push(...(await onEachOther(page)).map((pair) => `${name}: ${pair}`));
-          if (width === 480) bad.push(...(await faults(page)).map((fault) => `${name}: ${fault}`));
-          await shot(page, name);
+      for (const language of languages) {
+        await speak(page, language);
+        // At 640, "All jobs" centred on the window would lie on the switch of a mirrored bar.
+        for (const width of [480, 600, 640, 1012]) {
+          await resize(app, page, width);
+          for (const half of ["ai", "dash"]) {
+            await press(page, `view:${half}`);
+            const name = `bar-${language}${args.join("")}-${half}-${width}`;
+            bad.push(...(await onEachOther(page)).map((pair) => `${name}: ${pair}`));
+            if (width === 480) bad.push(...(await faults(page)).map((fault) => `${name}: ${fault}`));
+            await shot(page, name);
+            if (half === "ai") await press(page, "alljobs");
+            bad.push(...(await underButtons(page)).map((act) => `${name}: ${act}`));
+            if (half === "ai") await press(page, "alljobs");
+          }
         }
       }
     } finally {
@@ -166,6 +174,33 @@ test("the bar stays clear of the window's buttons in every language, on either s
     }
   }
   assert.deepEqual(bad, []);
+});
+
+// Asked for as "today's interview step, the Portuguese date in the today column and the Indonesian
+// example line show their whole words at 480 to 1184 pixels, in all nine languages". The day is one of
+// Portuguese's longest dates; below 620 pixels the names stand above their lines, and above it beside them.
+test("the dashboard shows an interview today, the date and the example lines in whole words in every language", async () => {
+  const { app, page } = await open(profile(), [], "2026-11-30T09:30:00");
+  try {
+    const bad: string[] = [];
+    for (const language of LANGUAGES) {
+      await speak(page, language);
+      await press(page, "view:dash");
+      const label = CATALOGUES[language]!["job.interview"] as string;
+      const interview = { ...sample.jobs[0]!, group: "needs" as const, step: { time: "14:30", label, icon: "talk" as const, minutes: 60 } };
+      for (const [name, jobs] of [["interview", [interview]], ["examples", []]] as const) {
+        await fill(page, { ai: null, jobs: [...jobs], cards: [], activity: [], helpers: [] });
+        for (const width of [480, 620, 1184]) {
+          await resize(app, page, width);
+          bad.push(...(await faults(page)).map((fault) => `${name}-${language}-${width}: ${fault}`));
+          await shot(page, `whole-words-${name}-${language}-${width}`);
+        }
+      }
+    }
+    assert.deepEqual(bad, []);
+  } finally {
+    await app.close();
+  }
 });
 
 // Check 3: "every screen in Arabic and Japanese". The ask also has right to left mirrored and

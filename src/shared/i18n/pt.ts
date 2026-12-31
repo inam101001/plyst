@@ -388,6 +388,7 @@ export const pt: Catalogue = {
   "error.notOurs": "Este não é um arquivo de dados do plyst.",
   "error.details": "Detalhes para obter ajuda",
   "error.profile": "O plyst não conseguiu abrir seu perfil. Nada foi apagado. Feche outros programas que possam estar usando o arquivo e abra esta página de novo.",
+  "error.system": "Um problema neste computador impediu esta etapa. Nada foi apagado. Verifique se o disco não está cheio, feche outros programas que possam estar usando o arquivo e tente de novo.",
   "add.company": "Empregador",
   "add.role": "Cargo",
   "add.place": "Local",

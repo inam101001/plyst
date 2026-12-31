@@ -3,7 +3,7 @@
 // data file, and a computer with only settings still has no job search of its own to back up. Its
 // words, the problems it names included, come from the one catalogue.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -165,6 +165,68 @@ test("a theme kept before the folder was picked joins the backup's settings", ()
   assert.deepEqual(desk.store!.settings, joined);
 });
 
+// Asked for as "a changed theme is not lost before a locked backup": a new computer where a theme is
+// kept, the folder picked, and a setting changed while the folder's backups still wait for an answer.
+const theirs = { ...japanese, theme: "own:0", own: [{ ...READY.harbour, name: "Theirs" }] };
+const mine = { ...READY.dune, name: "Mine" };
+function newcomer({ computer, folder }: ReturnType<typeof world>, waits: "locked" | "choose") {
+  const laptop = computer("laptop");
+  laptop.store!.saveSettings({ ...german, theme: "own:0", own: [mine] });
+  laptop.chooseFolder(folder);
+  assert.equal(laptop.view().mode, waits);
+  laptop.store!.saveSettings({ ...german, theme: "own:0", own: [mine], side: "light" });
+  return laptop;
+}
+
+test("a theme kept on a new computer stays when a setting is changed before the newest backup is unlocked", () => {
+  const place = world("before-unlock");
+  const desk = place.computer("desk");
+  desk.store!.add("contact", { name: "Ana Moreno" });
+  desk.store!.saveSettings({ ...theirs, side: "dark" });
+  desk.chooseFolder(place.folder);
+  desk.setPassword("harbour lights");
+  const laptop = newcomer(place, "locked");
+  laptop.unlock("harbour lights");
+  assert.deepEqual(laptop.store!.settings, { ...theirs, side: "light", theme: "own:1", own: [mine, ...theirs.own] });
+});
+
+test("a theme kept on a new computer stays when a setting is changed before a version is picked", () => {
+  const place = world("before-pick");
+  const desk = place.computer("desk");
+  desk.store!.add("contact", { name: "Ana Moreno" });
+  desk.chooseFolder(place.folder);
+  const third = place.computer("third");
+  third.chooseFolder(place.folder);
+  const [first] = place.files();
+  desk.store!.add("contact", { name: "Priya Nair" });
+  desk.store!.saveSettings({ ...theirs, side: "dark" });
+  desk.backupNow();
+  // The desk's cloud program uploads this backup only after the third computer has saved its own.
+  const late = place.files().find((file) => file !== first)!;
+  renameSync(join(place.folder, late), join(place.folder, "..", late));
+  third.continueHere();
+  third.store!.add("contact", { name: "Li Wei" });
+  third.backupNow();
+  renameSync(join(place.folder, "..", late), join(place.folder, late));
+  const laptop = newcomer(place, "choose");
+  laptop.continueWith(late);
+  assert.deepEqual(laptop.store!.settings, { ...theirs, side: "light", theme: "own:1", own: [mine, ...theirs.own] });
+});
+
+test("a theme kept before a locked backup without settings stays when the other computer then changes one", () => {
+  const place = world("before-unlock-none");
+  const desk = place.computer("desk");
+  desk.store!.add("contact", { name: "Ana Moreno" });
+  desk.chooseFolder(place.folder);
+  desk.setPassword("harbour lights");
+  const laptop = newcomer(place, "locked");
+  laptop.unlock("harbour lights");
+  desk.store!.saveSettings(japanese);
+  desk.backupNow();
+  assert.equal(laptop.view().mode, "looking");
+  assert.deepEqual((laptop.store!.settings as { own: unknown[] }).own, [mine]);
+});
+
 // The approved themes plan: a kept theme stays until the person deletes it.
 test("a language changed where plyst only looks takes no kept theme from either computer", () => {
   const { desk, laptop, deskBacksUp } = pair("themes");
@@ -260,5 +322,6 @@ test("a problem the main process names is said in the window's language", () => 
   const t = words("de", String);
   assert.equal(said(t, caught(() => desk.setPassword("short"))), CATALOGUES.de!["error.short"]);
   assert.equal(said(t, caught(() => desk.continueWith("no.plystbackup"))), CATALOGUES.de!["error.notOpened"]);
-  assert.equal(said(t, "EBUSY: resource busy"), "EBUSY: resource busy");
+  // The computer's own words are none of plyst's, so the window folds them under a sentence that is.
+  assert.equal(said(t, "EBUSY: resource busy"), null);
 });

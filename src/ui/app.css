@@ -88,7 +88,7 @@ kbd { font: 400 11px/1 var(--fixed); opacity: .7; white-space: nowrap; }
 .bar.tall { flex-wrap: wrap; height: auto; padding-block: 10px; row-gap: 6px; }
 /* "All jobs" stands in the row in a narrow window, and wherever centring would lay it on a neighbour. */
 .bar.inline .all { position: static; transform: none; }
-.bar.inline .menu { left: auto; right: 10px; transform: none; top: 44px; }
+.bar.inline .menu { left: auto; right: 10px; transform: none; top: 100%; }
 [dir="rtl"] .bar.inline .menu { right: auto; left: 10px; }
 .bar.tall .tabs, .bar.tall .all { order: 1; flex-basis: 100%; }
 .bar.tall .menu { top: 100%; }
@@ -110,7 +110,8 @@ kbd { font: 400 11px/1 var(--fixed); opacity: .7; white-space: nowrap; }
 .gear[aria-current] { background: var(--b3); color: var(--f1); }
 .all { position: absolute; left: 50%; transform: translateX(-50%); }
 .all .count { display: inline-flex; gap: 4px; align-items: center; font: 400 11px/1 var(--fixed); }
-.menu { position: absolute; top: 34px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 20px); display: flex; flex-direction: column; gap: 2px; padding: 4px; max-height: 60vh; overflow: auto; background: var(--b2); border: 1px solid var(--l2); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+/* Opens below the whole bar: Windows draws its buttons over anything that reaches into it. */
+.menu { position: absolute; top: 39px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 20px); display: flex; flex-direction: column; gap: 2px; padding: 4px; max-height: 60vh; overflow: auto; background: var(--b2); border: 1px solid var(--l2); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
 .menu button { flex: none; justify-content: space-between; gap: 20px; min-width: 190px; padding: 0 10px; white-space: normal; overflow-wrap: anywhere; color: var(--f1); }
 .menu button:hover { background: var(--b3); }
 
@@ -156,7 +157,7 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .dot.event { top: 18px; width: 11px; height: 11px; margin-inline-start: -5.5px; box-shadow: 0 0 0 3px var(--g); }
 .label { top: 29px; white-space: nowrap; font-size: 12px; line-height: 14px; color: var(--mu); }
 .due { top: 6px; height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 7px; background: var(--r); white-space: nowrap; overflow: hidden; }
-.due b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.due b { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 15px; white-space: normal; overflow-wrap: anywhere; }
 .due span { margin-inline-start: auto; font-size: 12.5px; color: var(--mu); }
 .due.first { background: var(--ac); color: var(--on); box-shadow: inset 0 0 0 1.5px var(--ae); }
 .due.first span { color: inherit; }
@@ -472,7 +473,6 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 .switch[aria-checked="true"] i { margin-inline-start: 18px; background: var(--on); }
 .pane section > .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pane section > .row h2 { margin: 0; }
-.hint { color: var(--mu); }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .tile { display: block; width: 100%; padding: 5px 5px 6px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--ln); }
 .tile[aria-pressed="true"] { background: var(--r); box-shadow: inset 0 0 0 2px var(--ink); }
@@ -581,9 +581,11 @@ textarea, .entry textarea { height: auto; padding: 8px 12px; resize: vertical; f
 .told { font-weight: 600; }
 .told:empty { display: none; }
 /* An error with the computer's own words folded under it. */
-div.told { display: grid; gap: 10px; }
-div.told summary { cursor: pointer; color: var(--mu); }
-div.told details { font-weight: 400; overflow-wrap: anywhere; }
+.fault:not([hidden]) { display: grid; gap: 10px; min-width: 0; }
+.fault summary { cursor: pointer; color: var(--mu); }
+.fault details { font-weight: 400; overflow-wrap: anywhere; }
+/* Leaves the button that closes the line its place beside the text. */
+.trying .fault { max-width: calc(100% - 44px); }
 .facts, .adding, .permits, .spoken { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
 .facts h3 { margin: 0; font-size: 13.5px; font-weight: 620; }
 .facts ul, .spoken ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -673,7 +675,7 @@ div.told details { font-weight: 400; overflow-wrap: anywhere; }
 .writer, .replying { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .replying { flex: 1; min-width: 240px; }
 .replying input { flex: 1; min-width: 140px; }
-.writer > p { flex-basis: 100%; }
+.writer > p, .writer > .fault { flex-basis: 100%; }
 .writing h2 { font-size: 15px; font-weight: 620; margin-bottom: 8px; }
 .writing h3 { font-size: 13px; color: var(--mu); margin: 6px 0; }
 .writing .heading { font-weight: 620; font-size: 15px; margin-bottom: 8px; width: 100%; }

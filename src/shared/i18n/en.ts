@@ -394,6 +394,7 @@ export const en = {
   "error.notOurs": "This is not a plyst data file.",
   "error.details": "Details for getting help",
   "error.profile": "plyst could not open your profile. Nothing was deleted. Close other programs that may be using the file, then open this page again.",
+  "error.system": "A problem on this computer stopped this step. Nothing was deleted. Check that the disk is not full, close other programs that may be using the file, then try again.",
   "add.company": "Employer",
   "add.role": "Role",
   "add.place": "Place",

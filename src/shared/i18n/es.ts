@@ -388,6 +388,7 @@ export const es: Catalogue = {
   "error.notOurs": "Esto no es un archivo de datos de plyst.",
   "error.details": "Detalles para pedir ayuda",
   "error.profile": "plyst no pudo abrir tu perfil. No se ha borrado nada. Cierra otros programas que puedan estar usando el archivo y abre esta página de nuevo.",
+  "error.system": "Un problema en este ordenador ha impedido este paso. No se ha borrado nada. Comprueba que el disco no esté lleno, cierra otros programas que puedan estar usando el archivo e inténtalo de nuevo.",
   "add.company": "Empresa",
   "add.role": "Puesto",
   "add.place": "Lugar",

@@ -388,6 +388,7 @@ export const de: Catalogue = {
   "error.notOurs": "Das ist keine plyst-Datendatei.",
   "error.details": "Details für die Fehlersuche",
   "error.profile": "plyst konnte dein Profil nicht öffnen. Es wurde nichts gelöscht. Schließe andere Programme, die die Datei vielleicht verwenden, und öffne diese Seite erneut.",
+  "error.system": "Ein Problem auf diesem Computer hat diesen Schritt verhindert. Es wurde nichts gelöscht. Prüfe, ob noch Speicherplatz frei ist, schließe andere Programme, die die Datei vielleicht verwenden, und versuche es erneut.",
   "add.company": "Arbeitgeber",
   "add.role": "Stelle",
   "add.place": "Ort",

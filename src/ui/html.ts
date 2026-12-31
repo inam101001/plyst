@@ -1,3 +1,4 @@
+import { said } from "../shared/backup-words.ts";
 import type { Formats } from "../shared/format.ts";
 import type { Words } from "../shared/i18n/index.ts";
 import type { Day } from "../shared/format.ts";
@@ -51,6 +52,16 @@ const DIRECTED = new Set<Icon>(["send", "back", "go", "prev", "next", "talk", "c
 
 export const icon = (name: Icon) =>
   `<svg class="ic${DIRECTED.has(name) ? " dir" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`;
+
+/** An error in plyst's words, with the computer's own folded under them. It goes into an element of the class `fault`. */
+export const folded = (t: Words, text: string, computer: string) =>
+  `<p>${esc(text)}</p><details><summary>${esc(t("error.details"))}</summary><p dir="ltr">${esc(computer)}</p></details>`;
+
+/** What the main process says went wrong, for the same place; `put` sets it into a longer sentence. */
+export function fault(t: Words, message: string, put = (sentence: string) => sentence): string {
+  const own = said(t, message);
+  return own === null ? folded(t, put(t("error.system")), message) : `<p>${esc(put(own))}</p>`;
+}
 
 /** Text that is not from the catalogue keeps its own reading direction inside a mirrored window. */
 export const own = (text: string) => `<bdi>${esc(text)}</bdi>`;

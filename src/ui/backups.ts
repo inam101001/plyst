@@ -2,9 +2,10 @@
 // pressed. Its element outlives the window's redraws, so a password half typed stays typed.
 import type { Answer } from "../backups-ipc.ts";
 import type { BackupInfo, View } from "../data/session.ts";
-import { changeLine, kindName, said } from "../shared/backup-words.ts";
+import { changeLine, kindName } from "../shared/backup-words.ts";
 import { apart } from "../shared/format.ts";
 import type { Words } from "../shared/i18n/index.ts";
+import { fault } from "./html.ts";
 
 export type Say = {
   t: Words;
@@ -28,12 +29,24 @@ const notice = (warning: boolean, ...children: (Node | null)[]) =>
   classed(make("section", "", ...children), warning ? "notice warning" : "notice");
 const quiet = (text: string) => classed(make("p", text), "hint");
 
+/**
+ * The box an error stands in. Written only when it changes, or a screen reader would read it again and
+ * opened details would close at every look.
+ */
+export function errorBox() {
+  const node = Object.assign(classed(make("div"), "notice warning fault"), { role: "alert", hidden: true });
+  let shown = "";
+  const say = (html: string) => {
+    if (html !== shown) node.innerHTML = shown = html;
+    node.hidden = html === "";
+  };
+  return { node, say };
+}
+
 export function backupsScreen(act: Act) {
-  const problem = classed(make("p"), "notice warning");
-  problem.role = "alert";
-  problem.hidden = true;
+  const problem = errorBox();
   const body = classed(make("div"), "backups-body");
-  const node = classed(make("div", "", problem, body), "backups");
+  const node = classed(make("div", "", problem.node, body), "backups");
   let drawn = "";
 
   function content(say: Say, { view, suggestions }: { view: View; suggestions: Answer["suggestions"] }): Node[] {
@@ -190,11 +203,8 @@ export function backupsScreen(act: Act) {
     if (!answer) return;
     const { t } = say;
     // The newest background failure is shown until it passes; a press's error until the next press.
-    const failure = answer.failure && (answer.backupFailed ? t("backups.failed", { why: said(t, answer.failure) }) : said(t, answer.failure));
-    const problems = [actionError && said(t, actionError), failure].filter(Boolean).join(" ");
-    // Written only when it changes, or a screen reader would read it again at every look.
-    if (problem.textContent !== problems) problem.textContent = problems;
-    problem.hidden = problems === "";
+    const failure = answer.failure && fault(t, answer.failure, (why) => (answer.backupFailed ? t("backups.failed", { why }) : why));
+    problem.say([actionError && fault(t, actionError), failure].filter(Boolean).join(""));
     const { view, suggestions } = answer;
     const next = JSON.stringify([language, view, suggestions]);
     if (next === drawn) return;

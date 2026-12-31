@@ -584,15 +584,15 @@ export class Session {
       const theirs = next.settings;
       const fresh = before.head === null;
       if (picked && !fresh) next.carrySettings(undefined);
-      // With nothing noted, what was set here counts as changed from the defaults.
-      else if (theirs === undefined) next.carrySettings(mine, changedFrom ?? null);
+      // With nothing noted, or no history to count from, what was set here counts as changed from the defaults.
+      else if (theirs === undefined) next.carrySettings(mine, fresh ? null : changedFrom ?? null);
       else if (changedFrom !== undefined || fresh) {
-        const defaults = readSettings(null);
-        const joined = changedFrom !== undefined
-          ? withChanges(readSettings(changedFrom), readSettings(mine), readSettings(theirs))
-          : withChanges(defaults, { ...defaults, own: readSettings(mine).own }, readSettings(theirs));
+        const since = readSettings(changedFrom === undefined ? mine : changedFrom);
+        const backup = readSettings(theirs);
+        // Without history no backup ever held the themes made here, so their absence is no deletion.
+        const joined = withChanges(since, readSettings(mine), fresh ? { ...backup, own: [...backup.own, ...since.own] } : backup);
         // Theirs is now what the changes here are counted from.
-        next.carrySettings(joined, isDeepStrictEqual(joined, readSettings(theirs)) ? undefined : theirs);
+        next.carrySettings(joined, isDeepStrictEqual(joined, backup) ? undefined : theirs);
       } else next.carrySettings(undefined);
       next.setLineage({ head: header.id, ancestors: header.ancestors, headBy: header.computer.id, kept: header.kept }, next.changes);
       next.applyDeletions(deleted);

@@ -6,11 +6,12 @@ import { endedToday, type Job } from "./model.ts";
 
 type Layout = { width: number; narrow: boolean; names: number; start: number; band: number; past: number; days: number; day: number };
 
-export function layout(width: number): Layout {
+/** `today` is the date as the band shows it. In some languages it needs more than the band's usual width. */
+export function layout(width: number, today = ""): Layout {
   const narrow = width < 620;
-  const names = narrow ? 0 : width < 760 ? 196 : 208;
+  const names = narrow ? 0 : 208;
   const start = names + (narrow ? 8 : 10);
-  const band = narrow ? 190 : 200;
+  const band = Math.max(narrow ? 190 : 200, Math.ceil(textWidth(today)) + 24);
   const room = width - start - band - 14;
   const past = room - 384 >= 120 ? Math.min(196, room - 384) : 0;
   const days = Math.min(28, Math.max(4, Math.floor((room - past) / 32)));
@@ -190,8 +191,8 @@ function upcoming(d: Draw, jobs: Job[]): string {
 }
 
 export function dashboard(d: Draw, selected: string, link = ""): string {
-  const g = layout(d.width);
   measureAfresh();
+  const g = layout(d.width, d.f.today(d.today));
   const { jobs, night } = d.model;
   const sheet = (inner: string) => `<div class="sheet" role="group" aria-label="${esc(d.t("dash.timeline"))}">${axis(d, g)}${bands(d, g)}${inner}</div>`;
   const hero = (title: string, text: string, aside = "") => `<div class="hero"><div><h1>${esc(title)}</h1><p>${esc(text)}</p></div>${aside}</div>`;

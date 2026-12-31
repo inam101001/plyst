@@ -11,6 +11,7 @@ import { DatabaseSync } from "node:sqlite";
 import type { Page } from "playwright-core";
 import { Store } from "../src/data/store.ts";
 import { en } from "../src/shared/i18n/en.ts";
+import { CATALOGUES, LANGUAGES } from "../src/shared/i18n/index.ts";
 import { faults, folders, keep, open, press, resize, shot } from "./journey-app.ts";
 
 const only = { skip: process.platform !== "win32" && "the stand-in program is compiled for Windows" };
@@ -104,6 +105,13 @@ async function until(holds: () => boolean | Promise<boolean>, ms = 15_000): Prom
   for (const end = Date.now() + ms; !(await holds()); await new Promise((done) => setTimeout(done, 50))) {
     assert.ok(Date.now() < end, `not within ${ms} ms: ${holds}`);
   }
+}
+
+/** Opens an application's CV and letter from the Timeline and presses the button that has it written. */
+async function writeLetter(page: Page, id: string): Promise<void> {
+  for (const act of ["view:dash", `select:${id}`, `job:${id}`, `write:${id}`]) await press(page, act);
+  await page.locator(".writing .paper").waitFor();
+  await press(page, "w:ai");
 }
 
 async function say(page: Page, text: string): Promise<void> {
@@ -307,6 +315,42 @@ test("a rule added in Settings goes with the next request, and a forgotten one d
   }
 });
 
+// The same decision on the CV and letter page: it "says that Claude is paused and offers Try again there,
+// as the AI view does, in all nine languages".
+test("a letter refused by Claude says that it is paused, and Try again asks it once more", only, async () => {
+  const folder = profile(FOUR, "refuse");
+  const store = Store.open(join(folder, "data", "plyst.db"), "journey");
+  const [job] = store.list("job");
+  store.close();
+  const { app, page } = await start(folder);
+  try {
+    await writeLetter(page, job!.id);
+    const paused = page.locator(".writer .failed");
+    await paused.waitFor();
+    await resize(app, page, 480);
+    for (const language of LANGUAGES) {
+      for (const act of ["settings", "page-of:language", `language:${language}`, "done"]) await press(page, act);
+      const words = CATALOGUES[language]!;
+      assert.equal(await paused.textContent(), (words["setup.paused"] as string).replace("{company}", "Anthropic").replace("{name}", "Claude"));
+      assert.equal(await page.locator('[data-act="w:resume:claude"]').textContent(), words["setup.tryAgain"]);
+      assert.deepEqual(await faults(page), [], language);
+      await shot(page, `writing-paused-${language}`);
+    }
+    // Pressed while Claude is paused, the usual button sends it nothing.
+    await press(page, "w:ai");
+    await page.locator('[data-act="w:ai"]:enabled').waitFor();
+    assert.equal(jobsAsked(folder).length, 1);
+
+    writeFileSync(join(folder, "mode.txt"), "answer");
+    await press(page, "w:resume:claude");
+    await until(() => jobsAsked(folder).length === 2);
+    await page.locator('[data-act="w:ai"]:enabled').waitFor();
+    assert.equal(await page.locator('[data-act="w:resume:claude"]').count(), 0);
+  } finally {
+    await app.close();
+  }
+});
+
 // The approved check: "a rule holds in the next search and the next letter". This is the letter half.
 test("a rule holds in the next letter: it is in the request, and a company ruled out gets no AI letter", only, async () => {
   const folder = profile();
@@ -318,16 +362,8 @@ test("a rule holds in the next letter: it is in the request, and a company ruled
   const [shut, open_] = [job("Halden Rail"), job("Velder Bikes")];
   store.close();
   const { app, page } = await start(folder);
-  const writeLetter = async (id: string) => {
-    await press(page, "view:dash");
-    await press(page, `select:${id}`);
-    await press(page, `job:${id}`);
-    await press(page, `write:${id}`);
-    await page.locator(".writing .paper").waitFor();
-    await press(page, "w:ai");
-  };
   try {
-    await writeLetter(open_);
+    await writeLetter(page, open_);
     await until(() => jobsAsked(folder).length === 1);
     assert.deepEqual([...jobsAsked(folder)[0]!.input.rules].sort(), ["Never this company: halden rail GmbH", "No exclamation marks"]);
     await page.locator('[data-act="w:ai"]:enabled').waitFor();
@@ -335,7 +371,7 @@ test("a rule holds in the next letter: it is in the request, and a company ruled
     // Back out of the first letter to the Timeline.
     await press(page, `job:${open_}`);
     await press(page, "today");
-    await writeLetter(shut);
+    await writeLetter(page, shut);
     await page.locator(".writer .failed", { hasText: en["write.never"] }).waitFor();
     assert.equal(jobsAsked(folder).length, 1);
     await shot(page, "writing-ruled-out");

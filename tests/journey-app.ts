@@ -122,8 +122,8 @@ export const faults = (page: Page) =>
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const element = node.parentElement!;
       const words = node.textContent!.trim();
-      // A planet's name that is not showing, and the list of helpers kept for screen readers.
-      if (!words || element.closest("svg, .said-only") || getComputedStyle(element).visibility === "hidden") continue;
+      // A planet's name that is not showing, the list of helpers kept for screen readers, and what a closed fold holds.
+      if (!words || element.closest("svg, .said-only, details:not([open]) > :not(summary)") || getComputedStyle(element).visibility === "hidden") continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const box of range.getClientRects()) {

@@ -8,7 +8,6 @@
     "outDir": "dist",
     "strict": true,
     "skipLibCheck": true,
-    "rewriteRelativeImportExtensions": true,
     "types": ["node"]
   },
   "include": ["src"]

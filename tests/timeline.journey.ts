@@ -16,11 +16,12 @@ import { system } from "../src/jobs/systems.ts";
 import { writeDay, type Entry } from "../src/shared/applications.ts";
 import { localTimeZone, wallAt } from "../src/shared/calendar.ts";
 import { addDays, formats } from "../src/shared/format.ts";
+import { de } from "../src/shared/i18n/de.ts";
 import { en } from "../src/shared/i18n/en.ts";
 import { words } from "../src/shared/i18n/index.ts";
 import { dueReminders } from "../src/shared/reminders.ts";
 import { NO_CHOICE } from "../src/shared/search.ts";
-import { faults, folders, keep, open, profile, resize, shared, shot } from "./journey-app.ts";
+import { faults, folders, keep, open, press, profile, resize, shared, shot } from "./journey-app.ts";
 import { recorded } from "./recorded.ts";
 
 // The days are counted from the real today, which the main process reads for reminders and marks.
@@ -72,7 +73,6 @@ async function opened(folder: string) {
   return window;
 }
 
-const press = (page: Page, act: string) => page.locator(`[data-act="${act}"]`).first().click();
 const names = (page: Page) => page.locator(".scroll .nm b").allTextContents();
 const line = (page: Page, name: string) => page.locator(".nm", { hasText: name });
 const openJob = async (page: Page, name: string) => {
@@ -403,8 +403,8 @@ test("in an Arabic window the time of a long Latin date name can be read, and th
       const time = placed(box, "14:00");
       const sentence = document.querySelector(".hero p")!;
       return {
-        cut: box.scrollWidth > box.clientWidth,
-        timeInside: time.left >= around.left - 1 && time.right <= around.right + 1,
+        cut: box.scrollHeight > box.clientHeight,
+        timeInside: time.left >= around.left - 1 && time.right <= around.right + 1 && time.bottom <= around.bottom + 1,
         nameRightOfStop: placed(sentence, "Halden").left > placed(sentence, ".").left,
       };
     });
@@ -456,6 +456,34 @@ test("Export everything writes one JSON file with every application and its part
     assert.equal(of("contact")[0]!.name, "Mira Solberg");
     assert.equal(of("date")[0]!.name, "Work sample due");
     assert.equal(Buffer.from((of("document")[0]!.data as { base64: string }).base64, "base64").toString(), "Dear Mira, …");
+  } finally {
+    await app.close();
+  }
+});
+
+// The approved wording: an error says what happened, what is safe and what to do, in the chosen language,
+// and "the computer's own words stand only under Details for getting help".
+test("a file the computer cannot write is told in the window's language, with the computer's words folded away", async () => {
+  const folder = holding(applicationsOf());
+  keep(folder, { language: "de" });
+  const { app, page } = await opened(folder);
+  try {
+    // A folder in the file's place is a real error of the computer's.
+    await app.evaluate(({ dialog }, path) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: path }); }, folder);
+    await press(page, "settings");
+    await press(page, "page-of:backups");
+    await page.getByRole("button", { name: de["data.export"] as string }).click();
+    const alert = page.locator(".trying");
+    await alert.getByText(de["error.system"] as string, { exact: true }).waitFor();
+    const computers = alert.getByText(/EISDIR|EPERM/);
+    assert.equal(await computers.isVisible(), false);
+    await resize(app, page, 480);
+    assert.deepEqual(await faults(page), []);
+    await shot(page, "error-system");
+    await alert.getByText(de["error.details"] as string, { exact: true }).click();
+    await computers.waitFor();
+    assert.deepEqual(await faults(page), []);
+    await shot(page, "error-system-details");
   } finally {
     await app.close();
   }
