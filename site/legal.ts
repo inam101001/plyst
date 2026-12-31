@@ -61,7 +61,7 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
       {
         heading: "Job searches",
         blocks: [
-          "To find jobs, your computer asks public job services, employers' websites and job systems, and in some cases stellenonline.de, directly. It downloads an open daily job file from storage.stapply.ai and lists of employers from GitHub. These services see your IP address. A question sent to a job service carries the job title you search for, its other names and the countries you chose, but not your CV or your name.",
+          "To find jobs, your computer asks public job services, employers' websites and job systems, and in some cases stellenonline.de, directly. It downloads an open daily job file from storage.stapply.ai and lists of employers from GitHub. These services see your IP address. A question sent to a job service carries the job title you search for, its other names and the countries you chose, and, if you say you speak little German, the word “Englisch” for jobs in German-speaking countries. It does not carry your CV or your name.",
         ],
       },
       {

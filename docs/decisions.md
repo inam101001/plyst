@@ -24,7 +24,7 @@ Without a paid signature, installing takes extra steps, and the website has to s
 - **Windows** says it protected the computer: "More info", then "Run anyway". The warning can return with each new version. Where Smart App Control is on, Windows blocks plyst completely; the only way in is to turn that protection off.
 - **macOS** refuses the first start: System Settings, Privacy & Security, "Open Anyway" twice, then an administrator's name and password. Macs with Apple processors start no unsigned program at all, so plyst is signed with a signature of its own.
 
-A test without Apple's signature showed that a Mac copy can replace itself with a new version after checking that version's own signature, and go back if it does not start; a new version downloaded by hand is refused again. Reminders appeared after one Allow, also after an update, on Apple processors; on Intel not every kind was seen. Where an account may not change Applications, plyst says that a new version is ready and opens the website.
+A test of empty test copies without Apple's signature, not yet of plyst itself, showed that a Mac copy can replace itself with a new version after checking that version's own signature, and go back if it does not start; a new version downloaded by hand is refused again. Reminders appeared after one Allow, also after an update, on Apple processors; on Intel not every kind was seen. Where an account may not change Applications, plyst says that a new version is ready and opens the website.
 
 ## The four AIs
 
