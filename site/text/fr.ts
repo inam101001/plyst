@@ -44,7 +44,7 @@ export const fr: Text = {
     claude: "Demande un abonnement Claude payant ou une clé payante, et Claude Code installé sur votre ordinateur.",
     chatgpt: "Demande un abonnement ChatGPT payant ou une clé payante. Rien d’autre à installer.",
     google: "Un compte Google gratuit suffit, avec de petites limites. Un abonnement payant donne plus. Demande Antigravity de Google installé sur votre ordinateur.",
-    grok: "Un compte gratuit suffit, avec de petites limites. Un abonnement ou une clé payante donne plus. Rien d’autre à installer.",
+    grok: "Un compte gratuit suffit, avec de petites limites. Un abonnement ou une clé payante donne plus. Rien d’autre à installer, sauf si xAI refuse votre compte : plyst a alors besoin de Grok Build sur votre ordinateur.",
     changes: "Chaque entreprise fixe ses abonnements, ses limites et ses règles, et peut les changer.",
     without: "Vous pouvez aussi commencer sans IA. La recherche, la frise, les rappels, les contacts, les sauvegardes et un CV écrit par vous fonctionnent quand même.",
   },

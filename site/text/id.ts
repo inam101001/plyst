@@ -44,7 +44,7 @@ export const id: Text = {
     claude: "Perlu paket Claude berbayar atau kunci berbayar, dan Claude Code terpasang di komputer Anda.",
     chatgpt: "Perlu paket ChatGPT berbayar atau kunci berbayar. Tidak ada lagi yang perlu dipasang.",
     google: "Akun Google gratis bisa dipakai, dengan batas kecil. Paket berbayar memberi lebih. Perlu Antigravity dari Google terpasang di komputer Anda.",
-    grok: "Akun gratis bisa dipakai, dengan batas kecil. Paket atau kunci berbayar memberi lebih. Tidak ada lagi yang perlu dipasang.",
+    grok: "Akun gratis bisa dipakai, dengan batas kecil. Paket atau kunci berbayar memberi lebih. Tidak ada lagi yang perlu dipasang, kecuali xAI menolak akun Anda: saat itu plyst memerlukan Grok Build di komputer Anda.",
     changes: "Tiap perusahaan menentukan paket, batas, dan aturannya sendiri, dan bisa mengubahnya.",
     without: "Anda juga bisa mulai tanpa AI. Pencarian kerja, garis waktu, pengingat, kontak, cadangan, dan CV yang Anda tulis sendiri tetap berfungsi.",
   },

@@ -41,7 +41,7 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
         heading: "This website",
         blocks: [
           "This website sets no cookies, runs no scripts and does no tracking. It loads no fonts or pictures from other companies.",
-          "It is hosted by GitHub (GitHub Pages). To deliver a page or a download, GitHub receives your IP address, the time, the page or file asked for and details your browser sends, and may keep them in its logs. GitHub is a company in the United States. The legal basis is our legitimate interest in offering the website and the downloads safely (Art. 6(1)(f) GDPR). GitHub's own privacy statement is at docs.github.com.",
+          "It is hosted by GitHub (GitHub Pages). To deliver a page or a download, GitHub receives your IP address, the time, the page or file asked for and details your browser sends, and may keep them in its logs. GitHub is a company in the United States. Data sent there is protected by appropriate safeguards, such as an adequacy decision of the European Commission or its Standard Contractual Clauses. The legal basis is our legitimate interest in offering the website and the downloads safely (Art. 6(1)(f) GDPR). GitHub's own privacy statement is at docs.github.com.",
         ],
       },
       {
@@ -61,7 +61,7 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
       {
         heading: "Job searches",
         blocks: [
-          "To find jobs, your computer asks public job services, employers' websites and job systems, and in some cases stellenonline.de, directly. It downloads an open daily job file from storage.stapply.ai and lists of employers from GitHub. These services see your IP address. A question sent to a job service carries the job title you search for and its other names, but not your CV or your name.",
+          "To find jobs, your computer asks public job services, employers' websites and job systems, and in some cases stellenonline.de, directly. It downloads an open daily job file from storage.stapply.ai and lists of employers from GitHub. These services see your IP address. A question sent to a job service carries the job title you search for, its other names and the countries you chose, but not your CV or your name.",
         ],
       },
       {
@@ -73,7 +73,7 @@ export const legal: Record<"impressum" | "privacy" | "terms", Page> = {
       },
       {
         heading: "If you write to us",
-        blocks: ["If you send an email or open a public report on GitHub, we use what you send to answer you. A report on GitHub can be read by everyone."],
+        blocks: ["If you send an email or open a public report on GitHub, we use what you send to answer you. The legal basis is our legitimate interest in answering you (Art. 6(1)(f) GDPR). We keep an email as long as we need it to deal with your request, and longer only where the law requires it. A report on GitHub can be read by everyone."],
       },
     ],
   },

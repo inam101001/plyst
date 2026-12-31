@@ -3,7 +3,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { CATALOGUES, isDraft, LANGUAGES } from "../src/shared/i18n/index.ts";
-import { textDirection } from "../src/shared/languages.ts";
+import { ownLanguageName, textDirection } from "../src/shared/languages.ts";
 import { colours } from "../src/shared/theme.ts";
 import { legal, type Page } from "../site/legal.ts";
 import { ar } from "../site/text/ar.ts";
@@ -17,9 +17,6 @@ import { ja } from "../site/text/ja.ts";
 import { pt } from "../site/text/pt.ts";
 
 const TEXTS: Record<string, Text> = { en, es, fr, pt, de, ar, hi, id, ja };
-const NAMES: Record<string, string> = {
-  en: "English", es: "Español", fr: "Français", pt: "Português", de: "Deutsch", ar: "العربية", hi: "हिन्दी", id: "Bahasa Indonesia", ja: "日本語",
-};
 const FONTS = ["space-grotesk", "noto-sans-arabic", "noto-sans-devanagari", "noto-sans-jp"];
 const REPOSITORY = "https://github.com/inam101001/plyst";
 // A release build gives the installers these names, so that the buttons always lead to the newest one.
@@ -57,6 +54,9 @@ function size(file: string): string {
 
 const picture = (root: string, file: string, alt: string) =>
   `<img src="${root}pictures/${file}.png" alt="${html(alt)}" ${size(`${file}.png`)} loading="lazy">`;
+
+// Step pictures hold button names, so each opens at its full size.
+const stepPicture = (root: string, file: string, alt: string) => `<a href="${root}pictures/${file}.png">${picture(root, file, alt)}</a>`;
 
 const appPicture = (root: string, name: string, alt: string) =>
   `<figure><picture><source srcset="${root}pictures/app-${name}-dark.png" media="(prefers-color-scheme: dark)">`
@@ -96,7 +96,7 @@ function home(language: string, text: Text): string {
   const languages = LANGUAGES.map((other) => {
     const href = other === "en" ? root || "./" : `${root}${other}/`;
     const draft = isDraft(other) ? ` <small>${html(String(CATALOGUES[other]!["lang.draft"]))}</small>` : "";
-    return `<li><a href="${href}" lang="${other}" hreflang="${other}"${other === language ? ' aria-current="page"' : ""}>${NAMES[other]}</a>${draft}</li>`;
+    return `<li><a href="${href}" lang="${other}" hreflang="${other}"${other === language ? ' aria-current="page"' : ""}>${ownLanguageName(other)}</a>${draft}</li>`;
   }).join("");
   const button = (file: string, label: string, note: string) =>
     `<li><a class="button" href="${DOWNLOADS}/${file}">${html(label)}</a><small>${html(note)}</small></li>`;
@@ -104,11 +104,11 @@ function home(language: string, text: Text): string {
     .map(([name, words]) => `<div><dt dir="ltr">${name}</dt><dd>${html(words!)}</dd></div>`).join("");
   const macSteps = t.mac.steps.map((step, index) => {
     const file = MAC_STEP_PICTURE[index]!;
-    const figure = file ? picture(root, file, t.mac.pictures[MAC_PICTURES.indexOf(file)]!) : "";
+    const figure = file ? stepPicture(root, file, t.mac.pictures[MAC_PICTURES.indexOf(file)]!) : "";
     return `<li><p>${html(step)}</p>${figure}</li>`;
   }).join("");
   const windowsSteps = t.windows.steps.map((step, index) =>
-    `<li><p>${html(step)}</p>${picture(root, `windows-${index + 1}`, t.windows.pictures[index]!)}</li>`).join("");
+    `<li><p>${html(step)}</p>${stepPicture(root, `windows-${index + 1}`, t.windows.pictures[index]!)}</li>`).join("");
   const gift = [["kofi", gifts.kofi], ["sponsors", gifts.sponsors]] as const;
   const given = gift.filter(([, href]) => href).map(([key, href]) => `<li><a href="${html(href!)}">${html(t.give[key])}</a></li>`).join("");
 
@@ -124,7 +124,8 @@ ${isDraft(language) ? `<p class="quiet">${html(t.draft)}</p>` : ""}
 <section aria-labelledby="download">
 <h2 id="download">${html(t.download.heading)}</h2>
 <ul class="downloads">${button("plyst-windows-x64.exe", t.download.windows, t.download.windowsFile)}${button("plyst-mac-universal.dmg", t.download.mac, t.download.macFile)}</ul>
-<p>${html(t.download.before)} <a href="#windows">${html(t.download.beforeWindows)}</a> · <a href="#mac">${html(t.download.beforeMac)}</a></p>
+<p>${html(t.download.before)}</p>
+<ul class="jumps"><li><a href="#windows">${html(t.download.beforeWindows)}</a></li><li><a href="#mac">${html(t.download.beforeMac)}</a></li></ul>
 <p class="quiet">${html(t.download.only)} <a href="${DOWNLOADS}/SHA256SUMS">${html(t.download.checksums)}</a></p>
 </section>
 ${APP_PICTURES.map((name) => appPicture(root, name, t.pictures[name])).join("\n")}

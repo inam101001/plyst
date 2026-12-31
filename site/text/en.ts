@@ -45,7 +45,7 @@ export const en = {
     claude: "Needs a paid Claude plan or a paid key, and Claude Code installed on your computer.",
     chatgpt: "Needs a paid ChatGPT plan or a paid key. Nothing else to install.",
     google: "A free Google account works, with small limits. A paid plan gives more. Needs Google's Antigravity installed on your computer.",
-    grok: "A free account works, with small limits. A paid plan or a paid key gives more. Nothing else to install.",
+    grok: "A free account works, with small limits. A paid plan or a paid key gives more. Nothing else to install, unless xAI refuses your account: then plyst needs Grok Build installed on your computer.",
     changes: "Each company sets its own plans, limits and rules, and can change them.",
     without: "You can also start without an AI. The job search, timeline, reminders, contacts, backups and a CV you write yourself still work.",
   },

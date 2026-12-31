@@ -44,7 +44,7 @@ export const de: Text = {
     claude: "Braucht ein bezahltes Claude-Abo oder einen bezahlten Schlüssel, und Claude Code auf deinem Computer.",
     chatgpt: "Braucht ein bezahltes ChatGPT-Abo oder einen bezahlten Schlüssel. Sonst nichts zu installieren.",
     google: "Ein kostenloses Google-Konto reicht, mit kleinen Grenzen. Ein bezahltes Abo gibt mehr. Braucht Googles Antigravity auf deinem Computer.",
-    grok: "Ein kostenloses Konto reicht, mit kleinen Grenzen. Ein bezahltes Abo oder ein bezahlter Schlüssel gibt mehr. Sonst nichts zu installieren.",
+    grok: "Ein kostenloses Konto reicht, mit kleinen Grenzen. Ein bezahltes Abo oder ein bezahlter Schlüssel gibt mehr. Sonst ist nichts zu installieren. Lehnt xAI dein Konto ab, braucht plyst Grok Build auf deinem Computer.",
     changes: "Jede Firma legt ihre Abos, Grenzen und Regeln selbst fest und kann sie ändern.",
     without: "Du kannst auch ohne KI starten. Jobsuche, Zeitleiste, Erinnerungen, Kontakte, Sicherungen und ein selbst geschriebener Lebenslauf funktionieren trotzdem.",
   },

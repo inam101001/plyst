@@ -44,7 +44,7 @@ export const pt: Text = {
     claude: "Precisa de um plano pago do Claude ou de uma chave paga, e do Claude Code instalado no seu computador.",
     chatgpt: "Precisa de um plano pago do ChatGPT ou de uma chave paga. Nada mais para instalar.",
     google: "Uma conta Google gratuita serve, com limites pequenos. Um plano pago dá mais. Precisa do Antigravity, do Google, instalado no seu computador.",
-    grok: "Uma conta gratuita serve, com limites pequenos. Um plano ou uma chave paga dá mais. Nada mais para instalar.",
+    grok: "Uma conta gratuita serve, com limites pequenos. Um plano ou uma chave paga dá mais. Nada mais para instalar, a não ser que a xAI recuse a sua conta: aí o plyst precisa do Grok Build instalado no seu computador.",
     changes: "Cada empresa define seus planos, limites e regras, e pode mudá-los.",
     without: "Você também pode começar sem IA. A busca, a linha do tempo, os lembretes, os contatos, as cópias de segurança e um currículo escrito por você continuam funcionando.",
   },
