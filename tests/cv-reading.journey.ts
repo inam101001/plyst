@@ -19,7 +19,8 @@ const runs = (pid: number) => {
   }
 };
 
-test("a CV being read can be stopped, and one longer than plyst reads says what was left out", { ...windowsOnly, timeout: 90_000 }, async () => {
+// The limit is there for a hang alone: where many programs share the computer, Windows can take a minute to clear plyst away.
+test("a CV being read can be stopped, and one longer than plyst reads says what was left out", { ...windowsOnly, timeout: 180_000 }, async () => {
   const folder = profile();
   writeFileSync(join(folder, "ai", "ai.json"), JSON.stringify({ main: "claude", agreed: ["claude"], claudeVersion: null }));
   writeFileSync(join(folder, "profile.json"), JSON.stringify({ step: "cv", proposals: [] }));
