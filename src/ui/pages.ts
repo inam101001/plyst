@@ -116,8 +116,8 @@ function presses(d: Draw, ui: Pages, job: Application, line: Job): string {
 
 export function jobPage(d: Draw, ui: Pages, job: Application, line: Job): string {
   const { t } = d;
-  const g = layout(d.width);
   measureAfresh();
+  const g = layout(d.width, d.f.today(d.today));
   const openLink = /^https?:\/\//i.test(job.link) ? button(`open-link:${job.id}`, icon("link") + esc(t("job.openLink")), "outline") : "";
   const head = `<div class="jhead">${button("today", icon("back"), "round", named(t("job.back")))}${mark(line)}<div><h1>${own(job.company)}</h1><p>${own([job.title, job.place].filter(Boolean).join(", "))}</p></div><span class="presses">${openLink}${button(`edit:${job.id}`, icon("pen") + esc(t("job.edit")), "outline")}</span></div>`;
   const next = line.next?.label || line.done?.label || "";

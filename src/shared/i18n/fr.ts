@@ -388,6 +388,7 @@ export const fr: Catalogue = {
   "error.notOurs": "Ce n'est pas un fichier de données plyst.",
   "error.details": "Détails pour obtenir de l’aide",
   "error.profile": "plyst n’a pas pu ouvrir votre profil. Rien n’a été supprimé. Fermez les autres programmes qui utilisent peut-être le fichier, puis rouvrez cette page.",
+  "error.system": "Un problème sur cet ordinateur a empêché cette étape. Rien n’a été supprimé. Vérifiez que le disque n’est pas plein, fermez les autres programmes qui utilisent peut-être le fichier, puis réessayez.",
   "add.company": "Employeur",
   "add.role": "Poste",
   "add.place": "Lieu",

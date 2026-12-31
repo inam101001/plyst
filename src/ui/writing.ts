@@ -1,7 +1,7 @@
 // One application's CV and letter. Every word can be typed over; each sentence shows the facts it
 // rests on, and an AI's sentence without them is marked unfinished.
 import type { Writing, WritingReply } from "../writing-ipc.ts";
-import { AIS, type AiId } from "../ai/types.ts";
+import { AIS, COMPANY, type AiId } from "../ai/types.ts";
 import { CODES, countryName } from "../shared/countries.ts";
 import { documentWords, SECTIONS, type Section } from "../shared/document-words.ts";
 import { type Fact, type FactType, FIELDS, type Part } from "../shared/facts.ts";
@@ -11,7 +11,7 @@ import {
   birthWanted, dated, type Draft, factText, inCv, type LetterLine, newId, pagesWanted, photoWanted, problem, type Sentence, unfinished, unheld, type Which,
 } from "../shared/writing.ts";
 import { troubleText } from "./ai-setup.ts";
-import { button, esc, icon, named, type Draw } from "./html.ts";
+import { button, esc, fault, icon, named, type Draw } from "./html.ts";
 
 export type WritingCall = (action: string, value?: unknown) => Promise<WritingReply>;
 
@@ -168,6 +168,7 @@ export function writingScreen(call: WritingCall, addFact: AddFact, redraw: () =>
     if (what === "tab") s.tab = first as Which;
     else if (what === "ai") return void write();
     else if (what === "agree") return void window.plystHost.ai("agree", first).then(() => write(s.reply.trim() || undefined));
+    else if (what === "resume") return void window.plystHost.ai("resume", first).then(() => write(s.reply.trim() || undefined));
     else if (what === "photo") return void send("photo");
     else if (what === "nophoto") return void send("noPhoto");
     else if (what === "pdf") {
@@ -318,10 +319,11 @@ ${section("education", of("education"))}${section("skills", of("skill"))}${secti
     return items ? `<section class="needs" aria-labelledby="h-needs"><h2 id="h-needs">${esc(t("write.needs"))}</h2><ul class="rows">${items}</ul></section>` : "";
   }
 
-  function page(d: Draw): string {
+  /** `paused`: the chosen AI, while plyst sends it nothing. */
+  function page(d: Draw, paused: AiId | null): string {
     const { t } = d;
     const data = s.data;
-    if (!data) return `<div class="scroll" data-scroll="writing"><p class="hint">${esc(s.error ?? "")}</p></div>`;
+    if (!data) return `<div class="scroll" data-scroll="writing"><div class="hint fault">${s.error ? fault(d.t, s.error) : ""}</div></div>`;
     const { draft, facts, job, ai, photo } = data;
     const option = (value: string, label: string, now: string) => `<option value="${esc(value)}" ${value === now ? "selected" : ""}>${esc(label)}</option>`;
     const tab = (which: Which, label: Key) => button(`w:tab:${which}`, esc(t(label)), "outline tab", `aria-pressed="${s.tab === which}"`);
@@ -339,7 +341,9 @@ ${tick("photo", t("write.photo"), photoWanted(draft))}${tick("birth", t("write.b
         draft.ai ? `<form class="replying" data-form="w:reply"><input data-act="w:reply" type="text" maxlength="2000" dir="auto" aria-label="${esc(t("write.replyLabel"))}" placeholder="${esc(t("write.replyHint"))}" value="${esc(s.reply)}"><button type="submit" class="outline" ${s.writing ? "disabled" : ""}>${esc(t("write.replySend"))}</button></form>` : ""}`
       : `<p class="hint">${esc(t("write.byHand"))}</p>`;
     const by = draft.ai && AIS.includes(draft.ai as AiId) ? `<p class="hint">${esc(t("write.writtenBy", { ai: NAMES[draft.ai as AiId] }))}</p>` : "";
-    const failed = s.trouble?.ai
+    const failed = ai && ai === paused && !busy()
+      ? `<p class="failed" role="alert">${esc(t("setup.paused", { company: COMPANY[ai], name: NAMES[ai] }))}</p>${button(`w:resume:${ai}`, esc(t("setup.tryAgain")), "outline")}`
+      : s.trouble?.ai
       ? `<p class="failed" role="alert">${esc(troubleText(t, s.trouble.ai, s.trouble.trouble))}</p>${s.trouble.trouble === "needs-agreement" ? button(`w:agree:${s.trouble.ai}`, esc(t("write.agree", { ai: NAMES[s.trouble.ai] })), "outline") : ""}` : "";
     const change = draft.change
       ? `<div class="changes" role="status"><p>${esc(draft.change.marked.length || draft.change.removed.length ? t("write.marked") : t("write.noChange"))}</p>${
@@ -348,7 +352,7 @@ ${tick("photo", t("write.photo"), photoWanted(draft))}${tick("birth", t("write.b
     const saved = s.saved && s.saved.which === s.tab
       ? `<p role="status">${esc(t(s.saved.to === "file" ? "write.savedFile" : "write.savedApplication", { n: s.saved.pages }))}${s.saved.pages > s.saved.wanted ? ` <b>${esc(t("write.tooLong", { n: s.saved.wanted }))}</b>` : ""}</p>` : "";
     const print = `<div class="printing">${open ? `<p class="why">${esc(t("write.unfinished", { n: open }))}</p>` : ""}<p class="presses">${button("w:pdf:file", esc(t("write.savePdf")), "fill", open || busy() ? "disabled" : "")}${button("w:pdf:application", icon("clip") + esc(t("write.attach")), "outline", open || busy() ? "disabled" : "")}</p>${saved}</div>`;
-    return `<div class="scroll writing" data-scroll="writing">${head}<div class="doc">${settings}<div class="writer">${writer}${busy() ? `<p role="status">${esc(t("write.busy"))}</p>` : ""}${by}${failed}${s.error ? `<p class="failed" role="alert">${esc(s.error)}</p>` : ""}</div>${change}${needs(d, data)}
+    return `<div class="scroll writing" data-scroll="writing">${head}<div class="doc">${settings}<div class="writer">${writer}${busy() ? `<p role="status">${esc(t("write.busy"))}</p>` : ""}${by}${failed}${s.error ? `<div class="failed fault" role="alert">${fault(t, s.error)}</div>` : ""}</div>${change}${needs(d, data)}
 <div class="paper" lang="${esc(draft.language)}" dir="${textDirection(draft.language)}">${s.tab === "cv" ? cv(d, data) : letter(d, data)}</div>${print}</div></div>`;
   }
 

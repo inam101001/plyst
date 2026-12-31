@@ -6,7 +6,7 @@ import { COMPANY, type AiId } from "../ai/types.ts";
 import { FACT_TYPES, FIELDS, type Fact, type FactType, type Part, type Proposal, values } from "../shared/facts.ts";
 import type { Key } from "../shared/i18n/index.ts";
 import { aiChoices, troubleText, without, type AiSetup } from "./ai-setup.ts";
-import { button, esc, icon, type Draw } from "./html.ts";
+import { button, esc, fault, folded, icon, type Draw } from "./html.ts";
 
 export type ProfileCall = (action: string, value?: unknown) => Promise<ProfileReply>;
 type Entry = Fact & { country?: string; may?: string };
@@ -125,7 +125,6 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
 
   const problemText = (d: Draw, setup: AiSetup): string => {
     const result = s.result;
-    if (s.error) return s.error;
     if (!result) return "";
     if (result.problem === "ai") return troubleText(d.t, result.ai as AiId, result.trouble!);
     if (result.problem) return d.t(`profile.problem.${result.problem}` as Key);
@@ -133,8 +132,8 @@ export function profileScreen(call: ProfileCall, redraw: () => void) {
   };
 
   function status(d: Draw, setup: AiSetup): string {
+    if (s.error) return `<div class="told fault" role="status">${s.view ? fault(d.t, s.error) : folded(d.t, d.t("error.profile"), s.error)}</div>`;
     const text = s.reading ? d.t("profile.reading") : problemText(d, setup);
-    if (!s.view && s.error) return `<div class="told" role="status"><p>${esc(d.t("error.profile"))}</p><details><summary>${esc(d.t("error.details"))}</summary><p dir="ltr">${esc(s.error)}</p></details></div>`;
     return `<p class="told" role="status">${esc(text)}</p>`;
   }
 

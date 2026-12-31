@@ -2,14 +2,14 @@
 // Backups page its element outlives the window's redraws, so what is half typed stays typed.
 import type { SearchAnswer } from "../jobs/ipc.ts";
 import { apart, type Formats } from "../shared/format.ts";
-import { said } from "../shared/backup-words.ts";
 import { CODES } from "../shared/countries.ts";
 import { HIDDEN } from "../jobs/reasons.ts";
 import type { Key, Words } from "../shared/i18n/index.ts";
 import { LANGUAGES, NATIVE, type Spoken } from "../shared/person.ts";
 import { type Choice, missing, type Places, wantedOf } from "../shared/search.ts";
 import { type NameEdit, otherNames } from "../shared/titles.ts";
-import { classed, make } from "./backups.ts";
+import { classed, errorBox, make } from "./backups.ts";
+import { esc, fault } from "./html.ts";
 
 type Say = { t: Words } & Formats;
 type Ask = (action: string, value?: string, most?: number) => Promise<SearchAnswer>;
@@ -278,8 +278,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
       classed(make("label", "", make("span", t("find.years")), years), "years"));
 
     const run = part("go-row");
-    const problem = classed(make("p"), "notice warning");
-    problem.role = "alert";
+    const problem = errorBox();
     const status = part();
     status.element.role = "status";
     const results = part("results");
@@ -296,10 +295,10 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
       group(t("find.titles"), title.form, titles.element, anyTitle.label, otherTitles.element),
       about,
     ];
-    node.replaceChildren(...(!on ? [...asked, problem] : [
+    node.replaceChildren(...(!on ? [...asked, problem.node] : [
       make("h1", t("find.title")),
       ...asked,
-      problem, run.element, status.element, results.element,
+      problem.node, run.element, status.element, results.element,
       make("h2", t("find.link")), link.form, links.element,
       make("h2", t("find.follow")), follow.form, follows.element,
       sources.element,
@@ -358,8 +357,7 @@ export function findScreen(ask: Ask, redraw: () => void, on?: {
       if (document.activeElement !== years) years.value = String((choice.years === undefined ? answer.person.years : choice.years) ?? "");
 
       const wrong = answer.problem;
-      problem.hidden = !wrong;
-      problem.textContent = !wrong ? "" : PROBLEMS.includes(wrong) ? t(`find.problem.${wrong}` as Key) : said(t, wrong);
+      problem.say(!wrong ? "" : PROBLEMS.includes(wrong) ? esc(t(`find.problem.${wrong}` as Key)) : fault(t, wrong));
 
       const needed = missing(choice);
       again.hidden = !choice.hadWorld || !needed.some((one) => one === "countries" || one === "remoteFrom");

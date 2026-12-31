@@ -322,5 +322,6 @@ test("a problem the main process names is said in the window's language", () => 
   const t = words("de", String);
   assert.equal(said(t, caught(() => desk.setPassword("short"))), CATALOGUES.de!["error.short"]);
   assert.equal(said(t, caught(() => desk.continueWith("no.plystbackup"))), CATALOGUES.de!["error.notOpened"]);
-  assert.equal(said(t, "EBUSY: resource busy"), "EBUSY: resource busy");
+  // The computer's own words are none of plyst's, so the window folds them under a sentence that is.
+  assert.equal(said(t, "EBUSY: resource busy"), null);
 });
