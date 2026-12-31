@@ -69,6 +69,13 @@ const slices: { system: string; rows: Row[]; slugs: Map<string, string> }[] = []
 // The data's name for a system, where it differs from plyst's.
 const DATASET: Record<string, string> = { zoho: "zoho_recruit" };
 
+// Phenom employers whose list line names the site of one region, with that region's jobs alone. Their
+// global site shows every country's, checked by hand on 31 December 2026. The ads of ats-scrapers can
+// be that one region's too, so these employers are asked themselves.
+const GLOBAL_SITES: Record<string, string> = {
+  "careers.mars.com": "Mars", "jobs.bmo.com": "BMO", "www.careers.philips.com": "Philips", "www.jobs-ups.com": "UPS", "www.vcacareers.com": "VCA Animal Hospitals",
+};
+
 /** The slug of one line of a system's list of employers. */
 function listedSlug(id: string, row: Record<string, string>): string | undefined {
   const address = row.url ?? "";
@@ -139,6 +146,7 @@ const cities: Cities = new Map(
 
 for (const { system: id, rows, slugs } of slices) {
   for (const row of rows) {
+    if (id === "phenom" && (URL.parse(row.url)?.hostname ?? "") in GLOBAL_SITES) continue;
     const found = detect(row.url);
     const slug = found?.system === id ? found.slug : slugs.get(URL.parse(row.url)?.hostname ?? "") ?? slugs.get(row.company ?? "");
     if (!slug || !/^[\w.%-]+$/.test(slug) || slug === "embed" || isSampleBoard(id, slug)) continue;
@@ -151,8 +159,17 @@ for (const { system: id, rows, slugs } of slices) {
   }
 }
 
-// career-ops names employers the data may not hold; their own feed says where they are hiring.
 const net = new Net();
+/** Counts the ads an employer's own list holds now. */
+async function ask(systemId: string, slug: string, name: string): Promise<void> {
+  for (const raw of await system(systemId)!.read(net, slug)) {
+    const job = jobFrom(raw, systemId, name, null, cities);
+    count(employer(systemId, slug, name), job.countries, job.mode === "remote", job.place);
+  }
+}
+for (const [host, name] of Object.entries(GLOBAL_SITES)) await ask("phenom", [host, "global", "en"].join("%2F"), name);
+
+// career-ops names employers the data may not hold; their own feed says where they are hiring.
 const careerOps = (await download(CAREER_OPS, "career-ops.yml")).toString("utf8");
 const named = careerOps.slice(careerOps.indexOf("\ntracked_companies:")).split(/\n {2}- name: /).slice(1);
 let added = 0;
@@ -162,10 +179,7 @@ for (const block of named) {
   const found = detect(address);
   if (!found || employers.has(`${found.system}/${found.slug}`) || isSampleBoard(found.system, found.slug)) continue;
   try {
-    for (const raw of await system(found.system)!.read(net, found.slug)) {
-      const job = jobFrom(raw, found.system, name, null, cities);
-      count(employer(found.system, found.slug, name), job.countries, job.mode === "remote", job.place);
-    }
+    await ask(found.system, found.slug, name);
     added++;
   } catch (error) {
     console.log(`career-ops ${found.system}/${found.slug}: ${error instanceof Error ? error.message : error}`);

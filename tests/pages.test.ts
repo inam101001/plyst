@@ -19,7 +19,7 @@ import { DISALLOWED, robots } from "../src/jobs/robots.ts";
 import { search } from "../src/jobs/search.ts";
 import { detect, system } from "../src/jobs/systems.ts";
 import { NO_CHOICE } from "../src/shared/search.ts";
-import { fixture, recorded } from "./recorded.ts";
+import { fixture, phenomList, recorded } from "./recorded.ts";
 
 const work = mkdtempSync(join(tmpdir(), "plyst-pages-"));
 const caches: Cache[] = [];
@@ -93,11 +93,11 @@ test("robots rules: the longest match decides, and rules for plyst replace those
 
 /**
  * A Phenom site with this many jobs, which answers as careers.cisco.com and careers.dollartree.com do:
- * its page holds the first jobs, one answer at most 500, and none reaches the 10,000th job. Its first
- * two ads share one address, as some of careers.snowflake.com do.
+ * its page counts them and holds the first, one answer holds at most 500, and none reaches the 10,000th
+ * job. Its first two ads share one address, as some of careers.snowflake.com do.
  */
-function phenomSite(total: number) {
-  const page = fixture("phenom-moved.html").replace('"totalHits":2', `"totalHits":${total}`);
+function phenomSite(total: number, counted = total) {
+  const page = fixture("phenom-moved.html").replace('"totalHits":2', `"totalHits":${counted}`);
   const [job] = JSON.parse(/phApp\.ddo = (.*);<\/script>/.exec(page)![1]!).eagerLoadRefineSearch.data.jobs;
   const jobs = Array.from({ length: total }, (_, at) => ({ ...job, jobSeqNo: `S${at}`, jobId: `R${at || 1}` }));
   let shift = 0;
@@ -122,6 +122,16 @@ test("a Phenom employer's whole list is read, 500 jobs at a time", async () => {
   // Another language of the site has other jobs, and their pages do not open under this one's address.
   assert.equal(JSON.parse(asked.at(-1)!.ask.body!).lang, "en_global");
 });
+
+// Intent, from the ask to look for employers whose listed address leads to a part of their jobs. On 31
+// December 2026 the page of www.jobs-ups.com counted 20 jobs near the reader and its list 1,319, and
+// that of careers.fiveguys.com none of 3,054.
+for (const counted of [20, 0]) {
+  test(`a Phenom site whose page counts ${counted} jobs is read by its own list`, async () => {
+    const jobs = await system("phenom")!.read(phenomSite(1319, counted).net, "www.jobs-ups.com%2Fglobal%2Fen");
+    assert.deepEqual([new Set(jobs.map((job) => job.url)).size, jobs.partial], [1318, undefined]);
+  });
+}
 
 test("a list read only in part calls no ad gone", async () => {
   const jobs = await system("phenom")!.read(phenomSite(17_835).net, "careers.cisco.com%2Fglobal%2Fen");
@@ -155,13 +165,16 @@ for (const url of ["https://www.bamboohr.com/", "https://10squared.bamboohr.com/
 
 // A Phenom site that no longer searches under the listed language answers its home page there.
 const movedPhenom = (home = fixture("phenom-home.html")) =>
-  recorded((url) => (url.includes("search-results") ? { status: 200, body: url.includes("/global/en/") ? fixture("phenom-moved.html") : home } : undefined));
+  recorded((url) => {
+    if (url.endsWith("/widgets")) return { body: phenomList(fixture("phenom-moved.html")) };
+    return url.includes("search-results") ? { status: 200, body: url.includes("/global/en/") ? fixture("phenom-moved.html") : home } : undefined;
+  });
 
 test("a Phenom site whose search moved is read where its home page says", async () => {
   const { net, asked } = movedPhenom();
   const jobs = await system("phenom")!.read(net, "careers.cisco.com%2Fus%2Fen");
   assert.deepEqual(jobs.map((job) => job.url), ["https://careers.cisco.com/global/en/job/2030597", "https://careers.cisco.com/global/en/job/2027453"]);
-  assert.deepEqual(paths(asked), ["/robots.txt", "/us/en/search-results", "/global/en/search-results"]);
+  assert.deepEqual(paths(asked), ["/robots.txt", "/us/en/search-results", "/global/en/search-results", "/widgets"]);
 });
 
 test("a Phenom home page cannot send plyst to another host", async () => {

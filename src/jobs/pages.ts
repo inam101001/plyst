@@ -136,23 +136,23 @@ const phenom: System = {
       site = moved;
       ({ body, answer } = await search());
     }
-    let jobs = list<Posting>(answer?.data?.jobs);
-    const total = answer?.totalHits ?? 0;
-    if (jobs.length < total) {
-      // The page holds ten jobs and asks for more this way. The list is not narrowed to the countries
-      // searched: sites name them in their own language, and some jobs name none.
-      const lang = phenomApp(body).locale;
-      jobs = [];
-      for (let from = 0; from < Math.min(total, PHENOM_DEPTH); from += PHENOM_SIZE) {
-        const { refineSearch } = await data<{ refineSearch?: Answer }>(net, `https://${host}/widgets`, posting({
-          ddoKey: "refineSearch", lang, from, size: PHENOM_SIZE, jobs: true,
-          // In the site's own order the jobs change places between two requests, so that some come
-          // twice and others not at all.
-          sort: { order: "desc", field: "postedDate" },
-        }));
-        // Past the end of a list that has just become shorter, the answer names no jobs.
-        jobs.push(...list<Posting>(refineSearch?.data?.jobs ?? (from ? [] : undefined)));
-      }
+    if (!answer) throw unreadable();
+    // The page holds ten jobs at most, and on some sites, such as www.jobs-ups.com, it counts only those
+    // near the person who asks, or none. It asks for all this way. The list is not narrowed to the
+    // countries searched: sites name them in their own language, and some jobs name none.
+    const lang = phenomApp(body).locale;
+    const jobs: Posting[] = [];
+    let total = 0;
+    for (let from = 0; !from || from < Math.min(total, PHENOM_DEPTH); from += PHENOM_SIZE) {
+      const { refineSearch } = await data<{ refineSearch?: Answer }>(net, `https://${host}/widgets`, posting({
+        ddoKey: "refineSearch", lang, from, size: PHENOM_SIZE, jobs: true,
+        // In the site's own order the jobs change places between two requests, so that some come
+        // twice and others not at all.
+        sort: { order: "desc", field: "postedDate" },
+      }));
+      total = Math.max(total, refineSearch?.totalHits ?? 0);
+      // An answer that counts no job names none, as past the end of a list that has just become shorter.
+      jobs.push(...list<Posting>(refineSearch?.data?.jobs ?? (refineSearch?.totalHits === 0 ? [] : undefined)));
     }
     const found = new Map(jobs.filter((job) => job.jobId).map((job): [string, Raw] => {
       const id = String(job.jobId);

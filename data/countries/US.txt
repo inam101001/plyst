@@ -23687,7 +23687,7 @@ phenom	careers.livanova.com%2Fus%2Fen	US	LivaNova
 phenom	careers.maac.com%2Fus%2Fen	US	MAA
 phenom	careers.macegroup.com%2Fgb%2Fen	-	Mace
 phenom	careers.magellanhealth.com%2Fus%2Fen	US	Magellan Health
-phenom	careers.mars.com%2Fus%2Fen	US	Mars
+phenom	careers.mars.com%2Fglobal%2Fen	-	Mars
 phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
 phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
 phenom	careers.maurices.com%2Fus%2Fen	US	Maurices
@@ -23805,7 +23805,7 @@ phenom	jobs.ascension.org%2Fus%2Fen	US	Ascension
 phenom	jobs.baesystems.com%2Fus%2Fen	US	BAE Systems
 phenom	jobs.battelle.org%2Fus%2Fen	US	Battelle
 phenom	jobs.bechtel.com%2Fus%2Fen	US	Bechtel
-phenom	jobs.bmo.com%2Fus%2Fen	US	BMO
+phenom	jobs.bmo.com%2Fglobal%2Fen	CA	BMO
 phenom	jobs.bswhealth.com%2Fus%2Fen	US	Baylor Scott & White Health
 phenom	jobs.bureauveritas.com%2Fgb%2Fen	-	Bureau Veritas
 phenom	jobs.centracare.com%2Fus%2Fen	US	CentraCare
@@ -23851,11 +23851,12 @@ phenom	talents.hikma.com%2Fus%2Fen	-	Hikma
 phenom	vgcareers.virgingalactic.com%2Fglobal%2Fen	US	Virgin Galactic
 phenom	winncompanies.phenompeople.net%2Fus%2Fen	US	WinnCompanies
 phenom	workwithus.circlek.com%2Fus%2Fen	US	Circle K
-phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
-phenom	www.jobs-ups.com%2Fus%2Fen	US	UPS
+phenom	www.careers.philips.com%2Fglobal%2Fen	-	Philips
+phenom	www.jobs-ups.com%2Fglobal%2Fen	-	UPS
 phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
 phenom	www.spencersandspiritjobs.com%2Fus%2Fen	US	Spencer's and Spirit Halloween
 phenom	www.spinmastercareers.com%2Fglobal%2Fbe	-	Spin Master
+phenom	www.vcacareers.com%2Fglobal%2Fen	US	VCA Animal Hospitals
 pinpoint	5starnutrition	US	5 Star Nutrition
 pinpoint	aawdc	US	Anne Arundel Workforce Development Corporation (AAWDC)
 pinpoint	abcdboston	US	Action for Boston Community Development

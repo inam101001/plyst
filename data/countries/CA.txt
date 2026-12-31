@@ -3229,7 +3229,7 @@ phenom	careers.itw.com%2Fus%2Fen	US	ITW
 phenom	careers.justeattakeaway.com%2Fglobal%2Fen	-	Just Eat Takeaway.com
 phenom	careers.lilly.com%2Fus%2Fen	US	Lilly
 phenom	careers.macegroup.com%2Fgb%2Fen	-	Mace
-phenom	careers.mars.com%2Fus%2Fen	US	Mars
+phenom	careers.mars.com%2Fglobal%2Fen	-	Mars
 phenom	careers.marsh.com%2Fglobal%2Fen	-	Marsh
 phenom	careers.mastercard.com%2Fus%2Fen	-	Mastercard
 phenom	careers.maurices.com%2Fus%2Fen	US	Maurices
@@ -3277,7 +3277,7 @@ phenom	jobs.applied.com%2Fus%2Fen	US	Applied Industrial Technologies
 phenom	jobs.arla.com%2Fgb%2Fen	-	Arla Foods
 phenom	jobs.bechtel.com%2Fus%2Fen	US	Bechtel
 phenom	jobs.bell.ca%2Fus%2Fen	CA	Bell Canada
-phenom	jobs.bmo.com%2Fus%2Fen	US	BMO
+phenom	jobs.bmo.com%2Fglobal%2Fen	CA	BMO
 phenom	jobs.bureauveritas.com%2Fgb%2Fen	-	Bureau Veritas
 phenom	jobs.danaher.com%2Fus%2Fen	-	Danaher
 phenom	jobs.ebayinc.com%2Fus%2Fen	-	eBay
@@ -3301,11 +3301,12 @@ phenom	joining.bouygues.com%2Fglobal%2Fen	FR	Bouygues
 phenom	orange.jobs%2Fgb%2Fen	-	Orange
 phenom	people.camparigroup.com%2Fglobal%2Fen	-	Campari Group
 phenom	workwithus.circlek.com%2Fus%2Fen	US	Circle K
-phenom	www.careers.philips.com%2Fus%2Fen	-	Philips
+phenom	www.careers.philips.com%2Fglobal%2Fen	-	Philips
+phenom	www.jobs-ups.com%2Fglobal%2Fen	-	UPS
 phenom	www.pgcareers.com%2Fglobal%2Fen	-	Procter & Gamble
 phenom	www.spencersandspiritjobs.com%2Fus%2Fen	US	Spencer's and Spirit Halloween
 phenom	www.spinmastercareers.com%2Fglobal%2Fbe	-	Spin Master
-phenom	www.vcacareers.com%2Fca%2Fen	CA	VCA Animal Hospitals
+phenom	www.vcacareers.com%2Fglobal%2Fen	US	VCA Animal Hospitals
 pinpoint	abcdboston	US	Action for Boston Community Development
 pinpoint	alcumus	GB	Veriforce
 pinpoint	arcticbev	CA	Arctic Beverages
