@@ -8,25 +8,51 @@ import * as worker from "pdfjs-dist/legacy/build/pdf.worker.mjs";
 
 const MOST_PAGES = 30;
 
+/** `read` is how many of the `pages` the text is from, counted from the first. */
+export type PdfText = { text: string; pages: number; read: number };
+
 export type Piece = { str: string; dir: string; x: number; y: number };
 
-export function line(pieces: Piece[]): string {
-  if (!pieces.some((piece) => piece.dir === "rtl")) return pieces.map((piece) => piece.str).join("");
-  const ordered = [...pieces].sort((a, b) => b.x - a.x);
-  // Words in Latin letters inside the line still read from left to right. Figures alone keep the
+const rtl = (piece: Piece) => piece.dir === "rtl";
+const latin = (piece: Piece) => !rtl(piece) && /\p{L}/u.test(piece.str);
+const figures = (piece: Piece) => !rtl(piece) && !latin(piece) && /\p{N}/u.test(piece.str);
+
+/** The pieces in reading order, for a line set in one of the two directions. */
+function ordered(pieces: Piece[], fromRight: boolean): Piece[] {
+  const out = [...pieces].sort((a, b) => (fromRight ? b.x - a.x : a.x - b.x));
+  // Words in the other script still read their own way inside the line. Figures alone keep the
   // right-to-left order: "2013 - 2017" is drawn as "2017 - 2013" there.
-  const latin = (piece: Piece) => piece.dir !== "rtl" && /\p{L}/u.test(piece.str);
-  for (let from = 0; from < ordered.length; from++) {
-    if (!latin(ordered[from]!)) continue;
+  const turned = fromRight ? latin : (piece: Piece) => rtl(piece) || figures(piece);
+  const ends = fromRight ? rtl : latin;
+  for (let from = 0; from < out.length; from++) {
+    if (!turned(out[from]!)) continue;
     let to = from;
-    for (let next = from + 1; next < ordered.length && ordered[next]!.dir !== "rtl"; next++) if (latin(ordered[next]!)) to = next;
-    ordered.splice(from, to - from + 1, ...ordered.slice(from, to + 1).reverse());
+    for (let next = from + 1; next < out.length && !ends(out[next]!); next++) if (turned(out[next]!)) to = next;
+    const run = out.slice(from, to + 1);
+    if (fromRight || run.some(rtl)) out.splice(from, run.length, ...run.reverse());
     from = to;
   }
+  return out;
+}
+
+const join = (pieces: Piece[]) => pieces.map((piece) => piece.str).join("");
+
+// A PDF does not say in which direction a line was set, and an Arabic CV typed without switching its
+// paragraphs over has lines set from the left. Read from the right, such a line gives itself away: its
+// bullet comes last, or an e-mail address comes before its label: with the label's colon in front, or with the
+// Arabic word for mail behind. An address and another word prove nothing, for a town can follow an address.
+const BACKWARDS = /[\u2022\u25AA\u25CF\u00B7\uF0B7]\s*$|^\s*(?::[^\s@]+@[\w.-]+\s*(?!\p{Script=Latin})\p{L}|[^\s@]+@[\w.-]+\s*\u0627\u0644\u0628\u0631[\u064A\u06CC]\u062F)/u;
+// It also keeps ": value" in one piece. In a line set from the right, the colon stands on the value's other side.
+const AFTER_LABEL = /^\s*:\s+\S/;
+
+export function line(pieces: Piece[]): string {
+  if (!pieces.some(rtl)) return join(pieces);
+  const read = join(ordered(pieces, true));
+  const backwards = BACKWARDS.test(read.normalize("NFKC")) || pieces.some((piece) => !rtl(piece) && AFTER_LABEL.test(piece.str));
   // The joined form of lam and alef arrives with its two letters exchanged. After the article this
   // is certain, because no word is spelled alef, alef, lam, so it is put right. Elsewhere both orders
   // are real words, so the AI that reads the text is told to spell them.
-  return ordered.map((piece) => piece.str).join("").replace(/\u0627([\u0627\u0623\u0625\u0622])\u0644/g, "\u0627\u0644$1");
+  return (backwards ? join(ordered(pieces, false)) : read).replace(/\u0627([\u0627\u0623\u0625\u0622])\u0644/g, "\u0627\u0644$1");
 }
 
 export async function pdfPages(bytes: Uint8Array, cmaps: string): Promise<number> {
@@ -43,12 +69,13 @@ export async function pdfPages(bytes: Uint8Array, cmaps: string): Promise<number
  * Korean files need.
  * pdf.js refuses a folder name that does not end in a forward slash, on Windows too.
  */
-export async function pdfText(bytes: Uint8Array, cmaps: string): Promise<string> {
+export async function pdfText(bytes: Uint8Array, cmaps: string): Promise<PdfText> {
   const task = pdfjs.getDocument({ data: new Uint8Array(bytes), cMapUrl: `${cmaps}/`, cMapPacked: true, verbosity: 0 });
   try {
     const document = await task.promise;
+    const read = Math.min(document.numPages, MOST_PAGES);
     const lines: string[] = [];
-    for (let n = 1; n <= Math.min(document.numPages, MOST_PAGES); n++) {
+    for (let n = 1; n <= read; n++) {
       const content = await (await document.getPage(n)).getTextContent();
       let pieces: Piece[] = [];
       const end = () => {
@@ -65,7 +92,7 @@ export async function pdfText(bytes: Uint8Array, cmaps: string): Promise<string>
       }
       end();
     }
-    return lines.join("\n");
+    return { text: lines.join("\n"), pages: document.numPages, read };
   } finally {
     await task.destroy();
   }

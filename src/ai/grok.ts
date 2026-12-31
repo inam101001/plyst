@@ -4,7 +4,7 @@ import { xaiProvider } from "@earendil-works/pi-ai/providers/xai";
 import { failure, type ProgramOptions } from "./connector.ts";
 import { GrokBuild } from "./grok-build.ts";
 import { GROK_USAGE_URL, grokWeek } from "./grok-usage.ts";
-import { liveFetch, type Models, piAsk, piJob, piModels, piSignIn } from "./pi.ts";
+import { briefly, liveFetch, type Models, piAsk, piJob, piModels, piSignIn } from "./pi.ts";
 import { PiCredentials } from "./pi-credentials.ts";
 import type { Secrets } from "./secrets.ts";
 import type { Connector, Failure, Job, Left, Reply, SignInSteps, State } from "./types.ts";
@@ -67,16 +67,16 @@ export class Grok implements Connector {
     if (way === "build") return this.#build.run(job, signal);
     if (way === null) return { ...failure("signed-out"), left: null };
     if (signal.aborted) return { ...failure("stopped"), left: null };
-    return piJob(() => this.left(), () => piAsk(this.#models, "xai", MODEL, job, {
+    return piJob(() => this.left(signal), () => piAsk(this.#models, "xai", MODEL, job, {
       signal, timeoutMs: this.timeoutMs, fetch: this.#fetch, effort: EFFORT[job.kind],
     }));
   }
 
-  async left(): Promise<Left> {
+  async left(signal?: AbortSignal): Promise<Left> {
     // A paid key has no plan, and Grok Build shows none of it.
     if (this.#key() !== null || this.#way() !== "pi") return null;
     try {
-      const auth = await this.#models.getAuth("xai", { signal: AbortSignal.timeout(45_000) });
+      const auth = await this.#models.getAuth("xai", { signal: briefly() });
       if (!auth?.auth.apiKey) return null;
       const answer = await this.#fetch(GROK_USAGE_URL, {
         method: "POST",
@@ -88,7 +88,7 @@ export class Grok implements Connector {
         },
         // The request is an empty message.
         body: new Uint8Array(5),
-        signal: AbortSignal.timeout(45_000),
+        signal: briefly(signal),
       });
       return answer.ok ? grokWeek(new Uint8Array(await answer.arrayBuffer())) : null;
     } catch {

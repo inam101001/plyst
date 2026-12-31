@@ -87,7 +87,7 @@ async function print(app: ElectronApplication, page: Page, made: Made, name: str
     mkdirSync(process.env.PLYST_SHOTS, { recursive: true });
     copyFileSync(path, join(process.env.PLYST_SHOTS, `${name}.pdf`));
   }
-  return { bytes, pages: await pdfPages(bytes, cmaps), text: await pdfText(bytes, cmaps), chrome: await chromeText(bytes) };
+  return { bytes, pages: await pdfPages(bytes, cmaps), text: (await pdfText(bytes, cmaps)).text, chrome: await chromeText(bytes) };
 }
 
 /**

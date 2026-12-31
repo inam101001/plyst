@@ -68,7 +68,8 @@ export interface Connector {
   state(): Promise<State>;
   signIn(steps: SignInSteps): Promise<{ ok: true } | Failure>;
   run(job: Job, signal: AbortSignal): Promise<Reply>;
-  left(): Promise<Left>;
+  /** `signal` ends the reading early, for a job the person stopped. */
+  left(signal?: AbortSignal): Promise<Left>;
   /**
    * Disconnect only this connector's account store. A program's external profile stays untouched;
    * Claude's dedicated account profile is the exception.

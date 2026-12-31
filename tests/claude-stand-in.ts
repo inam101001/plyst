@@ -2,7 +2,8 @@
 // for a job, speaking to the Agent SDK over its input and output. `mode.txt` in its folder says what a
 // job does: "answer", answer and report the plan further "spent", answer once a file `go` is there ("held"),
 // "refuse" the account, meet the plan's "limit", end as "offline", "hang" until it is ended, or start with
-// an "unsafe" tool of its own and hang. Every job is written to `jobs.jsonl` with the ids of its processes. Who is
+// an "unsafe" tool of its own and hang. It answers with `answer.json` where that is there, and else with a reply
+// for the AI view. Every job is written to `jobs.jsonl` with the ids of its processes. Who is
 // signed in is not answered while a file `status-held` is there.
 import { spawn } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
@@ -20,12 +21,16 @@ function job(input: string): void {
   const hang = mode === "hang" || mode === "unsafe";
   // A program of its own, as Claude Code starts some, which has to end with it.
   const child = hang ? spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" }) : null;
-  appendFileSync(join(folder, "jobs.jsonl"), `${JSON.stringify({ input: JSON.parse(input), pids: child ? [process.pid, child.pid] : [process.pid] })}\n`);
+  // The AI view hands over JSON, a CV its own words.
+  const given = input.startsWith("{") ? JSON.parse(input) : input;
+  appendFileSync(join(folder, "jobs.jsonl"), `${JSON.stringify({ input: given, pids: child ? [process.pid, child.pid] : [process.pid] })}\n`);
   const answer = () => say(init(["StructuredOutput"]), {
     type: "result",
     subtype: "success",
     is_error: false,
-    structured_output: { reply: 'Halden Rail closes first. <button data-act="choose:0">Press</button>' },
+    structured_output: existsSync(join(folder, "answer.json"))
+      ? JSON.parse(readFileSync(join(folder, "answer.json"), "utf8"))
+      : { reply: 'Halden Rail closes first. <button data-act="choose:0">Press</button>' },
   });
   if (hang) {
     if (mode === "unsafe") say(init(["Bash"]));

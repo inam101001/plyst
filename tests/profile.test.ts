@@ -1,10 +1,12 @@
 // The person's facts. Intent, from the ask for the profile: "plyst reads a PDF or Word CV and a
 // LinkedIn export file", "CVs in English, German, Arabic and Japanese give correct facts, and a
 // missing one stays empty", "nothing enters the profile without the person's yes" and "closing the
-// app at any step continues there next time". The CVs in tests/fixtures/cv are of invented people and
+// app at any step continues there next time". From the ask after it: "Reading a CV in plyst is honest
+// about its limits and can be stopped", "a clear message with a way on" for scanned PDFs and old .doc files,
+// and "test against LinkedIn's documented format". The CVs in tests/fixtures/cv are of invented people and
 // were saved by Microsoft Word, the one named for ReportLab by that library.
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -13,10 +15,12 @@ import { docxText } from "../src/profile/docx.ts";
 import { borneOut } from "../src/profile/extract.ts";
 import { line, pdfText } from "../src/profile/pdf.ts";
 import { Profile, type Parts } from "../src/profile/profile.ts";
+import { PARTS } from "../src/shared/facts.ts";
+import { professorsCv, scannedCv } from "./made-cvs.ts";
 
 const cv = (name: string) => join(import.meta.dirname, "fixtures", "cv", name);
 const pdf = (bytes: Uint8Array) => pdfText(bytes, join(import.meta.dirname, "..", "node_modules", "pdfjs-dist", "cmaps"));
-const words = async (name: string) => (name.endsWith(".pdf") ? pdf(readFileSync(cv(name))) : docxText(readFileSync(cv(name))));
+const words = async (name: string) => (name.endsWith(".pdf") ? (await pdf(readFileSync(cv(name)))).text : docxText(readFileSync(cv(name))));
 
 // Each list holds lines as the CV's author typed them.
 const WRITTEN: Record<string, string[]> = {
@@ -24,7 +28,8 @@ const WRITTEN: Record<string, string[]> = {
     "Senior Backend Developer, Northgate Analytics, Leeds", "April 2022 – Present", "BSc Computer Science, University of Sheffield, 2015 – 2018"],
   "cv-de.pdf": ["Jonas Brandt", "Pflegefachmann, Klinikum Waldblick, Kassel", "seit 03/2021",
     "Gesundheits- und Krankenpfleger, Seniorenzentrum Am Lindenhof, Göttingen", "Deutsch (Muttersprache), Englisch (B1)"],
-  "cv-ar.pdf": ["ليلى حداد", "العنوان: عمّان، الأردن", "محاسبة أولى، شركة النخيل للتجارة، عمّان", "من 2021 حتى الآن",
+  // Its writer never switched the address and the bullets over to right to left.
+  "cv-ar.pdf": ["ليلى حداد", "البريد الإلكتروني: layla.haddad@example.org", "• إعداد القوائم المالية الشهرية", "العنوان: عمّان، الأردن", "محاسبة أولى، شركة النخيل للتجارة، عمّان", "من 2021 حتى الآن",
     "بكالوريوس محاسبة، جامعة اليرموك، 2013 - 2017", "العربية (اللغة الأم)، الإنجليزية"],
   // This one names a predefined Japanese character map and carries no table of its own back to Unicode.
   "cv-ja-reportlab.pdf": ["氏名: 高橋 陽斗", "住所: 北海道札幌市", "2019年4月 株式会社ひかり物流 入社 配車担当", "日本語（母語）、英語"],
@@ -43,6 +48,14 @@ test("a joined lam and alef after the Arabic article is put right where the file
   const handed = (str: string) => line([{ str, dir: "rtl", x: 0, y: 0 }]);
   assert.equal(handed("االتصاالت"), "الاتصالات");
   assert.equal(handed("االجتماعية"), "الاجتماعية");
+});
+
+test("an address that stands first in an Arabic line stays first", () => {
+  // The contact line of a CV that plyst made, as it comes out of the PDF.
+  assert.equal(line([
+    { str: "layla.haddad@example.org", dir: "ltr", x: 435, y: 0 },
+    { str: "ي", dir: "rtl", x: 404, y: 0 }, { str: "ب", dir: "rtl", x: 414, y: 0 }, { str: "د", dir: "rtl", x: 418, y: 0 },
+  ]), "layla.haddad@example.orgدبي");
 });
 
 const fact = (type: string, parts: Record<string, string>) =>
@@ -126,6 +139,88 @@ test("without an AI a CV is not read, and what the person types is saved as thei
   assert.deepEqual(store.list("fact").map((record) => [record.fields.name, record.fields.source, record.fields.level]), [
     ["Go", "hand", ""],
     ["May work in Germany", "hand", ""],
+  ]);
+});
+
+/** A Profile whose AI finds `found` in whatever it is given, and the texts it was given. */
+function withAi(found: object[], more: Partial<Parts["ai"]> = {}) {
+  const given: string[] = [];
+  const made = person({ ai: { main: () => "claude", run: async (job) => (given.push(job.input), { ok: true, data: { facts: found }, ai: "claude" }), ...more } });
+  const file = (name: string, bytes: Buffer) => {
+    const path = join(made.folder, name);
+    writeFileSync(path, bytes);
+    return path;
+  };
+  return { ...made, given, file };
+}
+const professor = fact("name", { text: "Ingrid Solheim", quote: "Ingrid Solheim" });
+
+test("a CV longer than plyst reads says how much was read, and one that fits says nothing", async () => {
+  const { profile, given, file } = withAi([professor]);
+  assert.deepEqual(await profile.read(file("fits.pdf", professorsCv(30))), { found: 1 });
+  assert.deepEqual(await profile.read(file("pages.pdf", professorsCv(45))), { found: 0, cut: { pages: 30, of: 45 } });
+  // 20 publications stand on a page.
+  assert.ok(given[1]!.includes("\n600. Solheim") && !given[1]!.includes("\n601. Solheim"));
+  // Twice as many to a page: the text ends before page 30 does, so the pages are not the limit to name.
+  assert.deepEqual(await profile.read(file("text.pdf", professorsCv(45, 40))), { found: 0, cut: { characters: 60_000 } });
+  assert.equal(given[2]!.length, 60_000);
+});
+
+test("Stop ends the AI's reading and keeps nothing, also of an answer that comes too late", async () => {
+  let started!: () => void;
+  const asked = new Promise<void>((resolve) => (started = resolve));
+  const { profile, store, file } = withAi([professor], {
+    run: (_job, signal) => new Promise((resolve) => {
+      signal.addEventListener("abort", () => resolve({ ok: true, data: { facts: [professor] }, ai: "claude" }));
+      started();
+    }),
+  });
+  assert.equal(profile.stop(), undefined);
+  const reading = profile.read(file("cv.pdf", professorsCv(1)));
+  await asked;
+  assert.deepEqual(await profile.read(cv("linkedin.zip")), { found: 0, problem: "busy" });
+  const stopped = { found: 0, problem: "ai", trouble: "stopped" };
+  assert.deepEqual(profile.stop(), stopped);
+  assert.deepEqual(await reading, stopped);
+  assert.deepEqual([profile.view().proposals, store.list("fact")], [[], []]);
+  // The next file is read as if nothing had been stopped.
+  assert.deepEqual(await profile.read(cv("linkedin.zip")), { found: 15 });
+});
+
+test("a file plyst cannot read says which kind it is, and asks no AI in vain", async () => {
+  const { profile, given, file } = withAi([]);
+  assert.deepEqual(await profile.read(file("cv.doc", Buffer.from("D0CF11E0A1B11AE1", "hex"))), { found: 0, problem: "oldWord" });
+  assert.deepEqual(await profile.read(file("scan.pdf", scannedCv(2))), { found: 0, problem: "noText" });
+  assert.deepEqual(await profile.read(file("broken.pdf", Buffer.from("%PDF-1.4\n"))), { found: 0, problem: "unreadable" });
+  // LinkedIn's smaller download holds the parts that were ticked, and here the profile was not.
+  assert.deepEqual(await profile.read(cv("linkedin-connections.zip")), { found: 0, problem: "zip" });
+  assert.deepEqual(given, []);
+  // The line a scanning app writes on every page is text, so an AI is asked and finds nothing.
+  assert.deepEqual(await profile.read(file("marked.pdf", scannedCv(2, "Scanned with CamScanner"))), { found: 0, problem: "nothing" });
+});
+
+// The files, their columns and their dates are those LinkedIn's help page and its data portability documents
+// name, with the sizes written after each file's data as a server streams them. The person is invented.
+test("LinkedIn's larger download gives the facts of every file plyst reads", async () => {
+  const { profile } = person();
+  await profile.read(cv("linkedin-all-files.zip"));
+  assert.deepEqual(profile.view().proposals.map((one) => [one.type, ...PARTS.map((part) => one[part]).filter(Boolean)]), [
+    ["name", "Zoë García López"],
+    ["headline", "Data analyst, health care"],
+    ["summary", "I turn hospital data into plans.\n\nI like \"boring\" tables."],
+    ["address", "Madrid, Community of Madrid, Spain"],
+    ["email", "zoe.garcia@example.org"],
+    ["phone", "+34 910 000 000"],
+    ["job", "Data analyst", "Clínica Olmo", "Madrid", "Mar 2021"],
+    ["duty", "Built the bed plan for three wards", "Clínica Olmo"],
+    ["duty", "Cut the monthly report from two days to two hours", "Clínica Olmo"],
+    ["job", "Junior analyst", "Norte Salud", "Sep 2018", "Feb 2021"],
+    ["education", "BSc Statistics", "Universidad de Alcalá", "2014", "2018"],
+    ["skill", "SQL"],
+    ["skill", "R (Programming Language)"],
+    ["language", "Spanish", "Native or bilingual proficiency"],
+    ["language", "German"],
+    ["certificate", "Certified Health Data Analyst", "Example Health Institute", "Jun 2022"],
   ]);
 });
 

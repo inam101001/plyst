@@ -53,6 +53,13 @@ function renewalFailure(cause: unknown): Failure {
 
 const full = (left: Left) => left?.find((window) => window.usedPercent >= 100);
 
+/**
+ * The time each step of reading a plan's limits may take. `signal` is the person's stop. It is left out
+ * where a sign-in may be renewed: ended halfway, a renewal would lose the new sign-in with the old one used up.
+ */
+export const briefly = (signal?: AbortSignal): AbortSignal =>
+  AbortSignal.any([AbortSignal.timeout(45_000), ...(signal ? [signal] : [])]);
+
 type Asked = { ok: true; data: unknown } | (Failure & { status?: number });
 
 /** A job between two readings of the plan: a full one sends nothing and gives a reached limit its end. */

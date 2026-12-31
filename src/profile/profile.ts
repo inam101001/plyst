@@ -8,8 +8,9 @@ import type { AiId, Job, Trouble } from "../ai/types.ts";
 import type { Item, Store } from "../data/store.ts";
 import { type Fact, type FactType, isFactType, type Part, PARTS, type Proposal, same, type Source, values } from "../shared/facts.ts";
 import { docxText } from "./docx.ts";
-import { borneOut, extractJob, type Read } from "./extract.ts";
+import { borneOut, extractJob, MOST_TEXT, type Read } from "./extract.ts";
 import { linkedinFacts } from "./linkedin.ts";
+import type { PdfText } from "./pdf.ts";
 
 export const STEPS = ["ai", "cv", "facts", "search", "done"] as const;
 export type Step = (typeof STEPS)[number];
@@ -18,8 +19,12 @@ export type Permit = { country: string; may: "yes" | "no" };
 export type ProfileView = { step: Step; proposals: Proposal[]; facts: (Fact & Partial<Permit>)[] };
 
 /** Why a file gave no facts. An AI's own trouble is carried beside `ai`. */
-export type ReadProblem = "type" | "tooBig" | "unreadable" | "noText" | "noAi" | "nothing" | "busy" | "ai";
-export type ReadResult = { found: number; problem?: ReadProblem; ai?: AiId; trouble?: Trouble };
+export type ReadProblem = "type" | "oldWord" | "tooBig" | "unreadable" | "zip" | "noText" | "noAi" | "nothing" | "busy" | "ai";
+/** How much was read of a CV that is longer than plyst reads. */
+export type Cut = { pages: number; of: number } | { characters: number };
+export type ReadResult = { found: number; cut?: Cut; problem?: ReadProblem; ai?: AiId; trouble?: Trouble };
+
+const STOPPED: ReadResult = { found: 0, problem: "ai", trouble: "stopped" };
 
 const MOST_BYTES = 20 * 1024 * 1024;
 type State = { step: Step; proposals: Proposal[] };
@@ -29,14 +34,13 @@ export type Parts = {
   store(): Store;
   /** True until the person has chosen an AI, or to have none. */
   isNew(): boolean;
-  /** The words of a PDF file. */
-  pdf(bytes: Buffer): Promise<string>;
-  ai: { main(): AiId | null; run(job: Job): Promise<{ ok: true; data: unknown; ai: AiId | null } | { ok: false; trouble: Trouble; ai: AiId | null }> };
+  pdf(bytes: Buffer): Promise<PdfText>;
+  ai: { main(): AiId | null; run(job: Job, signal: AbortSignal): Promise<{ ok: true; data: unknown; ai: AiId | null } | { ok: false; trouble: Trouble; ai: AiId | null }> };
 };
 
 export class Profile {
   #parts: Parts;
-  #reading = false;
+  #reading: AbortController | null = null;
 
   constructor(parts: Parts) {
     this.#parts = parts;
@@ -88,37 +92,56 @@ export class Profile {
 
   async read(path: string): Promise<ReadResult> {
     if (this.#reading) return { found: 0, problem: "busy" };
-    this.#reading = true;
+    this.#reading = new AbortController();
     try {
-      return await this.#read(path);
+      return await this.#read(path, this.#reading.signal);
     } finally {
-      this.#reading = false;
+      this.#reading = null;
     }
   }
 
-  async #read(path: string): Promise<ReadResult> {
+  /** The person's Stop. Undefined where no file is being read any more. */
+  stop(): ReadResult | undefined {
+    if (!this.#reading) return undefined;
+    this.#reading.abort();
+    return STOPPED;
+  }
+
+  async #read(path: string, signal: AbortSignal): Promise<ReadResult> {
     const type = extname(path).toLowerCase();
+    if (type === ".doc") return { found: 0, problem: "oldWord" };
     if (![".pdf", ".docx", ".zip"].includes(type)) return { found: 0, problem: "type" };
     // A CV is read by the AI, so without one there is nobody to read it.
     if (type !== ".zip" && !this.#parts.ai.main()) return { found: 0, problem: "noAi" };
     let found: Read[];
     let text = "";
+    let cut: Cut | undefined;
     try {
       if (statSync(path).size > MOST_BYTES) return { found: 0, problem: "tooBig" };
       const bytes = readFileSync(path);
       if (type === ".zip") found = linkedinFacts(bytes);
-      else text = type === ".pdf" ? await this.#parts.pdf(bytes) : docxText(bytes);
+      else if (type === ".pdf") {
+        const pdf = await this.#parts.pdf(bytes);
+        text = pdf.text;
+        if (pdf.read < pdf.pages) cut = { pages: pdf.read, of: pdf.pages };
+      } else text = docxText(bytes);
     } catch {
-      return { found: 0, problem: "unreadable" };
+      return { found: 0, problem: type === ".zip" ? "zip" : "unreadable" };
     }
-    if (type !== ".zip") {
+    if (type === ".zip") {
+      if (!found!.length) return { found: 0, problem: "zip" };
+    } else {
       // A scanned page is a picture and holds no words.
-      if (text.trim().length < 20) return { found: 0, problem: "noText" };
-      const answer = await this.#parts.ai.run(extractJob(text));
+      if (text.trim().length < 20) return { found: 0, problem: "noText", ...(cut ? { cut } : {}) };
+      // It ends before the last page read does, so this is the limit to name.
+      if (text.length > MOST_TEXT) cut = { characters: MOST_TEXT };
+      if (signal.aborted) return STOPPED;
+      const answer = await this.#parts.ai.run(extractJob(text), signal);
+      if (signal.aborted) return STOPPED;
       if (!answer.ok) return { found: 0, problem: "ai", ai: answer.ai ?? undefined, trouble: answer.trouble };
       found = borneOut(answer.data, text);
     }
-    return this.#offer(found!, type === ".zip" ? "linkedin" : "cv", basename(path));
+    return { ...this.#offer(found!, type === ".zip" ? "linkedin" : "cv", basename(path)), ...(cut ? { cut } : {}) };
   }
 
   #offer(found: Read[], source: Source, file: string): ReadResult {
