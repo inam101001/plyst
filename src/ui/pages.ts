@@ -7,7 +7,10 @@ import { button, esc, icon, named, own, type Draw } from "./html.ts";
 import type { Job } from "./model.ts";
 
 export type Pages = {
-  sheet: "today" | "search" | "find" | "add" | "people";
+  sheet: "today" | "search" | "find" | "add" | "people" | "view";
+  /** The small view whose page is open, and the one whose name is being changed. */
+  view: string;
+  renaming: string;
   /** The application whose page is open. */
   open: string | null;
   editing: boolean;

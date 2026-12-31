@@ -11,6 +11,7 @@ import { LANGUAGES, words } from "./shared/i18n/index.ts";
 import { resolveLanguage } from "./shared/languages.ts";
 import { dueReminders } from "./shared/reminders.ts";
 import type { Settings } from "./shared/settings.ts";
+import { views } from "./shared/views.ts";
 
 export type Reply = { entries: Entry[] | null; error: string | null; exported?: boolean; show?: string };
 
@@ -75,6 +76,12 @@ export function openApplications(options: {
     const job = applications(read(store)).find((one) => one.id === id);
     if (!job) throw new Error(said(options.settings()).t("error.changed"));
     return job;
+  };
+
+  const viewOf = (store: Store, id: unknown) => {
+    const view = views(read(store)).find((one) => one.id === id);
+    if (!view) throw new Error(said(options.settings()).t("error.changed"));
+    return view;
   };
 
   const note = (store: Store, what: Activity["what"], job: { id: string; company: string }) =>
@@ -166,6 +173,12 @@ export function openApplications(options: {
       const [window] = options.windows();
       const picked = await dialog.showSaveDialog(window!, { defaultPath: name });
       if (!picked.canceled && picked.filePath) writeFileSync(picked.filePath, data);
+    },
+    keepView: (store, o) => store.set(viewOf(store, o.id).id, { state: "kept" }),
+    hideView: (store, o) => store.set(viewOf(store, o.id).id, { state: "hidden" }),
+    renameView: (store, o) => {
+      const name = text(o.name, 40);
+      if (name) store.set(viewOf(store, o.id).id, { name });
     },
     openLink: async (store, o) => {
       const { link } = jobOf(store, o.id);

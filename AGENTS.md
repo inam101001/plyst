@@ -22,6 +22,7 @@ npm run typecheck
 npm run dist:win    # or dist:mac; both check licences first
 npm run test:window # opens the built window and uses it; CI runs it on Windows
 npm run test:ai     # the AI view and reading a CV, with a stand-in for Claude; their own CI job, on Windows
+npm run test:views  # small views, with a stand-in for Claude; its own CI job, on Windows
 npm run test:sun    # the solar system in the AI view; its own CI job, on Windows
 npm run try:win     # or try:mac: installs or unpacks the built app and opens it
 ```

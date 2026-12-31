@@ -1,7 +1,9 @@
 // The Timeline: one line per job under shared days, with today as the wide band. Every position is
 // measured from the side reading starts on, so a right-to-left window mirrors by itself.
 import { apart, addDays, daysFrom } from "../shared/format.ts";
+import type { View } from "../shared/views.ts";
 import { button, esc, icon, named, own, type Draw } from "./html.ts";
+import { waitingView } from "./views.ts";
 import { endedToday, type Job } from "./model.ts";
 
 type Layout = { width: number; narrow: boolean; names: number; start: number; band: number; past: number; days: number; day: number };
@@ -195,7 +197,7 @@ export function dashboard(d: Draw, selected: string, link = ""): string {
   const g = layout(d.width, d.f.today(d.today));
   const { jobs, night } = d.model;
   const sheet = (inner: string) => `<div class="sheet" role="group" aria-label="${esc(d.t("dash.timeline"))}">${axis(d, g)}${bands(d, g)}${inner}</div>`;
-  const hero = (title: string, text: string, aside = "") => `<div class="hero"><div><h1>${esc(title)}</h1><p>${esc(text)}</p></div>${aside}</div>`;
+  const hero = (title: string, text: string, aside = "") => `<div class="hero"><div><h1>${esc(title)}</h1><p>${esc(text)}</p>${waitingView(d)}</div>${aside}</div>`;
   if (!jobs.length) {
     const start = `<form class="start field" data-form="start"><input data-act="f:start-link" inputmode="url" maxlength="2000" aria-label="${esc(d.t("add.link"))}" placeholder="https://" value="${esc(link)}"><button type="submit" data-act="start-add" class="fill">${esc(d.t("top.addRole"))}</button></form>`;
     return `<div class="scroll" data-scroll="dash">${hero(d.t("dash.emptyTitle"), d.t("dash.emptyText"))}${start}${sheet(`<div class="group"><h3>${esc(d.t("dash.howLine"))}</h3><span>${esc(d.t("dash.example"))}</span></div>${examples(d, g)}`)}</div>`;
@@ -217,9 +219,10 @@ export function dashboard(d: Draw, selected: string, link = ""): string {
   return `<div class="scroll" data-scroll="dash">${hero(title, due.length ? due[0]!.why ?? "" : upcoming(d, jobs), lastNight)}${sheet(lines)}</div>${chosenPanel(d, chosen)}`;
 }
 
-export function dashboardBar(d: Draw, on: "today" | "search" | "find" | "add" | "job" | "people", owed = 0): string {
+/** `on`: the page shown, or the id of the view whose page it is. A kept view is a tab after People. */
+export function dashboardBar(d: Draw, on: string, kept: View[] = [], owed = 0): string {
   const tab = (id: "today" | "search" | "find-jobs" | "people", key: "top.today" | "top.search" | "top.find" | "top.people", count = "") =>
     button(id, esc(d.t(key)) + count, "pill", on === (id === "find-jobs" ? "find" : id) ? 'aria-current="page"' : "");
   const add = button("add", `${icon("plus")}<span>${esc(d.t("top.addRole"))}</span>`, "add-role", `${named(d.t("top.addRole"))} ${on === "add" ? 'aria-current="page"' : ""}`);
-  return `<span class="tabs">${tab("today", "top.today")}${tab("search", "top.search")}${tab("find-jobs", "top.find")}${tab("people", "top.people", owed ? `<em><i class="sig ask" aria-hidden="true"></i>${esc(d.f.number(owed))}</em>` : "")}</span><span class="end">${add}</span>`;
+  return `<span class="tabs">${tab("today", "top.today")}${tab("search", "top.search")}${tab("find-jobs", "top.find")}${tab("people", "top.people", owed ? `<em><i class="sig ask" aria-hidden="true"></i>${esc(d.f.number(owed))}</em>` : "")}${kept.map((view) => button(`show-view:${view.id}`, own(view.name), "pill view-tab", `title="${esc(view.name)}" ${on === view.id ? 'aria-current="page"' : ""}`)).join("")}</span><span class="end">${add}</span>`;
 }

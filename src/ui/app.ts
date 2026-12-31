@@ -31,6 +31,8 @@ import { asTheme, chosen, makeWish, newLook, remember, worn, type AskAi } from "
 import { EMPTY, type Model } from "./model.ts";
 import { settingsView, type SettingsPage } from "./settings.ts";
 import { writingScreen, type WritingCall } from "./writing.ts";
+import { type Drawn, type View, views } from "../shared/views.ts";
+import { drawingOf, output, viewPage, viewsPage } from "./views.ts";
 import * as sun from "./solar.ts";
 
 declare global {
@@ -48,6 +50,7 @@ declare global {
       profile: ProfileCall;
       writing: WritingCall;
       people: PeopleCall;
+      view(id: string): Promise<Drawn>;
       work(action: string, value?: Record<string, string>): Promise<WorkReply>;
       onWork(listener: (state: WorkState) => void): void;
       onSearch(listener: (state: SearchState) => void): void;
@@ -73,13 +76,15 @@ let page: SettingsPage | null = null;
 let changed = false;
 const ai: AiState = { job: "", at: 0, cardsDown: false, bigger: false, panels: {}, front: null, allJobs: false, message: "", added: {}, talk: null, helper: null, putting: "", asideDay: null, finding: false, find: "", pointing: false, correct: "", answered: null, seen: null, usage: false };
 const look = newLook();
-const pages: Pages = { sheet: "today", open: null, editing: false, writing: false, query: "", fields: {}, notes: new Map() };
+const pages: Pages = { sheet: "today", open: null, editing: false, writing: false, query: "", fields: {}, notes: new Map(), view: "", renaming: "" };
 let entries: Entry[] = [];
+// Counts the changes to the data, which small views are drawn again for.
+let changes = 0;
 let jobs: Application[] = [];
 let revision = "";
 // What a press could not do, what was deleted and can come back, latest last, and whether the export is written.
 let problem: string | null = null;
-let deleted: { id: string; name: string }[] = [];
+let deleted: { id: string; name: string; view?: true }[] = [];
 let exported = false;
 // The model of the last drawing, with the person's own applications in it.
 let drawn: Model = EMPTY;
@@ -145,6 +150,7 @@ async function ask(action: string, value?: Record<string, string>): Promise<bool
     if (!loaded) ai.seen = activity(entries).length;
     loaded = true;
   }
+  if (!same) changes++;
   // A look is also what a helper's news asks for.
   if (!same) (action === "view" ? drawUnasked : render)();
   if (reply.show === "people") ACTIONS.people!("");
@@ -184,7 +190,7 @@ async function saveNotes(): Promise<void> {
 function turnTo(next: Partial<Pages>): void {
   void saveNotes();
   if (pages.sheet === "people") peopleView.leave();
-  Object.assign(pages, { sheet: "today", open: null, editing: false, writing: false, fields: {} }, next);
+  Object.assign(pages, { sheet: "today", open: null, editing: false, writing: false, fields: {}, renaming: "" }, next);
   page = null;
   view = "dash";
   changed = false;
@@ -303,6 +309,12 @@ function render(): void {
     ai: writer && model.ai ? { id: writer, name: model.ai.name } : null,
     troubleText: (of, trouble) => troubleText(t, of, trouble),
   }, d, tag);
+  const allViews = views(entries);
+  const kept = allViews.filter((one) => one.state === "kept");
+  const openView = kept.find((one) => one.id === pages.view);
+  // Deleted or hidden while its page was open.
+  if (pages.sheet === "view" && !openView) pages.sheet = "today";
+  const drawingNow = (view: View) => drawingOf(view, `${changes} ${tag} ${drawnDay}`, window.plystHost.view, drawUnasked);
   const step = profile.state.view?.step ?? "done";
   // The first start takes the whole window until it is finished, whatever step plyst was closed at.
   const choosing = step !== "done" && !page;
@@ -324,7 +336,7 @@ function render(): void {
   const reading = focused?.dataset.scroll;
   const scrolled = new Map([...document.querySelectorAll<HTMLElement>("[data-scroll]")].map((e) => [e.dataset.scroll, e.scrollTop]));
 
-  const bar = page || choosing ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d, job ? "job" : pages.sheet, peopleView.owed());
+  const bar = page || choosing ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d, job ? "job" : pages.sheet === "view" ? pages.view : pages.sheet, kept, peopleView.owed());
   const gear = button("settings", icon("gear"), "round gear", `${named(d.t("top.settings"))} ${page ? 'aria-current="page"' : ""}`);
   const trying = look.trial && !page
     ? `<div class="trying" role="status"><span>${esc(d.t("look.trying"))}</span>${button("undo", esc(d.t("look.undo")), "outline")}${button("keep", esc(d.t("look.keep")), "fill")}</div>`
@@ -332,12 +344,13 @@ function render(): void {
   // The wish box says why in the AI's own words for it, such as a limit reached.
   const chosen = setup.main();
   const why = page === "look" && look.wish === "failed" && chosen && look.why ? troubleText(d.t, chosen, look.why as Trouble) : "";
-  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), page === "ai" ? aiPage(d, setup) : page === "profile" ? profile.page(d, setup) : "", exported, page === "rules" ? rulesPage(d, entries, ruleWords) : "")
+  const main = page ? settingsView(d, page, settings, look, dark, Boolean(model.ai && askAi), page === "ai" ? aiPage(d, setup) : page === "profile" ? profile.page(d, setup) : "", exported, page === "rules" ? rulesPage(d, entries, ruleWords) : "", page === "views" ? viewsPage(d, allViews, pages.renaming, pages.fields["view-name"]) : "")
     : choosing ? profile.firstRun(d, setup, tag, permitCountries(), searchReady())
-    : view === "ai" ? aiView(d, ai, over(d))
+    : view === "ai" ? aiView(d, ai, over(d), front?.view && !over(d) ? output(d, drawingNow(front.view)) : "")
       : job && pages.editing ? formPage(d, pages, job)
         : job && pages.writing ? writing.page(d, setup.paused())
         : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!, peopleView.onJob(d, job))
+          : pages.sheet === "view" ? viewPage(d, openView!, drawingNow(openView!), pages.renaming, pages.fields["view-name"])
           : pages.sheet === "search" ? searchPage(d, pages, jobs)
             : pages.sheet === "add" ? formPage(d, pages, undefined)
               : pages.sheet === "people" ? peopleView.draw(d)
@@ -347,7 +360,7 @@ function render(): void {
     ? `<div class="trying" role="alert"><div class="fault">${fault(d.t, problem)}</div>${button("dismiss", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
   const last = deleted.at(-1);
-  const undo = last && !page && !choosing && view === "dash"
+  const undo = last && !choosing && (page ? page === "views" : view === "dash" || last.view)
     ? `<div class="trying" role="status"><span>${esc(d.t("job.deleted", { name: last.name }))}</span>${button(`unbin:${last.id}`, esc(d.t("look.undo")), "outline")}${button("keep-deleted", icon("no"), "round", named(d.t("settings.done")))}</div>`
     : "";
   document.body.innerHTML = `<header class="bar">${choosing ? "" : toggle(d)}${bar}<span class="last">${gear}</span></header>${trying}${failed}${undo}<main class="${page || choosing ? "in-settings" : `view-${view}`}">${main}</main>`;
@@ -547,8 +560,17 @@ async function choose(index: number): Promise<void> {
   const [verb, what] = act.split(":") as [string, string];
   if (verb === "job") return ACTIONS.job!(what);
   if (verb === "open-link") return ACTIONS["open-link"]!(what);
-  const name = jobs.find((job) => job.id === card.job)!.company;
   const next = drawn.cards[index < 0 ? 0 : (drawn.cards.indexOf(card) + 1) % drawn.cards.length]!.job;
+  if (verb === "dropView") return ACTIONS.bin!(what);
+  if (verb === "keepView") {
+    if (!(await ask("keepView", { id: what }))) return;
+    closeOver();
+    ai.job = next;
+    render();
+    focusOn('[data-act="choose:0"], [data-act="message"]');
+    return;
+  }
+  const name = jobs.find((job) => job.id === card.job)!.company;
   if (!(await ask("mark", { id: card.job, what }))) return;
   closeOver();
   const left = JSON.stringify(jobs.find((job) => job.id === card.job)?.done);
@@ -710,7 +732,7 @@ const ACTIONS: Record<string, (argument: string) => void> = {
       ...job.contacts.map((contact) => ({ id: contact.id, name: contact.name })),
       ...job.documents.map((document) => ({ id: document.id, name: document.name })),
       ...job.dates.map((date) => ({ id: date.id, name: date.name || date.day })),
-    ]).concat(peopleIn(entries)).find((one) => one.id === id);
+    ]).concat(peopleIn(entries), views(entries).map(({ id, name }) => ({ id, name, view: true as const }))).find((one) => one.id === id);
     if (!found) return;
     void saveNotes().then(async () => {
       if (!(await ask("bin", { id }))) return;
@@ -725,6 +747,15 @@ const ACTIONS: Record<string, (argument: string) => void> = {
     render();
   }),
   "keep-deleted": () => { deleted = []; render(); },
+  "show-view": (id) => { turnTo({ sheet: "view", view: id }); focusOn(`[data-act="${CSS.escape(`show-view:${id}`)}"]`); },
+  "view-keep": (id) => void ask("keepView", { id }),
+  "view-hide": (id) => void ask("hideView", { id }),
+  "view-rename": (id) => {
+    pages.renaming = id;
+    delete pages.fields["view-name"];
+    render();
+    focusOn('[data-act="f:view-name"]');
+  },
   "add-doc": (job) => void ask("addDocument", { job }),
   "open-doc": (id) => void ask("openDocument", { id }),
   "save-doc": (id) => void ask("saveDocument", { id }),
@@ -896,6 +927,17 @@ document.addEventListener("submit", (event) => {
         if (added) ai.job = added.id;
         turnTo(id ? { open: id } : {});
         focusOn(id ? '.jhead [data-act="today"]' : ".ln.on .nm");
+      });
+      break;
+    }
+    case "viewName": {
+      const renamed = pages.renaming;
+      void ask("renameView", { id: renamed, name: values["view-name"]! }).then((done) => {
+        if (!done) return;
+        pages.renaming = "";
+        clear("view-name");
+        render();
+        focusOn(`[data-act="${CSS.escape(`view-rename:${renamed}`)}"]`);
       });
       break;
     }

@@ -2,8 +2,9 @@
 // for a job, speaking to the Agent SDK over its input and output. `mode.txt` in its folder says what a
 // job does: "answer", write a short "message" or one with a claim of its own ("invented"), answer and report the plan further "spent", answer once a file `go` is there ("held"),
 // "refuse" the account, meet the plan's "limit", end as "offline", "hang" until it is ended, or start with
-// an "unsafe" tool of its own and hang. It answers with `answer.json` where that is there, and else with a reply
-// for the AI view. Every job is written to `jobs.jsonl` with the ids of its processes. Who is
+// an "unsafe" tool of its own and hang. "view" answers a message with a wish for a small view, and the job
+// that writes it with `view.json`. Another job is answered with `answer.json` where that is there, and else
+// with a reply for the AI view. Every job is written to `jobs.jsonl` with the ids of its processes. Who is
 // signed in is not answered while a file `status-held` is there.
 import { spawn } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
@@ -24,13 +25,18 @@ function job(input: string): void {
   // The AI view hands over JSON, a CV its own words.
   const given = input.startsWith("{") ? JSON.parse(input) : input;
   appendFileSync(join(folder, "jobs.jsonl"), `${JSON.stringify({ input: given, pids: child ? [process.pid, child.pid] : [process.pid] })}\n`);
+  const writesView = typeof given === "object" && typeof given.request === "string";
   const answer = () => say(init(["StructuredOutput"]), {
     type: "result",
     subtype: "success",
     is_error: false,
-    structured_output: existsSync(join(folder, "answer.json"))
-      ? JSON.parse(readFileSync(join(folder, "answer.json"), "utf8"))
-      : { reply: 'Halden Rail closes first. <button data-act="choose:0">Press</button>' },
+    structured_output: writesView
+      ? JSON.parse(readFileSync(join(folder, "view.json"), "utf8"))
+      : existsSync(join(folder, "answer.json"))
+        ? JSON.parse(readFileSync(join(folder, "answer.json"), "utf8"))
+        : mode === "view"
+          ? { reply: "Its card shows the view.", view: "Answers by country." }
+          : { reply: 'Halden Rail closes first. <button data-act="choose:0">Press</button>', view: "" },
   });
   if (hang) {
     if (mode === "unsafe") say(init(["Bash"]));

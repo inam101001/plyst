@@ -10,6 +10,7 @@ import { openProfile } from "./profile-ipc.ts";
 import { localDataHome } from "./folders.ts";
 import { readSettings } from "./shared/settings.ts";
 import { openTray } from "./tray.ts";
+import { openViews } from "./views-ipc.ts";
 import { openWriting } from "./writing-ipc.ts";
 import { openWork } from "./work-ipc.ts";
 
@@ -104,7 +105,8 @@ if (app.requestSingleInstanceLock()) {
     openPeople({ store: opened.store, settings: opened.settings, windows, ai, profile });
     const search = openSearch(windows, opened.store);
     const jobs = openApplications({ store: opened.store, settings: opened.settings, windows, show: showWindow, sent: opened.backUp });
-    const work = openWork({ store: opened.store, settings: opened.settings, windows, ai, search: search.state });
+    const view = openViews({ store: opened.store, settings: opened.settings, windows });
+    const work = openWork({ store: opened.store, settings: opened.settings, windows, ai, search: search.state, view });
     openWindow();
     tray = openTray(() => said(opened.settings()).t, showWindow);
     opened.tidy();
