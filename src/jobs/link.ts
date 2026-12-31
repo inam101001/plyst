@@ -1,7 +1,7 @@
 // A link the person pasted. plyst reads it once, unless it leads to a board it never reads.
 import { BlockedError, isBlocked, type Net } from "./net.ts";
 import { detect, FeedError, system } from "./systems.ts";
-import { text } from "./xml.ts";
+import { text, withLines } from "./xml.ts";
 
 export type Pasted = {
   url: string;
@@ -66,7 +66,7 @@ export function description(page: string): string | null {
   for (const part of [job?.description, job?.responsibilities, job?.qualifications, job?.skills, job?.experienceRequirements]) {
     if (typeof part !== "string") continue;
     // Some pages write the HTML itself as entities.
-    const html = part.includes("<") ? part : text(part);
+    const html = withLines(part.includes("<") ? part : text(part));
     if (!words.includes(html)) words += words ? `<br>${html}` : html;
   }
   return words || null;

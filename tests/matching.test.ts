@@ -171,6 +171,35 @@ test("an ordinary job whose title only looks like a student, training or leading
     ["lead", "lead", "training", "training", "training", "student", "student"]);
 });
 
+// The ask to read the ads right that were still read wrongly, with titles as the job file brings them.
+test("a student job, a training or an ad without an opening is told by its title, however the employer writes it", () => {
+  const titles: Record<string, string[]> = {
+    pool: [
+      "Build Your Own Role – m/f/d", "Choose Your Own Position", "Name your job (W/M/D)", "DON'T SEE A ROLE THAT FITS? APPLY ANYWAY.",
+      "Kein passender Job dabei? Wir freuen uns trotzdem auf dich! (m/w/d)", "Initiativbewerber (m/w/d)", "Initativbewerbung", "Inititiativbewerbung",
+      "Initiative Application (m/f/x)", "Register your interest: Product & Engineering",
+    ],
+    student: [
+      "Saisonkraft Produktion / Studentenjob (m/w/d) - in Teilzeit (80-120h)", "Werkstudierende im Bereich Infrastruktur (m/w/d)", "Werkstudium im IT-Consulting (GN)",
+      "Werk\u00adstudent:in (w/m/d): Support für die Community", "Student (w/m/d) als Nachtwache", "Studierende (m/w/d) als pädagogische Ergänzungskraft", "Ferienjobber (m/w/d)",
+      "Event-Servicekraft (gn) – Nebenjob für Studierende",
+    ],
+    training: [
+      "Duales Bachelor-Studium Steuerberatung - Tax Compliance", "Duale*r Student*in Wirtschaftsinformatik (m/w/d)", "Student (m/w/d) im dualen Studium Fachrichtung Betriebswirtschaftslehre",
+      "Praxisintegrierter Studiengang Maschinenbau (g*)", "Praktika für Studierende", "Masterand / Masterstudent (m/w/d) im Bereich General Counsel",
+    ],
+    none: [
+      "Verkäufer/in (m/w/d) - Kassierer/in in Teilzeit/Aushilfe oder Werksstudenten in Aldenhoven", "Physiotherapeut (m/w/d) Vollzeit · Teilzeit · Werkstudent · Aushilfe",
+      "Social Media Manager (d/m/w) sachs.weiter - auch als Werkstudium möglich", "Nachhilfelehrer (m/w/d) Nebenjob ideal auch für Studenten und Rentner",
+      "Student Services Officer/Front Desk Officer", "Begleiter Schüler - und Behindertenbeförderung", "Reinigungskraft l Hotel & Ferienwohnungen",
+      "Referent*in Studierendenmarketing (w/m/d)", "Dual Study Conversion - HPE Networking Presales Consultant (f/m/d)", "Senior Consultant (m/f/d) – Corporate Strategic Initiatives",
+      "Produktionsmitarbeiter (m/w/d) im Flexpool Dischingen",
+    ],
+  };
+  assert.deepEqual(Object.fromEntries(Object.keys(titles).map((kind) => [kind, titles[kind]!.filter((title) => (kindOf(title) ?? "none") !== kind)])),
+    { pool: [], student: [], training: [], none: [] });
+});
+
 test("a leading role is not hidden when the person searches it, also under another name of their title", () => {
   const found = [ad("Teamleiter Lager (m/w/d)")];
   const hidden = (titles: string[]) => rows(found, { languages: [], years: 3 }, { ...germany, anyTitle: false, titles }).hidden;
@@ -178,11 +207,13 @@ test("a leading role is not hidden when the person searches it, also under anoth
   assert.deepEqual(rows(found, { languages: [], years: 3 }).hidden, { lead: 1 });
 });
 
+/** What an ad in Germany with these words says about German: the need and, for a must, the level. */
+function read(words: string): string {
+  const { need, level } = readAd("Account Manager", words, ["DE"]).languages.find((one) => one.code === "de")!;
+  return level ? `${need} ${level}` : need;
+}
+
 test("a comma sets another requirement apart, which does not decide about German", () => {
-  const read = (words: string) => {
-    const { need, level } = readAd("Account Manager", words, ["DE"]).languages[0]!;
-    return level ? `${need} ${level}` : need;
-  };
   const sentences: [string, string][] = [
     ["Good German, no prior experience necessary", "must 4"],
     ["Gute Deutschkenntnisse, Berufserfahrung nicht erforderlich", "must 4"],
@@ -220,6 +251,63 @@ test("a comma sets another requirement apart, which does not decide about German
     ["Fluent English (preferably C1) and German", "must 4"],
   ];
   assert.deepEqual(sentences.map(([words]) => [words, read(words)]), sentences);
+});
+
+// The ask to read the ads right that were still read wrongly: the first two are the ads it names.
+test("the language of the application, the other of two languages and the next sentence are told from what the job needs", () => {
+  const sentences: [string, string][] = [
+    ["Please apply with your CV in English or German. A cover letter is optional, and you may answer application questions in either language.", "unclear"],
+    ["Languages: Fluent in English or German (with working proficiency in the other)", "must 4"],
+    ["Fluent in English or German, with basic knowledge of the other", "must 2"],
+    ["Fluent in English or German, the other is a plus", "not-needed"],
+    ["You speak fluent German and can send your CV in English", "must 4"],
+    ["Fluent German. English is a plus.", "must 4"],
+    ["German is a plus. Fluent English is required.", "not-needed"],
+    ["Fluent in English or French and German", "must 4"],
+    ["Fluent in English and German (Chinese is a plus)", "must 4"],
+    ["Verhandlungssichere Deutschkenntnisse (Englisch ist ein Plus)", "must 5"],
+    ["Bewerbungen ohne Deutschkenntnisse auf C1-Niveau können leider nicht berücksichtigt werden.", "must 5"],
+    ["Coordinate the transfer of technical knowledge into our German manufacturing facilities", "unclear"],
+  ];
+  assert.deepEqual(sentences.map(([words]) => [words, read(words)]), sentences);
+});
+
+test("the level is the one the ad names for German, and the lower one of two", () => {
+  const sentences: [string, string][] = [
+    ["Deutschkenntnisse mind. C1 und gutes Englisch", "must 5"],
+    ["Fluent German C1/C2", "must 5"],
+    ["Native or fluent German, written and spoken", "must 4"],
+    ["Gute Deutschkenntnisse (mindestens B1-Niveau bei Nichtmuttersprachlern)", "must 3"],
+    ["Sehr gute Deutschkenntnisse sowie idealerweise Englisch-Grundkenntnisse", "must 4"],
+    ["Du sprichst fließend und verhandlungssicher Englisch (C1) und sprichst sicher Deutsch (B2)", "must 4"],
+    ["Du schreibst sicher auf Deutsch. Zudem sprichst du Deutsch auf C2-Niveau", "must 6"],
+    ["Working-level German minimum. If German is your native language, strong English is sufficient.", "must 4"],
+  ];
+  assert.deepEqual(sentences.map(([words]) => [words, read(words)]), sentences);
+});
+
+// The ask to read the ads right that were still read wrongly: the daily job file gives many ads as plain lines, with or without marks for the points.
+test("each point of a list is read by itself, and as a wish under a heading that says so", () => {
+  const lists: [string, string][] = [
+    ["Dein Profil\nErfahrung mit SAP ist von Vorteil\nFließende Deutschkenntnisse (mindestens C1)\nGrundkenntnisse in Python", "must 5"],
+    ["Dein Profil\nAbgeschlossene Ausbildung\nGute Deutschkenntnisse\nStaplerschein von Vorteil", "must 4"],
+    ["Your profile\n• Fluent English\nNice to have:\n• Experience with Terraform, Kubernetes and the monitoring of services that run in more than one region\n• Interest in open source, and time spent on a project that other people use\n• German at B2 level or higher", "not-needed"],
+    ["Your profile\n• Fluent English\nFurther beneficial skills\n• Prior knowledge of freshwater science\n• German communication skills", "not-needed"],
+    ["Von Vorteil:\nAWS\nWas du brauchst:\nDeutsch auf C1-Niveau", "must 5"],
+    ["Nice to have\n• Terraform\nWhat you need\n• Fluent German", "must 4"],
+    ["Calm under pressure\nGerman and\nEnglish at least C1 level", "must 4"],
+  ];
+  assert.deepEqual(lists.map(([words]) => [words, read(plainText(words))]), lists);
+});
+
+test("an ad of filler text only, as Personio puts on new employers' pages, is hidden as without a real opening", () => {
+  const latin = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore.";
+  const found = [
+    ad("SEO Marketing Manager", { words: `Your mission\n${latin}\n• ${latin}\nYour profile\n${latin}` }),
+    ad("Marketing Manager", { words: `Your mission\nYou plan our campaigns and speak fluent English.\nYour benefits\n${latin}` }),
+  ];
+  const { jobs, hidden } = rows(found, speaking(2));
+  assert.deepEqual([jobs.map((job) => job.title), hidden], [["Marketing Manager"], { pool: 1 }]);
 });
 
 test("an ad in English and French that never mentions German does not say German is a must", () => {

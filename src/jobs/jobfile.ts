@@ -63,6 +63,14 @@ export type Findings = {
   words(hits: Hit[]): Promise<Map<string, string>>;
 };
 
+/** The file holds an ad's words as Markdown, with one line for each paragraph and point. */
+const unmarked = (words: string) =>
+  words
+    .replace(/^[ \t]*(?:[*+-][ \t]+|#{1,6}[ \t]+)/gm, (mark) => (mark.includes("#") ? "" : "• "))
+    .replace(/!?\[([^\]\n]*)\]\([^)\n]*\)/g, "$1")
+    .replace(/\*\*|__/g, "")
+    .replace(/\\([\\`*_{}[\]()#+\-.!&<>|~])/g, "$1");
+
 const DAY = 24 * 60 * 60_000;
 const OLD = 3 * DAY;
 const AT_ONCE = 8;
@@ -192,7 +200,7 @@ export class JobFile {
             })) as { description?: unknown }[];
             for (const hit of here) {
               const text = rows[hit.row - first]?.description;
-              if (typeof text === "string" && text) found.set(hit.url, text);
+              if (typeof text === "string" && text) found.set(hit.url, unmarked(text));
             }
           } catch {
             // Words that cannot be had now are asked for again by the next search.
