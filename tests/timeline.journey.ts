@@ -616,3 +616,135 @@ test("no word is cut or covered on any page at 1440, 1012, 600 or 480 pixels, li
   }
   assert.deepEqual(bad, []);
 });
+
+const say = (key: keyof typeof en, values: Record<string, string> = {}) =>
+  (en[key] as string).replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
+const action = (page: Page, prefix: string) => page.locator(`[data-act^="${prefix}"]`).first().click();
+/** Both widths the people pages have to fit: the usual one and the narrowest the window takes. */
+async function fits(app: ElectronApplication, page: Page, name: string): Promise<void> {
+  for (const width of [1184, 480]) {
+    await resize(app, page, width);
+    assert.deepEqual(await faults(page), [], `${name} at ${width}`);
+    await shot(page, `${name}-${width}`);
+  }
+  await resize(app, page, 1184);
+}
+
+// Intent, from the ask: "A person sees who could introduce them, who they are talking to and who
+// needs a reminder", "Send opens the person's own mail program with the text; plyst sends nothing
+// itself", "one reminder after 10 days, then it stops" and "works without an AI, apart from the
+// drafts". The privacy words are check 6: "the privacy text says what is kept and why".
+test("People shows who can help and who is owed a message, and a message leaves through the mail program", async () => {
+  const { app, page } = await opened(holding([
+    { kind: "job", fields: { company: "Halden Logistics", title: "Operations analyst", added: day(-6), colour: 0 } },
+    { kind: "contact", fields: { name: "Tom Baker", company: "Kranich Versand", reach: "tom@example.com", asks: { "": { kind: "reference", on: day(-11) } } } },
+  ]));
+  const target = join(mkdtempSync(join(tmpdir(), "plyst-export-")), "all.json");
+  folders.push(join(target, ".."));
+  try {
+    await app.evaluate(({ shell, dialog }, path) => {
+      const urls: string[] = ((globalThis as { urls?: string[] }).urls = []);
+      shell.openExternal = async (url) => void urls.push(url);
+      dialog.showSaveDialog = async () => ({ canceled: false, filePath: path });
+    }, target);
+    await press(page, "people");
+    await page.getByText(say("people.privacyKept")).waitFor();
+    await page.getByText(say("people.privacyWhy")).waitFor();
+
+    await page.getByLabel(en["job.contactName"], { exact: true }).fill("Priya Nair");
+    await page.getByLabel(en["people.company"], { exact: true }).fill("Halden Logistics");
+    await page.getByLabel(en["job.contactReach"], { exact: true }).fill("priya@example.com");
+    await page.getByRole("button", { name: en["add.save"] }).click();
+    await page.getByText(say("people.why.works", { company: "Halden Logistics", title: "Operations analyst" })).waitFor();
+    await fits(app, page, "people");
+
+    await press(page, "today");
+    await openJob(page, "Halden Logistics");
+    const could = page.getByRole("heading", { name: en["people.couldIntroduce"] });
+    await could.scrollIntoViewIfNeeded();
+    await fits(app, page, "job-people");
+    await action(page, "h:about:");
+    await page.getByRole("heading", { level: 1, name: "Priya Nair" }).waitFor();
+    await page.getByLabel(en["people.subject"], { exact: true }).fill("An introduction?");
+    await page.getByLabel(en["people.text"], { exact: true }).fill("Hello Priya,\nwould you introduce me?");
+    // The count comes with the save, which draws the page again under the cursor.
+    await page.getByText("6 words").waitFor();
+    // Once drawn again, the label's own words run into what the box holds, so it is found by what it does.
+    await page.locator('[data-act="h:text"]').press("Control+End");
+    await page.keyboard.type(" Thanks");
+    await page.getByText("7 words").waitFor();
+    for (let i = 0; i < 7; i++) await page.keyboard.press("Backspace");
+    await page.getByText("6 words").waitFor();
+    await fits(app, page, "person");
+    await press(page, "h:mail");
+    const urls = () => app.evaluate(() => (globalThis as { urls?: string[] }).urls);
+    await page.getByRole("button", { name: en["people.sentIt"] }).click();
+    await page.getByRole("button", { name: en["people.replied"] }).waitFor();
+    assert.deepEqual(await urls(), ["mailto:priya@example.com?subject=An%20introduction%3F&body=Hello%20Priya%2C%0D%0Awould%20you%20introduce%20me%3F"]);
+
+    await press(page, "people");
+    await page.getByRole("button", { name: en["people.write"] }).click();
+    await page.getByRole("heading", { level: 1, name: "Tom Baker" }).waitFor();
+    assert.equal(await page.locator('[data-act="h:kind:reminder"]').getAttribute("aria-pressed"), "true");
+    await page.getByLabel(en["people.text"], { exact: true }).fill("Hello Tom, did you see my question?");
+    await press(page, "h:sent");
+    // Check 3, "a second reminder is never proposed": given once, the kind and the owed line are gone.
+    await page.locator('[data-act="h:kind:reminder"]').waitFor({ state: "detached" });
+    await press(page, "people");
+    await page.getByRole("heading", { name: en["people.help"] }).waitFor();
+    assert.equal(await page.getByRole("heading", { name: en["people.due"] }).count(), 0);
+
+    // Check 2, "deleting a person removes them from applications, drafts and exports".
+    await page.getByRole("button", { name: `${en["job.open"]}: Priya Nair` }).first().click();
+    await page.getByRole("button", { name: say("job.delete", { name: "Priya Nair" }) }).click();
+    await page.getByRole("heading", { level: 2, name: en["people.all"] }).waitFor();
+    assert.equal(await page.locator(".rows", { hasText: "Priya Nair" }).count(), 0);
+    await press(page, "today");
+    await openJob(page, "Halden Logistics");
+    // The Undo bar still names the person, so only the page's lists are read.
+    assert.equal(await page.locator(".rows", { hasText: "Priya Nair" }).count(), 0);
+    assert.equal(await page.getByRole("heading", { name: en["people.couldIntroduce"] }).count(), 0);
+    await press(page, "settings");
+    await press(page, "page-of:backups");
+    await page.getByRole("button", { name: en["data.export"] }).click();
+    await page.getByText(en["data.exported"]).waitFor();
+    const exported = readFileSync(target, "utf8");
+    assert.ok(exported.includes("Tom Baker"));
+    for (const gone of ["Priya", "introduce me"]) assert.ok(!exported.includes(gone), gone);
+  } finally {
+    await app.close();
+  }
+});
+
+// Intent, from the ask: "People come only from the person: typed in, from their LinkedIn export file,
+// or from an invitation."
+test("people are taken in from LinkedIn's connections file, only once each, and from a pasted invitation", async () => {
+  const picked = join(mkdtempSync(join(tmpdir(), "plyst-picked-")), "Connections.csv");
+  folders.push(join(picked, ".."));
+  writeFileSync(picked, "First Name,Last Name,URL,Email Address,Company,Position,Connected On\r\n"
+    + "Mira,Solberg,https://www.linkedin.com/in/mira-solberg,,Halden Logistics,Recruiter,12 Jan 2024\r\n"
+    + "Tom,Baker,https://www.linkedin.com/in/tom-baker,,,,02 Mar 2019\r\n");
+  const { app, page } = await opened(holding([{ kind: "job", fields: { company: "Halden Logistics", title: "Operations analyst", added: day(-6), colour: 0 } }]));
+  try {
+    await app.evaluate(({ dialog }, path) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] }); }, picked);
+    await press(page, "people");
+    await press(page, "h:linkedin");
+    await page.getByText("2 people added. 1 of them has no employer yet.").waitFor();
+    await press(page, "h:linkedin");
+    await page.getByText("0 people added.").waitFor();
+
+    await page.getByLabel(en["people.paste"]).fill("From: Priya Nair <priya@example.com>\nSee you on Friday.");
+    await press(page, "h:read-invitation");
+    await page.locator('[data-act="h:tick-0"]').waitFor();
+    await page.getByRole("combobox", { name: en["people.application"] }).selectOption({ label: "Halden Logistics, Operations analyst" });
+    await page.locator('[data-act="h:keep"]').scrollIntoViewIfNeeded();
+    await fits(app, page, "invitation");
+    await press(page, "h:keep");
+    await page.locator(".rows", { hasText: say("people.why.onIt", { company: "Halden Logistics" }) }).first().waitFor();
+    await press(page, "today");
+    await openJob(page, "Halden Logistics");
+    await page.getByText("Priya Nair").first().waitFor();
+  } finally {
+    await app.close();
+  }
+});

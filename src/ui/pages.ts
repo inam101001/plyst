@@ -7,7 +7,7 @@ import { button, esc, icon, named, own, type Draw } from "./html.ts";
 import type { Job } from "./model.ts";
 
 export type Pages = {
-  sheet: "today" | "search" | "find" | "add";
+  sheet: "today" | "search" | "find" | "add" | "people";
   /** The application whose page is open. */
   open: string | null;
   editing: boolean;
@@ -86,10 +86,10 @@ function dates(d: Draw, ui: Pages, job: Application): string {
 ${input(ui, "date-name", t("job.label"))}<p class="presses">${submit("date-add", t("job.addDate"), "outline")}</p></form></section>`;
 }
 
-function contacts(d: Draw, ui: Pages, job: Application): string {
+function contacts(d: Draw, ui: Pages, job: Application, others: string): string {
   const rows = job.contacts.map((c) =>
-    `<li><span><b>${own(c.name)}</b><span>${own(c.role)}</span><span>${own(c.reach)}</span></span>${remove(d, c.id, c.name)}</li>`).join("");
-  return `<section aria-labelledby="h-contacts"><h2 id="h-contacts">${esc(d.t("job.contacts"))}</h2><ul class="rows">${rows}</ul><form data-form="addContact" class="small">${input(ui, "contact-name", d.t("job.contactName"), "", "text", "required")}${input(ui, "contact-role", d.t("job.contactRole"))}${input(ui, "contact-reach", d.t("job.contactReach"))}<p class="presses">${submit("contact-add", d.t("job.addContact"), "outline")}</p></form></section>`;
+    `<li><span><b>${own(c.name)}</b><span>${own(c.role)}</span><span>${own(c.reach)}</span></span><span class="presses">${button(`h:about:${c.id}|${job.id}`, esc(d.t("people.write")), "text", `aria-label="${esc(`${d.t("people.write")}: ${c.name}`)}"`)}${remove(d, c.id, c.name)}</span></li>`).join("");
+  return `<section aria-labelledby="h-contacts"><h2 id="h-contacts">${esc(d.t("job.contacts"))}</h2><ul class="rows">${rows}</ul><form data-form="addContact" class="small">${input(ui, "contact-name", d.t("job.contactName"), "", "text", "required")}${input(ui, "contact-role", d.t("job.contactRole"))}${input(ui, "contact-reach", d.t("job.contactReach"))}<p class="presses">${submit("contact-add", d.t("job.addContact"), "outline")}</p></form>${others}</section>`;
 }
 
 function documents(d: Draw, job: Application): string {
@@ -114,7 +114,7 @@ function presses(d: Draw, ui: Pages, job: Application, line: Job): string {
   return `${undo}${main}${write}${aside}${act(job.sent ? "rejected" : "notForMe", job.sent ? "act.rejected" : "act.notForMe")}${trash}`;
 }
 
-export function jobPage(d: Draw, ui: Pages, job: Application, line: Job): string {
+export function jobPage(d: Draw, ui: Pages, job: Application, line: Job, introducers = ""): string {
   const { t } = d;
   measureAfresh();
   const g = layout(d.width, d.f.today(d.today));
@@ -127,5 +127,5 @@ export function jobPage(d: Draw, ui: Pages, job: Application, line: Job): string
     ? `<div class="adtext" tabindex="0" data-scroll="ad:${esc(job.id)}" dir="auto" role="group" aria-labelledby="h-ad">${esc(job.ad)}</div>`
     : `<p class="hint">${esc(t("job.noAd"))}</p>`;
   const notes = `<section aria-labelledby="h-notes"><h2 id="h-notes">${esc(t("job.notes"))}</h2><textarea data-act="notes:${esc(job.id)}" data-scroll="notes:${esc(job.id)}" rows="6" dir="auto" aria-labelledby="h-notes">${esc(ui.notes.get(job.id)?.text ?? job.notes)}</textarea></section>`;
-  return `<div class="scroll" data-scroll="job:${esc(job.id)}">${head}${own_line}<div class="acts">${presses(d, ui, job, line)}</div><div class="parts"><div><section aria-labelledby="h-ad"><h2 id="h-ad">${esc(t("job.ad"))}</h2>${ad}</section>${notes}</div><div>${dates(d, ui, job)}${documents(d, job)}${contacts(d, ui, job)}</div></div></div>`;
+  return `<div class="scroll" data-scroll="job:${esc(job.id)}">${head}${own_line}<div class="acts">${presses(d, ui, job, line)}</div><div class="parts"><div><section aria-labelledby="h-ad"><h2 id="h-ad">${esc(t("job.ad"))}</h2>${ad}</section>${notes}</div><div>${dates(d, ui, job)}${documents(d, job)}${contacts(d, ui, job, introducers)}</div></div></div>`;
 }

@@ -71,3 +71,40 @@ export function linkedinFacts(bytes: Buffer): Found[] {
   if (!read) throw new Error("Not a LinkedIn export");
   return found;
 }
+
+export type Connection = { name: string; company: string; role: string; reach: string; link: string; connected: string };
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+/** "12 Jan 2024", as the file writes a day, or "" for anything else. */
+function dayOf(value: string): string {
+  const [, day, name, year] = /^(\d{1,2}) (\p{L}{3}) (\d{4})$/u.exec(value.trim()) ?? [];
+  const month = MONTHS.indexOf(name?.toLowerCase() ?? "") + 1;
+  return month ? `${year}-${String(month).padStart(2, "0")}-${day!.padStart(2, "0")}` : "";
+}
+
+/**
+ * The connections of an export, from the ZIP or the CSV file alone. Since 20 December 2026 LinkedIn
+ * leaves out the email, employer and title; an older file still holds them. Throws without the list.
+ */
+export function linkedinPeople(bytes: Buffer, alone = false): Connection[] {
+  let body: string;
+  if (alone) body = bytes.toString("utf8");
+  else {
+    const files = unzip(bytes);
+    const name = [...files.keys()].find((file) => file === "Connections.csv" || file.endsWith("/Connections.csv"));
+    if (!name) throw new Error("No connections in this export");
+    body = files.get(name)!().toString("utf8");
+  }
+  // Notes to the reader stand above the column names.
+  const head = body.search(/^\uFEFF?"?First Name"?,/m);
+  if (head < 0) throw new Error("No connections in this file");
+  return csv(body.slice(head)).map((row) => ({
+    name: [row["First Name"], row["Last Name"]].map((part) => part?.trim()).filter(Boolean).join(" "),
+    company: row.Company?.trim() ?? "",
+    role: row.Position?.trim() ?? "",
+    reach: row["Email Address"]?.trim() ?? "",
+    link: row.URL?.trim() ?? "",
+    connected: dayOf(row["Connected On"] ?? ""),
+  })).filter((one) => one.name);
+}

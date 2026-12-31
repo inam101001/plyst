@@ -21,6 +21,8 @@ import { atDesk, recordView, rulesPage, talkView, type Desk } from "./desk.ts";
 import { backupsScreen } from "./backups.ts";
 import { formFields, formPage, jobPage, type Pages, results, searchPage } from "./pages.ts";
 import { findScreen } from "./find.ts";
+import { peopleScreen, type PeopleCall } from "./people.ts";
+import { people as peopleIn } from "../shared/people.ts";
 import { profileScreen, type ProfileCall } from "./profile.ts";
 import { missing } from "../shared/search.ts";
 import type { SearchAnswer } from "../jobs/ipc.ts";
@@ -45,6 +47,7 @@ declare global {
       find(action: string, value?: string, most?: number): Promise<SearchAnswer>;
       profile: ProfileCall;
       writing: WritingCall;
+      people: PeopleCall;
       work(action: string, value?: Record<string, string>): Promise<WorkReply>;
       onWork(listener: (state: WorkState) => void): void;
       onSearch(listener: (state: SearchState) => void): void;
@@ -144,7 +147,8 @@ async function ask(action: string, value?: Record<string, string>): Promise<bool
   }
   // A look is also what a helper's news asks for.
   if (!same) (action === "view" ? drawUnasked : render)();
-  if (reply.show) ACTIONS.job!(reply.show);
+  if (reply.show === "people") ACTIONS.people!("");
+  else if (reply.show) ACTIONS.job!(reply.show);
   return !reply.error;
 }
 
@@ -179,6 +183,7 @@ async function saveNotes(): Promise<void> {
 /** Leaves the page the dashboard shows for another. */
 function turnTo(next: Partial<Pages>): void {
   void saveNotes();
+  if (pages.sheet === "people") peopleView.leave();
   Object.assign(pages, { sheet: "today", open: null, editing: false, writing: false, fields: {} }, next);
   page = null;
   view = "dash";
@@ -292,6 +297,12 @@ function render(): void {
     ai.at = drawn.cards.indexOf(front);
   }
   const d: Draw = { t, f, model: drawn, today: now, width: document.body.clientWidth };
+  const writer = setup.main();
+  peopleView.give({
+    entries, jobs, facts: profile.state.view?.facts ?? [],
+    ai: writer && model.ai ? { id: writer, name: model.ai.name } : null,
+    troubleText: (of, trouble) => troubleText(t, of, trouble),
+  }, d, tag);
   const step = profile.state.view?.step ?? "done";
   // The first start takes the whole window until it is finished, whatever step plyst was closed at.
   const choosing = step !== "done" && !page;
@@ -313,7 +324,7 @@ function render(): void {
   const reading = focused?.dataset.scroll;
   const scrolled = new Map([...document.querySelectorAll<HTMLElement>("[data-scroll]")].map((e) => [e.dataset.scroll, e.scrollTop]));
 
-  const bar = page || choosing ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d, job ? "job" : pages.sheet);
+  const bar = page || choosing ? "" : view === "ai" ? aiBar(d, ai) : dashboardBar(d, job ? "job" : pages.sheet, peopleView.owed());
   const gear = button("settings", icon("gear"), "round gear", `${named(d.t("top.settings"))} ${page ? 'aria-current="page"' : ""}`);
   const trying = look.trial && !page
     ? `<div class="trying" role="status"><span>${esc(d.t("look.trying"))}</span>${button("undo", esc(d.t("look.undo")), "outline")}${button("keep", esc(d.t("look.keep")), "fill")}</div>`
@@ -326,9 +337,10 @@ function render(): void {
     : view === "ai" ? aiView(d, ai, over(d))
       : job && pages.editing ? formPage(d, pages, job)
         : job && pages.writing ? writing.page(d, setup.paused())
-        : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!)
+        : job ? jobPage(d, pages, job, drawn.jobs.find((one) => one.id === job.id)!, peopleView.onJob(d, job))
           : pages.sheet === "search" ? searchPage(d, pages, jobs)
             : pages.sheet === "add" ? formPage(d, pages, undefined)
+              : pages.sheet === "people" ? peopleView.draw(d)
               : pages.sheet === "find" ? `<div class="scroll" data-scroll="find"><div data-find></div></div>`
               : dashboard(d, ai.job, pages.fields["start-link"]);
   const failed = problem
@@ -479,6 +491,10 @@ const writing = writingScreen(async (action, value) => {
   const fact = reply.profile?.facts.filter((one) => one.type === type && plain(one.text) === plain(text)).at(-1);
   return { fact, error: reply.error ?? null };
 }, drawUnasked);
+const peopleView = peopleScreen(window.plystHost.people, () => ask("view"), drawUnasked, () => {
+  turnTo({ sheet: "people" });
+  focusOn('.jhead [data-act="people"]');
+});
 /** The last step is done: the search starts where the choice is complete. */
 async function finish(): Promise<void> {
   const ready = searchReady();
@@ -656,6 +672,11 @@ const ACTIONS: Record<string, (argument: string) => void> = {
   today: () => { turnTo({}); focusOn(".ln.on .nm"); },
   search: () => { turnTo({ sheet: "search" }); focusOn('[data-act="query"]'); },
   "find-jobs": () => turnTo({ sheet: "find" }),
+  people: () => {
+    peopleView.list();
+    turnTo({ sheet: "people" });
+  },
+  h: (argument) => peopleView.act(argument),
   add: () => { turnTo({ sheet: "add" }); focusOn('[data-act="f:company"]'); },
   "form-cancel": () => { if (pages.editing) turnTo({ open: pages.open }); else turnTo({}); },
   job: (id) => { ai.job = id; turnTo({ open: id }); focusOn('.jhead [data-act="today"]'); },
@@ -689,7 +710,7 @@ const ACTIONS: Record<string, (argument: string) => void> = {
       ...job.contacts.map((contact) => ({ id: contact.id, name: contact.name })),
       ...job.documents.map((document) => ({ id: document.id, name: document.name })),
       ...job.dates.map((date) => ({ id: date.id, name: date.name || date.day })),
-    ]).find((one) => one.id === id);
+    ]).concat(peopleIn(entries)).find((one) => one.id === id);
     if (!found) return;
     void saveNotes().then(async () => {
       if (!(await ask("bin", { id }))) return;
@@ -799,6 +820,12 @@ document.addEventListener("input", (event) => {
   if (act.startsWith("w:")) {
     // A list or a tick is taken once, when it has changed.
     if (!input.matches("select, input[type=checkbox]")) writing.input(act.slice(2), input.value);
+  } else if (act.startsWith("h:")) {
+    if (!input.matches("select, input[type=checkbox]") && peopleView.input(act.slice(2), input.value)) {
+      // Only the list is drawn again, so that the box being typed into stays as it is.
+      const t = words(language(), formats(language(), host.locale).number);
+      document.querySelector("[data-everyone]")!.innerHTML = peopleView.everyone({ t, f: formats(language(), host.locale), model: drawn, today: today(), width: document.body.clientWidth });
+    }
   } else if (act.startsWith("f:")) pages.fields[act.slice(2)] = input.value;
   else if (act === "query") {
     pages.query = input.value;
@@ -840,6 +867,7 @@ document.addEventListener("change", (event) => {
   if (input.dataset.act?.startsWith("dial:")) render();
   const list = event.target;
   if (input.dataset.act?.startsWith("w:")) writing.change(input.dataset.act.slice(2), input);
+  if (input.dataset.act?.startsWith("h:") && input.matches("select, input[type=checkbox]")) peopleView.change(input.dataset.act.slice(2), input.value, input.checked);
   if (list instanceof HTMLSelectElement && list.dataset.act?.startsWith("p:")) profile.change(list.dataset.act.slice(2), list);
   if (input.dataset.act?.startsWith("notes:")) void saveNotes();
 });
@@ -854,6 +882,7 @@ document.addEventListener("submit", (event) => {
   };
   if (form.dataset.form?.startsWith("p:")) return profile.submit(form.dataset.form.slice(2));
   if (form.dataset.form === "w:reply") return writing.submit();
+  if (form.dataset.form?.startsWith("h:")) return peopleView.submit(form.dataset.form.slice(2));
   switch (form.dataset.form) {
     case "start":
       turnTo({ sheet: "add", fields: { link: values["start-link"]! } });
@@ -1102,8 +1131,14 @@ function markFound(): void {
   ranges[0]!.startContainer.parentElement!.scrollIntoView({ block: "nearest" });
 }
 
-window.plystHost.onShowJob((id) => { if (jobs.some((job) => job.id === id)) ACTIONS.job!(id); });
-addEventListener("pagehide", () => void saveNotes());
+window.plystHost.onShowJob((id) => {
+  if (id === "people") ACTIONS.people!("");
+  else if (jobs.some((job) => job.id === id)) ACTIONS.job!(id);
+});
+addEventListener("pagehide", () => {
+  void saveNotes();
+  peopleView.leave();
+});
 
 // Read before the first drawing, so a first start never flashes the dashboard.
 await setup.reread();

@@ -1,6 +1,6 @@
 // A scripted program in Claude Code's place for the journeys, answering the way the real one prints and,
 // for a job, speaking to the Agent SDK over its input and output. `mode.txt` in its folder says what a
-// job does: "answer", answer and report the plan further "spent", answer once a file `go` is there ("held"),
+// job does: "answer", write a short "message" or one with a claim of its own ("invented"), answer and report the plan further "spent", answer once a file `go` is there ("held"),
 // "refuse" the account, meet the plan's "limit", end as "offline", "hang" until it is ended, or start with
 // an "unsafe" tool of its own and hang. It answers with `answer.json` where that is there, and else with a reply
 // for the AI view. Every job is written to `jobs.jsonl` with the ids of its processes. Who is
@@ -35,6 +35,25 @@ function job(input: string): void {
   if (hang) {
     if (mode === "unsafe") say(init(["Bash"]));
     setInterval(() => {}, 1000);
+  } else if (mode === "message" || mode === "invented") {
+    // A short message that cites the person's first job, and in "invented" also claims what no fact holds.
+    const given = JSON.parse(input) as { contact: { name: string }; facts: { id: string; type: string; title?: string; organisation?: string }[] };
+    const held = given.facts.find((fact) => fact.type === "job")!;
+    say(init(["StructuredOutput"]), {
+      type: "result",
+      subtype: "success",
+      is_error: false,
+      structured_output: {
+        subject: "An introduction?",
+        greeting: `Hello ${given.contact.name},`,
+        sentences: [
+          { text: `I was ${held.title} at ${held.organisation}.`, facts: [held.id], claims: [{ words: held.title, fact: held.id }] },
+          ...(mode === "invented" ? [{ text: "I led a team there.", facts: [], claims: [{ words: "led a team", fact: "" }] }] : []),
+          { text: "Could you introduce me?", facts: [], claims: [] },
+        ],
+        closing: "Thank you!",
+      },
+    });
   } else if (mode === "offline") process.stderr.write("getaddrinfo ENOTFOUND api.anthropic.com\n", () => process.exit(1));
   else if (mode === "held") {
     const wait = setInterval(() => {

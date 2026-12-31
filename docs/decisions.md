@@ -131,6 +131,17 @@ These pages can be read as not allowing what plyst does with a person's subscrip
 - One search looks through roles, ads, notes, contacts, document names and dates. It does not read inside documents.
 - "Export everything" writes one JSON file with every application and its parts. It is not locked.
 
+## People who can help
+
+- plyst holds only the people the person brings: typed in, read from LinkedIn's connections file, or picked from an invitation (a calendar file, a mail file or its pasted text). Nothing about anyone is looked up on the web.
+- Since 20 December 2026 LinkedIn's export holds no employer, title or email address of a connection ([LinkedIn's help page](https://www.linkedin.com/help/learning/answer/50191)). plyst reads what a file holds, older files included.
+- Each suggestion names its reason: the person works where you applied, is on your application, worked where you did, or connected with you while you worked there.
+- A contact added on an application is a person here too. A person can be on several applications and stays when one is deleted. Deleting a person removes them from all of them, with their messages.
+- A thank-you is owed the next working day, Monday to Friday, after an interview or an answer. A request with no answer gets one reminder after 10 days, and never a second. plyst takes a message as sent only when the person says so.
+- A message is for an introduction, thanks, a reminder or a reference, in the language of the job's ad. It opens in the person's own mail program; plyst sends nothing.
+- With an AI, a draft has under 90 words and the request holds the person's profile and that one contact. A draft that states a claim or a number the profile does not hold is refused. The check cannot tell whether a sentence says more than its facts in other words, so the person reads it first. What the person types is not checked.
+- Without an AI everything here works, and the person types the message.
+
 ## The window
 
 - Two views, one switch at the top left, also Ctrl+Tab. One view shows at a time.
@@ -151,7 +162,6 @@ These pages can be read as not allowing what plyst does with a person's subscrip
 - Of a CV, plyst reads the first 30 pages of a PDF and the first 60,000 characters of any file, and says so when it left something out. The person can stop the reading, which keeps nothing. A scanned page and an old Word file (.doc) are not read; plyst says what to do instead.
 - People can ask for small extra views. They run closed off: a copy of job names, places and pay, no CV, letter, mail or contact, and no internet.
 - People can connect mail and a calendar. plyst never sends or deletes a mail on its own.
-- "People who can help" holds only contacts the person adds. They stay on the person's computer.
 
 ## Languages
 
@@ -187,6 +197,7 @@ A release is published only after the project's owner approves it.
 - A night search on a real plan with any of the four AIs.
 - A CV and letter written by ChatGPT or Grok, and writing with any real AI in plyst's own window. Claude and Google wrote 20 each outside it.
 - Devanagari, Arabic and Japanese CVs printed on a Mac.
+- A message to a contact written by a real AI, a real LinkedIn connections file, and opening a message in a real mail program.
 - How many employer forms plyst can fill in.
 - Starting, reminders, updates and the night search on a Mac installed without Apple's programme.
 - A real OneDrive, iCloud or Google Drive backup folder. The checks use a plain folder.
