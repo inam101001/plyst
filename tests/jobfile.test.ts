@@ -107,8 +107,11 @@ test("an ad's words come from the employer's feed, its page, or the file where t
   assert.equal(german(first.cache, /m\/f\/d/), "not-needed");
   assert.equal(german(first.cache, /^Data Analyst \(m\/w\/d\)/), "must");
   assert.ok(titled(first.cache, /Datenqualität/).reading);
-  // Cornerstone's pages are never asked, so these words are the file's too.
-  assert.ok(titled(first.cache, /Kreditoren/).reading);
+  // Cornerstone's pages are never asked, so these words are the file's too. They keep their lines, by which
+  // the rules tell one requirement from the next, and lose the file's Markdown marks.
+  const kept = (title: RegExp) => first.cache.get(`words/${titled(first.cache, title).url}`);
+  assert.equal(kept(/Kreditoren/), "Zur Verstärkung an unserem Standort Pforzheim-Birkenfeld suchen wir zum nächstmöglichen Eintrittszeitpunkt einen\nKreditorenbuchhalter (m/w/d)\nin Teilzeit (ca. 20-30 Stunden/Woche)");
+  assert.equal(kept(/^Data Analyst \(m\/w\/d\)/), "• Du verfügst über sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift.");
   assert.deepEqual(report.ads, { read: 4, total: 4 });
 });
 

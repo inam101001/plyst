@@ -40,7 +40,7 @@ export function judge(job: Job, person: Person, choice: Choice): Judged {
   // The row shows what stands most in the person's way.
   const asks = reading.languages.find(lacks) ?? reading.languages.find((one) => one.need === "must") ?? reading.languages[0];
 
-  const kind = kindOf(job.title);
+  const kind = reading.filler ? "pool" : kindOf(job.title);
   const few = person.years !== undefined && person.years < LEADING_YEARS;
   let hidden: Hidden | null = kind !== null && !kindsSought(choice).has(kind) && (kind !== "lead" || few) ? kind : null;
   // Without given languages nothing is hidden for one.

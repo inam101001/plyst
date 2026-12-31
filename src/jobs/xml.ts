@@ -16,10 +16,13 @@ export const all = (xml: string, name: string): string[] =>
 
 export const first = (xml: string, name: string): string => text(all(xml, name)[0] ?? "");
 
-/** The words of an ad given as HTML, with its paragraphs and list items on lines of their own. */
-export const plainText = (html: string) =>
+/** Words given as plain text and not as HTML keep their own line breaks, which HTML would drop. */
+export const withLines = (words: string) => (/<(?:br|p|div|li|[uo]l|h[1-6]|tr)\b/i.test(words) ? words : words.replace(/\r?\n/g, "<br>"));
+
+/** The words of an ad, with its paragraphs and list items on lines of their own. */
+export const plainText = (words: string) =>
   text(
-    html
+    withLines(words)
       .replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, "")
       .replace(/\s+/g, " ")
       .replace(/<li\b[^>]*>/gi, "\n• ")
