@@ -142,7 +142,7 @@ export function talkView(d: Draw, desk: Desk, job: string, typed: string): strin
   const reply = job
     ? `<div class="add"><input data-act="add" data-job="${esc(job)}" maxlength="4000" aria-label="${esc(d.t("chat.write"))}" placeholder="${esc(d.t("chat.write"))}" value="${esc(typed)}"></div>`
     : "";
-  return `<article class="card talk" aria-label="${esc(d.t("chat.title"))}">${head(d, d.t("chat.title"), name, "chat:close")}<div class="body" data-scroll="talk:${esc(job)}" tabindex="0" role="group" aria-label="${esc(d.t("chat.title"))}">${body}</div>${reply}</article>`;
+  return `<article class="card talk" data-scroll="whole:talk:${esc(job)}" aria-label="${esc(d.t("chat.title"))}">${head(d, d.t("chat.title"), name, "chat:close")}<div class="body" data-scroll="talk:${esc(job)}" tabindex="0" role="group" aria-label="${esc(d.t("chat.title"))}">${body}</div>${reply}</article>`;
 }
 
 /** A helper's record: what it did, what it may do, and the two ways to steer it. */
@@ -161,7 +161,7 @@ export function recordView(d: Draw, desk: Desk, helper: Helper, name: string, st
     ? `<div class="add"><input data-act="correct" maxlength="4000" aria-label="${esc(d.t("record.correct"))}" placeholder="${esc(d.t("record.correct"))}" value="${esc(typed)}"></div>`
     : "";
   const steer = field + (work?.running ? stop("work:stop") : helper.id === "search" && desk.search.running ? stop("stop-search:") : "");
-  return `<article class="card record" aria-label="${esc(name)}">${head(d, d.t("record.title"), name, "helper:close")}<p class="state">${esc(state)}</p><div class="body" data-scroll="record:${helper.id}" tabindex="0" role="group" aria-label="${esc(name)}">${steps}<p>${esc(d.t("record.may", { what: d.t(`record.may.${helper.id}`) }))}</p><p>${esc(d.t("record.mayNot"))}</p></div>${steer}</article>`;
+  return `<article class="card record" data-scroll="whole:record:${helper.id}" aria-label="${esc(name)}">${head(d, d.t("record.title"), name, "helper:close")}<p class="state">${esc(state)}</p><div class="body" data-scroll="record:${helper.id}" tabindex="0" role="group" aria-label="${esc(name)}">${steps}<p>${esc(d.t("record.may", { what: d.t(`record.may.${helper.id}`) }))}</p><p>${esc(d.t("record.mayNot"))}</p></div>${steer}</article>`;
 }
 
 /** The job search's steps, each with its time: when it started, and how far it has come. */

@@ -182,6 +182,30 @@ test("a long employer name is shown whole on the card, in the lists and over its
     assert.deepEqual(await faults(page), [], "All jobs, 480 wide");
     await shot(page, "ai-view-long-name-all-jobs");
     await press(page, "alljobs");
+    // The card holds more than a low window shows, so it has to scroll and keep its buttons inside it.
+    await say(page, "Which should I do first?");
+    await page.locator(".turn .reply").waitFor();
+    await page.locator('.card [data-act^="putting:"]').click();
+    await press(page, "find");
+    for (const width of [1184, 1012, 480]) {
+      await resize(app, page, width);
+      assert.deepEqual(await page.locator(".card :is(button, input)").evaluateAll((all) => all.filter((control) => {
+        control.scrollIntoView({ block: "nearest" });
+        const box = control.getBoundingClientRect();
+        const card = control.closest(".card")!.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        return box.top < card.top - 1 || box.bottom > card.bottom + 1 || !control.contains(hit);
+      }).map((control) => control.getAttribute("data-act"))), [], `out of reach with Set aside and search open, ${width} wide`);
+      assert.deepEqual(await faults(page), [], `Set aside and search open, ${width} wide`);
+    }
+    // Where the card was scrolled to stays over a redraw, here the one a new size brings.
+    const card = page.locator(".card");
+    const scrolled = await card.evaluate((e) => (e.scrollTop = e.scrollHeight, e.dataset.drawn = "once", e.scrollTop));
+    assert.ok(scrolled > 0, "the card does not scroll");
+    await resize(app, page, 481);
+    assert.equal(await card.getAttribute("data-drawn"), null);
+    assert.ok(await card.evaluate((e) => e.scrollTop) > 0, "a redraw put the card back to its top");
+    await shot(page, "ai-view-long-name-set-aside");
     await page.locator(".card .actions button", { hasText: en["act.notForMe"] }).click();
     const never = page.locator('.answered [data-act="never"]');
     await never.waitFor();
