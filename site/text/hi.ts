@@ -97,12 +97,6 @@ export const hi: Text = {
     mac: "Mac: plyst को ऐप्लिकेशन से ट्रैश में खींचें। अपनी नौकरी-खोज भी मिटाने के लिए ~/Library/Application Support/plyst फ़ोल्डर हटाएँ, और अगर आपने AI जोड़ा था तो कीचेन ऐक्सेस में plyst आइटम भी।",
     backups: "बैकअप आपके चुने फ़ोल्डर में तब तक रहते हैं जब तक आप उन्हें न हटाएँ।",
   },
-  give: {
-    heading: "plyst का साथ दें",
-    text: "plyst मुफ़्त है। अगर आप कुछ देना चाहें, तो यहाँ दे सकते हैं।",
-    kofi: "Ko-fi पर दें",
-    sponsors: "GitHub Sponsors पर दें",
-  },
   open: {
     heading: "ओपन सोर्स",
     text: "plyst GNU AGPL 3.0 के तहत मुक्त सॉफ़्टवेयर है। कोई भी पढ़ सकता है कि यह कैसे काम करता है।",

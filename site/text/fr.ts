@@ -97,12 +97,6 @@ export const fr: Text = {
     mac: "Mac : glissez plyst depuis Applications vers la Corbeille. Pour effacer aussi votre recherche, supprimez le dossier ~/Library/Application Support/plyst et, si vous avez connecté une IA, l’élément plyst dans Trousseaux d’accès.",
     backups: "Les sauvegardes restent dans le dossier choisi jusqu’à ce que vous les supprimiez.",
   },
-  give: {
-    heading: "Soutenir plyst",
-    text: "plyst est gratuit. Si vous voulez donner quelque chose, c’est ici.",
-    kofi: "Donner sur Ko-fi",
-    sponsors: "Donner sur GitHub Sponsors",
-  },
   open: {
     heading: "Open source",
     text: "plyst est un logiciel libre sous la GNU AGPL 3.0. Chacun peut lire comment il fonctionne.",

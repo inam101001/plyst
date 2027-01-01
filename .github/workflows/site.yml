@@ -39,8 +39,6 @@ jobs:
           SITE_OPERATOR: ${{ vars.SITE_OPERATOR }}
           SITE_ADDRESS: ${{ vars.SITE_ADDRESS }}
           SITE_EMAIL: ${{ vars.SITE_EMAIL }}
-          SITE_KOFI: ${{ vars.SITE_KOFI }}
-          SITE_SPONSORS: ${{ vars.SITE_SPONSORS }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site-dist

@@ -97,12 +97,6 @@ export const ar: Text = {
     mac: "Mac: اسحب plyst من «التطبيقات» إلى سلة المهملات. لحذف بيانات بحثك أيضًا، احذف المجلد ~/Library/Application Support/plyst، والعنصر plyst في «الوصول إلى سلسلة المفاتيح» إن كنت قد ربطت ذكاءً اصطناعيًا.",
     backups: "تبقى النسخ الاحتياطية في المجلد الذي اخترته حتى تحذفها.",
   },
-  give: {
-    heading: "ادعم plyst",
-    text: "plyst مجاني. إن أردت تقديم شيء، فيمكنك ذلك هنا.",
-    kofi: "تبرّع عبر Ko-fi",
-    sponsors: "تبرّع عبر GitHub Sponsors",
-  },
   open: {
     heading: "مفتوح المصدر",
     text: "plyst برنامج حر بموجب رخصة GNU AGPL 3.0. يستطيع أي شخص قراءة طريقة عمله.",

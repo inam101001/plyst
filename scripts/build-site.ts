@@ -41,8 +41,6 @@ const details: Record<string, string> = {
   address: detail("SITE_ADDRESS", "[postal address]"),
   email: detail("SITE_EMAIL", "[email address]"),
 };
-// Shown only once the account exists and its address is set.
-const gifts = { kofi: process.env.SITE_KOFI?.trim(), sponsors: process.env.SITE_SPONSORS?.trim() };
 
 const html = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const list = (items: readonly string[], tag = "ul") => `<${tag}>${items.map((item) => `<li>${html(item)}</li>`).join("")}</${tag}>`;
@@ -109,8 +107,6 @@ function home(language: string, text: Text): string {
   }).join("");
   const windowsSteps = t.windows.steps.map((step, index) =>
     `<li><p>${html(step)}</p>${stepPicture(root, `windows-${index + 1}`, t.windows.pictures[index]!)}</li>`).join("");
-  const gift = [["kofi", gifts.kofi], ["sponsors", gifts.sponsors]] as const;
-  const given = gift.filter(([, href]) => href).map(([key, href]) => `<li><a href="${html(href!)}">${html(t.give[key])}</a></li>`).join("");
 
   return shell(language, t.title, t.description, root, `<a class="skip" href="#content">${html(t.skip)}</a>
 <header>
@@ -167,7 +163,6 @@ ${APP_PICTURES.map((name) => appPicture(root, name, t.pictures[name])).join("\n"
 ${list([t.remove.windows, t.remove.mac])}
 <p>${html(t.remove.backups)}</p>
 </section>
-${given ? `<section aria-labelledby="give"><h2 id="give">${html(t.give.heading)}</h2><p>${html(t.give.text)}</p><ul>${given}</ul></section>` : ""}
 <section aria-labelledby="source">
 <h2 id="source">${html(t.open.heading)}</h2>
 <p>${html(t.open.text)}</p>

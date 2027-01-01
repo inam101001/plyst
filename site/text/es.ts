@@ -97,12 +97,6 @@ export const es: Text = {
     mac: "Mac: arrastra plyst desde Aplicaciones a la Papelera. Para borrar también tu búsqueda, borra la carpeta ~/Library/Application Support/plyst y, si conectaste una IA, el elemento plyst en Acceso a Llaveros.",
     backups: "Las copias de seguridad siguen en la carpeta que elegiste hasta que las borres.",
   },
-  give: {
-    heading: "Apoya plyst",
-    text: "plyst es gratis. Si quieres dar algo, puedes hacerlo aquí.",
-    kofi: "Dar en Ko-fi",
-    sponsors: "Dar en GitHub Sponsors",
-  },
   open: {
     heading: "Código abierto",
     text: "plyst es software libre bajo la GNU AGPL 3.0. Cualquiera puede leer cómo funciona.",

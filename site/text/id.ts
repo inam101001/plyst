@@ -97,12 +97,6 @@ export const id: Text = {
     mac: "Mac: seret plyst dari Aplikasi ke Tong Sampah. Untuk menghapus juga data pencarian kerja, hapus folder ~/Library/Application Support/plyst, dan item plyst di Akses Rantai Kunci jika Anda menghubungkan AI.",
     backups: "Cadangan tetap ada di folder pilihan Anda sampai Anda menghapusnya.",
   },
-  give: {
-    heading: "Dukung plyst",
-    text: "plyst gratis. Jika ingin memberi sesuatu, Anda bisa melakukannya di sini.",
-    kofi: "Beri lewat Ko-fi",
-    sponsors: "Beri lewat GitHub Sponsors",
-  },
   open: {
     heading: "Sumber terbuka",
     text: "plyst adalah perangkat lunak bebas di bawah GNU AGPL 3.0. Siapa pun bisa membaca cara kerjanya.",
